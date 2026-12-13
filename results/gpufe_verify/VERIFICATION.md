@@ -1,8 +1,9 @@
 # gpufe (in-house GPU implicit solver) - verification record
 
-Status of 2026-12-13 (evening). Plan: `docs/GPUFE_VERIFICATION_PLAN.md` (23 items, V1-V23; "done" = section 8 of the plan).
+Status of 2026-12-13 (17:45). Plan: `docs/GPUFE_VERIFICATION_PLAN.md` (23 items, V1-V23; "done" = section 8 of the plan).
 
-**Not complete. 1 of 23 items passed (V22). One registered item failed (V21a, a part of V21).**
+**Not complete. 1 of 23 items passed (V22). The registered comparison with FEBio on friction decks (V21a, a part of V21)
+failed twice: with gpufe's own increments (V21A) and with FEBio's time points (V21D).**
 **Restriction R04 stays: gpufe results are not used to rank a design or to give a verdict.**
 
 What the solver is now: total-Lagrangian finite elements on the FEBio input decks of this project, Newton method with the
@@ -35,7 +36,7 @@ OPEN = not started.
 | V18 | intact segment, six directions | see plan | OPEN | |
 | V19 | output through the verdict programs | identical | OPEN | |
 | V20 | tied cage, three designs, verdict indicators | <= 5 %, no verdict flip | OPEN | |
-| V21 | friction cage | outside the band by more than 5 % = disagreement unless the cause is quantified | part V21a FAILED (below); increment convergence, penalty sensitivity, friction-coefficient sweep OPEN | `v2/GPUFE_V21A_CONCLUSION_AUDIT.md` |
+| V21 | friction cage | outside the band by more than 5 % = disagreement unless the cause is quantified | part V21a FAILED twice (V21A, V21D, below); cause test V21C void; increment convergence, penalty sensitivity, friction-coefficient sweep OPEN (increment convergence: development runs say it will not pass in the follower-load step) | `v2/GPUFE_V21A_CONCLUSION_AUDIT.md`, `v2/GPUFE_V21C_CONCLUSION_AUDIT.md`, `v2/GPUFE_V21D_CONCLUSION_AUDIT.md` |
 | V23 | release safety (no false pass) | >= 30 failing samples, 0 false passes | OPEN | |
 
 ## V21a: friction production decks against FEBio (registered, 2026-12-13)
@@ -58,6 +59,49 @@ follower-load step) FEBio's slip is about twice gpufe's (0.093 against 0.047 mm 
 p026). The free translation of C3 along x differs by 10-15 % of its largest value. Cause not quantified; candidates:
 increment size in the dynamic steps (gpufe 0.05, FEBio 0.003-0.03), the rigid-body velocity that FEBio builds up in
 static steps, the 0.004 mm difference at seating. These three hold-out windows are used up.
+Note added later (verdict unchanged): the FEBio windows ran with stick memory, their parent runs (t 0 to 3.5, the same
+dumps as `pilot_mu03/<design>_gpuN`) ran without it; gpufe keeps the stick point throughout.
+
+## Cause of the difference before the window (development and V21C, 2026-12-13)
+
+The C3 body is released at t 3.0 and bounces. How far it bounces, and how far the cage slips before the window, depends
+on the time increments of the follower-load step. Tuning design p014, gpufe (development, not evidence):
+
+| Increment of the follower-load step | C3 x peak (mm) | C3 z peak (mm) | slip x at t 3.5 (mm) |
+|---|---|---|---|
+| 0.05 (deck value, 10 increments) | 0.25 | 0.86 | 0.030 |
+| 0.025 | 0.40 | 0.97 | 0.040 |
+| 0.01 | 0.56 | 1.10 | 0.120 |
+| 0.0025 (stopped by hand at t 3.16) | 0.60 | 1.12 | not reached |
+| FEBio's own (first 0.05, then 0.0014 to 0.03; 60 increments) | 0.27 | 0.88 | 0.059 |
+
+Neither solver is converged in time in this step. FEBio's result is the result of its automatic increments.
+V21C (registered): gpufe on FEBio's 46 time points of this step, deck `physio_fric3/p014` (friction coefficient 0.35).
+Void by its own gate: one of FEBio's intervals did not converge in gpufe and was cut in two. Descriptive numbers: slip
+difference at t 3.5 0.0228 mm with the deck increments, 0.0036 mm with FEBio's time points.
+Development run of the whole p014 window with FEBio's time points in both dynamic steps: difference 0.0028 mm at the
+window end and 0.0135 mm at most (0.0045 / 0.0243 mm before), C3 x within 3.9 % (9.1 % before).
+
+## V21D: second attempt, gpufe on FEBio's time points (registered, 2026-12-13)
+
+Three new hold-out windows, solver tree of commit `a27e693`, option `time_points` = FEBio's converged times in the
+follower-load step (log of the parent run) and in the window (log of the restart run); same read-outs and limits as V21A.
+
+| Deck | FEBio slip at the end (mm) | difference at the end (mm) | largest difference in the window (mm) | L (mm) | C3 x / z | result |
+|---|---|---|---|---|---|---|
+| p105 extension | 0.829 | 0.005 (0.6 %) | 0.008 | 0.041 | 3.9 % / 0.2 % | within L |
+| p093 flexion | 1.223 | 0.128 (10.5 %) | 0.128 | 0.061 | 8.7 % / 18.2 % | above L |
+| p110 flexion | 0.408 | 0.0235 | 0.0235 | 0.0204 | 7.6 % / 1.5 % | above L by 0.003 mm (at the limit) |
+
+Verdict: not passed. All runs complete; every FEBio time point was taken (6, 3, 0 extra points from cut increments).
+p093: until t 3.95 the difference stays below 0.053 mm; at t 3.976 (reaction moment about 2700 N mm, target moment
+1500 N mm) gpufe computes a sudden spring-back of the cage (slip 0.034 mm backwards in one increment, contact normal
+force 207 -> 172 N) that FEBio does not show. Cause not quantified. p110: the difference grows slowly through the window.
+Exploratory read-out, chosen after the results were known (`v2/v21_target_moment_explore.json`): at the state where the
+reaction moment reaches the target moment (the state the production verdict program evaluates) the slip difference is
+0.022 mm of 0.886 mm for p093 and 0.010 mm of 0.158 mm for p110. Not a verdict; a design input for the next registration.
+Read together with V21A: extension windows agree when the time points are the same (p105, tuning deck p014); flexion
+windows do not (p038, p093, p110). All tuning was done on an extension window. Six hold-out windows are used up.
 
 ## Findings of 2026-12-13 that change how the results must be read
 
@@ -75,10 +119,16 @@ static steps, the 0.004 mm difference at seating. These three hold-out windows a
 3. FEBio's rigid-body log columns thx / thy / thz are the rotation vector (axis times angle), not Euler angles.
 4. A static solution of the production deck does not exist past t 3.0 for this solver: the C3 body is released onto a cage
    held by friction only; the inertia term is needed, as in production.
+5. The release of C3 at t 3.0 is a step change. The bounce that follows, and the slip of the cage before the window, are
+   not converged in time (table above): the bounce height grows by a factor 2.4 from an increment of 0.05 to 0.0025. This
+   is a property of the deck protocol and the time integration; it concerns the FEBio production runs as well (PI pending
+   item 49). Related earlier record: plan section 5 (FEBio translation at t 3.5 grows with the number of increments).
+6. Two solvers agree on a friction window only when they take the same time points, and then only in extension.
+7. The FEBio production chain mixes two stick rules: parent runs without stick memory, windows with it.
 
 ## Gates (formula level, against FEBio 4 on the same input)
 
-| Gate | What | Result at commit 64e776b |
+| Gate | What | Result at commit 64e776b and again at b6cc2c6 |
 |---|---|---|
 | 1 patch | homogeneous deformation, element stress and nodal reactions | PASS: all materials < 5e-12, spring 5e-8 |
 | 1b equilibrium | clamped bar, every node displacement and reaction | PASS: 2.8e-8 / 1.5e-7 / 1.5e-6 |
