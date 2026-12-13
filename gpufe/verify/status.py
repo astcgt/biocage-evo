@@ -1,7 +1,8 @@
 """Status of the gpufe verification items from ONE file (results/gpufe_verify/status.json) and a consistency check of the
 records against it. Prints the count sentence that every record must use (English and Chinese).
 --check: (1) every PASSED item and every registered run has a conclusion audit that exists and whose verdict line equals
-the registered verdict, (2) the status cell of each item's row in results/gpufe_verify/VERIFICATION.md starts with the
+the registered verdict; a PASSED item with a registered verdict that is not 通過 must carry a caveat (it becomes part of the
+count sentence), (2) the status cell of each item's row in results/gpufe_verify/VERIFICATION.md starts with the
 status word of the file, (3) VERIFICATION.md contains the count sentence. Exit code 1 when a check fails.
 usage: python gpufe/verify/status.py [--check]"""
 import os, re, sys, json
@@ -12,6 +13,8 @@ passed = sorted((k for k, v in it.items() if v['status'] == 'PASSED'), key=key);
 failed = sorted((k for k, v in it.items() if v['status'].startswith('FAILED')), key=key)
 en = (f"Of the {len(it)} numbered items {len(passed)} passed in full ({', '.join(passed)})" + (f" and {len(subp)} sub-item passed ({', '.join(subp)})" if subp else ''))
 zh = f"{len(it)} 個編號裡 {len(passed)} 個全過（{'、'.join(passed)}）" + (f"，另有子項 {'、'.join(subp)} 通過" if subp else '') + (f"；{'、'.join(failed)} 有不通過的部分" if failed else '')
+cav = [k for k in passed if it[k].get('caveat')]                      # a passed item with a history that every record must state
+if cav: en += '; ' + '; '.join(f"{k}: {it[k]['caveat']}" for k in cav); zh += '；' + '；'.join(f"{k}：{it[k]['caveat_zh']}" for k in cav)
 print(en); print(zh); print('not passed or open:', ', '.join(f"{k} {v['status']}" for k, v in sorted(it.items(), key=lambda kv: key(kv[0])) if v['status'] != 'PASSED'))
 if '--check' not in sys.argv: raise SystemExit(0)
 bad = []
@@ -19,6 +22,8 @@ def verdict_of(p):
     m = re.search(r'\*\*判定\*\*：(\S+)', open(os.path.join(ROOT, p), encoding='utf-8').read()); return m.group(1) if m else None
 for k, v in list(it.items()) + list(sub.items()):
     if v['status'] == 'PASSED' and not (v.get('audit') and os.path.exists(os.path.join(ROOT, v['audit'])) and verdict_of(v['audit']) == '通過'): bad.append(f'{k}: PASSED without a passing conclusion audit')
+for k in passed:                                                      # passed, but a registered run of the item was not: needs the caveat
+    if any(r['item'] == k and r['verdict'] != '通過' for r in S['registered']) and not (it[k].get('caveat') and it[k].get('caveat_zh')): bad.append(f'{k}: PASSED with a registered verdict that is not 通過, and no caveat')
 for r in S['registered']:
     if not os.path.exists(os.path.join(ROOT, r['audit'])): bad.append(f"{r['name']}: audit file missing")
     elif verdict_of(r['audit']) != r['verdict']: bad.append(f"{r['name']}: audit verdict {verdict_of(r['audit'])} != {r['verdict']}")

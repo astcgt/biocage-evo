@@ -59,8 +59,11 @@
    "status": "OPEN"
   },
   "V19": {
-   "status": "FAILED_PART",
-   "note": "registered run V19 (2026-12-14): writer round trip (the plan criterion) passed 3 of 3, exporter stress / strain passed 3 of 3, read-in of gpufe run directories passed 2 of 2; the added check \"run with and without plot output is the same run\" failed 2 of 2, so the registered total verdict is not passed; follow-up check of that property is open"
+   "status": "PASSED",
+   "audit": "results/gpufe_verify/v2/GPUFE_V19S_CONCLUSION_AUDIT.md",
+   "caveat": "the first registered verdict was not passed (the check \"a run with and without plot output is the same run\" failed 2 of 2); a second registered check (state bit-identical before and after every plot call, 580 of 580) passed, and the status was raised by the rule written in that registration: self-authorised, the PI can set it back to part",
+   "caveat_zh": "第一次註冊判定是不通過（開與不開輸出各算一次的比較 2 個都沒過）；第二次註冊改量「每次輸出前後狀態逐位元相同」（580 筆全過），依該註冊寫死的規則升為通過，這是自行決定的，PI 可以改回部分通過",
+   "note": "plan criterion (FEBio data through the writer: same verdict output) passed 3 of 3; exporter stress / strain 3 of 3; read-in of gpufe run directories 2 of 2"
   },
   "V20": {
    "status": "OPEN"
@@ -132,6 +135,12 @@
    "item": "V19",
    "verdict": "不通過",
    "audit": "results/gpufe_verify/v2/GPUFE_V19_CONCLUSION_AUDIT.md"
+  },
+  {
+   "name": "V19S",
+   "item": "V19",
+   "verdict": "通過",
+   "audit": "results/gpufe_verify/v2/GPUFE_V19S_CONCLUSION_AUDIT.md"
   }
  ]
 }

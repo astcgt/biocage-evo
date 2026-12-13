@@ -1,0 +1,145 @@
+{
+ "prov": {
+  "time": "2026-12-14 03:25:03",
+  "git": "0ac4c23",
+  "dirty_gpufe": true,
+  "inputs": {},
+  "opts": {},
+  "gpu": "0"
+ },
+ "mode": "state",
+ "run": "v19s_F1",
+ "case": "biocage_simulation_test_oct2026/human_study/al_v2/pilot_mu03rN/p038/w_extension/case.feb",
+ "stop": "finished",
+ "increments": 240,
+ "iterations": 2102,
+ "calls": 240,
+ "same": 240,
+ "first_diff": null,
+ "leaves": 34393,
+ "required": 106,
+ "missing": [],
+ "skipped": [
+  "builtins.function",
+  "nvmath.sparse.advanced.direct_solver.DirectSolver"
+ ],
+ "first_call_diff": [
+  "s._cfun.keys"
+ ],
+ "kernel_table": [
+  "('gentps', False)",
+  "('gentps', True)",
+  "('neo', False)",
+  "('neo', True)",
+  "('ortho', False)",
+  "('ortho', True)",
+  "('ortho_d', False)",
+  "('ortho_d', True)",
+  "('springs', False)"
+ ],
+ "seconds": 956.3749721050262,
+ "controls": [
+  {
+   "t": 0.1,
+   "ok": true,
+   "checks": {
+    "no_restore_neo": [
+     true,
+     true
+    ],
+    "no_restore_gentps": [
+     true,
+     true
+    ],
+    "bit_positions": [
+     true,
+     true
+    ],
+    "bit_group_G": [
+     true,
+     true
+    ],
+    "bit_rigid_body": [
+     true,
+     true
+    ],
+    "bit_pass_force_n": [
+     true,
+     true
+    ],
+    "bit_pass_gap": [
+     true,
+     true
+    ],
+    "bit_pass_stick": [
+     true,
+     true
+    ],
+    "bit_pass_anchor_L": [
+     true,
+     true
+    ],
+    "random_number": [
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "t": 3.9999999999999982,
+   "ok": true,
+   "checks": {
+    "no_restore_neo": [
+     true,
+     true
+    ],
+    "no_restore_gentps": [
+     true,
+     true
+    ],
+    "bit_positions": [
+     true,
+     true
+    ],
+    "bit_group_G": [
+     true,
+     true
+    ],
+    "bit_rigid_body": [
+     true,
+     true
+    ],
+    "bit_pass_force_n": [
+     true,
+     true
+    ],
+    "bit_pass_gap": [
+     true,
+     true
+    ],
+    "bit_pass_stick": [
+     true,
+     true
+    ],
+    "bit_pass_anchor_L": [
+     true,
+     true
+    ],
+    "random_number": [
+     true,
+     true
+    ]
+   }
+  }
+ ],
+ "checks": {
+  "finished": true,
+  "every_increment": true,
+  "all_same": true,
+  "covers_state": true,
+  "skipped_allowed": true,
+  "first_call_only_kernel_table": true,
+  "controls_first_and_final": true
+ },
+ "pass": true
+}
