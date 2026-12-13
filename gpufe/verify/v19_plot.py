@@ -19,8 +19,12 @@ recompute <case dir> <tag>    the nodal displacements of every FEBio state are p
 gpufe <run dir> <case dir> <tag>   a gpufe run (v20_window.py with plot=1) as a case directory: plot file and logs of
                               the run, deck / schedule / cage layout of the FEBio case; the verdict programs must run
                               and give numbers; the cage translation of e04 is compared with the slip in the run report.
+onoff <tag with plot> <tag without plot> <tag>   two v20_window.py runs of the same input, with and without plot=1: the plot
+                              output must not change the run. PASS: both finished, the same increments (times), the same
+                              number of iterations in every increment, C3 position / rotation vector and the cage / C4
+                              mean displacements equal within 1e-9 (mm, rad).
 e03 runs only for a tied case (it refuses other cases). Plot copies go to <OUT>/runs/v19_<tag>/ and are removed at the end.
-usage: CUDA_VISIBLE_DEVICES=n python v19_plot.py roundtrip|recompute|gpufe ..."""
+usage: CUDA_VISIBLE_DEVICES=n python v19_plot.py roundtrip|recompute|gpufe|onoff ..."""
 # preflight-env: /opt/tljh/user/bin/python3
 import os, sys, json, time, shutil, numpy as np
 from prov import provenance, save, OUT, ROOT
@@ -29,6 +33,16 @@ sys.path[:0] = [os.path.join(ROOT, 'methods'), os.path.join(ROOT, 'common')]
 import xplt, xplt_write as W
 import e03_mu_req as e3, e04_dislocation as e4, e05_compression as e5, e07_interface_shear as e7
 mode = sys.argv[1]; REL = 0.01
+if mode == 'onoff':
+    ra, rb = (json.load(open(os.path.join(OUT, 'v20_window_' + t + '.json'))) for t in sys.argv[2:4]); A, B = ra['rows'], rb['rows']
+    rep = dict(prov=provenance(), mode=mode, runs=sys.argv[2:4], plot=[ra.get('plot'), rb.get('plot')], stop=[ra['stop'], rb['stop']], same_case=ra['case'] == rb['case'],
+               same_options=ra['prov']['opts'] == rb['prov']['opts'], increments=[len(A), len(B)], iterations=[sum(r['iters'] for r in A), sum(r['iters'] for r in B)])
+    rep['same_times'] = len(A) == len(B) and all(abs(x['t'] - y['t']) <= 1e-12 for x, y in zip(A, B))
+    rep['same_iterations'] = [x['iters'] for x in A] == [y['iters'] for y in B]
+    rep['max_abs_diff'] = max([float(np.abs(np.array(x[k][:n]) - np.array(y[k][:n])).max()) for x, y in zip(A, B) for k, n in (('c3', 6), ('cage_mean', 3), ('c4_mean', 3)) if k in x and k in y], default=None) if rep['same_times'] else None
+    rep['pass'] = bool(rep['plot'] == [True, False] and rep['stop'] == ['finished', 'finished'] and rep['same_case'] and rep['same_options'] and rep['same_times'] and rep['same_iterations']
+                       and rep['max_abs_diff'] is not None and rep['max_abs_diff'] <= 1e-9)
+    print(json.dumps({k: v for k, v in rep.items() if k != 'prov'}, indent=1)); print(save('v19_onoff_' + sys.argv[4], rep)); raise SystemExit(0)
 rund = os.path.abspath(sys.argv[2]) if mode == 'gpufe' else None
 cd, tag = (os.path.abspath(sys.argv[3]), sys.argv[4]) if mode == 'gpufe' else (os.path.abspath(sys.argv[2]), sys.argv[3])
 RUN = os.path.join(OUT, 'runs', 'v19_' + tag); os.makedirs(RUN, exist_ok=True)
