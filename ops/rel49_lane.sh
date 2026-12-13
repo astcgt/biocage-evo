@@ -7,7 +7,7 @@
 #   k0 k1  test binary third_party/FEBio_rk9 (cbuild_fric + patch 9), stick memory off, BIOCAGE_RIGID_STATIC_REST = 0 / 1
 # Restart-safe and ONE run per step: a started step without an end record is marked interrupted and NOT rerun.
 # usage: rel49_lane.sh <gpu> <arm> [<arm> ...]     log: platform human_study/al_v2/pilot_rel49_lanes.log
-cd /raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026 || exit 1
+cd "$(dirname "$(readlink -f "$0")")/../../biocage_simulation_test_oct2026" || exit 1     # the platform repository beside this one
 G=$1; shift; C=6; A=human_study/al_v2; p=p014
 exec >> $A/pilot_rel49_lanes.log 2>&1
 stamp() { date '+%m-%d %H:%M'; }
