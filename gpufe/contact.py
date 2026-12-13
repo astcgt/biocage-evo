@@ -77,6 +77,7 @@ class Pass:
     """one slave-node / master-triangle pass."""
     def __init__(self, slave_faces, master_faces, X, eps_node, dev, kind, mu=0.0, search_radius=1.0, k_cand=8):
         self.kind = kind; self.mu = mu; self.R = search_radius; self.K = k_cand
+        self.fric = mu > 0                                            # friction branch on / off; mu itself may follow a load curve
         nodes, A, _ = node_areas(slave_faces, X)
         self.s = torch.tensor(nodes, device=dev); self.A = torch.tensor(A, dtype=DT, device=dev)
         self.k = torch.tensor(eps_node(nodes) * A, dtype=DT, device=dev)          # N / mm per node
@@ -150,8 +151,9 @@ class Pass:
             fa, fs = self._fn(x, self.s, self.anchor_tri, self.anchor_L, self.tie_off, self.anchor_ok, k, x.shape[0])
             self.force_t = fs
         else:
-            fa, fs, fn_, stick, g = self._fn(x, self.s, self.tri[self.cand], k, self.R, self.mu, self.anchor_tri, self.anchor_L,
-                                             self.anchor_ok, x.shape[0], self.lam * psf, self.tri, self.l0)
+            mu = torch.as_tensor(self.mu, dtype=DT, device=x.device)     # a tensor: a changing value must not recompile the function
+            fa, fs, fn_, stick, g = self._fn(x, self.s, self.tri[self.cand], k, self.R, mu, self.anchor_tri, self.anchor_L,
+                                             self.anchor_ok, x.shape[0], self.lam * psf, self.tri, self.l0, self.fric)
             self.force_t, self.force_n, self.stick, self.gap = fs, fn_, stick, g
         f += fa
 
@@ -170,14 +172,21 @@ def _project(ps, T, x):
     return T[ar, k], L[ar, k], q[ar, k], nrm, torch.sqrt(d[ar, k])
 
 
-DELTA = 0.005          # mm: the penalty kink at first touch is rounded over this gap (C1 contact force, no Newton chatter)
+DELTA = 0.005          # mm: the penalty kink at first touch is rounded over this gap (C1 contact force). NOT a neutral value:
+                       # the rounding changes the law for every node whose penetration is below DELTA / 2. In the production
+                       # cage deck the working penetration is 3e-5 mm (force per node / penalty per node), so with 0.005 every
+                       # contact node stays inside the rounding (normal stiffness 10 x below the penalty, gap -2e-3 mm).
+                       # newton.NewtonSolver keeps this value in static steps (regularisation of the first touch) and
+                       # uses 1e-5 in dynamic steps (options contact_delta, contact_delta_dynamic; NewtonSolver._set_delta).
 
 
-def smooth_pos(z, d: float = DELTA):
+def smooth_pos(z, d=None):
     """C1 ramp centred on the kink: 0 for z <= -d / 2, (z + d / 2)^2 / (2 d) for |z| < d / 2, z beyond. For a penetration
     above d / 2 the force is exactly the plain penalty k z (as FEBio); the rounding acts only within d / 2 of first touch
     (largest difference k d / 8 at z = 0). Before 2026-12-13 the ramp started at z = 0 and the force was k d / 2 too low
-    for every node in contact (block test: normal force 10 % below FEBio)."""
+    for every node in contact (block test: normal force 10 % below FEBio). d = None reads the module value DELTA at call
+    time (solver option contact_delta)."""
+    if d is None: d = DELTA
     zc = (z + 0.5 * d).clamp_min(0.0)
     return torch.where(zc < d, zc * zc / (2 * d), zc - d / 2)
 
@@ -203,14 +212,14 @@ def gap_normal(ps, q, L, nA, nB, nC, l0: float):
     return g, n, W
 
 
-def sliding_fn(x, s, T, k, R: float, mu: float, anchor_tri, anchor_L, anchor_ok, N: int, lam, tri_all, l0: float):
+def sliding_fn(x, s, T, k, R: float, mu, anchor_tri, anchor_L, anchor_ok, N: int, lam, tri_all, l0: float, fric: bool):
     ps = x[s]
     tri, L, q, nf, d = _project(ps, T, x)
     vn = vertex_normals(x, tri_all)
     g, nrm, W = gap_normal(ps, q, L, vn[tri[:, 0]], vn[tri[:, 1]], vn[tri[:, 2]], l0)   # g > 0: penetration
     g = torch.where(d < R, g, torch.full_like(g, -1.0))
     pn = k * smooth_pos(g + lam / k) * W                     # lam: augmented Lagrangian multiplier (FEBio laugon)
-    if mu > 0:
+    if fric:
         xa = (anchor_L[:, :, None] * x[anchor_tri]).sum(1)
         dg = xa - ps                                          # anchor - slave
         tt = k[:, None] * (dg - (dg * nrm).sum(-1, keepdim=True) * nrm)       # tangential stick trial on the slave
@@ -243,6 +252,31 @@ def pair_forces(xe, k, R, lam, nA, nB, nC, l0):
     g = torch.where(dv.norm(dim=-1) < R, g, torch.full_like(g, -1.0))
     fs = (k * smooth_pos(g + lam / k) * W)[:, None] * n
     return torch.cat([fs[:, None], -L[:, :, None] * fs[:, None, :]], 1)
+
+
+def pair_forces_fric(xe, k, R, lam, nA, nB, nC, l0, mu, aL, aok):
+    """node-to-triangle force with Coulomb friction of one slave node, same formula as sliding_fn; xe (n, 7, 3) = slave,
+    the chosen master triangle a, b, c, the anchor triangle (stick point = aL . anchor nodes). Returns nodal forces
+    (n, 7, 3); the anchor nodes carry no force (the reaction goes to a, b, c), they enter through the stick point only.
+    Used for the consistent (non-symmetric) tangent by forward-mode autodiff: the branch taken (stick / slip / open) is
+    the one of the residual."""
+    ps, a, b, c = xe[:, 0], xe[:, 1], xe[:, 2], xe[:, 3]
+    L = closest_on_tris(ps[:, None], a[:, None], b[:, None], c[:, None])[:, 0]
+    q = L[:, 0:1] * a + L[:, 1:2] * b + L[:, 2:3] * c
+    n = L[:, 0:1] * nA + L[:, 1:2] * nB + L[:, 2:3] * nC
+    n = n / n.norm(dim=-1, keepdim=True).clamp_min(1e-30)
+    dv = q - ps; g = (dv * n).sum(-1)
+    lt = (dv - g[:, None] * n + 1e-300).norm(dim=-1)
+    u = (1.0 - lt / l0).clamp(0.0, 1.0); W = u * u * (3 - 2 * u)
+    g = torch.where(dv.norm(dim=-1) < R, g, torch.full_like(g, -1.0))
+    pn = k * smooth_pos(g + lam / k) * W
+    dg = (aL[:, :, None] * xe[:, 4:7]).sum(1) - ps
+    tt = k[:, None] * (dg - (dg * n).sum(-1, keepdim=True) * n)
+    tn = torch.sqrt((tt * tt).sum(-1) + 1e-300)
+    act = aok & (pn > 0); stick = act & (tn <= mu * pn)
+    slip = (mu * pn / tn)[:, None] * tt
+    fs = pn[:, None] * n + torch.where(stick[:, None], tt, torch.where(act[:, None], slip, torch.zeros_like(tt)))
+    return torch.cat([fs[:, None], -L[:, :, None] * fs[:, None, :], torch.zeros_like(xe[:, 4:7])], 1)
 
 
 def tied_fn(x, s, anchor_tri, anchor_L, tie_off, ok, k, N: int):

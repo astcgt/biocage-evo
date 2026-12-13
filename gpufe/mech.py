@@ -61,6 +61,13 @@ def hex_dN(xi):
     return d
 
 
+def shape_values(etype):
+    """shape functions at the integration points of reference_gradients (FEBio's default rules): (g, n)."""
+    if etype == 'tet4': return np.full((1, 4), 0.25)
+    if etype == 'hex8': return np.prod(1 + HEX_NAT[None] * HEX_GP[:, None, :], axis=-1) / 8
+    raise NotImplementedError(etype)
+
+
 def reference_gradients(X, conn, etype):
     """Shape-function gradients in the reference configuration and integration weights.
     tet4 -> G (E, 1, 4, 3), w (E, 1); hex8 -> G (E, 8, 8, 3), w (E, 8)."""

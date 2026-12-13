@@ -1,6 +1,6 @@
 """V22 (stop rule): wall time of gpufe on a tied deck against the recorded FEBio + cuDSS run of the SAME input, with a per-phase
-profile, and the agreement of the C3 rigid-body history with FEBio's C3pot.txt (position of the reference point and FEBio's
-Euler angles, at FEBio's output times; difference / largest absolute value of that component over the run).
+profile, and the agreement of the C3 rigid-body history with FEBio's C3pot.txt (position of the reference point and the
+rotation vector = axis x angle, FEBio's thx / thy / thz, at FEBio's output times; difference / largest absolute value of that component over the run).
 No FEBio run. Writes results/gpufe_verify/v2/v22_speed_<tag>.json at every increment, so a stopped run still reports.
 usage: CUDA_VISIBLE_DEVICES=n python v22_speed.py <case.feb> <budget_s> [tag] [increments_per_step]"""
 import os, sys, time, json, numpy as np
@@ -17,11 +17,9 @@ def wrap(name, key):
 for n_, k_ in (('_factor', 'factor'), ('_solve', 'solve'), ('_gres', 'gres'), ('_line_search_energy', 'line_search')): wrap(n_, k_)
 t_all = time.time()
 t0 = time.time(); m = feb.read(path); M = mdl.build(m); s = newton.NewtonSolver(M, OPT); setup = time.time() - t0
-def euler(R):                                                         # FEBio quatd::GetEuler, from the rotation matrix
-    return [float(np.arctan2(R[2, 1], R[2, 2])), float(-np.arcsin(np.clip(R[2, 0], -1, 1))), float(np.arctan2(R[1, 0], R[0, 0]))]
 def body(sl):
     k = [k for k, rb in sl.rb.items() if rb['name'] != 'Fixed'][0]; rb = sl.rb[k]
-    return (rb['c'] - rb['com0']).tolist() + euler(rb['R'].cpu().numpy())
+    return (rb['c'] - rb['com0']).tolist() + newton.S.R_to_rotvec(rb['R']).tolist()      # FELogRigidBodyAngPos*: rotation vector (not Euler angles)
 def agreement(rows):
     ref = os.path.join(os.path.dirname(path), 'C3pot.txt')
     if not os.path.exists(ref) or len(rows) < 2: return None

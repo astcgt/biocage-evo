@@ -140,6 +140,7 @@ class Solver:
                     eps_f = np.full(len(slave), pen)
                 p = contact.Pass(slave, master, X, self._node_eps(slave, eps_f), self.dev, kind, mu=mu, search_radius=sr)
                 p.name = c['name']; p.plc = plc; p.init_time = init; p.tied_done = False
+                p.mu0 = mu; p.mu_lc = c.get('fric_lc') if kind == 'sliding' else None      # friction coefficient = mu0 * load curve
                 p.laugon = kind == 'sliding' and bool(c.get('laugon', 0)); p.atol = c.get('tolerance', 0.1)   # FEBio augmented Lagrangian
                 p.minaug, p.maxaug = int(c.get('minaug', 0)), int(c.get('maxaug', 10))
                 p.pmax = 1.0 if plc is None else max(1.0, float(np.max(feb['lcs'][plc].y)))
@@ -240,7 +241,13 @@ class Solver:
                 ids = torch.tensor(self.feb['nodesets'][b['node_set']], device=self.dev)
                 for d in b['bc']: fixed[ids, TRA[d]] = True
             elif b['kind'] == 'rigid_fixed': rmode[b['mat']][b['bc']] = 'fixed'
-            elif b['kind'] == 'rigid_prescribed': rmode[b['mat']][b['bc']] = 'presc'; rval[b['mat']][b['bc']] = b
+            elif b['kind'] == 'rigid_prescribed':
+                rmode[b['mat']][b['bc']] = 'presc'; bb = dict(b)
+                if b.get('relative'):                                 # FEBio FERigidPrescribedBC::Activate: offset = the value at activation
+                    rb = self.rb[b['mat']]
+                    if b['bc'] in TRA: bb['ref'] = float((rb['c'] - rb['com0'])[TRA[b['bc']]])
+                    else: bb['R_ref'] = rb['R'].clone()
+                rval[b['mat']][b['bc']] = bb
             elif b['kind'] == 'rigid_force':
                 rmode[b['mat']][b['bc']] = 'force'; bb = dict(b)
                 if b['ramp']:
@@ -253,6 +260,11 @@ class Solver:
         self.presc = presc_lc                                        # fixes are zero displacement (FEBio 'fix')
         self._update_fixed_val()
         for L in step['loads']: self._add_pressure(L)
+
+    def _update_friction(self):
+        """friction coefficient of each sliding pass at the current time (fric_coeff with a load curve)."""
+        for p in self.passes:
+            if getattr(p, 'mu_lc', None) is not None: p.mu = p.mu0 * self.lc(p.mu_lc)
 
     def _update_fixed_val(self):
         v = self.X0.clone()
@@ -356,13 +368,15 @@ class Solver:
     # ------------------------------------------------------------------ relaxation
     def relax(self, label=''):
         o = self.o; x = self.x; m = self.mass * self.mass_scale
-        self._update_fixed_val()
+        self._update_fixed_val(); self._update_friction()
+        if any(b.get('relative') for r in self.rval.values() for b in r.values()):
+            raise NotImplementedError('relative prescribed rigid motion is implemented in newton.NewtonSolver only')
         free = ~(self.fixed | self.is_rigid[:, None])
         x = torch.where(self.fixed, self.fixed_val, x); self._apply_rigid(x)
         dx = torch.zeros_like(x); r_prev = None; c = 0.0
         for p in self.passes:
             if p.kind != 'tied': p.search(x)
-            if p.kind == 'sliding' and p.mu > 0: p.set_anchor(x)
+            if p.kind == 'sliding' and p.fric: p.set_anchor(x)
         # rigid generalised masses
         for k, rb in self.rb.items():
             mn = m[rb['nodes']]; rr = x[rb['nodes']] - rb['c']

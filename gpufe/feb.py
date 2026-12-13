@@ -78,7 +78,7 @@ def _material(m):
         if ax.get('type') == 'vector': d['axis'] = ('vector', _vec(ax.find('a').text), _vec(ax.find('d').text))
         elif ax.get('type') == 'local': d['axis'] = ('local', [int(v) for v in ax.text.split(',')])
         else: raise NotImplementedError(f"mat_axis {ax.get('type')}")
-    t = d['type']
+    t = d['type']; d['density'] = _num(m, 'density', 1.0)          # FESolidMaterial::m_density (default 1): used by dynamic steps
     if t == 'rigid body':
         c = m.find('center_of_mass'); d['com'] = _vec(c.text) if c is not None else None
     elif t == 'orthotropic elastic':
@@ -123,7 +123,9 @@ def _bc_list(el):
             mat = int(b.get('mat'))
             for c in b:
                 if c.tag == 'fixed': out.append(dict(kind='rigid_fixed', mat=mat, bc=c.get('bc')))
-                elif c.tag == 'prescribed': out.append(dict(kind='rigid_prescribed', mat=mat, bc=c.get('bc'), lc=int(c.get('lc')), scale=float(c.text)))
+                elif c.tag == 'prescribed':
+                    if c.get('type') not in (None, 'absolute', 'relative'): raise NotImplementedError(f"rigid prescribed type {c.get('type')}")
+                    out.append(dict(kind='rigid_prescribed', mat=mat, bc=c.get('bc'), lc=int(c.get('lc')), scale=float(c.text), relative=c.get('type') == 'relative'))
                 elif c.tag == 'force':
                     out.append(dict(kind='rigid_force', mat=mat, bc=c.get('bc'), lc=int(c.get('lc')) if c.get('lc') else None,
                                     scale=float(c.text), ramp=c.get('type') == 'ramp'))
@@ -135,9 +137,13 @@ def _bc_list(el):
 
 def _control(el):
     if el is None: return None
-    ts = el.find('time_stepper')
+    ts = el.find('time_stepper'); an = el.find('analysis')
+    for k in ('alpha', 'beta', 'gamma'):
+        if el.find(k) is not None: raise NotImplementedError(f'Control parameter {k} (time integration set by hand)')
     return dict(time_steps=int(el.find('time_steps').text), step_size=float(el.find('step_size').text),
                 dtmax=_num(ts, 'dtmax') if ts is not None else None,
+                analysis=(an.get('type') or (an.text or '').strip() or 'static') if an is not None else 'static',
+                rhoi=_num(el, 'rhoi', -2.0), min_residual=_num(el, 'min_residual', 0.0),
                 **{k: float(el.find(k).text) for k in ('dtol', 'etol', 'rtol', 'lstol') if el.find(k) is not None})
 
 
@@ -156,6 +162,7 @@ def _contact(c):
     d = dict(type=c.get('type'), name=c.get('name'), pair=c.get('surface_pair'))
     for k in c:
         if k.tag == 'penalty': d['penalty'] = float(k.text); d['penalty_lc'] = int(k.get('lc')) if k.get('lc') else None
+        elif k.tag == 'fric_coeff': d['fric_coeff'] = float(k.text); d['fric_lc'] = int(k.get('lc')) if k.get('lc') else None
         else:
             try: d[k.tag] = float(k.text)
             except (TypeError, ValueError): d[k.tag] = k.text

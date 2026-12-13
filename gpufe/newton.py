@@ -40,10 +40,14 @@ class NewtonSolver(S.Solver):
     def __init__(self, model, opts=None):
         o = dict(compile=False, compile_contact=True, dtol=None, etol=None, rtol=None, stop_unconverged=True, max_newton=60, refactor_every=None, ls_conv_min=0.1, max_cuts=6, reg=1e-16, res_abs=0.05, line_search='energy', max_du=0.05, ls_min=0.01, ls_iter=5, contact_band=0.05, ls_max=6,
                  matrix='spd', solve_tol=1e-8, halo=24, threads=2, profile=False,
-                 quasi=True, max_ups=15, qn_rho=0.6, qn_grow=2.0, qn_cmax=1e5)
+                 quasi=True, max_ups=15, qn_rho=0.6, qn_grow=2.0, qn_cmax=1e5, rigid_static_kin=True, friction_tangent='consistent', contact_delta=None, contact_delta_dynamic=1e-5)
         o.update(opts or {}); super().__init__(model, o)
         self._pattern = None; self._ds = None; self._dsP = None; self.tm = {}; self.tn = {}; self._mode = None; self._spd_off = False; self._solvers = {}; self._qn = []; self._fkey = None; self._need_fac = False
         self._mt = _mt_lib(); contact.COMPILE = bool(self.o['compile_contact'])
+        # width of the contact rounding (contact.smooth_pos; module value: one model per process). Static steps: contact_delta
+        # (None: contact.DELTA as loaded, 0.005 mm). Dynamic steps: contact_delta_dynamic (None: as static). See _set_delta.
+        self._delta_static = float(contact.DELTA if self.o['contact_delta'] is None else self.o['contact_delta']); contact.DELTA = self._delta_static
+        self._dyn_init()
         if self.o['refactor_every'] is None:                              # contact changes the tangent from step to step: full Newton
             self.o['refactor_every'] = 1 if any(p.kind == 'sliding' for p in self.passes) else 8
 
@@ -102,10 +106,14 @@ class NewtonSolver(S.Solver):
 
     def _static_values(self, x):
         """tangent values of the blocks whose sparsity never changes (element groups in order, then the springs)."""
-        V = []
-        for g in self.groups:
+        V = []; cm = 0.0
+        if getattr(self, 'dyn', None):                                    # dynamic step: + alpha_m M / (beta dt^2)
+            cm = self.dyn[0] / (self.dyn[1] * self.dt_inc ** 2); I3 = torch.eye(3, dtype=DT, device=self.dev)
+        for gi, g in enumerate(self.groups):
             prm, extra = self._tangent_params(g)
-            V.append(kern.elem_tangent(g.kind, x[g.conn], g.G, g.w, prm, extra).reshape(-1))   # internal force tangent
+            K = kern.elem_tangent(g.kind, x[g.conn], g.G, g.w, prm, extra)                    # internal force tangent (E, n, 3, n, 3)
+            if cm: K = K + cm * self._Me[gi][:, :, None, :, None] * I3[None, None, :, None, :]
+            V.append(K.reshape(-1))
         if self.spr is not None:
             sp = self.spr; d = x[sp['j']] - x[sp['i']]; L = d.norm(dim=-1); n = d / L[:, None]
             ys = sp['ys']; S_ = ys.shape[1]; DL = L - sp['L0']
@@ -133,7 +141,7 @@ class NewtonSolver(S.Solver):
 
     def _dynamic_entries(self, x):
         """COO entries of the blocks whose node lists move with the solution (contact pairs) or that switch on and off."""
-        R, C, V = [], [], []; FL = []
+        R, C, V = [], [], []; FL = []; FR = []; nonsym = self._nonsym()
         def add_blocks(nodes, K):                          # nodes (E, n), K (E, n, 3, n, 3)
             r, c = self._blocks(nodes); R.append(r); C.append(c); V.append(K.reshape(-1))
         for p in self.passes:
@@ -149,7 +157,13 @@ class NewtonSolver(S.Solver):
                 FL.append((torch.cat([p.s[:, None], tri], 1), k, torch.full_like(k, p.R), p.lam * psf, vn[tri[:, 0]], vn[tri[:, 1]], vn[tri[:, 2]],
                            torch.full_like(k, p.l0)))                     # all passes in one call
                 continue
-            else:
+            elif self.o['friction_tangent'] == 'consistent':             # Coulomb friction: exact tangent of the branch taken
+                tri, L, q, nrm, d = p.project(x)                          # (stick / slip / open), non-symmetric, by autodiff
+                vn = p.vertex_normals(x)
+                FR.append((torch.cat([p.s[:, None], tri, p.anchor_tri], 1), k, torch.full_like(k, p.R), p.lam * psf, vn[tri[:, 0]], vn[tri[:, 1]], vn[tri[:, 2]],
+                           torch.full_like(k, p.l0), torch.full_like(k, float(p.mu)), p.anchor_L, p.anchor_ok))
+                continue
+            else:                                                         # old approximation: stick stiffness on every node in the band
                 tri, L, q, nrm, d = p.project(x)
                 g = ((q - x[p.s]) * nrm).sum(-1)
                 act = ((g > -self.o['contact_band']) & (d < p.R)).to(DT)
@@ -163,8 +177,16 @@ class NewtonSolver(S.Solver):
             T = torch.eye(12, dtype=DT, device=self.dev).reshape(12, 1, 4, 3).expand(12, len(kk), 4, 3)
             dK = torch.func.vmap(lambda t: torch.func.jvp(lambda y: contact.pair_forces(y, kk, RR, ll, nA, nB, nC, l0), (xe,), (t,))[1])(T)
             Kc = -dK.permute(1, 2, 3, 0).reshape(len(kk), 12, 12)
-            if self.o['matrix'] != 'general': Kc = 0.5 * (Kc + Kc.transpose(1, 2))     # the interpolated-normal law is not conservative:
+            if self.o['matrix'] != 'general' and not nonsym: Kc = 0.5 * (Kc + Kc.transpose(1, 2))   # the interpolated-normal law is not conservative:
             add_blocks(nodes, Kc.reshape(len(kk), 4, 3, 4, 3))                         # symmetric part only (quasi-Newton absorbs the rest)
+        if FR:
+            nodes, kk, RR, ll, nA, nB, nC, l0, mu, aL, aok = (torch.cat([f[i] for f in FR]) for i in range(11))
+            xe = x[nodes]
+            T = torch.eye(21, dtype=DT, device=self.dev).reshape(21, 1, 7, 3).expand(21, len(kk), 7, 3)
+            dK = torch.func.vmap(lambda t: torch.func.jvp(lambda y: contact.pair_forces_fric(y, kk, RR, ll, nA, nB, nC, l0, mu, aL, aok), (xe,), (t,))[1])(T)
+            Kc = -dK.permute(1, 2, 3, 0).reshape(len(kk), 21, 21)
+            if not nonsym: Kc = 0.5 * (Kc + Kc.transpose(1, 2))
+            add_blocks(nodes, Kc.reshape(len(kk), 7, 3, 7, 3))
         for Pq in self.pressure:                                          # follower pressure: load stiffness (non-symmetric)
             pv = Pq['scale'] * self.lc(Pq['lc'])
             if pv == 0: continue
@@ -188,6 +210,12 @@ class NewtonSolver(S.Solver):
             a = (3 * p.s[:, None, None, None] + o3[None, None, :, None]).expand(-1, near.shape[1], 3, 3)
             b = (3 * near[:, :, None, None] + o3[None, None, None, :]).expand(-1, -1, 3, 3)
             out += [(a * N3 + b).reshape(-1), (b * N3 + a).reshape(-1)]
+            if p.fric and self.o['friction_tangent'] == 'consistent':     # stick point on another facet than the contact point:
+                dm = torch.cdist(x[mn], x[mn])                            # master node against its nearest master nodes
+                nm = mn[torch.topk(dm, min(self.o['halo'], len(mn)), largest=False).indices]
+                a = (3 * mn[:, None, None, None] + o3[None, None, :, None]).expand(-1, nm.shape[1], 3, 3)
+                b = (3 * nm[:, :, None, None] + o3[None, None, None, :]).expand(-1, -1, 3, 3)
+                out += [(a * N3 + b).reshape(-1), (b * N3 + a).reshape(-1)]
         return torch.cat(out)
 
     def _entries(self, x):
@@ -223,6 +251,8 @@ class NewtonSolver(S.Solver):
         Kr = (self.PT @ K @ self.P).tocsr()
         Kg = self._rigid_geo(x)
         if Kg is not None: Kr = (Kr + Kg).tocsr()
+        Km = self._rigid_mass() if getattr(self, 'dyn', None) else None
+        if Km is not None: Kr = (Kr + Km).tocsr()
         Kr.sum_duplicates(); Kr.sort_indices()
         dg = Kr.diagonal(); reg = self.o['reg'] * float(cp.abs(dg).max())
         Kr = (Kr + csp.identity(Kr.shape[0], dtype=np.float64, format='csr') * reg).tocsr(); Kr.sort_indices()
@@ -248,8 +278,9 @@ class NewtonSolver(S.Solver):
         return csp.coo_matrix((_to_cp(torch.stack(V_)), (cp.asarray(R_), cp.asarray(C_))), shape=(self.nd, self.nd)).tocsr()
 
     def _nonsym(self):
-        """True while a term with a non-symmetric tangent is active (follower pressure)."""
-        return any(Pq['scale'] * self.lc(Pq['lc']) != 0 for Pq in self.pressure)
+        """True while a term with a non-symmetric tangent is active (follower pressure, Coulomb friction)."""
+        if any(Pq['scale'] * self.lc(Pq['lc']) != 0 for Pq in self.pressure): return True
+        return self.o['friction_tangent'] == 'consistent' and any(p.kind == 'sliding' and p.fric and p.mu > 0 and (p.plc is None or self.lc(p.plc) != 0) for p in self.passes)
 
     def _factor(self, x):
         Kr = self._assemble(x)
@@ -322,6 +353,8 @@ class NewtonSolver(S.Solver):
             Fr = fn.sum(0); Mr = torch.cross(rr, fn, dim=-1).sum(0)
             Fa, Ma = self._rigid_targets(k)
             rb['F'], rb['M'] = -Fr, -Mr; rb['Rf'], rb['Rm'] = Fr + Fa, Mr + Ma
+            if getattr(self, 'dyn', None) and k in self.rcols:
+                Fi, Mi = self._rigid_inertia(rb); rb['Rf'] = rb['Rf'] + Fi; rb['Rm'] = rb['Rm'] + Mi
             for i, c in self.rcols.get(k, {}).items():
                 g[c] = rb['Rf'][i] if i < 3 else rb['Rm'][i - 3]
         self._tick('residual', t0)
@@ -356,35 +389,153 @@ class NewtonSolver(S.Solver):
             mode = self.rmode[k]
             for d, i in TRA.items():
                 if mode[d] in ('fixed', 'presc'):
-                    tgt = 0.0 if mode[d] == 'fixed' else self.rval[k][d]['scale'] * self.lc(self.rval[k][d]['lc'])
+                    if mode[d] == 'fixed': tgt = 0.0
+                    else: b = self.rval[k][d]; tgt = b.get('ref', 0.0) + b['scale'] * self.lc(b['lc'])
                     rb['c'][i] = rb['com0'][i] + tgt
-            if any(mode[d] in ('fixed', 'presc') for d in ROT) and not all(mode[d] in ('fixed', 'presc') for d in ROT):
-                pass                                                          # partial rotation fixes are not used in these models
-            elif all(mode[d] in ('fixed', 'presc') for d in ROT):
-                w = torch.tensor([0.0 if mode[d] == 'fixed' else self.rval[k][d]['scale'] * self.lc(self.rval[k][d]['lc']) for d in ROT],
-                                 dtype=DT, device=self.dev)
+            nrot = sum(mode[d] in ('fixed', 'presc') for d in ROT)
+            if nrot == 0: continue
+            if nrot < 3:                                                  # was skipped silently before 2026-12-13 (plan item P1)
+                raise NotImplementedError(f"rigid body {rb['name']}: rotation fixed / prescribed on {nrot} of 3 axes is not supported")
+            pres = [self.rval[k][d] for d in ROT if mode[d] == 'presc']
+            w = torch.tensor([0.0 if mode[d] == 'fixed' else self.rval[k][d]['scale'] * self.lc(self.rval[k][d]['lc']) for d in ROT], dtype=DT, device=self.dev)
+            if any(b.get('relative') for b in pres):
+                # FEBio composes the increments of the prescribed rotation vector on the orientation at activation; for a
+                # rotation about one fixed axis this is R = exp(w) R_ref. Several driven axes at once are path dependent.
+                if not all(b.get('relative') for b in pres) or len(pres) < 3 or sum(b['scale'] != 0 for b in pres) > 1:
+                    raise NotImplementedError(f"rigid body {rb['name']}: relative prescribed rotation needs all three axes relative and one driven axis")
+                rb['R'] = rotvec_to_R(w) @ pres[0]['R_ref']
+            else:
                 rb['R'] = rotvec_to_R(w)
+
+    # -------------------------------------------------------------- dynamic steps (FEBio FESolidSolver2 time integration)
+    def _dyn_params(self, ctl):
+        """(alpha_m, beta, gamma) of a dynamic step, as FESolidSolver2::Init derives them from rhoi; None for a static step.
+        rhoi in [0, 1]: generalized alpha (alpha_f = 1 / (1 + rhoi), alpha_m = (2 - rhoi) / (1 + rhoi)); rhoi -1 or the
+        default -2: Newmark with alpha 1. Only alpha_f = 1 is implemented (rhoi 0, -1, -2): forces at the end of the step."""
+        if (ctl or {}).get('analysis', 'static') != 'dynamic': return None
+        rhoi = ctl.get('rhoi', -2.0)
+        if 0 <= rhoi <= 1: af, am = 1 / (1 + rhoi), (2 - rhoi) / (1 + rhoi)
+        elif rhoi in (-1.0, -2.0): af = am = 1.0
+        else: raise NotImplementedError(f'rhoi {rhoi}')
+        if af != 1.0: raise NotImplementedError(f'rhoi {rhoi}: alpha_f {af} (forces at an intermediate configuration)')
+        if rhoi == -2.0: return am, 0.25, 0.5
+        return am, (1 + am - af) ** 2 / 4, 0.5 + am - af
+
+    def _dyn_init(self):
+        z = lambda *s: torch.zeros(*s, dtype=DT, device=self.dev)
+        self.dyn = None; self.dt_inc = None; self.vp = z(self.m['N'], 3); self.ap = z(self.m['N'], 3); self._Me = None
+        for k, rb in self.rb.items():
+            r = self.m['rigid'][k]; rb['mass'] = r['mass']; rb['moi'] = torch.tensor(r['moi'], dtype=DT, device=self.dev)
+            for n in ('vp', 'ap', 'wp', 'alp', 'hp', 'dhp'): rb[n] = z(3)
+
+    def _mass_blocks(self):
+        """consistent element mass (E, n, n) of every group, by the element's own integration rule (FEBio
+        FEElasticSolidDomain::ElementInertialForce / MassMatrix); prestrained material: density / det(Fp)
+        (FEPreStrainUncoupledElastic::Density)."""
+        out = []
+        for i, g in enumerate(self.groups):
+            if g.kind == 'gentps':
+                rho = g.rho / torch.linalg.det(self._Fp(g))
+            elif self._Me is not None: out.append(self._Me[i]); continue
+            else: rho = g.rho
+            out.append(torch.einsum('eg,ga,gb->eab', g.w * rho[:, None], g.H, g.H))
+        return out
+
+    def _inc_begin(self):
+        """start of an increment: the state at the last converged time (FEBio PrepStep)."""
+        for rb in self.rb.values(): rb['cp'] = rb['c'].clone(); rb['Rp'] = rb['R'].clone()
+        if self.dyn: self._xp = self.x.clone(); self._Me = self._mass_blocks()
+
+    def _nodal_acc(self, x):
+        am, beta, gamma = self.dyn; dt = self.dt_inc
+        at = (x - self._xp) / (beta * dt * dt) - self.vp / (beta * dt) + self.ap * (1 - 0.5 / beta)
+        return at, am * at + (1 - am) * self.ap
+
+    def _inertia(self, x):
+        """nodal inertial forces of the deformable elements, - M (alpha_m a_t + (1 - alpha_m) a_p); rigid nodes included
+        (their share goes to the rigid-body equations, as in FEBio)."""
+        acc = self._nodal_acc(x)[1]; f = torch.zeros_like(x)
+        for g, Me in zip(self.groups, self._Me):
+            f.index_add_(0, g.conn.reshape(-1), -(Me @ acc[g.conn]).reshape(-1, 3))
+        return f
+
+    def _rigid_kin(self, rb):
+        """FERigidSolverNew::UpdateRigidBodies: velocity and acceleration of the reference point, angular velocity and
+        acceleration (Cayley form of the rotation increment), angular momentum and its rate. FEBio runs this update in
+        every analysis type; in a static step the solver's default beta 0.25, gamma 0.5 apply and the rate of angular
+        momentum is the backward difference of UpdateRigidBodies, in a dynamic step it is w x h + J alpha
+        (FERigidSolverNew::InertialForces, evaluated last). So a rigid body that moved in static steps enters the first
+        dynamic step with a velocity and an acceleration (opts['rigid_static_kin'] False starts it from rest instead)."""
+        beta, gamma = (self.dyn[1], self.dyn[2]) if self.dyn else (0.25, 0.5)
+        dt = self.dt_inc; a = 1.0 / (beta * dt); b = a / dt; c = 1.0 - 0.5 / beta
+        at = (rb['c'] - rb['cp']) * b - rb['vp'] * a + rb['ap'] * c
+        vt = rb['vp'] + (rb['ap'] * (1 - gamma) + at * gamma) * dt
+        q = rb['R'] @ rb['Rp'].T; rv = S.R_to_rotvec(q); th = float(rv.norm())
+        vq = rv * (2 * np.tan(th / 2) / th) if th > 1e-12 else rv
+        wt = q @ (vq * (a * gamma) - rb['wp'] + (rb['wp'] + rb['alp'] * dt / 2) * (2 - gamma / beta))
+        alt = q @ (vq * b - rb['wp'] * a + rb['alp'] * c)
+        Jt = rb['R'] @ rb['moi'] @ rb['R'].T; ht = Jt @ wt
+        dht = torch.linalg.cross(wt, ht) + Jt @ alt if self.dyn else (ht - rb['hp']) / (gamma * dt) + rb['dhp'] * (1 - 1 / gamma)
+        return at, vt, wt, alt, ht, dht
+
+    def _rigid_inertia(self, rb):
+        """inertial force and moment (about the reference point) of a rigid body's own mass."""
+        am = self.dyn[0]; at, vt, wt, alt, ht, dht = self._rigid_kin(rb)
+        return -(am * at + (1 - am) * rb['ap']) * rb['mass'], -(am * dht + (1 - am) * rb['dhp'])
+
+    def _kin_commit(self):
+        """a converged increment: velocities and accelerations become the 'previous' values (nodes: dynamic steps only;
+        rigid bodies: every step, see _rigid_kin)."""
+        if self.dyn:
+            am, beta, gamma = self.dyn; at = self._nodal_acc(self.x)[0]
+            self.vp = self.vp + (self.ap * (1 - gamma) + at * gamma) * self.dt_inc; self.ap = at
+        if self.dyn or self.o['rigid_static_kin']:
+            for rb in self.rb.values():
+                at, vt, wt, alt, ht, dht = self._rigid_kin(rb)
+                rb['vp'], rb['ap'], rb['wp'], rb['alp'], rb['hp'], rb['dhp'] = vt, at, wt, alt, ht, dht
+
+    def residual(self, x):
+        r = super().residual(x)
+        return r + self._inertia(x) if getattr(self, 'dyn', None) else r
+
+    def _rigid_mass(self):
+        """mass terms of the free rigid-body dofs in the reduced tangent: alpha_m m / (beta dt^2) for the translations and
+        alpha_m J_t / (beta dt^2) for the rotations (the leading, symmetric part of FERigidSolver::RigidMassMatrix; the
+        gyroscopic terms are left to the quasi-Newton updates)."""
+        am, beta, gamma = self.dyn; cm = am / (beta * self.dt_inc ** 2); R_, C_, V_ = [], [], []
+        for k, cmap in self.rcols.items():
+            rb = self.rb[k]; Jt = rb['R'] @ rb['moi'] @ rb['R'].T
+            for a_ in cmap:
+                for b_ in cmap:
+                    if a_ < 3 and b_ == a_: v = cm * rb['mass']
+                    elif a_ >= 3 and b_ >= 3: v = cm * float(Jt[a_ - 3, b_ - 3])
+                    else: continue
+                    R_.append(cmap[a_]); C_.append(cmap[b_]); V_.append(v)
+        if not R_: return None
+        return csp.coo_matrix((cp.asarray(V_, dtype=np.float64), (cp.asarray(R_), cp.asarray(C_))), shape=(self.nd, self.nd)).tocsr()
 
     # -------------------------------------------------------------- one load increment
     def relax(self, label=''):
         o = self.o; t0 = _time.time()
-        self._update_fixed_val()
+        self._inc_begin()
+        self._update_fixed_val(); self._update_friction()
         x = torch.where(self.fixed, self.fixed_val, self.x)
         self._prescribe_rigid(); self._apply_rigid(x)
         for p in self.passes:
             if p.kind != 'tied': p.search(x)
-            if p.kind == 'sliding' and p.mu > 0: p.set_anchor(x)
+            if p.kind == 'sliding' and p.fric: p.set_anchor(x)
         self._dofmap(x)
         g, r = self._gres(x)
         tol = self._tols()
-        nfac = 0; tot = 0; naug = 0; key = (self.nd, getattr(self, '_step_id', 0))
+        nfac = 0; tot = 0; naug = 0; key = (self.nd, getattr(self, '_step_id', 0)); nonsym = self._nonsym()
         while True:                                                       # augmented Lagrangian passes (FEBio laugon)
             conv = False; it = 0; U = torch.zeros(self.nd, dtype=DT, device=self.dev); why = 'max_newton'
             while it < o['max_newton']:
                 it += 1; tot += 1
+                if o.get('probe'): o['probe'](self, x, g, it)              # verification hook (verify/v05_taylor.py)
                 # quasi-Newton (BFGS, as FEBio): the factorisation is kept over iterations and increments; a new one is made
                 # when there is none for this dof layout, after max_ups updates, or when the last step contracted poorly
-                if self._fkey != key or self._need_fac or len(self._qn) >= o['max_ups'] or not o['quasi']:
+                if self._fkey != key or self._need_fac or len(self._qn) >= o['max_ups'] or not o['quasi'] or nonsym:   # non-symmetric tangent: full Newton
                     self._factor(x); nfac += 1; self._qn = []; self._fkey = key; self._need_fac = False; fresh = True
                 else: fresh = False
                 du = self._qn_solve(g, fresh)
@@ -395,7 +546,7 @@ class NewtonSolver(S.Solver):
                                                                                             # cannot jump through the facets
                 saved0 = {k: (rb['c'].clone(), rb['R'].clone()) for k, rb in self.rb.items()}
                 r0 = float(du @ g)
-                a, xn, gnew, r = self._line_search_energy(x, du, g)
+                a, xn, gnew, r = (self._line_search_none if o['line_search'] == 'none' else self._line_search_energy)(x, du, g)
                 gn1 = float(gnew.norm())
                 if not (gn1 < 1e6 * max(gn, 1e-12)) or (not fresh and (r0 <= 0 or gn1 > o['qn_grow'] * gn)):
                     if fresh: self._update_back(xn); why = 'diverged'; break   # blow-up (or NaN) with a fresh tangent: the increment fails
@@ -487,15 +638,21 @@ class NewtonSolver(S.Solver):
             self._restore_rb(saved); s = s_new
         return s, xn, g1, r
 
+    def _line_search_none(self, x, du, g):
+        """full step, option line_search='none' (diagnosis only: the production deck diverges without a line search)."""
+        xn, saved = self._update(x, du, 1.0); g1, r = self._gres(xn)
+        return 1.0, xn, g1, r
+
     # -------------------------------------------------------------- driver with automatic increment cutting
     def _snap(self):
-        rb = {k: {n: v[n].clone() for n in ('c', 'R', 'F', 'M')} for k, v in self.rb.items()}
+        rb = {k: {n: v[n].clone() for n in ('c', 'R', 'F', 'M', 'vp', 'ap', 'wp', 'alp', 'hp', 'dhp') if n in v} for k, v in self.rb.items()}
         ps = [{n: (getattr(p, n).clone() if torch.is_tensor(getattr(p, n)) else getattr(p, n))
                for n in ('anchor_tri', 'anchor_L', 'anchor_ok', 'stick', 'cand', 'tie_off', 'tied_done', 'force_n', 'force_t', 'gap', 'lam')} for p in self.passes]
-        return self.x.clone(), self.t, rb, ps
+        return self.x.clone(), self.t, rb, ps, (self.vp.clone(), self.ap.clone())
 
     def _restore(self, S):
-        x, t, rb, ps = S; self.x = x.clone(); self.t = t
+        x, t, rb, ps = S[:4]; self.x = x.clone(); self.t = t
+        if len(S) > 4: self.vp, self.ap = S[4][0].clone(), S[4][1].clone()
         for k, v in rb.items(): self.rb[k].update({n: w.clone() for n, w in v.items()})
         for p, d in zip(self.passes, ps):
             for n, v in d.items(): setattr(p, n, v.clone() if torch.is_tensor(v) else v)
@@ -510,16 +667,25 @@ class NewtonSolver(S.Solver):
             ctl = st['control']; n = ctl['time_steps']; h = ctl['step_size']
             inc = self.o['increments_per_step'] or n
             t_end = t + n * h; dt0 = (t_end - t) / inc
+            mid = resume is not None and t - 1e-12 < resume[1] < t_end - 1e-12
+            if mid:                                                       # state first: the step's references (relative rigid
+                self._restore(resume)                                     # prescriptions, ramped forces) are taken at its start
+                if resume[1] > t + 1e-12 and any(b.get('relative') or b.get('ramp') for b in st['bcs']):
+                    raise NotImplementedError('resume inside a step with relative or ramped rigid boundary conditions')
             self._step_setup(st, t, t_end); self.ctl = ctl; self._step_id = si; self._spd_off = False
+            self.dyn = self._dyn_params(ctl)
+            self._set_delta()
+            if self.dyn is None and (float(self.vp.abs().max()) > 0 or float(self.ap.abs().max()) > 0):
+                raise NotImplementedError('a static step after a dynamic step (FEBio keeps extrapolating the velocities)')
             grid = [t + dt0 * k for k in range(1, inc + 1)]; gi = 0; dt = dt0; tc = t
             if resume is not None and resume[1] > t - 1e-12:
                 if resume[1] >= t_end - 1e-12: t = t_end; continue
-                self._restore(resume); tc = resume[1]; gi = sum(g_ <= tc + 1e-12 for g_ in grid)
+                tc = resume[1]; gi = sum(g_ <= tc + 1e-12 for g_ in grid); resume = None
             while gi < len(grid):
                 S = self._snap(); cuts = 0
                 while True:
                     tn = min(tc + dt, grid[gi])
-                    self.t = tn
+                    self.t = tn; self.dt_inc = tn - tc
                     for p in self.passes:
                         if p.kind == 'tied' and not p.tied_done and self.t >= p.init_time - 1e-12:
                             p.tie(self.x); p.tied_done = True
@@ -533,6 +699,7 @@ class NewtonSolver(S.Solver):
                             raise RuntimeError(f'Newton not converged at t={tn:.5f} after {cuts - 1} cuts: {info}')
                         break
                 info['dt'] = tn - tc; info['cuts'] = cuts
+                self._kin_commit()
                 tc = tn
                 if abs(tc - grid[gi]) < 1e-12: gi += 1
                 if info['iters'] <= 6 and cuts == 0: dt = min(dt * 1.5, dt0)
@@ -545,6 +712,17 @@ class NewtonSolver(S.Solver):
                 if t_stop is not None and self.t >= t_stop - 1e-12: return hist
             t = t_end
         return hist
+
+    def _set_delta(self):
+        """contact rounding width of the current step. A static step uses the wide value: the rounding is the regularisation
+        that lets a weakly held body (the cage on three pin nodes) find its seat between two surfaces; with a width of
+        1e-4 mm or less Newton does not converge at the first touch of the production deck (the whole cage moves by the
+        limiter length in every iteration; FEBio passes there with line steps near zero and its displacement / energy
+        norms only). A dynamic step has inertia as regularisation and uses the narrow value: the law is then FEBio's plain
+        penalty for every node that carries load (working penetration 3e-5 mm in the production deck; with the wide
+        value every such node stays inside the rounding and an increment needs 30 - 45 iterations against 4 - 10)."""
+        d = self.o['contact_delta_dynamic']
+        contact.DELTA = float(d) if (self.dyn is not None and d is not None) else self._delta_static
 
     def _tols(self):
         """FEBio convergence tolerances: opts override, else the step's Control block, else FEBio defaults."""

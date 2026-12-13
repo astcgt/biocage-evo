@@ -5,10 +5,19 @@ pressed down (t 0-0.5) and then dragged along x (t 0.5-1) by prescribed displace
 tangential / normal reaction on the top face must equal mu (Coulomb). Also checks the stick phase (no slip below mu N)
 and compares with FEBio sliding-elastic (same penalty, auto_penalty).
 Pass: |Fx / Fz - mu| < 2 % of mu once sliding (GPU); FEBio shown for reference.
+
+Low-load rows (2026-12-13): press 5e-4 mm, so that a contact node carries a few hundredths of a newton as in the cage
+decks. Here the width of the contact rounding (contact.DELTA) decides the normal force. Pass = the Coulomb ratio holds
+and the normal-force difference from FEBio is the same as at the standard load (within 0.5 percentage points): the
+rounding adds no load-dependent error. The row with the narrow width (1e-5 mm, the value of the dynamic steps) must
+pass; the row with 0.005 mm (the value of the static steps) is the control and must fail: at this load the rounded law
+is not FEBio's plain penalty. (First formulation, "within 2 % of FEBio", failed for the narrow row with 3.06 %: the
+standard-load row has the same 3.06 % offset, an open difference between the two contact discretisations that does
+not depend on the width. Result of the control at the time of writing: 209 %.)
 """
 import os, sys, json, subprocess, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import feb, model as mdl, solver as slv
+import feb, model as mdl, solver as slv, contact
 from gate1_patch import FEBIO, P, MKL, read_log
 from gate1b_equilibrium import bar
 
@@ -51,9 +60,10 @@ def write(path, mu, drag=0.3, press=0.02):
     return top
 
 
-def run(mu):
-    d = os.path.join(OUT, f'mu{mu}'); os.makedirs(d, exist_ok=True); fp = os.path.join(d, 'case.feb')
-    top = write(fp, mu)
+def run(mu, press=0.02, delta=None, tag=''):
+    d = os.path.join(OUT, f'mu{mu}{tag}'); os.makedirs(d, exist_ok=True); fp = os.path.join(d, 'case.feb')
+    top = write(fp, mu, press=press); d0 = contact.DELTA
+    if delta is not None: contact.DELTA = delta
     subprocess.run([FEBIO, '-i', 'case.feb', '-silent'], cwd=d, capture_output=True,
                    env=dict(os.environ, LD_LIBRARY_PATH=MKL, OMP_NUM_THREADS='1'))
     ok = 'N O R M A L   T E R M I N A T I O N' in open(os.path.join(d, 'case.log')).read()
@@ -69,19 +79,29 @@ def run(mu):
                          febio_ratio=float(abs(rf.sum(0)[0]) / max(abs(rf.sum(0)[2]), 1e-12)) if rf is not None else None,
                          stick_frac=float(np.mean([p.stick.float().mean().item() for p in sol.passes])),
                          iters=row['iters'], converged=row['converged']))
-    s.run(on_increment=cb)
+    s.run(on_increment=cb); width = contact.DELTA; contact.DELTA = d0
     slide = [r for r in rows if r['t'] >= 0.85]
     err = max(abs(r['gpu_ratio'] - mu) / mu for r in slide)
-    return dict(mu=mu, febio_normal=ok, sliding_ratio_rel_err=err, passed=bool(err < 0.02 and all(r['converged'] for r in rows)), rows=rows)
+    fz = [abs(r['gpu_F'][2] - r['febio_F'][2]) / abs(r['febio_F'][2]) for r in slide if r['febio_F'] is not None]
+    fz_err = max(fz) if fz else None
+    passed = bool(err < 0.02 and all(r['converged'] for r in rows))
+    return dict(mu=mu, tag=tag, press=press, width=width, febio_normal=ok, sliding_ratio_rel_err=err, normal_force_rel_err=fz_err, passed=passed, rows=rows)
 
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    cases = [run(0.2), run(0.5)]
-    rep = dict(gate='1c friction: sliding block vs Coulomb and FEBio', all_passed=all(c['passed'] for c in cases), cases=cases)
+    cases = [run(0.2), run(0.5), run(0.2, press=5e-4, delta=1e-5, tag='_lowload_narrow')]
+    control = run(0.2, press=5e-4, delta=0.005, tag='_lowload_wide_control')
+    for c in (cases[2], control):                                         # low-load rows: the normal force too
+        c['normal_force_excess'] = abs(c['normal_force_rel_err'] - cases[0]['normal_force_rel_err'])
+        c['passed'] = bool(c['passed'] and c['normal_force_excess'] < 0.005)
+    rep = dict(gate='1c friction: sliding block vs Coulomb and FEBio', all_passed=bool(all(c['passed'] for c in cases) and not control['passed']),
+               cases=cases, control=control)
     json.dump(rep, open(os.path.join(OUT, 'gate1c_report.json'), 'w'), indent=1)
-    for c in cases:
-        print(f"mu {c['mu']}: sliding Fx/Fz rel err {c['sliding_ratio_rel_err']:.3e} FEBio normal {c['febio_normal']} {'PASS' if c['passed'] else 'FAIL'}")
+    for c in cases + [control]:
+        fz = c['normal_force_rel_err']
+        print(f"mu {c['mu']}{c['tag']} (width {c['width']:g}): sliding Fx/Fz rel err {c['sliding_ratio_rel_err']:.3e} normal force vs FEBio {'-' if fz is None else format(fz, '.3e')} "
+              f"FEBio normal {c['febio_normal']} {'PASS' if c['passed'] else 'FAIL'}{' (control: must fail)' if c is control else ''}")
         for r in c['rows'][::4] + [c['rows'][-1]]:
             print(f"   t {r['t']:.3f} GPU Fx/Fz {r['gpu_ratio']:.4f} Fz {r['gpu_F'][2]:9.3f} stick {r['stick_frac']:.2f} | FEBio {r['febio_ratio'] if r['febio_ratio'] is None else round(r['febio_ratio'], 4)} Fz {None if r['febio_F'] is None else round(r['febio_F'][2], 3)}  it {r['iters']}")
     print('ALL PASSED' if rep['all_passed'] else 'SOME FAILED')

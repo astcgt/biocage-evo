@@ -77,6 +77,7 @@ def build(m, dev='cuda', sample_lc=LC_SAMPLES):
     elem_nodes_deform = np.zeros(N, bool)
     rigid_nodes = {k: set() for k in rigid_mats}
     vol_rigid = {k: [0.0, np.zeros(3)] for k in rigid_mats}
+    inert = {k: [0.0, np.zeros((3, 3))] for k in rigid_mats}        # mass, moment of inertia about the origin (FERigidSolidDomain)
     blocks_mech = []                                    # (conn, small-strain D, volume) per deformable block: contact auto penalty
     for b in m['blocks']:
         mid = b['mat']; mt = mats[mid]; conn = b['conn']
@@ -84,6 +85,10 @@ def build(m, dev='cuda', sample_lc=LC_SAMPLES):
             rigid_nodes[mid].update(conn.ravel().tolist())
             G, w = mech.reference_gradients(X, conn, b['etype'])
             vol_rigid[mid][0] += w.sum(); vol_rigid[mid][1] += (w.sum(1)[:, None] * X[conn].mean(1)).sum(0)
+            Hs = mech.shape_values(b['etype']); rho = mt.get('density', 1.0)
+            Me = rho * np.einsum('eg,ga,gb->eab', w, Hs, Hs); Xe = X[conn]
+            inert[mid][0] += rho * w.sum()
+            inert[mid][1] += np.einsum('eab,eak,ebk->', Me, Xe, Xe) * np.eye(3) - np.einsum('eab,eai,ebj->ij', Me, Xe, Xe)
             continue
         elem_nodes_deform[conn.ravel()] = True
         G, w = mech.reference_gradients(X, conn, b['etype'])
@@ -92,10 +97,11 @@ def build(m, dev='cuda', sample_lc=LC_SAMPLES):
         blocks_mech.append((conn, D, w.sum(1)))
         np.add.at(mass, conn, rows)
         key = (b['etype'], kind)
-        gr = groups.setdefault(key, dict(etype=b['etype'], kind=kind, conn=[], G=[], w=[], prm={}, blocks=[], Emod=[]))
+        gr = groups.setdefault(key, dict(etype=b['etype'], kind=kind, conn=[], G=[], w=[], prm={}, blocks=[], Emod=[], rho=[]))
         off = sum(len(c) for c in gr['conn'])
         gr['blocks'].append((b['name'], off, len(conn), b['eid']))
         gr['conn'].append(conn); gr['G'].append(G); gr['w'].append(w); gr['Emod'].append(np.full(len(conn), Emod))
+        gr['rho'].append(np.full(len(conn), mt.get('density', 1.0)))
         for k, v in prm.items(): gr['prm'].setdefault(k, []).append(v)
     egroups = []
     for key, gr in groups.items():
@@ -105,6 +111,8 @@ def build(m, dev='cuda', sample_lc=LC_SAMPLES):
         eg.G = torch.tensor(np.concatenate(gr['G']), dtype=DT, device=dev)
         eg.w = torch.tensor(np.concatenate(gr['w']), dtype=DT, device=dev)
         eg.V0 = eg.w.sum(1)
+        eg.H = torch.tensor(mech.shape_values(gr['etype']), dtype=DT, device=dev)             # (g, n): consistent mass
+        eg.rho = torch.tensor(np.concatenate(gr['rho']), dtype=DT, device=dev)                # reference density per element
         eg.Emod = np.concatenate(gr['Emod'])
         eg.prm = {}
         for k, v in gr['prm'].items():
@@ -120,7 +128,9 @@ def build(m, dev='cuda', sample_lc=LC_SAMPLES):
         ids = np.array(sorted(rigid_nodes[k]), dtype=np.int64)
         com = mats[k].get('com')
         if com is None: com = vol_rigid[k][1] / vol_rigid[k][0]
-        rbs[k] = dict(mat=k, nodes=torch.tensor(ids, device=dev), com0=np.array(com, float), name=mats[k]['name'])
+        com = np.array(com, float); m_rb = inert[k][0]
+        moi = 0.5 * (inert[k][1] + inert[k][1].T) - m_rb * ((com @ com) * np.eye(3) - np.outer(com, com))    # FERigidBody::UpdateMOI
+        rbs[k] = dict(mat=k, nodes=torch.tensor(ids, device=dev), com0=com, name=mats[k]['name'], mass=float(m_rb), moi=moi)
     model['rigid'] = rbs
     # springs
     springs = []
