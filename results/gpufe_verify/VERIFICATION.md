@@ -96,7 +96,12 @@ follower-load step (log of the parent run) and in the window (log of the restart
 Verdict: not passed. All runs complete; every FEBio time point was taken (6, 3, 0 extra points from cut increments).
 p093: until t 3.95 the difference stays below 0.053 mm; at t 3.976 (reaction moment about 2700 N mm, target moment
 1500 N mm) gpufe computes a sudden spring-back of the cage (slip 0.034 mm backwards in one increment, contact normal
-force 207 -> 172 N) that FEBio does not show. Cause not quantified. p110: the difference grows slowly through the window.
+force 207 -> 172 N) that FEBio does not show. Cause not quantified. Read from the stored rows afterwards: FEBio's last
+three states (t 3.980, 3.994, 4.0; increments 0.009, 0.014, 0.006) carry a reaction force of -75, -72 and -94 N against
+the -100 N follower load (the production read-out program reports the largest force residual of this window as 34 N; it
+is 0.4 to 4.8 N in the other windows), so FEBio is in a dynamic transient there too and crosses it in three increments;
+gpufe did not converge on the first of them and cut it. The material law is not the cause (V3 on this state: 4e-12).
+p110: the difference grows slowly through the window.
 Exploratory read-out, chosen after the results were known (`v2/v21_target_moment_explore.json`): at the state where the
 reaction moment reaches the target moment (the state the production verdict program evaluates) the slip difference is
 0.022 mm of 0.886 mm for p093 and 0.010 mm of 0.158 mm for p110. Not a verdict; a design input for the next registration.
