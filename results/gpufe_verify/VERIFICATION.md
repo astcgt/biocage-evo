@@ -2,8 +2,9 @@
 
 Status of 2026-12-13 (18:27, after the independent audit `human_study/qa/audits/QA_AUDIT_2026-12-13_gpufe.md` of the platform repository). Plan: `docs/GPUFE_VERIFICATION_PLAN.md` (23 items, V1-V23; "done" = section 8 of the plan).
 
-**Not complete. Of the 23 numbered items 3 passed in full (V22, V3, V4) and one sub-item passed (V5b; V5 itself is a
-development result): 4 of the 25 rows of the plan table. The registered comparison with FEBio on friction decks (V21a, a part of V21)
+**Not complete. Of the 23 numbered items 3 passed in full (V3, V4, V22) and 1 sub-item passed (V5b); V5 itself is a
+development result. This is 4 of the 25 rows of the plan table (count sentence and item status: `status.json`, checked by
+`gpufe/verify/status.py --check`). The registered comparison with FEBio on friction decks (V21a, a part of V21)
 failed twice: with gpufe's own increments (V21A) and with FEBio's time points (V21D).**
 **Restriction R04 stays: gpufe results are not used to rank a design or to give a verdict.**
 

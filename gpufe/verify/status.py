@@ -1,0 +1,40 @@
+"""Status of the gpufe verification items from ONE file (results/gpufe_verify/status.json) and a consistency check of the
+records against it. Prints the count sentence that every record must use (English and Chinese).
+--check: (1) every PASSED item and every registered run has a conclusion audit that exists and whose verdict line equals
+the registered verdict, (2) the status cell of each item's row in results/gpufe_verify/VERIFICATION.md starts with the
+status word of the file, (3) VERIFICATION.md contains the count sentence. Exit code 1 when a check fails.
+usage: python gpufe/verify/status.py [--check]"""
+import os, re, sys, json
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); V = os.path.join(ROOT, 'results/gpufe_verify')
+S = json.load(open(os.path.join(V, 'status.json'))); it = S['items']; sub = S['sub_items']
+key = lambda k: int(re.sub(r'\D', '', k))
+passed = sorted((k for k, v in it.items() if v['status'] == 'PASSED'), key=key); subp = sorted(k for k, v in sub.items() if v['status'] == 'PASSED')
+failed = sorted((k for k, v in it.items() if v['status'].startswith('FAILED')), key=key)
+en = (f"Of the {len(it)} numbered items {len(passed)} passed in full ({', '.join(passed)})" + (f" and {len(subp)} sub-item passed ({', '.join(subp)})" if subp else ''))
+zh = f"{len(it)} 個編號裡 {len(passed)} 個全過（{'、'.join(passed)}）" + (f"，另有子項 {'、'.join(subp)} 通過" if subp else '') + (f"；{'、'.join(failed)} 有不通過的部分" if failed else '')
+print(en); print(zh); print('not passed or open:', ', '.join(f"{k} {v['status']}" for k, v in sorted(it.items(), key=lambda kv: key(kv[0])) if v['status'] != 'PASSED'))
+if '--check' not in sys.argv: raise SystemExit(0)
+bad = []
+def verdict_of(p):
+    m = re.search(r'\*\*判定\*\*：(\S+)', open(os.path.join(ROOT, p), encoding='utf-8').read()); return m.group(1) if m else None
+for k, v in list(it.items()) + list(sub.items()):
+    if v['status'] == 'PASSED' and not (v.get('audit') and os.path.exists(os.path.join(ROOT, v['audit'])) and verdict_of(v['audit']) == '通過'): bad.append(f'{k}: PASSED without a passing conclusion audit')
+for r in S['registered']:
+    if not os.path.exists(os.path.join(ROOT, r['audit'])): bad.append(f"{r['name']}: audit file missing")
+    elif verdict_of(r['audit']) != r['verdict']: bad.append(f"{r['name']}: audit verdict {verdict_of(r['audit'])} != {r['verdict']}")
+txt = open(os.path.join(V, 'VERIFICATION.md'), encoding='utf-8').read(); rows = {}
+for line in txt.splitlines():
+    c = [x.strip() for x in line.split('|')]
+    if len(c) > 5 and re.fullmatch(r'V\d+[ab]?(-V\d+)?', c[1]): rows[c[1]] = c[4]
+WORD = dict(PASSED='PASSED', OPEN='OPEN', DEV='DEV', NOT_GPUFE='not a gpufe item', FAILED_PART='part')
+for k, v in list(it.items()) + list(sub.items()):
+    cell = rows.get(k)
+    if cell is None:
+        for rk, rv in rows.items():
+            m = re.fullmatch(r'V(\d+)-V(\d+)', rk)
+            if m and int(m.group(1)) <= key(k) <= int(m.group(2)): cell = rv
+    if cell is None and k + 'a' in rows: cell = rows[k + 'a']           # V2 is listed as V2a / V2b
+    if cell is None: bad.append(f'{k}: no row in VERIFICATION.md'); continue
+    if not cell.startswith(WORD[v['status']]): bad.append(f"{k}: status {v['status']} but the row starts with '{cell[:30]}'")
+if re.sub(r'\s+', ' ', en) not in re.sub(r'\s+', ' ', txt): bad.append('VERIFICATION.md does not contain the count sentence: ' + en)
+print('CHECK', 'FAIL' if bad else 'ok', *bad, sep='\n  ' if bad else ' '); raise SystemExit(1 if bad else 0)

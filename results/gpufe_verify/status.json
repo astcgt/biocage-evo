@@ -1,0 +1,130 @@
+{
+ "note": "Single source of the status of the gpufe verification items (plan docs/GPUFE_VERIFICATION_PLAN.md). Edit this file first, then run gpufe/verify/status.py --check; every record takes its count sentence from that script.",
+ "restriction": "R04 stays: gpufe results are not used to rank a design or to give a verdict; label GPUFE suspended",
+ "items": {
+  "V1": {
+   "status": "DEV"
+  },
+  "V2": {
+   "status": "OPEN"
+  },
+  "V3": {
+   "status": "PASSED",
+   "audit": "results/gpufe_verify/v2/GPUFE_V3_CONCLUSION_AUDIT.md"
+  },
+  "V4": {
+   "status": "PASSED",
+   "audit": "results/gpufe_verify/v2/GPUFE_STAGE1A_CONCLUSION_AUDIT.md"
+  },
+  "V5": {
+   "status": "DEV"
+  },
+  "V6": {
+   "status": "OPEN"
+  },
+  "V7": {
+   "status": "OPEN"
+  },
+  "V8": {
+   "status": "OPEN"
+  },
+  "V9": {
+   "status": "OPEN"
+  },
+  "V10": {
+   "status": "OPEN"
+  },
+  "V11": {
+   "status": "OPEN"
+  },
+  "V12": {
+   "status": "OPEN"
+  },
+  "V13": {
+   "status": "OPEN"
+  },
+  "V14": {
+   "status": "OPEN"
+  },
+  "V15": {
+   "status": "OPEN"
+  },
+  "V16": {
+   "status": "OPEN"
+  },
+  "V17": {
+   "status": "NOT_GPUFE"
+  },
+  "V18": {
+   "status": "OPEN"
+  },
+  "V19": {
+   "status": "OPEN"
+  },
+  "V20": {
+   "status": "OPEN"
+  },
+  "V21": {
+   "status": "FAILED_PART",
+   "note": "part V21a failed twice (V21A, V21D); cause test V21C void; other parts open"
+  },
+  "V22": {
+   "status": "PASSED",
+   "audit": "results/gpufe_verify/v2/GPUFE_V22_CONCLUSION_AUDIT.md"
+  },
+  "V23": {
+   "status": "OPEN"
+  }
+ },
+ "sub_items": {
+  "V5b": {
+   "sub_item_of": "V5",
+   "status": "PASSED",
+   "audit": "results/gpufe_verify/v2/GPUFE_STAGE1A_CONCLUSION_AUDIT.md"
+  }
+ },
+ "registered": [
+  {
+   "name": "V22",
+   "item": "V22",
+   "verdict": "通過",
+   "audit": "results/gpufe_verify/v2/GPUFE_V22_CONCLUSION_AUDIT.md"
+  },
+  {
+   "name": "V21A",
+   "item": "V21",
+   "verdict": "不通過",
+   "audit": "results/gpufe_verify/v2/GPUFE_V21A_CONCLUSION_AUDIT.md"
+  },
+  {
+   "name": "V21C",
+   "item": "V21",
+   "verdict": "無法判定",
+   "audit": "results/gpufe_verify/v2/GPUFE_V21C_CONCLUSION_AUDIT.md"
+  },
+  {
+   "name": "V21D",
+   "item": "V21",
+   "verdict": "不通過",
+   "audit": "results/gpufe_verify/v2/GPUFE_V21D_CONCLUSION_AUDIT.md"
+  },
+  {
+   "name": "STAGE1A",
+   "item": "V4, V5b",
+   "verdict": "通過",
+   "audit": "results/gpufe_verify/v2/GPUFE_STAGE1A_CONCLUSION_AUDIT.md"
+  },
+  {
+   "name": "V3",
+   "item": "V3",
+   "verdict": "通過",
+   "audit": "results/gpufe_verify/v2/GPUFE_V3_CONCLUSION_AUDIT.md"
+  },
+  {
+   "name": "CTL2X",
+   "item": "controls of V3, V4, V5b (no item passes by it)",
+   "verdict": "通過",
+   "audit": "results/gpufe_verify/v2/GPUFE_CTL2X_CONCLUSION_AUDIT.md"
+  }
+ ]
+}
