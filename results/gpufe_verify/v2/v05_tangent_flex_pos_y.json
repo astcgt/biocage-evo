@@ -1,0 +1,62 @@
+{
+ "prov": {
+  "time": "2026-12-13 12:43:05",
+  "git": "fe2ea88",
+  "dirty_gpufe": true,
+  "inputs": {
+   "biocage-evo/snapshot/reference/fsu_intact/flex_pos_y/fsu.feb": "c90262db58f7b7e46cefc48b43aed4c6e17241484811c05e8ae56b9ac6700ee7"
+  },
+  "opts": {
+   "amp": 0.05
+  },
+  "gpu": "0"
+ },
+ "groups": [
+  {
+   "kind": "ortho",
+   "elements": 47504,
+   "tested": 4000,
+   "nodes": 4,
+   "rel_err": 3.6331591337407923e-16,
+   "asym": 1.211053044580264e-16,
+   "closed_form": true,
+   "t_closed": 0.004171609878540039,
+   "t_ad": 0.7037711143493652
+  },
+  {
+   "kind": "neo",
+   "elements": 47596,
+   "tested": 4000,
+   "nodes": 4,
+   "rel_err": 6.231307868957715e-16,
+   "asym": 1.0385513114929518e-16,
+   "closed_form": true,
+   "t_closed": 0.0061168670654296875,
+   "t_ad": 0.0053577423095703125
+  },
+  {
+   "kind": "hmfib",
+   "elements": 1000,
+   "tested": 1000,
+   "nodes": 8,
+   "rel_err": 0.0,
+   "asym": 2.1248543068631622e-16,
+   "closed_form": false,
+   "t_closed": 0.12314558029174805,
+   "t_ad": 0.030756711959838867
+  },
+  {
+   "kind": "neo",
+   "elements": 2260,
+   "tested": 2260,
+   "nodes": 8,
+   "rel_err": 5.5304731591465895e-16,
+   "asym": 1.843491053048863e-16,
+   "closed_form": true,
+   "t_closed": 0.001390218734741211,
+   "t_ad": 0.006911277770996094
+  }
+ ],
+ "max_rel_err": 6.231307868957715e-16,
+ "PASS": true
+}

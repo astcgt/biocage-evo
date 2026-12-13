@@ -1,0 +1,62 @@
+{
+ "prov": {
+  "time": "2026-12-13 12:42:58",
+  "git": "fe2ea88",
+  "dirty_gpufe": true,
+  "inputs": {
+   "biocage_simulation_test_oct2026/human_study/al_v2/physio_fix/p062_gpu2/case.feb": "e6dfada165076bd0c41d581401d0ad5edeca20ce54afcf94e6c9c9dd4ae77cd0"
+  },
+  "opts": {
+   "amp": 0.05
+  },
+  "gpu": "0"
+ },
+ "groups": [
+  {
+   "kind": "ortho",
+   "elements": 47504,
+   "tested": 4000,
+   "nodes": 4,
+   "rel_err": 5.847316825078849e-16,
+   "asym": 1.7541950475236546e-16,
+   "closed_form": true,
+   "t_closed": 0.00433039665222168,
+   "t_ad": 0.8164141178131104
+  },
+  {
+   "kind": "neo",
+   "elements": 47596,
+   "tested": 4000,
+   "nodes": 4,
+   "rel_err": 5.107351316183545e-16,
+   "asym": 2.0429405264734179e-16,
+   "closed_form": true,
+   "t_closed": 0.006531476974487305,
+   "t_ad": 0.005746364593505859
+  },
+  {
+   "kind": "neo",
+   "elements": 960,
+   "tested": 960,
+   "nodes": 8,
+   "rel_err": 3.8580477677861136e-16,
+   "asym": 1.543219107114445e-16,
+   "closed_form": true,
+   "t_closed": 0.0011012554168701172,
+   "t_ad": 0.005079746246337891
+  },
+  {
+   "kind": "gentps",
+   "elements": 21505,
+   "tested": 4000,
+   "nodes": 8,
+   "rel_err": 5.75800289192199e-15,
+   "asym": 1.9193342973073255e-16,
+   "closed_form": true,
+   "t_closed": 0.03135800361633301,
+   "t_ad": 0.03950977325439453
+  }
+ ],
+ "max_rel_err": 5.75800289192199e-15,
+ "PASS": true
+}
