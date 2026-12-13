@@ -40,7 +40,8 @@ class NewtonSolver(S.Solver):
     def __init__(self, model, opts=None):
         o = dict(compile=False, compile_contact=True, dtol=None, etol=None, rtol=None, stop_unconverged=True, max_newton=60, refactor_every=None, ls_conv_min=0.1, max_cuts=6, reg=1e-16, res_abs=0.05, line_search='energy', max_du=0.05, ls_min=0.01, ls_iter=5, contact_band=0.05, ls_max=6,
                  matrix='spd', solve_tol=1e-8, halo=24, threads=2, profile=False,
-                 quasi=True, max_ups=15, qn_rho=0.6, qn_grow=2.0, qn_cmax=1e5, rigid_static_kin=True, friction_tangent='consistent', contact_delta=None, contact_delta_dynamic=1e-5)
+                 quasi=True, max_ups=15, qn_rho=0.6, qn_grow=2.0, qn_cmax=1e5, rigid_static_kin=True, friction_tangent='consistent', contact_delta=None, contact_delta_dynamic=1e-5, dyn_inc_factor=1,
+                 time_points=None)
         o.update(opts or {}); super().__init__(model, o)
         self._pattern = None; self._ds = None; self._dsP = None; self.tm = {}; self.tn = {}; self._mode = None; self._spd_off = False; self._solvers = {}; self._qn = []; self._fkey = None; self._need_fac = False
         self._mt = _mt_lib(); contact.COMPILE = bool(self.o['compile_contact'])
@@ -300,6 +301,7 @@ class NewtonSolver(S.Solver):
         else:
             t0 = _time.time()
             if e is not None: e['ds'].free()
+            self._free_gpu_pools()                                        # a new plan follows: give cached blocks back first
             n = Kr.shape[0]; e = dict(shape=Kr.shape, nnz=Kr.nnz, indptr=Kr.indptr.copy(), indices=Kr.indices.copy(), b=cp.zeros(n, dtype=np.float64))
             if mode == 'general': e['A'] = Kr.copy(); typ, view = _MT.GENERAL, _VT.FULL
             else:
@@ -310,10 +312,24 @@ class NewtonSolver(S.Solver):
                 typ, view = (_MT.SPD if mode == 'spd' else _MT.SYMMETRIC), _VT.UPPER
             e['ds'] = DirectSolver(e['A'], e['b'], options=DirectSolverOptions(sparse_system_type=typ, sparse_system_view=view, multithreading_lib=self._mt))
             if self._mt: e['ds'].plan_config.host_nthreads = int(self.o['threads'])
-            e['ds'].plan(); self.n_plans = getattr(self, 'n_plans', 0) + 1; self._solvers[mode] = e
+            self._retry_alloc(e['ds'].plan); self.n_plans = getattr(self, 'n_plans', 0) + 1; self._solvers[mode] = e
             self._tick('cuDSS plan', t0)
         self._ds = e['ds']; self._b = e['b']
-        t0 = _time.time(); self._ds.factorize(); self._tick('cuDSS factorize', t0)
+        t0 = _time.time(); self._retry_alloc(self._ds.factorize); self._tick('cuDSS factorize', t0)
+
+    @staticmethod
+    def _free_gpu_pools():
+        cp.get_default_memory_pool().free_all_blocks(); torch.cuda.empty_cache()
+
+    def _retry_alloc(self, f):
+        """cuDSS step with one retry after an allocation failure. The pattern of a friction deck changes several hundred
+        times in a run; the blocks cached by the cupy and torch pools then leave cuDSS without memory on a shared GPU
+        (ALLOC_FAILED at t 3.9 of the production deck, 2026-12-13, twice)."""
+        try: return f()
+        except Exception as ex:
+            if 'ALLOC_FAILED' not in repr(ex): raise
+            self._free_gpu_pools(); self.n_alloc_retries = getattr(self, 'n_alloc_retries', 0) + 1
+            return f()
 
     def _qn_solve(self, g, fresh):
         """du = (BFGS-updated inverse tangent) g: K_k^-1 = A_k^T ... A_1^T K_0^-1 A_1 ... A_k, A_i = I + v_i w_i^T."""
@@ -666,6 +682,7 @@ class NewtonSolver(S.Solver):
         for si, st in enumerate(self.feb['steps']):
             ctl = st['control']; n = ctl['time_steps']; h = ctl['step_size']
             inc = self.o['increments_per_step'] or n
+            if self._dyn_params(ctl) is not None: inc = inc * int(self.o['dyn_inc_factor'])   # finer increments in dynamic steps (increment-convergence runs)
             t_end = t + n * h; dt0 = (t_end - t) / inc
             mid = resume is not None and t - 1e-12 < resume[1] < t_end - 1e-12
             if mid:                                                       # state first: the step's references (relative rigid
@@ -678,6 +695,10 @@ class NewtonSolver(S.Solver):
             if self.dyn is None and (float(self.vp.abs().max()) > 0 or float(self.ap.abs().max()) > 0):
                 raise NotImplementedError('a static step after a dynamic step (FEBio keeps extrapolating the velocities)')
             grid = [t + dt0 * k for k in range(1, inc + 1)]; gi = 0; dt = dt0; tc = t
+            tp = [float(q) for q in (self.o['time_points'] or []) if t + 1e-9 < float(q) < t_end - 1e-9]
+            if tp:                                                        # explicit must-points inside this step (e.g. the
+                grid = sorted(tp) + [t_end]; dt0 = t_end - t; dt = dt0    # time points of a reference run): one increment
+                                                                          # per interval, cut and regrown as usual
             if resume is not None and resume[1] > t - 1e-12:
                 if resume[1] >= t_end - 1e-12: t = t_end; continue
                 tc = resume[1]; gi = sum(g_ <= tc + 1e-12 for g_ in grid); resume = None
@@ -703,6 +724,7 @@ class NewtonSolver(S.Solver):
                 tc = tn
                 if abs(tc - grid[gi]) < 1e-12: gi += 1
                 if info['iters'] <= 6 and cuts == 0: dt = min(dt * 1.5, dt0)
+                if tp and cuts == 0: dt = dt0                             # explicit points: go straight to the next one
                 row = self.record(); row.update(info, step=st['name']); hist.append(row)
                 if self.o['verbose']:
                     print(f"[{st['name']}] t={self.t:.4f} dt {info['dt']:.3g} iters {info['iters']} {info['seconds']:.1f}s "
