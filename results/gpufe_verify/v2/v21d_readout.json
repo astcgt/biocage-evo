@@ -1,0 +1,127 @@
+{
+ "prov": {
+  "time": "2026-12-13 17:40:10",
+  "git": "777d853",
+  "dirty_gpufe": true,
+  "inputs": {},
+  "opts": {
+   "args": [
+    "v21d_readout",
+    "v21d_p093_flex",
+    "v21d_p105_ext",
+    "v21d_p110_flex"
+   ]
+  },
+  "gpu": ""
+ },
+ "limits": {
+  "rel": 0.05,
+  "floor_mm": 0.02,
+  "r2": 0.05
+ },
+ "windows": [
+  {
+   "tag": "v21d_p093_flex",
+   "case": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/pilot_mu03rN/p093/w_flexion/case.feb",
+   "stop": "finished",
+   "t_end": 4.0,
+   "complete": true,
+   "git": "777d853",
+   "wall_s": 1008.4284994602203,
+   "counts": {
+    "increments": 409,
+    "iterations": 2027,
+    "factorizations": 1823,
+    "cuts": 9,
+    "plans": 284,
+    "patterns": 280,
+    "fallbacks": 1,
+    "rejected_steps": 4,
+    "alloc_retries": 0,
+    "ndof": 143568
+   },
+   "febio_points": 189,
+   "extra_points": 6,
+   "missed_febio_points": 0,
+   "febio_slip_end_mm": 1.222730878184671,
+   "r1_end_mm": 0.1282830902493281,
+   "r1_max_mm": 0.1282830902493281,
+   "L_mm": 0.06113654390923356,
+   "percent_meaningful": true,
+   "r1_ok": false,
+   "r2_x": 0.08734871630957397,
+   "r2_z": 0.1823266800321231,
+   "r2_ok": false,
+   "n_febio_times": 112
+  },
+  {
+   "tag": "v21d_p105_ext",
+   "case": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/pilot_mu03rN/p105/w_extension/case.feb",
+   "stop": "finished",
+   "t_end": 4.0,
+   "complete": true,
+   "git": "777d853",
+   "wall_s": 378.71772289276123,
+   "counts": {
+    "increments": 284,
+    "iterations": 710,
+    "factorizations": 518,
+    "cuts": 3,
+    "plans": 160,
+    "patterns": 156,
+    "fallbacks": 1,
+    "rejected_steps": 10,
+    "alloc_retries": 0,
+    "ndof": 143568
+   },
+   "febio_points": 69,
+   "extra_points": 3,
+   "missed_febio_points": 0,
+   "febio_slip_end_mm": 0.828909009060437,
+   "r1_end_mm": 0.005000936924518554,
+   "r1_max_mm": 0.007925050823590053,
+   "L_mm": 0.04144545045302185,
+   "percent_meaningful": true,
+   "r1_ok": true,
+   "r2_x": 0.0390263594739169,
+   "r2_z": 0.001823203802385818,
+   "r2_ok": true,
+   "n_febio_times": 26
+  },
+  {
+   "tag": "v21d_p110_flex",
+   "case": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/pilot_mu03rN/p110/w_flexion/case.feb",
+   "stop": "finished",
+   "t_end": 4.0,
+   "complete": true,
+   "git": "777d853",
+   "wall_s": 2045.5559945106506,
+   "counts": {
+    "increments": 660,
+    "iterations": 5438,
+    "factorizations": 5216,
+    "cuts": 4,
+    "plans": 272,
+    "patterns": 268,
+    "fallbacks": 1,
+    "rejected_steps": 7,
+    "alloc_retries": 0,
+    "ndof": 153657
+   },
+   "febio_points": 415,
+   "extra_points": 0,
+   "missed_febio_points": 0,
+   "febio_slip_end_mm": 0.40828904020287016,
+   "r1_end_mm": 0.023493589694762014,
+   "r1_max_mm": 0.023493589694762014,
+   "L_mm": 0.02041445201014351,
+   "percent_meaningful": true,
+   "r1_ok": false,
+   "r2_x": 0.07625120372439875,
+   "r2_z": 0.015351694770550487,
+   "r2_ok": false,
+   "n_febio_times": 377
+  }
+ ],
+ "verdict": "not passed"
+}
