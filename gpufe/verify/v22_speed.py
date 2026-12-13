@@ -3,9 +3,11 @@ profile, and the agreement of the C3 rigid-body history with FEBio's C3pot.txt (
 rotation vector = axis x angle, FEBio's thx / thy / thz, at FEBio's output times; difference / largest absolute value of that component over the run).
 No FEBio run. Writes results/gpufe_verify/v2/v22_speed_<tag>.json at every increment, so a stopped run still reports.
 usage: CUDA_VISIBLE_DEVICES=n python v22_speed.py <case.feb> <budget_s> [tag] [increments_per_step]"""
+# preflight-env: /opt/tljh/user/bin/python3
 import os, sys, time, json, numpy as np
 from prov import AL, provenance, save
 import torch, feb, model as mdl, newton
+if __name__ != '__main__': raise SystemExit(0)                        # imported (load check): no run
 path, budget = sys.argv[1], float(sys.argv[2]); tag = sys.argv[3] if len(sys.argv) > 3 else 'p062_tied'; inc = int(sys.argv[4]) if len(sys.argv) > 4 else None
 OPT = dict(verbose=False, log_every=0); OPT.update(dict(increments_per_step=inc) if inc else {})
 T = dict(factor=0.0, solve=0.0, gres=0.0, line_search=0.0, assemble=0.0); N = dict(factor=0, solve=0, gres=0, line_search=0, assemble=0)

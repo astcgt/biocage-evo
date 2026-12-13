@@ -11,10 +11,13 @@ linearly in time), and at the last time:
   methods/e04_dislocation.py), per component and as a vector.
 Runner options (not solver options): snap=[t1,t2,...] saves the solver state at these times to the run directory;
 resume="file" starts from such a state (the earlier increments are skipped; the wall time is then not a full-run time).
+Registered use: results/gpufe_verify/v2/GPUFE_V21A_PREREGISTRATION.md (hold-out windows, tags v21a_*).
 usage: CUDA_VISIBLE_DEVICES=n python v20_window.py <case.feb> <budget_s> <tag> [key=value solver options ...]"""
+# preflight-env: /opt/tljh/user/bin/python3
 import os, sys, time, json, numpy as np
 from prov import AL, provenance, save, OUT
 import torch, feb, model as mdl, newton
+if __name__ != '__main__': raise SystemExit(0)                        # imported (load check): no run
 path, budget, tag = sys.argv[1], float(sys.argv[2]), sys.argv[3]
 OPT = dict(verbose=False, log_every=0)
 for a in sys.argv[4:]:
