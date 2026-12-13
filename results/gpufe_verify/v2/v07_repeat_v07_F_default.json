@@ -1,0 +1,63 @@
+{
+ "prov": {
+  "time": "2026-12-14 05:54:34",
+  "git": "97df18c",
+  "dirty_gpufe": true,
+  "inputs": {},
+  "opts": {},
+  "gpu": "0"
+ },
+ "tol": 1e-06,
+ "runs": [
+  "v19c_F1_plot",
+  "v19c_F1_noplot"
+ ],
+ "case": "biocage_simulation_test_oct2026/human_study/al_v2/pilot_mu03rN/p038/w_extension/case.feb",
+ "options": {
+  "verbose": false,
+  "log_every": 0
+ },
+ "pairs": {
+  "v19c_F1_plot | v19c_F1_noplot": {
+   "finished": [
+    "finished",
+    "finished"
+   ],
+   "same_input": true,
+   "same_options": true,
+   "gpu": [
+    "0",
+    "0"
+   ],
+   "increments": [
+    240,
+    240
+   ],
+   "iterations": [
+    2165,
+    2116
+   ],
+   "same_times": true,
+   "same_iterations": false,
+   "n_compared": 720,
+   "max_abs_diff": 0.0029897516212601394,
+   "at_t": 3.0999999999999996,
+   "at_key": "c3",
+   "bit_identical": false,
+   "reaction_max_abs_diff": 3.2688084065073273,
+   "pass": false
+  }
+ },
+ "controls": {
+  "twice_tol": {
+   "max_abs_diff": 0.0029897516212601394,
+   "caught": null
+  },
+  "half_tol": {
+   "max_abs_diff": 0.0029897516212601394,
+   "not_caught": true
+  }
+ },
+ "controls_ok": true,
+ "pass": false
+}

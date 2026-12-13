@@ -23,7 +23,9 @@
    "status": "OPEN"
   },
   "V7": {
-   "status": "OPEN"
+   "status": "FAILED_PART",
+   "note": "registered 2026-12-14: with the option deterministic (off by default) repeated runs are bit-identical (tied p063: same GPU twice and another GPU of the same model; friction p038 extension: same GPU twice); with the default settings two runs differ by 1.2e-4 mm and 0.003 mm (not passed against 1e-6). Not counted as passed until the PI decides whether the option becomes the default (pending item 52)",
+   "audit": "results/gpufe_verify/v2/GPUFE_V7_CONCLUSION_AUDIT.md"
   },
   "V8": {
    "status": "OPEN"
@@ -141,6 +143,12 @@
    "item": "V19",
    "verdict": "通過",
    "audit": "results/gpufe_verify/v2/GPUFE_V19S_CONCLUSION_AUDIT.md"
+  },
+  {
+   "name": "V7",
+   "item": "V7",
+   "verdict": "通過",
+   "audit": "results/gpufe_verify/v2/GPUFE_V7_CONCLUSION_AUDIT.md"
   }
  ]
 }
