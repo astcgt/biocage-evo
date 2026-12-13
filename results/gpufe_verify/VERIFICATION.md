@@ -100,8 +100,17 @@ force 207 -> 172 N) that FEBio does not show. Cause not quantified. p110: the di
 Exploratory read-out, chosen after the results were known (`v2/v21_target_moment_explore.json`): at the state where the
 reaction moment reaches the target moment (the state the production verdict program evaluates) the slip difference is
 0.022 mm of 0.886 mm for p093 and 0.010 mm of 0.158 mm for p110. Not a verdict; a design input for the next registration.
-Read together with V21A: extension windows agree when the time points are the same (p105, tuning deck p014); flexion
-windows do not (p038, p093, p110). All tuning was done on an extension window. Six hold-out windows are used up.
+Counts over both attempts (no rule is claimed from them):
+
+| Time points of gpufe in the dynamic steps | Extension windows | Flexion windows |
+|---|---|---|
+| its own (deck increments): V21A and the tuning deck | 3 windows: 2 within L (p026, tuning p014), 1 above (p038, by 0.0016 mm) | 1 window: above L (p038) |
+| FEBio's (needs a finished FEBio run of the same deck): V21D and the tuning deck | 2 windows: 2 within L (p105, tuning p014) | 2 windows: 2 above L (p093; p110 by 0.003 mm) |
+
+Direction and load are confounded: no extension window reaches the target moment of 1500 N mm (p105 peaks at 592 N mm),
+the flexion windows peak at 3080 to 4840 N mm. All tuning was done on an extension window. With its own increments the
+state at the target moment of p038 flexion differs by 0.065 mm of 0.378 mm. Running on FEBio's time points is a diagnosis
+only: it cannot be the condition of use, because it needs the FEBio run it would replace. Six hold-out windows are used up.
 
 ## Findings of 2026-12-13 that change how the results must be read
 
@@ -122,8 +131,11 @@ windows do not (p038, p093, p110). All tuning was done on an extension window. S
 5. The release of C3 at t 3.0 is a step change. The bounce that follows, and the slip of the cage before the window, are
    not converged in time (table above): the bounce height grows by a factor 2.4 from an increment of 0.05 to 0.0025. This
    is a property of the deck protocol and the time integration; it concerns the FEBio production runs as well (PI pending
-   item 49). Related earlier record: plan section 5 (FEBio translation at t 3.5 grows with the number of increments).
-6. Two solvers agree on a friction window only when they take the same time points, and then only in extension.
+   item 49). An increment dependence of the translation at t 3.5 was measured before in FEBio (plan section 5: p139, p062)
+   and attributed there to the re-anchoring of the stick point; the mechanism may differ, because gpufe shows the bounce
+   with the stick point kept. No FEBio run at a second increment size was made today.
+6. On two different sets of time points the two solvers differ before the window by 0.02 to 0.05 mm (three designs). The
+   comparison on FEBio's time points removes most of that on the tuning deck but did not make the flexion windows agree.
 7. The FEBio production chain mixes two stick rules: parent runs without stick memory, windows with it.
 
 ## Gates (formula level, against FEBio 4 on the same input)
