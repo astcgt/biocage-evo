@@ -18,6 +18,7 @@ v3  <registered tag> <tag>                 threshold 1e-6. Defect: every modulus
     G31, G, k) times 1 + c x 1e-6 in the one-element model of the registered run (results/gpufe_verify/v2/runs/
     v03_<registered tag>/mat*/case.feb); the stress of these materials is linear in the set of moduli, so the stress
     error is c x 1e-6 of the stress. Reference: the FEBio stress file stored by the registered run (FEBio is not run).
+Registered use: results/gpufe_verify/v2/GPUFE_CTL2X_PREREGISTRATION.md (run at commit 870170f; this line was added afterwards).
 usage: CUDA_VISIBLE_DEVICES=n python v_ctl2x.py v4|v5b|v3 ..."""
 # preflight-env: /opt/tljh/user/bin/python3
 import os, sys, json, glob, numpy as np, torch, xml.etree.ElementTree as ET
