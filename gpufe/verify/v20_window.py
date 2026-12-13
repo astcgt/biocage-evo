@@ -13,6 +13,14 @@ Runner options (not solver options): snap=[t1,t2,...] saves the solver state at 
 resume="file" starts from such a state (the earlier increments are skipped; the wall time is then not a full-run time);
 plot=1 writes the plot file case.xplt of the run (gpufe/xplt_write.py: nodal displacement, element stress and Lagrange
 strain at every increment) to the run directory, the input of the verdict programs (V19).
+plot=2 makes the same plot states but writes them to the null device, and checks at every increment that the call leaves
+the solver unchanged: the fingerprint of the whole solver state (verify/statefp.py) before the call against the one
+after it. At the first increment one plot state is made and dropped before the first check: this first call adds the stress kernels to the kernel
+table of the solver ('s._cfun', keys (kernel name, with stress)); the report lists the leaves that this changes
+('first_call_diff'). Controls at the first increment and at the end of the run: the change that the plot call makes for a moment
+(one-point weights of a multi-point element group) left in place, one value moved by the smallest float step in the
+positions / a contact pass / a rigid body / an element group, and one random number drawn; each must change the
+fingerprint, and the fingerprint must be the old one again after the change is undone (report key 'plot_state').
 Registered use: results/gpufe_verify/v2/GPUFE_V21A_PREREGISTRATION.md (hold-out windows, tags v21a_*).
 usage: CUDA_VISIBLE_DEVICES=n python v20_window.py <case.feb> <budget_s> <tag> [key=value solver options ...]"""
 # preflight-env: /opt/tljh/user/bin/python3
@@ -27,7 +35,8 @@ for a in sys.argv[4:]:
 SNAP = OPT.pop('snap', []); RESUME = OPT.pop('resume', None); PLOT = OPT.pop('plot', 0)
 t_all = time.time(); m = feb.read(path); s = newton.NewtonSolver(mdl.build(m), OPT); setup = time.time() - t_all
 RUN = os.path.join(OUT, 'runs', tag); os.makedirs(RUN, exist_ok=True)
-if PLOT: import xplt_write; plot = xplt_write.Plot(os.path.join(RUN, 'case.xplt'), s)
+if PLOT: import xplt_write; plot = xplt_write.Plot(os.devnull if PLOT == 2 else os.path.join(RUN, 'case.xplt'), s)
+if PLOT == 2: import statefp
 logs = [l for l in m['logs'] if l['file'] and ((l['kind'] == 'node_data' and l['data'] == 'ux;uy;uz') or l['kind'] == 'rigid_body_data')]
 fh = {l['file']: open(os.path.join(RUN, l['file']), 'w') for l in logs}
 ids = {l['file']: torch.tensor(l['ids'], device=s.dev) - 1 for l in logs if l['kind'] == 'node_data'}
@@ -41,6 +50,58 @@ def body(sl, k):
 
 
 class Stop(Exception): pass
+
+
+def state_controls(sl, base):
+    """each change must be seen by the fingerprint, and the fingerprint must be the old one after the change is undone"""
+    out = {}; fp = lambda: statefp.fingerprint(sl)
+
+    def one(name, change, undo, where=None):
+        change(); d = statefp.diff(base, fp()); undo(); back = not statefp.diff(base, fp())
+        out[name] = dict(caught=bool(d) and (where is None or any(where in k for k in d)), restored=back, leaves=d[:4])
+
+    def bit(t):                                                          # one value of a tensor moved by the smallest step
+        v = t.reshape(-1); k = v.numel() // 2; old = v[k].clone()
+        new = ~old if v.dtype == torch.bool else torch.nextafter(old, old + 1) if v.is_floating_point() else old + 1
+        return (lambda: v.__setitem__(k, new)), (lambda: v.__setitem__(k, old))
+
+    for gi, g in enumerate(sl.groups):                                   # what xplt_write.fields() sets for a moment
+        if g.G.shape[1] > 1 and ('no_restore_' + g.kind) not in out:
+            G, w, V0 = g.G, g.w, getattr(g, 'V0', None)
+            if g.kind == 'gentps':
+                def ch(g=g, w=w, V0=V0): g.w = w.mean(1, keepdim=True).expand_as(w).contiguous(); g.V0 = V0 * 1.0000001
+            else:
+                def ch(g=g, G=G, w=w): g.G = G[:, :1]; g.w = w[:, :1]
+            def un(g=g, G=G, w=w, V0=V0):
+                g.G, g.w = G, w
+                if V0 is not None: g.V0 = V0
+            one('no_restore_' + g.kind, ch, un, f's.groups[{gi}].')
+    one('bit_positions', *bit(sl.x), 's.x')
+    g0 = sl.groups[0]; one('bit_group_G', *bit(g0.G), 's.groups[0].G')
+    for k, rb in sl.rb.items(): one('bit_rigid_body', *bit(rb['c']), 's.rb['); break
+    for i, p in enumerate(sl.passes):
+        for n in ('force_n', 'gap', 'stick', 'anchor_L', 'tie_off'):
+            if torch.is_tensor(getattr(p, n, None)) and getattr(p, n).numel() and ('bit_pass_' + n) not in out: one('bit_pass_' + n, *bit(getattr(p, n)), f's.passes[{i}].{n}')
+    st = torch.get_rng_state(); one('random_number', lambda: torch.rand(1), lambda: torch.set_rng_state(st), 'rng.torch')
+    return out
+
+
+def state_check(sl, controls=False):
+    ps = rep.setdefault('plot_state', dict(calls=0, same=0, first_diff=None, leaves=None, skipped=None, missing=None, seconds=0.0, controls=[])); t0 = time.time()
+    if 'first_call_diff' not in ps:                                      # the first plot state of the process: kernel table
+        a0 = statefp.fingerprint(sl); xplt_write.fields(sl); ps['first_call_diff'] = statefp.diff(a0, statefp.fingerprint(sl))
+        ps['kernel_table'] = sorted(map(repr, sl._cfun))
+    a = statefp.fingerprint(sl)
+    if controls is not True: plot.add(sl); b = statefp.fingerprint(sl); d = statefp.diff(a, b); ps['calls'] += 1; ps['same'] += not d
+    else: d = []
+    if d and ps['first_diff'] is None: ps['first_diff'] = dict(t=sl.t, leaves=d[:20])
+    ps['leaves'] = len(a['leaves']); ps['skipped'] = a['skipped']
+    need = ['s.x', 's.t', 's.vp', 's.ap'] + [f's.rb[{k!r}][{n!r}]' for k, v in sl.rb.items() for n in ('c', 'R', 'F', 'M', 'vp', 'ap', 'wp', 'alp', 'hp', 'dhp') if n in v]
+    need += [f's.passes[{i}].{n}' for i, p in enumerate(sl.passes) for n in ('anchor_tri', 'anchor_L', 'anchor_ok', 'stick', 'cand', 'tie_off', 'tied_done', 'force_n', 'force_t', 'gap', 'lam')]
+    need += [f's.groups[{i}].{n}' for i, g in enumerate(sl.groups) for n in ('G', 'w', 'conn') + (('V0',) if hasattr(g, 'V0') else ())]
+    ps['missing'] = [n for n in need if n not in a['leaves']]; ps['required'] = len(need)
+    if controls or not ps['controls']: ps['controls'].append(dict(t=sl.t, checks=state_controls(sl, a)))
+    ps['seconds'] += time.time() - t0
 
 
 def on(sl, row):
@@ -65,7 +126,8 @@ def on(sl, row):
             d['tangential_N'] += float((p.force_t - p.force_n[:, None] * 0).norm(dim=-1).sum()) if p.force_t is not None else 0.0
     r['friction'] = fr; rep['rows'].append(r); rep['t_end'] = sl.t; rep['wall_s'] = time.time() - t_run
     save('v20_window_' + tag, rep); print(f"t {sl.t:.4f} iters {row['iters']} cuts {row['cuts']} wall {rep['wall_s']:.0f}s", flush=True)
-    if PLOT: plot.add(sl)
+    if PLOT == 2: state_check(sl)
+    elif PLOT: plot.add(sl)
     for ts in SNAP:
         if abs(sl.t - ts) < 1e-9: torch.save(sl._snap(), os.path.join(RUN, f'snap_t{ts:g}.pt'))
     if time.time() - t_run > budget: raise Stop()
@@ -106,6 +168,7 @@ try: s.run(on_increment=on, resume=torch.load(RESUME, map_location=s.dev) if RES
 except Stop: rep['stop'] = f'budget {budget} s'
 except Exception as ex: rep['stop'] = repr(ex)[:400]
 for f in fh.values(): f.close()
+if PLOT == 2 and rep['stop'] == 'finished': state_check(s, controls=True)                      # controls again on the final state
 if rep['stop'] == 'finished': torch.save(s._snap(), os.path.join(RUN, 'final.pt'))            # state for later read-outs (V3 strain samples)
 rep['wall_s'] = time.time() - t_run; rep['total_wall_s'] = time.time() - t_all; rep['t_end'] = float(s.t)
 rep['counts'] = dict(increments=len(rep['rows']), iterations=sum(r['iters'] for r in rep['rows']), factorizations=sum(r['fac'] for r in rep['rows']), cuts=sum(r['cuts'] for r in rep['rows']),

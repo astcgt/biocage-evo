@@ -22,9 +22,17 @@ gpufe <run dir> <case dir> <tag>   a gpufe run (v20_window.py with plot=1) as a 
 onoff <tag with plot> <tag without plot> <tag>   two v20_window.py runs of the same input, with and without plot=1: the plot
                               output must not change the run. PASS: both finished, the same increments (times), the same
                               number of iterations in every increment, C3 position / rotation vector and the cage / C4
-                              mean displacements equal within 1e-9 (mm, rad).
+                              mean displacements equal within 1e-9 (mm, rad). (Registered 2026-12-14: not passed; two
+                              runs of the same input differ by more than this without any plot output, so this mode
+                              cannot separate the plot output from the scatter of the solver. Use 'state'.)
+state <tag of a plot=2 run> <tag>   the plot call leaves the solver unchanged: v20_window.py with plot=2 takes a fingerprint
+                              of the whole solver state before and after every plot call. PASS: run finished, a check at
+                              every increment, every pair the same, the fingerprint covers every array of the saved
+                              state and of the element groups, only the allowed object types are not walked, the first
+                              plot call of the process changes only the kernel table, and both control sets (first
+                              increment, final state) are caught and undone.
 e03 runs only for a tied case (it refuses other cases). Plot copies go to <OUT>/runs/v19_<tag>/ and are removed at the end.
-usage: CUDA_VISIBLE_DEVICES=n python v19_plot.py roundtrip|recompute|gpufe|onoff ..."""
+usage: CUDA_VISIBLE_DEVICES=n python v19_plot.py roundtrip|recompute|gpufe|onoff|state ..."""
 # preflight-env: /opt/tljh/user/bin/python3
 import os, sys, json, time, shutil, numpy as np
 from prov import provenance, save, OUT, ROOT
@@ -43,6 +51,26 @@ if mode == 'onoff':
     rep['pass'] = bool(rep['plot'] == [True, False] and rep['stop'] == ['finished', 'finished'] and rep['same_case'] and rep['same_options'] and rep['same_times'] and rep['same_iterations']
                        and rep['max_abs_diff'] is not None and rep['max_abs_diff'] <= 1e-9)
     print(json.dumps({k: v for k, v in rep.items() if k != 'prov'}, indent=1)); print(save('v19_onoff_' + sys.argv[4], rep)); raise SystemExit(0)
+if mode == 'state':
+    # the plot call leaves the solver unchanged: read-out of a run of v20_window.py with plot=2 (fingerprint of the whole solver
+    # state before and after every plot call, verify/statefp.py). usage: v19_plot.py state <tag of the window run> <tag>
+    r = json.load(open(os.path.join(OUT, 'v20_window_' + sys.argv[2] + '.json'))); ps = r.get('plot_state') or {}; n = len(r['rows'])
+    ALLOWED = ['builtins.function', 'nvmath.sparse.advanced.direct_solver.DirectSolver']            # not walked: no arrays of the model state
+    NEED = ['bit_positions', 'bit_group_G', 'bit_rigid_body', 'random_number']
+    cs = ps.get('controls', [])
+    def ctl_ok(c):
+        k = c['checks']; return (all(v['caught'] and v['restored'] for v in k.values()) and all(x in k for x in NEED)
+                                 and any(x.startswith('no_restore_') for x in k) and any(x.startswith('bit_pass_') for x in k))
+    rep = dict(prov=provenance(), mode=mode, run=sys.argv[2], case=r['case'], stop=r['stop'], increments=n, iterations=sum(x['iters'] for x in r['rows']),
+               calls=ps.get('calls'), same=ps.get('same'), first_diff=ps.get('first_diff'), leaves=ps.get('leaves'), required=ps.get('required'), missing=ps.get('missing'),
+               skipped=ps.get('skipped'), first_call_diff=ps.get('first_call_diff'), kernel_table=ps.get('kernel_table'), seconds=ps.get('seconds'),
+               controls=[dict(t=c['t'], ok=ctl_ok(c), checks={k: [v['caught'], v['restored']] for k, v in c['checks'].items()}) for c in cs])
+    rep['checks'] = dict(finished=r['stop'] == 'finished', every_increment=bool(n) and ps.get('calls') == n, all_same=ps.get('same') == ps.get('calls') and ps.get('first_diff') is None,
+                         covers_state=ps.get('missing') == [] and (ps.get('required') or 0) > 0, skipped_allowed=set(ps.get('skipped') or ['?']) <= set(ALLOWED),
+                         first_call_only_kernel_table=set(ps.get('first_call_diff') if ps.get('first_call_diff') is not None else ['?']) <= {'s._cfun.keys'},
+                         controls_first_and_final=len(cs) == 2 and all(ctl_ok(c) for c in cs))
+    rep['pass'] = all(rep['checks'].values())
+    print(json.dumps({k: v for k, v in rep.items() if k != 'prov'}, indent=1)); print(save('v19_state_' + sys.argv[3], rep)); raise SystemExit(0)
 rund = os.path.abspath(sys.argv[2]) if mode == 'gpufe' else None
 cd, tag = (os.path.abspath(sys.argv[3]), sys.argv[4]) if mode == 'gpufe' else (os.path.abspath(sys.argv[2]), sys.argv[3])
 RUN = os.path.join(OUT, 'runs', 'v19_' + tag); os.makedirs(RUN, exist_ok=True)
