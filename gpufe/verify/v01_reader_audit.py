@@ -40,7 +40,11 @@ T = {
                                                               '/rigid_body/force', '/rigid_body/force@bc', '/rigid_body/force@lc', '/rigid_body/force@type',
                                                               '/prescribe', '/prescribe@bc', '/prescribe@node_set', '/prescribe/scale', '/prescribe/scale@lc')},
     'Boundary/prescribe/relative': ('IGNORED', 'node prescriptions are absolute in gpufe', {'0'}), 'Step/Boundary/prescribe/relative': ('IGNORED', 'node prescriptions are absolute in gpufe', {'0'}),
-    'Step/Constraints': ('DEFECT', 'rigid joint / connector drive is not read'),
+    # rigid joint that drives a load window (feb._constraints, solver._step_setup, newton._joint_geom / _joint_project); any
+    # other constraint type, laugon value, parameter or prescribed component makes feb.read stop
+    **{f'Step/Constraints{k}': U for k in ('', '/constraint', '/constraint@type', '/constraint@name', '/constraint/laugon', '/constraint/body_a', '/constraint/body_b',
+                                           '/constraint/prescribe_Ry', '/constraint/prescribe_Ry@lc')},
+    'Step/Constraints/constraint/joint': ('IGNORED', 'joint point: no translation of the joint is prescribed, so the joint is a pure couple and the point has no effect', None),
     # contact (feb._contact, solver passes, contact.py)
     'Contact': U, **{f'Contact/contact{k}': U for k in ('', '@type', '@name', '@surface_pair', '/laugon', '/tolerance', '/penalty', '/penalty@lc', '/auto_penalty', '/two_pass',
                                                         '/search_radius', '/minaug', '/maxaug', '/fric_coeff', '/fric_coeff@lc', '/init_time')},
@@ -99,6 +103,9 @@ def audit(path):
     walk(root, '')
     # values that the reader or the solver cannot honour although the tag itself is read
     for st in root.findall('Step'):
+        for cn in (st.find('Constraints') if st.find('Constraints') is not None else []):
+            if cn.get('type') != 'generic rigid joint' or (cn.findtext('laugon') or '').strip() != '2':
+                res['DEFECT'][f"Step {st.get('name')}: constraint type {cn.get('type')!r} with laugon {cn.findtext('laugon')!r} (only 'generic rigid joint' with laugon 2 is read, the reader stops)"] += 1
         c = st.find('Control')
         if c is None: continue
         an = c.find('analysis'); rh = c.find('rhoi')
@@ -130,7 +137,9 @@ def restart_check(deck):
         out['earlier_steps_equal_dump_deck'] = [_canon(s) for s in ps.findall('Step')] == [_canon(s) for s in steps[:-1]]
         out['model_sections_equal_dump_deck'] = all(_canon(ps.find(k)) == _canon(ds.find(k)) for k in ('Material', 'Contact', 'Discrete', 'LoadData', 'Boundary') if ps.find(k) is not None)
     lj = os.path.join(os.path.dirname(d), 'launch.json')
-    if os.path.exists(lj): out['febio_stick_memory_on'] = json.load(open(lj)).get('env', {}).get('BIOCAGE_STICK_MEMORY') == '1'
+    fric = any(float(c.findtext('fric_coeff') or 0) != 0 for c in (ET.parse(deck).getroot().find('Contact') or []))
+    if os.path.exists(lj) and fric: out['febio_stick_memory_on'] = json.load(open(lj)).get('env', {}).get('BIOCAGE_STICK_MEMORY') == '1'
+    elif not fric: out['no_friction_so_no_stick_memory_needed'] = True       # the stick memory of a restart only exists for a contact with friction
     return out
 
 

@@ -193,6 +193,7 @@ elif mode == 'recompute':
 elif mode == 'gpufe':
     d = copy_dir('gp', skip=('case.xplt', 'C3pot.txt', 'cage_nodes.txt', 'C4_endplate_nodes.txt', 'drive.txt', 'push_reaction.txt', 'case.log'))
     for f in ('case.xplt', 'C3pot.txt', 'cage_nodes.txt', 'C4_endplate_nodes.txt'): os.symlink(os.path.join(rund, f), os.path.join(d, f))
+    if os.path.exists(os.path.join(rund, 'drive.txt')): os.symlink(os.path.join(rund, 'drive.txt'), os.path.join(d, 'drive.txt'))   # joint-driven window: the joint moment of the gpufe run
     pf = _read(os.path.join(d, 'case.xplt')); rep['states'] = len(pf['states']); rep['run_dir'] = os.path.relpath(rund, OUT)
     got = verdicts(d, pf); rep['n_numbers'] = count(got); fe = verdicts(cd, _read(os.path.join(cd, 'case.xplt')))
     short = lambda o: {n: ({k: v for k, v in r.items() if k != 'states'} if n == 'e07' else r) for n, r in o.items()}   # e07: without the per-state list

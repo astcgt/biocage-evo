@@ -227,6 +227,8 @@ class Solver:
         return r
 
     # ------------------------------------------------------------------ BC bookkeeping
+    joint = {}                                                      # rigid joints of the current step (see _step_setup)
+
     def _step_setup(self, step, t_start, t_end):
         N = self.m['N']; fixed = torch.zeros(N, 3, dtype=torch.bool, device=self.dev)
         bcs = list(self.feb['global_bcs']) + list(step['bcs'])
@@ -256,6 +258,15 @@ class Solver:
                     bb['t0'], bb['t1'] = t_start, t_end
                 rval[b['mat']][b['bc']] = bb
         self.fixed = fixed; self.rmode = rmode; self.rval = rval
+        # rigid joint with one prescribed rotation (FEBio FEGenericRigidJoint, constraint 4 = Ry: K 1, I 2, J 0):
+        # c = va . vb - cos(pi / 2 + dc), va = Qa e3, vb = Qb e1. Body a must be held, so va is constant.
+        self.joint = {}
+        for c in step.get('constraints', []):
+            a, b = c['body_a'], c['body_b']
+            if any(rmode[a][d] != 'fixed' for d in rmode[a]): raise NotImplementedError(f"rigid joint {c['name']}: body_a must be fixed in all six dofs")
+            if any(rmode[b][d] not in ('free', 'force') for d in ROT) or b in self.joint: raise NotImplementedError(f"rigid joint {c['name']}: body_b needs three rotations that are not held, and one joint")
+            e = torch.eye(3, dtype=DT, device=self.dev)
+            self.joint[b] = dict(name=c['name'], va=e[2].clone(), eb=e[0].clone(), lc=c['lc'], scale=c['scale'])
         # nodes of a rigid body with all 6 dofs fixed are simply fixed
         self.presc = presc_lc                                        # fixes are zero displacement (FEBio 'fix')
         self._update_fixed_val()
@@ -371,6 +382,7 @@ class Solver:
         self._update_fixed_val(); self._update_friction()
         if any(b.get('relative') for r in self.rval.values() for b in r.values()):
             raise NotImplementedError('relative prescribed rigid motion is implemented in newton.NewtonSolver only')
+        if self.joint: raise NotImplementedError('a rigid joint is implemented in newton.NewtonSolver only')
         free = ~(self.fixed | self.is_rigid[:, None])
         x = torch.where(self.fixed, self.fixed_val, x); self._apply_rigid(x)
         dx = torch.zeros_like(x); r_prev = None; c = 0.0

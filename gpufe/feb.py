@@ -108,6 +108,30 @@ def _material(m):
     return d
 
 
+def _constraints(el):
+    """Constraints block of a step -> list of dicts. Read: FEBio 'generic rigid joint' (FEGenericRigidJoint) in exactly the
+    form of the rotation-driven load windows - Lagrange multipliers (laugon 2), one prescribed rotation component (Ry) of
+    body_b against body_a, no prescribed translation. Every other form raises."""
+    out = []
+    if el is None: return out
+    for c in el:
+        if c.tag != 'constraint' or c.get('type') != 'generic rigid joint': raise NotImplementedError(f"constraint {c.tag} type {c.get('type')}")
+        d = dict(kind='rigid_joint', name=c.get('name')); pres = []
+        for q in c:
+            if q.tag == 'laugon':
+                if q.text.strip() != '2': raise NotImplementedError(f'generic rigid joint: laugon {q.text.strip()} (only 2, Lagrange multipliers, is read)')
+                d['laugon'] = 2
+            elif q.tag in ('body_a', 'body_b'): d[q.tag] = int(q.text)
+            elif q.tag == 'joint': d['joint'] = [float(v) for v in q.text.split(',')]
+            elif q.tag.startswith('prescribe_'): pres.append(q)
+            else: raise NotImplementedError(f'generic rigid joint: parameter {q.tag}')
+        if d.get('laugon') != 2 or 'body_a' not in d or 'body_b' not in d or 'joint' not in d: raise NotImplementedError('generic rigid joint: laugon 2, body_a, body_b and joint are needed')
+        if len(pres) != 1 or pres[0].tag != 'prescribe_Ry' or pres[0].get('lc') is None:
+            raise NotImplementedError(f"generic rigid joint: exactly one prescribe_Ry with a load curve is read, found {[q.tag for q in pres]}")
+        d.update(bc='Ry', lc=int(pres[0].get('lc')), scale=float(pres[0].text)); out.append(d)
+    return out
+
+
 def _bc_list(el):
     """Boundary block -> list of dicts (node fixes, rigid fixes / prescribed / forces)."""
     out = []
@@ -209,9 +233,12 @@ def read(path):
     steps = []
     if r.findall('Step'):
         for s in r.findall('Step'):
-            steps.append(dict(name=s.get('name'), control=_control(s.find('Control')), bcs=_bc_list(s.find('Boundary')), loads=_loads(s.find('Loads'))))
+            steps.append(dict(name=s.get('name'), control=_control(s.find('Control')), bcs=_bc_list(s.find('Boundary')), loads=_loads(s.find('Loads')),
+                              constraints=_constraints(s.find('Constraints'))))
     else:
-        steps.append(dict(name='step', control=_control(r.find('Control')), bcs=[], loads=[]))
+        steps.append(dict(name='step', control=_control(r.find('Control')), bcs=[], loads=[], constraints=[]))
+    if r.find('Constraints') is not None and len(r.find('Constraints')): raise NotImplementedError('Constraints outside a Step')
+    if sum(len(st['constraints']) for st in steps) > 1: raise NotImplementedError('more than one rigid joint in a deck (the connector number of the log file is then not 1)')
     out = r.find('Output'); logs = []
     if out is not None and out.find('logfile') is not None:
         for l in out.find('logfile'):

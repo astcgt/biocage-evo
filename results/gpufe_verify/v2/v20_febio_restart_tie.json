@@ -1,0 +1,49 @@
+{
+ "febio": "biocage_simulation_test_oct2026/third_party/FEBio/cbuild/bin/febio4",
+ "penalty": 1000.0,
+ "normal_termination": {
+  "continuous": true,
+  "restart_step1": true,
+  "restart_step2": true
+ },
+ "continuous": {
+  "t1": {
+   "overlap_mm": 0.004723460968677776,
+   "top_force_N": 22.25102370518
+  },
+  "t2": {
+   "overlap_mm": 0.0047234609686777895,
+   "top_force_N": 22.25102370536
+  }
+ },
+ "restart": {
+  "t1": {
+   "overlap_mm": 0.004723460968677776,
+   "top_force_N": 22.25102370518
+  },
+  "t_first": {
+   "t": 1.1,
+   "overlap_mm": 0.009260914603277784,
+   "top_force_N": 20.98268253578
+  },
+  "t2": {
+   "t": 2.0,
+   "overlap_mm": 0.009260914603277784,
+   "top_force_N": 20.98268253578
+  }
+ },
+ "continuous_hold_changes": {
+  "overlap_ratio": 1.0000000000000029,
+  "force_ratio": 1.0000000000080895
+ },
+ "restart_hold_changes": {
+  "overlap_ratio": 1.9606205417359814,
+  "force_ratio": 0.9429985250923655
+ },
+ "expected_if_tie_formed_again": {
+  "force_ratio": 0.9527653903132224,
+  "overlap_ratio": 1.9527653903132225
+ },
+ "tie_kept_in_continuous_run": true,
+ "tie_formed_again_at_restart": true
+}

@@ -33,11 +33,13 @@ OPT = dict(verbose=False, log_every=0)
 for a in sys.argv[4:]:
     k, v = a.split('=', 1); OPT[k] = json.loads(v)
 SNAP = OPT.pop('snap', []); RESUME = OPT.pop('resume', None); PLOT = OPT.pop('plot', 0)
+RETIE = OPT.pop('retie_at', [])                                       # probe: form every tie again at these times (what a FEBio restart does to a tied-elastic contact with init_time)
 t_all = time.time(); m = feb.read(path); s = newton.NewtonSolver(mdl.build(m), OPT); setup = time.time() - t_all
 RUN = os.path.join(OUT, 'runs', tag); os.makedirs(RUN, exist_ok=True)
 if PLOT: import xplt_write; plot = xplt_write.Plot(os.devnull if PLOT == 2 else os.path.join(RUN, 'case.xplt'), s)
 if PLOT == 2: import statefp
-logs = [l for l in m['logs'] if l['file'] and ((l['kind'] == 'node_data' and l['data'] == 'ux;uy;uz') or l['kind'] == 'rigid_body_data')]
+logs = [l for l in m['logs'] if l['file'] and ((l['kind'] == 'node_data' and l['data'] == 'ux;uy;uz') or l['kind'] == 'rigid_body_data'
+                                               or (l['kind'] == 'rigid_connector_data' and l['data'] == 'RCFx;RCFy;RCFz;RCMx;RCMy;RCMz'))]
 fh = {l['file']: open(os.path.join(RUN, l['file']), 'w') for l in logs}
 ids = {l['file']: torch.tensor(l['ids'], device=s.dev) - 1 for l in logs if l['kind'] == 'node_data'}
 cage_f = next((f for f in ids if 'cage' in f), None); c4_f = next((f for f in ids if 'C4' in f), None)
@@ -112,6 +114,9 @@ def on(sl, row):
         if l['kind'] == 'node_data':
             ui = u[ids[l['file']]].cpu().numpy()
             f.write(''.join(f"{i},{a[0]:.12g},{a[1]:.12g},{a[2]:.12g}\n" for i, a in zip(l['ids'], ui)))
+        elif l['kind'] == 'rigid_connector_data':                                               # the joint is connector 1 (feb.read allows one joint); FEBio writes zeros for the other numbers
+            mj = next((sl.rb[k]['Mj'].tolist() for k in sl.joint), [0.0, 0.0, 0.0]); r['drive'] = mj
+            for k in l['ids']: f.write(f"{k}," + ','.join(f'{v:.12g}' for v in [0.0, 0.0, 0.0] + (mj if k == 1 else [0.0, 0.0, 0.0])) + '\n')
         else:
             for k in l['ids']:
                 b = body(sl, k); rb = sl.rb[k]; pos = rb['c'].tolist()                       # FEBio logs the position of the reference point
@@ -131,6 +136,11 @@ def on(sl, row):
     elif PLOT: plot.add(sl)
     for ts in SNAP:
         if abs(sl.t - ts) < 1e-9: torch.save(sl._snap(), os.path.join(RUN, f'snap_t{ts:g}.pt'))
+    for ts in RETIE:
+        if abs(sl.t - ts) < 1e-9:
+            for p in sl.passes:
+                if p.kind == 'tied' and p.tied_done:
+                    off = p.tie_off.clone(); p.tie(sl.x); rep.setdefault('retie', []).append(dict(t=sl.t, name=p.name, mean_abs_change_mm=(p.tie_off - off).abs().mean(0).tolist(), mean_change_mm=(p.tie_off - off).mean(0).tolist()))
     if time.time() - t_run > budget: raise Stop()
 
 

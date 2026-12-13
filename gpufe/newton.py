@@ -70,6 +70,8 @@ class NewtonSolver(S.Solver):
         for k, rb in self.rb.items():
             mode = self.rmode[k]
             allowed = [mode[d] in ('free', 'force') for d in ('x', 'y', 'z')] + [mode[d] in ('free', 'force') for d in ('Rx', 'Ry', 'Rz')]
+            jB = self._joint_geom(k)[4] if k in self.joint else None
+            if jB is not None: allowed[3:] = [True, True, False]             # joint: rotation columns 3, 4 = the two admissible directions
             idx = [i for i in range(6) if allowed[i]]
             if not idx: continue
             cmap = {i: nd + a for a, i in enumerate(idx)}; nd += len(idx); self.rcols[k] = cmap
@@ -78,6 +80,11 @@ class NewtonSolver(S.Solver):
                 if d in cmap:
                     rows.append(3 * nodes + d); cols.append(torch.full_like(nodes, cmap[d])); vals.append(torch.ones(len(nodes), dtype=DT, device=dev))
             # dx = dtheta x r  ->  dx_d = sum_e eps_{d e f}... written out
+            if jB is not None:                                                # dx = t x r for each admissible direction t
+                for a in (0, 1):
+                    v = torch.linalg.cross(jB[a].expand_as(r), r, dim=-1)
+                    for d in range(3): rows.append(3 * nodes + d); cols.append(torch.full_like(nodes, cmap[3 + a])); vals.append(v[:, d])
+                continue
             M = {(0, 1): r[:, 2], (0, 2): -r[:, 1], (1, 0): -r[:, 2], (1, 2): r[:, 0], (2, 0): r[:, 1], (2, 1): -r[:, 0]}
             for (d, e), v in M.items():
                 if 3 + e in cmap:
@@ -278,6 +285,21 @@ class NewtonSolver(S.Solver):
             if rr_all is None: rr_all = self.residual(x)
             rb = self.rb[k]; r = x[rb['nodes']] - rb['c']; f = rr_all[rb['nodes']]
             A = r.T @ f                                                   # A[a, b] = sum r_a f_b
+            if k in self.joint:
+                # the body carries the joint moment, so sum r x f is not zero and A is not symmetric: the exact derivative of
+                # the moment is used, -(A - tr A I), in the admissible directions t1, t2; and t2 = n x va turns with the
+                # body: (dt2 / dq_k) . m = dn_k . (va x m), dn_k = (I - n n^T) (vb (t_k . va) - t_k (vb . va)) / |vb x va|.
+                va, vb, n, nn, B = self._joint_geom(k)
+                m = torch.linalg.cross(r, f, dim=-1).sum(0) + self._rigid_targets(k)[1]
+                if getattr(self, 'dyn', None): m = m + self._rigid_inertia(rb)[1]
+                Kj = -(B @ (A - torch.trace(A) * torch.eye(3, dtype=DT, device=self.dev)) @ B.T); vam = torch.linalg.cross(va, m)
+                for b in (0, 1):
+                    dn = vb * (B[b] @ va) - B[b] * (vb @ va); dn = (dn - n * (n @ dn)) / nn
+                    Kj[1, b] = Kj[1, b] - dn @ vam
+                if not (self.o['matrix'] == 'general' or self._nonsym()): Kj = 0.5 * (Kj + Kj.T)
+                for a in (0, 1):
+                    for b in (0, 1): R_.append(cmap[3 + a]); C_.append(cmap[3 + b]); V_.append(Kj[a, b])
+                continue
             H = 0.5 * (A + A.T) - torch.trace(A) * torch.eye(3, dtype=DT, device=self.dev)
             for a in rot:
                 for b in rot:
@@ -387,6 +409,13 @@ class NewtonSolver(S.Solver):
             rb['F'], rb['M'] = -Fr, -Mr; rb['Rf'], rb['Rm'] = Fr + Fa, Mr + Ma
             if getattr(self, 'dyn', None) and k in self.rcols:
                 Fi, Mi = self._rigid_inertia(rb); rb['Rf'] = rb['Rf'] + Fi; rb['Rm'] = rb['Rm'] + Mi
+            if k in self.joint:
+                # reduced moment equations in the admissible directions; the part of the moment residual along the
+                # constraint normal is what the joint carries. FEBio logs m_M = L (vb x va) (rigid_connector_data) and
+                # adds it to the body's reaction moment: 'Mj' is that vector, 'M' the body's moment with it.
+                va, vb, n, nn, B = self._joint_geom(k); rb['Mj'] = n * (n @ rb['Rm']); rb['M'] = rb['M'] + rb['Mj']
+                for i, c in self.rcols.get(k, {}).items(): g[c] = rb['Rf'][i] if i < 3 else B[i - 3] @ rb['Rm']
+                continue
             for i, c in self.rcols.get(k, {}).items():
                 g[c] = rb['Rf'][i] if i < 3 else rb['Rm'][i - 3]
         self._tick('residual', t0)
@@ -398,7 +427,13 @@ class NewtonSolver(S.Solver):
         d[fN] = du[self.colN[fN]]
         for k, cmap in self.rcols.items():
             rb = self.rb[k]; t = torch.zeros(3, dtype=DT, device=self.dev); w = torch.zeros(3, dtype=DT, device=self.dev)
-            for i, c in cmap.items(): (t if i < 3 else w)[i % 3] = du[c]
+            if k in self.joint:
+                B = self._joint_geom(k)[4]
+                for i, c in cmap.items():
+                    if i < 3: t[i] = du[c]
+                    else: w = w + du[c] * B[i - 3]
+            else:
+                for i, c in cmap.items(): (t if i < 3 else w)[i % 3] = du[c]
             rr = x[rb['nodes']] - rb['c']
             d[rb['nodes']] = t + torch.cross(w.expand_as(rr), rr, dim=-1)
         return float(d.norm(dim=1).max())
@@ -409,8 +444,14 @@ class NewtonSolver(S.Solver):
         saved = {k: (rb['c'].clone(), rb['R'].clone()) for k, rb in self.rb.items()}
         for k, cmap in self.rcols.items():
             rb = self.rb[k]; t = torch.zeros(3, dtype=DT, device=self.dev); w = torch.zeros(3, dtype=DT, device=self.dev)
-            for i, c in cmap.items():
-                (t if i < 3 else w)[i % 3] = a * du[c]
+            if k in self.joint:
+                B = self._joint_geom(k)[4]
+                for i, c in cmap.items():
+                    if i < 3: t[i] = a * du[c]
+                    else: w = w + a * du[c] * B[i - 3]
+            else:
+                for i, c in cmap.items():
+                    (t if i < 3 else w)[i % 3] = a * du[c]
             rb['c'] = rb['c'] + t; rb['R'] = rotvec_to_R(w) @ rb['R']
         self._prescribe_rigid()
         self._apply_rigid(x)
@@ -424,6 +465,7 @@ class NewtonSolver(S.Solver):
                     if mode[d] == 'fixed': tgt = 0.0
                     else: b = self.rval[k][d]; tgt = b.get('ref', 0.0) + b['scale'] * self.lc(b['lc'])
                     rb['c'][i] = rb['com0'][i] + tgt
+            if k in self.joint: self._joint_project(k); continue
             nrot = sum(mode[d] in ('fixed', 'presc') for d in ROT)
             if nrot == 0: continue
             if nrot < 3:                                                  # was skipped silently before 2026-12-13 (plan item P1)
@@ -438,6 +480,24 @@ class NewtonSolver(S.Solver):
                 rb['R'] = rotvec_to_R(w) @ pres[0]['R_ref']
             else:
                 rb['R'] = rotvec_to_R(w)
+
+    # -------------------------------------------------------------- rigid joint (FEBio 'generic rigid joint', one prescribed rotation)
+    def _joint_geom(self, k):
+        """constraint c = va . vb - cos(pi / 2 + dc) of body k (FEGenericRigidJoint; va fixed in space, vb = R eb turns with
+        the body). A rotation increment dw of the body changes c by (vb x va) . dw. Returns va, vb, the unit normal n of
+        the constraint in the space of rotation increments, |vb x va|, and the two admissible directions (rows) t1 = va,
+        t2 = n x va. The joint has no multiplier here: the body keeps two rotation unknowns (t1, t2) and is turned back
+        onto the constraint after every update (_joint_project), so c = 0 at every iterate."""
+        j = self.joint[k]; va = j['va']; vb = self.rb[k]['R'] @ j['eb']
+        nv = torch.linalg.cross(vb, va); nn = nv.norm(); n = nv / nn
+        return va, vb, n, nn, torch.stack([va, torch.linalg.cross(n, va)])
+
+    def _joint_project(self, k):
+        """turn the body about n so that the angle between va and vb is pi / 2 + dc(t) (a turn about n = (vb x va) / |.| by a
+        positive angle moves vb towards va)."""
+        j = self.joint[k]; rb = self.rb[k]; va, vb, n, nn, B = self._joint_geom(k)
+        ang = torch.atan2(nn, va @ vb); dc = j['scale'] * self.lc(j['lc'])
+        rb['R'] = rotvec_to_R(n * (ang - (np.pi / 2 + dc))) @ rb['R']
 
     # -------------------------------------------------------------- dynamic steps (FEBio FESolidSolver2 time integration)
     def _dyn_params(self, ctl):
@@ -537,6 +597,15 @@ class NewtonSolver(S.Solver):
         am, beta, gamma = self.dyn; cm = am / (beta * self.dt_inc ** 2); R_, C_, V_ = [], [], []
         for k, cmap in self.rcols.items():
             rb = self.rb[k]; Jt = rb['R'] @ rb['moi'] @ rb['R'].T
+            if k in self.joint:                                           # rotation columns 3, 4 = admissible directions: B Jt B^T
+                B = self._joint_geom(k)[4]; Jb = B @ Jt @ B.T
+                for a_ in cmap:
+                    for b_ in cmap:
+                        if a_ < 3 and b_ == a_: v = cm * rb['mass']
+                        elif a_ >= 3 and b_ >= 3: v = cm * float(Jb[a_ - 3, b_ - 3])
+                        else: continue
+                        R_.append(cmap[a_]); C_.append(cmap[b_]); V_.append(v)
+                continue
             for a_ in cmap:
                 for b_ in cmap:
                     if a_ < 3 and b_ == a_: v = cm * rb['mass']
