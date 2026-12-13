@@ -1,5 +1,6 @@
 # gpufe 驗證計畫（自製 GPU solver vs FEBio）
 版本 v0.2，2026-11-05（v0.1 經獨立審查後修訂，審查紀錄見第 9 節）。**階段 0 已觸發停損，階段 1 起等 PI 決定（`human_study/PI_PENDING_DECISIONS.md`）。**門檻事前登記於此；要改須記入 `docs/DECISIONS.md` 並說明原因，不可為了過關而改。
+**2026-12-13 註**：本檔第 4 節各表的「現況」欄與上一行的停損說明是 2026-11-05 的狀態，刻意不改（第 10 節）。現行狀態只看 `results/gpufe_verify/VERIFICATION.md`。門檻沒有變。
 結果放 `results/gpufe_verify/v2/`，程式放 `gpufe/verify/`。標「提」的門檻是提案，等 PI 同意後才進階段 1。
 
 ## 1. 用途（決定要驗到多嚴）

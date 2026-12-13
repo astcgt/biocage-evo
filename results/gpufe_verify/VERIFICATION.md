@@ -169,7 +169,7 @@ FEBio node reactions = minus the internal force (checked in gate 1).
 ## Independent audit (2026-12-13)
 
 `human_study/qa/audits/QA_AUDIT_2026-12-13_gpufe.md` (platform repository): no conflict with a PI decision, R04 intact; 0
-high, 7 medium, 13 low findings on the records. Corrected here and by errata in the five conclusion audits: the count of
+high, 6 medium, 15 low findings (21) on the records. Corrected here and by errata in the five conclusion audits: the count of
 passed items, the wording about FEBio's time convergence (inference), the force-residual range, the extra points of p093
 (8), the x / z bounce factors, the material count, the claims about the control rows, the code-state proof of V22 / V21A.
 Open for the PI: the release condition of R04 is written in three different ways (plan section 8, the R04 text, the
