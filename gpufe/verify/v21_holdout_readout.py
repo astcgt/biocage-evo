@@ -1,5 +1,6 @@
 """Read-out of the registered comparisons of friction production windows with FEBio (V21A, V21D): per window the
 registered quantities from the report of verify/v20_window.py. No solver run.
+Registrations: results/gpufe_verify/v2/GPUFE_V21A_PREREGISTRATION.md, results/gpufe_verify/v2/GPUFE_V21D_PREREGISTRATION.md.
   R1  slip vector s = mean cage-node displacement - mean C4 endplate-node displacement; difference from FEBio at the
       last FEBio output time and the largest difference over the FEBio output times of the window;
       limit L = max(5 % of FEBio's |s| at the window end, 0.02 mm);
