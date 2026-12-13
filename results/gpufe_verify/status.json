@@ -59,7 +59,8 @@
    "status": "OPEN"
   },
   "V19": {
-   "status": "OPEN"
+   "status": "FAILED_PART",
+   "note": "registered run V19 (2026-12-14): writer round trip (the plan criterion) passed 3 of 3, exporter stress / strain passed 3 of 3, read-in of gpufe run directories passed 2 of 2; the added check \"run with and without plot output is the same run\" failed 2 of 2, so the registered total verdict is not passed; follow-up check of that property is open"
   },
   "V20": {
    "status": "OPEN"
@@ -125,6 +126,12 @@
    "item": "controls of V3, V4, V5b (no item passes by it)",
    "verdict": "通過",
    "audit": "results/gpufe_verify/v2/GPUFE_CTL2X_CONCLUSION_AUDIT.md"
+  },
+  {
+   "name": "V19",
+   "item": "V19",
+   "verdict": "不通過",
+   "audit": "results/gpufe_verify/v2/GPUFE_V19_CONCLUSION_AUDIT.md"
   }
  ]
 }
