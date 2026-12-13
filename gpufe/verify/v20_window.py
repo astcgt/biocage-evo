@@ -41,7 +41,8 @@ logs = [l for l in m['logs'] if l['file'] and ((l['kind'] == 'node_data' and l['
 fh = {l['file']: open(os.path.join(RUN, l['file']), 'w') for l in logs}
 ids = {l['file']: torch.tensor(l['ids'], device=s.dev) - 1 for l in logs if l['kind'] == 'node_data'}
 cage_f = next((f for f in ids if 'cage' in f), None); c4_f = next((f for f in ids if 'C4' in f), None)
-rep = dict(prov=provenance([path], OPT), case=os.path.relpath(os.path.abspath(path), os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(OUT))))), setup_s=setup, rows=[], stop=None, run_dir=os.path.relpath(RUN, os.path.dirname(OUT)), resumed_from=RESUME)
+rep = dict(prov=provenance([path], OPT), case=os.path.relpath(os.path.abspath(path), os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(OUT))))), setup_s=setup, rows=[], stop=None, run_dir=os.path.relpath(RUN, os.path.dirname(OUT)),
+           resumed_from=os.path.relpath(os.path.abspath(RESUME), os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(OUT))))) if RESUME else None)
 rep['plot'] = bool(PLOT); t_run = time.time(); n_inc = [0]
 
 
