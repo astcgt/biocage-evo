@@ -70,7 +70,7 @@ FEBio 在這一步用自己的自動增量（0.003–0.05，共 47 個）。所�
 ## 輸出
 `results/gpufe_verify/v2/v20_window_v21c_A.json`、`v20_window_v21c_B.json`、`v21c_matched_points.json`、`logs/v21c_*.log` 與 `.done`、`GPUFE_V21C_CONCLUSION_AUDIT.md`。
 
-## 補充（2026-12-13 16:27，A 臂還在靜態步驟、兩臂都還沒有讀數時寫）
+## 補充（2026-12-13 16:23，A 臂還在靜態步驟（t 2.5）、兩臂都還沒有讀數時寫）
 註冊 commit 之後、任何讀數出來之前，發現「可比性」（V5）漏了一項，照實補記：
 - 參考用的 FEBio 計算 `physio_fric3/p014`（2026-11-03）的 `case.log` 裡沒有「BIOCAGE patch 7 … stick_memory = 1」這一行：它是**沒有開靜摩擦記憶**的 FEBio（原廠規則：黏著點每個增量重設，已知會隨增量數漂移，見計畫第 5 節與 V17）。gpufe 的預設規則是**有**靜摩擦記憶（gate 1d）。V21a 的三份 FEBio 參考（`pilot_mu03rN`）是有開的。
 - p014 沒有任何一次 FEBio 母流程同時留有增量紀錄又開了靜摩擦記憶（`pilot_mu03rN/p014` 的母流程紀錄檔沒有保留）。
