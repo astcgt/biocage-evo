@@ -1,0 +1,71 @@
+{
+ "note": "thx, thy, thz of FEBio rigid_body_data are the components of the rotation vector (axis x angle, FELogRigidBodyAngPos*), not Euler angles. The published V22 agreement compared them with Euler angles. Here the stored Euler angles of the registered runs are converted back to the rotation matrix (R = Rz Ry Rx, the inverse of the formula used when they were stored) and to the rotation vector; no run was repeated.",
+ "cases": {
+  "p062_tied": {
+   "thx": {
+    "febio_max_abs": 0.0236199028201,
+    "rel_as_published_euler": 0.014138773905734788,
+    "rel_rotation_vector": 0.014301157454800026,
+    "max_diff_rotation_vector": 0.00033779194929732526
+   },
+   "thy": {
+    "febio_max_abs": 0.0402234409611,
+    "rel_as_published_euler": 0.023470218289157848,
+    "rel_rotation_vector": 0.023470218370221244,
+    "max_diff_rotation_vector": 0.0009440529429587188
+   },
+   "thz": {
+    "febio_max_abs": 0.031474619936,
+    "rel_as_published_euler": 0.007313994313080623,
+    "rel_rotation_vector": 0.007365631067642887,
+    "max_diff_rotation_vector": 0.00023183043844285378
+   },
+   "max_rel_published": 0.02685196391516826,
+   "max_rel_corrected": 0.02685196391516826
+  },
+  "p063_tied": {
+   "thx": {
+    "febio_max_abs": 0.0228731131518,
+    "rel_as_published_euler": 0.013036396113010636,
+    "rel_rotation_vector": 0.013368111995802187,
+    "max_diff_rotation_vector": 0.00030577033830591835
+   },
+   "thy": {
+    "febio_max_abs": 0.0411402781288,
+    "rel_as_published_euler": 0.020121065952582343,
+    "rel_rotation_vector": 0.02012106607662916,
+    "max_diff_rotation_vector": 0.0008277862546404863
+   },
+   "thz": {
+    "febio_max_abs": 0.0322015370198,
+    "rel_as_published_euler": 0.007444659129076373,
+    "rel_rotation_vector": 0.007582578524073544,
+    "max_diff_rotation_vector": 0.00024417068304849465
+   },
+   "max_rel_published": 0.02255199263580101,
+   "max_rel_corrected": 0.02255199263580101
+  },
+  "p014_tied": {
+   "thx": {
+    "febio_max_abs": 3.24357663918e-05,
+    "rel_as_published_euler": 0.6977492828017914,
+    "rel_rotation_vector": 0.6975348018701824,
+    "max_diff_rotation_vector": 2.2625075883611733e-05
+   },
+   "thy": {
+    "febio_max_abs": 0.040939719878,
+    "rel_as_published_euler": 0.01781290659253608,
+    "rel_rotation_vector": 0.017812906606978363,
+    "max_diff_rotation_vector": 0.0007292554067026696
+   },
+   "thz": {
+    "febio_max_abs": 1.31290377787e-05,
+    "rel_as_published_euler": 0.34495547862456966,
+    "rel_rotation_vector": 0.36900363446409584,
+    "max_diff_rotation_vector": 4.844662657356719e-06
+   },
+   "max_rel_published": 0.8916017763258358,
+   "max_rel_corrected": 0.8916017763258358
+  }
+ }
+}

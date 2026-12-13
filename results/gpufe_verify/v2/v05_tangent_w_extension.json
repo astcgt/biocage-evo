@@ -1,0 +1,62 @@
+{
+ "prov": {
+  "time": "2026-12-13 15:07:17",
+  "git": "b33ccc6",
+  "dirty_gpufe": true,
+  "inputs": {
+   "biocage_simulation_test_oct2026/human_study/al_v2/pilot_mu03rN/p014/w_extension/case.feb": "d37ebd14a5a5d833c3ce74f888080481631df8e9ce9e048ce8bfaa78b25f5f56"
+  },
+  "opts": {
+   "amp": 0.05
+  },
+  "gpu": "0"
+ },
+ "groups": [
+  {
+   "kind": "ortho",
+   "elements": 47504,
+   "tested": 4000,
+   "nodes": 4,
+   "rel_err": 5.847316825078849e-16,
+   "asym": 1.7541950475236546e-16,
+   "closed_form": true,
+   "t_closed": 0.004204750061035156,
+   "t_ad": 0.8142590522766113
+  },
+  {
+   "kind": "neo",
+   "elements": 47596,
+   "tested": 4000,
+   "nodes": 4,
+   "rel_err": 5.107351316183545e-16,
+   "asym": 2.0429405264734179e-16,
+   "closed_form": true,
+   "t_closed": 0.006444215774536133,
+   "t_ad": 0.005451679229736328
+  },
+  {
+   "kind": "neo",
+   "elements": 960,
+   "tested": 960,
+   "nodes": 8,
+   "rel_err": 3.8580477677861136e-16,
+   "asym": 1.543219107114445e-16,
+   "closed_form": true,
+   "t_closed": 0.0011754035949707031,
+   "t_ad": 0.006045818328857422
+  },
+  {
+   "kind": "gentps",
+   "elements": 22440,
+   "tested": 4000,
+   "nodes": 8,
+   "rel_err": 4.975441066687881e-15,
+   "asym": 2.764133925937718e-16,
+   "closed_form": true,
+   "t_closed": 0.029545068740844727,
+   "t_ad": 0.04001665115356445
+  }
+ ],
+ "max_rel_err": 4.975441066687881e-15,
+ "PASS": true
+}

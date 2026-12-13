@@ -10,9 +10,9 @@ V22（速度與完成，停損關卡）通過：gpufe 在 commit 85a3847 用同�
 
 ## 一、方法
 
-- 器材量的物理量：gpufe 一次完整計算的牆鐘秒數（`v22_speed.py` 從讀檔開始計到結束）；是否算到 t 9.5；C3 剛體參考點位移（mm）與 FEBio 定義的 Euler 角（rad）。
+- 器材量的物理量：gpufe 一次完整計算的牆鐘秒數（`v22_speed.py` 從讀檔開始計到結束）；是否算到 t 9.5；C3 剛體參考點位移（mm）與旋轉向量三分量（rad，轉軸 × 轉角；見文末勘誤）。
 - 真值／比較對象的物理量：FEBio＋cuDSS 同一份輸入的牆鐘秒數（各案 `resources.json` 的 wall_s）；FEBio 是否正常結束；FEBio `C3pot.txt` 的同六個分量。
-- 同一種物理量嗎：是。兩邊都是「一個設計從讀檔到算完的等待秒數」，角度用 FEBio `quatd::GetEuler` 的同一定義由 gpufe 的旋轉矩陣換算；位移都是材料 2 參考點（原點）的位移。
+- 同一種物理量嗎：是（勘誤後）。兩邊都是「一個設計從讀檔到算完的等待秒數」；角度兩邊都是旋轉向量分量（FEBio `thx/thy/thz` = `FELogRigidBodyAngPos*`，轉軸 × 轉角），gpufe 由旋轉矩陣換算；位移都是材料 2 參考點（原點）的位移。12:49 的第一版把 FEBio 的 `thx/thy/thz` 當成 Euler 角來比，兩者不是同一個量，見文末勘誤。
 - 若否，合法的統計量是：不適用。
 
 ## 二、資料
@@ -47,3 +47,10 @@ V22（速度與完成，停損關卡）通過：gpufe 在 commit 85a3847 用同�
 - 不能說接觸力與 FEBio 相同：方塊測試的法向力比 FEBio 高 2–4 %（`results/gpufe_verify/gate1c/gate1c_report.json`），這是 V2b／V10 的題目。
 - 預先註冊的預測（≥ 5 倍機率 35 %、最可能 2–4 倍）偏悲觀，照實記錄；p062 的正式值是開發後才量的，獨立證據只有 p063 一次。
 - `prov.dirty_gpufe` 為 True 是因為 `gpufe/verify/v17g_hold_restart.py` 有本次之前就存在的未 commit 修改；求解器檔案在 85a3847 是乾淨的。
+
+## 勘誤（2026-12-13 下午）
+
+- 錯在哪：第一版用 `quatd::GetEuler` 的 Euler 角去比 FEBio `C3pot.txt` 的 `thx/thy/thz`。查原始碼（`FEBioMech/FEBioMechData.cpp` 的 `FELogRigidBodyAngPosX/Y/Z`）後確認，這三欄是旋轉向量（轉軸 × 轉角），不是 Euler 角。這是在寫動態步小關卡（gate 1e）時，三軸同時轉動的剛體對不上才發現的。
+- 怎麼更正：沒有重跑任何一次（p063 保留輸入仍只跑過那一次）。把已存的 Euler 角換回旋轉矩陣（R = Rz·Ry·Rx，就是存檔時所用公式的反運算），再換成旋轉向量，重算與 FEBio 的差。結果在 `results/gpufe_verify/v2/v22_agreement_erratum_rotvec.json`。
+- 數字變多少：p062 的 thx 1.41 % → 1.43 %、thy 2.35 % → 2.35 %、thz 0.73 % → 0.74 %；p063 的 thx 1.30 % → 1.34 %、thy 2.01 % → 2.01 %、thz 0.74 % → 0.76 %。兩案的最大差仍由 x 位移決定，維持 2.7 % 與 2.3 %（閘門 5 %）。
+- 判定：不變（通過）。原因是這兩案 C3 幾乎只繞一個軸轉，兩種角度定義在這種情況下只差二階小量。`v22_speed.py` 已改成輸出旋轉向量。
