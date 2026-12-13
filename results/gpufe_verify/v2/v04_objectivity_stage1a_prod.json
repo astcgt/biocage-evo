@@ -1,0 +1,54 @@
+{
+ "prov": {
+  "time": "2026-12-13 17:53:47",
+  "git": "c7620ff",
+  "dirty_gpufe": true,
+  "inputs": {
+   "biocage_simulation_test_oct2026/human_study/al_v2/pilot_mu03rN/p131/w_extension/case.feb": "6522d85bf5e7c82eaacef155e319773daecf6009ce5bed3b50552432f632d83c"
+  },
+  "opts": {
+   "t_eval": 5.0
+  },
+  "gpu": "0"
+ },
+ "rotation_deg": 37,
+ "stretch": "affine +-5 % per entry, quadratic 2 %",
+ "rows": {
+  "tet4 ortho": {
+   "elements": 47504,
+   "rel": 1.7106563008904158e-13,
+   "force_norm": 26321.689750231828,
+   "control_unrotated": 0.4724533622375278
+  },
+  "tet4 neo": {
+   "elements": 47596,
+   "rel": 1.9240638146251354e-13,
+   "force_norm": 252.12233184382904,
+   "control_unrotated": 0.4843515357210594
+  },
+  "hex8 neo": {
+   "elements": 960,
+   "rel": 4.0147324231548516e-13,
+   "force_norm": 6.352129705449024,
+   "control_unrotated": 0.4492941082672125
+  },
+  "hex8 gentps": {
+   "elements": 23375,
+   "rel": 7.576561314435118e-13,
+   "force_norm": 85.11203492961984,
+   "control_unrotated": 0.5636219664986528
+  },
+  "springs": {
+   "rel": 1.8371175905682554e-14,
+   "force_norm": 0.262826291694385
+  },
+  "whole model": {
+   "net_force_rel": 7.289328979756509e-18,
+   "net_moment_rel": 1.0508762945309061e-18
+  }
+ },
+ "worst": 7.576561314435118e-13,
+ "control_min": 0.4492941082672125,
+ "control_ok": true,
+ "PASS": true
+}

@@ -1,8 +1,8 @@
 # gpufe (in-house GPU implicit solver) - verification record
 
-Status of 2026-12-13 (17:45). Plan: `docs/GPUFE_VERIFICATION_PLAN.md` (23 items, V1-V23; "done" = section 8 of the plan).
+Status of 2026-12-13 (18:00). Plan: `docs/GPUFE_VERIFICATION_PLAN.md` (23 items, V1-V23; "done" = section 8 of the plan).
 
-**Not complete. 1 of 23 items passed (V22). The registered comparison with FEBio on friction decks (V21a, a part of V21)
+**Not complete. 3 of 23 items passed (V22, V4, V5b). The registered comparison with FEBio on friction decks (V21a, a part of V21)
 failed twice: with gpufe's own increments (V21A) and with FEBio's time points (V21D).**
 **Restriction R04 stays: gpufe results are not used to rank a design or to give a verdict.**
 
@@ -26,9 +26,9 @@ OPEN = not started.
 | V2a | same internal forces for the same state | <= 1e-4 or the noise floor | OPEN | |
 | V2b | same contact resultants | <= 5 % | OPEN | |
 | V3 | materials right over the production strain range | <= 1e-6 | OPEN (script `gpufe/verify/v03_materials.py` written, not run) | gate 1 covers one deformation gradient per material (< 5e-12) |
-| V4 | objectivity | <= 1e-8 | DEV: 6.9e-13 on the production model (4 element groups and springs). Intact segment deck (fibre material) not run | `v2/v04_objectivity_dev_prod.json` |
+| V4 | objectivity | <= 1e-8 | PASSED: 7.6e-13 on a production friction deck (p131), 9.2e-13 on the intact segment deck (fibre material); control row (reference force not rotated) 0.39 at least. Element forces and springs only; contact objectivity is V15 | `v2/GPUFE_STAGE1A_CONCLUSION_AUDIT.md` |
 | V5 | tangent consistent with the residual | order 1.9-2.1; deliberate approximations stated | DEV: element tangents against automatic differentiation 5e-15; global Taylor test order 2.0 without friction. With friction the order is 2 only for steps below 1e-7 mm (the stick range is a few nanometres). Deliberate approximation: master vertex normals constant in the tangent (relative size 1e-4) | `v2/v05_tangent_w_extension.json`, `v2/v05_taylor_dev_prod_t2.35.json`, `v2/v05_taylor_dev_p062_t1.5.json` |
-| V5b | force continuous at the stick / slip switch | <= 1 % | DEV: normal force identical in stick and slip (difference 0) | `v2/v05b_stick_slip_normal.json` |
+| V5b | force continuous at the stick / slip switch | <= 1 % | PASSED: normal force identical in stick and slip (difference 0) for the rounding widths 0.005, 1e-4, 1e-5 mm; the law before 2026-12-13 kept as a control (92 % difference). One node on a flat facet only | `v2/GPUFE_STAGE1A_CONCLUSION_AUDIT.md` |
 | V6 | one stop rule passes every gate | last two levels within 0.1 % | OPEN (gates 1b-1d still use the relaxation solver with their own tolerances) | |
 | V7 | reproducible | <= 1e-6 | OPEN | |
 | V8-V16 | contact and friction benchmarks | see plan | OPEN. Related gate results: gate 1c (Coulomb ratio within 0.5 %; normal force 3 % above FEBio at every load, cause open), gate 1d (stick memory) | `gate1c/gate1c_report.json`, `gate1d/gate1d_report.json` |
