@@ -1,0 +1,143 @@
+{
+ "prov": {
+  "time": "2026-12-13 16:29:41",
+  "git": "a981a29",
+  "dirty_gpufe": true,
+  "inputs": {
+   "biocage_simulation_test_oct2026/human_study/al_v2/physio_fric3/p014/case.feb": "a67ee6d615cdded11763627898ad59a94fc34dcc1bb278ec4b572621a175096d"
+  },
+  "opts": {
+   "args": [
+    "read",
+    "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/physio_fric3/p014/case.feb",
+    "v21c_A",
+    "v21c_B"
+   ]
+  },
+  "gpu": "0"
+ },
+ "case": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/physio_fric3/p014/case.feb",
+ "step": [
+  3.0,
+  3.5
+ ],
+ "tol_mm": 0.01,
+ "febio_times": 47,
+ "febio": {
+  "slip_end": [
+   0.04738066024341483,
+   0.000418915483276879,
+   -0.025019039564118644
+  ],
+  "slip_end_norm": 0.05358222462715573,
+  "c3_x_max": 0.26869984434,
+  "c3_z_max": 0.877199481086
+ },
+ "arms": {
+  "A": {
+   "tag": "v21c_A",
+   "stop": "finished",
+   "t_end": 3.4999999999999982,
+   "git": "e30eb06",
+   "dirty": true,
+   "opts": {
+    "verbose": false,
+    "log_every": 0
+   },
+   "increments_in_step": 10,
+   "iterations_in_step": 124,
+   "cuts_in_step": 0,
+   "time_points_equal_febio": false,
+   "slip_end": [
+    0.02490716598985064,
+    0.0001886411854897458,
+    -0.021418471865347746
+   ],
+   "slip_end_norm": 0.03285047092797192,
+   "diff_end_mm": 0.02276126222270277,
+   "max_diff_in_step_mm": 0.02287595662917589,
+   "t_of_max": 3.23986,
+   "c3_x_max": 0.23934640929387707,
+   "c3_z_max": 0.8581466184262692,
+   "complete": true
+  },
+  "B": {
+   "tag": "v21c_B",
+   "stop": "finished",
+   "t_end": 3.5,
+   "git": "a981a29",
+   "dirty": true,
+   "opts": {
+    "verbose": false,
+    "log_every": 0,
+    "time_points": [
+     3.05,
+     3.07846,
+     3.10523,
+     3.1265,
+     3.14711,
+     3.16028,
+     3.16765,
+     3.17337,
+     3.17808,
+     3.18223,
+     3.18799,
+     3.19375,
+     3.19769,
+     3.20081,
+     3.2074,
+     3.21253,
+     3.21615,
+     3.21897,
+     3.22149,
+     3.22394,
+     3.22806,
+     3.23206,
+     3.23606,
+     3.23986,
+     3.24527,
+     3.25594,
+     3.26954,
+     3.28441,
+     3.29768,
+     3.31017,
+     3.32398,
+     3.33523,
+     3.34935,
+     3.36304,
+     3.3742,
+     3.38442,
+     3.39406,
+     3.40314,
+     3.41147,
+     3.42472,
+     3.43797,
+     3.44925,
+     3.4634,
+     3.47636,
+     3.48765,
+     3.49828
+    ]
+   },
+   "increments_in_step": 48,
+   "iterations_in_step": 270,
+   "cuts_in_step": 1,
+   "time_points_equal_febio": false,
+   "slip_end": [
+    0.04445396791423466,
+    0.0006144295682050982,
+    -0.02293305943713629
+   ],
+   "slip_end_norm": 0.050024573982806846,
+   "diff_end_mm": 0.0035993147732940344,
+   "max_diff_in_step_mm": 0.008517928608177315,
+   "t_of_max": 3.14711,
+   "c3_x_max": 0.28650107007957176,
+   "c3_z_max": 0.8893221643321717,
+   "complete": true
+  }
+ },
+ "verdict": "void (arm B did not take FEBio's time points: increments were cut)",
+ "ratio_B_over_tol": 0.35993147732940345,
+ "ratio_B_over_A": 0.1581333556143459
+}
