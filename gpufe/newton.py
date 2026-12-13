@@ -41,10 +41,17 @@ class NewtonSolver(S.Solver):
         o = dict(compile=False, compile_contact=True, dtol=None, etol=None, rtol=None, stop_unconverged=True, max_newton=60, refactor_every=None, ls_conv_min=0.1, max_cuts=6, reg=1e-16, res_abs=0.05, line_search='energy', max_du=0.05, ls_min=0.01, ls_iter=5, contact_band=0.05, ls_max=6,
                  matrix='spd', solve_tol=1e-8, halo=24, threads=2, profile=False,
                  quasi=True, max_ups=15, qn_rho=0.6, qn_grow=2.0, qn_cmax=1e5, rigid_static_kin=True, friction_tangent='consistent', contact_delta=None, contact_delta_dynamic=1e-5, dyn_inc_factor=1,
-                 time_points=None)
+                 time_points=None, deterministic=False)
         o.update(opts or {}); super().__init__(model, o)
         self._pattern = None; self._ds = None; self._dsP = None; self.tm = {}; self.tn = {}; self._mode = None; self._spd_off = False; self._solvers = {}; self._qn = []; self._fkey = None; self._need_fac = False
         self._mt = _mt_lib(); contact.COMPILE = bool(self.o['compile_contact'])
+        if self.o['deterministic']:
+            # bit-repeatable runs (plan item V7; default off: about 1.6 times the wall time on the tied production deck and
+            # 7 - 15 GB of device memory per factorisation): ordered scatter-adds in torch (a setting of the whole process)
+            # and the deterministic kernels of cuDSS, which need the hybrid execute mode off, so no threading layer.
+            if not _os.environ.get('CUBLAS_WORKSPACE_CONFIG'):
+                raise RuntimeError('deterministic=True needs the environment variable CUBLAS_WORKSPACE_CONFIG=:4096:8, set before the process starts')
+            torch.use_deterministic_algorithms(True); self._mt = None
         # width of the contact rounding (contact.smooth_pos; module value: one model per process). Static steps: contact_delta
         # (None: contact.DELTA as loaded, 0.005 mm). Dynamic steps: contact_delta_dynamic (None: as static). See _set_delta.
         self._delta_static = float(contact.DELTA if self.o['contact_delta'] is None else self.o['contact_delta']); contact.DELTA = self._delta_static
@@ -301,6 +308,9 @@ class NewtonSolver(S.Solver):
         else:
             t0 = _time.time()
             if e is not None: e['ds'].free()
+            if self.o['deterministic']:                                   # all-on-device factors (7 - 15 GB each for the production
+                for m_ in [m_ for m_ in self._solvers if m_ != mode]:     # deck): keep the solver of one matrix type only
+                    self._solvers.pop(m_)['ds'].free()
             self._free_gpu_pools()                                        # a new plan follows: give cached blocks back first
             n = Kr.shape[0]; e = dict(shape=Kr.shape, nnz=Kr.nnz, indptr=Kr.indptr.copy(), indices=Kr.indices.copy(), b=cp.zeros(n, dtype=np.float64))
             if mode == 'general': e['A'] = Kr.copy(); typ, view = _MT.GENERAL, _VT.FULL
@@ -312,6 +322,12 @@ class NewtonSolver(S.Solver):
                 typ, view = (_MT.SPD if mode == 'spd' else _MT.SYMMETRIC), _VT.UPPER
             e['ds'] = DirectSolver(e['A'], e['b'], options=DirectSolverOptions(sparse_system_type=typ, sparse_system_view=view, multithreading_lib=self._mt))
             if self._mt: e['ds'].plan_config.host_nthreads = int(self.o['threads'])
+            if self.o['deterministic']:
+                from nvmath.bindings import cudss as _cd
+                v = np.ones((1,), dtype=_cd.get_config_param_dtype(_cd.ConfigParam.DETERMINISTIC_MODE))
+                _cd.config_set(e['ds'].config_ptr, _cd.ConfigParam.DETERMINISTIC_MODE, v.ctypes.data, v.dtype.itemsize)
+                w = np.zeros_like(v); sz = np.zeros((1,), dtype=np.uint64)
+                _cd.config_get(e['ds'].config_ptr, _cd.ConfigParam.DETERMINISTIC_MODE, w.ctypes.data, w.dtype.itemsize, sz.ctypes.data); assert int(w[0]) == 1
             self._retry_alloc(e['ds'].plan); self.n_plans = getattr(self, 'n_plans', 0) + 1; self._solvers[mode] = e
             self._tick('cuDSS plan', t0)
         self._ds = e['ds']; self._b = e['b']
@@ -543,6 +559,9 @@ class NewtonSolver(S.Solver):
         self._dofmap(x)
         g, r = self._gres(x)
         tol = self._tols()
+        # absolute floor: the option, or with res_abs='deck' FEBio's min_residual of the step (FEBio tests normR1 < min_residual
+        # with normR1 the SQUARED residual norm, FESolidSolver2::Quasin; its default 1e-20 is a floor of 1e-10)
+        res_abs = float((getattr(self, 'ctl', None) or {}).get('min_residual') or 1e-20) ** 0.5 if o['res_abs'] == 'deck' else float(o['res_abs'])
         nfac = 0; tot = 0; naug = 0; key = (self.nd, getattr(self, '_step_id', 0)); nonsym = self._nonsym()
         while True:                                                       # augmented Lagrangian passes (FEBio laugon)
             conv = False; it = 0; U = torch.zeros(self.nd, dtype=DT, device=self.dev); why = 'max_newton'
@@ -592,10 +611,10 @@ class NewtonSolver(S.Solver):
                 # a strongly cut line step makes the displacement / energy norms small without equilibrium (FEBio: s < LSmin)
                 # absolute floor: total out-of-balance force <= res_abs (0.05) N over the whole model (loads: 1.5 N m moments, joint
                 # forces of tens of N); FEBio's relative norms alone stall when an increment starts almost in equilibrium
-                if (ok and a >= o['ls_conv_min']) or normR1 <= 1e-24 * max(normRi, 1e-300) or float(g.norm()) <= o['res_abs']:
+                if (ok and a >= o['ls_conv_min']) or normR1 <= 1e-24 * max(normRi, 1e-300) or float(g.norm()) <= res_abs:
                     # which rule accepted the iterate (report only, plan item V6): 'rel' = displacement / energy / residual ratios,
                     # 'rel+floor' = both hold, 'floor' = only the absolute residual floor, 'tiny' = residual ratio 1e-12
-                    rel = bool(ok and a >= o['ls_conv_min']); fl = float(g.norm()) <= o['res_abs']
+                    rel = bool(ok and a >= o['ls_conv_min']); fl = float(g.norm()) <= res_abs
                     conv_by = 'rel+floor' if rel and fl else 'rel' if rel else 'floor' if fl else 'tiny'
                     conv = True; break
             if not conv or not self._augment(naug): break
