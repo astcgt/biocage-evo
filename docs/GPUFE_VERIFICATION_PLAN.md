@@ -107,3 +107,13 @@ V1–V23 全過，或未過項由 PI 書面接受；qa-auditor 獨立核對；`r
 **上網核對到書目**：Zimmerman & Ateshian 2018, J Biomech Eng 140(8):081013（公開模型 repo.febio.org project 68）；Andersson & Klarbring 2001, Phil Trans R Soc A 359:2519–2539（全文未讀）；Klarbring 1990（摘要轉述）；Laursen & Simo 1993, IJNME 36(20):3451–3485；Alart & Curnier 1991, CMAME 92(3):353–375；Goyal, Ruina & Papadopoulos 1991, Wear 143(2):307–330；Viceconti et al. 2000, J Biomech 33(12):1611–1618；Anderson, Ellis & Weiss 2007, CMBBE 10(3):171–184；ASME V&V 10-2019；Oberkampf & Roy 2010；Roy 2005, J Comput Phys 205:131–156；Zavarise & De Lorenzis 2009。
 **只見二手引用**：Taylor & Papadopoulos 1991。**未於本次核對的教科書**：Johnson 1985；Wriggers 2006。**已在 `paper/LITERATURE.md`**：ASME V&V 40／FDA 2023、Maas 2012。
 **獨立審查（2026-11-05，一個未看過我結論的 agent，只讀程式與計畫）**：12 條發現，採納 11 條寫入本版。未全採納：「密度讓力矩差很多」我重讀 drive.txt 後只確認 6224 是單點假狀態，18755 未重現，兩密度的平台差約 6 %；「摩擦只在 PI 還需要時才做」未採納，因 PI 2026-11-03 已把摩擦定為設計閘，但採納「先量速度」。審查者未執行任何程式，數字中的手算已標明。
+
+## 10. 2026-12-13 恢復開發（v0.3 增補，其餘條文不動）
+- PI 2026-12-13 指示完成 GPU 隱式求解器。解讀：11-06 的暫停解除，開發與驗證繼續；限制 R04 不變，第 8 節的解除條件不變。
+- 標「提」的門檻一律照本文件所寫的數值採用（授權自行決定，PI 可撤回），不因結果調整。
+- P1 改寫：生產窗口現在不用 rigid joint，改用剛體的相對指定轉角（`prescribed type="relative"`，三個轉角同時指定，平移自由）。gpufe 要支援的是這個；部分轉角指定仍須報錯，不可略過。
+- P3（原定由 PI 決定）先採建議值：gpufe 解與生產檔相同的方程式，即 analysis 為 dynamic 的步驟帶密度項與 FEBio 的時間積分參數；另外回報同一題在靜態極限的讀值差當敏感度。理由：先讓「兩邊解同一組方程式」成立，差異才有辦法歸因。列入待決事項，PI 可改。
+- V1 的對象改為現行生產檔（`pilot_mu03rN` 一類：μ 0.3、相對轉角驅動、stick memory、全牛頓法、min_residual），11-05 的缺陷清單要重做。
+- V22 的重測依 `results/gpufe_verify/v2/GPUFE_V22_PREREGISTRATION.md`（保留輸入 p063、解的一致性閘門）。
+- 每個關卡的結果在說出口之前寫結論稽核（`postflight --check`）。
+
