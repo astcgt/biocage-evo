@@ -21,8 +21,11 @@ for tag in sys.argv[2:]:
              counts=r.get('counts'))
     tp = r['prov']['opts'].get('time_points')
     if tp:
-        tg = [x['t'] for x in r['rows'] if x['t'] > min(tp) - 1e-9]; fp = np.array(tp)
-        w['febio_points'] = len(tp); w['extra_points'] = int(sum(np.abs(fp - t).min() > 2e-5 for t in tg if abs(t - round(t * 2) / 2) > 1e-6))
+        fp = np.array(tp); on = lambda t: bool(np.abs(fp - t).min() <= 2e-5)
+        dyn = {x['step'] for x in r['rows'] if on(x['t'])}                  # the steps that hold FEBio time points (the dynamic steps)
+        last = {st: max(x['t'] for x in r['rows'] if x['step'] == st) for st in dyn}
+        w['febio_points'] = len(tp)                                         # extra: increments of those steps that are neither a FEBio point nor the step end
+        w['extra_points'] = int(sum(1 for x in r['rows'] if x['step'] in dyn and not on(x['t']) and x['t'] < last[x['step']] - 1e-9))
         w['missed_febio_points'] = int(sum(np.abs(np.array([x['t'] for x in r['rows']]) - f).min() > 2e-5 for f in fp))
     if s:
         L = max(REL * s['febio_norm_last'], FLOOR)

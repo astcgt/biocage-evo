@@ -1,8 +1,9 @@
 # gpufe (in-house GPU implicit solver) - verification record
 
-Status of 2026-12-13 (18:15). Plan: `docs/GPUFE_VERIFICATION_PLAN.md` (23 items, V1-V23; "done" = section 8 of the plan).
+Status of 2026-12-13 (18:27, after the independent audit `human_study/qa/audits/QA_AUDIT_2026-12-13_gpufe.md` of the platform repository). Plan: `docs/GPUFE_VERIFICATION_PLAN.md` (23 items, V1-V23; "done" = section 8 of the plan).
 
-**Not complete. 4 of 23 items passed (V22, V3, V4, V5b). The registered comparison with FEBio on friction decks (V21a, a part of V21)
+**Not complete. Of the 23 numbered items 3 passed in full (V22, V3, V4) and one sub-item passed (V5b; V5 itself is a
+development result): 4 of the 25 rows of the plan table. The registered comparison with FEBio on friction decks (V21a, a part of V21)
 failed twice: with gpufe's own increments (V21A) and with FEBio's time points (V21D).**
 **Restriction R04 stays: gpufe results are not used to rank a design or to give a verdict.**
 
@@ -12,7 +13,9 @@ penalty contact with Coulomb friction (consistent non-symmetric tangent), rigid 
 
 ## Status of each item
 
-Words used: PASSED = registered before the run, run once at a committed code state, conclusion audit checked.
+Words used: PASSED = registered before the run, run once at a committed code state, conclusion audit checked. For V21C,
+V21D, stage 1A and V3 the code state is proven by a git status record before and after the run; for V22 and V21A no such
+record was kept (the result files carry a dirty flag; the reasons are written in their audits and cannot be re-checked).
 FAILED = the same, with a failing result. DEV = a script exists and gave a development result; no registration, no audit.
 OPEN = not started.
 
@@ -21,14 +24,14 @@ OPEN = not started.
 | P1 | relative prescribed rigid rotation; a partly constrained rotation must not be skipped silently | - | done (code) | `gpufe/newton.py` `_prescribe_rigid` (raises for 1 or 2 constrained axes) |
 | P2 | load curves of the friction coefficient and of the penalty take effect | - | done (code) | `gpufe/solver.py` `_update_friction`; V1 value checks |
 | P3 | which equations gpufe approximates | - | chosen: the production equations (dynamic steps); PI pending item 47 | gate 1e |
-| V22 | worth it (stop rule): speed and completion on the tied decks | >= 5 times FEBio + cuDSS, C3 history within 5 % | PASSED: p062 9.3 times, hold-out p063 9.4 times, C3 within 2.7 % / 2.3 % | `v2/GPUFE_V22_CONCLUSION_AUDIT.md` (with an erratum: FEBio's thx / thy / thz are the rotation vector; verdict unchanged); regression at the present code: `v2/v22_speed_regress_p062_tied.json` (same 961 iterations, same 2.7 %) |
+| V22 | worth it (stop rule): speed and completion on the tied decks | >= 5 times FEBio + cuDSS, C3 history within 5 % | PASSED: p062 9.3 times, hold-out p063 9.4 times, C3 within 2.7 % / 2.3 % | `v2/GPUFE_V22_CONCLUSION_AUDIT.md` (with an erratum: FEBio's thx / thy / thz are the rotation vector; verdict unchanged); regression on the working tree that became commit b6cc2c6: `v2/v22_speed_regress2_p062_tied.json` (961 iterations, as registered) (same 961 iterations, same 2.7 %) |
 | V1 | the reader drops nothing silently | 0 defects | DEV: whole-tree audit, 0 defects and 0 unknown entries on the production friction decks (p014, p038 extension / flexion, p026) and the tied decks; restart step equals the last deck step. Open parts of V1: echo checks, auto-penalty error, stage-switch tests | `v2/v01_reader_audit_dev.json`, `v2/v01_reader_audit_dev_holdout.json`, `v2/v01_reader_audit_tied_v22.json` |
 | V2a | same internal forces for the same state | <= 1e-4 or the noise floor | OPEN | |
 | V2b | same contact resultants | <= 5 % | OPEN | |
-| V3 | materials right over the production strain range | <= 1e-6 | PASSED: 12 materials of two solved hold-out states (p105 extension, p093 flexion; strain measure up to 0.94), 200 deformation gradients each against one-element FEBio models: worst 1.5e-8 (set by undeformed samples; 1e-12 where there is stress); control per material (stiffness + 1e-4) 2e-5 at least. The fibre material of the intact segment is not covered | `v2/GPUFE_V3_CONCLUSION_AUDIT.md` |
-| V4 | objectivity | <= 1e-8 | PASSED: 7.6e-13 on a production friction deck (p131), 9.2e-13 on the intact segment deck (fibre material); control row (reference force not rotated) 0.39 at least. Element forces and springs only; contact objectivity is V15 | `v2/GPUFE_STAGE1A_CONCLUSION_AUDIT.md` |
+| V3 | materials right over the production strain range | <= 1e-6 | PASSED: 12 material blocks (9 distinct parameter sets; the 6 cage sets were not used in development) of two solved hold-out states (p105 extension, p093 flexion; strain measure up to 0.94), 200 deformation gradients each against one-element FEBio models: worst 1.5e-8 (set by undeformed samples through the denominator floor); above the floor 2e-12 to 4e-12 for the cage materials and 3.4e-10 at most for bone. The control (first stiffness parameter + 1e-4) is 20 to 200 times the limit, not the 2 times of plan section 2.4. The fibre material of the intact segment is not covered | `v2/GPUFE_V3_CONCLUSION_AUDIT.md` |
+| V4 | objectivity | <= 1e-8 | PASSED: 7.6e-13 on a production friction deck (p131), 9.2e-13 on the intact segment deck (fibre material; the same model as in development, another load file). The control row of the script cannot fail and proves nothing. Element forces and springs only; contact objectivity is V15 | `v2/GPUFE_STAGE1A_CONCLUSION_AUDIT.md` |
 | V5 | tangent consistent with the residual | order 1.9-2.1; deliberate approximations stated | DEV: element tangents against automatic differentiation 5e-15; global Taylor test order 2.0 without friction. With friction the order is 2 only for steps below 1e-7 mm (the stick range is a few nanometres). Deliberate approximation: master vertex normals constant in the tangent (relative size 1e-4) | `v2/v05_tangent_w_extension.json`, `v2/v05_taylor_dev_prod_t2.35.json`, `v2/v05_taylor_dev_p062_t1.5.json` |
-| V5b | force continuous at the stick / slip switch | <= 1 % | PASSED: normal force identical in stick and slip (difference 0) for the rounding widths 0.005, 1e-4, 1e-5 mm; the law before 2026-12-13 kept as a control (92 % difference). One node on a flat facet only | `v2/GPUFE_STAGE1A_CONCLUSION_AUDIT.md` |
+| V5b | force continuous at the stick / slip switch | <= 1 % | PASSED: normal force identical in stick and slip (difference 0) for the rounding widths 0.005, 1e-4, 1e-5 mm. With the present law (one normal-force function for both states) the difference is 0 by construction: this is a regression check against a return of the old law, a deterministic formula check for which registration has no blind value. One node on a flat facet only | `v2/GPUFE_STAGE1A_CONCLUSION_AUDIT.md` |
 | V6 | one stop rule passes every gate | last two levels within 0.1 % | OPEN (gates 1b-1d still use the relaxation solver with their own tolerances) | |
 | V7 | reproducible | <= 1e-6 | OPEN | |
 | V8-V16 | contact and friction benchmarks | see plan | OPEN. Related gate results: gate 1c (Coulomb ratio within 0.5 %; normal force 3 % above FEBio at every load, cause open), gate 1d (stick memory) | `gate1c/gate1c_report.json`, `gate1d/gate1d_report.json` |
@@ -55,8 +58,8 @@ output time inside the window.
 
 Verdict: not passed. All runs complete. The end states agree within 5 %; the paths inside the window do not.
 Where the difference starts (`v2/v21a_window_start.json`): equal at t 1; 0.004 mm at t 2 and t 3; at t 3.5 (end of the
-follower-load step) FEBio's slip is about twice gpufe's (0.093 against 0.047 mm for p038, 0.032 against 0.017 mm for
-p026). The free translation of C3 along x differs by 10-15 % of its largest value. Cause not quantified; candidates:
+follower-load step) FEBio's slip is 1.6 to 1.8 times gpufe's (vector: 0.098 against 0.053 mm for p038, 0.039 against
+0.025 mm for p026; x component 0.093 against 0.047 and 0.032 against 0.017 mm). The free translation of C3 along x differs by 10-15 % of its largest value. Cause not quantified; candidates:
 increment size in the dynamic steps (gpufe 0.05, FEBio 0.003-0.03), the rigid-body velocity that FEBio builds up in
 static steps, the 0.004 mm difference at seating. These three hold-out windows are used up.
 Note added later (verdict unchanged): the FEBio windows ran with stick memory, their parent runs (t 0 to 3.5, the same
@@ -75,7 +78,9 @@ on the time increments of the follower-load step. Tuning design p014, gpufe (dev
 | 0.0025 (stopped by hand at t 3.16) | 0.60 | 1.12 | not reached |
 | FEBio's own (first 0.05, then 0.0014 to 0.03; 60 increments) | 0.27 | 0.88 | 0.059 |
 
-Neither solver is converged in time in this step. FEBio's result is the result of its automatic increments.
+gpufe is not converged in time in this step (measured). For FEBio this is an inference, not a measurement: no FEBio run
+at a second increment size was made; FEBio's value is the result of its automatic increments. The peaks of the 0.0025
+row are lower bounds (the run stopped at t 3.16).
 V21C (registered): gpufe on FEBio's 46 time points of this step, deck `physio_fric3/p014` (friction coefficient 0.35).
 Void by its own gate: one of FEBio's intervals did not converge in gpufe and was cut in two. Descriptive numbers: slip
 difference at t 3.5 0.0228 mm with the deck increments, 0.0036 mm with FEBio's time points.
@@ -93,19 +98,23 @@ follower-load step (log of the parent run) and in the window (log of the restart
 | p093 flexion | 1.223 | 0.128 (10.5 %) | 0.128 | 0.061 | 8.7 % / 18.2 % | above L |
 | p110 flexion | 0.408 | 0.0235 | 0.0235 | 0.0204 | 7.6 % / 1.5 % | above L by 0.003 mm (at the limit) |
 
-Verdict: not passed. All runs complete; every FEBio time point was taken (6, 3, 0 extra points from cut increments).
+Verdict: not passed. All runs complete; every FEBio time point was taken (extra points from cut increments: p105 3, p093 8, p110 0).
 p093: until t 3.95 the difference stays below 0.053 mm; at t 3.976 (reaction moment about 2700 N mm, target moment
 1500 N mm) gpufe computes a sudden spring-back of the cage (slip 0.034 mm backwards in one increment, contact normal
 force 207 -> 172 N) that FEBio does not show. Cause not quantified. Read from the stored rows afterwards: FEBio's last
 three states (t 3.980, 3.994, 4.0; increments 0.009, 0.014, 0.006) carry a reaction force of -75, -72 and -94 N against
 the -100 N follower load (the production read-out program reports the largest force residual of this window as 34 N; it
-is 0.4 to 4.8 N in the other windows), so FEBio is in a dynamic transient there too and crosses it in three increments;
-gpufe did not converge on the first of them and cut it. The material law is not the cause (V3 on this state: 4e-12).
+is 0.35 to 4.8 N in the other five compared windows; `results/method/fric/pilot_mu03rN__*.e04.json`), so FEBio is in a
+dynamic transient there too and crosses it in three increments. p093 is not the only window of that batch with a large
+residual: p117 flexion 39.7 N, p086 flexion 29.5 N, p079 extension 20.1 N, p125 flexion 11.2 N (none compared yet);
+gpufe did not converge on the first of them and cut it. The material law is not the cause (V3 on this state: 8e-12 at most above the denominator floor).
 p110: the difference grows slowly through the window.
 Exploratory read-out, chosen after the results were known (`v2/v21_target_moment_explore.json`): at the state where the
 reaction moment reaches the target moment (the state the production verdict program evaluates) the slip difference is
 0.022 mm of 0.886 mm for p093 and 0.010 mm of 0.158 mm for p110. Not a verdict; a design input for the next registration.
-Counts over both attempts (no rule is claimed from them):
+Counts over both attempts (read-out R1 only; the tuning deck is included and is not evidence; no rule is claimed).
+By the registered rule a window either is within L or is not: "at the limit" is a description added afterwards. R2 (C3
+x position within 5 %) failed in all three V21A windows (14.5 / 9.9 / 14.0 %) and in two of three V21D windows:
 
 | Time points of gpufe in the dynamic steps | Extension windows | Flexion windows |
 |---|---|---|
@@ -122,7 +131,8 @@ only: it cannot be the condition of use, because it needs the FEBio run it would
 1. Width of the contact rounding. The penalty kink is rounded over `contact.DELTA`. With the old single value 0.005 mm every
    loaded contact node of the production deck sat inside the rounding (working penetration 3e-5 mm): normal stiffness 10
    times below the penalty, and 30-45 Newton iterations per dynamic increment. Now: static steps 0.005 mm, dynamic steps
-   1e-5 mm (`NewtonSolver._set_delta`), 4-12 iterations. The static value is a regularisation of the first touch and is
+   1e-5 mm (`NewtonSolver._set_delta`): 4 to about 30 iterations per dynamic increment, median about 10 (registered runs;
+   the 0.005 mm case is `v2/v20_window_dev_p014_ext.json`, the narrow widths `v2/v20_window_dev_width_*.json`). The static value is a regularisation of the first touch and is
    NOT FEBio's contact law at low load: gate 1c has a low-load control row that fails by 209 % with 0.005 mm and a row
    with 1e-5 mm that matches the standard-load row. Widths of 1e-4 mm or less in the static seating step do not converge
    at the first touch (the cage, held on three pin nodes, moves as a whole in every iteration). FEBio passes that spot
@@ -134,7 +144,7 @@ only: it cannot be the condition of use, because it needs the FEBio run it would
 4. A static solution of the production deck does not exist past t 3.0 for this solver: the C3 body is released onto a cage
    held by friction only; the inertia term is needed, as in production.
 5. The release of C3 at t 3.0 is a step change. The bounce that follows, and the slip of the cage before the window, are
-   not converged in time (table above): the bounce height grows by a factor 2.4 from an increment of 0.05 to 0.0025. This
+   not converged in time (table above): the peak of the C3 x position grows by a factor 2.4 and the peak of z by 1.3 from an increment of 0.05 to 0.0025 (gpufe). This
    is a property of the deck protocol and the time integration; it concerns the FEBio production runs as well (PI pending
    item 49). An increment dependence of the translation at t 3.5 was measured before in FEBio (plan section 5: p139, p062)
    and attributed there to the re-anchoring of the stick point; the mechanism may differ, because gpufe shows the bounce
@@ -145,7 +155,7 @@ only: it cannot be the condition of use, because it needs the FEBio run it would
 
 ## Gates (formula level, against FEBio 4 on the same input)
 
-| Gate | What | Result at commit 64e776b and again at b6cc2c6 |
+| Gate | What | Result at commit 64e776b and again on the working tree that became b6cc2c6 (the gate reports carry no commit) |
 |---|---|---|
 | 1 patch | homogeneous deformation, element stress and nodal reactions | PASS: all materials < 5e-12, spring 5e-8 |
 | 1b equilibrium | clamped bar, every node displacement and reaction | PASS: 2.8e-8 / 1.5e-7 / 1.5e-6 |
@@ -155,3 +165,14 @@ only: it cannot be the condition of use, because it needs the FEBio run it would
 
 Formulas were transcribed from the FEBio 4 source in `third_party/FEBio` of the platform repository. Sign convention:
 FEBio node reactions = minus the internal force (checked in gate 1).
+
+## Independent audit (2026-12-13)
+
+`human_study/qa/audits/QA_AUDIT_2026-12-13_gpufe.md` (platform repository): no conflict with a PI decision, R04 intact; 0
+high, 7 medium, 13 low findings on the records. Corrected here and by errata in the five conclusion audits: the count of
+passed items, the wording about FEBio's time convergence (inference), the force-residual range, the extra points of p093
+(8), the x / z bounce factors, the material count, the claims about the control rows, the code-state proof of V22 / V21A.
+Open for the PI: the release condition of R04 is written in three different ways (plan section 8, the R04 text, the
+label text); convergence in gpufe can be declared by the 0.05 N residual floor alone (plan item V6, open); the controls of
+V3 / V4 / V5b do not follow plan section 2.4 (error of 2 times the limit).
+
