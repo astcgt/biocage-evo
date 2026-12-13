@@ -56,17 +56,15 @@ def _B(G):
     return B
 
 
-def gershgorin_rows(G, w, D, chunk=20000):
-    """row sums of |K_e| per element node (max over its 3 dofs): (E, n). D: (6, 6) or (E, 6, 6)."""
-    out = []
+def gershgorin_rows(G, w, D, chunk=20000, dev='cuda'):
+    """row sums of |K_e| per element node (max over its 3 dofs): (E, n). D: (6, 6) or (E, 6, 6). Computed on the GPU."""
+    out = []; tt = lambda a: torch.as_tensor(a, dtype=DT, device=dev)
     for s in range(0, len(G), chunk):
         Gc, wc = G[s:s + chunk], w[s:s + chunk]
-        B = _B(Gc)
-        Dc = D if D.ndim == 2 else D[s:s + chunk]
-        if Dc.ndim == 2: K = np.einsum('egia,ij,egjb,eg->eab', B, Dc, B, wc)
-        else: K = np.einsum('egia,eij,egjb,eg->eab', B, Dc, B, wc)
-        r = np.abs(K).sum(-1).reshape(len(Gc), -1, 3).max(-1)
-        out.append(r)
+        B = tt(_B(Gc)); Dc = tt(D if D.ndim == 2 else D[s:s + chunk])
+        DB = torch.einsum('ij,egjb->egib', Dc, B) if Dc.dim() == 2 else torch.einsum('eij,egjb->egib', Dc, B)
+        K = torch.einsum('egia,egib->eab', B * tt(wc)[:, :, None, None], DB)
+        out.append(K.abs().sum(-1).reshape(len(Gc), -1, 3).max(-1).values.cpu().numpy())
     return np.concatenate(out)
 
 

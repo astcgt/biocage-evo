@@ -9,6 +9,14 @@ sliding (frictionless or Coulomb friction, FESlidingElasticInterface::ContactTra
   else slip: p_n = max(eps * g, 0), t = p_n * n_master + mu * p_n * (direction of the tangential part of x_anchor - x_slave)
 tied (FETiedElasticInterface): x_slave is held to its master point (fixed barycentric coordinates) at the tie time, offset kept.
 two_pass: the same with the roles swapped, both passes added (as FEBio).
+
+Contact direction and gap (2026-12-13): the direction n is the vertex normal field of the master surface (area-weighted
+vertex normals, interpolated with the barycentrics of the closest point, normalised), the gap is g = (q - x_slave) . n and
+the force fades with the tangential offset of the slave from its closest point over a length l0 (a node beside the boundary
+edge of the master surface). Reasons: with the old direction (q - x_slave) / |q - x_slave| a node held at zero gap by an
+augmented-Lagrangian multiplier had an undefined direction on a facet edge (force jump of the size of the multiplier,
+tied p062 stalled at t 9.035); the facet normal jumps across interior edges. The normal force k * smooth(g + lam / k) is the
+same in stick and slip; the Coulomb test acts on the tangential part of the stick trial only (plan item V5b).
 """
 import numpy as np, torch
 from mech import DT
@@ -73,6 +81,8 @@ class Pass:
         self.s = torch.tensor(nodes, device=dev); self.A = torch.tensor(A, dtype=DT, device=dev)
         self.k = torch.tensor(eps_node(nodes) * A, dtype=DT, device=dev)          # N / mm per node
         self.tri = torch.tensor(tri_faces(master_faces), device=dev)
+        tr = self.tri.cpu().numpy(); ed = np.concatenate([np.linalg.norm(X[tr[:, i]] - X[tr[:, (i + 1) % 3]], axis=1) for i in range(3)])
+        self.l0 = 0.2 * float(np.median(ed))                         # fade length beside the boundary of the master surface
         n = len(nodes)
         self.cand = None
         self.anchor_tri = torch.zeros(n, 3, dtype=torch.long, device=dev); self.anchor_L = torch.zeros(n, 3, dtype=DT, device=dev)
@@ -103,6 +113,10 @@ class Pass:
         A_, B_, C_ = a[ar, k], b[ar, k], c[ar, k]
         nrm = torch.cross(B_ - A_, C_ - A_, dim=-1); nrm = nrm / nrm.norm(dim=-1, keepdim=True).clamp_min(1e-30)
         return tri, Lk, q[ar, k], nrm, d[ar, k]
+
+    def vertex_normals(self, x):
+        """unit area-weighted vertex normals of the master surface, (N, 3) (zero rows for other nodes)."""
+        return vertex_normals(x, self.tri)
 
     def set_anchor(self, x):
         """start of a load increment: Coulomb friction with stick memory (F-0003). A node that ended the last increment in
@@ -137,7 +151,7 @@ class Pass:
             self.force_t = fs
         else:
             fa, fs, fn_, stick, g = self._fn(x, self.s, self.tri[self.cand], k, self.R, self.mu, self.anchor_tri, self.anchor_L,
-                                             self.anchor_ok, x.shape[0], self.lam * psf)
+                                             self.anchor_ok, x.shape[0], self.lam * psf, self.tri, self.l0)
             self.force_t, self.force_n, self.stick, self.gap = fs, fn_, stick, g
         f += fa
 
@@ -160,45 +174,51 @@ DELTA = 0.005          # mm: the penalty kink at first touch is rounded over thi
 
 
 def smooth_pos(z, d: float = DELTA):
-    """C1 ramp: 0 for z <= 0, z^2 / (2 d) for 0 < z < d, z - d / 2 beyond (the force differs from the plain penalty by at
-    most k d / 2 at one node)."""
-    zc = z.clamp_min(0.0)
+    """C1 ramp centred on the kink: 0 for z <= -d / 2, (z + d / 2)^2 / (2 d) for |z| < d / 2, z beyond. For a penetration
+    above d / 2 the force is exactly the plain penalty k z (as FEBio); the rounding acts only within d / 2 of first touch
+    (largest difference k d / 8 at z = 0). Before 2026-12-13 the ramp started at z = 0 and the force was k d / 2 too low
+    for every node in contact (block test: normal force 10 % below FEBio)."""
+    zc = (z + 0.5 * d).clamp_min(0.0)
     return torch.where(zc < d, zc * zc / (2 * d), zc - d / 2)
 
 
-def gap_normal(ps, q, nf, c0: float = 0.2, c1: float = 0.5):
-    """signed gap and contact direction from the closest point q (facet normal nf, unit).
-    n = unit vector along q - ps (= nf inside a facet): continuous when the closest point moves across a facet edge /
-    vertex, where the facet normal jumps (that jump of the force stalled Newton at facet contact onset).
-    g = |q - ps| * S(c), c = cos(q - ps, nf): S = 1 for c >= c1 (inside a facet c = 1, at a smooth edge c ~ 1), smooth
-    fade to 0 at c <= c0, so a node beside the boundary edge of the master surface (c ~ 0, sign ambiguous; FEBio's ray
-    projection finds no facet there) gets no force instead of a force that flips sign. g < 0: in front (no force)."""
-    dv = q - ps; dn = dv.norm(dim=-1)
-    c = (dv * nf).sum(-1) / dn.clamp_min(1e-30)
-    u = ((c - c0) / (c1 - c0)).clamp(0.0, 1.0); Sm = u * u * (3 - 2 * u)
-    inside = dn <= 1e-12
-    g = torch.where(inside, torch.zeros_like(dn), torch.where(c > 0, dn * Sm, -dn))
-    n = torch.where(inside[:, None], nf, dv / dn.clamp_min(1e-30)[:, None] * torch.where(c >= 0, 1.0, -1.0).to(ps.dtype)[:, None])
-    return g, n
+def vertex_normals(x, tri_all):
+    a, b, c = x[tri_all[:, 0]], x[tri_all[:, 1]], x[tri_all[:, 2]]
+    cr = torch.cross(b - a, c - a, dim=-1)
+    vn = torch.zeros_like(x)
+    vn.index_add_(0, tri_all[:, 0], cr); vn.index_add_(0, tri_all[:, 1], cr); vn.index_add_(0, tri_all[:, 2], cr)
+    return vn / vn.norm(dim=-1, keepdim=True).clamp_min(1e-30)
 
 
-def sliding_fn(x, s, T, k, R: float, mu: float, anchor_tri, anchor_L, anchor_ok, N: int, lam):
+def gap_normal(ps, q, L, nA, nB, nC, l0: float):
+    """contact direction n (interpolated unit vertex normals at the closest point q, barycentrics L), signed gap
+    g = (q - ps) . n (> 0: the slave is behind the master surface) and the fade factor W in [0, 1]: 1 while the tangential
+    offset of the slave from q is zero (closest point inside the surface), smooth to 0 at an offset l0 (slave beside the
+    boundary edge; FEBio's ray projection finds no facet there)."""
+    n = L[:, 0:1] * nA + L[:, 1:2] * nB + L[:, 2:3] * nC
+    n = n / n.norm(dim=-1, keepdim=True).clamp_min(1e-30)
+    dv = q - ps; g = (dv * n).sum(-1)
+    lt = (dv - g[:, None] * n).norm(dim=-1)
+    u = (1.0 - lt / l0).clamp(0.0, 1.0); W = u * u * (3 - 2 * u)
+    return g, n, W
+
+
+def sliding_fn(x, s, T, k, R: float, mu: float, anchor_tri, anchor_L, anchor_ok, N: int, lam, tri_all, l0: float):
     ps = x[s]
-    tri, L, q, nrm, d = _project(ps, T, x)
-    g, nrm = gap_normal(ps, q, nrm)                           # g > 0: slave behind the master surface (penetration)
+    tri, L, q, nf, d = _project(ps, T, x)
+    vn = vertex_normals(x, tri_all)
+    g, nrm, W = gap_normal(ps, q, L, vn[tri[:, 0]], vn[tri[:, 1]], vn[tri[:, 2]], l0)   # g > 0: penetration
     g = torch.where(d < R, g, torch.full_like(g, -1.0))
-    pn = k * smooth_pos(g + lam / k)                         # lam: augmented Lagrangian multiplier (FEBio laugon)
+    pn = k * smooth_pos(g + lam / k) * W                     # lam: augmented Lagrangian multiplier (FEBio laugon)
     if mu > 0:
         xa = (anchor_L[:, :, None] * x[anchor_tri]).sum(1)
         dg = xa - ps                                          # anchor - slave
-        ft = k[:, None] * dg                                  # stick trial force on the slave
-        fn_ = (ft * nrm).sum(-1)
-        ftt = ft - fn_[:, None] * nrm
-        stick = anchor_ok & (fn_ > 0) & (ftt.norm(dim=-1) < mu * fn_)
-        tdir = dg - (dg * nrm).sum(-1, keepdim=True) * nrm
-        tdir = tdir / tdir.norm(dim=-1, keepdim=True).clamp_min(1e-30)
-        fslip = pn[:, None] * nrm + mu * pn[:, None] * tdir
-        fs = torch.where(stick[:, None], ft, fslip)
+        tt = k[:, None] * (dg - (dg * nrm).sum(-1, keepdim=True) * nrm)       # tangential stick trial on the slave
+        tn = tt.norm(dim=-1)
+        stick = anchor_ok & (pn > 0) & (tn <= mu * pn)
+        slip = (mu * pn / tn.clamp_min(1e-30))[:, None] * tt
+        ft = torch.where(stick[:, None], tt, torch.where((anchor_ok & (pn > 0))[:, None], slip, torch.zeros_like(tt)))
+        fs = pn[:, None] * nrm + ft
     else:
         stick = torch.zeros_like(g, dtype=torch.bool)
         fs = pn[:, None] * nrm
@@ -208,16 +228,20 @@ def sliding_fn(x, s, T, k, R: float, mu: float, anchor_tri, anchor_L, anchor_ok,
     return f, fs, (fs * nrm).sum(-1), stick, g
 
 
-def pair_forces(xe, k, R: float, lam):
+def pair_forces(xe, k, R, lam, nA, nB, nC, l0):
     """frictionless node-to-triangle penalty force of one slave node on its chosen master triangle, same formula as
-    sliding_fn; xe (n, 4, 3) = slave, a, b, c. Returns nodal forces (n, 4, 3). Used for the exact (autodiff) tangent."""
+    sliding_fn; xe (n, 4, 3) = slave, a, b, c; the vertex normals nA, nB, nC are data (their change with the neighbouring
+    facets is left out of the tangent). Returns nodal forces (n, 4, 3). Used for the (autodiff) tangent."""
     ps, a, b, c = xe[:, 0], xe[:, 1], xe[:, 2], xe[:, 3]
     L = closest_on_tris(ps[:, None], a[:, None], b[:, None], c[:, None])[:, 0]
     q = L[:, 0:1] * a + L[:, 1:2] * b + L[:, 2:3] * c
-    nrm = torch.cross(b - a, c - a, dim=-1); nrm = nrm / nrm.norm(dim=-1, keepdim=True).clamp_min(1e-30)
-    g, nrm = gap_normal(ps, q, nrm)
-    g = torch.where((ps - q).norm(dim=-1) < R, g, torch.full_like(g, -1.0))
-    fs = (k * smooth_pos(g + lam / k))[:, None] * nrm
+    n = L[:, 0:1] * nA + L[:, 1:2] * nB + L[:, 2:3] * nC
+    n = n / n.norm(dim=-1, keepdim=True).clamp_min(1e-30)
+    dv = q - ps; g = (dv * n).sum(-1)
+    lt = (dv - g[:, None] * n + 1e-300).norm(dim=-1)
+    u = (1.0 - lt / l0).clamp(0.0, 1.0); W = u * u * (3 - 2 * u)
+    g = torch.where(dv.norm(dim=-1) < R, g, torch.full_like(g, -1.0))
+    fs = (k * smooth_pos(g + lam / k) * W)[:, None] * n
     return torch.cat([fs[:, None], -L[:, :, None] * fs[:, None, :]], 1)
 
 

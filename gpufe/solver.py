@@ -167,7 +167,11 @@ class Solver:
         for g in self.groups:
             fn = self._compiled(g.kind, want_stress); p = g.prm
             if g.kind == 'neo': r = fn(x, g.conn, g.G, g.w, p['mu'], p['lam'], N, want_stress)
-            elif g.kind == 'ortho': r = fn(x, g.conn, g.G, g.w, p['A'], g.mu_t, g.lam_t, N, want_stress)
+            elif g.kind == 'ortho':
+                if self.o.get('ortho_moduli', True):                      # same law, moduli precomputed (kern.ortho_moduli)
+                    if getattr(g, 'Dmat', None) is None: g.Dmat = kern.ortho_moduli(p['A'], g.mu_t, g.lam_t)
+                    r = self._compiled('ortho_d', want_stress)(x, g.conn, g.G, g.w, g.Dmat, N, want_stress)
+                else: r = fn(x, g.conn, g.G, g.w, p['A'], g.mu_t, g.lam_t, N, want_stress)
             elif g.kind == 'hmfib':
                 r = fn(x, g.conn, g.G, g.w, p['mu'], p['lam'], p['beta'], p['a0'], p['ksi0'], p['alpha0'], p['fbeta0'],
                        p['a1'], p['ksi1'], p['alpha1'], p['fbeta1'], N, want_stress)

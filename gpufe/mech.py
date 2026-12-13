@@ -16,11 +16,10 @@ import numpy as np, torch
 DT = torch.float64
 
 
-# ------------------------------------------------------------------ unrolled 3x3 algebra (fuses under torch.compile;
-# batched torch.linalg / @ on (..., 3, 3) launch many small kernels and were 30x slower)
+# ------------------------------------------------------------------ 3x3 algebra with few kernels per call (fast without
+# torch.compile: a broadcast product + sum, and cross products; batched torch.linalg / @ on (..., 3, 3) were 30x slower)
 def mm3(A, B):
-    return torch.stack([torch.stack([A[..., i, 0] * B[..., 0, j] + A[..., i, 1] * B[..., 1, j] + A[..., i, 2] * B[..., 2, j]
-                                     for j in range(3)], -1) for i in range(3)], -2)
+    return (A[..., :, :, None] * B[..., None, :, :]).sum(-2)
 
 
 def tr3(A): return A[..., 0, 0] + A[..., 1, 1] + A[..., 2, 2]
@@ -30,16 +29,14 @@ def T3(A): return A.transpose(-1, -2)
 
 
 def det3(A):
-    return (A[..., 0, 0] * (A[..., 1, 1] * A[..., 2, 2] - A[..., 1, 2] * A[..., 2, 1])
-            - A[..., 0, 1] * (A[..., 1, 0] * A[..., 2, 2] - A[..., 1, 2] * A[..., 2, 0])
-            + A[..., 0, 2] * (A[..., 1, 0] * A[..., 2, 1] - A[..., 1, 1] * A[..., 2, 0]))
+    return (A[..., 0, :] * torch.linalg.cross(A[..., 1, :], A[..., 2, :], dim=-1)).sum(-1)
 
 
 def inv3(A, d=None):
+    """columns of the inverse = cross products of the rows / det."""
+    a0, a1, a2 = A[..., 0, :], A[..., 1, :], A[..., 2, :]
     d = det3(A) if d is None else d
-    c = lambda i, j: (A[..., (i + 1) % 3, (j + 1) % 3] * A[..., (i + 2) % 3, (j + 2) % 3]
-                      - A[..., (i + 1) % 3, (j + 2) % 3] * A[..., (i + 2) % 3, (j + 1) % 3])
-    return torch.stack([torch.stack([c(j, i) / d for j in range(3)], -1) for i in range(3)], -2)
+    return torch.stack([torch.linalg.cross(a1, a2, dim=-1), torch.linalg.cross(a2, a0, dim=-1), torch.linalg.cross(a0, a1, dim=-1)], -1) / d[..., None, None]
 
 
 def outer3(a, b): return a[..., :, None] * b[..., None, :]
