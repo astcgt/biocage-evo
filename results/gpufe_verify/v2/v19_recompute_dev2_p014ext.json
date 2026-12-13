@@ -1,0 +1,260 @@
+{
+ "prov": {
+  "time": "2026-12-14 00:46:54",
+  "git": "18a6f4b",
+  "dirty_gpufe": true,
+  "inputs": {
+   "biocage_simulation_test_oct2026/human_study/al_v2/pilot_mu03rN/p014/w_extension/case.xplt": "5c159152d681cd247ca6162c99e72768297626a3623fc448e22e6ddb48e77739",
+   "biocage_simulation_test_oct2026/human_study/al_v2/pilot_mu03rN/p014/w_extension/case.feb": "d37ebd14a5a5d833c3ce74f888080481631df8e9ce9e048ce8bfaa78b25f5f56"
+  },
+  "opts": {},
+  "gpu": "0"
+ },
+ "mode": "recompute",
+ "case": "biocage_simulation_test_oct2026/human_study/al_v2/pilot_mu03rN/p014/w_extension",
+ "programs": [
+  "e04",
+  "e05",
+  "e07"
+ ],
+ "states": 62,
+ "n_numbers": {
+  "e04": 35,
+  "e05": 9,
+  "e07": 433
+ },
+ "only_gpufe": [],
+ "domains": {
+  "stress/1": {
+   "name": "C3_cortical",
+   "max_abs_diff": 0.042018912732601166,
+   "max_abs": 51.09767150878906,
+   "max_noise": 0.05033707618713379,
+   "diff_over_noise": 0.8347507625669615
+  },
+  "stress/3": {
+   "name": "C3_trabecular",
+   "max_abs_diff": 0.00012193620204925537,
+   "max_abs": 1.608391284942627,
+   "max_noise": 0.00012991949915885925,
+   "diff_over_noise": 0.9385519713261649
+  },
+  "stress/5": {
+   "name": "C4_cortical",
+   "max_abs_diff": 0.0003223419189453125,
+   "max_abs": 72.22493743896484,
+   "max_noise": 0.00036334991455078125,
+   "diff_over_noise": 0.8871391076115486
+  },
+  "stress/7": {
+   "name": "C4_trabecular",
+   "max_abs_diff": 1.0132789611816406e-06,
+   "max_abs": 1.568145990371704,
+   "max_noise": 1.0132789611816406e-06,
+   "diff_over_noise": 1.0
+  },
+  "stress/9": {
+   "name": "disc_or_facet_mat5",
+   "max_abs_diff": 3.6373367038322613e-06,
+   "max_abs": 0.6621374487876892,
+   "max_noise": 3.5056291380897164e-06,
+   "diff_over_noise": 1.0375703077976797
+  },
+  "stress/10": {
+   "name": "cage_mix_0.0",
+   "max_abs_diff": 3.3713877201080322e-06,
+   "max_abs": 0.1518498659133911,
+   "max_noise": 3.521796315908432e-06,
+   "diff_over_noise": 0.9572920798624884
+  },
+  "stress/11": {
+   "name": "cage_mix_0.5",
+   "max_abs_diff": 0.000818982720375061,
+   "max_abs": 30.822742462158203,
+   "max_noise": 0.0008473992347717285,
+   "diff_over_noise": 0.9664662024337062
+  },
+  "stress/12": {
+   "name": "cage_mix_1.0",
+   "max_abs_diff": 0.0006513707339763641,
+   "max_abs": 53.456905364990234,
+   "max_noise": 0.0007122606039047241,
+   "diff_over_noise": 0.9145118098704994
+  },
+  "Lagrange strain/1": {
+   "name": "C3_cortical",
+   "max_abs_diff": 2.7549394872039557e-06,
+   "max_abs": 0.0038687046617269516,
+   "max_noise": 3.115392246400006e-06,
+   "diff_over_noise": 0.8842993977363294
+  },
+  "Lagrange strain/3": {
+   "name": "C3_trabecular",
+   "max_abs_diff": 8.834322215989232e-07,
+   "max_abs": 0.013675549998879433,
+   "max_noise": 9.272189345210791e-07,
+   "diff_over_noise": 0.9527762955522773
+  },
+  "Lagrange strain/5": {
+   "name": "C4_cortical",
+   "max_abs_diff": 2.1653249859809875e-08,
+   "max_abs": 0.008170261047780514,
+   "max_noise": 1.8510036170482635e-08,
+   "diff_over_noise": 1.169811320754717
+  },
+  "Lagrange strain/7": {
+   "name": "C4_trabecular",
+   "max_abs_diff": 7.450580596923828e-09,
+   "max_abs": 0.013037975877523422,
+   "max_noise": 7.450580596923828e-09,
+   "diff_over_noise": 1.0
+  },
+  "Lagrange strain/9": {
+   "name": "disc_or_facet_mat5",
+   "max_abs_diff": 2.3232860257849097e-07,
+   "max_abs": 0.04560059681534767,
+   "max_noise": 2.3235514845509897e-07,
+   "diff_over_noise": 0.9998857530087691
+  },
+  "Lagrange strain/10": {
+   "name": "cage_mix_0.0",
+   "max_abs_diff": 5.131587386131287e-07,
+   "max_abs": 0.1800256222486496,
+   "max_noise": 5.19677996635437e-07,
+   "diff_over_noise": 0.9874551971326165
+  },
+  "Lagrange strain/11": {
+   "name": "cage_mix_0.5",
+   "max_abs_diff": 5.374313332140446e-07,
+   "max_abs": 0.18001189827919006,
+   "max_noise": 5.847832653671503e-07,
+   "diff_over_noise": 0.9190265266510725
+  },
+  "Lagrange strain/12": {
+   "name": "cage_mix_1.0",
+   "max_abs_diff": 5.743931978940964e-07,
+   "max_abs": 0.18002846837043762,
+   "max_noise": 6.03176886215806e-07,
+   "diff_over_noise": 0.9522798552472859
+  }
+ },
+ "flagged": 0,
+ "flagged_rows": [],
+ "structure_diff": 0,
+ "noise": {
+  "e04/M_a": 0.0,
+  "e04/M_at_target": 0.0,
+  "e04/M_b": 0.0,
+  "e04/N_total": 0.00020498899192489262,
+  "e04/cage_translation_tied_mm": 0.0,
+  "e04/dt_min": 0.0,
+  "e04/frac": 0.0,
+  "e04/hard_fit_minus_mean_mm": 0.0,
+  "e04/hard_fit_n": 0.0,
+  "e04/hard_fit_rms_mm": 0.0,
+  "e04/hard_fit_rotation_deg": 0.0,
+  "e04/hard_fit_rotation_z_deg": 0.0,
+  "e04/hard_fit_translation_mm": 0.0,
+  "e04/hard_local_max_inplane_mm": 0.0,
+  "e04/hard_phi": 0.0,
+  "e04/mu_squeeze": 4.0430017246573247e-07,
+  "e04/n_dyn": 0.0,
+  "e04/n_invalid": 0.0,
+  "e04/n_rows": 0.0,
+  "e04/net_push_N": 5.798001826917698e-05,
+  "e04/net_twist_Nmm": 0.0001120923870747137,
+  "e04/one_face_slip_bound_mm": 0.0,
+  "e04/posterior_most_node_posterior_mm": 0.0,
+  "e04/posterior_rim_minus_mean_mm": 0.0,
+  "e04/posterior_rim_n": 0.0,
+  "e04/posterior_rim_posterior_mm": 0.0,
+  "e04/posterior_rim_translation_mm": 0.0,
+  "e04/rb_fres_max": 0.0,
+  "e04/rb_res_max": 0.0,
+  "e04/t": 0.0,
+  "e04/t_a": 0.0,
+  "e04/t_b": 0.0,
+  "e04/t_last": 0.0,
+  "e05/dt_min": 0.0,
+  "e05/n_dyn": 0.0,
+  "e05/n_invalid": 0.0,
+  "e05/n_rows": 0.0,
+  "e05/peak": 4.499336805907639e-10,
+  "e05/rb_fres_max": 0.0,
+  "e05/rb_res_max": 0.0,
+  "e05/sustained": 7.779655218642656e-10,
+  "e05/t_eval": 0.0,
+  "e05/t_last": 0.0,
+  "e07/hard_side_shear_max": 4.697753862359377e-06,
+  "e07/hard_side_shear_p99": 1.234165900765305e-05,
+  "e07/n_faces": 0.0,
+  "e07/n_horizontal": 0.0,
+  "e07/n_vertical": 0.0,
+  "e07/peel_max": 0.00016832351684570312,
+  "e07/peel_p99": 0.000179804563522179,
+  "e07/shear_max": 1.611227827247319e-05,
+  "e07/shear_p99": 1.1690994197621762e-05,
+  "e07/t_shear_max": 0.0,
+  "e07/time": 0.0
+ },
+ "worst_ratio_to_bound": {
+  "e04": {
+   "ratio": 0.3708556646337983,
+   "path": "/windows/extension/net_twist_Nmm",
+   "febio": 0.1515573118826131,
+   "gpufe": 0.1509952530063297,
+   "bound": 0.0015155731188261309,
+   "by": "relative"
+  },
+  "e05": {
+   "ratio": 8.125045783950566e-06,
+   "path": "/peak",
+   "febio": 0.04531218095000124,
+   "gpufe": 0.04531217726836579,
+   "bound": 0.0004531218095000124,
+   "by": "relative"
+  },
+  "e07": {
+   "ratio": 0.23699945408404155,
+   "path": "/states[1]/vertical/peel_max",
+   "febio": 0.012834036722779274,
+   "gpufe": 0.012714358977973461,
+   "bound": 0.0005049705505371094,
+   "by": "noise"
+  }
+ },
+ "controls": {
+  "stress x 2.0": {
+   "injected": 0.02,
+   "new_flags": 370,
+   "programs": [
+    "e04",
+    "e07"
+   ],
+   "as_expected": true
+  },
+  "stress x 0.5": {
+   "injected": 0.005,
+   "new_flags": 0,
+   "programs": [],
+   "as_expected": true
+  },
+  "Lagrange strain x 2.0": {
+   "injected": 0.02,
+   "new_flags": 3,
+   "programs": [
+    "e05"
+   ],
+   "as_expected": true
+  },
+  "Lagrange strain x 0.5": {
+   "injected": 0.005,
+   "new_flags": 0,
+   "programs": [],
+   "as_expected": true
+  }
+ },
+ "controls_ok": true,
+ "pass": true,
+ "wall_s": 72.92558145523071
+}

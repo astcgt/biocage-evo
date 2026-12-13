@@ -1,0 +1,472 @@
+{
+ "prov": {
+  "time": "2026-12-14 00:37:46",
+  "git": "18a6f4b",
+  "dirty_gpufe": true,
+  "inputs": {
+   "biocage_simulation_test_oct2026/human_study/al_v2/physio_fix/p062_gpu2/case.xplt": "33c06585f1930325f6d2f72ab2ab6ec33c38d5852e5c4b76adb13f84857c625e",
+   "biocage_simulation_test_oct2026/human_study/al_v2/physio_fix/p062_gpu2/case.feb": "e6dfada165076bd0c41d581401d0ad5edeca20ce54afcf94e6c9c9dd4ae77cd0"
+  },
+  "opts": {},
+  "gpu": "0"
+ },
+ "mode": "recompute",
+ "case": "biocage_simulation_test_oct2026/human_study/al_v2/physio_fix/p062_gpu2",
+ "programs": [
+  "e03",
+  "e04",
+  "e05",
+  "e07"
+ ],
+ "states": 261,
+ "read_s": 3.3869614601135254,
+ "only_gpufe": [],
+ "domains": {
+  "stress/1": {
+   "name": "C3_cortical",
+   "max_abs_diff": 0.01690000854432583,
+   "max_abs": 66.56812286376953,
+   "worst_rel_state": 0.015246143230588356
+  },
+  "stress/3": {
+   "name": "C3_trabecular",
+   "max_abs_diff": 5.4448843002319336e-05,
+   "max_abs": 2.7472524642944336,
+   "worst_rel_state": 0.0033060569229236736
+  },
+  "stress/5": {
+   "name": "C4_cortical",
+   "max_abs_diff": 0.0007810592651367188,
+   "max_abs": 77.53799438476562,
+   "worst_rel_state": 1.59982651508973e-05
+  },
+  "stress/7": {
+   "name": "C4_trabecular",
+   "max_abs_diff": 2.5033950805664062e-06,
+   "max_abs": 1.9828405380249023,
+   "worst_rel_state": 1.981571927712803e-06
+  },
+  "stress/9": {
+   "name": "disc_or_facet_mat5",
+   "max_abs_diff": 3.814697265625e-06,
+   "max_abs": 1.6877607107162476,
+   "worst_rel_state": 0.0023165843788393306
+  },
+  "stress/10": {
+   "name": "cage_mix_0.25",
+   "max_abs_diff": 0.00019288754265289754,
+   "max_abs": 32.54240417480469,
+   "worst_rel_state": 2386.5649059773905
+  },
+  "stress/11": {
+   "name": "cage_mix_0.5",
+   "max_abs_diff": 0.00031683022717032827,
+   "max_abs": 26.543991088867188,
+   "worst_rel_state": 2252.726685907582
+  },
+  "stress/12": {
+   "name": "cage_mix_0.75",
+   "max_abs_diff": 0.0002124165827979141,
+   "max_abs": 24.835729598999023,
+   "worst_rel_state": 1659.3288071811253
+  },
+  "stress/13": {
+   "name": "cage_mix_1.0",
+   "max_abs_diff": 0.00019443366181803867,
+   "max_abs": 23.2563419342041,
+   "worst_rel_state": 473.5528147337605
+  },
+  "Lagrange strain/1": {
+   "name": "C3_cortical",
+   "max_abs_diff": 9.296772986999713e-07,
+   "max_abs": 0.008746490813791752,
+   "worst_rel_state": 0.009914066816542721
+  },
+  "Lagrange strain/3": {
+   "name": "C3_trabecular",
+   "max_abs_diff": 4.0745362639427185e-07,
+   "max_abs": 0.021855004131793976,
+   "worst_rel_state": 0.002711699449806996
+  },
+  "Lagrange strain/5": {
+   "name": "C4_cortical",
+   "max_abs_diff": 4.383036866784096e-08,
+   "max_abs": 0.008775677531957626,
+   "worst_rel_state": 9.01711280079555e-06
+  },
+  "Lagrange strain/7": {
+   "name": "C4_trabecular",
+   "max_abs_diff": 1.862645149230957e-08,
+   "max_abs": 0.016760213300585747,
+   "worst_rel_state": 1.8212919914243166e-06
+  },
+  "Lagrange strain/9": {
+   "name": "disc_or_facet_mat5",
+   "max_abs_diff": 2.3498068912886083e-07,
+   "max_abs": 0.09919190406799316,
+   "worst_rel_state": 0.0020662005860561665
+  },
+  "Lagrange strain/10": {
+   "name": "cage_mix_0.25",
+   "max_abs_diff": 1.4901161193847656e-07,
+   "max_abs": 0.18000465631484985,
+   "worst_rel_state": 1.2090284806305326e-06
+  },
+  "Lagrange strain/11": {
+   "name": "cage_mix_0.5",
+   "max_abs_diff": 1.4901161193847656e-07,
+   "max_abs": 0.18000401556491852,
+   "worst_rel_state": 1.9681342576924964e-06
+  },
+  "Lagrange strain/12": {
+   "name": "cage_mix_0.75",
+   "max_abs_diff": 1.1920928955078125e-07,
+   "max_abs": 0.18000301718711853,
+   "worst_rel_state": 1.816489192348847e-06
+  },
+  "Lagrange strain/13": {
+   "name": "cage_mix_1.0",
+   "max_abs_diff": 1.1920928955078125e-07,
+   "max_abs": 0.1800452470779419,
+   "worst_rel_state": 2.014443624739977e-06
+  }
+ },
+ "n_numbers": {
+  "e03": 24,
+  "e04": 128,
+  "e05": 33,
+  "e07": 3404
+ },
+ "n_differ": 3165,
+ "structure_diff": 0,
+ "worst": [
+  {
+   "prog": "e07",
+   "path": "/states[104]/horizontal/peel_max",
+   "febio": 3.001696228847611e-08,
+   "gpufe": -2.808049210976076e-07,
+   "abs": 3.1082188338608373e-07,
+   "rel": 1.1068961404634439
+  },
+  {
+   "prog": "e07",
+   "path": "/states[107]/horizontal/peel_max",
+   "febio": 3.0621456664180974e-08,
+   "gpufe": -3.2994541154373394e-07,
+   "abs": 3.605668682079149e-07,
+   "rel": 1.0928076451219935
+  },
+  {
+   "prog": "e07",
+   "path": "/states[106]/horizontal/peel_max",
+   "febio": 3.041761063759059e-08,
+   "gpufe": -8.94510199813338e-07,
+   "abs": 9.249278104509286e-07,
+   "rel": 1.0340047666800647
+  },
+  {
+   "prog": "e07",
+   "path": "/states[105]/horizontal/peel_max",
+   "febio": 3.021889251075852e-08,
+   "gpufe": -1.234555002431502e-06,
+   "abs": 1.2647738949422605e-06,
+   "rel": 1.0244775586759938
+  },
+  {
+   "prog": "e07",
+   "path": "/states[106]/vertical/peel_max",
+   "febio": 3.721439512105462e-08,
+   "gpufe": -2.807273403959698e-06,
+   "abs": 2.8444877990807527e-06,
+   "rel": 1.0132564199370688
+  },
+  {
+   "prog": "e07",
+   "path": "/states[107]/vertical/peel_max",
+   "febio": 3.735378228952868e-08,
+   "gpufe": -3.030860625585774e-06,
+   "abs": 3.0682144078753026e-06,
+   "rel": 1.0123244803717457
+  },
+  {
+   "prog": "e07",
+   "path": "/states[105]/vertical/peel_max",
+   "febio": 3.707626206050918e-08,
+   "gpufe": -3.5184764328732854e-06,
+   "abs": 3.5555526949337946e-06,
+   "rel": 1.0105375899960858
+  },
+  {
+   "prog": "e07",
+   "path": "/states[106]/vertical/peel_p99",
+   "febio": 3.078438608028481e-08,
+   "gpufe": -3.0016521486686504e-06,
+   "abs": 3.0324365347489352e-06,
+   "rel": 1.010255813983622
+  },
+  {
+   "prog": "e07",
+   "path": "/states[107]/vertical/peel_p99",
+   "febio": 3.085788305767782e-08,
+   "gpufe": -3.3721843283274206e-06,
+   "abs": 3.4030422113850982e-06,
+   "rel": 1.0091507106531696
+  },
+  {
+   "prog": "e07",
+   "path": "/states[104]/vertical/peel_max",
+   "febio": 3.694096051276574e-08,
+   "gpufe": -6.522614057757892e-06,
+   "abs": 6.5595550182706575e-06,
+   "rel": 1.0056635208193605
+  },
+  {
+   "prog": "e07",
+   "path": "/states[107]/horizontal/peel_p99",
+   "febio": 1.5623935574583507e-08,
+   "gpufe": -3.08984083861186e-06,
+   "abs": 3.1054647741864435e-06,
+   "rel": 1.0050565502854842
+  },
+  {
+   "prog": "e07",
+   "path": "/states[105]/vertical/peel_p99",
+   "febio": 3.070997330212325e-08,
+   "gpufe": -6.086618168410496e-06,
+   "abs": 6.117328141712619e-06,
+   "rel": 1.0050454903613812
+  },
+  {
+   "prog": "e07",
+   "path": "/states[104]/vertical/peel_p99",
+   "febio": 3.064587021484048e-08,
+   "gpufe": -6.8034396463190205e-06,
+   "abs": 6.834085516533861e-06,
+   "rel": 1.0045044671236882
+  },
+  {
+   "prog": "e07",
+   "path": "/states[106]/horizontal/peel_p99",
+   "febio": 1.5534053789369594e-08,
+   "gpufe": -4.526332613989807e-06,
+   "abs": 4.541866667779176e-06,
+   "rel": 1.0034319293596228
+  },
+  {
+   "prog": "e07",
+   "path": "/states[105]/horizontal/peel_p99",
+   "febio": 1.545963411902781e-08,
+   "gpufe": -5.356630561001891e-06,
+   "abs": 5.372090195120919e-06,
+   "rel": 1.002886074360173
+  },
+  {
+   "prog": "e07",
+   "path": "/states[104]/horizontal/peel_p99",
+   "febio": 1.5385766632831968e-08,
+   "gpufe": -6.086589579710726e-06,
+   "abs": 6.101975346343558e-06,
+   "rel": 1.0025278140461646
+  },
+  {
+   "prog": "e07",
+   "path": "/states[0]/horizontal/shear_max",
+   "febio": 0.0,
+   "gpufe": 2.5619759946857548e-12,
+   "abs": 2.5619759946857548e-12,
+   "rel": 1.0
+  },
+  {
+   "prog": "e07",
+   "path": "/states[0]/horizontal/shear_p99",
+   "febio": 0.0,
+   "gpufe": 1.6298635437040453e-12,
+   "abs": 1.6298635437040453e-12,
+   "rel": 1.0
+  },
+  {
+   "prog": "e07",
+   "path": "/states[0]/horizontal/peel_max",
+   "febio": 0.0,
+   "gpufe": 1.2128875624245657e-11,
+   "abs": 1.2128875624245657e-11,
+   "rel": 1.0
+  },
+  {
+   "prog": "e07",
+   "path": "/states[0]/horizontal/peel_p99",
+   "febio": 0.0,
+   "gpufe": 7.475457971400443e-12,
+   "abs": 7.475457971400443e-12,
+   "rel": 1.0
+  },
+  {
+   "prog": "e07",
+   "path": "/states[0]/horizontal/hard_side_shear_max",
+   "febio": 0.0,
+   "gpufe": 2.5328532063480674e-12,
+   "abs": 2.5328532063480674e-12,
+   "rel": 1.0
+  },
+  {
+   "prog": "e07",
+   "path": "/states[0]/horizontal/hard_side_shear_p99",
+   "febio": 0.0,
+   "gpufe": 1.7389199850386104e-12,
+   "abs": 1.7389199850386104e-12,
+   "rel": 1.0
+  },
+  {
+   "prog": "e07",
+   "path": "/states[0]/vertical/shear_max",
+   "febio": 0.0,
+   "gpufe": 2.557729140613054e-12,
+   "abs": 2.557729140613054e-12,
+   "rel": 1.0
+  },
+  {
+   "prog": "e07",
+   "path": "/states[0]/vertical/shear_p99",
+   "febio": 0.0,
+   "gpufe": 1.9189901151125835e-12,
+   "abs": 1.9189901151125835e-12,
+   "rel": 1.0
+  },
+  {
+   "prog": "e07",
+   "path": "/states[0]/vertical/peel_max",
+   "febio": 0.0,
+   "gpufe": 6.27430572774923e-12,
+   "abs": 6.27430572774923e-12,
+   "rel": 1.0
+  },
+  {
+   "prog": "e07",
+   "path": "/states[0]/vertical/peel_p99",
+   "febio": 0.0,
+   "gpufe": 5.700630072158492e-12,
+   "abs": 5.700630072158492e-12,
+   "rel": 1.0
+  },
+  {
+   "prog": "e07",
+   "path": "/states[0]/vertical/hard_side_shear_max",
+   "febio": 0.0,
+   "gpufe": 2.6000586042007537e-12,
+   "abs": 2.6000586042007537e-12,
+   "rel": 1.0
+  },
+  {
+   "prog": "e07",
+   "path": "/states[0]/vertical/hard_side_shear_p99",
+   "febio": 0.0,
+   "gpufe": 1.999066821310356e-12,
+   "abs": 1.999066821310356e-12,
+   "rel": 1.0
+  },
+  {
+   "prog": "e07",
+   "path": "/states[14]/horizontal/peel_max",
+   "febio": 2.631845209809308e-08,
+   "gpufe": 0.0002688908167667881,
+   "abs": 0.00026886449831469,
+   "rel": 0.9999021221609032
+  },
+  {
+   "prog": "e07",
+   "path": "/states[13]/horizontal/peel_max",
+   "febio": 2.648939446425836e-08,
+   "gpufe": 0.0002562561804474943,
+   "abs": 0.00025622969105303003,
+   "rel": 0.9998966292464907
+  },
+  {
+   "prog": "e07",
+   "path": "/states[41]/horizontal/peel_max",
+   "febio": 2.4021983421569852e-08,
+   "gpufe": 0.00023184225978126788,
+   "abs": 0.0002318182377978463,
+   "rel": 0.9998963865196784
+  },
+  {
+   "prog": "e07",
+   "path": "/states[28]/horizontal/peel_p99",
+   "febio": 1.2973508358635362e-08,
+   "gpufe": 0.00012270419349363234,
+   "abs": 0.0001226912199852737,
+   "rel": 0.9998942700490565
+  },
+  {
+   "prog": "e07",
+   "path": "/states[15]/horizontal/peel_p99",
+   "febio": 1.382966090254031e-08,
+   "gpufe": 0.0001298704302289835,
+   "abs": 0.00012985660056808094,
+   "rel": 0.9998935118573322
+  },
+  {
+   "prog": "e07",
+   "path": "/states[22]/horizontal/peel_max",
+   "febio": 2.5133125990917446e-08,
+   "gpufe": 0.00023073358073575254,
+   "abs": 0.0002307084476097616,
+   "rel": 0.9998910729599446
+  },
+  {
+   "prog": "e07",
+   "path": "/states[14]/horizontal/peel_p99",
+   "febio": 1.3937644923667525e-08,
+   "gpufe": 0.00012696581777839265,
+   "abs": 0.000126951880133469,
+   "rel": 0.9998902252183498
+  },
+  {
+   "prog": "e07",
+   "path": "/states[23]/horizontal/peel_max",
+   "febio": 2.5022300666921364e-08,
+   "gpufe": 0.00022586118679125225,
+   "abs": 0.00022583616449058533,
+   "rel": 0.9998892138086123
+  },
+  {
+   "prog": "e07",
+   "path": "/states[16]/horizontal/peel_p99",
+   "febio": 1.3736733166314504e-08,
+   "gpufe": 0.00012341181782472984,
+   "abs": 0.00012339808109156352,
+   "rel": 0.999888691914531
+  },
+  {
+   "prog": "e07",
+   "path": "/states[13]/horizontal/peel_p99",
+   "febio": 1.4044107886579437e-08,
+   "gpufe": 0.00012544809992706118,
+   "abs": 0.0001254340558191746,
+   "rel": 0.99988804846072
+  },
+  {
+   "prog": "e07",
+   "path": "/states[38]/horizontal/peel_max",
+   "febio": 2.407878926650692e-08,
+   "gpufe": 0.00021396053238338886,
+   "abs": 0.00021393645359412235,
+   "rel": 0.9998874615378908
+  },
+  {
+   "prog": "e07",
+   "path": "/states[16]/horizontal/peel_max",
+   "febio": 2.5971918350197513e-08,
+   "gpufe": 0.00023009962415138004,
+   "abs": 0.00023007365223302984,
+   "rel": 0.9998871275064182
+  }
+ ],
+ "worst_by_prog": {
+  "e03": 3.7775891287513627e-07,
+  "e04": 4.4102171143304436e-05,
+  "e05": 3.287101957853618e-07,
+  "e07": 1.1068961404634439
+ },
+ "rows_file": "v19_dev_p062full_rows",
+ "wall_s": 517.9316058158875
+}

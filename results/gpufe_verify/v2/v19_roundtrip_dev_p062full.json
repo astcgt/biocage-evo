@@ -1,0 +1,66 @@
+{
+ "prov": {
+  "time": "2026-12-14 00:18:02",
+  "git": "18a6f4b",
+  "dirty_gpufe": true,
+  "inputs": {
+   "biocage_simulation_test_oct2026/human_study/al_v2/physio_fix/p062_gpu2/case.xplt": "33c06585f1930325f6d2f72ab2ab6ec33c38d5852e5c4b76adb13f84857c625e",
+   "biocage_simulation_test_oct2026/human_study/al_v2/physio_fix/p062_gpu2/case.feb": "e6dfada165076bd0c41d581401d0ad5edeca20ce54afcf94e6c9c9dd4ae77cd0"
+  },
+  "opts": {},
+  "gpu": null
+ },
+ "mode": "roundtrip",
+ "case": "biocage_simulation_test_oct2026/human_study/al_v2/physio_fix/p062_gpu2",
+ "programs": [
+  "e03",
+  "e04",
+  "e05",
+  "e07"
+ ],
+ "states": 261,
+ "read_s": 6.542602300643921,
+ "file_same": true,
+ "same": {
+  "e03": true,
+  "e04": true,
+  "e05": true,
+  "e07": true
+ },
+ "bytes": [
+  1968402335,
+  1817854494
+ ],
+ "controls": {
+  "stress": {
+   "differs": {
+    "e03": true,
+    "e04": true,
+    "e05": false,
+    "e07": true
+   },
+   "caught": true
+  },
+  "Lagrange strain": {
+   "differs": {
+    "e03": false,
+    "e04": false,
+    "e05": true,
+    "e07": false
+   },
+   "caught": true
+  },
+  "displacement": {
+   "differs": {
+    "e03": false,
+    "e04": true,
+    "e05": false,
+    "e07": false
+   },
+   "caught": true
+  }
+ },
+ "pass": true,
+ "controls_caught": true,
+ "wall_s": 1170.5212581157684
+}

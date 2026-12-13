@@ -10,7 +10,9 @@ linearly in time), and at the last time:
   the rigid-body translation of the cage against the lower vertebra (the quantity behind the slip-out read-out of
   methods/e04_dislocation.py), per component and as a vector.
 Runner options (not solver options): snap=[t1,t2,...] saves the solver state at these times to the run directory;
-resume="file" starts from such a state (the earlier increments are skipped; the wall time is then not a full-run time).
+resume="file" starts from such a state (the earlier increments are skipped; the wall time is then not a full-run time);
+plot=1 writes the plot file case.xplt of the run (gpufe/xplt_write.py: nodal displacement, element stress and Lagrange
+strain at every increment) to the run directory, the input of the verdict programs (V19).
 Registered use: results/gpufe_verify/v2/GPUFE_V21A_PREREGISTRATION.md (hold-out windows, tags v21a_*).
 usage: CUDA_VISIBLE_DEVICES=n python v20_window.py <case.feb> <budget_s> <tag> [key=value solver options ...]"""
 # preflight-env: /opt/tljh/user/bin/python3
@@ -22,15 +24,16 @@ path, budget, tag = sys.argv[1], float(sys.argv[2]), sys.argv[3]
 OPT = dict(verbose=False, log_every=0)
 for a in sys.argv[4:]:
     k, v = a.split('=', 1); OPT[k] = json.loads(v)
-SNAP = OPT.pop('snap', []); RESUME = OPT.pop('resume', None)
+SNAP = OPT.pop('snap', []); RESUME = OPT.pop('resume', None); PLOT = OPT.pop('plot', 0)
 t_all = time.time(); m = feb.read(path); s = newton.NewtonSolver(mdl.build(m), OPT); setup = time.time() - t_all
 RUN = os.path.join(OUT, 'runs', tag); os.makedirs(RUN, exist_ok=True)
+if PLOT: import xplt_write; plot = xplt_write.Plot(os.path.join(RUN, 'case.xplt'), s)
 logs = [l for l in m['logs'] if l['file'] and ((l['kind'] == 'node_data' and l['data'] == 'ux;uy;uz') or l['kind'] == 'rigid_body_data')]
 fh = {l['file']: open(os.path.join(RUN, l['file']), 'w') for l in logs}
 ids = {l['file']: torch.tensor(l['ids'], device=s.dev) - 1 for l in logs if l['kind'] == 'node_data'}
 cage_f = next((f for f in ids if 'cage' in f), None); c4_f = next((f for f in ids if 'C4' in f), None)
 rep = dict(prov=provenance([path], OPT), case=os.path.relpath(os.path.abspath(path), os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(OUT))))), setup_s=setup, rows=[], stop=None, run_dir=os.path.relpath(RUN, os.path.dirname(OUT)), resumed_from=RESUME)
-t_run = time.time(); n_inc = [0]
+rep['plot'] = bool(PLOT); t_run = time.time(); n_inc = [0]
 
 
 def body(sl, k):
@@ -62,6 +65,7 @@ def on(sl, row):
             d['tangential_N'] += float((p.force_t - p.force_n[:, None] * 0).norm(dim=-1).sum()) if p.force_t is not None else 0.0
     r['friction'] = fr; rep['rows'].append(r); rep['t_end'] = sl.t; rep['wall_s'] = time.time() - t_run
     save('v20_window_' + tag, rep); print(f"t {sl.t:.4f} iters {row['iters']} cuts {row['cuts']} wall {rep['wall_s']:.0f}s", flush=True)
+    if PLOT: plot.add(sl)
     for ts in SNAP:
         if abs(sl.t - ts) < 1e-9: torch.save(sl._snap(), os.path.join(RUN, f'snap_t{ts:g}.pt'))
     if time.time() - t_run > budget: raise Stop()
