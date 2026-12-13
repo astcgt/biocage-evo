@@ -593,11 +593,15 @@ class NewtonSolver(S.Solver):
                 # absolute floor: total out-of-balance force <= res_abs (0.05) N over the whole model (loads: 1.5 N m moments, joint
                 # forces of tens of N); FEBio's relative norms alone stall when an increment starts almost in equilibrium
                 if (ok and a >= o['ls_conv_min']) or normR1 <= 1e-24 * max(normRi, 1e-300) or float(g.norm()) <= o['res_abs']:
+                    # which rule accepted the iterate (report only, plan item V6): 'rel' = displacement / energy / residual ratios,
+                    # 'rel+floor' = both hold, 'floor' = only the absolute residual floor, 'tiny' = residual ratio 1e-12
+                    rel = bool(ok and a >= o['ls_conv_min']); fl = float(g.norm()) <= o['res_abs']
+                    conv_by = 'rel+floor' if rel and fl else 'rel' if rel else 'floor' if fl else 'tiny'
                     conv = True; break
             if not conv or not self._augment(naug): break
             naug += 1; g, r = self._gres(x)
         self.x = x
-        return dict(iters=tot, augmentations=naug, factorizations=nfac, converged=conv, seconds=_time.time() - t0, res=float(g.norm()),
+        return dict(iters=tot, augmentations=naug, factorizations=nfac, converged=conv, conv_by=(conv_by if conv else None), seconds=_time.time() - t0, res=float(g.norm()),
                     why=None if conv else why)
 
     def _augment(self, naug):

@@ -41,7 +41,7 @@ class Stop(Exception): pass
 
 
 def on(sl, row):
-    n_inc[0] += 1; u = sl.x - sl.X0; r = dict(t=sl.t, step=row['step'], iters=row['iters'], cuts=row['cuts'], fac=row['factorizations'], res=row['res'], wall=time.time() - t_run)
+    n_inc[0] += 1; u = sl.x - sl.X0; r = dict(t=sl.t, step=row['step'], iters=row['iters'], cuts=row['cuts'], fac=row['factorizations'], res=row['res'], conv_by=row.get('conv_by'), wall=time.time() - t_run)
     for l in logs:
         f = fh[l['file']]; f.write(f"*Step  = {n_inc[0]}\n*Time  = {sl.t:.9g}\n*Data  = {l['data']}\n")
         if l['kind'] == 'node_data':
