@@ -1,0 +1,192 @@
+{
+ "preregistration": "results/method/fric/TIE5357_PREREGISTRATION.md",
+ "gates": {
+  "gate2_reread": [
+   {
+    "design": "p000",
+    "stored": 0.02204409131804229,
+    "reread": 0.02204409131804229,
+    "ok": true
+   },
+   {
+    "design": "p131",
+    "stored": 0.023121760012792147,
+    "reread": 0.023121760012792147,
+    "ok": true
+   }
+  ]
+ },
+ "item53": {
+  "p000": {
+   "design": "p000",
+   "control": "tied_cov_split/p000_gpu5/w_flexion",
+   "arm_dir": "pilot_tie53c/p000_gpu5",
+   "control_read": {
+    "mu_squeeze": 0.02204409131804229,
+    "N_total": 343.2236707411757,
+    "reached": true,
+    "t": 3.932042522822988,
+    "posterior_rim_posterior_mm": -0.13964662146226123
+   },
+   "arm_read": null,
+   "gate3_insertion_rows": {
+    "n_arm": 137,
+    "n_control": 137,
+    "max_rel_dev": 1.7892225274231917e-05,
+    "ok": false
+   },
+   "verdict": "算不出"
+  },
+  "p131": {
+   "design": "p131",
+   "control": "tied_cov_split/p131_gpu6/w_flexion",
+   "arm_dir": "pilot_tie53c/p131_gpu5",
+   "control_read": {
+    "mu_squeeze": 0.023121760012792147,
+    "N_total": 289.7327533631125,
+    "reached": true,
+    "t": 3.932699810546008,
+    "posterior_rim_posterior_mm": -0.031296140885094
+   },
+   "arm_read": {
+    "mu_squeeze": 0.02323055747299146,
+    "N_total": 290.3554291439707,
+    "reached": true,
+    "t": 3.9346543889697343,
+    "posterior_rim_posterior_mm": -0.0315608034995582
+   },
+   "gate3_insertion_rows": {
+    "n_arm": 137,
+    "n_control": 137,
+    "max_rel_dev": 0.13009245370617373,
+    "ok": false
+   },
+   "rel_diff": 0.004705414299738475,
+   "verdict": "維持"
+  },
+  "verdict": "算不出"
+ },
+ "item57": {
+  "arm_dir": "pilot_tie57/p000_gpu5",
+  "windows": {
+   "flexion": {
+    "control_read": {
+     "mu_squeeze": 0.02204409131804229,
+     "N_total": 343.2236707411757,
+     "reached": true,
+     "t": 3.932042522822988,
+     "posterior_rim_posterior_mm": -0.13964662146226123
+    },
+    "arm_read": {
+     "mu_squeeze": 0.021530031669998062,
+     "N_total": 341.4239942757023,
+     "reached": false,
+     "t": 3.89442416,
+     "posterior_rim_posterior_mm": -0.12612271476205286
+    },
+    "abs_diff": -0.0005140596480442267,
+    "rel_diff": -0.023319611619621965,
+    "both_reached": false
+   },
+   "extension": {
+    "control_read": {
+     "mu_squeeze": 0.019491287749433827,
+     "N_total": 209.667903459748,
+     "reached": false,
+     "t": 4.0,
+     "posterior_rim_posterior_mm": 0.08015006476224373
+    },
+    "arm_read": {
+     "mu_squeeze": 0.019245090069942756,
+     "N_total": 212.44273454715835,
+     "reached": false,
+     "t": 4.0,
+     "posterior_rim_posterior_mm": 0.07707616355132589
+    },
+    "abs_diff": -0.00024619767949107113,
+    "rel_diff": -0.01263116540353895,
+    "both_reached": false
+   },
+   "LB_right": {
+    "control_read": {
+     "mu_squeeze": 0.05247788197094384,
+     "N_total": 238.93231036508783,
+     "reached": false,
+     "t": 3.81335838,
+     "posterior_rim_posterior_mm": 0.007931246105714483
+    },
+    "arm_read": {
+     "mu_squeeze": 0.09236910624684792,
+     "N_total": 249.6056645777775,
+     "reached": false,
+     "t": 4.0,
+     "posterior_rim_posterior_mm": 0.005728429035930674
+    },
+    "abs_diff": 0.03989122427590408,
+    "rel_diff": 0.7601530926494177,
+    "both_reached": false
+   },
+   "LB_left": {
+    "control_read": {
+     "mu_squeeze": 0.07935052390012091,
+     "N_total": 243.6266562857298,
+     "reached": false,
+     "t": 3.97235139,
+     "posterior_rim_posterior_mm": 0.012015174979329782
+    },
+    "arm_read": {
+     "mu_squeeze": 0.05927469412588456,
+     "N_total": 241.21106718904088,
+     "reached": false,
+     "t": 3.80335078,
+     "posterior_rim_posterior_mm": 0.01131710914588187
+    },
+    "abs_diff": -0.020075829774236352,
+    "rel_diff": -0.2530018554068521,
+    "both_reached": false
+   },
+   "AR_left": {
+    "control_read": {
+     "mu_squeeze": 0.024565713547452517,
+     "N_total": 239.5412674707411,
+     "reached": false,
+     "t": 4.0,
+     "posterior_rim_posterior_mm": 0.020529152643170633
+    },
+    "arm_read": {
+     "mu_squeeze": 0.02515566490089652,
+     "N_total": 242.97270700119802,
+     "reached": false,
+     "t": 4.0,
+     "posterior_rim_posterior_mm": 0.015386849565547471
+    },
+    "abs_diff": 0.0005899513534440015,
+    "rel_diff": 0.024015233764914594,
+    "both_reached": false
+   },
+   "AR_right": {
+    "control_read": {
+     "mu_squeeze": 0.02446156179835373,
+     "N_total": 237.88551251735953,
+     "reached": false,
+     "t": 3.98089199,
+     "posterior_rim_posterior_mm": 0.021204026799543415
+    },
+    "arm_read": {
+     "mu_squeeze": 0.024355197419383485,
+     "N_total": 242.60349581222818,
+     "reached": false,
+     "t": 4.0,
+     "posterior_rim_posterior_mm": 0.016058651729975913
+    },
+    "abs_diff": -0.00010636437897024523,
+    "rel_diff": -0.004348225180675241,
+    "both_reached": false
+   }
+  },
+  "both_reached": [],
+  "budget_term_abs": null,
+  "budget_term_rel": null,
+  "verdict": "算不出"
+ }
+}
