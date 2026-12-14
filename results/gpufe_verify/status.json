@@ -29,7 +29,9 @@
    "note": "registered 2026-12-14: with the option deterministic (off by default) repeated runs are bit-identical (tied p063: same GPU twice and another GPU of the same model; friction p038 extension: same GPU twice); with the default settings two runs differ by 1.2e-4 mm and 0.003 mm (not passed against 1e-6)",
    "audit": "results/gpufe_verify/v2/GPUFE_V7_CONCLUSION_AUDIT.md",
    "caveat": "passed only with the option deterministic on (off by default; on for runs that are compared: PI decision on pending item 52, option A, 2026-12-14, taken from the record in the platform DECISIONS of 2026-12-14 10:5x); with the default settings two runs differ by 1.2e-4 mm and 0.003 mm and the item does not pass",
-   "caveat_zh": "只有打開 deterministic 選項才通過（預設關；要互相比較的計算一律打開：PI 2026-12-14 對待決第 52 題選甲，依平台 DECISIONS 2026-12-14 10:5x 的紀錄）；預設設定下兩次計算差 1.2e-4 與 0.003 mm，不通過"
+   "caveat_zh": "只有打開 deterministic 選項才通過（預設關；要互相比較的計算一律打開：PI 2026-12-14 對待決第 52 題選甲，依平台 DECISIONS 2026-12-14 10:5x 的紀錄）；預設設定下兩次計算差 1.2e-4 與 0.003 mm，不通過",
+   "caveat_public": "passed only with the option deterministic on (off by default; on for runs that are compared); with the default settings two runs differ by 1.2e-4 mm and 0.003 mm and the item does not pass",
+   "caveat_public_zh": "只有打開 deterministic 選項才通過（預設關；要互相比較的計算一律打開）；預設設定下兩次計算差 1.2e-4 與 0.003 mm，不通過"
   },
   "V8": {
    "status": "FAILED",
@@ -65,7 +67,9 @@
    "audit": "results/gpufe_verify/v2/GPUFE_V15_CONCLUSION_AUDIT.md",
    "note": "registered 2026-12-14 (shipped defaults; block decks 10 and 650 MPa at 0.5 and 0.9 of the friction limit, normal force 8 N, 160 increments; sliding decks mu 0.35 and 0.2): a deck turned by 10 degrees gives the turned answer within 7e-12 mm (threshold 0.001 mm); contact forces are objective to 3e-13; energy balance within 0.76 % (threshold 1 %); the dissipation books of the test never fall below -0.44 % of the external work (allowance -1 %); sliding dissipation equals mu x normal force x travel within 0.19 %. Every read-out has a control that fired. The leg with friction_anchor=\"return_map\" passes too. Not tested: a rigid rotation of the pair during a run",
    "caveat": "the plan says dissipation >= 0; the registration allowed -1 % of the external work and read -0.45 %, which a later development run traced to the starting point of the test's own books (touching surfaces already carry a contact force of 3.2 N from the rounded penalty; with the books started there the lowest value is -0.0001 %); 160 increments were chosen from development runs; a rigid rotation of the contact pair during a run was not tested (platform pending item 66)",
-   "caveat_zh": "計畫寫耗散 ≥ 0；註冊容許到外功的 −1 %，量到 −0.45 %，事後開發查明是測試程式記帳起點造成的（兩個面剛貼著時圓角懲罰已有 3.2 N 接觸力；起點改對後最低 −0.0001 %）；增量數 160 是看開發結果選的；計算途中整對接觸剛體轉動沒有考（平台待決第 66 題）"
+   "caveat_zh": "計畫寫耗散 ≥ 0；註冊容許到外功的 −1 %，量到 −0.45 %，事後開發查明是測試程式記帳起點造成的（兩個面剛貼著時圓角懲罰已有 3.2 N 接觸力；起點改對後最低 −0.0001 %）；增量數 160 是看開發結果選的；計算途中整對接觸剛體轉動沒有考（平台待決第 66 題）",
+   "caveat_public": "the plan says dissipation >= 0; the registration allowed -1 % of the external work and read -0.45 %, which a later development run traced to the starting point of the test's own books (touching surfaces already carry a contact force of 3.2 N from the rounded penalty; with the books started there the lowest value is -0.0001 %); 160 increments were chosen from development runs; a rigid rotation of the contact pair during a run was not tested",
+   "caveat_public_zh": "計畫寫耗散 ≥ 0；註冊容許到外功的 −1 %，量到 −0.45 %，事後開發查明是測試程式記帳起點造成的（兩個面剛貼著時圓角懲罰已有 3.2 N 接觸力；起點改對後最低 −0.0001 %）；增量數 160 是看開發結果選的；計算途中整對接觸剛體轉動沒有考"
   },
   "V16": {
    "status": "FAILED_PART",
@@ -83,7 +87,9 @@
    "audit": "results/gpufe_verify/v2/GPUFE_V19S_CONCLUSION_AUDIT.md",
    "caveat": "the first registered verdict was not passed (the check \"a run with and without plot output is the same run\" failed 2 of 2); a second registered check (state bit-identical before and after every plot call, 580 of 580) passed, and the status was raised by the rule written in that registration: self-authorised, the PI can set it back to part",
    "caveat_zh": "第一次註冊判定是不通過（開與不開輸出各算一次的比較 2 個都沒過）；第二次註冊改量「每次輸出前後狀態逐位元相同」（580 筆全過），依該註冊寫死的規則升為通過，這是自行決定的，PI 可以改回部分通過",
-   "note": "plan criterion (FEBio data through the writer: same verdict output) passed 3 of 3; exporter stress / strain 3 of 3; read-in of gpufe run directories 2 of 2"
+   "note": "plan criterion (FEBio data through the writer: same verdict output) passed 3 of 3; exporter stress / strain 3 of 3; read-in of gpufe run directories 2 of 2",
+   "caveat_public": "the first registered verdict was not passed (the check \"a run with and without plot output is the same run\" failed 2 of 2); a second registered check (state bit-identical before and after every plot call, 580 of 580) passed, and the status was raised by the rule written in that registration",
+   "caveat_public_zh": "第一次註冊判定是不通過（開與不開輸出各算一次的比較 2 個都沒過）；第二次註冊改量「每次輸出前後狀態逐位元相同」（580 筆全過），依該註冊寫死的規則升為通過"
   },
   "V20": {
    "status": "FAILED_PART",

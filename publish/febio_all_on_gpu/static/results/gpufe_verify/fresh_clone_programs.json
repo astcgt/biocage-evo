@@ -1,0 +1,45 @@
+{
+ "note": "programs run to completion from a fresh clone before the first push (development tags, no verdict claimed); exit code as recorded by the run script. The README snippet was run on the model written by gate1c (mu 0.5).",
+ "runs": [
+  {
+   "command": "gpufe/gate1_patch.py",
+   "exit": 0
+  },
+  {
+   "command": "gpufe/gate1b_equilibrium.py",
+   "exit": 0
+  },
+  {
+   "command": "gpufe/gate1c_friction.py",
+   "exit": 0
+  },
+  {
+   "command": "gpufe/gate1d_stick_memory.py",
+   "exit": 0
+  },
+  {
+   "command": "gpufe/gate1e_dynamic.py",
+   "exit": 0
+  },
+  {
+   "command": "gpufe/verify/v11_sliding_ratio.py run pubclone_a mu=0.3",
+   "exit": 0
+  },
+  {
+   "command": "gpufe/verify/v12_stick_hold.py run pubclone E=650 ratio=0.5",
+   "exit": 0
+  },
+  {
+   "command": "gpufe/verify/v15_frame_energy.py block pubclone E=650 ratio=0.5 n=20",
+   "exit": 0
+  },
+  {
+   "command": "gpufe/verify/v16_anchor_rule.py run pubclone_a mu=0.3",
+   "exit": 0
+  },
+  {
+   "command": "README snippet (NewtonSolver on gate1c mu0.5 model)",
+   "exit": 0
+  }
+ ]
+}
