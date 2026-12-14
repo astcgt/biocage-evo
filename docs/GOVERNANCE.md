@@ -18,7 +18,7 @@ PI 2026-10-26: four roles, each independent, cooperating and supervising each ot
 | Thing | Owner (only one who may change it) | Others |
 |---|---|---|
 | design proposals (programs, encodings, mutation ideas) | designer | read |
-| engine + solver code, archive database | engine (Claude main session = integrator) | read; changes via change request |
+| engine + solver code, archive database | engine (main session = integrator) | read; changes via change request |
 | test suite, reproducibility checks, credibility gates | verifier | read |
 | constraint list S1-S9 + its code (`constraints.py`) | safety guard (any change also needs the PI) | read |
 | findings register | red team | read, reply in the finding |
@@ -34,7 +34,7 @@ work/
   findings/         red-team findings (F-xxxx.json): severity, evidence, target, 2-3 fix options, status
   ISSUES.md         open items for the PI (digest, written by the integrator)
 ```
-Enforced, not just agreed: each role runs as a separate headless `claude -p` process with its own system prompt and
+Enforced, not just agreed: each role runs as a separate headless agent process (roles/run_roles.sh) with its own system prompt and
 `--allowed-tools` limited to reading the public folders and writing only `roles/<role>/` and its own `board/` file
 (red team: also `findings/`). No role can edit code, the archive or another role's files.
 

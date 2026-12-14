@@ -1,0 +1,161 @@
+{
+ "designs": {
+  "p065": {
+   "set": "pilot_cyc8m03rNdt",
+   "route": "production insertion",
+   "t_end": 7.4016923,
+   "log_end": "stopped by the h23 watchdog (stall)",
+   "complete": false,
+   "peaks_done": 2,
+   "state": null,
+   "pending_band": false,
+   "peak_posterior_mm": [
+    0.9384,
+    2.2507
+   ],
+   "changes_mm": [
+    1.3124
+   ],
+   "neutral_posterior_mm": [
+    0.4234
+   ],
+   "gpu_h": 7.125,
+   "core_h": 42.751,
+   "cyc8m03": {
+    "t_end": 3.55,
+    "peaks_done": 0,
+    "peak_posterior_mm": []
+   }
+  },
+  "p094": {
+   "set": "pilot_cyc8m03rNdt",
+   "route": "production insertion",
+   "t_end": 19.5,
+   "log_end": "NORMAL",
+   "complete": true,
+   "peaks_done": 8,
+   "state": "steady",
+   "pending_band": false,
+   "peak_posterior_mm": [
+    0.5318,
+    0.571,
+    0.5945,
+    0.6196,
+    0.6329,
+    0.6499,
+    0.6652,
+    0.6842
+   ],
+   "changes_mm": [
+    0.0392,
+    0.0235,
+    0.0252,
+    0.0133,
+    0.017,
+    0.0152,
+    0.019
+   ],
+   "neutral_posterior_mm": [
+    0.0598,
+    0.1036,
+    0.1287,
+    0.1546,
+    0.1701,
+    0.1885,
+    0.2058,
+    0.2271
+   ],
+   "gpu_h": 37.356,
+   "core_h": 224.134,
+   "cyc8m03": {
+    "t_end": 17.4853458,
+    "peaks_done": 7,
+    "peak_posterior_mm": [
+     0.5346,
+     0.5672,
+     0.5917,
+     0.6065,
+     0.6213,
+     0.6464,
+     0.6653
+    ]
+   }
+  },
+  "p064": {
+   "set": "pilot_cyc8m03GNdt",
+   "route": "process G",
+   "t_end": 3.92315851,
+   "log_end": "FEBio error termination",
+   "complete": false,
+   "peaks_done": 0,
+   "state": null,
+   "pending_band": false,
+   "peak_posterior_mm": [],
+   "changes_mm": [],
+   "neutral_posterior_mm": [],
+   "gpu_h": 2.159,
+   "core_h": 12.955,
+   "cyc8m03": {
+    "t_end": 3.88668984,
+    "peaks_done": 0,
+    "peak_posterior_mm": []
+   }
+  },
+  "p082": {
+   "set": "pilot_cyc8m03GNdt",
+   "route": "process G",
+   "t_end": 19.5,
+   "log_end": "NORMAL",
+   "complete": true,
+   "peaks_done": 8,
+   "state": "steady",
+   "pending_band": false,
+   "peak_posterior_mm": [
+    0.2122,
+    0.163,
+    0.1606,
+    0.149,
+    0.1346,
+    0.1271,
+    0.1142,
+    0.1062
+   ],
+   "changes_mm": [
+    -0.0492,
+    -0.0024,
+    -0.0116,
+    -0.0144,
+    -0.0075,
+    -0.0129,
+    -0.008
+   ],
+   "neutral_posterior_mm": [
+    -0.4096,
+    -0.4781,
+    -0.4879,
+    -0.5021,
+    -0.523,
+    -0.5328,
+    -0.5538,
+    -0.5658
+   ],
+   "gpu_h": 42.188,
+   "core_h": 253.125,
+   "cyc8m03": {
+    "t_end": 11.6503717,
+    "peaks_done": 4,
+    "peak_posterior_mm": [
+     0.2106,
+     0.1643,
+     0.1538,
+     0.1368
+    ]
+   }
+  }
+ },
+ "n_complete": 2,
+ "n": 4,
+ "main_criterion": "部分有效",
+ "rule": "pre-registration: >= 3 of 4 complete = 有效; 2 = 部分有效; 0 or 1 = 無效. complete = 8 extension peaks and 8 neutral read-outs",
+ "note": "p065 was stopped by the platform watchdog h23 (simulated time advanced < 0.005 s in 45 min); the pre-registration names FEBio stops and the 7-day cap only, so this end is recorded as its own kind and counted as not complete"
+}

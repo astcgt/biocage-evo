@@ -17,12 +17,24 @@ REF = [('pilot_holdA', 'p062_gpu1'), ('pilot_holdA', 'p139_gpu2'), ('pilot_holdE
 ONE_ARM = ('pilot_holdR', 'pilot_holdRh', 'pilot_holdQR')   # route-E + stick-memory classes: one arm, cases carry no arm suffix; pilot_holdQR = half-step hold restarted from pilot_holdQ
 ARMS = [(c, d) for c in ('pilot_holdH', 'pilot_holdHf') + ONE_ARM if os.path.isdir(os.path.join(AL, c))
         for d in sorted(os.listdir(os.path.join(AL, c))) if re.match(r'p\d+_[a-zA-Z0-9]+$' if c not in ONE_ARM else r'p\d+$', d)]   # pilot_holdR cases carry no arm suffix (one arm: route E + stick memory)
+def run_alive(cd):
+    """True when a process of this user has the window directory as its working directory (a solver still running there)."""
+    want = os.path.realpath(cd)
+    for pid in os.listdir('/proc'):
+        if pid.isdigit():
+            try:
+                if os.path.realpath(os.readlink(f'/proc/{pid}/cwd')) == want: return True
+            except OSError: pass
+    return False
+
+
 rep = dict(prov=provenance(), window=WIN, note='trend = linear-fit slope x 0.5 over t 3.95-4.4; fine dynamic holds oscillate (elastic stick contact + '
            '1e-6 density segment, no damping once the friction law stops dissipating), so start/end differences are phase samples', rows=[])
 for c, dn in REF + ARMS:
     cd = os.path.join(AL, c, dn, 'w_' + WIN); log = cd + '/case.log'
     if not os.path.exists(log) or os.path.getsize(log) == 0 or not os.path.exists(cd + '/cage_nodes.txt'): continue
-    txt = open(log, errors='ignore').read(); st = 'NORMAL' if 'N O R M A L' in txt[-4000:] else ('ERROR' if 'E R R O R' in txt[-4000:] else 'running')
+    alive = run_alive(cd)   # 2026-12-08 (FE-269): a log without a termination line is 'running' only while a process still works in the window directory
+    txt = open(log, errors='ignore').read(); st = 'NORMAL' if 'N O R M A L' in txt[-4000:] else ('ERROR' if 'E R R O R' in txt[-4000:] else ('running' if alive else 'stopped'))
     lj = os.path.join(AL, c, dn, 'launch' + ('' if WIN == 'extension' else '_' + WIN) + '.json'); lj = json.load(open(lj)) if os.path.exists(lj) else {}   # h47 writes launch_<window>.json per window
     cn = e4.read_log(cd + '/cage_nodes.txt'); c4 = e4.read_log(cd + '/C4_endplate_nodes.txt'); ts = sorted(cn.keys())
     U = {t: np.array(list(e4.nearest(cn, t)[0].values())).mean(0) - np.array(list(e4.nearest(c4, t)[0].values())).mean(0) for t in ts}

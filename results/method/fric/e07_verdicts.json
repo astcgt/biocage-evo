@@ -251,6 +251,18 @@
     "flexion@ROM shear p99 21.2 MPa > 3.0"
    ],
    "windows": {
+    "extension": {
+     "set": "pilot_mu03GrN",
+     "case_dir": "p050",
+     "shear_p99_at_rom": 2.504,
+     "horizontal": null,
+     "vertical": 2.5040114511430387,
+     "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a)",
+     "fallback": false,
+     "peel_max_at_rom": 9.36476436571499,
+     "shear_p99_max_to_rom": 3.569,
+     "shear_max_to_rom": 7.125
+    },
     "flexion": {
      "set": "pilot_mu03Gr",
      "case_dir": "p050",
@@ -264,13 +276,11 @@
      "shear_max_to_rom": 38.347
     }
    },
-   "missing": [
-    "extension"
-   ],
+   "missing": [],
    "shear_req_p99_MPa": 21.218,
    "shear_req_window": "flexion",
    "shear_req_max_MPa": 38.347,
-   "shear_req_complete": false
+   "shear_req_complete": true
   },
   "p051": {
    "verdict": "pass",
@@ -595,82 +605,82 @@
   "p067": {
    "verdict": "fail",
    "reasons": [
-    "extension@ROM shear p99 5.3 MPa > 3.0",
-    "flexion@ROM shear p99 12.5 MPa > 3.0"
+    "extension@ROM shear p99 5.1 MPa > 3.0",
+    "flexion@ROM shear p99 13.2 MPa > 3.0"
    ],
    "windows": {
     "extension": {
-     "set": "physio_fric5r",
+     "set": "pilot_mu03r",
      "case_dir": "p067",
-     "shear_p99_at_rom": 5.26,
-     "horizontal": 5.260359654108698,
-     "vertical": 1.2588333170759756,
+     "shear_p99_at_rom": 5.103,
+     "horizontal": 5.103137933802113,
+     "vertical": 1.3000356130312334,
      "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a)",
      "fallback": false,
-     "peel_max_at_rom": 1.966795080911471,
-     "shear_p99_max_to_rom": 5.26,
-     "shear_max_to_rom": 8.576
+     "peel_max_at_rom": 1.885834556341352,
+     "shear_p99_max_to_rom": 5.103,
+     "shear_max_to_rom": 8.377
     },
     "flexion": {
-     "set": "physio_fric5",
+     "set": "pilot_mu03r",
      "case_dir": "p067",
-     "shear_p99_at_rom": 12.487,
-     "horizontal": 12.487135784953152,
-     "vertical": 12.048974801309324,
-     "window_drive": "absolute rigid joint (snaps C3 to its t=0 orientation at activation)",
+     "shear_p99_at_rom": 13.193,
+     "horizontal": 13.19346979644672,
+     "vertical": 11.677414330058422,
+     "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a)",
      "fallback": false,
-     "peel_max_at_rom": 39.259210836601156,
-     "shear_p99_max_to_rom": 12.487,
-     "shear_max_to_rom": 17.715
+     "peel_max_at_rom": 32.987381545428114,
+     "shear_p99_max_to_rom": 13.193,
+     "shear_max_to_rom": 26.455
     }
    },
    "missing": [],
-   "shear_req_p99_MPa": 12.487,
+   "shear_req_p99_MPa": 13.193,
    "shear_req_window": "flexion",
-   "shear_req_max_MPa": 17.715,
+   "shear_req_max_MPa": 26.455,
    "shear_req_complete": true
   },
   "p068": {
    "verdict": "fail",
    "reasons": [
-    "flexion@ROM shear p99 21.9 MPa > 3.0"
+    "flexion@ROM shear p99 21.2 MPa > 3.0"
    ],
    "windows": {
     "extension": {
-     "set": "physio_relG",
-     "case_dir": "p068_gpu2",
-     "shear_p99_at_rom": 2.48,
-     "horizontal": null,
-     "vertical": 2.480141014181086,
-     "window_drive": "absolute rigid joint (snaps C3 to its t=0 orientation at activation)",
-     "fallback": false,
-     "peel_max_at_rom": 9.85600895641769,
-     "shear_p99_max_to_rom": 3.524,
-     "shear_max_to_rom": 6.742
-    },
-    "flexion": {
-     "set": "physio_relGr",
+     "set": "pilot_mu03Gr",
      "case_dir": "p068",
-     "shear_p99_at_rom": 21.877,
+     "shear_p99_at_rom": 2.506,
      "horizontal": null,
-     "vertical": 21.876623445732882,
+     "vertical": 2.505696578664472,
      "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a)",
      "fallback": false,
-     "peel_max_at_rom": 62.347282815447535,
-     "shear_p99_max_to_rom": 21.877,
-     "shear_max_to_rom": 40.9
+     "peel_max_at_rom": 9.373628413776489,
+     "shear_p99_max_to_rom": 3.555,
+     "shear_max_to_rom": 7.125
+    },
+    "flexion": {
+     "set": "pilot_mu03Gr",
+     "case_dir": "p068",
+     "shear_p99_at_rom": 21.223,
+     "horizontal": null,
+     "vertical": 21.222912986375757,
+     "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a)",
+     "fallback": false,
+     "peel_max_at_rom": 64.88290245789682,
+     "shear_p99_max_to_rom": 21.223,
+     "shear_max_to_rom": 38.349
     }
    },
    "missing": [],
-   "shear_req_p99_MPa": 21.877,
+   "shear_req_p99_MPa": 21.223,
    "shear_req_window": "flexion",
-   "shear_req_max_MPa": 40.9,
+   "shear_req_max_MPa": 38.349,
    "shear_req_complete": true
   },
   "p071": {
    "verdict": "fail",
    "reasons": [
-    "flexion@ROM shear p99 19.9 MPa > 3.0"
+    "flexion@ROM shear p99 19.8 MPa > 3.0"
    ],
    "windows": {
     "extension": {
@@ -686,22 +696,22 @@
      "shear_max_to_rom": 6.378
     },
     "flexion": {
-     "set": "physio_relGr",
+     "set": "pilot_mu03Gr",
      "case_dir": "p071",
-     "shear_p99_at_rom": 19.874,
+     "shear_p99_at_rom": 19.845,
      "horizontal": null,
-     "vertical": 19.87353997867985,
+     "vertical": 19.84502865648616,
      "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a)",
      "fallback": false,
-     "peel_max_at_rom": 59.42044533197601,
-     "shear_p99_max_to_rom": 19.874,
-     "shear_max_to_rom": 36.88
+     "peel_max_at_rom": 63.03734866077208,
+     "shear_p99_max_to_rom": 19.845,
+     "shear_max_to_rom": 36.016
     }
    },
    "missing": [],
-   "shear_req_p99_MPa": 19.874,
+   "shear_req_p99_MPa": 19.845,
    "shear_req_window": "flexion",
-   "shear_req_max_MPa": 36.88,
+   "shear_req_max_MPa": 36.016,
    "shear_req_complete": true
   },
   "p072": {
@@ -991,7 +1001,7 @@
   "p082": {
    "verdict": "fail",
    "reasons": [
-    "flexion@ROM shear p99 4.0 MPa > 3.0"
+    "flexion@ROM shear p99 3.8 MPa > 3.0"
    ],
    "windows": {
     "extension": {
@@ -1007,22 +1017,22 @@
      "shear_max_to_rom": 0.202
     },
     "flexion": {
-     "set": "physio_relGr",
+     "set": "pilot_mu03Gr",
      "case_dir": "p082",
-     "shear_p99_at_rom": 4.04,
-     "horizontal": 4.039505205285666,
-     "vertical": 1.4392511370787961,
+     "shear_p99_at_rom": 3.834,
+     "horizontal": 3.8337608059133763,
+     "vertical": 1.3739779598891884,
      "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a)",
      "fallback": false,
-     "peel_max_at_rom": 2.8178592668483433,
-     "shear_p99_max_to_rom": 4.04,
-     "shear_max_to_rom": 7.355
+     "peel_max_at_rom": 2.789829825390765,
+     "shear_p99_max_to_rom": 3.834,
+     "shear_max_to_rom": 6.525
     }
    },
    "missing": [],
-   "shear_req_p99_MPa": 4.04,
+   "shear_req_p99_MPa": 3.834,
    "shear_req_window": "flexion",
-   "shear_req_max_MPa": 7.355,
+   "shear_req_max_MPa": 6.525,
    "shear_req_complete": true
   },
   "p083": {
@@ -1063,29 +1073,39 @@
   "p084": {
    "verdict": "fail",
    "reasons": [
-    "flexion@ROM shear p99 21.9 MPa > 3.0"
+    "flexion@ROM shear p99 21.2 MPa > 3.0"
    ],
    "windows": {
-    "flexion": {
-     "set": "physio_relGr",
+    "extension": {
+     "set": "pilot_mu03Gr",
      "case_dir": "p084",
-     "shear_p99_at_rom": 21.868,
+     "shear_p99_at_rom": 2.507,
      "horizontal": null,
-     "vertical": 21.867801978371457,
+     "vertical": 2.507431432885182,
      "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a)",
      "fallback": false,
-     "peel_max_at_rom": 62.33619955222509,
-     "shear_p99_max_to_rom": 21.868,
-     "shear_max_to_rom": 40.868
+     "peel_max_at_rom": 9.37378232585748,
+     "shear_p99_max_to_rom": 3.563,
+     "shear_max_to_rom": 7.13
+    },
+    "flexion": {
+     "set": "pilot_mu03Gr",
+     "case_dir": "p084",
+     "shear_p99_at_rom": 21.208,
+     "horizontal": null,
+     "vertical": 21.20757822614486,
+     "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a)",
+     "fallback": false,
+     "peel_max_at_rom": 64.89261529967582,
+     "shear_p99_max_to_rom": 21.208,
+     "shear_max_to_rom": 38.335
     }
    },
-   "missing": [
-    "extension"
-   ],
-   "shear_req_p99_MPa": 21.868,
+   "missing": [],
+   "shear_req_p99_MPa": 21.208,
    "shear_req_window": "flexion",
-   "shear_req_max_MPa": 40.868,
-   "shear_req_complete": false
+   "shear_req_max_MPa": 38.335,
+   "shear_req_complete": true
   },
   "p086": {
    "verdict": "pass",
@@ -1125,38 +1145,38 @@
   "p088": {
    "verdict": "fail",
    "reasons": [
-    "flexion@ROM shear p99 4.1 MPa > 3.0"
+    "flexion@ROM shear p99 3.9 MPa > 3.0"
    ],
    "windows": {
     "extension": {
-     "set": "physio_relGr",
+     "set": "pilot_mu03Gr",
      "case_dir": "p088",
-     "shear_p99_at_rom": 0.147,
-     "horizontal": 0.1469480793142506,
-     "vertical": 0.12219723147299728,
+     "shear_p99_at_rom": 0.148,
+     "horizontal": 0.14846423642104983,
+     "vertical": 0.1332057764054453,
      "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a)",
      "fallback": false,
-     "peel_max_at_rom": 0.358777139430989,
-     "shear_p99_max_to_rom": 0.151,
-     "shear_max_to_rom": 0.203
+     "peel_max_at_rom": 0.38995904013499494,
+     "shear_p99_max_to_rom": 0.158,
+     "shear_max_to_rom": 0.21
     },
     "flexion": {
-     "set": "physio_relGr",
+     "set": "pilot_mu03Gr",
      "case_dir": "p088",
-     "shear_p99_at_rom": 4.128,
-     "horizontal": 4.127775702898034,
-     "vertical": 1.449852196052821,
+     "shear_p99_at_rom": 3.893,
+     "horizontal": 3.8925631457382788,
+     "vertical": 1.3870124189285125,
      "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a)",
      "fallback": false,
-     "peel_max_at_rom": 2.917653685279358,
-     "shear_p99_max_to_rom": 4.128,
-     "shear_max_to_rom": 6.77
+     "peel_max_at_rom": 2.5802180843526283,
+     "shear_p99_max_to_rom": 3.893,
+     "shear_max_to_rom": 6.547
     }
    },
    "missing": [],
-   "shear_req_p99_MPa": 4.128,
+   "shear_req_p99_MPa": 3.893,
    "shear_req_window": "flexion",
-   "shear_req_max_MPa": 6.77,
+   "shear_req_max_MPa": 6.547,
    "shear_req_complete": true
   },
   "p092": {
@@ -1232,39 +1252,39 @@
   "p094": {
    "verdict": "fail",
    "reasons": [
-    "extension@ROM shear p99 6.7 MPa > 3.0",
-    "flexion@ROM shear p99 14.2 MPa > 3.0"
+    "extension@ROM shear p99 6.4 MPa > 3.0",
+    "flexion@ROM shear p99 16.2 MPa > 3.0"
    ],
    "windows": {
     "extension": {
-     "set": "physio_fric5r",
+     "set": "pilot_mu03r",
      "case_dir": "p094",
-     "shear_p99_at_rom": 6.726,
-     "horizontal": 6.726286209032026,
-     "vertical": 0.7377077309135117,
+     "shear_p99_at_rom": 6.44,
+     "horizontal": 6.440174966958828,
+     "vertical": 0.7519789693290523,
      "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a)",
      "fallback": false,
-     "peel_max_at_rom": 3.600056819057781,
-     "shear_p99_max_to_rom": 6.726,
-     "shear_max_to_rom": 10.409
+     "peel_max_at_rom": 3.58964739546432,
+     "shear_p99_max_to_rom": 6.44,
+     "shear_max_to_rom": 9.556
     },
     "flexion": {
-     "set": "physio_fric5r",
+     "set": "pilot_mu03r",
      "case_dir": "p094",
-     "shear_p99_at_rom": 14.195,
-     "horizontal": 14.19527848990218,
-     "vertical": 12.903748455041486,
+     "shear_p99_at_rom": 16.207,
+     "horizontal": 16.207164134363413,
+     "vertical": 14.390396311302347,
      "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a)",
      "fallback": false,
-     "peel_max_at_rom": 20.345828609613875,
-     "shear_p99_max_to_rom": 14.195,
-     "shear_max_to_rom": 20.667
+     "peel_max_at_rom": 27.539363757756313,
+     "shear_p99_max_to_rom": 16.207,
+     "shear_max_to_rom": 31.452
     }
    },
    "missing": [],
-   "shear_req_p99_MPa": 14.195,
+   "shear_req_p99_MPa": 16.207,
    "shear_req_window": "flexion",
-   "shear_req_max_MPa": 20.667,
+   "shear_req_max_MPa": 31.452,
    "shear_req_complete": true
   },
   "p095": {
@@ -1308,38 +1328,38 @@
   "p097": {
    "verdict": "fail",
    "reasons": [
-    "flexion@ROM shear p99 18.4 MPa > 3.0"
+    "flexion@ROM shear p99 17.5 MPa > 3.0"
    ],
    "windows": {
     "extension": {
-     "set": "physio_relGr",
+     "set": "pilot_mu03Gr",
      "case_dir": "p097",
-     "shear_p99_at_rom": 1.836,
+     "shear_p99_at_rom": 1.867,
      "horizontal": null,
-     "vertical": 1.8358460416448845,
+     "vertical": 1.8672863178781614,
      "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a)",
      "fallback": false,
-     "peel_max_at_rom": 8.360421344506458,
-     "shear_p99_max_to_rom": 3.038,
-     "shear_max_to_rom": 5.477
+     "peel_max_at_rom": 8.565723658741309,
+     "shear_p99_max_to_rom": 3.083,
+     "shear_max_to_rom": 5.781
     },
     "flexion": {
-     "set": "physio_relGr",
+     "set": "pilot_mu03Gr",
      "case_dir": "p097",
-     "shear_p99_at_rom": 18.368,
+     "shear_p99_at_rom": 17.478,
      "horizontal": null,
-     "vertical": 18.368256656067874,
+     "vertical": 17.477717896181517,
      "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a)",
      "fallback": false,
-     "peel_max_at_rom": 39.60815334488721,
-     "shear_p99_max_to_rom": 18.368,
-     "shear_max_to_rom": 30.724
+     "peel_max_at_rom": 42.31291059807824,
+     "shear_p99_max_to_rom": 17.478,
+     "shear_max_to_rom": 29.104
     }
    },
    "missing": [],
-   "shear_req_p99_MPa": 18.368,
+   "shear_req_p99_MPa": 17.478,
    "shear_req_window": "flexion",
-   "shear_req_max_MPa": 30.724,
+   "shear_req_max_MPa": 29.104,
    "shear_req_complete": true
   },
   "p100": {
@@ -1778,7 +1798,7 @@
   "p116": {
    "verdict": "fail",
    "reasons": [
-    "flexion@ROM shear p99 21.3 MPa > 3.0"
+    "flexion@ROM shear p99 20.8 MPa > 3.0"
    ],
    "windows": {
     "extension": {
@@ -1794,22 +1814,22 @@
      "shear_max_to_rom": 6.178
     },
     "flexion": {
-     "set": "physio_relGr",
+     "set": "pilot_mu03Gr",
      "case_dir": "p116",
-     "shear_p99_at_rom": 21.326,
+     "shear_p99_at_rom": 20.765,
      "horizontal": null,
-     "vertical": 21.325813458659827,
+     "vertical": 20.764738976935526,
      "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a)",
      "fallback": false,
-     "peel_max_at_rom": 61.85589138565629,
-     "shear_p99_max_to_rom": 21.326,
-     "shear_max_to_rom": 40.102
+     "peel_max_at_rom": 64.74075824010646,
+     "shear_p99_max_to_rom": 20.765,
+     "shear_max_to_rom": 38.167
     }
    },
    "missing": [],
-   "shear_req_p99_MPa": 21.326,
+   "shear_req_p99_MPa": 20.765,
    "shear_req_window": "flexion",
-   "shear_req_max_MPa": 40.102,
+   "shear_req_max_MPa": 38.167,
    "shear_req_complete": true
   },
   "p117": {
@@ -1951,39 +1971,39 @@
   "p124": {
    "verdict": "fail",
    "reasons": [
-    "extension@ROM shear p99 5.5 MPa > 3.0",
-    "flexion@ROM shear p99 13.9 MPa > 3.0"
+    "extension@ROM shear p99 5.3 MPa > 3.0",
+    "flexion@ROM shear p99 15.0 MPa > 3.0"
    ],
    "windows": {
     "extension": {
-     "set": "physio_fric5r",
+     "set": "pilot_mu03r",
      "case_dir": "p124",
-     "shear_p99_at_rom": 5.474,
-     "horizontal": 5.47365536260998,
-     "vertical": 0.8169483431539036,
+     "shear_p99_at_rom": 5.317,
+     "horizontal": 5.317404386054929,
+     "vertical": 0.8802419672624796,
      "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a)",
      "fallback": false,
-     "peel_max_at_rom": 2.1014725113420836,
-     "shear_p99_max_to_rom": 5.474,
-     "shear_max_to_rom": 8.549
+     "peel_max_at_rom": 2.0576507345899877,
+     "shear_p99_max_to_rom": 5.317,
+     "shear_max_to_rom": 8.302
     },
     "flexion": {
-     "set": "physio_fric5r",
+     "set": "pilot_mu03r",
      "case_dir": "p124",
-     "shear_p99_at_rom": 13.873,
-     "horizontal": 12.241987117217377,
-     "vertical": 13.87327710137695,
+     "shear_p99_at_rom": 15.047,
+     "horizontal": 13.991294727626103,
+     "vertical": 15.046523009797333,
      "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a)",
      "fallback": false,
-     "peel_max_at_rom": 29.769150066793166,
-     "shear_p99_max_to_rom": 13.873,
-     "shear_max_to_rom": 17.383
+     "peel_max_at_rom": 39.16928042618038,
+     "shear_p99_max_to_rom": 15.159,
+     "shear_max_to_rom": 28.708
     }
    },
    "missing": [],
-   "shear_req_p99_MPa": 13.873,
+   "shear_req_p99_MPa": 15.159,
    "shear_req_window": "flexion",
-   "shear_req_max_MPa": 17.383,
+   "shear_req_max_MPa": 28.708,
    "shear_req_complete": true
   },
   "p125": {
@@ -2026,7 +2046,7 @@
   "p127": {
    "verdict": "fail",
    "reasons": [
-    "flexion@ROM shear p99 21.9 MPa > 3.0"
+    "flexion@ROM shear p99 21.2 MPa > 3.0"
    ],
    "windows": {
     "extension": {
@@ -2042,22 +2062,22 @@
      "shear_max_to_rom": 6.861
     },
     "flexion": {
-     "set": "physio_relGr",
+     "set": "pilot_mu03Gr",
      "case_dir": "p127",
-     "shear_p99_at_rom": 21.887,
+     "shear_p99_at_rom": 21.191,
      "horizontal": null,
-     "vertical": 21.886540079752713,
+     "vertical": 21.19143155076744,
      "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a)",
      "fallback": false,
-     "peel_max_at_rom": 62.363448540425104,
-     "shear_p99_max_to_rom": 21.887,
-     "shear_max_to_rom": 40.978
+     "peel_max_at_rom": 64.8861261713209,
+     "shear_p99_max_to_rom": 21.191,
+     "shear_max_to_rom": 38.315
     }
    },
    "missing": [],
-   "shear_req_p99_MPa": 21.887,
+   "shear_req_p99_MPa": 21.191,
    "shear_req_window": "flexion",
-   "shear_req_max_MPa": 40.978,
+   "shear_req_max_MPa": 38.315,
    "shear_req_complete": true
   },
   "p128": {
@@ -2137,38 +2157,38 @@
   "p130": {
    "verdict": "fail",
    "reasons": [
-    "flexion@ROM shear p99 18.1 MPa > 3.0"
+    "flexion@ROM shear p99 17.5 MPa > 3.0"
    ],
    "windows": {
     "extension": {
-     "set": "physio_relGr",
+     "set": "pilot_mu03Gr",
      "case_dir": "p130",
-     "shear_p99_at_rom": 2.195,
+     "shear_p99_at_rom": 2.105,
      "horizontal": null,
-     "vertical": 2.1947808530173916,
+     "vertical": 2.104748548463559,
      "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a)",
      "fallback": false,
-     "peel_max_at_rom": 3.6405772423051346,
-     "shear_p99_max_to_rom": 2.45,
-     "shear_max_to_rom": 4.547
+     "peel_max_at_rom": 3.657633617738865,
+     "shear_p99_max_to_rom": 2.416,
+     "shear_max_to_rom": 4.352
     },
     "flexion": {
-     "set": "physio_relGr",
+     "set": "pilot_mu03Gr",
      "case_dir": "p130",
-     "shear_p99_at_rom": 18.124,
+     "shear_p99_at_rom": 17.547,
      "horizontal": null,
-     "vertical": 18.1240063306467,
+     "vertical": 17.547472702960373,
      "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a)",
      "fallback": false,
-     "peel_max_at_rom": 53.636425044298306,
-     "shear_p99_max_to_rom": 18.124,
-     "shear_max_to_rom": 33.438
+     "peel_max_at_rom": 56.184080547496826,
+     "shear_p99_max_to_rom": 17.547,
+     "shear_max_to_rom": 31.516
     }
    },
    "missing": [],
-   "shear_req_p99_MPa": 18.124,
+   "shear_req_p99_MPa": 17.547,
    "shear_req_window": "flexion",
-   "shear_req_max_MPa": 33.438,
+   "shear_req_max_MPa": 31.516,
    "shear_req_complete": true
   },
   "p131": {
@@ -2362,38 +2382,38 @@
   "p140": {
    "verdict": "fail",
    "reasons": [
-    "flexion@ROM shear p99 4.0 MPa > 3.0"
+    "flexion@ROM shear p99 3.8 MPa > 3.0"
    ],
    "windows": {
     "extension": {
-     "set": "physio_relGr",
+     "set": "pilot_mu03Gr",
      "case_dir": "p140",
-     "shear_p99_at_rom": 0.216,
-     "horizontal": 0.21556809491591422,
-     "vertical": 0.1463944121609785,
+     "shear_p99_at_rom": 0.222,
+     "horizontal": 0.22182194573510128,
+     "vertical": 0.14743982915584503,
      "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a)",
      "fallback": false,
-     "peel_max_at_rom": 0.3480348939467678,
-     "shear_p99_max_to_rom": 0.222,
-     "shear_max_to_rom": 0.386
+     "peel_max_at_rom": 0.37062431165917387,
+     "shear_p99_max_to_rom": 0.229,
+     "shear_max_to_rom": 0.359
     },
     "flexion": {
-     "set": "physio_relGr",
+     "set": "pilot_mu03Gr",
      "case_dir": "p140",
-     "shear_p99_at_rom": 4.0,
-     "horizontal": 4.000237152943347,
-     "vertical": 1.8595010160605772,
+     "shear_p99_at_rom": 3.762,
+     "horizontal": 3.7618060839212117,
+     "vertical": 1.7286262597800564,
      "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a)",
      "fallback": false,
-     "peel_max_at_rom": 4.38828722232173,
-     "shear_p99_max_to_rom": 4.0,
-     "shear_max_to_rom": 6.683
+     "peel_max_at_rom": 4.210118949952083,
+     "shear_p99_max_to_rom": 3.762,
+     "shear_max_to_rom": 6.1
     }
    },
    "missing": [],
-   "shear_req_p99_MPa": 4.0,
+   "shear_req_p99_MPa": 3.762,
    "shear_req_window": "flexion",
-   "shear_req_max_MPa": 6.683,
+   "shear_req_max_MPa": 6.1,
    "shear_req_complete": true
   },
   "p142": {
@@ -2504,21 +2524,21 @@
   "p146": {
    "verdict": "fail",
    "reasons": [
-    "extension@ROM shear p99 3.8 MPa > 3.0",
+    "extension@ROM shear p99 3.5 MPa > 3.0",
     "flexion@ROM shear p99 14.0 MPa > 3.0"
    ],
    "windows": {
     "extension": {
-     "set": "physio_fric5r",
+     "set": "pilot_mu03r",
      "case_dir": "p146",
-     "shear_p99_at_rom": 3.847,
-     "horizontal": 3.846581590720888,
-     "vertical": 1.1963294366860764,
+     "shear_p99_at_rom": 3.544,
+     "horizontal": 3.544370511418068,
+     "vertical": 1.1169815314213334,
      "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a)",
      "fallback": false,
-     "peel_max_at_rom": 1.4747554688191178,
-     "shear_p99_max_to_rom": 3.847,
-     "shear_max_to_rom": 7.253
+     "peel_max_at_rom": 1.221449276095342,
+     "shear_p99_max_to_rom": 3.544,
+     "shear_max_to_rom": 6.918
     },
     "flexion": {
      "set": "physio_fric5r",
@@ -2581,24 +2601,24 @@
    "reasons": [],
    "windows": {
     "extension": {
-     "set": "physio_relGr",
+     "set": "pilot_mu03Gr",
      "case_dir": "p149",
-     "shear_p99_at_rom": 0.888,
-     "horizontal": 0.8878038984039494,
-     "vertical": 0.21560763179478035,
+     "shear_p99_at_rom": 0.842,
+     "horizontal": 0.8422288904746105,
+     "vertical": 0.20828602049460693,
      "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a)",
      "fallback": false,
-     "peel_max_at_rom": 0.1828764291585309,
-     "shear_p99_max_to_rom": 0.888,
-     "shear_max_to_rom": 1.205
+     "peel_max_at_rom": 0.25186024293858833,
+     "shear_p99_max_to_rom": 0.842,
+     "shear_max_to_rom": 1.113
     }
    },
    "missing": [
     "flexion"
    ],
-   "shear_req_p99_MPa": 0.888,
+   "shear_req_p99_MPa": 0.842,
    "shear_req_window": "extension",
-   "shear_req_max_MPa": 1.205,
+   "shear_req_max_MPa": 1.113,
    "shear_req_complete": false,
    "open_reason": "window(s) flexion did not reach the intact ROM (or missing)"
   }

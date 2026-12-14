@@ -6,7 +6,7 @@ copied from that log's evo section (2026-10-25/26) and continue here; the old lo
 ## Free-form evolutionary design (evo), PI 2026-10-25
 Goal (PI): PLCL-only BIOCAGE, shape and material grown freely (evolution-like) to go beyond human-imagined designs; minimum
 constraints = surgery-compatible + no nerve / bone harm; maximum freedom otherwise. Plan: `human_study/evo/PLAN.md`.
-- Roles: four adversarial AI roles (Claude, headless) + a computational engine (evolution + simulation):
+- Roles: four adversarial AI roles (headless LLM agents) + a computational engine (evolution + simulation):
   designer (free ideation / mutation), verifier (reliability + reproducibility of the evaluation pipeline),
   safety guard (minimum purpose + nerve / bone safety), red team (finds and amplifies holes in all others, reports options).
 - Space: STRICTLY inside the disc space (inset footprint, between the endplates); no bone penetration (no teeth / keels / screws),
@@ -36,7 +36,7 @@ constraints = surgery-compatible + no nerve / bone harm; maximum freedom otherwi
   (6) twist in flexion / extension (I-001): define precisely, search literature, analyse, propose fixes before using the numbers;
   (7) AL objective: wait for the real-friction GPU results before changing it;
   (8) start verifier, safety guard, red team now (designer later);
-  (9) all roles on claude-opus-5-5, observe for one day.
+  (9) all roles on the largest model, observe for one day.
 - 2026-10-26 BUG FOUND (I-001, while analysing the 'twist in flexion'): h14 physio moment curves lacked the window-start
   point (ts, 0), so each moment ramped from t 3.5 instead of starting at its own window: at the flexion peak C3 also carried
   Rx 299 / Rz 166 N mm, at the right-LB peak Rz 833 N mm (p062 C3pot.txt). Every physio run so far (76 AL pre-runs,
@@ -60,7 +60,7 @@ constraints = surgery-compatible + no nerve / bone harm; maximum freedom otherwi
   radiographic marker for now, imaging follow-up assumed possible (out of scope); (d) insertion: any feasible insertion method
   may be considered (oblique, staged, ...); the 53-60 % compression needed for a front slide-in and the permanent-set risk of
   hard PLCL must be faced: analyst to research surgical distraction / endplate preparation practice; (e) commit the work
-  (author austonliuyi only, no Claude attribution).
+  (author austonliuyi only, no tool attribution).
 - 2026-10-26 insertion feasibility (analyst, for PI): native C3-C4 gap in the footprint 2.95-5.30 mm (concave endplates, tallest
   in the middle). A contour-matched cage (design A, all AL designs) slid in from anterior WITHOUT compression needs an extra
   transient parallel distraction of 2.35 mm beyond the final distraction d (total 2.85-3.85 mm over native for d 0.5-1.5);
@@ -118,7 +118,7 @@ constraints = surgery-compatible + no nerve / bone harm; maximum freedom otherwi
 - 2026-10-28 PI: a FOREMAN agent for resources, speed, scheduling and restart resilience. Implementation: ops/task_runner.py
   (deterministic, every 5 min from ops/evo_daemon.sh: task queue work/ops/tasks/, starts tasks in tmux on a GPU with free
   memory and within the cgroup memory headroom, re-queues tasks lost in a restart) + roles/run_foreman.sh (independent
-  headless Claude, every 60 min (PI 2026-10-28: changed from 30), prompt roles/prompts/foreman.md: inventory, health, utilisation tuning of scheduling
+  headless LLM agent, every 60 min (PI 2026-10-28: changed from 30), prompt roles/prompts/foreman.md: inventory, health, utilisation tuning of scheduling
   only, restart coverage, report work/agents/foreman/status.json with summary_zh). It may not change science, invent
   scientific tasks, touch other users' processes, bypass the FEBio preflight, or commit / push.
 - 2026-10-28 integrator: GPU Newton absolute convergence floor res_abs = 0.05 N (total out-of-balance force) added, with FEBio's energy line search (FELineSearch.cpp) transcribed, a C1
@@ -205,7 +205,7 @@ Waiting for the PI: acquisition weights, batch size, mentor outside the existing
 2. Batch per round as recommended: A 20 (4 exploration + 2 replicates inside) + B 5 (+ 5 ablation twins, tied screening only) + control R 5 + 1 audit-lane design.
 3. The mentor may leave the existing families; at least 2 of the <= 5 kept ideas beyond the archive-distance floor; Geometry Compiler to be built.
 4. Control arm R (random draws from the Design Grammar, no LLM) approved, 5 designs per round.
-5. Hugging Face: ast-atp is the PI's account, biocage_evo the repository the PI created; its contributors must show no trace of AI or Claude (same rule as the GitHub commits: uploads under the PI's identity only, no co-author trailer, no AI attribution in commit messages or the repository card). Still open: credentials on this server, what to upload, public or private.
+5. Hugging Face: ast-atp is the PI's account, biocage_evo the repository the PI created; its contributors must show no tool trace (same rule as the GitHub commits: uploads under the PI's identity only, no co-author trailer, no AI attribution in commit messages or the repository card). Still open: credentials on this server, what to upload, public or private.
 
 ## 2026-11-18 05:11 surrogate validation gate, first run [SUPERSEDED by the 2026-11-18 05:21 entry: the flexion target was mislabelled; file kept as validation_2026-11-18_run1_superseded.json]
 CPU only, read-only on verdicts / labels. 137 rows with genes (12 rows without genes or mesh excluded), 120 groups (genes + family, replicate lists, launched deck hashes); no group spans train and test (asserted). Model specification fixed before the run; all 19 variants listed in the file. Nominal coverage 90 %.
@@ -241,7 +241,7 @@ Decisions, 依 2026-11-13 授權自行決定 (replace the list of the superseded
 PI: 「更正：空間還是保留」 (withdraws 「目前先不管」 of 04:58 item 1). Recorded: rule S4 (void >= 50 %, connected to both endplates) stays in force everywhere, including the Design Grammar rule checks and the naive task text. My reading of the weighting, to be confirmed only if the PI objects: with 「先不管」 withdrawn, the acquisition utility returns to the recommended fixation margin 70 : biodisc space 30 (every existing design has void 0.597, so the weight does not change arm A today). Hugging Face: the PI sent the clone / push procedure (git-xet, SSH); state in the next entry.
 
 ## 2026-11-18 05:32 Hugging Face set-up (PI sent the procedure: git xet install, git clone git@hf.co:ast-atp/biocage_evo, SSH key, git push)
-Done: git-xet 0.2.1 (official release binary of huggingface/xet-core; no sudo on this server, so it is in ~/.local/bin instead of /usr/local/bin); clone at ../biocage_evo_hf (link biocage_home/links/evo_hf); git-lfs and git-xet registered with --local for that clone only (the global ~/.gitconfig is untouched); commit identity of the clone = the identity of the repository's own initial commit, Yi Liu <ast-atp@users.noreply.huggingface.co> (no AI / Claude trace). Not done: push - hf.co still answers "anonymous" for this server's key (SHA256:Hb1Awwwzbcwf/zbl2kU1qOoUyTzzogYsJnoHAG0I3BE, ~/.ssh/id_rsa.pub) and a dry-run push is refused; the PI has to add the public key at huggingface.co/settings/keys. Nothing committed in the clone yet; first content waits for the layer-B audit of the surrogate numbers and the PI's word on public vs private.
+Done: git-xet 0.2.1 (official release binary of huggingface/xet-core; no sudo on this server, so it is in ~/.local/bin instead of /usr/local/bin); clone at ../biocage_evo_hf (link biocage_home/links/evo_hf); git-lfs and git-xet registered with --local for that clone only (the global ~/.gitconfig is untouched); commit identity of the clone = the identity of the repository's own initial commit, Yi Liu <ast-atp@users.noreply.huggingface.co> (no tool trace). Not done: push - hf.co still answers "anonymous" for this server's key (SHA256:Hb1Awwwzbcwf/zbl2kU1qOoUyTzzogYsJnoHAG0I3BE, ~/.ssh/id_rsa.pub) and a dry-run push is refused; the PI has to add the public key at huggingface.co/settings/keys. Nothing committed in the clone yet; first content waits for the layer-B audit of the surrogate numbers and the PI's word on public vs private.
 
 ## 2026-11-18 05:53 surrogate validation gate, run 3 after the layer-B audit (QA_AUDIT_2026-11-18: 3 不符 + 5 sign-off items)
 Audit result: grouping, in-fold fitting, targets vs fric_compare, separation from verdicts / labels and the 05:21 table all confirmed; three statements wrong, fixed here.
@@ -272,7 +272,7 @@ PI: 「採樣權重 80：20」 = utility 0.8 x fixation-margin score + 0.2 x bio
 
 ## 2026-11-18 11:08 PI decisions A1-A7 (topic list of PI_PENDING_DECISIONS.md): all as recommended
 PI: 「A1–A7：都照建議」. A1 commit and push today's round-2 files (evo) and the unpushed commits of both repositories; A2 architecture and plan documents go to Hugging Face after the internal operating notes are removed; A3 idle machines: first add samples and replicates for the radial_interleave family (where the estimator is least sure), existing families, no compiler needed; A4 division of work confirmed: this window = round-2 evolution, the other window = platform numerical verification; A5 the release shock after insertion (runs from scratch stop there) is dealt with before round 1; A6 re-score first the capability checks that limit what may be concluded, before round 1; A7 build an automatically generated project status page.
-- 2026-11-18 11:09 A1 done: evo 76d5717 and platform d77492c committed and pushed (all unpushed commits of both repositories with them). A2 done: Hugging Face push of docs/PLAN.md and docs/ROUND2_ARCHITECTURE.md as cleaned copies (section G replaced by a one-line data-release note, the contributor-identity sentence removed, 'headless Claude' worded as 'independent headless LLM agents'); the repository copies are unchanged.
+- 2026-11-18 11:09 A1 done: evo 76d5717 and platform d77492c committed and pushed (all unpushed commits of both repositories with them). A2 done: Hugging Face push of docs/PLAN.md and docs/ROUND2_ARCHITECTURE.md as cleaned copies (section G replaced by a one-line data-release note, the contributor-identity sentence removed, the role description worded as 'independent headless LLM agents'); the repository copies are unchanged.
 
 ## 2026-11-18 11:16 A3 changed after looking at WHERE the estimator misses (no simulation launched); A7 done; A5 / A6 owner
 A3 (PI approved "more samples and replicates for radial_interleave"). Before choosing designs the held-out predictions of that family were listed (results/surrogate/loo_predictions_2026-11-18.csv, G / leave-one-group-out):

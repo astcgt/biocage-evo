@@ -1,0 +1,80 @@
+{
+ "rule": "rate = mean of the changes between cycles 2-5; predicted cycle 8 = cycle 5 + 3 x rate",
+ "designs": {
+  "p036": {
+   "source": "CYC8M03",
+   "state": "steady",
+   "rate_from_cycles_2_to_5": 0.0184,
+   "predicted_cycle8_mm": 0.6567,
+   "read_cycle8_mm": 0.6388,
+   "error_mm": 0.0179
+  },
+  "p052": {
+   "source": "CYC8M03",
+   "state": "ratcheting",
+   "rate_from_cycles_2_to_5": -0.024,
+   "predicted_cycle8_mm": 0.1566,
+   "read_cycle8_mm": 0.1586,
+   "error_mm": -0.002
+  },
+  "p067": {
+   "source": "CYC8M03",
+   "state": "ratcheting",
+   "rate_from_cycles_2_to_5": 0.2026,
+   "predicted_cycle8_mm": 1.9802,
+   "read_cycle8_mm": 3.7623,
+   "error_mm": -1.7821
+  },
+  "p082": {
+   "source": "CYC8DT (window step 0.005)",
+   "state": "steady",
+   "rate_from_cycles_2_to_5": -0.0095,
+   "predicted_cycle8_mm": 0.1062,
+   "read_cycle8_mm": 0.1062,
+   "error_mm": -0.0
+  },
+  "p094": {
+   "source": "CYC8DT (window step 0.005)",
+   "state": "steady",
+   "rate_from_cycles_2_to_5": 0.0206,
+   "predicted_cycle8_mm": 0.6948,
+   "read_cycle8_mm": 0.6842,
+   "error_mm": 0.0106
+  },
+  "p105": {
+   "source": "CYC8M03",
+   "state": "settling",
+   "rate_from_cycles_2_to_5": 0.9087,
+   "predicted_cycle8_mm": 6.5226,
+   "read_cycle8_mm": 4.3581,
+   "error_mm": 2.1645
+  },
+  "p110": {
+   "source": "CYC8M03",
+   "state": "steady",
+   "rate_from_cycles_2_to_5": 0.0172,
+   "predicted_cycle8_mm": 0.6394,
+   "read_cycle8_mm": 0.6121,
+   "error_mm": 0.0273
+  },
+  "p111": {
+   "source": "CYC8M03",
+   "state": "ratcheting",
+   "rate_from_cycles_2_to_5": 0.9002,
+   "predicted_cycle8_mm": 6.4942,
+   "read_cycle8_mm": 4.2968,
+   "error_mm": 2.1974
+  },
+  "p124": {
+   "source": "CYC8M03",
+   "state": "ratcheting",
+   "rate_from_cycles_2_to_5": 0.5034,
+   "predicted_cycle8_mm": 3.8316,
+   "read_cycle8_mm": 4.0705,
+   "error_mm": -0.2389
+  }
+ },
+ "n": 9,
+ "n_within_0p06": 5,
+ "max_abs_error_mm": 2.1974
+}

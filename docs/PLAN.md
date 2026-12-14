@@ -48,7 +48,7 @@ Sources of method:
 - L2 full FEBio (finalists) (h14 physio test + compression + push-out, h24 preflight, h19 scheduler): only for archive elites, chosen to
   cover the map; results recalibrate L1 (and are the only numbers reported as results).
 
-## The four roles (headless Claude, `roles/prompts/`)
+## The four roles (headless LLM agents, `roles/prompts/`)
 Each round = one engine generation block. Every role reads the round report and writes a JSON verdict into `work/board/rNNNN/`.
 - designer: proposes new design programs / encodings / mutation ideas; rewarded for novelty that survives.
 - verifier: reruns a sample with fixed seeds, checks code + data versions, mesh / solver convergence, L1-vs-L2 agreement; can block a round.

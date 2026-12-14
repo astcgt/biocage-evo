@@ -57,7 +57,6 @@
   ],
   "DESIGN/compression-peak-lowerbound": [
    "p001",
-   "p102",
    "p137",
    "p138"
   ],
@@ -93,7 +92,10 @@
   ],
   "[\u6578\u503c]/unstable-window": [
    "p003",
-   "p027"
+   "p027",
+   "p039",
+   "p121",
+   "p131"
   ],
   "DESIGN/compression-sustained-lowerbound": [
    "p009",
@@ -109,6 +111,7 @@
   ],
   "DESIGN/compression-peak": [
    "p015",
+   "p102",
    "p123",
    "p134",
    "p147",
@@ -120,30 +123,8 @@
   ],
   "PASS": [
    "p036",
-   "p039",
-   "p052",
-   "p063",
-   "p064",
-   "p065",
-   "p066",
-   "p067",
-   "p077",
-   "p082",
-   "p083",
-   "p088",
-   "p094",
-   "p101",
    "p105",
-   "p110",
-   "p111",
-   "p120",
-   "p121",
-   "p124",
-   "p129",
-   "p131",
-   "p139",
-   "p140",
-   "p146"
+   "p110"
   ],
   "[\u6578\u503c]/not-computable-both-laws": [
    "p048",
@@ -155,6 +136,12 @@
    "p093",
    "p114",
    "p145"
+  ],
+  "DESIGN/cyclic-ratcheting": [
+   "p052",
+   "p067",
+   "p111",
+   "p124"
   ],
   "GREY/friction-posterior-0.45-0.55": [
    "p060",
@@ -170,8 +157,26 @@
    "p135",
    "p142",
    "p143"
+  ],
+  "[\u6578\u503c]/cycles-not-computable": [
+   "p063",
+   "p064",
+   "p065",
+   "p066",
+   "p077",
+   "p082",
+   "p083",
+   "p088",
+   "p094",
+   "p101",
+   "p120",
+   "p129",
+   "p139",
+   "p140",
+   "p146"
   ]
  },
+ "pass_scope_note": "\u901a\u904e\uff1d\u55ae\u6b21\u52d5\u4f5c\u901a\u904e\u3001\u771f\u5be6\u6469\u64e6\u4e0b\u58d3\u7e2e\u4e5f\u5b88\u4f4f\u9650\u503c\uff08\u5f85\u6c7a\u7b2c 33 \u984c (b)\uff0c2026-12-13 \u4f9d\u6388\u6b0a\u5957\u7528\uff09\uff0c\u4e14 8 \u5708\u5167\u7a69\u5b9a\u6216\u6536\u6582\u4e2d\uff08PI 2026-12-08 \u7b2c 20 \u984c\u7532\uff1bPI 2026-12-11 \u7b2c 42 \u984c\u5957\u7528 CYC8M03 \u7684\u7d50\u679c\uff09\u30028 \u5708\u898f\u5247\u53ea\u770b\u6700\u5f8c\u5169\u500b\u9010\u5708\u8b8a\u5316\uff0c\u6c92\u6709\u7d2f\u8a08\u4f4d\u79fb\u4e0a\u9650\uff1b\u6469\u64e6\u4fc2\u6578 0.3 \u662f\u63a1\u7528\u503c\u3002\u4f86\u6e90 results/method/e10/cyc8m03_summary.json\u3001CYC8M03_CONCLUSION_AUDIT.md",
  "rejected_windows": {},
  "friction_check_exceeded": [
   "p051",
@@ -397,8 +402,8 @@
    "complete": true,
    "source": "own",
    "flag": "within",
-   "cls": "PASS",
-   "verdict": "pass"
+   "cls": "[\u6578\u503c]/cycles-not-computable",
+   "verdict": "open"
   },
   {
    "design": "p129",
@@ -407,8 +412,8 @@
    "complete": true,
    "source": "own",
    "flag": "exceeded",
-   "cls": "PASS",
-   "verdict": "pass"
+   "cls": "[\u6578\u503c]/cycles-not-computable",
+   "verdict": "open"
   },
   {
    "design": "p052",
@@ -417,8 +422,8 @@
    "complete": true,
    "source": "own",
    "flag": "exceeded",
-   "cls": "PASS",
-   "verdict": "pass"
+   "cls": "DESIGN/cyclic-ratcheting",
+   "verdict": "fail"
   },
   {
    "design": "p120",
@@ -427,8 +432,8 @@
    "complete": true,
    "source": "own",
    "flag": "exceeded",
-   "cls": "PASS",
-   "verdict": "pass"
+   "cls": "[\u6578\u503c]/cycles-not-computable",
+   "verdict": "open"
   },
   {
    "design": "p039",
@@ -437,8 +442,8 @@
    "complete": true,
    "source": "own",
    "flag": "exceeded",
-   "cls": "PASS",
-   "verdict": "pass"
+   "cls": "[\u6578\u503c]/unstable-window",
+   "verdict": "open"
   },
   {
    "design": "p101",
@@ -447,38 +452,38 @@
    "complete": true,
    "source": "own",
    "flag": "exceeded",
-   "cls": "PASS",
-   "verdict": "pass"
+   "cls": "[\u6578\u503c]/cycles-not-computable",
+   "verdict": "open"
   },
   {
    "design": "p140",
-   "shear_req_p99_MPa": 4.0,
-   "shear_req_max_MPa": 6.683,
+   "shear_req_p99_MPa": 3.762,
+   "shear_req_max_MPa": 6.1,
    "complete": true,
    "source": "own",
    "flag": "exceeded",
-   "cls": "PASS",
-   "verdict": "pass"
+   "cls": "[\u6578\u503c]/cycles-not-computable",
+   "verdict": "open"
   },
   {
    "design": "p082",
-   "shear_req_p99_MPa": 4.04,
-   "shear_req_max_MPa": 7.355,
+   "shear_req_p99_MPa": 3.834,
+   "shear_req_max_MPa": 6.525,
    "complete": true,
    "source": "own",
    "flag": "exceeded",
-   "cls": "PASS",
-   "verdict": "pass"
+   "cls": "[\u6578\u503c]/cycles-not-computable",
+   "verdict": "open"
   },
   {
    "design": "p088",
-   "shear_req_p99_MPa": 4.128,
-   "shear_req_max_MPa": 6.77,
+   "shear_req_p99_MPa": 3.893,
+   "shear_req_max_MPa": 6.547,
    "complete": true,
    "source": "own",
    "flag": "exceeded",
-   "cls": "PASS",
-   "verdict": "pass"
+   "cls": "[\u6578\u503c]/cycles-not-computable",
+   "verdict": "open"
   },
   {
    "design": "p102",
@@ -487,7 +492,7 @@
    "complete": true,
    "source": "own",
    "flag": "exceeded",
-   "cls": "DESIGN/compression-peak-lowerbound",
+   "cls": "DESIGN/compression-peak",
    "verdict": "fail"
   },
   {
@@ -531,24 +536,14 @@
    "verdict": "grey"
   },
   {
-   "design": "p067",
-   "shear_req_p99_MPa": 12.487,
-   "shear_req_max_MPa": 17.715,
-   "complete": true,
-   "source": "own",
-   "flag": "exceeded",
-   "cls": "PASS",
-   "verdict": "pass"
-  },
-  {
    "design": "p066",
    "shear_req_p99_MPa": 12.538,
    "shear_req_max_MPa": 20.613,
    "complete": true,
    "source": "own",
    "flag": "exceeded",
-   "cls": "PASS",
-   "verdict": "pass"
+   "cls": "[\u6578\u503c]/cycles-not-computable",
+   "verdict": "open"
   },
   {
    "design": "p112",
@@ -567,8 +562,8 @@
    "complete": true,
    "source": "own",
    "flag": "exceeded",
-   "cls": "PASS",
-   "verdict": "pass"
+   "cls": "[\u6578\u503c]/cycles-not-computable",
+   "verdict": "open"
   },
   {
    "design": "p076",
@@ -581,24 +576,24 @@
    "verdict": "grey"
   },
   {
+   "design": "p067",
+   "shear_req_p99_MPa": 13.193,
+   "shear_req_max_MPa": 26.455,
+   "complete": true,
+   "source": "own",
+   "flag": "exceeded",
+   "cls": "DESIGN/cyclic-ratcheting",
+   "verdict": "fail"
+  },
+  {
    "design": "p065",
    "shear_req_p99_MPa": 13.762,
    "shear_req_max_MPa": 28.65,
    "complete": true,
    "source": "own",
    "flag": "exceeded",
-   "cls": "PASS",
-   "verdict": "pass"
-  },
-  {
-   "design": "p124",
-   "shear_req_p99_MPa": 13.873,
-   "shear_req_max_MPa": 17.383,
-   "complete": true,
-   "source": "own",
-   "flag": "exceeded",
-   "cls": "PASS",
-   "verdict": "pass"
+   "cls": "[\u6578\u503c]/cycles-not-computable",
+   "verdict": "open"
   },
   {
    "design": "p133",
@@ -627,8 +622,8 @@
    "complete": true,
    "source": "own",
    "flag": "exceeded",
-   "cls": "PASS",
-   "verdict": "pass"
+   "cls": "[\u6578\u503c]/cycles-not-computable",
+   "verdict": "open"
   },
   {
    "design": "p104",
@@ -641,24 +636,14 @@
    "verdict": "fail"
   },
   {
-   "design": "p094",
-   "shear_req_p99_MPa": 14.195,
-   "shear_req_max_MPa": 20.667,
-   "complete": true,
-   "source": "own",
-   "flag": "exceeded",
-   "cls": "PASS",
-   "verdict": "pass"
-  },
-  {
    "design": "p077",
    "shear_req_p99_MPa": 14.636,
    "shear_req_max_MPa": 30.362,
    "complete": true,
    "source": "own",
    "flag": "exceeded",
-   "cls": "PASS",
-   "verdict": "pass"
+   "cls": "[\u6578\u503c]/cycles-not-computable",
+   "verdict": "open"
   },
   {
    "design": "p139",
@@ -667,8 +652,8 @@
    "complete": true,
    "source": "own",
    "flag": "exceeded",
-   "cls": "PASS",
-   "verdict": "pass"
+   "cls": "[\u6578\u503c]/cycles-not-computable",
+   "verdict": "open"
   },
   {
    "design": "p036",
@@ -701,6 +686,16 @@
    "verdict": "fail"
   },
   {
+   "design": "p124",
+   "shear_req_p99_MPa": 15.159,
+   "shear_req_max_MPa": 28.708,
+   "complete": true,
+   "source": "own",
+   "flag": "exceeded",
+   "cls": "DESIGN/cyclic-ratcheting",
+   "verdict": "fail"
+  },
+  {
    "design": "p125",
    "shear_req_p99_MPa": 15.178,
    "shear_req_max_MPa": 26.45,
@@ -727,8 +722,8 @@
    "complete": true,
    "source": "own",
    "flag": "exceeded",
-   "cls": "PASS",
-   "verdict": "pass"
+   "cls": "DESIGN/cyclic-ratcheting",
+   "verdict": "fail"
   },
   {
    "design": "p132",
@@ -739,6 +734,16 @@
    "flag": "exceeded",
    "cls": "DESIGN/radial-mix-excluded",
    "verdict": "fail"
+  },
+  {
+   "design": "p094",
+   "shear_req_p99_MPa": 16.207,
+   "shear_req_max_MPa": 31.452,
+   "complete": true,
+   "source": "own",
+   "flag": "exceeded",
+   "cls": "[\u6578\u503c]/cycles-not-computable",
+   "verdict": "open"
   },
   {
    "design": "p148",
@@ -801,9 +806,9 @@
    "verdict": "fail"
   },
   {
-   "design": "p130",
-   "shear_req_p99_MPa": 18.124,
-   "shear_req_max_MPa": 33.438,
+   "design": "p097",
+   "shear_req_p99_MPa": 17.478,
+   "shear_req_max_MPa": 29.104,
    "complete": true,
    "source": "own",
    "flag": "exceeded",
@@ -811,9 +816,9 @@
    "verdict": "fail"
   },
   {
-   "design": "p097",
-   "shear_req_p99_MPa": 18.368,
-   "shear_req_max_MPa": 30.724,
+   "design": "p130",
+   "shear_req_p99_MPa": 17.547,
+   "shear_req_max_MPa": 31.516,
    "complete": true,
    "source": "own",
    "flag": "exceeded",
@@ -837,8 +842,8 @@
    "complete": true,
    "source": "own",
    "flag": "exceeded",
-   "cls": "PASS",
-   "verdict": "pass"
+   "cls": "[\u6578\u503c]/unstable-window",
+   "verdict": "open"
   },
   {
    "design": "p128",
@@ -852,8 +857,8 @@
   },
   {
    "design": "p071",
-   "shear_req_p99_MPa": 19.874,
-   "shear_req_max_MPa": 36.88,
+   "shear_req_p99_MPa": 19.845,
+   "shear_req_max_MPa": 36.016,
    "complete": true,
    "source": "own",
    "flag": "exceeded",
@@ -872,18 +877,8 @@
   },
   {
    "design": "p116",
-   "shear_req_p99_MPa": 21.326,
-   "shear_req_max_MPa": 40.102,
-   "complete": true,
-   "source": "own",
-   "flag": "exceeded",
-   "cls": "DESIGN/radial-mix-excluded",
-   "verdict": "fail"
-  },
-  {
-   "design": "p068",
-   "shear_req_p99_MPa": 21.877,
-   "shear_req_max_MPa": 40.9,
+   "shear_req_p99_MPa": 20.765,
+   "shear_req_max_MPa": 38.167,
    "complete": true,
    "source": "own",
    "flag": "exceeded",
@@ -892,8 +887,38 @@
   },
   {
    "design": "p127",
-   "shear_req_p99_MPa": 21.887,
-   "shear_req_max_MPa": 40.978,
+   "shear_req_p99_MPa": 21.191,
+   "shear_req_max_MPa": 38.315,
+   "complete": true,
+   "source": "own",
+   "flag": "exceeded",
+   "cls": "DESIGN/radial-mix-excluded",
+   "verdict": "fail"
+  },
+  {
+   "design": "p084",
+   "shear_req_p99_MPa": 21.208,
+   "shear_req_max_MPa": 38.335,
+   "complete": true,
+   "source": "own",
+   "flag": "exceeded",
+   "cls": "DESIGN/radial-mix-excluded",
+   "verdict": "fail"
+  },
+  {
+   "design": "p050",
+   "shear_req_p99_MPa": 21.218,
+   "shear_req_max_MPa": 38.347,
+   "complete": true,
+   "source": "own",
+   "flag": "exceeded",
+   "cls": "DESIGN/radial-mix-excluded",
+   "verdict": "fail"
+  },
+  {
+   "design": "p068",
+   "shear_req_p99_MPa": 21.223,
+   "shear_req_max_MPa": 38.349,
    "complete": true,
    "source": "own",
    "flag": "exceeded",
@@ -907,8 +932,8 @@
    "complete": false,
    "source": "own",
    "flag": "not evaluated",
-   "cls": "PASS",
-   "verdict": "pass"
+   "cls": "[\u6578\u503c]/cycles-not-computable",
+   "verdict": "open"
   },
   {
    "design": "p121",
@@ -917,8 +942,8 @@
    "complete": false,
    "source": "own",
    "flag": "not evaluated",
-   "cls": "PASS",
-   "verdict": "pass"
+   "cls": "[\u6578\u503c]/unstable-window",
+   "verdict": "open"
   },
   {
    "design": "p115",
@@ -932,8 +957,8 @@
   },
   {
    "design": "p149",
-   "shear_req_p99_MPa": 0.888,
-   "shear_req_max_MPa": 1.205,
+   "shear_req_p99_MPa": 0.842,
+   "shear_req_max_MPa": 1.113,
    "complete": false,
    "source": "own",
    "flag": "not evaluated",
@@ -957,26 +982,6 @@
    "complete": false,
    "source": "own",
    "flag": "not evaluated",
-   "cls": "DESIGN/radial-mix-excluded",
-   "verdict": "fail"
-  },
-  {
-   "design": "p050",
-   "shear_req_p99_MPa": 21.218,
-   "shear_req_max_MPa": 38.347,
-   "complete": false,
-   "source": "own",
-   "flag": "exceeded",
-   "cls": "DESIGN/radial-mix-excluded",
-   "verdict": "fail"
-  },
-  {
-   "design": "p084",
-   "shear_req_p99_MPa": 21.868,
-   "shear_req_max_MPa": 40.868,
-   "complete": false,
-   "source": "own",
-   "flag": "exceeded",
    "cls": "DESIGN/radial-mix-excluded",
    "verdict": "fail"
   }

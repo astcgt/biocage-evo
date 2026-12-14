@@ -1,0 +1,202 @@
+{
+ "window": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/pilot_cyc8m03rN/p146/w_flexion",
+ "baseline": "insertion log 3.5000 (human_study/al_v2/pilot_cyc8m03/p146_gpu6)",
+ "cycles": 8,
+ "t_end": 7.51676834,
+ "completed_cycles": 2,
+ "neutral": [
+  {
+   "t": 3.5,
+   "u_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "posterior_mm": 0.0,
+   "inplane_mm": 0.0
+  },
+  {
+   "t": 5.5,
+   "t_nearest_state": 5.49300482,
+   "u_mm": [
+    -0.11466686895978215,
+    -0.0009823028659578159,
+    0.020577747373443006
+   ],
+   "posterior_mm": 0.11466686895978215,
+   "inplane_mm": 0.11467107637046196
+  },
+  {
+   "t": 7.5,
+   "t_nearest_state": 7.49082638,
+   "u_mm": [
+    -0.3262410742955415,
+    -0.0007155564731207197,
+    0.026271211579434635
+   ],
+   "posterior_mm": 0.3262410742955415,
+   "inplane_mm": 0.3262418590226816
+  },
+  null,
+  null,
+  null,
+  null,
+  null,
+  null
+ ],
+ "peaks": [
+  {
+   "flexion": {
+    "t": 4.00081966,
+    "t_nearest_state": 4.00081966,
+    "u_mm": [
+     0.456039086118268,
+     -8.67866079288346e-05,
+     0.07873906581093455
+    ],
+    "posterior_mm": -0.456039086118268,
+    "inplane_mm": 0.45603909437623913,
+    "extreme": {
+     "t": 3.99849265,
+     "posterior_mm": -0.4563399886041956,
+     "inplane_mm": 0.45633999869981806,
+     "n_states": 199
+    }
+   },
+   "extension": {
+    "t": 5.0064665,
+    "t_nearest_state": 5.0064665,
+    "u_mm": [
+     -0.6928664514174143,
+     -0.002612089088913618,
+     0.4621620151903212
+    ],
+    "posterior_mm": 0.6928664514174143,
+    "inplane_mm": 0.6928713751549912,
+    "extreme": {
+     "t": 5.0064665,
+     "posterior_mm": 0.6928664514174143,
+     "inplane_mm": 0.6928713751549912,
+     "n_states": 21
+    }
+   }
+  },
+  {
+   "flexion": {
+    "t": 6.00006841,
+    "t_nearest_state": 6.00006841,
+    "u_mm": [
+     0.20663053017637745,
+     0.0005000475600419994,
+     0.053051241558082225
+    ],
+    "posterior_mm": -0.20663053017637745,
+    "inplane_mm": 0.20663113523506843,
+    "extreme": {
+     "t": 6.00695547,
+     "posterior_mm": -0.21157137350372662,
+     "inplane_mm": 0.21157201330456885,
+     "n_states": 225
+    }
+   },
+   "extension": {
+    "t": 7.00666473,
+    "t_nearest_state": 7.00666473,
+    "u_mm": [
+     -0.8871554082095605,
+     -0.002139238284490383,
+     0.44103514426810647
+    ],
+    "posterior_mm": 0.8871554082095605,
+    "inplane_mm": 0.8871579874272169,
+    "extreme": {
+     "t": 7.00666473,
+     "posterior_mm": 0.8871554082095605,
+     "inplane_mm": 0.8871579874272169,
+     "n_states": 39
+    }
+   }
+  },
+  {
+   "flexion": null,
+   "extension": null
+  },
+  {
+   "flexion": null,
+   "extension": null
+  },
+  {
+   "flexion": null,
+   "extension": null
+  },
+  {
+   "flexion": null,
+   "extension": null
+  },
+  {
+   "flexion": null,
+   "extension": null
+  },
+  {
+   "flexion": null,
+   "extension": null
+  }
+ ],
+ "posterior_increment_per_cycle_mm": [
+  0.11466686895978215,
+  0.21157420533575935,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null
+ ],
+ "steady_state": {
+  "at_extension_peak": {
+   "state": null,
+   "values": [
+    0.6928664514174143,
+    0.8871554082095605
+   ],
+   "changes": [
+    0.1942889567921462
+   ],
+   "noise_mm": 0.03,
+   "note": "fewer than 3 cycles"
+  },
+  "at_neutral": {
+   "state": null,
+   "values": [
+    0.11466686895978215,
+    0.3262410742955415
+   ],
+   "changes": [
+    0.21157420533575935
+   ],
+   "noise_mm": 0.01,
+   "note": "fewer than 3 cycles"
+  },
+  "at_extension_peak_nearest_state": {
+   "state": null,
+   "values": [
+    0.6928664514174143,
+    0.8871554082095605
+   ],
+   "changes": [
+    0.1942889567921462
+   ],
+   "noise_mm": 0.03,
+   "note": "fewer than 3 cycles"
+  },
+  "noise_peak_mm": 0.03,
+  "noise_neutral_mm": 0.01,
+  "shrink": 0.7,
+  "read_out": "extension peak = extreme posterior translation within +-0.25 s of the peak time; neutral = linear interpolation at the return to neutral",
+  "noise_basis": "p124 time-step check 2026-11-22 (window_dt 0.001 vs production stepping vs penalty x2 vs full Newton, same checkpoint)",
+  "principle": "PI 2026-11-22: a design that reaches a steady state under repeated motion is safe for any motion inside the limits; one that moves further with every cycle is not"
+ },
+ "ratcheting": null,
+ "rule": "ratcheting = cycle-3 posterior increment >= cycle-2 increment and > 0.005 mm (proposal)",
+ "max_inplane_mm": 0.8871579874272169
+}

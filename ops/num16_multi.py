@@ -10,6 +10,8 @@ and the vertical class (ops/e07_batch.py), and (b) had no check that the fine ca
 Arms (production window physio_rot_split2/<p>/w_flexion against):
   z   numconv_hz01/<p>          through-thickness element 0.2 -> 0.1 mm: refines NORMAL to the horizontal interfaces (primary class: horizontal)
   xy  numconv_hz01/inplane/<p>  in-plane element 0.2 -> 0.1 mm: refines NORMAL to the vertical interfaces (primary class: vertical)
+  zl  numconv_hz01/layerfix/<p> interleave cages, through-thickness element 0.2 -> 0.1 mm with the printed layer kept at 0.2 mm (h12 --layer-div=2,
+      2026-12-08; pre-registration results/method/numconv/NUM16_LAYERFIX_PREREGISTRATION.md): primary class horizontal
 Layout guard (face counts of the two meshes): arm z horizontal x1, vertical x2; arm xy horizontal x4, vertical x2; tolerance 10 %
 (mix cages: the 0.2 mm axial steps are re-sampled on a wedge, +2-5 % faces). An arm outside the guard is not counted.
 Statistics per class: per-face max / p99 / p90 / mean; patch averages with two patch definitions
@@ -22,8 +24,8 @@ import os, sys, json, glob, time, numpy as np, xml.etree.ElementTree as ET
 E = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R = os.path.join(os.path.dirname(E), 'biocage_simulation_test_oct2026', 'human_study', 'al_v2') + '/'
 sys.path[:0] = [os.path.join(E, 'methods'), os.path.join(E, 'common')]
 import xplt, e03_mu_req as e3, e07_interface_shear as e7
-FINE = dict(z='numconv_hz01', xy='numconv_hz01/inplane'); EXPECT = dict(z=dict(horizontal=1, vertical=2), xy=dict(horizontal=4, vertical=2)); PRIMARY = dict(z='horizontal', xy='vertical')
-DEFAULT = ['p062:z', 'p036:z', 'p146:z', 'p113:z', 'p052:z', 'p060:z', 'p052:xy', 'p060:xy']; PATCH = 0.5; TOL = 0.05; GUARD = 0.10
+FINE = dict(z='numconv_hz01', xy='numconv_hz01/inplane', zl='numconv_hz01/layerfix'); EXPECT = dict(z=dict(horizontal=1, vertical=2), xy=dict(horizontal=4, vertical=2), zl=dict(horizontal=1, vertical=2)); PRIMARY = dict(z='horizontal', xy='vertical', zl='horizontal')
+DEFAULT = ['p062:z', 'p036:z', 'p146:z', 'p113:z', 'p052:z', 'p060:z', 'p052:xy', 'p060:xy', 'p052:zl', 'p060:zl']; PATCH = 0.5; TOL = 0.05; GUARD = 0.10
 STATS = ('max', 'p99', 'p90', 'mean', 'column_p99', 'column_max', 'cell_p99', 'cell_max')
 
 

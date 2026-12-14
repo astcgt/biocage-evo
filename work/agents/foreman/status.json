@@ -1,135 +1,63 @@
 {
- "time": "2026-11-22T11:07",
+ "time": "2026-12-14T10:42",
  "resources": {
-  "cpu": {
-   "quota_cores": 32,
-   "host_cores": 256,
-   "load1": 27.99,
-   "febio_omp_threads": 32,
-   "used_cores_ps": 24.7,
-   "throttled_periods_pct_30s": 10,
-   "febio_live": 6
-  },
-  "memory_gb": {
-   "used": 136.8,
-   "max": 137.4,
-   "anon": 23.1,
-   "file_reclaimable": 109.8,
-   "oom_kill": 2
-  },
-  "disk_raid_free_tb": 2.2,
+  "cpu_cores_used": 20.4,
+  "cpu_quota": 32,
+  "throttled_periods_5s": "0/50",
+  "wait_quota_count": "31 (24 committed + leases)",
+  "mem_cgroup_gb": 136.7,
+  "mem_max_gb": 137.4,
+  "mem_anon_gb": 15.4,
+  "mem_file_gb": 113.0,
+  "oom_kill": 0,
+  "disk_free_tb": 2.9,
   "gpus": {
-   "0": {
-    "util_pct": 15,
-    "mem_gb": 7.0,
-    "mine": [
-     "p124 mu03r fric flex"
-    ],
-    "other_users": true
-   },
-   "1": {
-    "util_pct": 0,
-    "mem_gb": 2.5,
-    "mine": [
-     "numconv inplane p052"
-    ],
-    "other_users": true
-   },
-   "2": {
-    "util_pct": 0,
-    "mem_gb": 17.8,
-    "mine": [
-     "p036 cyc8vrN"
-    ],
-    "other_users": true
-   },
-   "3": {
-    "util_pct": 9,
-    "mem_gb": 4.9,
-    "mine": [
-     "p130 mu03G insertion",
-     "p092 push_post2"
-    ],
-    "other_users": false
-   },
-   "4": {
-    "util_pct": 7,
-    "mem_gb": 2.2,
-    "mine": [
-     "p124 cyc8vrN"
-    ],
-    "other_users": false
-   },
-   "5": {
-    "util_pct": 0,
-    "mem_gb": 39.8,
-    "mine": [],
-    "other_users": true
-   },
-   "6": {
-    "util_pct": 0,
-    "mem_gb": 39.8,
-    "mine": [],
-    "other_users": true
-   }
-  },
-  "tmux_sessions": 15
+   "0": "0-86% 4.9-18.2 GB (weimin2 + mine gpufe V20B up to 13.3 GB)",
+   "1": "0% 39.8 GB thlin",
+   "2": "8% 19.1 GB (weimin2 + mine REL56 p077)",
+   "3": "0% empty since 10:23 (muramp_g3 waits quota)",
+   "4": "0% 39.8 GB thlin",
+   "5": "29% 16.7 GB (weimin2 + mine p145)",
+   "6": "0% 2.2 GB (mine p105 x2)"
+  }
  },
  "queues": {
-  "h19": {
-   "waiting": 0,
-   "running": 0,
-   "done": 2680,
-   "failed": 2
-  },
-  "evo": {
+  "evo_tasks": {
    "queued": 0,
    "running": 0,
    "done": 1,
    "failed": 5
   },
-  "febio_live": 6,
-  "wait_quota_callers": {
-   "push2 lane2": "4 thr 504 min",
-   "push2 lane4": "4 thr 51 min",
-   "mu03r_e G1 lane": "6 thr 18 min"
+  "h19": {
+   "pending": 0,
+   "running": 0,
+   "done": 2680,
+   "failed": 2
   },
-  "h51_waiting": [
-   "fillN G extension windows since 06:07",
-   "mu03e G1"
-  ],
-  "ended_last_hour": 12,
-  "ended_normal": 10,
-  "ended": [
-   "p124 cyc3vdt flex 10:19 stopped on purpose t 7.373 (DECISIONS 10:2x)",
-   "p142 push_post2 10:19 ERROR 35 neg. jacobians (lane recorded)",
-   "p127 mu03Gr flex 10:22 normal",
-   "p124 mu03 fric insertion 10:33 + flex 10:49 + ext 10:53 normal",
-   "p146 16c insertion 10:34 + flex 10:35 normal",
-   "p068 mu03Gr flex 10:54 normal",
-   "p124 mu03r ext 10:56 normal",
-   "p060 inplane insertion 10:58 + flex 11:06 normal"
-  ],
-  "started_last_hour": [
-   "p068 mu03Gr flex 10:19",
-   "p124 mu03r flex",
-   "p130 mu03G insertion",
-   "p052 inplane 11:05"
-  ]
+  "lanes": {
+   "muramp_g5": "p145 flexion t 4.1255",
+   "muramp_g6": "p105 AR_right t 3.854",
+   "muramp_g3": "wait_quota 18 min",
+   "rel56_A": "p077 flexion",
+   "rel56_B": "p105 extension",
+   "gpufe_v20breg": "6/10 windows, ETA ~10:55",
+   "speed_bench2": "relaunched 10:40 by owner, wait_quota 6"
+  },
+  "windows_ended_since_0938": {
+   "muramp": "1 (p075 extension ERROR)",
+   "rel56": "1 (p077 extension NORMAL)",
+   "gpufe_v20b": 6
+  }
  },
- "actions": [
-  "wait_quota.sh (old repo, fix handed over in DECISIONS 2026-11-22 10:2x): counts h18/h47 wrappers by <cores> (febio4 only without wrapper ancestor) + 30 s confirm recheck under lock + --count; new file + mv, backup wait_quota.sh.bak_20261122_1107; live count 32 = 32 before/after; 3 live waiters keep old code"
- ],
+ "actions": [],
  "problems": [
-  "CPU quota binding: 32/32 allocated, ~25 cores used, 10 % throttled; 3 lanes + 2 h51 workers waiting (oldest push2 lane2 504 min)",
-  "h51 busy_threads still does not read wait_quota reservations (h51 can start in a waiter's 240 s lease window)",
-  "pilot_cyc3vnum/run_one.sh syntax error after last window (edited in place 11-21 15:08); all 6 windows have resources_flexion.json, no loss"
+  "gpufe_v20breg not in resume_all, markers in /tmp; regrun refuses a started name, so a cut window needs an owner decision (lane ETA ~10:55); CUDA_VISIBLE_DEVICES=0 on GPU shared with weimin2",
+  "MURAMP 0 normal today (p075 extension ERROR 10:23); p145 flexion ~0.0045 t/h, 6 h TERM ~12:34",
+  "speed_bench2 and muramp_g3 compete for one 6-thread slot; GPU 3 idle 18 min"
  ],
  "requests": [
-  "Person/scientist: lanes should renew a wait_quota reservation between insertion and window (PI form of the 10:20 fix); apply only when each lane is next relaunched (new file + mv, never in place)",
-  "Person: allow 1 more 4-thread run (LIM 32 -> 34) - real use ~25/32 cores; carried from 10:07",
-  "Scientist: p140 cyc8vGN flex lanes8.log normal True vs case.log ERROR (carried from 10:07)",
-  "Person: commit ops/ changes (num16b/num16c lanes, resume_all.sh) and old-repo wait_quota.sh"
+  "Roles: priority bench vs MURAMP g3; queue work for after REL56/MURAMP",
+  "V20B owner: restart coverage + GPU choice next time"
  ],
- "summary_zh": "目前 6 個 FEBio 在跑（CPU 配額 32 核全滿，實際約 25 核在用），3 條排程線與 2 個 h51 工作在等配額。過去一小時結束 12 個：10 個正常、1 個錯誤（p142 推出測試，網格翻轉）、1 個依決定手動停止（p124 小步長循環檢查，已讀完結果）。本次修改：依 PI 10:20 的交辦，修正 wait_quota.sh 的計數漏洞（排程線在兩段計算之間時不被計入，造成短暫超用到 38 線程），改為也計入 h18/h47 包裝程序並在放行前 30 秒複查；已測試計數正確（32）。需要人處理：讓排程線在兩段計算之間保留名額（下次重啟各線時再改）、是否放寬到 34 線程、提交 ops 檔案。"
+ "summary_zh": "現在在跑：4 個 FEBio（MURAMP p145、p105，REL56 p077、p105，各 6 核），加上 GPU 0 上的 gpufe V20B（10 個視窗做完 6 個，預計 10:55 左右跑完）。CPU 實際用 20/32 核，沒有被限速；記憶體實際程式 15 GB，沒有 OOM。這一小時結束的視窗：REL56 p077 extension 正常結束，MURAMP p075 extension 出錯（MURAMP 今天還沒有一個正常結束）。GPU 3 空了 18 分鐘：muramp_g3 在等 CPU 名額，速度測試也在等同一個名額，只排得進一個。這次沒有改任何東西。需要人決定：(1) 剩下的 MURAMP 視窗和速度測試哪個先跑；(2) V20B 沒有重開機保護（風險低，快跑完了）；(3) p145 flexion 很慢，大約 12:34 會被 6 小時上限停掉。"
 }
