@@ -146,7 +146,7 @@ def tied_case(cd, wins, mu_onsets):
         if sb is not None and sb is not sa and fr > 0:
             m = e3.lerp(ma, e4.metrics_at(sb, G['faces'], G['com'], c3, cn, c4, None), fr); q = lerp_faces(qa, face_quantities(sb, G['faces'], mu_onsets.get(w)), fr)
         else: m, q = ma, qa
-        res[w] = dict(source=cd, Q_sq_tied=m['mu_squeeze'], stored_mu_squeeze=r['mu_squeeze'], faces=q,
+        res[w] = dict(source=os.path.relpath(cd, R), Q_sq_tied=m['mu_squeeze'], stored_mu_squeeze=r['mu_squeeze'], faces=q,
                       Q_A_tied=max(q[s]['mu_scaled'] for s in q), Q_A_tied_face=max(q, key=lambda s: q[s]['mu_scaled']))
     return res
 
