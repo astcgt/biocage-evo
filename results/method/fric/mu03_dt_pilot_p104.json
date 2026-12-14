@@ -1,0 +1,49 @@
+{
+ "pre_registration": "results/method/fric/MU03_DT_PILOT_PREREGISTRATION.md (commit 2e04eed)",
+ "verdict": "void",
+ "verdict_text": "Run void: the built window ended at t 3.55, not at the schedule peak t 4.0. No answer to the registered question.",
+ "cause": "The window builder (platform scripts/3_cage_case/h30_split_windows.py, key window_dt) changed step_size 0.05 -> 0.005 and kept time_steps 10. Window duration 0.5 -> 0.05. FEBio ended normally because the deck ended there.",
+ "why_not_scored": [
+  "Not \"not computable\": the run did not stop on an error; the deck ended.",
+  "Not \"computable\": the two earlier attempts stopped at t about 3.555, after the end of this window. Reaching t 3.55 was also reached by them.",
+  "The registration says the model differs from pilot_mu03Gr in one key only. The built restart deck differs in window duration too."
+ ],
+ "run": {
+  "case_dir": "human_study/al_v2/pilot_mu03Grdt/p104 (platform; kept as p104_void1 after 2026-12-08 11:xx)",
+  "window": "extension",
+  "febio_normal_termination": true,
+  "t_end": 3.55,
+  "schedule_t_peak": 4.0,
+  "wall_s": 1043.8,
+  "cores": 2,
+  "gpu": 6,
+  "negative_jacobian_lines": 0,
+  "steps": 64
+ },
+ "read": {
+  "window_dir": "pilot_mu03Grdt/p104/w_extension",
+  "window": "extension",
+  "target_reached": false,
+  "t_target": 3.55,
+  "window_check": {
+   "n_rows": 64,
+   "n_invalid": 0,
+   "n_dyn": 0,
+   "dt_min": 0.00029686000000017643,
+   "monotonic": false,
+   "rb_res_max": 0.0,
+   "rb_fres_max": 4.241512584823397,
+   "t_last": 3.55,
+   "complete": false
+  },
+  "n_valid": 64,
+  "rom_reached": false,
+  "rot_max_deg": 1.4708753592660821,
+  "u_h_last": 0.034656775134064524,
+  "post_last": -0.034655803693842434,
+  "t_last": 3.55
+ },
+ "window_check_note": "monotonic false comes from one drop only: |M| 238 N.mm at t 3.505 -> 53 N.mm at t 3.509 (the restart transient inside the first production increment 3.50-3.55). No other drop in 64 states.",
+ "next": "Builder fixed; new pre-registration MU03_DT_PILOT2_PREREGISTRATION.md before the rerun.",
+ "written": "2026-12-08"
+}

@@ -1,0 +1,144 @@
+{
+ "generated": "2026-12-07T15:40",
+ "change": "ops/fric_compare.py BOUNDARY 0.005 -> 0.031 and REPL_NOISE 0.02 -> BOUNDARY; ops/replicate_agreement.py tolerance 0.005 -> TOL 0.031; ops/collect_split.py result-file loops sorted",
+ "method": "the chain (fric_compare 3, replicate_agreement, collect_split 3, mu_req_field, shortcut_consistency) was rerun; every leaf value of the result files after the change is compared with the files of 2026-11-22 21:34 (before the change)",
+ "files": {
+  "results/method/fric/verdicts.json": {
+   "leaves_before": 3979,
+   "leaves_after": 4007,
+   "leaves_differing": 36,
+   "differing_by_key": {
+    "generated": 1,
+    "mu_rule": 1,
+    "boundary": 17,
+    "boundary_note": 17
+   }
+  },
+  "results/method/fric/replicate_agreement.json": {
+   "leaves_before": 432,
+   "leaves_after": 434,
+   "leaves_differing": 3,
+   "differing_by_key": {
+    "criterion": 1,
+    "tolerance_mm": 1,
+    "windows_disagreeing_or_mixed_eval_point": 1
+   }
+  },
+  "results/method/fric/shortcut_consistency.json": {
+   "leaves_before": 835,
+   "leaves_after": 835,
+   "leaves_differing": 1,
+   "differing_by_key": {
+    "generated": 1
+   }
+  },
+  "results/method/split/verdict_classes_merged.json": {
+   "leaves_before": 805,
+   "leaves_after": 805,
+   "leaves_differing": 0,
+   "differing_by_key": {}
+  },
+  "results/method/split/comp_by_design_merged.json": {
+   "leaves_before": 9200,
+   "leaves_after": 9200,
+   "leaves_differing": 30,
+   "differing_by_key": {
+    "source": 30
+   }
+  },
+  "results/method/mu_req_field.json": {
+   "leaves_before": 5791,
+   "leaves_after": 5791,
+   "leaves_differing": 5,
+   "differing_by_key": {
+    "generated": 1,
+    "source": 4
+   }
+  }
+ },
+ "friction_verdict_changes": [],
+ "friction_verdict_counts": {
+  "pass": 46,
+  "grey": 19,
+  "open": 3,
+  "fail": 5
+ },
+ "merged_classes_identical": true,
+ "merged_class_counts": {
+  "DESIGN/compression-sustained": 53,
+  "DESIGN/compression-peak-lowerbound": 4,
+  "DESIGN/radial-mix-excluded": 28,
+  "[數值]/unstable-window": 2,
+  "DESIGN/compression-sustained-lowerbound": 10,
+  "DESIGN/compression-peak": 5,
+  "[多元]/computability": 2,
+  "PASS": 25,
+  "[數值]/not-computable-both-laws": 2,
+  "DESIGN/dislocation-friction": 5,
+  "GREY/friction-posterior-0.45-0.55": 13
+ },
+ "boundary_marked_before": [
+  "p077",
+  "p105",
+  "p139"
+ ],
+ "boundary_marked_after": [
+  "p014",
+  "p026",
+  "p061",
+  "p062",
+  "p077",
+  "p086",
+  "p092",
+  "p100",
+  "p102",
+  "p105",
+  "p112",
+  "p117",
+  "p122",
+  "p139",
+  "p142",
+  "p143",
+  "p148"
+ ],
+ "boundary_marked_after_by_verdict": {
+  "pass": [
+   "p014",
+   "p077",
+   "p105",
+   "p139",
+   "p148"
+  ],
+  "grey": [
+   "p026",
+   "p061",
+   "p062",
+   "p086",
+   "p092",
+   "p100",
+   "p102",
+   "p112",
+   "p117",
+   "p122",
+   "p142",
+   "p143"
+  ],
+  "fail": [],
+  "open": []
+ },
+ "replicate_summary_after": {
+  "groups": 9,
+  "windows_with_two_or_more": 31,
+  "windows_disagreeing_or_mixed_eval_point": 0,
+  "tolerance_mm": 0.031,
+  "windows_disagreeing_over_0p005_or_mixed_eval_point": 5,
+  "worst_spread_u_h_mm": 0.012415672940065736,
+  "criterion": "same evaluation point and |spread| <= 0.031 mm (expanded uncertainty U of the read-out, results/method/fric/precision_budget.json; item 19 applied 2026-12-07, was 0.005); larger spreads are platform [數值] items, not design results"
+ },
+ "conclusion": "no design changed its friction verdict or its merged class; no metric value changed; the differences are the boundary marks (3 -> 17 designs), the tolerance fields of replicate_agreement.json, the generated stamps and the source label of pooled values (now independent of the directory listing order)",
+ "rerun_after_grey_note_fix": {
+  "time": "2026-12-07T21:00",
+  "change": "ops/fric_compare.py: the statement that sets grey_note for a boundary-grey replicate member was inside a comment since 2026-11-18; restored as a statement",
+  "leaves_differing_from_the_first_rerun_of_today": 0
+ }
+}

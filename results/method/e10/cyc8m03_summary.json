@@ -1,0 +1,2479 @@
+{
+ "pre_registration": "results/method/e10/CYC8M03_PREREGISTRATION.md (commit 5f0c025)",
+ "program": "methods/e10_cycles.py",
+ "program_sha256": "3af8b56281abcddd5a752f0e6549ee83060b8427416ead0300b22193a646f659",
+ "rule": "complete = 8 extension peaks and 8 returns to neutral read by the program; state = steady_state.at_extension_peak.state",
+ "counts": {
+  "all": {
+   "n": 25,
+   "complete": 7,
+   "meets": 3,
+   "DESIGN/cyclic-ratcheting": 4,
+   "[NUM]/cycles-not-computable": 18
+  },
+  "general_insertion": {
+   "n": 14,
+   "complete": 6,
+   "meets": 3,
+   "DESIGN/cyclic-ratcheting": 3,
+   "[NUM]/cycles-not-computable": 8
+  },
+  "process_G": {
+   "n": 11,
+   "complete": 1,
+   "meets": 0,
+   "DESIGN/cyclic-ratcheting": 1,
+   "[NUM]/cycles-not-computable": 10
+  }
+ },
+ "complete_designs": [
+  "p036",
+  "p067",
+  "p105",
+  "p110",
+  "p111",
+  "p124",
+  "p052"
+ ],
+ "gate3_replicates": [
+  {
+   "pair": [
+    "p077",
+    "p139"
+   ],
+   "complete": [
+    false,
+    false
+   ],
+   "common_changes": 1,
+   "abs_diff_mm": [
+    0.0088
+   ],
+   "max_abs_diff_mm": 0.0088,
+   "evaluable_as_registered": false
+  },
+  {
+   "pair": [
+    "p082",
+    "p088"
+   ],
+   "complete": [
+    false,
+    false
+   ],
+   "common_changes": 0,
+   "abs_diff_mm": [],
+   "max_abs_diff_mm": null,
+   "evaluable_as_registered": false
+  }
+ ],
+ "gate3_evaluable": false,
+ "mu035": {
+  "p036": {
+   "state": "ratcheting",
+   "changes_mm": [
+    0.0486,
+    0.0571,
+    0.072,
+    0.0764,
+    0.0768,
+    0.0856,
+    0.1081
+   ]
+  },
+  "p124": {
+   "state": "ratcheting",
+   "changes_mm": [
+    0.143,
+    0.1551,
+    0.1915,
+    0.2192,
+    0.3532,
+    0.7727,
+    0.7968
+   ]
+  }
+ },
+ "resources_normal_but_window_stopped": [
+  "p039",
+  "p064",
+  "p082",
+  "p083",
+  "p088",
+  "p101",
+  "p120",
+  "p121",
+  "p129",
+  "p140"
+ ],
+ "designs": {
+  "p036": {
+   "route": "general insertion (rN)",
+   "window": "human_study/al_v2/pilot_cyc8m03rN/p036/w_flexion",
+   "termination": "NORMAL",
+   "last_converged_in_log_tail": 19.5,
+   "last_messages": [],
+   "log_bytes": 74265308,
+   "resources_file": "resources_flexion.json",
+   "resources_normal": true,
+   "wall_h": 15.82,
+   "gpu": 3,
+   "read_out": "ok",
+   "t_end": 19.5,
+   "neutral_done": 8,
+   "peaks_done": 8,
+   "complete": true,
+   "baseline": "insertion log 3.5000 (human_study/al_v2/pilot_cyc8m03/p036_gpu3)",
+   "peak_posterior_mm": [
+    0.516,
+    0.5465,
+    0.565,
+    0.5739,
+    0.6016,
+    0.6058,
+    0.6246,
+    0.6388
+   ],
+   "changes_mm": [
+    0.0304,
+    0.0186,
+    0.0089,
+    0.0278,
+    0.0041,
+    0.0188,
+    0.0142
+   ],
+   "state": "steady",
+   "state_reference": null,
+   "last_ratio": null,
+   "total_drift_mm": 0.1227942568306668,
+   "neutral_state": "ratcheting",
+   "max_inplane_mm": 0.638824397645617,
+   "peaks_inplane": [
+    {
+     "cycle": 1,
+     "window": "flexion",
+     "t_nominal": 4.0,
+     "t_state": 4.00016223,
+     "inplane_mm": 0.4004
+    },
+    {
+     "cycle": 1,
+     "window": "extension",
+     "t_nominal": 5.0,
+     "t_state": 5.00164663,
+     "inplane_mm": 0.5132
+    },
+    {
+     "cycle": 2,
+     "window": "flexion",
+     "t_nominal": 6.0,
+     "t_state": 6.00023956,
+     "inplane_mm": 0.3756
+    },
+    {
+     "cycle": 2,
+     "window": "extension",
+     "t_nominal": 7.0,
+     "t_state": 6.99728371,
+     "inplane_mm": 0.5362
+    },
+    {
+     "cycle": 3,
+     "window": "flexion",
+     "t_nominal": 8.0,
+     "t_state": 8.00014779,
+     "inplane_mm": 0.3395
+    },
+    {
+     "cycle": 3,
+     "window": "extension",
+     "t_nominal": 9.0,
+     "t_state": 9.00053814,
+     "inplane_mm": 0.5599
+    },
+    {
+     "cycle": 4,
+     "window": "flexion",
+     "t_nominal": 10.0,
+     "t_state": 10.0000574,
+     "inplane_mm": 0.3126
+    },
+    {
+     "cycle": 4,
+     "window": "extension",
+     "t_nominal": 11.0,
+     "t_state": 11.0011955,
+     "inplane_mm": 0.5723
+    },
+    {
+     "cycle": 5,
+     "window": "flexion",
+     "t_nominal": 12.0,
+     "t_state": 11.9998762,
+     "inplane_mm": 0.2946
+    },
+    {
+     "cycle": 5,
+     "window": "extension",
+     "t_nominal": 13.0,
+     "t_state": 12.9975293,
+     "inplane_mm": 0.6016
+    },
+    {
+     "cycle": 6,
+     "window": "flexion",
+     "t_nominal": 14.0,
+     "t_state": 13.9999631,
+     "inplane_mm": 0.2644
+    },
+    {
+     "cycle": 6,
+     "window": "extension",
+     "t_nominal": 15.0,
+     "t_state": 15.006135,
+     "inplane_mm": 0.6058
+    },
+    {
+     "cycle": 7,
+     "window": "flexion",
+     "t_nominal": 16.0,
+     "t_state": 16.0004588,
+     "inplane_mm": 0.2455
+    },
+    {
+     "cycle": 7,
+     "window": "extension",
+     "t_nominal": 17.0,
+     "t_state": 17.002652,
+     "inplane_mm": 0.6246
+    },
+    {
+     "cycle": 8,
+     "window": "flexion",
+     "t_nominal": 18.0,
+     "t_state": 18.0001738,
+     "inplane_mm": 0.2243
+    },
+    {
+     "cycle": 8,
+     "window": "extension",
+     "t_nominal": 19.0,
+     "t_state": 19.0021835,
+     "inplane_mm": 0.6388
+    }
+   ],
+   "cls": "meets the necessary condition (steady)"
+  },
+  "p063": {
+   "route": "general insertion (rN)",
+   "window": "human_study/al_v2/pilot_cyc8m03rN/p063/w_flexion",
+   "termination": "ERROR",
+   "last_converged_in_log_tail": 10.1521,
+   "last_messages": [
+    "* Negative jacobian was detected at element 117320 at gauss point 2     *",
+    "* Negative jacobian detected.                                           *",
+    "Max. nr of retries reached."
+   ],
+   "log_bytes": 63759131,
+   "resources_file": "resources_flexion.json",
+   "resources_normal": false,
+   "wall_h": 12.77,
+   "gpu": 3,
+   "read_out": "ok",
+   "t_end": 10.1521252,
+   "neutral_done": 3,
+   "peaks_done": 3,
+   "complete": false,
+   "baseline": "insertion log 3.5000 (human_study/al_v2/pilot_cyc8m03/p063_gpu3)",
+   "peak_posterior_mm": [
+    0.9256,
+    2.5063,
+    3.3511
+   ],
+   "changes_mm": [
+    1.5808,
+    0.8448
+   ],
+   "state": null,
+   "state_reference": "settling",
+   "last_ratio": 0.5344052876299675,
+   "total_drift_mm": 2.425522933953104,
+   "neutral_state": "settling",
+   "max_inplane_mm": 3.2953622032101078,
+   "peaks_inplane": [
+    {
+     "cycle": 1,
+     "window": "flexion",
+     "t_nominal": 4.0,
+     "t_state": 3.99664545,
+     "inplane_mm": 0.3184
+    },
+    {
+     "cycle": 1,
+     "window": "extension",
+     "t_nominal": 5.0,
+     "t_state": 4.99758935,
+     "inplane_mm": 0.9256
+    },
+    {
+     "cycle": 2,
+     "window": "flexion",
+     "t_nominal": 6.0,
+     "t_state": 6.00024807,
+     "inplane_mm": 0.3049
+    },
+    {
+     "cycle": 2,
+     "window": "extension",
+     "t_nominal": 7.0,
+     "t_state": 6.99420152,
+     "inplane_mm": 2.5011
+    },
+    {
+     "cycle": 3,
+     "window": "flexion",
+     "t_nominal": 8.0,
+     "t_state": 8.00020327,
+     "inplane_mm": 2.1625
+    },
+    {
+     "cycle": 3,
+     "window": "extension",
+     "t_nominal": 9.0,
+     "t_state": 9.00071612,
+     "inplane_mm": 3.2954
+    },
+    {
+     "cycle": 4,
+     "window": "flexion",
+     "t_nominal": 10.0,
+     "t_state": 10.0007207,
+     "inplane_mm": 3.0321
+    }
+   ],
+   "cls": "[NUM]/cycles-not-computable"
+  },
+  "p065": {
+   "route": "general insertion (rN)",
+   "window": "human_study/al_v2/pilot_cyc8m03rN/p065/w_flexion",
+   "termination": "ERROR",
+   "last_converged_in_log_tail": 3.55,
+   "last_messages": [
+    "* Negative jacobian was detected at element 117304 at gauss point 3     *",
+    "* Negative jacobian detected.                                           *",
+    "Max. nr of retries reached."
+   ],
+   "log_bytes": 141529,
+   "resources_file": "resources_flexion.json",
+   "resources_normal": false,
+   "wall_h": 0.01,
+   "gpu": 6,
+   "read_out": "ok",
+   "t_end": 3.55,
+   "neutral_done": 0,
+   "peaks_done": 0,
+   "complete": false,
+   "baseline": "insertion log 3.5000 (human_study/al_v2/pilot_cyc8m03/p065_gpu6)",
+   "peak_posterior_mm": [],
+   "changes_mm": [],
+   "state": null,
+   "state_reference": null,
+   "last_ratio": null,
+   "total_drift_mm": null,
+   "neutral_state": null,
+   "max_inplane_mm": null,
+   "peaks_inplane": [],
+   "cls": "[NUM]/cycles-not-computable"
+  },
+  "p066": {
+   "route": "general insertion (rN)",
+   "window": "human_study/al_v2/pilot_cyc8m03rN/p066/w_flexion",
+   "termination": "ERROR",
+   "last_converged_in_log_tail": 3.57404,
+   "last_messages": [
+    "* Negative jacobian was detected at element 117068 at gauss point 5     *",
+    "* 2 negative jacobians detected.                                        *",
+    "Max. nr of retries reached."
+   ],
+   "log_bytes": 939883,
+   "resources_file": "resources_flexion.json",
+   "resources_normal": false,
+   "wall_h": 0.02,
+   "gpu": 3,
+   "read_out": "ok",
+   "t_end": 3.57404238,
+   "neutral_done": 0,
+   "peaks_done": 0,
+   "complete": false,
+   "baseline": "insertion log 3.5000 (human_study/al_v2/pilot_cyc8m03/p066_gpu3)",
+   "peak_posterior_mm": [],
+   "changes_mm": [],
+   "state": null,
+   "state_reference": null,
+   "last_ratio": null,
+   "total_drift_mm": null,
+   "neutral_state": null,
+   "max_inplane_mm": null,
+   "peaks_inplane": [],
+   "cls": "[NUM]/cycles-not-computable"
+  },
+  "p067": {
+   "route": "general insertion (rN)",
+   "window": "human_study/al_v2/pilot_cyc8m03rN/p067/w_flexion",
+   "termination": "NORMAL",
+   "last_converged_in_log_tail": 19.5,
+   "last_messages": [
+    "* 67 negative jacobians detected.                                       *",
+    "* Negative jacobian was detected at element 115830 at gauss point 1     *",
+    "* Negative jacobian was detected at element 115831 at gauss point 1     *"
+   ],
+   "log_bytes": 117481366,
+   "resources_file": "resources_flexion.json",
+   "resources_normal": true,
+   "wall_h": 23.42,
+   "gpu": 5,
+   "read_out": "ok",
+   "t_end": 19.5,
+   "neutral_done": 8,
+   "peaks_done": 8,
+   "complete": true,
+   "baseline": "insertion log 3.5000 (human_study/al_v2/pilot_cyc8m03/p067_gpu5)",
+   "peak_posterior_mm": [
+    0.6818,
+    0.7646,
+    0.8723,
+    0.9814,
+    1.3724,
+    2.312,
+    3.246,
+    3.7623
+   ],
+   "changes_mm": [
+    0.0828,
+    0.1077,
+    0.1091,
+    0.391,
+    0.9396,
+    0.934,
+    0.5163
+   ],
+   "state": "ratcheting",
+   "state_reference": null,
+   "last_ratio": 0.5527447407710446,
+   "total_drift_mm": 3.0805279943386514,
+   "neutral_state": "ratcheting",
+   "max_inplane_mm": 3.761536762489787,
+   "peaks_inplane": [
+    {
+     "cycle": 1,
+     "window": "flexion",
+     "t_nominal": 4.0,
+     "t_state": 4.00550214,
+     "inplane_mm": 0.3741
+    },
+    {
+     "cycle": 1,
+     "window": "extension",
+     "t_nominal": 5.0,
+     "t_state": 4.99863277,
+     "inplane_mm": 0.6818
+    },
+    {
+     "cycle": 2,
+     "window": "flexion",
+     "t_nominal": 6.0,
+     "t_state": 5.99644607,
+     "inplane_mm": 0.1333
+    },
+    {
+     "cycle": 2,
+     "window": "extension",
+     "t_nominal": 7.0,
+     "t_state": 6.99825694,
+     "inplane_mm": 0.7646
+    },
+    {
+     "cycle": 3,
+     "window": "flexion",
+     "t_nominal": 8.0,
+     "t_state": 8.00004643,
+     "inplane_mm": 0.0187
+    },
+    {
+     "cycle": 3,
+     "window": "extension",
+     "t_nominal": 9.0,
+     "t_state": 8.99959541,
+     "inplane_mm": 0.8723
+    },
+    {
+     "cycle": 4,
+     "window": "flexion",
+     "t_nominal": 10.0,
+     "t_state": 10.0000362,
+     "inplane_mm": 0.1535
+    },
+    {
+     "cycle": 4,
+     "window": "extension",
+     "t_nominal": 11.0,
+     "t_state": 10.9971688,
+     "inplane_mm": 0.9814
+    },
+    {
+     "cycle": 5,
+     "window": "flexion",
+     "t_nominal": 12.0,
+     "t_state": 11.9995744,
+     "inplane_mm": 0.2985
+    },
+    {
+     "cycle": 5,
+     "window": "extension",
+     "t_nominal": 13.0,
+     "t_state": 12.9967368,
+     "inplane_mm": 1.3713
+    },
+    {
+     "cycle": 6,
+     "window": "flexion",
+     "t_nominal": 14.0,
+     "t_state": 13.9997982,
+     "inplane_mm": 0.6974
+    },
+    {
+     "cycle": 6,
+     "window": "extension",
+     "t_nominal": 15.0,
+     "t_state": 15.0000509,
+     "inplane_mm": 2.2005
+    },
+    {
+     "cycle": 7,
+     "window": "flexion",
+     "t_nominal": 16.0,
+     "t_state": 16.0000276,
+     "inplane_mm": 1.7591
+    },
+    {
+     "cycle": 7,
+     "window": "extension",
+     "t_nominal": 17.0,
+     "t_state": 17.0029046,
+     "inplane_mm": 3.2429
+    },
+    {
+     "cycle": 8,
+     "window": "flexion",
+     "t_nominal": 18.0,
+     "t_state": 17.9998404,
+     "inplane_mm": 2.8404
+    },
+    {
+     "cycle": 8,
+     "window": "extension",
+     "t_nominal": 19.0,
+     "t_state": 18.9995964,
+     "inplane_mm": 3.7615
+    }
+   ],
+   "cls": "DESIGN/cyclic-ratcheting"
+  },
+  "p077": {
+   "route": "general insertion (rN)",
+   "window": "human_study/al_v2/pilot_cyc8m03rN/p077/w_flexion",
+   "termination": "ERROR",
+   "last_converged_in_log_tail": 7.5183,
+   "last_messages": [
+    "Max. nr of retries reached."
+   ],
+   "log_bytes": 19383139,
+   "resources_file": "resources_flexion.json",
+   "resources_normal": false,
+   "wall_h": 3.58,
+   "gpu": 6,
+   "read_out": "ok",
+   "t_end": 7.51830022,
+   "neutral_done": 2,
+   "peaks_done": 2,
+   "complete": false,
+   "baseline": "insertion log 3.5000 (human_study/al_v2/pilot_cyc8m03/p077_gpu6)",
+   "peak_posterior_mm": [
+    0.9554,
+    2.5256
+   ],
+   "changes_mm": [
+    1.5702
+   ],
+   "state": null,
+   "state_reference": null,
+   "last_ratio": null,
+   "total_drift_mm": 1.570222195480392,
+   "neutral_state": null,
+   "max_inplane_mm": 2.523709542764092,
+   "peaks_inplane": [
+    {
+     "cycle": 1,
+     "window": "flexion",
+     "t_nominal": 4.0,
+     "t_state": 4.0001723,
+     "inplane_mm": 0.3911
+    },
+    {
+     "cycle": 1,
+     "window": "extension",
+     "t_nominal": 5.0,
+     "t_state": 5.00555096,
+     "inplane_mm": 0.9554
+    },
+    {
+     "cycle": 2,
+     "window": "flexion",
+     "t_nominal": 6.0,
+     "t_state": 5.99977809,
+     "inplane_mm": 0.2482
+    },
+    {
+     "cycle": 2,
+     "window": "extension",
+     "t_nominal": 7.0,
+     "t_state": 7.00090623,
+     "inplane_mm": 2.5237
+    }
+   ],
+   "cls": "[NUM]/cycles-not-computable"
+  },
+  "p094": {
+   "route": "general insertion (rN)",
+   "window": "human_study/al_v2/pilot_cyc8m03rN/p094/w_flexion",
+   "termination": "ERROR",
+   "last_converged_in_log_tail": 17.4853,
+   "last_messages": [
+    "* Negative jacobian was detected at element 117059 at gauss point 6     *",
+    "* Negative jacobian detected.                                           *",
+    "Max. nr of retries reached."
+   ],
+   "log_bytes": 70211321,
+   "resources_file": "resources_flexion.json",
+   "resources_normal": false,
+   "wall_h": 13.89,
+   "gpu": 6,
+   "read_out": "ok",
+   "t_end": 17.4853458,
+   "neutral_done": 6,
+   "peaks_done": 7,
+   "complete": false,
+   "baseline": "insertion log 3.5000 (human_study/al_v2/pilot_cyc8m03/p094_gpu6)",
+   "peak_posterior_mm": [
+    0.5346,
+    0.5672,
+    0.5917,
+    0.6065,
+    0.6213,
+    0.6464,
+    0.6653
+   ],
+   "changes_mm": [
+    0.0326,
+    0.0245,
+    0.0148,
+    0.0149,
+    0.025,
+    0.0189
+   ],
+   "state": null,
+   "state_reference": "steady",
+   "last_ratio": null,
+   "total_drift_mm": 0.13066492358861181,
+   "neutral_state": "ratcheting",
+   "max_inplane_mm": 0.6579858685936659,
+   "peaks_inplane": [
+    {
+     "cycle": 1,
+     "window": "flexion",
+     "t_nominal": 4.0,
+     "t_state": 4.00086646,
+     "inplane_mm": 0.3357
+    },
+    {
+     "cycle": 1,
+     "window": "extension",
+     "t_nominal": 5.0,
+     "t_state": 5.00198672,
+     "inplane_mm": 0.5291
+    },
+    {
+     "cycle": 2,
+     "window": "flexion",
+     "t_nominal": 6.0,
+     "t_state": 5.99974717,
+     "inplane_mm": 0.2295
+    },
+    {
+     "cycle": 2,
+     "window": "extension",
+     "t_nominal": 7.0,
+     "t_state": 6.99871686,
+     "inplane_mm": 0.5672
+    },
+    {
+     "cycle": 3,
+     "window": "flexion",
+     "t_nominal": 8.0,
+     "t_state": 7.99786972,
+     "inplane_mm": 0.1739
+    },
+    {
+     "cycle": 3,
+     "window": "extension",
+     "t_nominal": 9.0,
+     "t_state": 8.99858712,
+     "inplane_mm": 0.5806
+    },
+    {
+     "cycle": 4,
+     "window": "flexion",
+     "t_nominal": 10.0,
+     "t_state": 9.9908953,
+     "inplane_mm": 0.1407
+    },
+    {
+     "cycle": 4,
+     "window": "extension",
+     "t_nominal": 11.0,
+     "t_state": 10.9977708,
+     "inplane_mm": 0.602
+    },
+    {
+     "cycle": 5,
+     "window": "flexion",
+     "t_nominal": 12.0,
+     "t_state": 12.0049269,
+     "inplane_mm": 0.1184
+    },
+    {
+     "cycle": 5,
+     "window": "extension",
+     "t_nominal": 13.0,
+     "t_state": 12.9986062,
+     "inplane_mm": 0.6164
+    },
+    {
+     "cycle": 6,
+     "window": "flexion",
+     "t_nominal": 14.0,
+     "t_state": 14.0016389,
+     "inplane_mm": 0.0818
+    },
+    {
+     "cycle": 6,
+     "window": "extension",
+     "t_nominal": 15.0,
+     "t_state": 15.0002965,
+     "inplane_mm": 0.6433
+    },
+    {
+     "cycle": 7,
+     "window": "flexion",
+     "t_nominal": 16.0,
+     "t_state": 15.9970491,
+     "inplane_mm": 0.0641
+    },
+    {
+     "cycle": 7,
+     "window": "extension",
+     "t_nominal": 17.0,
+     "t_state": 16.9980441,
+     "inplane_mm": 0.658
+    }
+   ],
+   "cls": "[NUM]/cycles-not-computable"
+  },
+  "p105": {
+   "route": "general insertion (rN)",
+   "window": "human_study/al_v2/pilot_cyc8m03rN/p105/w_flexion",
+   "termination": "NORMAL",
+   "last_converged_in_log_tail": 19.5,
+   "last_messages": [
+    "* Negative jacobian was detected at element 115950 at gauss point 2     *",
+    "* Negative jacobian was detected at element 115962 at gauss point 1     *",
+    "* Negative jacobian was detected at element 116033 at gauss point 4     *"
+   ],
+   "log_bytes": 98433461,
+   "resources_file": "resources_flexion.json",
+   "resources_normal": true,
+   "wall_h": 18.37,
+   "gpu": 0,
+   "read_out": "ok",
+   "t_end": 19.5,
+   "neutral_done": 8,
+   "peaks_done": 8,
+   "complete": true,
+   "baseline": "insertion log 3.5000 (human_study/al_v2/pilot_cyc8m03/p105_gpu0)",
+   "peak_posterior_mm": [
+    0.7704,
+    1.0704,
+    2.8311,
+    3.4204,
+    3.7965,
+    4.0618,
+    4.2386,
+    4.3581
+   ],
+   "changes_mm": [
+    0.3,
+    1.7607,
+    0.5893,
+    0.376,
+    0.2654,
+    0.1768,
+    0.1195
+   ],
+   "state": "settling",
+   "state_reference": null,
+   "last_ratio": 0.6756168393120711,
+   "total_drift_mm": 3.5877113589443193,
+   "neutral_state": "settling",
+   "max_inplane_mm": 4.356011994998576,
+   "peaks_inplane": [
+    {
+     "cycle": 1,
+     "window": "flexion",
+     "t_nominal": 4.0,
+     "t_state": 4.00015727,
+     "inplane_mm": 0.3238
+    },
+    {
+     "cycle": 1,
+     "window": "extension",
+     "t_nominal": 5.0,
+     "t_state": 4.99556977,
+     "inplane_mm": 0.7651
+    },
+    {
+     "cycle": 2,
+     "window": "flexion",
+     "t_nominal": 6.0,
+     "t_state": 5.99994506,
+     "inplane_mm": 0.1404
+    },
+    {
+     "cycle": 2,
+     "window": "extension",
+     "t_nominal": 7.0,
+     "t_state": 7.00855543,
+     "inplane_mm": 1.0704
+    },
+    {
+     "cycle": 3,
+     "window": "flexion",
+     "t_nominal": 8.0,
+     "t_state": 7.99992522,
+     "inplane_mm": 0.5397
+    },
+    {
+     "cycle": 3,
+     "window": "extension",
+     "t_nominal": 9.0,
+     "t_state": 9.00031905,
+     "inplane_mm": 2.8089
+    },
+    {
+     "cycle": 4,
+     "window": "flexion",
+     "t_nominal": 10.0,
+     "t_state": 10.0002458,
+     "inplane_mm": 2.5135
+    },
+    {
+     "cycle": 4,
+     "window": "extension",
+     "t_nominal": 11.0,
+     "t_state": 10.9996669,
+     "inplane_mm": 3.3877
+    },
+    {
+     "cycle": 5,
+     "window": "flexion",
+     "t_nominal": 12.0,
+     "t_state": 11.9967817,
+     "inplane_mm": 3.1243
+    },
+    {
+     "cycle": 5,
+     "window": "extension",
+     "t_nominal": 13.0,
+     "t_state": 13.0000225,
+     "inplane_mm": 3.7853
+    },
+    {
+     "cycle": 6,
+     "window": "flexion",
+     "t_nominal": 14.0,
+     "t_state": 14.0003691,
+     "inplane_mm": 3.4985
+    },
+    {
+     "cycle": 6,
+     "window": "extension",
+     "t_nominal": 15.0,
+     "t_state": 15.0015287,
+     "inplane_mm": 4.0564
+    },
+    {
+     "cycle": 7,
+     "window": "flexion",
+     "t_nominal": 16.0,
+     "t_state": 16.0003704,
+     "inplane_mm": 3.7649
+    },
+    {
+     "cycle": 7,
+     "window": "extension",
+     "t_nominal": 17.0,
+     "t_state": 16.9998853,
+     "inplane_mm": 4.2308
+    },
+    {
+     "cycle": 8,
+     "window": "flexion",
+     "t_nominal": 18.0,
+     "t_state": 17.9984494,
+     "inplane_mm": 3.9344
+    },
+    {
+     "cycle": 8,
+     "window": "extension",
+     "t_nominal": 19.0,
+     "t_state": 19.000193,
+     "inplane_mm": 4.356
+    }
+   ],
+   "cls": "meets the necessary condition (settling)"
+  },
+  "p110": {
+   "route": "general insertion (rN)",
+   "window": "human_study/al_v2/pilot_cyc8m03rN/p110/w_flexion",
+   "termination": "NORMAL",
+   "last_converged_in_log_tail": 19.5,
+   "last_messages": [
+    "* Negative jacobian was detected at element 116557 at gauss point 7     *",
+    "* Negative jacobian was detected at element 117008 at gauss point 2     *",
+    "* Negative jacobian was detected at element 117008 at gauss point 6     *"
+   ],
+   "log_bytes": 74770305,
+   "resources_file": "resources_flexion.json",
+   "resources_normal": true,
+   "wall_h": 15.34,
+   "gpu": 3,
+   "read_out": "ok",
+   "t_end": 19.5,
+   "neutral_done": 8,
+   "peaks_done": 8,
+   "complete": true,
+   "baseline": "insertion log 3.5000 (human_study/al_v2/pilot_cyc8m03/p110_gpu3)",
+   "peak_posterior_mm": [
+    0.4936,
+    0.5364,
+    0.5608,
+    0.5721,
+    0.5879,
+    0.591,
+    0.5955,
+    0.6121
+   ],
+   "changes_mm": [
+    0.0428,
+    0.0245,
+    0.0113,
+    0.0157,
+    0.0031,
+    0.0045,
+    0.0166
+   ],
+   "state": "steady",
+   "state_reference": null,
+   "last_ratio": null,
+   "total_drift_mm": 0.11851903902277938,
+   "neutral_state": "steady",
+   "max_inplane_mm": 0.6096001154590862,
+   "peaks_inplane": [
+    {
+     "cycle": 1,
+     "window": "flexion",
+     "t_nominal": 4.0,
+     "t_state": 4.00057992,
+     "inplane_mm": 0.3461
+    },
+    {
+     "cycle": 1,
+     "window": "extension",
+     "t_nominal": 5.0,
+     "t_state": 4.99459774,
+     "inplane_mm": 0.4936
+    },
+    {
+     "cycle": 2,
+     "window": "flexion",
+     "t_nominal": 6.0,
+     "t_state": 6.00012857,
+     "inplane_mm": 0.291
+    },
+    {
+     "cycle": 2,
+     "window": "extension",
+     "t_nominal": 7.0,
+     "t_state": 6.99708358,
+     "inplane_mm": 0.5253
+    },
+    {
+     "cycle": 3,
+     "window": "flexion",
+     "t_nominal": 8.0,
+     "t_state": 7.99979906,
+     "inplane_mm": 0.2342
+    },
+    {
+     "cycle": 3,
+     "window": "extension",
+     "t_nominal": 9.0,
+     "t_state": 8.99853967,
+     "inplane_mm": 0.5608
+    },
+    {
+     "cycle": 4,
+     "window": "flexion",
+     "t_nominal": 10.0,
+     "t_state": 9.9987967,
+     "inplane_mm": 0.1939
+    },
+    {
+     "cycle": 4,
+     "window": "extension",
+     "t_nominal": 11.0,
+     "t_state": 10.9970303,
+     "inplane_mm": 0.5675
+    },
+    {
+     "cycle": 5,
+     "window": "flexion",
+     "t_nominal": 12.0,
+     "t_state": 12.0038422,
+     "inplane_mm": 0.1693
+    },
+    {
+     "cycle": 5,
+     "window": "extension",
+     "t_nominal": 13.0,
+     "t_state": 12.9996228,
+     "inplane_mm": 0.5813
+    },
+    {
+     "cycle": 6,
+     "window": "flexion",
+     "t_nominal": 14.0,
+     "t_state": 14.0009362,
+     "inplane_mm": 0.1518
+    },
+    {
+     "cycle": 6,
+     "window": "extension",
+     "t_nominal": 15.0,
+     "t_state": 14.9955178,
+     "inplane_mm": 0.591
+    },
+    {
+     "cycle": 7,
+     "window": "flexion",
+     "t_nominal": 16.0,
+     "t_state": 15.9982506,
+     "inplane_mm": 0.1421
+    },
+    {
+     "cycle": 7,
+     "window": "extension",
+     "t_nominal": 17.0,
+     "t_state": 17.0067217,
+     "inplane_mm": 0.5955
+    },
+    {
+     "cycle": 8,
+     "window": "flexion",
+     "t_nominal": 18.0,
+     "t_state": 17.9974034,
+     "inplane_mm": 0.1323
+    },
+    {
+     "cycle": 8,
+     "window": "extension",
+     "t_nominal": 19.0,
+     "t_state": 18.9990904,
+     "inplane_mm": 0.6096
+    }
+   ],
+   "cls": "meets the necessary condition (steady)"
+  },
+  "p111": {
+   "route": "general insertion (rN)",
+   "window": "human_study/al_v2/pilot_cyc8m03rN/p111/w_flexion",
+   "termination": "NORMAL",
+   "last_converged_in_log_tail": 19.5,
+   "last_messages": [],
+   "log_bytes": 72244037,
+   "resources_file": "resources_flexion.json",
+   "resources_normal": true,
+   "wall_h": 13.79,
+   "gpu": 6,
+   "read_out": "ok",
+   "t_end": 19.5,
+   "neutral_done": 8,
+   "peaks_done": 8,
+   "complete": true,
+   "baseline": "insertion log 3.5000 (human_study/al_v2/pilot_cyc8m03/p111_gpu6)",
+   "peak_posterior_mm": [
+    0.7958,
+    1.093,
+    2.7099,
+    3.3803,
+    3.7936,
+    4.0258,
+    4.1849,
+    4.2968
+   ],
+   "changes_mm": [
+    0.2972,
+    1.6169,
+    0.6704,
+    0.4133,
+    0.2322,
+    0.1591,
+    0.1119
+   ],
+   "state": "ratcheting",
+   "state_reference": null,
+   "last_ratio": 0.7035391196681403,
+   "total_drift_mm": 3.5010374774096396,
+   "neutral_state": "ratcheting",
+   "max_inplane_mm": 4.290099186031149,
+   "peaks_inplane": [
+    {
+     "cycle": 1,
+     "window": "flexion",
+     "t_nominal": 4.0,
+     "t_state": 4.0002037,
+     "inplane_mm": 0.348
+    },
+    {
+     "cycle": 1,
+     "window": "extension",
+     "t_nominal": 5.0,
+     "t_state": 4.99739221,
+     "inplane_mm": 0.7958
+    },
+    {
+     "cycle": 2,
+     "window": "flexion",
+     "t_nominal": 6.0,
+     "t_state": 6.00020387,
+     "inplane_mm": 0.1168
+    },
+    {
+     "cycle": 2,
+     "window": "extension",
+     "t_nominal": 7.0,
+     "t_state": 7.000254,
+     "inplane_mm": 1.0823
+    },
+    {
+     "cycle": 3,
+     "window": "flexion",
+     "t_nominal": 8.0,
+     "t_state": 8.00007891,
+     "inplane_mm": 0.5188
+    },
+    {
+     "cycle": 3,
+     "window": "extension",
+     "t_nominal": 9.0,
+     "t_state": 8.99664193,
+     "inplane_mm": 2.7039
+    },
+    {
+     "cycle": 4,
+     "window": "flexion",
+     "t_nominal": 10.0,
+     "t_state": 10.0002061,
+     "inplane_mm": 2.3634
+    },
+    {
+     "cycle": 4,
+     "window": "extension",
+     "t_nominal": 11.0,
+     "t_state": 10.999715,
+     "inplane_mm": 3.292
+    },
+    {
+     "cycle": 5,
+     "window": "flexion",
+     "t_nominal": 12.0,
+     "t_state": 12.0055654,
+     "inplane_mm": 3.0516
+    },
+    {
+     "cycle": 5,
+     "window": "extension",
+     "t_nominal": 13.0,
+     "t_state": 13.0003671,
+     "inplane_mm": 3.7584
+    },
+    {
+     "cycle": 6,
+     "window": "flexion",
+     "t_nominal": 14.0,
+     "t_state": 14.0001303,
+     "inplane_mm": 3.4554
+    },
+    {
+     "cycle": 6,
+     "window": "extension",
+     "t_nominal": 15.0,
+     "t_state": 15.0002242,
+     "inplane_mm": 4.018
+    },
+    {
+     "cycle": 7,
+     "window": "flexion",
+     "t_nominal": 16.0,
+     "t_state": 15.9985166,
+     "inplane_mm": 3.6787
+    },
+    {
+     "cycle": 7,
+     "window": "extension",
+     "t_nominal": 17.0,
+     "t_state": 17.0000587,
+     "inplane_mm": 4.179
+    },
+    {
+     "cycle": 8,
+     "window": "flexion",
+     "t_nominal": 18.0,
+     "t_state": 18.0034658,
+     "inplane_mm": 3.8348
+    },
+    {
+     "cycle": 8,
+     "window": "extension",
+     "t_nominal": 19.0,
+     "t_state": 19.0000226,
+     "inplane_mm": 4.2901
+    }
+   ],
+   "cls": "DESIGN/cyclic-ratcheting"
+  },
+  "p124": {
+   "route": "general insertion (rN)",
+   "window": "human_study/al_v2/pilot_cyc8m03rN/p124/w_flexion",
+   "termination": "NORMAL",
+   "last_converged_in_log_tail": 19.5,
+   "last_messages": [
+    "* Negative jacobian was detected at element 115824 at gauss point 1     *",
+    "* Negative jacobian was detected at element 115835 at gauss point 1     *",
+    "* Negative jacobian was detected at element 115823 at gauss point 3     *"
+   ],
+   "log_bytes": 112823653,
+   "resources_file": "resources_flexion.json",
+   "resources_normal": true,
+   "wall_h": 22.45,
+   "gpu": 5,
+   "read_out": "ok",
+   "t_end": 19.5,
+   "neutral_done": 8,
+   "peaks_done": 8,
+   "complete": true,
+   "baseline": "insertion log 3.5000 (human_study/al_v2/pilot_cyc8m03/p124_gpu5)",
+   "peak_posterior_mm": [
+    0.7042,
+    0.8114,
+    0.946,
+    1.3257,
+    2.3215,
+    3.2627,
+    3.7201,
+    4.0705
+   ],
+   "changes_mm": [
+    0.1071,
+    0.1347,
+    0.3797,
+    0.9958,
+    0.9412,
+    0.4574,
+    0.3503
+   ],
+   "state": "ratcheting",
+   "state_reference": null,
+   "last_ratio": 0.7658695450318487,
+   "total_drift_mm": 3.3662153677565945,
+   "neutral_state": "ratcheting",
+   "max_inplane_mm": 4.069125604796081,
+   "peaks_inplane": [
+    {
+     "cycle": 1,
+     "window": "flexion",
+     "t_nominal": 4.0,
+     "t_state": 3.99603138,
+     "inplane_mm": 0.3475
+    },
+    {
+     "cycle": 1,
+     "window": "extension",
+     "t_nominal": 5.0,
+     "t_state": 5.00397604,
+     "inplane_mm": 0.7042
+    },
+    {
+     "cycle": 2,
+     "window": "flexion",
+     "t_nominal": 6.0,
+     "t_state": 6.00177945,
+     "inplane_mm": 0.0864
+    },
+    {
+     "cycle": 2,
+     "window": "extension",
+     "t_nominal": 7.0,
+     "t_state": 7.00232521,
+     "inplane_mm": 0.8114
+    },
+    {
+     "cycle": 3,
+     "window": "flexion",
+     "t_nominal": 8.0,
+     "t_state": 7.99992947,
+     "inplane_mm": 0.0895
+    },
+    {
+     "cycle": 3,
+     "window": "extension",
+     "t_nominal": 9.0,
+     "t_state": 9.00036269,
+     "inplane_mm": 0.9436
+    },
+    {
+     "cycle": 4,
+     "window": "flexion",
+     "t_nominal": 10.0,
+     "t_state": 9.99884448,
+     "inplane_mm": 0.2712
+    },
+    {
+     "cycle": 4,
+     "window": "extension",
+     "t_nominal": 11.0,
+     "t_state": 10.998034,
+     "inplane_mm": 1.3257
+    },
+    {
+     "cycle": 5,
+     "window": "flexion",
+     "t_nominal": 12.0,
+     "t_state": 11.9973243,
+     "inplane_mm": 0.6524
+    },
+    {
+     "cycle": 5,
+     "window": "extension",
+     "t_nominal": 13.0,
+     "t_state": 13.0011653,
+     "inplane_mm": 2.3215
+    },
+    {
+     "cycle": 6,
+     "window": "flexion",
+     "t_nominal": 14.0,
+     "t_state": 14.0000883,
+     "inplane_mm": 1.8223
+    },
+    {
+     "cycle": 6,
+     "window": "extension",
+     "t_nominal": 15.0,
+     "t_state": 15.0114548,
+     "inplane_mm": 3.2627
+    },
+    {
+     "cycle": 7,
+     "window": "flexion",
+     "t_nominal": 16.0,
+     "t_state": 16.0000519,
+     "inplane_mm": 2.8907
+    },
+    {
+     "cycle": 7,
+     "window": "extension",
+     "t_nominal": 17.0,
+     "t_state": 17.0023852,
+     "inplane_mm": 3.7177
+    },
+    {
+     "cycle": 8,
+     "window": "flexion",
+     "t_nominal": 18.0,
+     "t_state": 18.0000271,
+     "inplane_mm": 3.3273
+    },
+    {
+     "cycle": 8,
+     "window": "extension",
+     "t_nominal": 19.0,
+     "t_state": 19.0008492,
+     "inplane_mm": 4.0691
+    }
+   ],
+   "cls": "DESIGN/cyclic-ratcheting"
+  },
+  "p131": {
+   "route": "general insertion (rN)",
+   "window": "human_study/al_v2/pilot_cyc8m03rN/p131/w_flexion",
+   "termination": "ERROR",
+   "last_converged_in_log_tail": 9.51646,
+   "last_messages": [
+    "* Negative jacobian was detected at element 116251 at gauss point 7     *",
+    "* Negative jacobian detected.                                           *",
+    "Max. nr of retries reached."
+   ],
+   "log_bytes": 22489769,
+   "resources_file": "resources_flexion.json",
+   "resources_normal": false,
+   "wall_h": 4.36,
+   "gpu": 3,
+   "read_out": "ok",
+   "t_end": 9.51645538,
+   "neutral_done": 3,
+   "peaks_done": 3,
+   "complete": false,
+   "baseline": "insertion log 3.5000 (human_study/al_v2/pilot_cyc8m03/p131_gpu3)",
+   "peak_posterior_mm": [
+    0.6622,
+    0.7282,
+    0.8096
+   ],
+   "changes_mm": [
+    0.066,
+    0.0814
+   ],
+   "state": null,
+   "state_reference": "ratcheting",
+   "last_ratio": 1.232312635034424,
+   "total_drift_mm": 0.14741284811388078,
+   "neutral_state": "ratcheting",
+   "max_inplane_mm": 0.8074598836710812,
+   "peaks_inplane": [
+    {
+     "cycle": 1,
+     "window": "flexion",
+     "t_nominal": 4.0,
+     "t_state": 3.9991626,
+     "inplane_mm": 0.3588
+    },
+    {
+     "cycle": 1,
+     "window": "extension",
+     "t_nominal": 5.0,
+     "t_state": 4.99755004,
+     "inplane_mm": 0.6558
+    },
+    {
+     "cycle": 2,
+     "window": "flexion",
+     "t_nominal": 6.0,
+     "t_state": 5.99985891,
+     "inplane_mm": 0.1062
+    },
+    {
+     "cycle": 2,
+     "window": "extension",
+     "t_nominal": 7.0,
+     "t_state": 7.00507775,
+     "inplane_mm": 0.7282
+    },
+    {
+     "cycle": 3,
+     "window": "flexion",
+     "t_nominal": 8.0,
+     "t_state": 7.99990472,
+     "inplane_mm": 0.0098
+    },
+    {
+     "cycle": 3,
+     "window": "extension",
+     "t_nominal": 9.0,
+     "t_state": 8.99999239,
+     "inplane_mm": 0.8075
+    }
+   ],
+   "cls": "[NUM]/cycles-not-computable"
+  },
+  "p139": {
+   "route": "general insertion (rN)",
+   "window": "human_study/al_v2/pilot_cyc8m03rN/p139/w_flexion",
+   "termination": "ERROR",
+   "last_converged_in_log_tail": 8.55669,
+   "last_messages": [
+    "* Negative jacobian was detected at element 115656 at gauss point 2     *",
+    "* Negative jacobian detected.                                           *",
+    "Max. nr of retries reached."
+   ],
+   "log_bytes": 41783733,
+   "resources_file": "resources_flexion.json",
+   "resources_normal": false,
+   "wall_h": 7.67,
+   "gpu": 0,
+   "read_out": "ok",
+   "t_end": 8.55668611,
+   "neutral_done": 2,
+   "peaks_done": 2,
+   "complete": false,
+   "baseline": "insertion log 3.5000 (human_study/al_v2/pilot_cyc8m03/p139_gpu0)",
+   "peak_posterior_mm": [
+    0.9552,
+    2.5341
+   ],
+   "changes_mm": [
+    1.579
+   ],
+   "state": null,
+   "state_reference": null,
+   "last_ratio": null,
+   "total_drift_mm": 1.5789658817381271,
+   "neutral_state": null,
+   "max_inplane_mm": 2.5291100609399733,
+   "peaks_inplane": [
+    {
+     "cycle": 1,
+     "window": "flexion",
+     "t_nominal": 4.0,
+     "t_state": 4.00019095,
+     "inplane_mm": 0.3911
+    },
+    {
+     "cycle": 1,
+     "window": "extension",
+     "t_nominal": 5.0,
+     "t_state": 5.00189652,
+     "inplane_mm": 0.9552
+    },
+    {
+     "cycle": 2,
+     "window": "flexion",
+     "t_nominal": 6.0,
+     "t_state": 5.99989389,
+     "inplane_mm": 0.2444
+    },
+    {
+     "cycle": 2,
+     "window": "extension",
+     "t_nominal": 7.0,
+     "t_state": 7.00290986,
+     "inplane_mm": 2.5291
+    },
+    {
+     "cycle": 3,
+     "window": "flexion",
+     "t_nominal": 8.0,
+     "t_state": 8.00000777,
+     "inplane_mm": 2.1053
+    }
+   ],
+   "cls": "[NUM]/cycles-not-computable"
+  },
+  "p146": {
+   "route": "general insertion (rN)",
+   "window": "human_study/al_v2/pilot_cyc8m03rN/p146/w_flexion",
+   "termination": "ERROR",
+   "last_converged_in_log_tail": 7.51677,
+   "last_messages": [
+    "* Negative jacobian was detected at element 116251 at gauss point 3     *",
+    "* 4 negative jacobians detected.                                        *",
+    "Max. nr of retries reached."
+   ],
+   "log_bytes": 9976591,
+   "resources_file": "resources_flexion.json",
+   "resources_normal": false,
+   "wall_h": 1.74,
+   "gpu": 6,
+   "read_out": "ok",
+   "t_end": 7.51676834,
+   "neutral_done": 2,
+   "peaks_done": 2,
+   "complete": false,
+   "baseline": "insertion log 3.5000 (human_study/al_v2/pilot_cyc8m03/p146_gpu6)",
+   "peak_posterior_mm": [
+    0.6929,
+    0.8872
+   ],
+   "changes_mm": [
+    0.1943
+   ],
+   "state": null,
+   "state_reference": null,
+   "last_ratio": null,
+   "total_drift_mm": 0.1942889567921462,
+   "neutral_state": null,
+   "max_inplane_mm": 0.8871579874272169,
+   "peaks_inplane": [
+    {
+     "cycle": 1,
+     "window": "flexion",
+     "t_nominal": 4.0,
+     "t_state": 4.00081966,
+     "inplane_mm": 0.456
+    },
+    {
+     "cycle": 1,
+     "window": "extension",
+     "t_nominal": 5.0,
+     "t_state": 5.0064665,
+     "inplane_mm": 0.6929
+    },
+    {
+     "cycle": 2,
+     "window": "flexion",
+     "t_nominal": 6.0,
+     "t_state": 6.00006841,
+     "inplane_mm": 0.2066
+    },
+    {
+     "cycle": 2,
+     "window": "extension",
+     "t_nominal": 7.0,
+     "t_state": 7.00666473,
+     "inplane_mm": 0.8872
+    }
+   ],
+   "cls": "[NUM]/cycles-not-computable"
+  },
+  "p039": {
+   "route": "process G (GN)",
+   "window": "human_study/al_v2/pilot_cyc8m03GN/p039_gpu3/w_flexion",
+   "termination": "ERROR",
+   "last_converged_in_log_tail": 15.997,
+   "last_messages": [
+    "* Negative jacobian was detected at element 116078 at gauss point 2     *",
+    "* Negative jacobian detected.                                           *",
+    "Max. nr of retries reached."
+   ],
+   "log_bytes": 87437478,
+   "resources_file": "resources.json",
+   "resources_normal": true,
+   "wall_h": 17.82,
+   "gpu": 3,
+   "read_out": "ok",
+   "t_end": 15.9970411,
+   "neutral_done": 6,
+   "peaks_done": 6,
+   "complete": false,
+   "baseline": "insertion log 3.5000 (human_study/al_v2/pilot_cyc8m03GN/p039_gpu3)",
+   "peak_posterior_mm": [
+    0.27,
+    0.1551,
+    0.106,
+    0.0478,
+    0.027,
+    0.0015
+   ],
+   "changes_mm": [
+    -0.1149,
+    -0.049,
+    -0.0582,
+    -0.0208,
+    -0.0255
+   ],
+   "state": null,
+   "state_reference": "steady",
+   "last_ratio": null,
+   "total_drift_mm": -0.2685007598055696,
+   "neutral_state": "ratcheting",
+   "max_inplane_mm": 1.3409468194368395,
+   "peaks_inplane": [
+    {
+     "cycle": 1,
+     "window": "flexion",
+     "t_nominal": 4.0,
+     "t_state": 4.001432,
+     "inplane_mm": 0.8857
+    },
+    {
+     "cycle": 1,
+     "window": "extension",
+     "t_nominal": 5.0,
+     "t_state": 4.99954492,
+     "inplane_mm": 0.2647
+    },
+    {
+     "cycle": 2,
+     "window": "flexion",
+     "t_nominal": 6.0,
+     "t_state": 5.9999861,
+     "inplane_mm": 1.1147
+    },
+    {
+     "cycle": 2,
+     "window": "extension",
+     "t_nominal": 7.0,
+     "t_state": 7.00020969,
+     "inplane_mm": 0.1551
+    },
+    {
+     "cycle": 3,
+     "window": "flexion",
+     "t_nominal": 8.0,
+     "t_state": 7.99990037,
+     "inplane_mm": 1.2156
+    },
+    {
+     "cycle": 3,
+     "window": "extension",
+     "t_nominal": 9.0,
+     "t_state": 8.99907709,
+     "inplane_mm": 0.1027
+    },
+    {
+     "cycle": 4,
+     "window": "flexion",
+     "t_nominal": 10.0,
+     "t_state": 10.000129,
+     "inplane_mm": 1.2604
+    },
+    {
+     "cycle": 4,
+     "window": "extension",
+     "t_nominal": 11.0,
+     "t_state": 10.9960811,
+     "inplane_mm": 0.0443
+    },
+    {
+     "cycle": 5,
+     "window": "flexion",
+     "t_nominal": 12.0,
+     "t_state": 11.9964815,
+     "inplane_mm": 1.2856
+    },
+    {
+     "cycle": 5,
+     "window": "extension",
+     "t_nominal": 13.0,
+     "t_state": 13.0004178,
+     "inplane_mm": 0.0214
+    },
+    {
+     "cycle": 6,
+     "window": "flexion",
+     "t_nominal": 14.0,
+     "t_state": 13.9991741,
+     "inplane_mm": 1.3409
+    },
+    {
+     "cycle": 6,
+     "window": "extension",
+     "t_nominal": 15.0,
+     "t_state": 14.9990927,
+     "inplane_mm": 0.0095
+    }
+   ],
+   "cls": "[NUM]/cycles-not-computable"
+  },
+  "p052": {
+   "route": "process G (GN)",
+   "window": "human_study/al_v2/pilot_cyc8m03GN/p052_gpu5/w_flexion",
+   "termination": "NORMAL",
+   "last_converged_in_log_tail": 19.5,
+   "last_messages": [
+    "* Negative jacobian was detected at element 139253 at gauss point 5     *",
+    "* Negative jacobian was detected at element 139254 at gauss point 5     *",
+    "* Negative jacobian was detected at element 139252 at gauss point 8     *"
+   ],
+   "log_bytes": 65786657,
+   "resources_file": "resources.json",
+   "resources_normal": true,
+   "wall_h": 13.41,
+   "gpu": 5,
+   "read_out": "ok",
+   "t_end": 19.5,
+   "neutral_done": 8,
+   "peaks_done": 8,
+   "complete": true,
+   "baseline": "insertion log 3.5000 (human_study/al_v2/pilot_cyc8m03GN/p052_gpu5)",
+   "peak_posterior_mm": [
+    0.3479,
+    0.3004,
+    0.2751,
+    0.2542,
+    0.2285,
+    0.2071,
+    0.1675,
+    0.1586
+   ],
+   "changes_mm": [
+    -0.0475,
+    -0.0253,
+    -0.021,
+    -0.0257,
+    -0.0214,
+    -0.0396,
+    -0.0089
+   ],
+   "state": "ratcheting",
+   "state_reference": null,
+   "last_ratio": 0.2241283799026591,
+   "total_drift_mm": -0.1892880570126407,
+   "neutral_state": "ratcheting",
+   "max_inplane_mm": 1.19756707429952,
+   "peaks_inplane": [
+    {
+     "cycle": 1,
+     "window": "flexion",
+     "t_nominal": 4.0,
+     "t_state": 3.99891365,
+     "inplane_mm": 0.9198
+    },
+    {
+     "cycle": 1,
+     "window": "extension",
+     "t_nominal": 5.0,
+     "t_state": 4.99704068,
+     "inplane_mm": 0.3454
+    },
+    {
+     "cycle": 2,
+     "window": "flexion",
+     "t_nominal": 6.0,
+     "t_state": 5.99797184,
+     "inplane_mm": 1.0259
+    },
+    {
+     "cycle": 2,
+     "window": "extension",
+     "t_nominal": 7.0,
+     "t_state": 6.99882236,
+     "inplane_mm": 0.2971
+    },
+    {
+     "cycle": 3,
+     "window": "flexion",
+     "t_nominal": 8.0,
+     "t_state": 8.00011219,
+     "inplane_mm": 1.0684
+    },
+    {
+     "cycle": 3,
+     "window": "extension",
+     "t_nominal": 9.0,
+     "t_state": 9.00035959,
+     "inplane_mm": 0.2747
+    },
+    {
+     "cycle": 4,
+     "window": "flexion",
+     "t_nominal": 10.0,
+     "t_state": 10.0006563,
+     "inplane_mm": 1.0897
+    },
+    {
+     "cycle": 4,
+     "window": "extension",
+     "t_nominal": 11.0,
+     "t_state": 10.9999367,
+     "inplane_mm": 0.2543
+    },
+    {
+     "cycle": 5,
+     "window": "flexion",
+     "t_nominal": 12.0,
+     "t_state": 11.9999812,
+     "inplane_mm": 1.115
+    },
+    {
+     "cycle": 5,
+     "window": "extension",
+     "t_nominal": 13.0,
+     "t_state": 12.9979489,
+     "inplane_mm": 0.2286
+    },
+    {
+     "cycle": 6,
+     "window": "flexion",
+     "t_nominal": 14.0,
+     "t_state": 13.9990616,
+     "inplane_mm": 1.1484
+    },
+    {
+     "cycle": 6,
+     "window": "extension",
+     "t_nominal": 15.0,
+     "t_state": 14.9975367,
+     "inplane_mm": 0.2015
+    },
+    {
+     "cycle": 7,
+     "window": "flexion",
+     "t_nominal": 16.0,
+     "t_state": 15.999987,
+     "inplane_mm": 1.1756
+    },
+    {
+     "cycle": 7,
+     "window": "extension",
+     "t_nominal": 17.0,
+     "t_state": 17.0058942,
+     "inplane_mm": 0.168
+    },
+    {
+     "cycle": 8,
+     "window": "flexion",
+     "t_nominal": 18.0,
+     "t_state": 18.0005242,
+     "inplane_mm": 1.1976
+    },
+    {
+     "cycle": 8,
+     "window": "extension",
+     "t_nominal": 19.0,
+     "t_state": 18.997752,
+     "inplane_mm": 0.1573
+    }
+   ],
+   "cls": "DESIGN/cyclic-ratcheting"
+  },
+  "p064": {
+   "route": "process G (GN)",
+   "window": "human_study/al_v2/pilot_cyc8m03GN/p064_gpu6/w_flexion",
+   "termination": "ERROR",
+   "last_converged_in_log_tail": 3.88669,
+   "last_messages": [
+    "* Negative jacobian was detected at element 131712 at gauss point 1     *",
+    "* 4 negative jacobians detected.                                        *",
+    "Max. nr of retries reached."
+   ],
+   "log_bytes": 5128003,
+   "resources_file": "resources.json",
+   "resources_normal": true,
+   "wall_h": 1.44,
+   "gpu": 6,
+   "read_out": "ok",
+   "t_end": 3.88668984,
+   "neutral_done": 0,
+   "peaks_done": 0,
+   "complete": false,
+   "baseline": "insertion log 3.5000 (human_study/al_v2/pilot_cyc8m03GN/p064_gpu6)",
+   "peak_posterior_mm": [],
+   "changes_mm": [],
+   "state": null,
+   "state_reference": null,
+   "last_ratio": null,
+   "total_drift_mm": null,
+   "neutral_state": null,
+   "max_inplane_mm": null,
+   "peaks_inplane": [],
+   "cls": "[NUM]/cycles-not-computable"
+  },
+  "p082": {
+   "route": "process G (GN)",
+   "window": "human_study/al_v2/pilot_cyc8m03GN/p082_gpu0/w_flexion",
+   "termination": "ERROR",
+   "last_converged_in_log_tail": 11.6504,
+   "last_messages": [
+    "* Negative jacobian was detected at element 129863 at gauss point 1     *",
+    "* 18 negative jacobians detected.                                       *",
+    "Max. nr of retries reached."
+   ],
+   "log_bytes": 64061664,
+   "resources_file": "resources.json",
+   "resources_normal": true,
+   "wall_h": 13.18,
+   "gpu": 0,
+   "read_out": "ok",
+   "t_end": 11.6503717,
+   "neutral_done": 4,
+   "peaks_done": 4,
+   "complete": false,
+   "baseline": "insertion log 3.5000 (human_study/al_v2/pilot_cyc8m03GN/p082_gpu0)",
+   "peak_posterior_mm": [
+    0.2106,
+    0.1643,
+    0.1538,
+    0.1368
+   ],
+   "changes_mm": [
+    -0.0463,
+    -0.0106,
+    -0.0169
+   ],
+   "state": null,
+   "state_reference": "steady",
+   "last_ratio": null,
+   "total_drift_mm": -0.07373062892883914,
+   "neutral_state": "ratcheting",
+   "max_inplane_mm": 1.3581978297523476,
+   "peaks_inplane": [
+    {
+     "cycle": 1,
+     "window": "flexion",
+     "t_nominal": 4.0,
+     "t_state": 3.99845338,
+     "inplane_mm": 1.1786
+    },
+    {
+     "cycle": 1,
+     "window": "extension",
+     "t_nominal": 5.0,
+     "t_state": 4.99986493,
+     "inplane_mm": 0.1973
+    },
+    {
+     "cycle": 2,
+     "window": "flexion",
+     "t_nominal": 6.0,
+     "t_state": 5.99987981,
+     "inplane_mm": 1.299
+    },
+    {
+     "cycle": 2,
+     "window": "extension",
+     "t_nominal": 7.0,
+     "t_state": 7.00033486,
+     "inplane_mm": 0.163
+    },
+    {
+     "cycle": 3,
+     "window": "flexion",
+     "t_nominal": 8.0,
+     "t_state": 7.99985127,
+     "inplane_mm": 1.3271
+    },
+    {
+     "cycle": 3,
+     "window": "extension",
+     "t_nominal": 9.0,
+     "t_state": 9.00040689,
+     "inplane_mm": 0.1532
+    },
+    {
+     "cycle": 4,
+     "window": "flexion",
+     "t_nominal": 10.0,
+     "t_state": 9.99976832,
+     "inplane_mm": 1.3582
+    },
+    {
+     "cycle": 4,
+     "window": "extension",
+     "t_nominal": 11.0,
+     "t_state": 10.9997399,
+     "inplane_mm": 0.1289
+    }
+   ],
+   "cls": "[NUM]/cycles-not-computable"
+  },
+  "p083": {
+   "route": "process G (GN)",
+   "window": "human_study/al_v2/pilot_cyc8m03GN/p083_gpu3/w_flexion",
+   "termination": "ERROR",
+   "last_converged_in_log_tail": 9.6703,
+   "last_messages": [
+    "* Negative jacobian was detected at element 128896 at gauss point 1     *",
+    "* 2 negative jacobians detected.                                        *",
+    "Max. nr of retries reached."
+   ],
+   "log_bytes": 33769799,
+   "resources_file": "resources.json",
+   "resources_normal": true,
+   "wall_h": 7.45,
+   "gpu": 3,
+   "read_out": "ok",
+   "t_end": 9.67029945,
+   "neutral_done": 3,
+   "peaks_done": 3,
+   "complete": false,
+   "baseline": "insertion log 3.5000 (human_study/al_v2/pilot_cyc8m03GN/p083_gpu3)",
+   "peak_posterior_mm": [
+    0.2858,
+    0.2506,
+    0.2457
+   ],
+   "changes_mm": [
+    -0.0352,
+    -0.0049
+   ],
+   "state": null,
+   "state_reference": "settling",
+   "last_ratio": 0.13936047569577426,
+   "total_drift_mm": -0.04007768093558667,
+   "neutral_state": "settling",
+   "max_inplane_mm": 1.1811713057532005,
+   "peaks_inplane": [
+    {
+     "cycle": 1,
+     "window": "flexion",
+     "t_nominal": 4.0,
+     "t_state": 4.00068633,
+     "inplane_mm": 1.1028
+    },
+    {
+     "cycle": 1,
+     "window": "extension",
+     "t_nominal": 5.0,
+     "t_state": 4.99948152,
+     "inplane_mm": 0.2806
+    },
+    {
+     "cycle": 2,
+     "window": "flexion",
+     "t_nominal": 6.0,
+     "t_state": 6.0002826,
+     "inplane_mm": 1.1529
+    },
+    {
+     "cycle": 2,
+     "window": "extension",
+     "t_nominal": 7.0,
+     "t_state": 7.00254925,
+     "inplane_mm": 0.2507
+    },
+    {
+     "cycle": 3,
+     "window": "flexion",
+     "t_nominal": 8.0,
+     "t_state": 7.99996673,
+     "inplane_mm": 1.1812
+    },
+    {
+     "cycle": 3,
+     "window": "extension",
+     "t_nominal": 9.0,
+     "t_state": 8.99950623,
+     "inplane_mm": 0.2288
+    }
+   ],
+   "cls": "[NUM]/cycles-not-computable"
+  },
+  "p088": {
+   "route": "process G (GN)",
+   "window": "human_study/al_v2/pilot_cyc8m03GN/p088_gpu3/w_flexion",
+   "termination": "ERROR",
+   "last_converged_in_log_tail": 4.43481,
+   "last_messages": [
+    "* Negative jacobian was detected at element 128626 at gauss point 3     *",
+    "* Negative jacobian detected.                                           *",
+    "Max. nr of retries reached."
+   ],
+   "log_bytes": 9464515,
+   "resources_file": "resources.json",
+   "resources_normal": true,
+   "wall_h": 2.65,
+   "gpu": 3,
+   "read_out": "ok",
+   "t_end": 4.43480846,
+   "neutral_done": 0,
+   "peaks_done": 0,
+   "complete": false,
+   "baseline": "insertion log 3.5000 (human_study/al_v2/pilot_cyc8m03GN/p088_gpu3)",
+   "peak_posterior_mm": [],
+   "changes_mm": [],
+   "state": null,
+   "state_reference": null,
+   "last_ratio": null,
+   "total_drift_mm": null,
+   "neutral_state": null,
+   "max_inplane_mm": 1.1871636569948532,
+   "peaks_inplane": [
+    {
+     "cycle": 1,
+     "window": "flexion",
+     "t_nominal": 4.0,
+     "t_state": 4.00127126,
+     "inplane_mm": 1.1872
+    }
+   ],
+   "cls": "[NUM]/cycles-not-computable"
+  },
+  "p101": {
+   "route": "process G (GN)",
+   "window": "human_study/al_v2/pilot_cyc8m03GN/p101_gpu6/w_flexion",
+   "termination": "ERROR",
+   "last_converged_in_log_tail": 4.48288,
+   "last_messages": [
+    "* Negative jacobian was detected at element 129074 at gauss point 1     *",
+    "* 3 negative jacobians detected.                                        *",
+    "Max. nr of retries reached."
+   ],
+   "log_bytes": 8131654,
+   "resources_file": "resources.json",
+   "resources_normal": true,
+   "wall_h": 1.95,
+   "gpu": 6,
+   "read_out": "ok",
+   "t_end": 4.48288129,
+   "neutral_done": 0,
+   "peaks_done": 0,
+   "complete": false,
+   "baseline": "insertion log 3.5000 (human_study/al_v2/pilot_cyc8m03GN/p101_gpu6)",
+   "peak_posterior_mm": [],
+   "changes_mm": [],
+   "state": null,
+   "state_reference": null,
+   "last_ratio": null,
+   "total_drift_mm": null,
+   "neutral_state": null,
+   "max_inplane_mm": 1.176509123463462,
+   "peaks_inplane": [
+    {
+     "cycle": 1,
+     "window": "flexion",
+     "t_nominal": 4.0,
+     "t_state": 4.00029122,
+     "inplane_mm": 1.1765
+    }
+   ],
+   "cls": "[NUM]/cycles-not-computable"
+  },
+  "p120": {
+   "route": "process G (GN)",
+   "window": "human_study/al_v2/pilot_cyc8m03GN/p120_gpu6/w_flexion",
+   "termination": "ERROR",
+   "last_converged_in_log_tail": 5.64644,
+   "last_messages": [
+    "* Negative jacobian was detected at element 139735 at gauss point 4     *",
+    "* 10 negative jacobians detected.                                       *",
+    "Max. nr of retries reached."
+   ],
+   "log_bytes": 21644618,
+   "resources_file": "resources.json",
+   "resources_normal": true,
+   "wall_h": 4.27,
+   "gpu": 6,
+   "read_out": "ok",
+   "t_end": 5.64644255,
+   "neutral_done": 1,
+   "peaks_done": 1,
+   "complete": false,
+   "baseline": "insertion log 3.5000 (human_study/al_v2/pilot_cyc8m03GN/p120_gpu6)",
+   "peak_posterior_mm": [
+    0.2659
+   ],
+   "changes_mm": [],
+   "state": null,
+   "state_reference": null,
+   "last_ratio": null,
+   "total_drift_mm": null,
+   "neutral_state": null,
+   "max_inplane_mm": 1.2189200367287554,
+   "peaks_inplane": [
+    {
+     "cycle": 1,
+     "window": "flexion",
+     "t_nominal": 4.0,
+     "t_state": 4.00095934,
+     "inplane_mm": 1.2189
+    },
+    {
+     "cycle": 1,
+     "window": "extension",
+     "t_nominal": 5.0,
+     "t_state": 5.00047852,
+     "inplane_mm": 0.2653
+    }
+   ],
+   "cls": "[NUM]/cycles-not-computable"
+  },
+  "p121": {
+   "route": "process G (GN)",
+   "window": "human_study/al_v2/pilot_cyc8m03GN/p121_gpu0/w_flexion",
+   "termination": "ERROR",
+   "last_converged_in_log_tail": 11.6483,
+   "last_messages": [
+    "* Negative jacobian was detected at element 129855 at gauss point 1     *",
+    "* 12 negative jacobians detected.                                       *",
+    "Max. nr of retries reached."
+   ],
+   "log_bytes": 62908342,
+   "resources_file": "resources.json",
+   "resources_normal": true,
+   "wall_h": 13.36,
+   "gpu": 0,
+   "read_out": "ok",
+   "t_end": 11.6482915,
+   "neutral_done": 4,
+   "peaks_done": 4,
+   "complete": false,
+   "baseline": "insertion log 3.5000 (human_study/al_v2/pilot_cyc8m03GN/p121_gpu0)",
+   "peak_posterior_mm": [
+    0.2021,
+    0.1595,
+    0.1372,
+    0.1342
+   ],
+   "changes_mm": [
+    -0.0426,
+    -0.0223,
+    -0.0029
+   ],
+   "state": null,
+   "state_reference": "steady",
+   "last_ratio": null,
+   "total_drift_mm": -0.06783856568039179,
+   "neutral_state": "settling",
+   "max_inplane_mm": 1.3571427296252796,
+   "peaks_inplane": [
+    {
+     "cycle": 1,
+     "window": "flexion",
+     "t_nominal": 4.0,
+     "t_state": 3.99937593,
+     "inplane_mm": 1.1743
+    },
+    {
+     "cycle": 1,
+     "window": "extension",
+     "t_nominal": 5.0,
+     "t_state": 5.00020096,
+     "inplane_mm": 0.1867
+    },
+    {
+     "cycle": 2,
+     "window": "flexion",
+     "t_nominal": 6.0,
+     "t_state": 6.00105031,
+     "inplane_mm": 1.3168
+    },
+    {
+     "cycle": 2,
+     "window": "extension",
+     "t_nominal": 7.0,
+     "t_state": 6.99990498,
+     "inplane_mm": 0.154
+    },
+    {
+     "cycle": 3,
+     "window": "flexion",
+     "t_nominal": 8.0,
+     "t_state": 8.00007431,
+     "inplane_mm": 1.3387
+    },
+    {
+     "cycle": 3,
+     "window": "extension",
+     "t_nominal": 9.0,
+     "t_state": 8.99962338,
+     "inplane_mm": 0.1357
+    },
+    {
+     "cycle": 4,
+     "window": "flexion",
+     "t_nominal": 10.0,
+     "t_state": 10.0001892,
+     "inplane_mm": 1.3571
+    },
+    {
+     "cycle": 4,
+     "window": "extension",
+     "t_nominal": 11.0,
+     "t_state": 10.9999799,
+     "inplane_mm": 0.1168
+    }
+   ],
+   "cls": "[NUM]/cycles-not-computable"
+  },
+  "p129": {
+   "route": "process G (GN)",
+   "window": "human_study/al_v2/pilot_cyc8m03GN/p129_gpu3/w_flexion",
+   "termination": "ERROR",
+   "last_converged_in_log_tail": 5.55397,
+   "last_messages": [
+    "* Negative jacobian was detected at element 128723 at gauss point 1     *",
+    "* 5 negative jacobians detected.                                        *",
+    "Max. nr of retries reached."
+   ],
+   "log_bytes": 12301945,
+   "resources_file": "resources.json",
+   "resources_normal": true,
+   "wall_h": 2.76,
+   "gpu": 3,
+   "read_out": "ok",
+   "t_end": 5.55397273,
+   "neutral_done": 1,
+   "peaks_done": 1,
+   "complete": false,
+   "baseline": "insertion log 3.5000 (human_study/al_v2/pilot_cyc8m03GN/p129_gpu3)",
+   "peak_posterior_mm": [
+    0.3684
+   ],
+   "changes_mm": [],
+   "state": null,
+   "state_reference": null,
+   "last_ratio": null,
+   "total_drift_mm": null,
+   "neutral_state": null,
+   "max_inplane_mm": 1.1128024849439293,
+   "peaks_inplane": [
+    {
+     "cycle": 1,
+     "window": "flexion",
+     "t_nominal": 4.0,
+     "t_state": 4.00063106,
+     "inplane_mm": 1.1128
+    },
+    {
+     "cycle": 1,
+     "window": "extension",
+     "t_nominal": 5.0,
+     "t_state": 5.00234748,
+     "inplane_mm": 0.3581
+    }
+   ],
+   "cls": "[NUM]/cycles-not-computable"
+  },
+  "p140": {
+   "route": "process G (GN)",
+   "window": "human_study/al_v2/pilot_cyc8m03GN/p140_gpu3/w_flexion",
+   "termination": "ERROR",
+   "last_converged_in_log_tail": 4.48223,
+   "last_messages": [
+    "* Negative jacobian was detected at element 128493 at gauss point 8     *",
+    "* Negative jacobian detected.                                           *",
+    "Max. nr of retries reached."
+   ],
+   "log_bytes": 6817654,
+   "resources_file": "resources.json",
+   "resources_normal": true,
+   "wall_h": 1.9,
+   "gpu": 3,
+   "read_out": "ok",
+   "t_end": 4.48222925,
+   "neutral_done": 0,
+   "peaks_done": 0,
+   "complete": false,
+   "baseline": "insertion log 3.5000 (human_study/al_v2/pilot_cyc8m03GN/p140_gpu3)",
+   "peak_posterior_mm": [],
+   "changes_mm": [],
+   "state": null,
+   "state_reference": null,
+   "last_ratio": null,
+   "total_drift_mm": null,
+   "neutral_state": null,
+   "max_inplane_mm": 1.1663602628626728,
+   "peaks_inplane": [
+    {
+     "cycle": 1,
+     "window": "flexion",
+     "t_nominal": 4.0,
+     "t_state": 4.00015393,
+     "inplane_mm": 1.1664
+    }
+   ],
+   "cls": "[NUM]/cycles-not-computable"
+  }
+ }
+}

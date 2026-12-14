@@ -2,8 +2,6 @@
  "sets": [
   "physio_fric5r",
   "physio_relGr",
-  "pilot_mu03rN",
-  "pilot_mu03GrN",
   "pilot_mu03r",
   "pilot_mu03Gr"
  ],
@@ -43,12 +41,6 @@
        "u_h": 0.8510094578503129,
        "post": -0.8510094376358076
       },
-      "p117": {
-       "set": "pilot_mu03rN",
-       "eval_point": "fric",
-       "u_h": 0.8488452577558842,
-       "post": -0.848845225369115
-      },
       "p143": {
        "set": "pilot_mu03r",
        "eval_point": "fric",
@@ -57,8 +49,8 @@
       }
      },
      "same_eval_point": true,
-     "spread_u_h_mm": 0.0021642000944287476,
-     "spread_post_mm": 0.002164212266692611
+     "spread_u_h_mm": 0.00039512341291669806,
+     "spread_post_mm": 0.00039513496716758745
     },
     "extension": {
      "values": {
@@ -93,12 +85,6 @@
        "u_h": 0.529685516409666,
        "post": 0.5296847796156551
       },
-      "p117": {
-       "set": "pilot_mu03rN",
-       "eval_point": "rom",
-       "u_h": 0.5305050009776502,
-       "post": 0.5305042429389765
-      },
       "p143": {
        "set": "pilot_mu03r",
        "eval_point": "rom",
@@ -107,8 +93,8 @@
       }
      },
      "same_eval_point": true,
-     "spread_u_h_mm": 0.0011887991968195788,
-     "spread_post_mm": 0.0011888723021775682
+     "spread_u_h_mm": 0.00036931462883538213,
+     "spread_post_mm": 0.0003694089788561783
     }
    }
   },
@@ -140,12 +126,6 @@
     },
     "flexion@mu0.3": {
      "values": {
-      "p093": {
-       "set": "pilot_mu03rN",
-       "eval_point": "fric",
-       "u_h": 0.8860778957379525,
-       "post": -0.8860777381602888
-      },
       "p145": {
        "set": "pilot_mu03r",
        "eval_point": "fric",
@@ -153,9 +133,8 @@
        "post": -0.882337879626278
       }
      },
-     "same_eval_point": true,
-     "spread_u_h_mm": 0.003739796667046047,
-     "spread_post_mm": 0.0037398585340108204
+     "computed": 1,
+     "note": "fewer than two replicates computed in these sets"
     },
     "extension": {
      "values": {
@@ -224,9 +203,23 @@
      "spread_post_mm": 0.00017413433053359295
     },
     "flexion@mu0.3": {
-     "values": {},
-     "computed": 0,
-     "note": "fewer than two replicates computed in these sets"
+     "values": {
+      "p082": {
+       "set": "pilot_mu03Gr",
+       "eval_point": "fric",
+       "u_h": 0.32857409258477643,
+       "post": -0.32857374517483945
+      },
+      "p088": {
+       "set": "pilot_mu03Gr",
+       "eval_point": "fric",
+       "u_h": 0.3303555971521318,
+       "post": -0.330355279568261
+      }
+     },
+     "same_eval_point": true,
+     "spread_u_h_mm": 0.0017815045673553742,
+     "spread_post_mm": 0.0017815343934215466
     },
     "extension": {
      "values": {
@@ -248,8 +241,15 @@
      "spread_post_mm": 0.0009202621624823104
     },
     "extension@mu0.3": {
-     "values": {},
-     "computed": 0,
+     "values": {
+      "p088": {
+       "set": "pilot_mu03Gr",
+       "eval_point": "rom",
+       "u_h": 0.29301140770696027,
+       "post": 0.29301140464979053
+      }
+     },
+     "computed": 1,
      "note": "fewer than two replicates computed in these sets"
     }
    }
@@ -358,10 +358,29 @@
        "eval_point": "fric",
        "u_h": 0.18132927786826478,
        "post": -0.18132927785954742
+      },
+      "p068": {
+       "set": "pilot_mu03Gr",
+       "eval_point": "fric",
+       "u_h": 0.18134470299451308,
+       "post": -0.1813447029240038
+      },
+      "p084": {
+       "set": "pilot_mu03Gr",
+       "eval_point": "fric",
+       "u_h": 0.18251917373441148,
+       "post": -0.18251917324091133
+      },
+      "p127": {
+       "set": "pilot_mu03Gr",
+       "eval_point": "fric",
+       "u_h": 0.1827389395376271,
+       "post": -0.1827389395320043
       }
      },
-     "computed": 1,
-     "note": "fewer than two replicates computed in these sets"
+     "same_eval_point": true,
+     "spread_u_h_mm": 0.001409661669362322,
+     "spread_post_mm": 0.0014096616724568745
     },
     "extension": {
      "values": {
@@ -376,9 +395,23 @@
      "note": "fewer than two replicates computed in these sets"
     },
     "extension@mu0.3": {
-     "values": {},
-     "computed": 0,
-     "note": "fewer than two replicates computed in these sets"
+     "values": {
+      "p068": {
+       "set": "pilot_mu03Gr",
+       "eval_point": "rom",
+       "u_h": 0.20195965845429573,
+       "post": 0.20195856339866305
+      },
+      "p084": {
+       "set": "pilot_mu03Gr",
+       "eval_point": "rom",
+       "u_h": 0.20066807284465085,
+       "post": 0.20066715363868529
+      }
+     },
+     "same_eval_point": true,
+     "spread_u_h_mm": 0.0012915856096448741,
+     "spread_post_mm": 0.0012914097599777685
     }
    }
   },
@@ -739,9 +772,11 @@
  "note": "Replicate agreement under one window set (PI 2026-11-11 decision 4, platform layer: \u300c\u540c\u4e00\u500b\u8a2d\u8a08\u80fd\u6709\u7a69\u5b9a\u7684\u6a21\u64ec\u7d50\u679c\u6578\u503c\u300d).",
  "summary": {
   "groups": 9,
-  "windows_with_two_or_more": 29,
+  "windows_with_two_or_more": 31,
+  "windows_disagreeing_or_mixed_eval_point": 0,
+  "tolerance_mm": 0.031,
   "windows_disagreeing_over_0p005_or_mixed_eval_point": 5,
   "worst_spread_u_h_mm": 0.012415672940065736,
-  "criterion": "same evaluation point and |spread| <= 0.005 mm (read-out noise seen in the validation); larger spreads are platform [\u6578\u503c] items, not design results"
+  "criterion": "same evaluation point and |spread| <= 0.031 mm (expanded uncertainty U of the read-out, results/method/fric/precision_budget.json; item 19 applied 2026-12-07, was 0.005); larger spreads are platform [\u6578\u503c] items, not design results"
  }
 }

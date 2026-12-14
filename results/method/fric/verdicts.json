@@ -129,7 +129,11 @@
   "missing": [],
   "grey": [],
   "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
-  "mu_basis": 0.3
+  "mu_basis": 0.3,
+  "boundary": [
+   "extension@ROM post 0.422 within 0.031 mm of the 0.45 line (\u908a\u754c)"
+  ],
+  "boundary_note": "\u908a\u754c\uff1a\u8ddd 0.45 / 0.55 \u6beb\u7c73\u7dda 0.031 \u6beb\u7c73\u4ee5\u5167\uff08\u8b80\u503c\u7684\u64f4\u5c55\u4e0d\u78ba\u5b9a\u5ea6 U\uff1bPI 2026-11-20 decision 9\uff0c\u5e36\u5bec\u4f9d\u5f85\u6c7a\u7b2c 19 \u9805\u65bc 2026-12-07 \u5957\u7528\uff09"
  },
  "p026": {
   "verdict": "grey",
@@ -200,7 +204,11 @@
   ],
   "grey_note": "\u7070\u5340\uff1a\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design (PI 2026-11-10; posterior 0.45-0.55 mm)",
   "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
-  "mu_basis": 0.3
+  "mu_basis": 0.3,
+  "boundary": [
+   "extension@ROM post 0.471 within 0.031 mm of the 0.45 line (\u908a\u754c)"
+  ],
+  "boundary_note": "\u908a\u754c\uff1a\u8ddd 0.45 / 0.55 \u6beb\u7c73\u7dda 0.031 \u6beb\u7c73\u4ee5\u5167\uff08\u8b80\u503c\u7684\u64f4\u5c55\u4e0d\u78ba\u5b9a\u5ea6 U\uff1bPI 2026-11-20 decision 9\uff0c\u5e36\u5bec\u4f9d\u5f85\u6c7a\u7b2c 19 \u9805\u65bc 2026-12-07 \u5957\u7528\uff09"
  },
  "p036": {
   "verdict": "pass",
@@ -471,57 +479,66 @@
   "reasons": [],
   "windows": {
    "extension": {
-    "set": "physio_relG",
-    "case_dir": "p068_gpu2",
-    "window_drive": "absolute rigid joint (Lagrange multipliers; snaps C3 to its t=0 orientation at activation: insertion tilt measured over the 70 checkpoints - production 0.08-1.53 deg, median 0.21; process G 0.46-1.31 deg, median 0.87)",
-    "window_solver": "quasi-Newton (BFGS, max_ups 10)",
+    "set": "pilot_mu03GrN",
+    "case_dir": "p050",
+    "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a; drive moment = rigid-body reaction)",
+    "window_solver": "full Newton (max_ups 0)",
     "grey_sub": null,
     "usable": true,
     "eval_point": "ROM",
     "monotonic": false,
-    "u_h_at_rom": 0.20105104761283354,
-    "post_at_rom": 0.2010507540099561,
-    "u_h_at_1p5Nm": 0.38737994768442485,
-    "post_at_1p5Nm": 0.3873784058373265,
-    "rot_max_deg": 9.224638681526981,
+    "u_h_at_rom": 0.20041073332338682,
+    "post_at_rom": 0.20040941906420404,
+    "u_h_at_1p5Nm": 0.5020587743552122,
+    "post_at_1p5Nm": 0.5020587410898356,
+    "rot_max_deg": 10.37837267321814,
     "bad": [],
     "grey": [],
     "fallback": null,
     "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
     "window_law": "stick memory (patch 6+7)",
-    "mu": 0.35,
-    "inherited_from": "p068"
+    "mu": 0.3,
+    "mu035": {
+     "set": "physio_relGr",
+     "case_dir": "p050",
+     "eval_point": null,
+     "posterior_mm": null,
+     "u_h_mm": null
+    }
    },
    "flexion": {
-    "set": "physio_relGr",
-    "case_dir": "p068",
+    "set": "pilot_mu03Gr",
+    "case_dir": "p050",
     "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a; drive moment = rigid-body reaction)",
     "window_solver": "quasi-Newton (BFGS, max_ups 10)",
     "grey_sub": null,
     "usable": true,
     "eval_point": "1.5Nm",
     "monotonic": false,
-    "u_h_at_rom": 1.3264260367059832,
-    "post_at_rom": -1.3264258451332063,
-    "u_h_at_1p5Nm": 0.16219863226970163,
-    "post_at_1p5Nm": -0.16219862670328591,
-    "rot_max_deg": 6.061256275713683,
+    "u_h_at_rom": 1.3612447713650344,
+    "post_at_rom": -1.361244637841164,
+    "u_h_at_1p5Nm": 0.18132927786826478,
+    "post_at_1p5Nm": -0.18132927785954742,
+    "rot_max_deg": 6.06551750073089,
     "bad": [],
     "grey": [],
     "fallback": null,
     "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
     "window_law": "stick memory (patch 6+7)",
-    "mu": 0.35,
-    "inherited_from": "p068"
+    "mu": 0.3,
+    "mu035": {
+     "set": "physio_relGr",
+     "case_dir": "p050",
+     "eval_point": "1.5Nm",
+     "posterior_mm": -0.16210745978024316,
+     "u_h_mm": 0.1621074633798316
+    }
    }
   },
   "missing": [],
   "grey": [],
   "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
-  "mu_basis": [
-   0.3,
-   0.35
-  ],
+  "mu_basis": 0.3,
   "replicates": {
    "deck_sha256": "500c814ead46dec2",
    "designs": [
@@ -543,77 +560,7 @@
     "p127": "pass"
    },
    "unified": false
-  },
-  "own": {
-   "verdict": "open",
-   "windows": {
-    "extension": {
-     "set": "physio_relGr",
-     "case_dir": "p050",
-     "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a; drive moment = rigid-body reaction)",
-     "window_solver": "quasi-Newton (BFGS, max_ups 10)",
-     "grey_sub": null,
-     "usable": false,
-     "eval_point": null,
-     "monotonic": false,
-     "u_h_at_rom": 0.05770150169280219,
-     "post_at_rom": -0.057701430040539146,
-     "u_h_at_1p5Nm": 0.05770150169280219,
-     "post_at_1p5Nm": -0.057701430040539146,
-     "rot_max_deg": 2.3774236438867535,
-     "bad": [],
-     "grey": [],
-     "fallback": null,
-     "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
-     "window_law": "stick memory (patch 6+7)",
-     "mu": 0.35
-    },
-    "flexion": {
-     "set": "pilot_mu03Gr",
-     "case_dir": "p050",
-     "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a; drive moment = rigid-body reaction)",
-     "window_solver": "quasi-Newton (BFGS, max_ups 10)",
-     "grey_sub": null,
-     "usable": true,
-     "eval_point": "1.5Nm",
-     "monotonic": false,
-     "u_h_at_rom": 1.3612447713650344,
-     "post_at_rom": -1.361244637841164,
-     "u_h_at_1p5Nm": 0.18132927786826478,
-     "post_at_1p5Nm": -0.18132927785954742,
-     "rot_max_deg": 6.06551750073089,
-     "bad": [],
-     "grey": [],
-     "fallback": null,
-     "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
-     "window_law": "stick memory (patch 6+7)",
-     "mu": 0.3,
-     "mu035": {
-      "set": "physio_relGr",
-      "case_dir": "p050",
-      "eval_point": "1.5Nm",
-      "posterior_mm": -0.16210745978024316,
-      "u_h_mm": 0.1621074633798316
-     }
-    }
-   },
-   "missing": [
-    "extension"
-   ],
-   "open_reason": "extension stopped at 2.4 deg (negative jacobians); window(s) extension did not reach the intact ROM or 1.5 N m (or missing)",
-   "computability": true,
-   "soft_face_locking": [
-    "extension"
-   ],
-   "soft_face_locking_evidence": {
-    "extension": "not computable under either friction law (stick-memory t_last 3.5685, production-law restart t_last 3.50455)"
-   },
-   "soft_face_locking_note": "\u751f\u7406\u7a97\u53e3\u7b97\u4e0d\u51fa\uff1a\u5169\u7a2e\u6469\u64e6\u5f8b\uff08\u9ecf\u6eef\u8a18\u61b6\u5f8b\u3001\u53c3\u8003\u5f8b\uff09\u5f9e\u540c\u4e00\u6aa2\u67e5\u9ede\u91cd\u555f\u90fd\u5728\u8a55\u4f30\u9ede\u524d\u4e2d\u6b62 (PI 2026-11-10 item 2 class; 2026-11-11: the soft-face-locking hypothesis is not supported by the replicate evidence, see replicates; windows extension)"
-  },
-  "verdict_source": "replicate p068 (PI 2026-11-11 decision 4: same deck + same procedure = one design result; own result under own)",
-  "numerical_flags": [
-   "replicate-not-reproduced"
-  ]
+  }
  },
  "p051": {
   "verdict": "fail",
@@ -1007,7 +954,11 @@
   ],
   "grey_note": "\u7070\u5340\uff1a\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design (PI 2026-11-10; posterior 0.45-0.55 mm)",
   "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
-  "mu_basis": 0.3
+  "mu_basis": 0.3,
+  "boundary": [
+   "extension@ROM post 0.472 within 0.031 mm of the 0.45 line (\u908a\u754c)"
+  ],
+  "boundary_note": "\u908a\u754c\uff1a\u8ddd 0.45 / 0.55 \u6beb\u7c73\u7dda 0.031 \u6beb\u7c73\u4ee5\u5167\uff08\u8b80\u503c\u7684\u64f4\u5c55\u4e0d\u78ba\u5b9a\u5ea6 U\uff1bPI 2026-11-20 decision 9\uff0c\u5e36\u5bec\u4f9d\u5f85\u6c7a\u7b2c 19 \u9805\u65bc 2026-12-07 \u5957\u7528\uff09"
  },
  "p062": {
   "verdict": "grey",
@@ -1162,7 +1113,11 @@
   ],
   "grey_note": "\u7070\u5340\uff1a\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design (PI 2026-11-10; posterior 0.45-0.55 mm)",
   "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
-  "mu_basis": 0.3
+  "mu_basis": 0.3,
+  "boundary": [
+   "extension@ROM post 0.456 within 0.031 mm of the 0.45 line (\u908a\u754c)"
+  ],
+  "boundary_note": "\u908a\u754c\uff1a\u8ddd 0.45 / 0.55 \u6beb\u7c73\u7dda 0.031 \u6beb\u7c73\u4ee5\u5167\uff08\u8b80\u503c\u7684\u64f4\u5c55\u4e0d\u78ba\u5b9a\u5ea6 U\uff1bPI 2026-11-20 decision 9\uff0c\u5e36\u5bec\u4f9d\u5f85\u6c7a\u7b2c 19 \u9805\u65bc 2026-12-07 \u5957\u7528\uff09"
  },
  "p063": {
   "verdict": "pass",
@@ -1256,7 +1211,7 @@
     "mu": 0.35
    },
    "flexion": {
-    "set": "physio_relGr",
+    "set": "pilot_mu03Gr",
     "case_dir": "p064",
     "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a; drive moment = rigid-body reaction)",
     "window_solver": "quasi-Newton (BFGS, max_ups 10)",
@@ -1264,23 +1219,36 @@
     "usable": true,
     "eval_point": "1.5Nm",
     "monotonic": true,
-    "u_h_at_rom": 0.9256295514946854,
-    "post_at_rom": -0.9256293563831294,
-    "u_h_at_1p5Nm": 0.2150730075698066,
-    "post_at_1p5Nm": -0.21507295816846028,
-    "rot_max_deg": 3.190830821339579,
+    "u_h_at_rom": 0.9981625985763534,
+    "post_at_rom": -0.9981621823733248,
+    "u_h_at_1p5Nm": 0.2710427072489745,
+    "post_at_1p5Nm": -0.2710426989844885,
+    "rot_max_deg": 3.5267238276053336,
     "bad": [],
     "grey": [],
     "fallback": null,
     "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
     "window_law": "stick memory (patch 6+7)",
-    "mu": 0.35
+    "mu": 0.3,
+    "mu035": {
+     "set": "physio_relGr",
+     "case_dir": "p064",
+     "eval_point": "1.5Nm",
+     "posterior_mm": -0.21507295816846028,
+     "u_h_mm": 0.2150730075698066
+    }
    }
   },
   "missing": [],
   "grey": [],
   "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
-  "mu_basis": 0.35
+  "mu_basis": [
+   0.3,
+   0.35
+  ],
+  "mu03_not_computable": [
+   "extension: mu 0.3 window p064 did not reach an evaluation point; judged on mu 0.35 (provisional)"
+  ]
  },
  "p065": {
   "verdict": "pass",
@@ -1419,7 +1387,7 @@
   "reasons": [],
   "windows": {
    "extension": {
-    "set": "physio_fric5r",
+    "set": "pilot_mu03r",
     "case_dir": "p067",
     "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a; drive moment = rigid-body reaction)",
     "window_solver": "quasi-Newton (BFGS, max_ups 10)",
@@ -1427,72 +1395,93 @@
     "usable": true,
     "eval_point": "ROM",
     "monotonic": true,
-    "u_h_at_rom": 0.28025095597621597,
-    "post_at_rom": 0.28025028097264726,
-    "u_h_at_1p5Nm": 0.5202749406717911,
-    "post_at_1p5Nm": 0.5202748086348858,
-    "rot_max_deg": 9.901521725445496,
+    "u_h_at_rom": 0.2800578962274514,
+    "post_at_rom": 0.2800578368987585,
+    "u_h_at_1p5Nm": 0.5268976377173258,
+    "post_at_1p5Nm": 0.5268976377119271,
+    "rot_max_deg": 9.884339343050362,
     "bad": [],
     "grey": [],
     "fallback": null,
     "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
     "window_law": "stick memory (patch 6+7)",
-    "mu": 0.35
+    "mu": 0.3,
+    "mu035": {
+     "set": "physio_fric5r",
+     "case_dir": "p067",
+     "eval_point": "ROM",
+     "posterior_mm": 0.28025028097264726,
+     "u_h_mm": 0.28025095597621597
+    }
    },
    "flexion": {
-    "set": "physio_fric5",
+    "set": "pilot_mu03r",
     "case_dir": "p067",
-    "window_drive": "absolute rigid joint (Lagrange multipliers; snaps C3 to its t=0 orientation at activation: insertion tilt measured over the 70 checkpoints - production 0.08-1.53 deg, median 0.21; process G 0.46-1.31 deg, median 0.87)",
+    "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a; drive moment = rigid-body reaction)",
     "window_solver": "quasi-Newton (BFGS, max_ups 10)",
     "grey_sub": null,
     "usable": true,
     "eval_point": "1.5Nm",
     "monotonic": true,
-    "u_h_at_rom": 0.5647247585241867,
-    "post_at_rom": -0.5647238707270043,
-    "u_h_at_1p5Nm": 0.15993086583937954,
-    "post_at_1p5Nm": -0.15992913130281683,
-    "rot_max_deg": 7.101414878674127,
+    "u_h_at_rom": 0.4140946206391593,
+    "post_at_rom": -0.4140923013908723,
+    "u_h_at_1p5Nm": 0.17818974656452755,
+    "post_at_1p5Nm": -0.17818851626763518,
+    "rot_max_deg": 6.559549602368845,
     "bad": [],
     "grey": [],
     "fallback": null,
     "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
     "window_law": "stick memory (patch 6+7)",
-    "mu": 0.35
+    "mu": 0.3,
+    "mu035": {
+     "set": "physio_fric5",
+     "case_dir": "p067",
+     "eval_point": "1.5Nm",
+     "posterior_mm": -0.15992913130281683,
+     "u_h_mm": 0.15993086583937954
+    }
    }
   },
   "missing": [],
   "grey": [],
   "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
-  "mu_basis": 0.35
+  "mu_basis": 0.3
  },
  "p068": {
   "verdict": "pass",
   "reasons": [],
   "windows": {
    "extension": {
-    "set": "physio_relG",
-    "case_dir": "p068_gpu2",
-    "window_drive": "absolute rigid joint (Lagrange multipliers; snaps C3 to its t=0 orientation at activation: insertion tilt measured over the 70 checkpoints - production 0.08-1.53 deg, median 0.21; process G 0.46-1.31 deg, median 0.87)",
+    "set": "pilot_mu03Gr",
+    "case_dir": "p068",
+    "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a; drive moment = rigid-body reaction)",
     "window_solver": "quasi-Newton (BFGS, max_ups 10)",
     "grey_sub": null,
     "usable": true,
     "eval_point": "ROM",
     "monotonic": false,
-    "u_h_at_rom": 0.20105104761283354,
-    "post_at_rom": 0.2010507540099561,
-    "u_h_at_1p5Nm": 0.38737994768442485,
-    "post_at_1p5Nm": 0.3873784058373265,
-    "rot_max_deg": 9.224638681526981,
+    "u_h_at_rom": 0.20195965845429573,
+    "post_at_rom": 0.20195856339866305,
+    "u_h_at_1p5Nm": 0.5019016745675666,
+    "post_at_1p5Nm": 0.5019016629868379,
+    "rot_max_deg": 10.378372645787586,
     "bad": [],
     "grey": [],
     "fallback": null,
     "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
     "window_law": "stick memory (patch 6+7)",
-    "mu": 0.35
+    "mu": 0.3,
+    "mu035": {
+     "set": "physio_relG",
+     "case_dir": "p068_gpu2",
+     "eval_point": "ROM",
+     "posterior_mm": 0.2010507540099561,
+     "u_h_mm": 0.20105104761283354
+    }
    },
    "flexion": {
-    "set": "physio_relGr",
+    "set": "pilot_mu03Gr",
     "case_dir": "p068",
     "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a; drive moment = rigid-body reaction)",
     "window_solver": "quasi-Newton (BFGS, max_ups 10)",
@@ -1500,23 +1489,30 @@
     "usable": true,
     "eval_point": "1.5Nm",
     "monotonic": false,
-    "u_h_at_rom": 1.3264260367059832,
-    "post_at_rom": -1.3264258451332063,
-    "u_h_at_1p5Nm": 0.16219863226970163,
-    "post_at_1p5Nm": -0.16219862670328591,
-    "rot_max_deg": 6.061256275713683,
+    "u_h_at_rom": 1.3617043895497782,
+    "post_at_rom": -1.3617042558078905,
+    "u_h_at_1p5Nm": 0.18134470299451308,
+    "post_at_1p5Nm": -0.1813447029240038,
+    "rot_max_deg": 6.065517541713561,
     "bad": [],
     "grey": [],
     "fallback": null,
     "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
     "window_law": "stick memory (patch 6+7)",
-    "mu": 0.35
+    "mu": 0.3,
+    "mu035": {
+     "set": "physio_relGr",
+     "case_dir": "p068",
+     "eval_point": "1.5Nm",
+     "posterior_mm": -0.16219862670328591,
+     "u_h_mm": 0.16219863226970163
+    }
    }
   },
   "missing": [],
   "grey": [],
   "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
-  "mu_basis": 0.35,
+  "mu_basis": 0.3,
   "replicates": {
    "deck_sha256": "500c814ead46dec2",
    "designs": [
@@ -1566,7 +1562,7 @@
     "mu": 0.35
    },
    "flexion": {
-    "set": "physio_relGr",
+    "set": "pilot_mu03Gr",
     "case_dir": "p071",
     "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a; drive moment = rigid-body reaction)",
     "window_solver": "quasi-Newton (BFGS, max_ups 10)",
@@ -1574,23 +1570,39 @@
     "usable": true,
     "eval_point": "1.5Nm",
     "monotonic": true,
-    "u_h_at_rom": 1.2334256666573387,
-    "post_at_rom": -1.2334254936572675,
-    "u_h_at_1p5Nm": 0.19551968150795854,
-    "post_at_1p5Nm": -0.1955189737302471,
-    "rot_max_deg": 6.524823242651455,
+    "u_h_at_rom": 1.2298376638423056,
+    "post_at_rom": -1.2298375024087158,
+    "u_h_at_1p5Nm": 0.1878902856604974,
+    "post_at_1p5Nm": -0.18788901598376567,
+    "rot_max_deg": 6.54176693678931,
     "bad": [],
     "grey": [],
     "fallback": null,
     "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
     "window_law": "stick memory (patch 6+7)",
-    "mu": 0.35
+    "mu": 0.3,
+    "mu035": {
+     "set": "physio_relGr",
+     "case_dir": "p071",
+     "eval_point": "1.5Nm",
+     "posterior_mm": -0.1955189737302471,
+     "u_h_mm": 0.19551968150795854
+    }
    }
   },
   "missing": [],
   "grey": [],
   "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
-  "mu_basis": 0.35
+  "mu_basis": [
+   0.3,
+   0.35
+  ],
+  "mu03_not_computable": [
+   "extension: mu 0.3 window p071 did not reach an evaluation point; judged on mu 0.35 (provisional)"
+  ],
+  "mu03_shift_reaches_line": [
+   "extension@ROM mu 0.35 post 0.318 u_h 0.318 + largest observed 0.35->0.3 shift (post 0.11766007027661884, u_h 0.3622112449565405) reaches a line; the mu 0.3 window did not compute"
+  ]
  },
  "p072": {
   "verdict": "grey",
@@ -1965,9 +1977,9 @@
   "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
   "mu_basis": 0.3,
   "boundary": [
-   "extension@ROM post 0.446 within 0.005 mm of the 0.45 line (\u908a\u754c)"
+   "extension@ROM post 0.446 within 0.031 mm of the 0.45 line (\u908a\u754c)"
   ],
-  "boundary_note": "\u908a\u754c\uff1a\u8ddd 0.45 / 0.55 \u6beb\u7c73\u7dda 0.005 \u6beb\u7c73\u4ee5\u5167 (PI 2026-11-20 decision 9)",
+  "boundary_note": "\u908a\u754c\uff1a\u8ddd 0.45 / 0.55 \u6beb\u7c73\u7dda 0.031 \u6beb\u7c73\u4ee5\u5167\uff08\u8b80\u503c\u7684\u64f4\u5c55\u4e0d\u78ba\u5b9a\u5ea6 U\uff1bPI 2026-11-20 decision 9\uff0c\u5e36\u5bec\u4f9d\u5f85\u6c7a\u7b2c 19 \u9805\u65bc 2026-12-07 \u5957\u7528\uff09",
   "replicates": {
    "deck_sha256": "557bf57bb136f57e",
    "designs": [
@@ -2114,6 +2126,9 @@
   ],
   "mu03_not_computable": [
    "extension: mu 0.3 window p079 did not reach an evaluation point; judged on mu 0.35 (provisional)"
+  ],
+  "mu03_shift_reaches_line": [
+   "extension@ROM mu 0.35 post 0.392 u_h 0.392 + largest observed 0.35->0.3 shift (post 0.11766007027661884, u_h 0.3622112449565405) reaches a line; the mu 0.3 window did not compute"
   ]
  },
  "p081": {
@@ -2213,7 +2228,7 @@
     "mu": 0.35
    },
    "flexion": {
-    "set": "physio_relGr",
+    "set": "pilot_mu03Gr",
     "case_dir": "p082",
     "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a; drive moment = rigid-body reaction)",
     "window_solver": "quasi-Newton (BFGS, max_ups 10)",
@@ -2221,23 +2236,36 @@
     "usable": true,
     "eval_point": "1.5Nm",
     "monotonic": true,
-    "u_h_at_rom": 1.3806644525136025,
-    "post_at_rom": -1.3806639140026546,
-    "u_h_at_1p5Nm": 0.2608299431692259,
-    "post_at_1p5Nm": -0.26082945589417805,
-    "rot_max_deg": 5.8316681674399025,
+    "u_h_at_rom": 1.3614675331438026,
+    "post_at_rom": -1.3614669794420247,
+    "u_h_at_1p5Nm": 0.32857409258477643,
+    "post_at_1p5Nm": -0.32857374517483945,
+    "rot_max_deg": 6.306924983654471,
     "bad": [],
     "grey": [],
     "fallback": null,
     "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
     "window_law": "stick memory (patch 6+7)",
-    "mu": 0.35
+    "mu": 0.3,
+    "mu035": {
+     "set": "physio_relGr",
+     "case_dir": "p082",
+     "eval_point": "1.5Nm",
+     "posterior_mm": -0.26082945589417805,
+     "u_h_mm": 0.2608299431692259
+    }
    }
   },
   "missing": [],
   "grey": [],
   "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
-  "mu_basis": 0.35,
+  "mu_basis": [
+   0.3,
+   0.35
+  ],
+  "mu03_not_computable": [
+   "extension: mu 0.3 window p082 did not reach an evaluation point; judged on mu 0.35 (provisional)"
+  ],
   "replicates": {
    "deck_sha256": "2c07583af40432eb",
    "designs": [
@@ -2326,54 +2354,66 @@
   "reasons": [],
   "windows": {
    "extension": {
-    "set": "physio_relG",
-    "case_dir": "p068_gpu2",
-    "window_drive": "absolute rigid joint (Lagrange multipliers; snaps C3 to its t=0 orientation at activation: insertion tilt measured over the 70 checkpoints - production 0.08-1.53 deg, median 0.21; process G 0.46-1.31 deg, median 0.87)",
+    "set": "pilot_mu03Gr",
+    "case_dir": "p084",
+    "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a; drive moment = rigid-body reaction)",
     "window_solver": "quasi-Newton (BFGS, max_ups 10)",
     "grey_sub": null,
     "usable": true,
     "eval_point": "ROM",
     "monotonic": false,
-    "u_h_at_rom": 0.20105104761283354,
-    "post_at_rom": 0.2010507540099561,
-    "u_h_at_1p5Nm": 0.38737994768442485,
-    "post_at_1p5Nm": 0.3873784058373265,
-    "rot_max_deg": 9.224638681526981,
+    "u_h_at_rom": 0.20066807284465085,
+    "post_at_rom": 0.20066715363868529,
+    "u_h_at_1p5Nm": 0.5022789216232869,
+    "post_at_1p5Nm": 0.5022789153105587,
+    "rot_max_deg": 10.378378793262634,
     "bad": [],
     "grey": [],
     "fallback": null,
     "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
     "window_law": "stick memory (patch 6+7)",
-    "mu": 0.35,
-    "inherited_from": "p068"
+    "mu": 0.3,
+    "mu035": {
+     "set": "physio_relGr",
+     "case_dir": "p084",
+     "eval_point": null,
+     "posterior_mm": null,
+     "u_h_mm": null
+    }
    },
    "flexion": {
-    "set": "physio_relGr",
-    "case_dir": "p068",
+    "set": "pilot_mu03Gr",
+    "case_dir": "p084",
     "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a; drive moment = rigid-body reaction)",
     "window_solver": "quasi-Newton (BFGS, max_ups 10)",
     "grey_sub": null,
     "usable": true,
     "eval_point": "1.5Nm",
     "monotonic": false,
-    "u_h_at_rom": 1.3264260367059832,
-    "post_at_rom": -1.3264258451332063,
-    "u_h_at_1p5Nm": 0.16219863226970163,
-    "post_at_1p5Nm": -0.16219862670328591,
-    "rot_max_deg": 6.061256275713683,
+    "u_h_at_rom": 1.361542793927085,
+    "post_at_rom": -1.3615426453555801,
+    "u_h_at_1p5Nm": 0.18251917373441148,
+    "post_at_1p5Nm": -0.18251917324091133,
+    "rot_max_deg": 6.06551138751108,
     "bad": [],
     "grey": [],
     "fallback": null,
     "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
     "window_law": "stick memory (patch 6+7)",
-    "mu": 0.35,
-    "inherited_from": "p068"
+    "mu": 0.3,
+    "mu035": {
+     "set": "physio_relGr",
+     "case_dir": "p084",
+     "eval_point": "1.5Nm",
+     "posterior_mm": -0.16218266218872232,
+     "u_h_mm": 0.16218266249939317
+    }
    }
   },
   "missing": [],
   "grey": [],
   "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
-  "mu_basis": 0.35,
+  "mu_basis": 0.3,
   "replicates": {
    "deck_sha256": "500c814ead46dec2",
    "designs": [
@@ -2395,70 +2435,7 @@
     "p127": "pass"
    },
    "unified": false
-  },
-  "own": {
-   "verdict": "open",
-   "windows": {
-    "extension": {
-     "set": "physio_relGr",
-     "case_dir": "p084",
-     "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a; drive moment = rigid-body reaction)",
-     "window_solver": "quasi-Newton (BFGS, max_ups 10)",
-     "grey_sub": null,
-     "usable": false,
-     "eval_point": null,
-     "monotonic": true,
-     "u_h_at_rom": 0.05306816443896448,
-     "post_at_rom": -0.05306785281705379,
-     "u_h_at_1p5Nm": 0.05306816443896448,
-     "post_at_1p5Nm": -0.05306785281705379,
-     "rot_max_deg": 2.080562604325096,
-     "bad": [],
-     "grey": [],
-     "fallback": null,
-     "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
-     "window_law": "stick memory (patch 6+7)",
-     "mu": 0.35
-    },
-    "flexion": {
-     "set": "physio_relGr",
-     "case_dir": "p084",
-     "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a; drive moment = rigid-body reaction)",
-     "window_solver": "quasi-Newton (BFGS, max_ups 10)",
-     "grey_sub": null,
-     "usable": true,
-     "eval_point": "1.5Nm",
-     "monotonic": false,
-     "u_h_at_rom": 1.3258150109840323,
-     "post_at_rom": -1.3258148015387805,
-     "u_h_at_1p5Nm": 0.16218266249939317,
-     "post_at_1p5Nm": -0.16218266218872232,
-     "rot_max_deg": 6.061173175535594,
-     "bad": [],
-     "grey": [],
-     "fallback": null,
-     "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
-     "window_law": "stick memory (patch 6+7)",
-     "mu": 0.35
-    }
-   },
-   "missing": [
-    "extension"
-   ],
-   "open_reason": "extension stopped at 2.1 deg (negative jacobians); window(s) extension did not reach the intact ROM or 1.5 N m (or missing)",
-   "computability": true,
-   "soft_face_locking": [
-    "extension"
-   ],
-   "soft_face_locking_evidence": {
-    "extension": "not computable under either friction law (stick-memory t_last 3.55455, production-law restart t_last 3.50455)"
-   },
-   "soft_face_locking_note": "\u751f\u7406\u7a97\u53e3\u7b97\u4e0d\u51fa\uff1a\u5169\u7a2e\u6469\u64e6\u5f8b\uff08\u9ecf\u6eef\u8a18\u61b6\u5f8b\u3001\u53c3\u8003\u5f8b\uff09\u5f9e\u540c\u4e00\u6aa2\u67e5\u9ede\u91cd\u555f\u90fd\u5728\u8a55\u4f30\u9ede\u524d\u4e2d\u6b62 (PI 2026-11-10 item 2 class; 2026-11-11: the soft-face-locking hypothesis is not supported by the replicate evidence, see replicates; windows extension)"
-  },
-  "verdict_source": "replicate p068 (PI 2026-11-11 decision 4: same deck + same procedure = one design result; own result under own)",
-  "numerical_flags": [
-   "replicate-not-reproduced"
-  ]
+  }
  },
  "p086": {
   "verdict": "grey",
@@ -2529,6 +2506,13 @@
   "mu03_not_computable": [
    "flexion: mu 0.3 window p086 did not reach an evaluation point; judged on mu 0.35 (provisional)"
   ],
+  "mu03_shift_reaches_line": [
+   "flexion@1.5Nm mu 0.35 post -0.817 u_h 0.817 + largest observed 0.35->0.3 shift (post 0.11766007027661884, u_h 0.3622112449565405) reaches a line; the mu 0.3 window did not compute"
+  ],
+  "boundary": [
+   "extension@ROM post 0.460 within 0.031 mm of the 0.45 line (\u908a\u754c)"
+  ],
+  "boundary_note": "\u908a\u754c\uff1a\u8ddd 0.45 / 0.55 \u6beb\u7c73\u7dda 0.031 \u6beb\u7c73\u4ee5\u5167\uff08\u8b80\u503c\u7684\u64f4\u5c55\u4e0d\u78ba\u5b9a\u5ea6 U\uff1bPI 2026-11-20 decision 9\uff0c\u5e36\u5bec\u4f9d\u5f85\u6c7a\u7b2c 19 \u9805\u65bc 2026-12-07 \u5957\u7528\uff09",
   "replicates": {
    "deck_sha256": "9343badac8255ab1",
    "designs": [
@@ -2554,7 +2538,7 @@
   "reasons": [],
   "windows": {
    "extension": {
-    "set": "physio_relGr",
+    "set": "pilot_mu03Gr",
     "case_dir": "p088",
     "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a; drive moment = rigid-body reaction)",
     "window_solver": "quasi-Newton (BFGS, max_ups 10)",
@@ -2562,20 +2546,27 @@
     "usable": true,
     "eval_point": "ROM",
     "monotonic": true,
-    "u_h_at_rom": 0.28725232086737285,
-    "post_at_rom": 0.28725226610232185,
-    "u_h_at_1p5Nm": 0.5818673235974972,
-    "post_at_1p5Nm": 0.5818672720692465,
-    "rot_max_deg": 10.033467306589035,
+    "u_h_at_rom": 0.29301140770696027,
+    "post_at_rom": 0.29301140464979053,
+    "u_h_at_1p5Nm": 0.5870164302137922,
+    "post_at_1p5Nm": 0.5870153234536454,
+    "rot_max_deg": 10.032388389125469,
     "bad": [],
     "grey": [],
     "fallback": null,
     "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
     "window_law": "stick memory (patch 6+7)",
-    "mu": 0.35
+    "mu": 0.3,
+    "mu035": {
+     "set": "physio_relGr",
+     "case_dir": "p088",
+     "eval_point": "ROM",
+     "posterior_mm": 0.28725226610232185,
+     "u_h_mm": 0.28725232086737285
+    }
    },
    "flexion": {
-    "set": "physio_relGr",
+    "set": "pilot_mu03Gr",
     "case_dir": "p088",
     "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a; drive moment = rigid-body reaction)",
     "window_solver": "quasi-Newton (BFGS, max_ups 10)",
@@ -2583,23 +2574,30 @@
     "usable": true,
     "eval_point": "1.5Nm",
     "monotonic": true,
-    "u_h_at_rom": 1.374988355710275,
-    "post_at_rom": -1.3749879473026567,
-    "u_h_at_1p5Nm": 0.2610040100969982,
-    "post_at_1p5Nm": -0.26100359022471165,
-    "rot_max_deg": 5.9207892746782775,
+    "u_h_at_rom": 1.3695855213527326,
+    "post_at_rom": -1.3695849803510352,
+    "u_h_at_1p5Nm": 0.3303555971521318,
+    "post_at_1p5Nm": -0.330355279568261,
+    "rot_max_deg": 6.169014565112921,
     "bad": [],
     "grey": [],
     "fallback": null,
     "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
     "window_law": "stick memory (patch 6+7)",
-    "mu": 0.35
+    "mu": 0.3,
+    "mu035": {
+     "set": "physio_relGr",
+     "case_dir": "p088",
+     "eval_point": "1.5Nm",
+     "posterior_mm": -0.26100359022471165,
+     "u_h_mm": 0.2610040100969982
+    }
    }
   },
   "missing": [],
   "grey": [],
   "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
-  "mu_basis": 0.35,
+  "mu_basis": 0.3,
   "replicates": {
    "deck_sha256": "2c07583af40432eb",
    "designs": [
@@ -2687,6 +2685,10 @@
   "grey_note": "\u7070\u5340\uff1a\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design (PI 2026-11-10; posterior 0.45-0.55 mm)",
   "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
   "mu_basis": 0.3,
+  "boundary": [
+   "extension@ROM post 0.530 within 0.031 mm of the 0.55 line (\u908a\u754c)"
+  ],
+  "boundary_note": "\u908a\u754c\uff1a\u8ddd 0.45 / 0.55 \u6beb\u7c73\u7dda 0.031 \u6beb\u7c73\u4ee5\u5167\uff08\u8b80\u503c\u7684\u64f4\u5c55\u4e0d\u78ba\u5b9a\u5ea6 U\uff1bPI 2026-11-20 decision 9\uff0c\u5e36\u5bec\u4f9d\u5f85\u6c7a\u7b2c 19 \u9805\u65bc 2026-12-07 \u5957\u7528\uff09",
   "replicates": {
    "deck_sha256": "140e86114a6694a9",
    "designs": [
@@ -2798,7 +2800,7 @@
   "reasons": [],
   "windows": {
    "extension": {
-    "set": "physio_fric5r",
+    "set": "pilot_mu03r",
     "case_dir": "p094",
     "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a; drive moment = rigid-body reaction)",
     "window_solver": "quasi-Newton (BFGS, max_ups 10)",
@@ -2806,20 +2808,27 @@
     "usable": true,
     "eval_point": "ROM",
     "monotonic": true,
-    "u_h_at_rom": 0.30788373957935455,
-    "post_at_rom": 0.3078833047936242,
-    "u_h_at_1p5Nm": 0.5367513264183192,
-    "post_at_1p5Nm": 0.5367511957173823,
-    "rot_max_deg": 9.714250330207525,
+    "u_h_at_rom": 0.3096733567813135,
+    "post_at_rom": 0.30967318450420317,
+    "u_h_at_1p5Nm": 0.5457541158114289,
+    "post_at_1p5Nm": 0.545754093955199,
+    "rot_max_deg": 9.70857611827509,
     "bad": [],
     "grey": [],
     "fallback": null,
     "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
     "window_law": "stick memory (patch 6+7)",
-    "mu": 0.35
+    "mu": 0.3,
+    "mu035": {
+     "set": "physio_fric5r",
+     "case_dir": "p094",
+     "eval_point": "ROM",
+     "posterior_mm": 0.3078833047936242,
+     "u_h_mm": 0.30788373957935455
+    }
    },
    "flexion": {
-    "set": "physio_fric5r",
+    "set": "pilot_mu03r",
     "case_dir": "p094",
     "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a; drive moment = rigid-body reaction)",
     "window_solver": "quasi-Newton (BFGS, max_ups 10)",
@@ -2827,23 +2836,30 @@
     "usable": true,
     "eval_point": "1.5Nm",
     "monotonic": true,
-    "u_h_at_rom": 0.49957379726567275,
-    "post_at_rom": -0.4995734085978233,
-    "u_h_at_1p5Nm": 0.14291422789724004,
-    "post_at_1p5Nm": -0.1429129364704503,
-    "rot_max_deg": 6.7296383950966625,
+    "u_h_at_rom": 0.37836643123993824,
+    "post_at_rom": -0.3783660197377866,
+    "u_h_at_1p5Nm": 0.15639984517914,
+    "post_at_1p5Nm": -0.1563988162676275,
+    "rot_max_deg": 6.735312641061956,
     "bad": [],
     "grey": [],
     "fallback": null,
     "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
     "window_law": "stick memory (patch 6+7)",
-    "mu": 0.35
+    "mu": 0.3,
+    "mu035": {
+     "set": "physio_fric5r",
+     "case_dir": "p094",
+     "eval_point": "1.5Nm",
+     "posterior_mm": -0.1429129364704503,
+     "u_h_mm": 0.14291422789724004
+    }
    }
   },
   "missing": [],
   "grey": [],
   "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
-  "mu_basis": 0.35
+  "mu_basis": 0.3
  },
  "p095": {
   "verdict": "pass",
@@ -2920,6 +2936,9 @@
   "mu03_not_computable": [
    "extension: mu 0.3 window p095 did not reach an evaluation point; judged on mu 0.35 (provisional)"
   ],
+  "mu03_shift_reaches_line": [
+   "extension@ROM mu 0.35 post 0.327 u_h 0.327 + largest observed 0.35->0.3 shift (post 0.11766007027661884, u_h 0.3622112449565405) reaches a line; the mu 0.3 window did not compute"
+  ],
   "replicates": {
    "deck_sha256": "4d02bd61097bef12",
    "designs": [
@@ -2942,28 +2961,35 @@
   "reasons": [],
   "windows": {
    "extension": {
-    "set": "physio_relGr",
+    "set": "pilot_mu03Gr",
     "case_dir": "p097",
     "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a; drive moment = rigid-body reaction)",
     "window_solver": "quasi-Newton (BFGS, max_ups 10)",
     "grey_sub": null,
     "usable": true,
     "eval_point": "ROM",
-    "monotonic": false,
-    "u_h_at_rom": 0.20839684883651258,
-    "post_at_rom": 0.20839551627359665,
-    "u_h_at_1p5Nm": 0.5240962729144276,
-    "post_at_1p5Nm": 0.5240962646287972,
-    "rot_max_deg": 10.539264422580779,
+    "monotonic": true,
+    "u_h_at_rom": 0.20724053382098098,
+    "post_at_rom": 0.20723973953679795,
+    "u_h_at_1p5Nm": 0.5244779450468263,
+    "post_at_1p5Nm": 0.5244779450355097,
+    "rot_max_deg": 10.532999116962207,
     "bad": [],
     "grey": [],
     "fallback": null,
     "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
     "window_law": "stick memory (patch 6+7)",
-    "mu": 0.35
+    "mu": 0.3,
+    "mu035": {
+     "set": "physio_relGr",
+     "case_dir": "p097",
+     "eval_point": "ROM",
+     "posterior_mm": 0.20839551627359665,
+     "u_h_mm": 0.20839684883651258
+    }
    },
    "flexion": {
-    "set": "physio_relGr",
+    "set": "pilot_mu03Gr",
     "case_dir": "p097",
     "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a; drive moment = rigid-body reaction)",
     "window_solver": "quasi-Newton (BFGS, max_ups 10)",
@@ -2971,23 +2997,30 @@
     "usable": true,
     "eval_point": "1.5Nm",
     "monotonic": true,
-    "u_h_at_rom": 1.2355837434488532,
-    "post_at_rom": -1.2355834832489576,
-    "u_h_at_1p5Nm": 0.18537234433254818,
-    "post_at_1p5Nm": -0.18537233095425112,
-    "rot_max_deg": 5.904625703326115,
+    "u_h_at_rom": 1.227368830231567,
+    "post_at_rom": -1.2273685184294154,
+    "u_h_at_1p5Nm": 0.21310188377860853,
+    "post_at_1p5Nm": -0.2131018624540014,
+    "rot_max_deg": 5.910890940718087,
     "bad": [],
     "grey": [],
     "fallback": null,
     "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
     "window_law": "stick memory (patch 6+7)",
-    "mu": 0.35
+    "mu": 0.3,
+    "mu035": {
+     "set": "physio_relGr",
+     "case_dir": "p097",
+     "eval_point": "1.5Nm",
+     "posterior_mm": -0.18537233095425112,
+     "u_h_mm": 0.18537234433254818
+    }
    }
   },
   "missing": [],
   "grey": [],
   "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
-  "mu_basis": 0.35
+  "mu_basis": 0.3
  },
  "p100": {
   "verdict": "grey",
@@ -3059,6 +3092,10 @@
   "grey_note": "\u7070\u5340\uff1a\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design (PI 2026-11-10; posterior 0.45-0.55 mm)",
   "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
   "mu_basis": 0.3,
+  "boundary": [
+   "extension@ROM post 0.461 within 0.031 mm of the 0.45 line (\u908a\u754c)"
+  ],
+  "boundary_note": "\u908a\u754c\uff1a\u8ddd 0.45 / 0.55 \u6beb\u7c73\u7dda 0.031 \u6beb\u7c73\u4ee5\u5167\uff08\u8b80\u503c\u7684\u64f4\u5c55\u4e0d\u78ba\u5b9a\u5ea6 U\uff1bPI 2026-11-20 decision 9\uff0c\u5e36\u5bec\u4f9d\u5f85\u6c7a\u7b2c 19 \u9805\u65bc 2026-12-07 \u5957\u7528\uff09",
   "replicates": {
    "deck_sha256": "9343badac8255ab1",
    "designs": [
@@ -3214,7 +3251,11 @@
   ],
   "grey_note": "\u7070\u5340\uff1a\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design (PI 2026-11-10; posterior 0.45-0.55 mm)",
   "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
-  "mu_basis": 0.3
+  "mu_basis": 0.3,
+  "boundary": [
+   "extension@ROM post 0.467 within 0.031 mm of the 0.45 line (\u908a\u754c)"
+  ],
+  "boundary_note": "\u908a\u754c\uff1a\u8ddd 0.45 / 0.55 \u6beb\u7c73\u7dda 0.031 \u6beb\u7c73\u4ee5\u5167\uff08\u8b80\u503c\u7684\u64f4\u5c55\u4e0d\u78ba\u5b9a\u5ea6 U\uff1bPI 2026-11-20 decision 9\uff0c\u5e36\u5bec\u4f9d\u5f85\u6c7a\u7b2c 19 \u9805\u65bc 2026-12-07 \u5957\u7528\uff09"
  },
  "p104": {
   "verdict": "pass",
@@ -3290,6 +3331,9 @@
   ],
   "mu03_not_computable": [
    "extension: mu 0.3 window p104 did not reach an evaluation point; judged on mu 0.35 (provisional)"
+  ],
+  "mu03_shift_reaches_line": [
+   "extension@ROM mu 0.35 post 0.416 u_h 0.416 + largest observed 0.35->0.3 shift (post 0.11766007027661884, u_h 0.3622112449565405) reaches a line; the mu 0.3 window did not compute"
   ]
  },
  "p105": {
@@ -3358,9 +3402,9 @@
   "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
   "mu_basis": 0.3,
   "boundary": [
-   "extension@ROM post 0.446 within 0.005 mm of the 0.45 line (\u908a\u754c)"
+   "extension@ROM post 0.446 within 0.031 mm of the 0.45 line (\u908a\u754c)"
   ],
-  "boundary_note": "\u908a\u754c\uff1a\u8ddd 0.45 / 0.55 \u6beb\u7c73\u7dda 0.005 \u6beb\u7c73\u4ee5\u5167 (PI 2026-11-20 decision 9)"
+  "boundary_note": "\u908a\u754c\uff1a\u8ddd 0.45 / 0.55 \u6beb\u7c73\u7dda 0.031 \u6beb\u7c73\u4ee5\u5167\uff08\u8b80\u503c\u7684\u64f4\u5c55\u4e0d\u78ba\u5b9a\u5ea6 U\uff1bPI 2026-11-20 decision 9\uff0c\u5e36\u5bec\u4f9d\u5f85\u6c7a\u7b2c 19 \u9805\u65bc 2026-12-07 \u5957\u7528\uff09"
  },
  "p109": {
   "verdict": "pass",
@@ -3713,7 +3757,11 @@
   ],
   "grey_note": "\u7070\u5340\uff1a\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design (PI 2026-11-10; posterior 0.45-0.55 mm)",
   "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
-  "mu_basis": 0.3
+  "mu_basis": 0.3,
+  "boundary": [
+   "extension@ROM post 0.458 within 0.031 mm of the 0.45 line (\u908a\u754c)"
+  ],
+  "boundary_note": "\u908a\u754c\uff1a\u8ddd 0.45 / 0.55 \u6beb\u7c73\u7dda 0.031 \u6beb\u7c73\u4ee5\u5167\uff08\u8b80\u503c\u7684\u64f4\u5c55\u4e0d\u78ba\u5b9a\u5ea6 U\uff1bPI 2026-11-20 decision 9\uff0c\u5e36\u5bec\u4f9d\u5f85\u6c7a\u7b2c 19 \u9805\u65bc 2026-12-07 \u5957\u7528\uff09"
  },
  "p113": {
   "verdict": "grey",
@@ -3945,7 +3993,7 @@
     "mu": 0.35
    },
    "flexion": {
-    "set": "physio_relGr",
+    "set": "pilot_mu03Gr",
     "case_dir": "p116",
     "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a; drive moment = rigid-body reaction)",
     "window_solver": "quasi-Newton (BFGS, max_ups 10)",
@@ -3953,23 +4001,36 @@
     "usable": true,
     "eval_point": "1.5Nm",
     "monotonic": true,
-    "u_h_at_rom": 1.299563542414237,
-    "post_at_rom": -1.299563360523364,
-    "u_h_at_1p5Nm": 0.14871690591465636,
-    "post_at_1p5Nm": -0.14871689243331246,
-    "rot_max_deg": 6.218277958580628,
+    "u_h_at_rom": 1.3272512605691356,
+    "post_at_rom": -1.327251187853433,
+    "u_h_at_1p5Nm": 0.17006190904702997,
+    "post_at_1p5Nm": -0.17006190878461125,
+    "rot_max_deg": 6.219172335954614,
     "bad": [],
     "grey": [],
     "fallback": null,
     "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
     "window_law": "stick memory (patch 6+7)",
-    "mu": 0.35
+    "mu": 0.3,
+    "mu035": {
+     "set": "physio_relGr",
+     "case_dir": "p116",
+     "eval_point": "1.5Nm",
+     "posterior_mm": -0.14871689243331246,
+     "u_h_mm": 0.14871690591465636
+    }
    }
   },
   "missing": [],
   "grey": [],
   "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
-  "mu_basis": 0.35
+  "mu_basis": [
+   0.3,
+   0.35
+  ],
+  "mu03_not_computable": [
+   "extension: mu 0.3 window p116 did not reach an evaluation point; judged on mu 0.35 (provisional)"
+  ]
  },
  "p117": {
   "verdict": "grey",
@@ -4041,6 +4102,10 @@
   "grey_note": "\u7070\u5340\uff1a\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design (PI 2026-11-10; posterior 0.45-0.55 mm)",
   "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
   "mu_basis": 0.3,
+  "boundary": [
+   "extension@ROM post 0.531 within 0.031 mm of the 0.55 line (\u908a\u754c)"
+  ],
+  "boundary_note": "\u908a\u754c\uff1a\u8ddd 0.45 / 0.55 \u6beb\u7c73\u7dda 0.031 \u6beb\u7c73\u4ee5\u5167\uff08\u8b80\u503c\u7684\u64f4\u5c55\u4e0d\u78ba\u5b9a\u5ea6 U\uff1bPI 2026-11-20 decision 9\uff0c\u5e36\u5bec\u4f9d\u5f85\u6c7a\u7b2c 19 \u9805\u65bc 2026-12-07 \u5957\u7528\uff09",
   "replicates": {
    "deck_sha256": "140e86114a6694a9",
    "designs": [
@@ -4153,7 +4218,7 @@
     "mu": 0.35
    },
    "flexion": {
-    "set": "physio_relGr",
+    "set": "pilot_mu03Gr",
     "case_dir": "p121",
     "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a; drive moment = rigid-body reaction)",
     "window_solver": "quasi-Newton (BFGS, max_ups 10)",
@@ -4161,23 +4226,36 @@
     "usable": true,
     "eval_point": "1.5Nm",
     "monotonic": true,
-    "u_h_at_rom": 1.3691399550021472,
-    "post_at_rom": -1.369139617735266,
-    "u_h_at_1p5Nm": 0.23007087776143875,
-    "post_at_1p5Nm": -0.2300704202201908,
-    "rot_max_deg": 5.693325407472858,
+    "u_h_at_rom": 1.3208912501159311,
+    "post_at_rom": -1.320891079681649,
+    "u_h_at_1p5Nm": 0.28521980344257936,
+    "post_at_1p5Nm": -0.2852192712803056,
+    "rot_max_deg": 5.5366020280559525,
     "bad": [],
     "grey": [],
     "fallback": null,
     "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
     "window_law": "stick memory (patch 6+7)",
-    "mu": 0.35
+    "mu": 0.3,
+    "mu035": {
+     "set": "physio_relGr",
+     "case_dir": "p121",
+     "eval_point": "1.5Nm",
+     "posterior_mm": -0.2300704202201908,
+     "u_h_mm": 0.23007087776143875
+    }
    }
   },
   "missing": [],
   "grey": [],
   "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
-  "mu_basis": 0.35
+  "mu_basis": [
+   0.3,
+   0.35
+  ],
+  "mu03_not_computable": [
+   "extension: mu 0.3 window p121 did not reach an evaluation point; judged on mu 0.35 (provisional)"
+  ]
  },
  "p122": {
   "verdict": "grey",
@@ -4248,14 +4326,18 @@
   ],
   "grey_note": "\u7070\u5340\uff1a\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design (PI 2026-11-10; posterior 0.45-0.55 mm)",
   "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
-  "mu_basis": 0.3
+  "mu_basis": 0.3,
+  "boundary": [
+   "extension@ROM post 0.456 within 0.031 mm of the 0.45 line (\u908a\u754c)"
+  ],
+  "boundary_note": "\u908a\u754c\uff1a\u8ddd 0.45 / 0.55 \u6beb\u7c73\u7dda 0.031 \u6beb\u7c73\u4ee5\u5167\uff08\u8b80\u503c\u7684\u64f4\u5c55\u4e0d\u78ba\u5b9a\u5ea6 U\uff1bPI 2026-11-20 decision 9\uff0c\u5e36\u5bec\u4f9d\u5f85\u6c7a\u7b2c 19 \u9805\u65bc 2026-12-07 \u5957\u7528\uff09"
  },
  "p124": {
   "verdict": "pass",
   "reasons": [],
   "windows": {
    "extension": {
-    "set": "physio_fric5r",
+    "set": "pilot_mu03r",
     "case_dir": "p124",
     "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a; drive moment = rigid-body reaction)",
     "window_solver": "quasi-Newton (BFGS, max_ups 10)",
@@ -4263,20 +4345,27 @@
     "usable": true,
     "eval_point": "ROM",
     "monotonic": true,
-    "u_h_at_rom": 0.3018574705598492,
-    "post_at_rom": 0.30185681554702887,
-    "u_h_at_1p5Nm": 0.5366203907270031,
-    "post_at_1p5Nm": 0.5366202083299321,
-    "rot_max_deg": 9.790464861434883,
+    "u_h_at_rom": 0.30284321940161407,
+    "post_at_rom": 0.30284288220974415,
+    "u_h_at_1p5Nm": 0.5460652491429561,
+    "post_at_1p5Nm": 0.5460651405471842,
+    "rot_max_deg": 9.782119159908243,
     "bad": [],
     "grey": [],
     "fallback": null,
     "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
     "window_law": "stick memory (patch 6+7)",
-    "mu": 0.35
+    "mu": 0.3,
+    "mu035": {
+     "set": "physio_fric5r",
+     "case_dir": "p124",
+     "eval_point": "ROM",
+     "posterior_mm": 0.30185681554702887,
+     "u_h_mm": 0.3018574705598492
+    }
    },
    "flexion": {
-    "set": "physio_fric5r",
+    "set": "pilot_mu03r",
     "case_dir": "p124",
     "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a; drive moment = rigid-body reaction)",
     "window_solver": "quasi-Newton (BFGS, max_ups 10)",
@@ -4284,23 +4373,30 @@
     "usable": true,
     "eval_point": "1.5Nm",
     "monotonic": true,
-    "u_h_at_rom": 0.5337582658085867,
-    "post_at_rom": -0.5337580409566505,
-    "u_h_at_1p5Nm": 0.15998012152490176,
-    "post_at_1p5Nm": -0.1599782590176496,
-    "rot_max_deg": 6.653423872958989,
+    "u_h_at_rom": 0.3798880422905654,
+    "post_at_rom": -0.3798853848950492,
+    "u_h_at_1p5Nm": 0.1718731157082219,
+    "post_at_1p5Nm": -0.17187104457832653,
+    "rot_max_deg": 6.661769593981029,
     "bad": [],
     "grey": [],
     "fallback": null,
     "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
     "window_law": "stick memory (patch 6+7)",
-    "mu": 0.35
+    "mu": 0.3,
+    "mu035": {
+     "set": "physio_fric5r",
+     "case_dir": "p124",
+     "eval_point": "1.5Nm",
+     "posterior_mm": -0.1599782590176496,
+     "u_h_mm": 0.15998012152490176
+    }
    }
   },
   "missing": [],
   "grey": [],
   "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
-  "mu_basis": 0.35
+  "mu_basis": 0.3
  },
  "p125": {
   "verdict": "pass",
@@ -4478,7 +4574,7 @@
     "mu": 0.35
    },
    "flexion": {
-    "set": "physio_relGr",
+    "set": "pilot_mu03Gr",
     "case_dir": "p127",
     "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a; drive moment = rigid-body reaction)",
     "window_solver": "quasi-Newton (BFGS, max_ups 10)",
@@ -4486,23 +4582,36 @@
     "usable": true,
     "eval_point": "1.5Nm",
     "monotonic": false,
-    "u_h_at_rom": 1.3270587327253645,
-    "post_at_rom": -1.3270585113581925,
-    "u_h_at_1p5Nm": 0.16204925188086228,
-    "post_at_1p5Nm": -0.16204924666392612,
-    "rot_max_deg": 6.06122027476346,
+    "u_h_at_rom": 1.3625231955330257,
+    "post_at_rom": -1.3625230692256418,
+    "u_h_at_1p5Nm": 0.1827389395376271,
+    "post_at_1p5Nm": -0.1827389395320043,
+    "rot_max_deg": 6.065505492616545,
     "bad": [],
     "grey": [],
     "fallback": null,
     "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
     "window_law": "stick memory (patch 6+7)",
-    "mu": 0.35
+    "mu": 0.3,
+    "mu035": {
+     "set": "physio_relGr",
+     "case_dir": "p127",
+     "eval_point": "1.5Nm",
+     "posterior_mm": -0.16204924666392612,
+     "u_h_mm": 0.16204925188086228
+    }
    }
   },
   "missing": [],
   "grey": [],
   "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
-  "mu_basis": 0.35,
+  "mu_basis": [
+   0.3,
+   0.35
+  ],
+  "mu03_not_computable": [
+   "extension: mu 0.3 window p127 did not reach an evaluation point; judged on mu 0.35 (provisional)"
+  ],
   "replicates": {
    "deck_sha256": "500c814ead46dec2",
    "designs": [
@@ -4678,7 +4787,7 @@
   "reasons": [],
   "windows": {
    "extension": {
-    "set": "physio_relGr",
+    "set": "pilot_mu03Gr",
     "case_dir": "p130",
     "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a; drive moment = rigid-body reaction)",
     "window_solver": "quasi-Newton (BFGS, max_ups 10)",
@@ -4686,20 +4795,27 @@
     "usable": true,
     "eval_point": "ROM",
     "monotonic": false,
-    "u_h_at_rom": 0.31385790775487693,
-    "post_at_rom": 0.3138573805668146,
-    "u_h_at_1p5Nm": 0.5764163565425044,
-    "post_at_1p5Nm": 0.5764160768662715,
-    "rot_max_deg": 9.824055636642713,
+    "u_h_at_rom": 0.31983540821089107,
+    "post_at_rom": 0.3198348615526285,
+    "u_h_at_1p5Nm": 0.5895883330916395,
+    "post_at_1p5Nm": 0.5895881927055197,
+    "rot_max_deg": 9.825216369424231,
     "bad": [],
     "grey": [],
     "fallback": null,
     "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
     "window_law": "stick memory (patch 6+7)",
-    "mu": 0.35
+    "mu": 0.3,
+    "mu035": {
+     "set": "physio_relGr",
+     "case_dir": "p130",
+     "eval_point": "ROM",
+     "posterior_mm": 0.3138573805668146,
+     "u_h_mm": 0.31385790775487693
+    }
    },
    "flexion": {
-    "set": "physio_relGr",
+    "set": "pilot_mu03Gr",
     "case_dir": "p130",
     "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a; drive moment = rigid-body reaction)",
     "window_solver": "quasi-Newton (BFGS, max_ups 10)",
@@ -4707,23 +4823,30 @@
     "usable": true,
     "eval_point": "1.5Nm",
     "monotonic": true,
-    "u_h_at_rom": 1.1904672954144526,
-    "post_at_rom": -1.1904670170374019,
-    "u_h_at_1p5Nm": 0.19491623812285155,
-    "post_at_1p5Nm": -0.19491560404676153,
-    "rot_max_deg": 6.61983575967387,
+    "u_h_at_rom": 1.1663458604295256,
+    "post_at_rom": -1.1663457635031056,
+    "u_h_at_1p5Nm": 0.22586641071266197,
+    "post_at_1p5Nm": -0.22586519111958078,
+    "rot_max_deg": 6.618674913734449,
     "bad": [],
     "grey": [],
     "fallback": null,
     "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
     "window_law": "stick memory (patch 6+7)",
-    "mu": 0.35
+    "mu": 0.3,
+    "mu035": {
+     "set": "physio_relGr",
+     "case_dir": "p130",
+     "eval_point": "1.5Nm",
+     "posterior_mm": -0.19491560404676153,
+     "u_h_mm": 0.19491623812285155
+    }
    }
   },
   "missing": [],
   "grey": [],
   "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
-  "mu_basis": 0.35
+  "mu_basis": 0.3
  },
  "p131": {
   "verdict": "pass",
@@ -5065,9 +5188,9 @@
   "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
   "mu_basis": 0.3,
   "boundary": [
-   "extension@ROM post 0.446 within 0.005 mm of the 0.45 line (\u908a\u754c)"
+   "extension@ROM post 0.446 within 0.031 mm of the 0.45 line (\u908a\u754c)"
   ],
-  "boundary_note": "\u908a\u754c\uff1a\u8ddd 0.45 / 0.55 \u6beb\u7c73\u7dda 0.005 \u6beb\u7c73\u4ee5\u5167 (PI 2026-11-20 decision 9)",
+  "boundary_note": "\u908a\u754c\uff1a\u8ddd 0.45 / 0.55 \u6beb\u7c73\u7dda 0.031 \u6beb\u7c73\u4ee5\u5167\uff08\u8b80\u503c\u7684\u64f4\u5c55\u4e0d\u78ba\u5b9a\u5ea6 U\uff1bPI 2026-11-20 decision 9\uff0c\u5e36\u5bec\u4f9d\u5f85\u6c7a\u7b2c 19 \u9805\u65bc 2026-12-07 \u5957\u7528\uff09",
   "replicates": {
    "deck_sha256": "557bf57bb136f57e",
    "designs": [
@@ -5090,7 +5213,7 @@
   "reasons": [],
   "windows": {
    "extension": {
-    "set": "physio_relGr",
+    "set": "pilot_mu03Gr",
     "case_dir": "p140",
     "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a; drive moment = rigid-body reaction)",
     "window_solver": "quasi-Newton (BFGS, max_ups 10)",
@@ -5098,20 +5221,27 @@
     "usable": true,
     "eval_point": "ROM",
     "monotonic": true,
-    "u_h_at_rom": 0.3009011207658331,
-    "post_at_rom": 0.30090103326942735,
-    "u_h_at_1p5Nm": 0.6067506168807589,
-    "post_at_1p5Nm": 0.6067505945451594,
-    "rot_max_deg": 9.995530942629829,
+    "u_h_at_rom": 0.30779551506898,
+    "post_at_rom": 0.30779546417046233,
+    "u_h_at_1p5Nm": 0.6147726689488804,
+    "post_at_1p5Nm": 0.6147724196726903,
+    "rot_max_deg": 9.996412127931666,
     "bad": [],
     "grey": [],
     "fallback": null,
     "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
     "window_law": "stick memory (patch 6+7)",
-    "mu": 0.35
+    "mu": 0.3,
+    "mu035": {
+     "set": "physio_relGr",
+     "case_dir": "p140",
+     "eval_point": "ROM",
+     "posterior_mm": 0.30090103326942735,
+     "u_h_mm": 0.3009011207658331
+    }
    },
    "flexion": {
-    "set": "physio_relGr",
+    "set": "pilot_mu03Gr",
     "case_dir": "p140",
     "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a; drive moment = rigid-body reaction)",
     "window_solver": "quasi-Newton (BFGS, max_ups 10)",
@@ -5119,23 +5249,30 @@
     "usable": true,
     "eval_point": "1.5Nm",
     "monotonic": true,
-    "u_h_at_rom": 1.345165089465413,
-    "post_at_rom": -1.34516470444861,
-    "u_h_at_1p5Nm": 0.2942505725437356,
-    "post_at_1p5Nm": -0.29425019700372085,
-    "rot_max_deg": 6.44835827554545,
+    "u_h_at_rom": 1.3353374823119843,
+    "post_at_rom": -1.335336810874724,
+    "u_h_at_1p5Nm": 0.38569607470016354,
+    "post_at_1p5Nm": -0.38569583252666695,
+    "rot_max_deg": 6.447477018099999,
     "bad": [],
     "grey": [],
     "fallback": null,
     "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
     "window_law": "stick memory (patch 6+7)",
-    "mu": 0.35
+    "mu": 0.3,
+    "mu035": {
+     "set": "physio_relGr",
+     "case_dir": "p140",
+     "eval_point": "1.5Nm",
+     "posterior_mm": -0.29425019700372085,
+     "u_h_mm": 0.2942505725437356
+    }
    }
   },
   "missing": [],
   "grey": [],
   "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
-  "mu_basis": 0.35
+  "mu_basis": 0.3
  },
  "p142": {
   "verdict": "grey",
@@ -5207,6 +5344,10 @@
   "grey_note": "\u7070\u5340\uff1a\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design (PI 2026-11-10; posterior 0.45-0.55 mm)",
   "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
   "mu_basis": 0.3,
+  "boundary": [
+   "extension@ROM post 0.461 within 0.031 mm of the 0.45 line (\u908a\u754c)"
+  ],
+  "boundary_note": "\u908a\u754c\uff1a\u8ddd 0.45 / 0.55 \u6beb\u7c73\u7dda 0.031 \u6beb\u7c73\u4ee5\u5167\uff08\u8b80\u503c\u7684\u64f4\u5c55\u4e0d\u78ba\u5b9a\u5ea6 U\uff1bPI 2026-11-20 decision 9\uff0c\u5e36\u5bec\u4f9d\u5f85\u6c7a\u7b2c 19 \u9805\u65bc 2026-12-07 \u5957\u7528\uff09",
   "replicates": {
    "deck_sha256": "9343badac8255ab1",
    "designs": [
@@ -5297,6 +5438,10 @@
   "grey_note": "\u7070\u5340\uff1a\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design (PI 2026-11-10; posterior 0.45-0.55 mm)",
   "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
   "mu_basis": 0.3,
+  "boundary": [
+   "extension@ROM post 0.529 within 0.031 mm of the 0.55 line (\u908a\u754c)"
+  ],
+  "boundary_note": "\u908a\u754c\uff1a\u8ddd 0.45 / 0.55 \u6beb\u7c73\u7dda 0.031 \u6beb\u7c73\u4ee5\u5167\uff08\u8b80\u503c\u7684\u64f4\u5c55\u4e0d\u78ba\u5b9a\u5ea6 U\uff1bPI 2026-11-20 decision 9\uff0c\u5e36\u5bec\u4f9d\u5f85\u6c7a\u7b2c 19 \u9805\u65bc 2026-12-07 \u5957\u7528\uff09",
   "replicates": {
    "deck_sha256": "140e86114a6694a9",
    "designs": [
@@ -5408,7 +5553,7 @@
   "reasons": [],
   "windows": {
    "extension": {
-    "set": "physio_fric5r",
+    "set": "pilot_mu03r",
     "case_dir": "p146",
     "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a; drive moment = rigid-body reaction)",
     "window_solver": "quasi-Newton (BFGS, max_ups 10)",
@@ -5416,17 +5561,24 @@
     "usable": true,
     "eval_point": "ROM",
     "monotonic": true,
-    "u_h_at_rom": 0.3170335073143453,
-    "post_at_rom": 0.3170328746535755,
-    "u_h_at_1p5Nm": 0.5717105132669922,
-    "post_at_1p5Nm": 0.5717102945292569,
-    "rot_max_deg": 9.909321760692658,
+    "u_h_at_rom": 0.32225192494305055,
+    "post_at_rom": 0.32225102348444523,
+    "u_h_at_1p5Nm": 0.5857786161639887,
+    "post_at_1p5Nm": 0.5857785072638712,
+    "rot_max_deg": 9.919088516596366,
     "bad": [],
     "grey": [],
     "fallback": null,
     "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
     "window_law": "stick memory (patch 6+7)",
-    "mu": 0.35
+    "mu": 0.3,
+    "mu035": {
+     "set": "physio_fric5r",
+     "case_dir": "p146",
+     "eval_point": "ROM",
+     "posterior_mm": 0.3170328746535755,
+     "u_h_mm": 0.3170335073143453
+    }
    },
    "flexion": {
     "set": "physio_fric5r",
@@ -5453,7 +5605,13 @@
   "missing": [],
   "grey": [],
   "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
-  "mu_basis": 0.35
+  "mu_basis": [
+   0.3,
+   0.35
+  ],
+  "mu03_not_computable": [
+   "flexion: mu 0.3 window p146 did not reach an evaluation point; judged on mu 0.35 (provisional)"
+  ]
  },
  "p148": {
   "verdict": "pass",
@@ -5519,14 +5677,18 @@
   "missing": [],
   "grey": [],
   "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
-  "mu_basis": 0.3
+  "mu_basis": 0.3,
+  "boundary": [
+   "extension@ROM post 0.440 within 0.031 mm of the 0.45 line (\u908a\u754c)"
+  ],
+  "boundary_note": "\u908a\u754c\uff1a\u8ddd 0.45 / 0.55 \u6beb\u7c73\u7dda 0.031 \u6beb\u7c73\u4ee5\u5167\uff08\u8b80\u503c\u7684\u64f4\u5c55\u4e0d\u78ba\u5b9a\u5ea6 U\uff1bPI 2026-11-20 decision 9\uff0c\u5e36\u5bec\u4f9d\u5f85\u6c7a\u7b2c 19 \u9805\u65bc 2026-12-07 \u5957\u7528\uff09"
  },
  "p149": {
   "verdict": "pass",
   "reasons": [],
   "windows": {
    "extension": {
-    "set": "physio_relGr",
+    "set": "pilot_mu03Gr",
     "case_dir": "p149",
     "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a; drive moment = rigid-body reaction)",
     "window_solver": "quasi-Newton (BFGS, max_ups 10)",
@@ -5534,51 +5696,65 @@
     "usable": true,
     "eval_point": "ROM",
     "monotonic": true,
-    "u_h_at_rom": 0.30765056136054864,
-    "post_at_rom": 0.3076493574074808,
-    "u_h_at_1p5Nm": 0.5683380735316772,
-    "post_at_1p5Nm": 0.5683367829810494,
-    "rot_max_deg": 9.677920044355734,
+    "u_h_at_rom": 0.31426697135617754,
+    "post_at_rom": 0.31426593911344813,
+    "u_h_at_1p5Nm": 0.5764293354279667,
+    "post_at_1p5Nm": 0.576428585079243,
+    "rot_max_deg": 9.677965694860026,
     "bad": [],
     "grey": [],
     "fallback": null,
     "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
     "window_law": "stick memory (patch 6+7)",
-    "mu": 0.35
+    "mu": 0.3,
+    "mu035": {
+     "set": "physio_relGr",
+     "case_dir": "p149",
+     "eval_point": "ROM",
+     "posterior_mm": 0.3076493574074808,
+     "u_h_mm": 0.30765056136054864
+    }
    },
    "flexion": {
-    "set": "physio_relG",
-    "case_dir": "p149_gpu4",
-    "window_drive": "absolute rigid joint (Lagrange multipliers; snaps C3 to its t=0 orientation at activation: insertion tilt measured over the 70 checkpoints - production 0.08-1.53 deg, median 0.21; process G 0.46-1.31 deg, median 0.87)",
+    "set": "pilot_mu03Gr",
+    "case_dir": "p149",
+    "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a; drive moment = rigid-body reaction)",
     "window_solver": "quasi-Newton (BFGS, max_ups 10)",
     "grey_sub": null,
     "usable": true,
     "eval_point": "1.5Nm",
-    "monotonic": true,
-    "u_h_at_rom": 0.36083571062306224,
-    "post_at_rom": -0.3608334807736852,
-    "u_h_at_1p5Nm": 0.16506724042172416,
-    "post_at_1p5Nm": -0.16506707726891556,
-    "rot_max_deg": 5.489161338971507,
+    "monotonic": false,
+    "u_h_at_rom": 0.2563361507575056,
+    "post_at_rom": -0.2563283442409821,
+    "u_h_at_1p5Nm": 0.1841478359779142,
+    "post_at_1p5Nm": -0.18414600330273623,
+    "rot_max_deg": 5.7123072555740695,
     "bad": [],
     "grey": [],
     "fallback": null,
     "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
     "window_law": "stick memory (patch 6+7)",
-    "mu": 0.35
+    "mu": 0.3,
+    "mu035": {
+     "set": "physio_relG",
+     "case_dir": "p149_gpu4",
+     "eval_point": "1.5Nm",
+     "posterior_mm": -0.16506707726891556,
+     "u_h_mm": 0.16506724042172416
+    }
    }
   },
   "missing": [],
   "grey": [],
   "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
-  "mu_basis": 0.35
+  "mu_basis": 0.3
  },
  "_meta": {
   "mu_official": 0.3,
-  "mu_rule": "PI 2026-11-20 decision 9: mu 0.3 official; pilot_mu03r / pilot_mu03Gr windows supersede mu 0.35 per (design, window); mu 0.35 read-out kept in windows[*].mu035; boundary = within 0.005 mm of 0.45 / 0.55; mu03_not_run = mu 0.35 design that the largest observed shift could move across a line",
+  "mu_rule": "PI 2026-11-20 decision 9: mu 0.3 official; pilot_mu03r / pilot_mu03Gr windows supersede mu 0.35 per (design, window); mu 0.35 read-out kept in windows[*].mu035; boundary = within 0.031 mm (expanded uncertainty U; item 19, 2026-12-07) of 0.45 / 0.55; mu03_not_run = mu 0.35 design that the largest observed shift could move across a line",
   "mu_shift_max_mm": 0.11766007027661884,
   "mu_shift_uh_max_mm": 0.3622112449565405,
-  "mu_shift_n": 48,
+  "mu_shift_n": 58,
   "mu035_verdicts_file": "results/method/fric/verdicts_mu035_2026-11-20.json",
   "fallback_margin_mm": {
    "physio_fric3": 0.0431,
@@ -5595,6 +5771,6 @@
   "set_precedence": "per window the highest-ranked set in SETS wins: physio_fric5 (stick-memory law, PI 2026-11-09) supersedes physio_fric3 (production law, NUM-13 artefact); physio_relG (process G, PI 2026-11-10 option a) holds the 27 insertion-stopped designs; physio_relG_pl is a fallback source only (production law on the G checkpoint, + margin, flagged); the insertion-stopped scans: physio_fric3 then physio_relG",
   "rule": "PI 2026-11-10: posterior 0.45-0.55 mm at the evaluation point = grey (analysis only, never a final design), > 0.55 or any-direction > 1 mm = fail; every row/design carries insertion_process and window_law (PI 2026-11-10 option a); PI 2026-11-03 04:30, confirmed 2026-11-05: evaluation point = 1.5 N m state when transmitted, else intact ROM; limits 1 mm any / 0.5 mm posterior; PI 2026-11-07 decision 1: this friction result is a CHECK of the mu_req (tied) slip-out verdict, not a gate (collect_split records friction_check); the 2026-11-03 gate-4 role is withdrawn",
   "provisional": "verdicts provisional: physio_fric3 windows carry the FEBio stick-point artefact (NUM-13); PI 2026-11-09 decision 1 recomputes them as physio_fric5 (stick-memory law, same checkpoints) which supersedes fric3 per window here; NUM-17 (0.5 mm grey zone) and the density reference (DECISIONS 2026-11-05 item 8) still open",
-  "generated": "2026-11-22 01:09"
+  "generated": "2026-12-08 04:55"
  }
 }

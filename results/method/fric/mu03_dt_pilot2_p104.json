@@ -1,0 +1,63 @@
+{
+ "pre_registration": "results/method/fric/MU03_DT_PILOT2_PREREGISTRATION.md (commit d5c6da2)",
+ "verdict": "computable",
+ "verdict_rule": "reached the intact range of motion (extension 0.1286 rad) on valid states; monotonic_from_first_production_increment true",
+ "run": {
+  "case_dir": "human_study/al_v2/pilot_mu03Grdt/p104 (platform)",
+  "window": "extension",
+  "febio_normal_termination": true,
+  "t_end": 4.0,
+  "wall_s": 2377.4,
+  "cores": 2,
+  "gpu": 6,
+  "negative_jacobian_lines": 0,
+  "steps": 197,
+  "start": "2026-12-08 11:48",
+  "attempts": 1
+ },
+ "read": {
+  "window_dir": "pilot_mu03Grdt/p104/w_extension",
+  "window": "extension",
+  "target_reached": false,
+  "t_target": 4.0,
+  "window_check": {
+   "n_rows": 197,
+   "n_invalid": 0,
+   "n_dyn": 0,
+   "dt_min": 0.00032037999999978695,
+   "monotonic": false,
+   "rb_res_max": 0.0,
+   "rb_fres_max": 4.111647155193015,
+   "t_last": 4.0,
+   "complete": true
+  },
+  "n_valid": 197,
+  "monotonic_from_first_production_increment": true,
+  "n_states_from_first_production_increment": 134,
+  "rom_reached": true,
+  "rot_max_deg": 9.773029124190582,
+  "t_rom": 3.8696536000063464,
+  "u_h_at_rom": 0.346557604736505,
+  "post_at_rom": 0.34655744549316964
+ },
+ "reference_mm": 0.3582,
+ "reference": "physio_relG_pl/p104 extension post_at_rom (mu 0.35, production law)",
+ "shift_mm": -0.0116,
+ "U_mm": 0.031,
+ "shift_within_U": true,
+ "bound_mm": 0.118,
+ "shift_within_bound": true,
+ "note_1p5Nm": "target_reached false: the window did not reach 1.5 N.m; the evaluation point is the intact range of motion (as registered).",
+ "note_monotonic": "raw flag monotonic false = the restart transient inside the first production increment (registered in advance); from t 3.55 on: true, 134 states.",
+ "predictions": {
+  "not_computable_70pct": "wrong (it computed)",
+  "shift_positive": "wrong in sign (-0.012 mm), but |shift| < U: no measurable difference",
+  "shift_le_bound": "right"
+ },
+ "not_to_say": [
+  "The difference to 0.3582 is not the effect of mu 0.35 -> 0.3 alone: friction law, drive and time step differ too.",
+  "One window computed; this says nothing certain about the other 11.",
+  "The read-out does not change the verdict of p104; the verdict chain does not read pilot_mu03Grdt."
+ ],
+ "written": "2026-12-08"
+}
