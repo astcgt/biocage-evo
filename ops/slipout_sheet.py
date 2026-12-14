@@ -114,6 +114,8 @@ def build():
     for r in (json.load(open(fmr))['rows'] if os.path.exists(fmr) else []):
         if r['set'] == 'pilot_murampr': MR.setdefault(r['design'], {})[r['window']] = r
     ftc = os.path.join(E, 'results/method/slipout/tiedcov_summary.json'); TC = json.load(open(ftc))['designs'] if os.path.exists(ftc) else {}   # coverage run TIEDCOV (outside the verdict chain)
+    fsv = os.path.join(E, 'results/method/fric/slipvec2.json'); SV = (json.load(open(fsv)).get('fill') or {}) if os.path.exists(fsv) else {}   # SLIPVEC2 (2026-12-14): contact utilisation at mu 0.3, NOT validated
+    fkn = os.path.join(E, 'results/method/fric/muroot_kin.json'); KN = json.load(open(fkn))['windows'] if os.path.exists(fkn) else {}       # MUROOT: measured onset mode (6 designs)
     rows, ho = [], {}
     for p in sorted(R):
         r = R[p]; mu = {w: fnum(r.get('mu_req_' + w)) for w in WIN}
@@ -149,6 +151,17 @@ def build():
         row = dict(design=p, family=r.get('family'), d_mm=fnum(r.get('d_mm')), E_soft=fnum(r.get('hp_E_soft')), E_hard=fnum(r.get('hp_E_hard')), theta=fnum(r.get('hp_theta')),
                    min_friction_coefficient=best, screening=scr, friction_mu03=fr, direct_test=direct, repeated_motion=cyc,
                    computability=dict(screening=scr['available'], screening_coverage_run=bool(scr.get('coverage_run')), friction_single_motion=bool(fv and fv.get('verdict') != 'open'), direct_test=bool(direct.get('all_six_resolved')), repeated_motion=bool(cyc.get('complete'))))
+        prof = {}   # slip profile (PI 2026-12-14: a vector of slip aspects; no single score, no probability wording)
+        for w in ('flexion', 'extension'):
+            s = SV.get(f'{p}/{w}') or {}
+            prof[w] = dict(read_at=s.get('read_at'),
+                           utilisation_top=dict(value=s.get('U_top'), mode='one-face slip at the C3 face', status='not validated (SLIPVEC2 rule 3 not passed)'),
+                           utilisation_bottom=dict(value=s.get('U_bot'), mode='one-face slip at the C4 face', status='not validated (SLIPVEC2 rule 3 not passed)'),
+                           utilisation_both=dict(value=s.get('U_both'), mode='both faces (expulsion)', status='not validated (SLIPVEC2 rule 2 not passed)'),
+                           slipping_area_top=s.get('S_top'), slipping_area_bottom=s.get('S_bot'), contact_area_top=s.get('C_top'), contact_area_bottom=s.get('C_bot'),
+                           onset_mode=dict(value=(KN.get(f'{p}/{w}') or {}).get('mode'), status='measured (friction ramp test)' if f'{p}/{w}' in KN else None))
+        prof['expulsion_demand_tied'] = dict(value=scr['mu_req_max'], mode='both faces (expulsion)', status='ranking only (MURAMP 撤回; MUROOT: not the flexion/extension slip mode)')
+        row['slip_profile'] = prof
         row['observation_tags'] = tags(row); row['hypotheses'] = hypotheses(row); rows.append(row)
     return rows, ho
 
@@ -166,7 +179,7 @@ if __name__ == '__main__':
     if '--test' in sys.argv: sys.exit(0 if selftest() else 1)
     os.makedirs(OUT, exist_ok=True); rows, ho = build()
     meta = dict(generated=time.strftime('%Y-%m-%d %H:%M'), n=len(rows), limits=dict(posterior_mm=POST_LIM, any_direction_mm=ANY_LIM, read_out_uncertainty_mm=U_READ),
-                note='Compiled from existing read-outs; verdict files are not changed. mu 0.3 is the adopted coefficient (no bench value for PLCL on bone). observation_tags describe the numbers; they are not verified mechanisms. MURAMP (6 designs, audit results/method/fric/MURAMP_CONCLUSION_AUDIT.md): H1 撤回 - the tied required coefficient matched the measured onset coefficient in 3 of 20 resolved windows and was lower in the other 17, so a screening value is a ranking value, not the minimum friction (read at a different posture).',
+                note='Compiled from existing read-outs; verdict files are not changed. mu 0.3 is the adopted coefficient (no bench value for PLCL on bone). observation_tags describe the numbers; they are not verified mechanisms. MURAMP (6 designs, audit results/method/fric/MURAMP_CONCLUSION_AUDIT.md): H1 撤回 - the tied required coefficient matched the measured onset coefficient in 3 of 20 resolved windows and was lower in the other 17, so a screening value is a ranking value, not the minimum friction (read at a different posture). MUROOT: flexion/extension onset is one-face slip (top face in flexion, bottom face in extension), lateral bending both faces; the tied value describes only the both-face (expulsion) mode. slip_profile: contact utilisation at mu 0.3 per face (1 = the face resultant at the friction limit); SLIPVEC2: no utilisation predicted the measured onset (rules 1-3 not passed), so these columns are descriptive and not validated.',
                 counts=dict(screening=sum(r['computability']['screening'] for r in rows), screening_coverage_run=sum(r['computability']['screening_coverage_run'] for r in rows), friction_single_motion=sum(r['computability']['friction_single_motion'] for r in rows),
                             direct_test=sum(r['computability']['direct_test'] for r in rows), repeated_motion=sum(r['computability']['repeated_motion'] for r in rows)))
     json.dump(dict(_meta=meta, rows=rows), open(os.path.join(OUT, 'slipout_sheet.json'), 'w'), indent=1, ensure_ascii=False)
@@ -175,11 +188,12 @@ if __name__ == '__main__':
                    max_abs_error_mm=max(err, default=None)), open(os.path.join(OUT, 'forecast_holdout.json'), 'w'), indent=1)
     with open(os.path.join(OUT, 'slipout_sheet.csv'), 'w', newline='') as f:
         w = csv.writer(f); w.writerow(['design', 'family', 'd_mm', 'min_mu', 'min_mu_basis', 'governing_motion', 'fric03_verdict', 'ext_posterior_mm', 'flex_posterior_mm', 'ext_change_vs_035_mm',
-                                       'cyc_source', 'cyc_complete', 'cyc_state', 'cyc1_mm', 'cyc_last_mm', 'cyc_rate_mm_per_cycle', 'cyc_direction', 'first_cycle_over_1mm', 'forecast_cycles_to_1mm', 'tags', 'mechanism_hypotheses', 'redesign_hypotheses', 'direct_lower_bound_mu', 'min_mu_below_direct_lower_bound'])
+                                       'cyc_source', 'cyc_complete', 'cyc_state', 'cyc1_mm', 'cyc_last_mm', 'cyc_rate_mm_per_cycle', 'cyc_direction', 'first_cycle_over_1mm', 'forecast_cycles_to_1mm', 'tags', 'mechanism_hypotheses', 'redesign_hypotheses', 'direct_lower_bound_mu', 'min_mu_below_direct_lower_bound', 'ext_U_top', 'ext_U_bot', 'ext_U_both', 'flex_U_top', 'flex_U_bot', 'flex_U_both', 'ext_onset_mode', 'flex_onset_mode'])
         for r in rows:
             fw = r['friction_mu03']['windows']; c = r['repeated_motion']; v = c.get('peak_posterior_mm') or []
             w.writerow([r['design'], r['family'], r['d_mm'], r['min_friction_coefficient']['value'], r['min_friction_coefficient']['basis'], r['min_friction_coefficient']['governing_motion'], r['friction_mu03']['verdict'],
                         (fw.get('extension') or {}).get('posterior_mm'), (fw.get('flexion') or {}).get('posterior_mm'), (fw.get('extension') or {}).get('change_vs_mu035_mm'),
                         c.get('source'), c.get('complete'), c.get('state'), v[0] if v else None, v[-1] if v else None, c.get('rate_last3_mm_per_cycle'), c.get('direction'), c.get('first_cycle_over_1p0'),
-                        (c.get('forecast') or {}).get('cycles_to_1p0'), ' | '.join(r['observation_tags']), ' | '.join(r['hypotheses']['mechanism']), ' | '.join(r['hypotheses']['redesign']), (r['direct_test'] or {}).get('mu_onset_lower_bound'), r['min_friction_coefficient'].get('below_direct_lower_bound')])
+                        (c.get('forecast') or {}).get('cycles_to_1p0'), ' | '.join(r['observation_tags']), ' | '.join(r['hypotheses']['mechanism']), ' | '.join(r['hypotheses']['redesign']), (r['direct_test'] or {}).get('mu_onset_lower_bound'), r['min_friction_coefficient'].get('below_direct_lower_bound')]
+                       + [r['slip_profile'][w][q]['value'] for w in ('extension', 'flexion') for q in ('utilisation_top', 'utilisation_bottom', 'utilisation_both')] + [r['slip_profile'][w]['onset_mode']['value'] for w in ('extension', 'flexion')])
     print(json.dumps(meta['counts']), 'hold-out n', len(ho))
