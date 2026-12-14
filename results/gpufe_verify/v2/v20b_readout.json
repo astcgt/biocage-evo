@@ -1,0 +1,751 @@
+{
+ "prov": {
+  "time": "2026-12-14 10:50:38",
+  "git": "2fd2d70",
+  "dirty_gpufe": true,
+  "inputs": {},
+  "opts": {},
+  "gpu": "0"
+ },
+ "prefix": "v20b",
+ "refprefix": "hold",
+ "rule": {
+  "TOL": 0.05,
+  "FLOOR": {
+   "mu_squeeze": 0.005,
+   "e05_peak": 0.05,
+   "N_total": 10.0,
+   "M_end": 50.0
+  },
+  "R_MAX": 0.05,
+  "WORST_GAP": 0.1,
+  "NEAR": 0.05,
+  "MIN_WINDOWS": 8
+ },
+ "designs": {
+  "p039": {
+   "windows": {
+    "flexion": {
+     "tag": "v20b_p039_flexion",
+     "run_finished": true,
+     "retie_at": [
+      3.5
+     ],
+     "gate_restart_time": true,
+     "R": 0.0037219162002170617,
+     "reference_valid_for_mu_squeeze": true,
+     "target_reached": {
+      "febio": true,
+      "gpufe": true,
+      "counted": true
+     },
+     "read_time": {
+      "febio": 3.934513904660957,
+      "gpufe": 3.9344522442958825,
+      "ok": true
+     },
+     "same_time": {
+      "asked": true,
+      "cut": null
+     },
+     "gate_same_time_rule": true,
+     "e03_mu_drop_descriptive": {
+      "febio": null,
+      "gpufe": null
+     },
+     "numbers": [
+      {
+       "name": "mu_squeeze",
+       "gpufe": 0.03162096782959616,
+       "febio": 0.03211875404109895,
+       "rel_diff": -0.01549830391508411,
+       "limit_rel": 0.05,
+       "floor_used": false,
+       "ok": true,
+       "counted": true
+      },
+      {
+       "name": "N_total",
+       "gpufe": 328.4485628920328,
+       "febio": 327.2897901812779,
+       "rel_diff": 0.0035405098035996563,
+       "limit_rel": 0.05,
+       "floor_used": false,
+       "ok": true,
+       "counted": true
+      },
+      {
+       "name": "e05_peak",
+       "gpufe": 0.16835105250730287,
+       "febio": 0.1715181355629096,
+       "rel_diff": -0.018465003978807237,
+       "limit_rel": 0.05,
+       "floor_used": false,
+       "ok": true,
+       "counted": true
+      }
+     ],
+     "ok": true
+    },
+    "extension": {
+     "tag": "v20b_p039_extension",
+     "run_finished": true,
+     "retie_at": [
+      3.5
+     ],
+     "gate_restart_time": true,
+     "R": 0.00722776125083583,
+     "reference_valid_for_mu_squeeze": true,
+     "target_reached": {
+      "febio": false,
+      "gpufe": false,
+      "counted": true
+     },
+     "read_time": {
+      "febio": 4.0,
+      "gpufe": 4.0,
+      "ok": true
+     },
+     "same_time": {
+      "asked": true,
+      "cut": null
+     },
+     "gate_same_time_rule": true,
+     "e03_mu_drop_descriptive": {
+      "febio": 0.10448920531479831,
+      "gpufe": 0.10337877634106048
+     },
+     "numbers": [
+      {
+       "name": "mu_squeeze",
+       "gpufe": 0.018992209296847577,
+       "febio": 0.019345701731617457,
+       "rel_diff": -0.018272401780709435,
+       "limit_rel": 0.05,
+       "floor_used": false,
+       "ok": true,
+       "counted": true
+      },
+      {
+       "name": "N_total",
+       "gpufe": 199.46230563514789,
+       "febio": 199.22123061417858,
+       "rel_diff": 0.0012100869983890927,
+       "limit_rel": 0.05,
+       "floor_used": false,
+       "ok": true,
+       "counted": true
+      },
+      {
+       "name": "e05_peak",
+       "gpufe": 0.12754533533663867,
+       "febio": 0.1243230711880978,
+       "rel_diff": 0.025918472876733212,
+       "limit_rel": 0.05,
+       "floor_used": false,
+       "ok": true,
+       "counted": true
+      },
+      {
+       "name": "M_end",
+       "gpufe": 587.066756115,
+       "febio": 580.931665982,
+       "rel_diff": 0.010560777613369154,
+       "limit_rel": 0.05,
+       "floor_used": false,
+       "ok": true,
+       "counted": true
+      }
+     ],
+     "ok": true
+    }
+   },
+   "worst_motion": {
+    "febio": "flexion",
+    "gpufe": "flexion"
+   }
+  },
+  "p046": {
+   "windows": {
+    "flexion": {
+     "tag": "v20b_p046_flexion",
+     "run_finished": true,
+     "retie_at": [
+      3.5
+     ],
+     "gate_restart_time": true,
+     "R": 0.004490912978569832,
+     "reference_valid_for_mu_squeeze": true,
+     "target_reached": {
+      "febio": false,
+      "gpufe": false,
+      "counted": true
+     },
+     "read_time": {
+      "febio": 4.0,
+      "gpufe": 4.0,
+      "ok": true
+     },
+     "same_time": {
+      "asked": true,
+      "cut": null
+     },
+     "gate_same_time_rule": true,
+     "e03_mu_drop_descriptive": {
+      "febio": 0.23963016766993556,
+      "gpufe": 0.24032697529982172
+     },
+     "numbers": [
+      {
+       "name": "mu_squeeze",
+       "gpufe": 0.09838366828954434,
+       "febio": 0.0950121463098389,
+       "rel_diff": 0.035485168061678785,
+       "limit_rel": 0.05,
+       "floor_used": false,
+       "ok": true,
+       "counted": true
+      },
+      {
+       "name": "N_total",
+       "gpufe": 238.3732847855943,
+       "febio": 236.55564057905198,
+       "rel_diff": 0.007683791441595034,
+       "limit_rel": 0.05,
+       "floor_used": false,
+       "ok": true,
+       "counted": true
+      },
+      {
+       "name": "e05_peak",
+       "gpufe": 0.36694982017624445,
+       "febio": 0.36755689383195395,
+       "rel_diff": -0.0016516454075462539,
+       "limit_rel": 0.05,
+       "floor_used": false,
+       "ok": true,
+       "counted": true
+      },
+      {
+       "name": "M_end",
+       "gpufe": -818.79461022,
+       "febio": -815.044732927,
+       "rel_diff": 0.004600823907582763,
+       "limit_rel": 0.05,
+       "floor_used": false,
+       "ok": true,
+       "counted": true
+      }
+     ],
+     "ok": true
+    },
+    "extension": {
+     "tag": "v20b_p046_extension",
+     "run_finished": true,
+     "retie_at": [
+      3.5
+     ],
+     "gate_restart_time": true,
+     "R": 6.108285695098749e-05,
+     "reference_valid_for_mu_squeeze": true,
+     "target_reached": {
+      "febio": false,
+      "gpufe": false,
+      "counted": true
+     },
+     "read_time": {
+      "febio": 4.0,
+      "gpufe": 4.0,
+      "ok": true
+     },
+     "same_time": {
+      "asked": true,
+      "cut": null
+     },
+     "gate_same_time_rule": true,
+     "e03_mu_drop_descriptive": {
+      "febio": 0.17404018932504736,
+      "gpufe": 0.1752439495863168
+     },
+     "numbers": [
+      {
+       "name": "mu_squeeze",
+       "gpufe": 0.11624781090921477,
+       "febio": 0.11591423374873198,
+       "rel_diff": 0.0028777929137320246,
+       "limit_rel": 0.05,
+       "floor_used": false,
+       "ok": true,
+       "counted": true
+      },
+      {
+       "name": "N_total",
+       "gpufe": 177.42124204250456,
+       "febio": 176.8853959150655,
+       "rel_diff": 0.0030293406907169196,
+       "limit_rel": 0.05,
+       "floor_used": false,
+       "ok": true,
+       "counted": true
+      },
+      {
+       "name": "e05_peak",
+       "gpufe": 0.3173822788757612,
+       "febio": 0.31483599618109565,
+       "rel_diff": 0.00808764793591421,
+       "limit_rel": 0.05,
+       "floor_used": false,
+       "ok": true,
+       "counted": true
+      },
+      {
+       "name": "M_end",
+       "gpufe": 331.875036757,
+       "febio": 325.682049737,
+       "rel_diff": 0.019015438600318957,
+       "limit_rel": 0.05,
+       "floor_used": false,
+       "ok": true,
+       "counted": true
+      }
+     ],
+     "ok": true
+    }
+   },
+   "worst_motion": {
+    "febio": "extension",
+    "gpufe": "extension"
+   }
+  },
+  "p121": {
+   "windows": {
+    "flexion": {
+     "tag": "v20b_p121_flexion",
+     "run_finished": true,
+     "retie_at": [
+      3.5
+     ],
+     "gate_restart_time": true,
+     "R": 0.004324466560257622,
+     "reference_valid_for_mu_squeeze": true,
+     "target_reached": {
+      "febio": true,
+      "gpufe": true,
+      "counted": true
+     },
+     "read_time": {
+      "febio": 3.9334652374845924,
+      "gpufe": 3.9368328443502576,
+      "ok": true
+     },
+     "same_time": {
+      "asked": true,
+      "cut": null
+     },
+     "gate_same_time_rule": true,
+     "e03_mu_drop_descriptive": {
+      "febio": null,
+      "gpufe": null
+     },
+     "numbers": [
+      {
+       "name": "mu_squeeze",
+       "gpufe": 0.03825216519952269,
+       "febio": 0.03816598157821669,
+       "rel_diff": 0.0022581266809389433,
+       "limit_rel": 0.05,
+       "floor_used": false,
+       "ok": true,
+       "counted": true
+      },
+      {
+       "name": "N_total",
+       "gpufe": 336.42343472129835,
+       "febio": 335.18786146233197,
+       "rel_diff": 0.0036862112296547345,
+       "limit_rel": 0.05,
+       "floor_used": false,
+       "ok": true,
+       "counted": true
+      },
+      {
+       "name": "e05_peak",
+       "gpufe": 0.06972640051344856,
+       "febio": 0.07144380428514752,
+       "rel_diff": -0.0240385263478472,
+       "limit_rel": 0.05,
+       "floor_used": false,
+       "ok": true,
+       "counted": true
+      }
+     ],
+     "ok": true
+    },
+    "extension": {
+     "tag": "v20b_p121_extension",
+     "run_finished": true,
+     "retie_at": [
+      3.5
+     ],
+     "gate_restart_time": true,
+     "R": 0.023767821324746724,
+     "reference_valid_for_mu_squeeze": true,
+     "target_reached": {
+      "febio": false,
+      "gpufe": false,
+      "counted": true
+     },
+     "read_time": {
+      "febio": 3.95,
+      "gpufe": 3.95,
+      "ok": true
+     },
+     "same_time": {
+      "asked": true,
+      "cut": 3.95,
+      "blocks": 230,
+      "kept": 229
+     },
+     "gate_same_time_rule": true,
+     "e03_mu_drop_descriptive": {
+      "febio": 0.11579710462995038,
+      "gpufe": 0.11350286894053942
+     },
+     "numbers": [
+      {
+       "name": "mu_squeeze",
+       "gpufe": 0.01617097097874783,
+       "febio": 0.01721561628207223,
+       "rel_diff": -0.06068009917322914,
+       "limit_rel": 0.05,
+       "floor_used": false,
+       "ok": false,
+       "counted": true
+      },
+      {
+       "name": "N_total",
+       "gpufe": 214.20095697569354,
+       "febio": 213.75458731241366,
+       "rel_diff": 0.002088234310627879,
+       "limit_rel": 0.05,
+       "floor_used": false,
+       "ok": true,
+       "counted": true
+      },
+      {
+       "name": "e05_peak",
+       "gpufe": 0.07980164813689511,
+       "febio": 0.07769704749149373,
+       "rel_diff": 0.027087266676790955,
+       "limit_rel": 0.05,
+       "floor_used": false,
+       "ok": true,
+       "counted": true
+      },
+      {
+       "name": "M_end",
+       "gpufe": 1086.6063857,
+       "febio": 1073.86577509,
+       "rel_diff": 0.011864248685020451,
+       "limit_rel": 0.05,
+       "floor_used": false,
+       "ok": true,
+       "counted": true
+      }
+     ],
+     "ok": false
+    }
+   },
+   "worst_motion": {
+    "febio": "flexion",
+    "gpufe": "flexion"
+   }
+  },
+  "p131": {
+   "windows": {
+    "flexion": {
+     "tag": "v20b_p131_flexion",
+     "run_finished": true,
+     "retie_at": [
+      3.5
+     ],
+     "gate_restart_time": true,
+     "R": 0.0011416299129101196,
+     "reference_valid_for_mu_squeeze": true,
+     "target_reached": {
+      "febio": true,
+      "gpufe": true,
+      "counted": true
+     },
+     "read_time": {
+      "febio": 3.932699810546008,
+      "gpufe": 3.9384594278893785,
+      "ok": true
+     },
+     "same_time": {
+      "asked": true,
+      "cut": null
+     },
+     "gate_same_time_rule": true,
+     "e03_mu_drop_descriptive": {
+      "febio": null,
+      "gpufe": null
+     },
+     "numbers": [
+      {
+       "name": "mu_squeeze",
+       "gpufe": 0.023784663858715572,
+       "febio": 0.023121760012792147,
+       "rel_diff": 0.02867012915784395,
+       "limit_rel": 0.05,
+       "floor_used": false,
+       "ok": true,
+       "counted": true
+      },
+      {
+       "name": "N_total",
+       "gpufe": 289.9608495359146,
+       "febio": 289.7327533631125,
+       "rel_diff": 0.0007872640222907901,
+       "limit_rel": 0.05,
+       "floor_used": false,
+       "ok": true,
+       "counted": true
+      },
+      {
+       "name": "e05_peak",
+       "gpufe": 0.048989312895722545,
+       "febio": 0.047719162737516946,
+       "abs_diff": 0.001270150158205599,
+       "limit_abs": 0.0025000000000000005,
+       "floor_used": true,
+       "ok": true,
+       "counted": true
+      }
+     ],
+     "ok": true
+    },
+    "extension": {
+     "tag": "v20b_p131_extension",
+     "run_finished": true,
+     "retie_at": [
+      3.5
+     ],
+     "gate_restart_time": true,
+     "R": 0.00576885743201723,
+     "reference_valid_for_mu_squeeze": true,
+     "target_reached": {
+      "febio": true,
+      "gpufe": true,
+      "counted": true
+     },
+     "read_time": {
+      "febio": 3.9360270967360416,
+      "gpufe": 3.9299703814820868,
+      "ok": true
+     },
+     "same_time": {
+      "asked": true,
+      "cut": null
+     },
+     "gate_same_time_rule": true,
+     "e03_mu_drop_descriptive": {
+      "febio": null,
+      "gpufe": null
+     },
+     "numbers": [
+      {
+       "name": "mu_squeeze",
+       "gpufe": 0.014253187681453757,
+       "febio": 0.014131705062942305,
+       "rel_diff": 0.008596458670087515,
+       "limit_rel": 0.05,
+       "floor_used": false,
+       "ok": true,
+       "counted": true
+      },
+      {
+       "name": "N_total",
+       "gpufe": 203.18696306331452,
+       "febio": 204.61378563333335,
+       "rel_diff": -0.006973247504328373,
+       "limit_rel": 0.05,
+       "floor_used": false,
+       "ok": true,
+       "counted": true
+      },
+      {
+       "name": "e05_peak",
+       "gpufe": 0.060654319619205276,
+       "febio": 0.061322624754704326,
+       "rel_diff": -0.010898182166408033,
+       "limit_rel": 0.05,
+       "floor_used": false,
+       "ok": true,
+       "counted": true
+      }
+     ],
+     "ok": true
+    }
+   },
+   "worst_motion": {
+    "febio": "flexion",
+    "gpufe": "flexion"
+   }
+  },
+  "p137": {
+   "windows": {
+    "flexion": {
+     "tag": "v20b_p137_flexion",
+     "run_finished": true,
+     "retie_at": [
+      3.5
+     ],
+     "gate_restart_time": true,
+     "R": 0.011447347040262313,
+     "reference_valid_for_mu_squeeze": true,
+     "target_reached": {
+      "febio": true,
+      "gpufe": true,
+      "counted": true
+     },
+     "read_time": {
+      "febio": 3.934034753381751,
+      "gpufe": 3.9354376453413926,
+      "ok": true
+     },
+     "same_time": {
+      "asked": true,
+      "cut": null
+     },
+     "gate_same_time_rule": true,
+     "e03_mu_drop_descriptive": {
+      "febio": null,
+      "gpufe": null
+     },
+     "numbers": [
+      {
+       "name": "mu_squeeze",
+       "gpufe": 0.009300240892254709,
+       "febio": 0.00899956072631131,
+       "rel_diff": 0.03341053803485372,
+       "limit_rel": 0.05,
+       "floor_used": false,
+       "ok": true,
+       "counted": true
+      },
+      {
+       "name": "N_total",
+       "gpufe": 315.0709297197434,
+       "febio": 313.8466976794026,
+       "rel_diff": 0.003900732585025768,
+       "limit_rel": 0.05,
+       "floor_used": false,
+       "ok": true,
+       "counted": true
+      },
+      {
+       "name": "e05_peak",
+       "gpufe": 0.32321338172278996,
+       "febio": 0.32413339964435245,
+       "rel_diff": -0.0028383928424899896,
+       "limit_rel": 0.05,
+       "floor_used": false,
+       "ok": true,
+       "counted": true
+      }
+     ],
+     "ok": true
+    },
+    "extension": {
+     "tag": "v20b_p137_extension",
+     "run_finished": true,
+     "retie_at": [
+      3.5
+     ],
+     "gate_restart_time": true,
+     "R": 0.00039949114269357335,
+     "reference_valid_for_mu_squeeze": true,
+     "target_reached": {
+      "febio": false,
+      "gpufe": false,
+      "counted": true
+     },
+     "read_time": {
+      "febio": 4.0,
+      "gpufe": 4.0,
+      "ok": true
+     },
+     "same_time": {
+      "asked": true,
+      "cut": null
+     },
+     "gate_same_time_rule": true,
+     "e03_mu_drop_descriptive": {
+      "febio": 0.09316433589960364,
+      "gpufe": 0.0928360952051399
+     },
+     "numbers": [
+      {
+       "name": "mu_squeeze",
+       "gpufe": 0.027491046434152105,
+       "febio": 0.028096936046900542,
+       "rel_diff": -0.02156425923940819,
+       "limit_rel": 0.05,
+       "floor_used": false,
+       "ok": true,
+       "counted": true
+      },
+      {
+       "name": "N_total",
+       "gpufe": 194.7488957783247,
+       "febio": 195.03096841507735,
+       "rel_diff": -0.0014462966525004006,
+       "limit_rel": 0.05,
+       "floor_used": false,
+       "ok": true,
+       "counted": true
+      },
+      {
+       "name": "e05_peak",
+       "gpufe": 0.2740141385564993,
+       "febio": 0.2710060302609505,
+       "rel_diff": 0.011099783619767933,
+       "limit_rel": 0.05,
+       "floor_used": false,
+       "ok": true,
+       "counted": true
+      },
+      {
+       "name": "M_end",
+       "gpufe": 861.639210951,
+       "febio": 852.942273403,
+       "rel_diff": 0.010196396425870224,
+       "limit_rel": 0.05,
+       "floor_used": false,
+       "ok": true,
+       "counted": true
+      }
+     ],
+     "ok": true
+    }
+   },
+   "worst_motion": {
+    "febio": "extension",
+    "gpufe": "extension"
+   }
+  }
+ },
+ "gates": {
+  "all_pass": true
+ },
+ "flips": [],
+ "failed_numbers": [
+  "v20b_p121_extension: mu_squeeze gpufe 0.01617097097874783 febio 0.01721561628207223"
+ ],
+ "n_windows": 10,
+ "n_windows_valid_mu_squeeze": 10,
+ "n_numbers_counted": 35,
+ "verdict": "\u4e0d\u901a\u904e",
+ "largest_counted_rel_diff": 0.06068009917322914
+}

@@ -68,7 +68,9 @@
    "note": "plan criterion (FEBio data through the writer: same verdict output) passed 3 of 3; exporter stress / strain 3 of 3; read-in of gpufe run directories 2 of 2"
   },
   "V20": {
-   "status": "OPEN"
+   "status": "FAILED_PART",
+   "audit": "results/gpufe_verify/v2/GPUFE_V20B_CONCLUSION_AUDIT.md",
+   "note": "registered twice 2026-12-14: first void at its gates (checking-tool errors); second not passed on five hold-out designs with the non-default options auto_penalty_modulus=\"febio\" and retie_at=\"restart\": 34 of 35 counted numbers within 5 %, 0 verdict flips, one mu_squeeze at 6.07 % (p121 extension). The plan designs were replaced by the hold-out designs (PI pending item 58)"
   },
   "V21": {
    "status": "FAILED_PART",
@@ -149,6 +151,18 @@
    "item": "V7",
    "verdict": "通過",
    "audit": "results/gpufe_verify/v2/GPUFE_V7_CONCLUSION_AUDIT.md"
+  },
+  {
+   "name": "V20",
+   "item": "V20",
+   "verdict": "算不出",
+   "audit": "results/gpufe_verify/v2/GPUFE_V20_CONCLUSION_AUDIT.md"
+  },
+  {
+   "name": "V20B",
+   "item": "V20",
+   "verdict": "不通過",
+   "audit": "results/gpufe_verify/v2/GPUFE_V20B_CONCLUSION_AUDIT.md"
   }
  ]
 }
