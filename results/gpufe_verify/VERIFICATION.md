@@ -43,6 +43,56 @@ OPEN = not started.
 | V21 | friction cage | outside the band by more than 5 % = disagreement unless the cause is quantified | part V21a FAILED twice (V21A, V21D, below); cause test V21C void; increment convergence, penalty sensitivity, friction-coefficient sweep OPEN (increment convergence: development runs say it will not pass in the follower-load step) | `v2/GPUFE_V21A_CONCLUSION_AUDIT.md`, `v2/GPUFE_V21C_CONCLUSION_AUDIT.md`, `v2/GPUFE_V21D_CONCLUSION_AUDIT.md` |
 | V23 | release safety (no false pass) | >= 30 failing samples, 0 false passes | OPEN | |
 
+## V20: tied cage against the FEBio restart windows (registered twice, 2026-12-14)
+
+Verdict of the second registration (GPUFE_V20B): **not passed**. The first registration (GPUFE_V20) was void at its gates
+(three errors of the checking tools; no hold-out design was run). Configuration of the gpufe runs: `auto_penalty_modulus="febio"`,
+`retie_at="restart"`, `deterministic=true`; everything else default. Reference: FEBio restart windows of the platform set
+`tied_cov_split`. Numbers are gpufe / FEBio - 1 on the output of the same verdict programs (`v2/v20b_readout.json`).
+
+| window | target reached (both) | mu_squeeze | N_total | e05 peak | drive moment at the end |
+|---|---|---|---|---|---|
+| p039 flexion | yes | -1.55 % | +0.35 % | -1.85 % | |
+| p039 extension | no | -1.83 % | +0.12 % | +2.59 % | +1.06 % |
+| p046 flexion | no | +3.55 % | +0.77 % | -0.17 % | +0.46 % |
+| p046 extension | no | +0.29 % | +0.30 % | +0.81 % | +1.90 % |
+| p121 flexion | yes | +0.23 % | +0.37 % | -2.40 % | |
+| p121 extension | no (read at t 3.95 in both codes) | **-6.07 %** | +0.21 % | +2.71 % | +1.19 % |
+| p131 flexion | yes | +2.87 % | +0.08 % | 0.0013 absolute (floor) | |
+| p131 extension | yes | +0.86 % | -0.70 % | -1.09 % | |
+| p137 flexion | yes | +3.34 % | +0.39 % | -0.28 % | |
+| p137 extension | no | -2.16 % | -0.14 % | +1.11 % | +1.02 % |
+
+- 34 of 35 counted numbers are within 5 %, 0 verdict flips; one number outside means "not passed" by the registration.
+  No threshold was moved. The five designs are used up as hold-out designs.
+- The development designs had shown at most 1.2 % on mu_squeeze; the hold-out designs show up to 6.1 % with a spread of
+  about 3 %. mu_squeeze is net push / total normal force and the net push is about 1 % of the normal force, so a force
+  difference of 0.13 % of the normal force (0.28 N of 214 N on p121 extension) is 6 % of the read-out.
+
+Development after the read-out (no verdict; p121 is a development design from here on):
+- The gpufe number does not depend on its own numerics: window time step halved -6.07 %, residual floor ten times
+  lower -6.05 % (`v2/v19_gpufe_dev_v20c_p121_ext_dt2.json`, `v2/v19_gpufe_dev_v20c_p121_ext_r005.json`).
+- The difference in net push is there from the middle of the window on and grows smoothly with the load (0.19 N at
+  t 3.75, 0.28 N at t 3.95; `v2/v20b_traj_p121_extension.json`). gpufe gives 0.5 to 1.9 % more drive moment at the same
+  rotation in all five windows that do not reach the target.
+- The FEBio states that the verdict programs accept carry a force residual on the driven rigid body of 0.4 to 7.5 N
+  (gpufe 0.1 to 0.5 N; field `window_check.rb_fres_max` of `v2/v19_gpufe_v20b_*.json`). The window with the largest
+  FEBio residual (p121 extension, 7.5 N, two states dropped by the filter) has the largest difference, the window with the
+  smallest (p121 flexion, 0.4 N) the smallest but one; correlation with |difference| 0.54 over ten windows. This is a
+  candidate cause found after the read-out, not a proven one: the smooth growth with the load speaks for a systematic
+  difference of the two models as well (tie at slave nodes in gpufe, at facet integration points in FEBio).
+- A third registration needs new designs (the platform's tied coverage run has FEBio windows that gpufe has not seen),
+  a cause that is found on the development designs first, and a FEBio-only rule for the force residual of the reference.
+
+Penalty form of the other items: every registered item except V20B ran with the default `auto_penalty_modulus='exact'`
+(V3, V4, V5b, V7, V19, V21A/C/D, V22). FEBio itself uses the lower form on tilted facets. On the friction development
+design p014 the 'febio' form brings the slip before the window from 22 % to 10 % below FEBio (0.0335 and 0.0385 against
+0.0430 mm) and makes the difference at the end of the window larger (0.0029 to 0.0077 mm; largest difference in the window
+0.0135 and 0.0126 mm): no clear gain (`v2/v20_window_dev_v21p_p014_ex.json`, `v2/v20_window_dev_v21p_p014_fb.json`;
+per-facet check `v2/v20_autopen_check_dev_p014.json`: 'febio' form median 3e-4, 'exact' form 15 to 28 % off). The default
+stays 'exact'; the 'febio' form is switched on for runs that are compared with FEBio on tied decks (self-authorised, same
+pattern as the option `deterministic`).
+
 ## V21a: friction production decks against FEBio (registered, 2026-12-13)
 
 Three hold-out windows never run on gpufe before (p038 extension, p038 flexion, p026 extension), commit `64e776b`, default
