@@ -9,7 +9,7 @@ converged one and friction nodes are in stick, slip and open states) the run sto
 Each test is done three times: all contact passes active; contact switched off (elements, springs, inertia only);
 frictionless contact only. The deliberate approximation of the contact tangent (the vertex normals of the master
 surface are treated as constants) shows as order 1 in the tests with contact; its size is reported.
-usage: CUDA_VISIBLE_DEVICES=n python v05_taylor.py <case.feb> <t_probe> [tag] [iteration]"""
+usage: CUDA_VISIBLE_DEVICES=n python v05_taylor.py <case.feb> <t_probe> [tag] [iteration] [solver option key=value ...]"""
 import os, sys, numpy as np, torch
 from prov import provenance, save
 import feb, model as mdl, newton, contact
@@ -77,7 +77,12 @@ def probe(s, x, g, it):
     raise Stop()
 
 
-s = newton.NewtonSolver(mdl.build(feb.read(path)), dict(verbose=False, log_every=0, probe=probe, compile_contact=False))
+import json as _json
+OPTS = dict(verbose=False, log_every=0, probe=probe, compile_contact=False)
+for _a in sys.argv[5:]:                                              # further solver options as key=value (JSON values), e.g. contact_points="gauss"
+    _k, _v = _a.split('=', 1); OPTS[_k] = _json.loads(_v)
+rep['prov']['solver_options'] = {k: v for k, v in OPTS.items() if k != 'probe'}
+s = newton.NewtonSolver(mdl.build(feb.read(path)), OPTS)
 try: s.run()
 except Stop: pass
 print('saved', save('v05_taylor_' + tag, rep))

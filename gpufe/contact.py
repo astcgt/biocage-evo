@@ -73,14 +73,44 @@ def closest_on_tris(p, a, b, c):
     return L
 
 
+def facet_points(faces, X):
+    """integration points of the slave facets where FEBio places them (FESurface: quad4 -> 2 x 2 Gauss, tri3 -> one point).
+    -> node ids (n, 4) (tri3: the third node twice, its second copy with weight 0), shape function values (n, 4), their
+    derivatives along the two surface coordinates (n, 4) each, Gauss weight (n,), facet index (n,). The area of a point is
+    weight * |g0 x g1| with the base vectors g0 = sum dNr x, g1 = sum dNs x."""
+    a = 1.0 / np.sqrt(3.0); SN, SW, DR, DS, GW, FI = [], [], [], [], [], []
+    for fi, fc in enumerate(faces):
+        if len(fc) == 4:
+            for r, t in ((-a, -a), (a, -a), (a, a), (-a, a)):
+                SN.append(list(fc)); SW.append([0.25 * (1 - r) * (1 - t), 0.25 * (1 + r) * (1 - t), 0.25 * (1 + r) * (1 + t), 0.25 * (1 - r) * (1 + t)])
+                DR.append([-0.25 * (1 - t), 0.25 * (1 - t), 0.25 * (1 + t), -0.25 * (1 + t)]); DS.append([-0.25 * (1 - r), -0.25 * (1 + r), 0.25 * (1 + r), 0.25 * (1 - r)])
+                GW.append(1.0); FI.append(fi)
+        elif len(fc) == 3:
+            SN.append([fc[0], fc[1], fc[2], fc[2]]); SW.append([1 / 3, 1 / 3, 1 / 3, 0.0]); DR.append([-1.0, 1.0, 0.0, 0.0]); DS.append([-1.0, 0.0, 1.0, 0.0])
+            GW.append(0.5); FI.append(fi)
+        else: raise NotImplementedError('contact facet with %d nodes' % len(fc))
+    return np.array(SN), np.array(SW), np.array(DR), np.array(DS), np.array(GW), np.array(FI)
+
+
 class Pass:
-    """one slave-node / master-triangle pass."""
-    def __init__(self, slave_faces, master_faces, X, eps_node, dev, kind, mu=0.0, search_radius=1.0, k_cand=8):
+    """one slave-node / master-triangle pass. With points=True the slave side is the set of facet integration points
+    (facet_points; penalty of the point's own facet, area of the current facet), as FEBio's sliding-elastic and tied-elastic
+    interfaces do; the per-point arrays (anchor, gap, forces, multiplier) then have one row per integration point, and s
+    stays the list of slave nodes."""
+    def __init__(self, slave_faces, master_faces, X, eps_node, dev, kind, mu=0.0, search_radius=1.0, k_cand=8, eps_face=None, points=False):
         self.kind = kind; self.mu = mu; self.R = search_radius; self.K = k_cand
         self.fric = mu > 0                                            # friction branch on / off; mu itself may follow a load curve
         nodes, A, _ = node_areas(slave_faces, X)
         self.s = torch.tensor(nodes, device=dev); self.A = torch.tensor(A, dtype=DT, device=dev)
         self.k = torch.tensor(eps_node(nodes) * A, dtype=DT, device=dev)          # N / mm per node
+        self.pt = bool(points)
+        if self.pt:
+            SN, SW, DR, DS, GW, FI = facet_points(slave_faces, X)
+            self.k_mass = self.k                                      # per slave node (mass scaling of the relaxation solver)
+            self.SN = torch.tensor(SN, device=dev); self.SW, self.DR, self.DS, self.GW = (torch.tensor(v, dtype=DT, device=dev) for v in (SW, DR, DS, GW))
+            self.eps = torch.tensor(np.asarray(eps_face, dtype=float)[FI], dtype=DT, device=dev)            # N / mm^3 per point
+            self.k = self.eps * pt_geom(torch.tensor(X, dtype=DT, device=dev)[self.SN], self.SW, self.DR, self.DS, self.GW)[1]   # reference N / mm per point
+            nodes = SN                                                # the per-point arrays below: one row per point
         self.tri = torch.tensor(tri_faces(master_faces), device=dev)
         tr = self.tri.cpu().numpy(); ed = np.concatenate([np.linalg.norm(X[tr[:, i]] - X[tr[:, (i + 1) % 3]], axis=1) for i in range(3)])
         self.l0 = 0.2 * float(np.median(ed))                         # fade length beside the boundary of the master surface
@@ -94,9 +124,13 @@ class Pass:
         self.stick = torch.zeros(n, dtype=torch.bool, device=dev); self.gap = torch.zeros(n, dtype=DT, device=dev)
         self._fn = None
 
+    def pos(self, x):
+        """positions of the slave points: the slave nodes, or the facet integration points (points=True)."""
+        return (self.SW[:, :, None] * x[self.SN]).sum(1) if self.pt else x[self.s]
+
     def search(self, x):
         """candidate master triangles: the K nearest centroids of each slave node (brute force in chunks)."""
-        cen = x[self.tri].mean(1); ps = x[self.s]; out = []
+        cen = x[self.tri].mean(1); ps = self.pos(x); out = []
         for s0 in range(0, len(ps), 4096):
             d = torch.cdist(ps[s0:s0 + 4096], cen)
             out.append(torch.topk(d, min(self.K, cen.shape[0]), largest=False).indices)
@@ -104,7 +138,7 @@ class Pass:
 
     def project(self, x):
         if self.cand is None: self.search(x)
-        ps = x[self.s]; T = self.tri[self.cand]                 # (n, K, 3)
+        ps = self.pos(x); T = self.tri[self.cand]                 # (n, K, 3)
         a, b, c = x[T[..., 0]], x[T[..., 1]], x[T[..., 2]]
         L = closest_on_tris(ps[:, None], a, b, c)
         q = L[..., 0:1] * a + L[..., 1:2] * b + L[..., 2:3] * c
@@ -136,13 +170,26 @@ class Pass:
         self.search(x)
         tri, L, q, nrm, d = self.project(x)
         self.anchor_tri, self.anchor_L = tri, L
-        self.tie_off = x[self.s] - q
+        self.tie_off = self.pos(x) - q
         self.anchor_ok = d < self.R
 
     def forces(self, x, f, psf=1.0):
         """adds contact forces to f (N, 3) in place; master nodes get the reaction through the barycentrics."""
         if psf == 0 or (self.kind == 'tied' and self.tie_off is None): self.force_n.zero_(); self.force_t.zero_(); return
         if self.cand is None: self.search(x)
+        if self.pt:
+            if self._fn is None:
+                fn = tied_fn_pt if self.kind == 'tied' else sliding_fn_pt
+                self._fn = torch.compile(fn, dynamic=False) if COMPILE else fn
+            G = (self.SN, self.SW, self.DR, self.DS, self.GW, self.eps * psf)
+            if self.kind == 'tied':
+                fa, fs = self._fn(x, *G, self.anchor_tri, self.anchor_L, self.tie_off, self.anchor_ok, x.shape[0]); self.force_t = fs
+            else:
+                mu = torch.as_tensor(self.mu, dtype=DT, device=x.device)
+                fa, fs, fn_, stick, g = self._fn(x, *G, self.tri[self.cand], self.R, mu, self.anchor_tri, self.anchor_L, self.anchor_ok, x.shape[0],
+                                                 self.lam * psf, self.tri, self.l0, self.fric)
+                self.force_t, self.force_n, self.stick, self.gap = fs, fn_, stick, g
+            f += fa; return
         if self._fn is None:
             fn = tied_fn if self.kind == 'tied' else sliding_fn
             self._fn = torch.compile(fn, dynamic=False) if COMPILE else fn
@@ -287,3 +334,75 @@ def tied_fn(x, s, anchor_tri, anchor_L, tie_off, ok, k, N: int):
     f.index_add_(0, s, fs)
     f.index_add_(0, anchor_tri.reshape(-1), (-anchor_L[:, :, None] * fs[:, None, :]).reshape(-1, 3))
     return f, fs
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# slave side at the facet integration points (Pass with points=True). Same contact direction, gap, fade and friction law
+# as above; the slave position is interpolated from the facet nodes, the stiffness is the penalty of the facet times the
+# current area of the point (FEBio integrates over the current surface), and the force goes to the facet nodes with the
+# shape function values.
+def pt_geom(xs, SW, DR, DS, GW):
+    """xs (n, 4, 3) facet nodes -> position (n, 3) and current area (n,) of each integration point."""
+    ps = (SW[:, :, None] * xs).sum(1)
+    g0 = (DR[:, :, None] * xs).sum(1); g1 = (DS[:, :, None] * xs).sum(1)
+    return ps, GW * torch.sqrt((torch.cross(g0, g1, dim=-1) ** 2).sum(-1) + 1e-300)
+
+
+def sliding_fn_pt(x, SN, SW, DR, DS, GW, eps, T, R: float, mu, anchor_tri, anchor_L, anchor_ok, N: int, lam, tri_all, l0: float, fric: bool):
+    ps, dA = pt_geom(x[SN], SW, DR, DS, GW); k = eps * dA
+    tri, L, q, nf, d = _project(ps, T, x)
+    vn = vertex_normals(x, tri_all)
+    g, nrm, W = gap_normal(ps, q, L, vn[tri[:, 0]], vn[tri[:, 1]], vn[tri[:, 2]], l0)
+    g = torch.where(d < R, g, torch.full_like(g, -1.0))
+    pn = k * smooth_pos(g + lam / k) * W
+    if fric:
+        xa = (anchor_L[:, :, None] * x[anchor_tri]).sum(1)
+        dg = xa - ps
+        tt = k[:, None] * (dg - (dg * nrm).sum(-1, keepdim=True) * nrm)
+        tn = tt.norm(dim=-1)
+        stick = anchor_ok & (pn > 0) & (tn <= mu * pn)
+        slip = (mu * pn / tn.clamp_min(1e-30))[:, None] * tt
+        ft = torch.where(stick[:, None], tt, torch.where((anchor_ok & (pn > 0))[:, None], slip, torch.zeros_like(tt)))
+        fs = pn[:, None] * nrm + ft
+    else:
+        stick = torch.zeros_like(g, dtype=torch.bool)
+        fs = pn[:, None] * nrm
+    f = torch.zeros(N, 3, dtype=x.dtype, device=x.device)
+    f.index_add_(0, SN.reshape(-1), (SW[:, :, None] * fs[:, None, :]).reshape(-1, 3))
+    f.index_add_(0, tri.reshape(-1), (-L[:, :, None] * fs[:, None, :]).reshape(-1, 3))
+    return f, fs, (fs * nrm).sum(-1), stick, g
+
+
+def tied_fn_pt(x, SN, SW, DR, DS, GW, eps, anchor_tri, anchor_L, tie_off, ok, N: int):
+    ps, dA = pt_geom(x[SN], SW, DR, DS, GW)
+    q = (anchor_L[:, :, None] * x[anchor_tri]).sum(1)
+    fs = -(eps * dA)[:, None] * (ps - q - tie_off) * ok[:, None]
+    f = torch.zeros(N, 3, dtype=x.dtype, device=x.device)
+    f.index_add_(0, SN.reshape(-1), (SW[:, :, None] * fs[:, None, :]).reshape(-1, 3))
+    f.index_add_(0, anchor_tri.reshape(-1), (-anchor_L[:, :, None] * fs[:, None, :]).reshape(-1, 3))
+    return f, fs
+
+
+def pair_forces_pt(xe, SW, DR, DS, GW, eps, R, lam, nA, nB, nC, l0):
+    """frictionless force of one integration point on its chosen master triangle, same formula as sliding_fn_pt; xe (n, 7, 3)
+    = the four facet nodes, a, b, c. Returns nodal forces (n, 7, 3). Used for the (autodiff) tangent."""
+    ps, dA = pt_geom(xe[:, 0:4], SW, DR, DS, GW); k = eps * dA; a, b, c = xe[:, 4], xe[:, 5], xe[:, 6]
+    L = closest_on_tris(ps[:, None], a[:, None], b[:, None], c[:, None])[:, 0]
+    q = L[:, 0:1] * a + L[:, 1:2] * b + L[:, 2:3] * c
+    n = L[:, 0:1] * nA + L[:, 1:2] * nB + L[:, 2:3] * nC
+    n = n / n.norm(dim=-1, keepdim=True).clamp_min(1e-30)
+    dv = q - ps; g = (dv * n).sum(-1)
+    lt = (dv - g[:, None] * n + 1e-300).norm(dim=-1)
+    u = (1.0 - lt / l0).clamp(0.0, 1.0); W = u * u * (3 - 2 * u)
+    g = torch.where(dv.norm(dim=-1) < R, g, torch.full_like(g, -1.0))
+    fs = (k * smooth_pos(g + lam / k) * W)[:, None] * n
+    return torch.cat([SW[:, :, None] * fs[:, None, :], -L[:, :, None] * fs[:, None, :]], 1)
+
+
+def pair_tied_pt(xe, SW, DR, DS, GW, eps, L, off, ok):
+    """tied force of one integration point, same formula as tied_fn_pt; xe (n, 7, 3) = the four facet nodes and the anchor
+    triangle. Returns nodal forces (n, 7, 3). Used for the (autodiff) tangent."""
+    ps, dA = pt_geom(xe[:, 0:4], SW, DR, DS, GW)
+    q = (L[:, :, None] * xe[:, 4:7]).sum(1)
+    fs = -(eps * dA)[:, None] * (ps - q - off) * ok[:, None]
+    return torch.cat([SW[:, :, None] * fs[:, None, :], -L[:, :, None] * fs[:, None, :]], 1)

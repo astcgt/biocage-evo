@@ -156,12 +156,20 @@ class NewtonSolver(S.Solver):
 
     def _dynamic_entries(self, x):
         """COO entries of the blocks whose node lists move with the solution (contact pairs) or that switch on and off."""
-        R, C, V = [], [], []; FL = []; FR = []; nonsym = self._nonsym()
+        R, C, V = [], [], []; FL = []; FR = []; PS = []; PT = []; nonsym = self._nonsym()
         def add_blocks(nodes, K):                          # nodes (E, n), K (E, n, 3, n, 3)
             r, c = self._blocks(nodes); R.append(r); C.append(c); V.append(K.reshape(-1))
         for p in self.passes:
             psf = 1.0 if p.plc is None else self.lc(p.plc)
             if psf == 0 or (p.kind == 'tied' and (p.tie_off is None or self.t < p.init_time - 1e-12)): continue
+            if p.pt:                                                      # slave side at the facet integration points: exact tangent of
+                G = (p.SW, p.DR, p.DS, p.GW, p.eps * psf)                 # the force of each point on its 4 facet nodes + 3 master nodes
+                if p.kind == 'tied': PT.append((torch.cat([p.SN, p.anchor_tri], 1), *G, p.anchor_L, p.tie_off, p.anchor_ok.to(DT)))
+                elif p.mu == 0:
+                    tri, L, q, nrm, d = p.project(x); vn = p.vertex_normals(x)
+                    PS.append((torch.cat([p.SN, tri], 1), *G, torch.full_like(p.eps, p.R), p.lam * psf, vn[tri[:, 0]], vn[tri[:, 1]], vn[tri[:, 2]], torch.full_like(p.eps, p.l0)))
+                else: raise NotImplementedError('friction tangent with contact_points="gauss"')
+                continue
             k = p.k * psf
             if p.kind == 'tied':
                 tri, L = p.anchor_tri, p.anchor_L; M = torch.eye(3, dtype=DT, device=self.dev).expand(len(k), 3, 3)
@@ -202,6 +210,15 @@ class NewtonSolver(S.Solver):
             Kc = -dK.permute(1, 2, 3, 0).reshape(len(kk), 21, 21)
             if not nonsym: Kc = 0.5 * (Kc + Kc.transpose(1, 2))
             add_blocks(nodes, Kc.reshape(len(kk), 7, 3, 7, 3))
+        for lst, fn in ((PS, contact.pair_forces_pt), (PT, contact.pair_tied_pt)):
+            if not lst: continue
+            args = [torch.cat([f[i] for f in lst]) for i in range(len(lst[0]))]; nodes, rest = args[0], args[1:]
+            xe = x[nodes]; ne = len(nodes)
+            T = torch.eye(21, dtype=DT, device=self.dev).reshape(21, 1, 7, 3).expand(21, ne, 7, 3)
+            dK = torch.func.vmap(lambda t: torch.func.jvp(lambda y: fn(y, *rest), (xe,), (t,))[1])(T)
+            Kc = -dK.permute(1, 2, 3, 0).reshape(ne, 21, 21)
+            if self.o['matrix'] != 'general' and not nonsym: Kc = 0.5 * (Kc + Kc.transpose(1, 2))
+            add_blocks(nodes, Kc.reshape(ne, 7, 3, 7, 3))
         for Pq in self.pressure:                                          # follower pressure: load stiffness (non-symmetric)
             pv = Pq['scale'] * self.lc(Pq['lc'])
             if pv == 0: continue

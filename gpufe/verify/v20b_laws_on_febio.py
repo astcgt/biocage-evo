@@ -7,7 +7,9 @@ faces and their sum (a cage in balance gives zero: it carries no other load).
 FEBio side: per-facet 'contact pressure' of the plot file (first interface on the facet set = the sliding one), summed as
 pressure x current facet area vector over the top and the bottom face.
 
-usage: v20b_laws_on_febio.py <FEBio parent dir> <window: flexion|extension> <tag>     -> v20b_laws_on_febio_<tag>.json
+usage: v20b_laws_on_febio.py <FEBio parent dir> <window: flexion|extension> <tag> [nodes|gauss]     -> v20b_laws_on_febio_<tag>.json
+(fourth argument: the gpufe option contact_points, default nodes; fifth: the rounding width of the penalty law in mm, default 1e-5 = the
+value gpufe uses in dynamic steps. With the static-step value 0.005 the law is not the one of the window.)
 """
 import os, sys, json
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE))
@@ -17,9 +19,10 @@ import numpy as np, torch
 ROOT = os.path.dirname(os.path.dirname(HERE)); sys.path.insert(0, ROOT)
 import feb, model as mdl, newton
 from common import xplt
-D, w, tag = os.path.abspath(sys.argv[1]), sys.argv[2], sys.argv[3]; W = os.path.join(D, 'w_' + w)
-fb = feb.read(os.path.join(W, 'case.feb')); s = newton.NewtonSolver(mdl.build(fb), dict(verbose=False, log_every=0, auto_penalty_modulus='febio'))
-X0 = s.x.clone(); Xn = np.asarray(fb['X']); rep = dict(prov=provenance(), window=w, states={})
+D, w, tag = os.path.abspath(sys.argv[1]), sys.argv[2], sys.argv[3]; W = os.path.join(D, 'w_' + w); CP = sys.argv[4] if len(sys.argv) > 4 else 'nodes'; DELTA = float(sys.argv[5]) if len(sys.argv) > 5 else 1e-5
+fb = feb.read(os.path.join(W, 'case.feb')); s = newton.NewtonSolver(mdl.build(fb), dict(verbose=False, log_every=0, auto_penalty_modulus='febio', contact_points=CP))
+import contact; contact.DELTA = DELTA                                 # rounding width of the penalty law (gpufe uses 1e-5 mm in dynamic steps, 0.005 mm in static steps)
+X0 = s.x.clone(); Xn = np.asarray(fb['X']); rep = dict(prov=provenance(), window=w, contact_points=CP, contact_delta=DELTA, states={})
 def gp(st, t):
     x = X0 + torch.tensor(np.asarray(st['node']['displacement'][0]).reshape(-1, 3), dtype=X0.dtype, device=X0.device); s.t = t; tot = np.zeros(3); r = {}
     for p in s.passes:

@@ -80,17 +80,67 @@ Development after the read-out (no verdict; p121 is a development design from he
   on the driven rigid body of 0.4 to 7.5 N (largest value in the window; gpufe 0.1 to 0.5 N), but the difference in net
   push in newtons does not follow it (correlation -0.12 over ten windows), and on p121 extension the difference is smooth
   through the two states the verdict filter drops.
-- Cause on the gpufe side, measured on FEBio's own states (`v2/v20b_laws_on_febio_*.json`): the gpufe contact laws
-  ('febio' penalty form, tie formed as FEBio does) are evaluated on the displacement field of FEBio and compared with the
-  sliding contact force FEBio itself reports. Soft development design p012: 52 and 53 N against 56 and 54 N (3 to 6 %
-  low), cage out of balance by 2.5 N. Uniform stiff p131: 53 and 49 N against 20 and 19 N at t 3.5 (2.7 times), 120 and
-  98 N against 70 and 54 N at t 3.95. Mixed-face p121: 37 and 16 N against 6.3 and 5.9 N at t 3.5 (6 and 2.7 times),
-  82 and 28 N against 18.5 and 12.6 N at t 3.95, cage out of balance by 20 to 53 N. The per-facet penalties agree (to
-  2e-3), so the difference is where the gap is taken and summed: gpufe at the slave nodes with their tributary areas,
-  FEBio at the integration points of the slave facets. On soft faces the two agree; on stiff and mixed faces the node rule
-  gives 1.7 to 6 times the force on the same state. The development designs were soft-faced, which is why they agreed.
-- Next for V20: contact evaluated at the facet integration points as an option of gpufe (development), then a new
-  registration on designs gpufe has not seen (the platform's tied coverage run has such FEBio windows).
+- Cause on the gpufe side, measured on FEBio's own states (`gpufe/verify/v20b_laws_on_febio.py`, reports
+  `v2/v20b_laws_on_febio_*_d1e-5.json`; rounding width of the penalty law 1e-5 mm as in the dynamic steps): the gpufe
+  contact laws ('febio' penalty form, tie formed as FEBio does) are evaluated on the displacement field of FEBio and
+  compared with the sliding contact force FEBio itself reports (top / bottom face, N).
+
+  | design (face) | t | FEBio | gpufe law at the slave nodes | cage out of balance | gpufe law at the facet integration points | cage out of balance |
+  |---|---|---|---|---|---|---|
+  | p012 (soft) | 3.5 | 55.8 / 54.3 | 52.1 / 52.8 | 2.6 N | 55.7 / 54.1 | 0.5 N |
+  | p131 (uniform stiff) | 3.5 | 19.6 / 18.6 | 16.3 / 6.4 | 9.4 N | 19.5 / 18.5 | 0.1 N |
+  | p131 | 3.95 | 70.0 / 54.1 | 81.9 / 48.2 | 20.9 N | 69.8 / 53.9 | 0.6 N |
+  | p121 (mixed) | 3.5 | 6.3 / 5.9 | 3.5 / 0.9 | 5.1 N | 6.2 / 5.9 | 0.1 N |
+  | p121 | 3.95 | 18.5 / 12.6 | 26.8 / 11.0 | 16.0 N | 18.2 / 12.5 | 0.5 N |
+
+  With the gap taken and summed at the slave nodes (tributary areas, penalty averaged to the nodes: the gpufe rule of all
+  runs so far) the force on FEBio's state is 0.15 to 1.45 times FEBio's on stiff and mixed faces and 3 to 7 % low on the
+  soft face, and the cage is out of balance by 3 to 21 N. With the new option `contact_points="gauss"` (gap and force at
+  the integration points of the slave facets, penalty of the facet, current area: what FEBio does) the same law gives
+  FEBio's force within 0.3 N and a cage in balance within 0.6 N on all three designs. The development designs of V20
+  were soft-faced, which is why they agreed. (A first version of this table, made with the static-step rounding width
+  0.005 mm by mistake, showed ratios of 1.7 to 6; those numbers were wrong and are withdrawn.)
+- Second difference seen on the way: gpufe rounds the penalty law over 0.005 mm in static steps (1e-5 mm in dynamic
+  steps). On stiff faces the penetration is below 0.001 mm, so in the static steps (insertion, release: where the tie is
+  formed) the rounding can change the force by a large factor (indicative: the window states evaluated with the static
+  width give 3 to 10 times the force). To be tested with `contact_delta`.
+- Development windows with the new option (no verdict; all seven designs are development designs now). mu_squeeze, gpufe /
+  FEBio - 1, node rule (the registered runs and the earlier development runs) against `contact_points="gauss"` with the
+  rounding width 1e-5 mm in every step (`v2/v19_gpufe_dev_v20i_*.json`, `v2/v19_gpufe_dev_v20h_p131_ext_gauss_d1e-5.json`;
+  p121 with the default rounding, `v2/v19_gpufe_dev_v20g_p121_*.json`):
+
+  | window | node rule | integration points | | window | node rule | integration points |
+  |---|---|---|---|---|---|---|
+  | p039 flexion | -1.55 % | -0.61 % | | p039 extension | -1.83 % | +0.38 % |
+  | p046 flexion | +3.55 % | -0.30 % | | p046 extension | +0.29 % | +0.16 % |
+  | p121 flexion | +0.23 % | +0.74 % (default rounding) | | p121 extension | -6.07 % | -0.24 % (default rounding) |
+  | p131 flexion | +2.87 % | +2.04 % | | p131 extension | +0.86 % | +4.04 % |
+  | p137 flexion | +3.34 % | **-8.07 %** | | p137 extension | -2.16 % | +0.46 % |
+  | p012 flexion | +1.23 % | -0.39 % | | p012 extension | +0.03 % | +0.26 % |
+  | p000 flexion | +0.61 % | -1.35 % | | p000 extension | -0.23 % | +0.07 % |
+
+  The option removes the large error on p121 extension and makes ten of fourteen windows agree within 1 %, N_total within
+  0.5 % everywhere (0.8 % before) and the drive moment within 1.7 %. It does not make every window pass: the two windows
+  with the smallest read-outs are 4 % and 8 % off (p131 extension 0.0141, p137 flexion 0.0090; the differences in net push
+  are 0.10 and 0.22 N at about 200 and 310 N normal force), and p137 flexion is worse than with the node rule. With the
+  rounding width 1e-5 mm in the static steps p121 does not converge at t 1.99 (end of the insertion); with the default
+  width it runs. So the contact law is now FEBio's on FEBio's own states, and what is left is the path to the state (the
+  static steps where the tie is formed, the tie formed again at the restart, FEBio's own time steps and tolerances). Not a
+  solved item.
+- Checks of the solver change: the tangent of the new contact against the residual has order 2 down to a relative size of
+  1.5e-5 (`v2/v05_taylor_dev_pt_p121_t3.75.json`); with the default options the two registered deterministic runs
+  of V7 are repeated bit-identically (tied deck `v2/v07_repeat_dev_v20g_T.json`, friction deck
+  `v2/v07_repeat_dev_v20g_F.json`: same increments, same iterations, largest difference 0.0) and gates 1 to 1e pass, so
+  the default path of the solver is unchanged. Friction with the new option is not implemented in the tangent yet (the
+  solver stops with a message).
+- The read-out moves by about 1 % with the rounding width alone: p131 extension with the node rule is +0.86 % at the
+  default width and +0.01 % at 1e-5 mm in every step (`v2/v19_gpufe_dev_v20h_p131_ext_nodes_d1e-5.json`; N_total
+  -0.70 % in both); with the integration points it is +5.22 %, +4.05 % and +4.04 % at the default width, 1e-4 and 1e-5.
+  So on this window the node rule is nearer to FEBio in mu_squeeze and the integration-point rule is nearer in the
+  contact force on FEBio's own states. The two statements are about different things; no rule is better in every window.
+- What a third registration needs: designs gpufe has not seen (the platform's tied coverage sets have such FEBio
+  windows), and a decision of the PI on how a read-out near zero is judged (a relative limit of 5 % on a mu_squeeze of
+  0.009 is 0.00045 absolute; the differences left are below 0.001 absolute in every window). Pending item 59.
 
 Penalty form of the other items: every registered item except V20B ran with the default `auto_penalty_modulus='exact'`
 (V3, V4, V5b, V7, V19, V21A/C/D, V22). FEBio itself uses the lower form on tilted facets. One friction development

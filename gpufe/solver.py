@@ -40,7 +40,7 @@ class Solver:
     def __init__(self, model, opts=None):
         o = dict(compile=True, coarse_every=200, clusters=(('C3', 'C3_'), ('C4', 'C4_'), ('cage', 'cage')), tol_r=1e-4, tol_dx=1e-6, max_iter=200000, min_iter=50, search_every=50, contact_penalty_mult=1.0,
                  friction_override=None, disable_contacts=(), log_every=0, increments_per_step=None, verbose=True,
-                 auto_penalty_modulus='exact')
+                 auto_penalty_modulus='exact', contact_points='nodes')
         o.update(opts or {}); self.o = o
         self.m = model; self.dev = model['dev']; self.feb = model['feb']; N = model['N']
         self.X0 = model['X0']; self.x = self.X0.clone()
@@ -76,9 +76,10 @@ class Solver:
         self._setup_contacts()
         self.mass = self.mass_base.clone()
         for p in self.passes:
-            self.mass.index_add_(0, p.s, 2 * p.k * p.pmax)
+            kq = getattr(p, 'k_mass', p.k)                               # per slave node (k itself is per integration point with contact_points='gauss')
+            self.mass.index_add_(0, p.s, 2 * kq * p.pmax)
             # master nodes share the reaction; add a bound too (each tri node gets at most the node stiffness)
-            self.mass.index_add_(0, p.tri.reshape(-1), (2 * p.k.mean() * p.pmax).expand(p.tri.numel()) / 3)
+            self.mass.index_add_(0, p.tri.reshape(-1), (2 * kq.mean() * p.pmax).expand(p.tri.numel()) / 3)
         self.mass = self.mass * 0.25 * 1.0 + 1e-12          # m >= h^2/4 * row sum (h = 1)
         self.mass_scale = torch.ones(N, dtype=DT, device=self.dev)
         self._setup_clusters()
@@ -148,7 +149,10 @@ class Solver:
                     eps_f = self._face_eps(slave) * pen
                 else:
                     eps_f = np.full(len(slave), pen)
-                p = contact.Pass(slave, master, X, self._node_eps(slave, eps_f), self.dev, kind, mu=mu, search_radius=sr)
+                if self.o['contact_points'] not in ('nodes', 'gauss'): raise ValueError('contact_points: %r' % (self.o['contact_points'],))
+                if self.o['contact_points'] == 'gauss':                       # slave side at the facet integration points, as FEBio
+                    p = contact.Pass(slave, master, X, self._node_eps(slave, eps_f), self.dev, kind, mu=mu, search_radius=sr, eps_face=eps_f, points=True)
+                else: p = contact.Pass(slave, master, X, self._node_eps(slave, eps_f), self.dev, kind, mu=mu, search_radius=sr)
                 p.name = c['name']; p.plc = plc; p.init_time = init; p.tied_done = False
                 p.mu0 = mu; p.mu_lc = c.get('fric_lc') if kind == 'sliding' else None      # friction coefficient = mu0 * load curve
                 p.laugon = kind == 'sliding' and bool(c.get('laugon', 0)); p.atol = c.get('tolerance', 0.1)   # FEBio augmented Lagrangian
