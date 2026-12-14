@@ -23,9 +23,11 @@
    "status": "OPEN"
   },
   "V7": {
-   "status": "FAILED_PART",
-   "note": "registered 2026-12-14: with the option deterministic (off by default) repeated runs are bit-identical (tied p063: same GPU twice and another GPU of the same model; friction p038 extension: same GPU twice); with the default settings two runs differ by 1.2e-4 mm and 0.003 mm (not passed against 1e-6). Not counted as passed until the PI decides whether the option becomes the default (pending item 52)",
-   "audit": "results/gpufe_verify/v2/GPUFE_V7_CONCLUSION_AUDIT.md"
+   "status": "PASSED",
+   "note": "registered 2026-12-14: with the option deterministic (off by default) repeated runs are bit-identical (tied p063: same GPU twice and another GPU of the same model; friction p038 extension: same GPU twice); with the default settings two runs differ by 1.2e-4 mm and 0.003 mm (not passed against 1e-6)",
+   "audit": "results/gpufe_verify/v2/GPUFE_V7_CONCLUSION_AUDIT.md",
+   "caveat": "passed only with the option deterministic on (off by default; on for runs that are compared: PI decision on pending item 52, option A, 2026-12-14, taken from the record in the platform DECISIONS of 2026-12-14 10:5x); with the default settings two runs differ by 1.2e-4 mm and 0.003 mm and the item does not pass",
+   "caveat_zh": "只有打開 deterministic 選項才通過（預設關；要互相比較的計算一律打開：PI 2026-12-14 對待決第 52 題選甲，依平台 DECISIONS 2026-12-14 10:5x 的紀錄）；預設設定下兩次計算差 1.2e-4 與 0.003 mm，不通過"
   },
   "V8": {
    "status": "OPEN"
