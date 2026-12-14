@@ -1,0 +1,119 @@
+{
+ "kind": "block",
+ "params": {
+  "E_up": 10.0,
+  "ratio": 0.5,
+  "Fn": 6.0,
+  "n": 20,
+  "mu": 0.3,
+  "theta": 10.0
+ },
+ "febio_only": false,
+ "febio": {
+  "normal_termination": true,
+  "frame_diff": 0.06666291586489277,
+  "x_end": 0.3386617383299999,
+  "first_time": 0.0
+ },
+ "gpufe": {
+  "shipped": {
+   "converged": true,
+   "increments": 20,
+   "iterations": [
+    21,
+    21
+   ],
+   "A_frame_diff": 3.4743908608098378e-15,
+   "A_pass": true,
+   "B": {
+    "force_rel": 7.643095086946667e-15,
+    "flags_equal": true,
+    "gap_diff": 4.85722573273506e-16,
+    "in_contact": 16,
+    "sticking": 16,
+    "pass": true
+   },
+   "B_rotated_deck": {
+    "force_rel": 4.227176882352041e-15,
+    "flags_equal": true,
+    "gap_diff": 5.412337245047638e-16,
+    "in_contact": 16,
+    "sticking": 16,
+    "pass": true
+   },
+   "C1_balance": 0.0012266586396591833,
+   "C1_pass": true,
+   "C2_lowest_over_Wext": -0.000135442907412897,
+   "C2_pass": true,
+   "W_ext_end": 0.6144281963150046,
+   "U_el_end": 0.37297910904314074,
+   "U_spring_end": 0.23912892272989322,
+   "D_end": 0.0029512920818709487,
+   "x_end": 0.0870613491015293,
+   "stick_end": 1.0,
+   "fade_max": 9.227865315208916e-07,
+   "pass": true
+  },
+  "rmap": {
+   "converged": true,
+   "increments": 20,
+   "iterations": [
+    21,
+    21
+   ],
+   "A_frame_diff": 3.4743908608098378e-15,
+   "A_pass": true,
+   "B": {
+    "force_rel": 4.9281925207994116e-15,
+    "flags_equal": true,
+    "gap_diff": 3.191891195797325e-16,
+    "in_contact": 16,
+    "sticking": 14,
+    "pass": true
+   },
+   "B_rotated_deck": {
+    "force_rel": 5.47357125505646e-15,
+    "flags_equal": true,
+    "gap_diff": 4.2327252813834093e-16,
+    "in_contact": 16,
+    "sticking": 14,
+    "pass": true
+   },
+   "C1_balance": 0.0012322336750616404,
+   "C1_pass": true,
+   "C2_lowest_over_Wext": -0.0001360584812850362,
+   "C2_pass": true,
+   "W_ext_end": 0.6116483269606209,
+   "U_el_end": 0.37195064089557855,
+   "U_spring_end": 0.23966621565517207,
+   "D_end": 0.0007368177950676791,
+   "x_end": 0.0860479093674078,
+   "stick_end": 0.875,
+   "fade_max": 9.227865315208916e-07,
+   "pass": true
+  }
+ },
+ "verdict": {
+  "shipped": "pass",
+  "rmap": "pass"
+ },
+ "prov": {
+  "time": "2026-12-14 19:45:40",
+  "git": "6b8bf92",
+  "dirty_gpufe": true,
+  "inputs": {},
+  "opts": {},
+  "gpu": "0"
+ },
+ "legs": {
+  "shipped": {},
+  "rmap": {
+   "friction_anchor": "return_map"
+  }
+ },
+ "tol": {
+  "slip_mm": 0.001,
+  "energy": 0.01,
+  "objectivity": 1e-09
+ }
+}

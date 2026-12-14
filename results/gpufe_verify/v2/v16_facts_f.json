@@ -1,0 +1,86 @@
+{
+ "params": {
+  "mu": 0.3,
+  "press": 0.04,
+  "drag": 0.3
+ },
+ "tol": 0.01,
+ "febio": {
+  "prod": {
+   "normal_termination": true,
+   "increments": 41,
+   "q": [
+    0.126891082336783,
+    0.2334371836411917,
+    0.29467779311187803,
+    0.29459493141459014,
+    0.2944923947127471,
+    0.29438875716654717,
+    0.2942860196831888,
+    0.2941841650031408,
+    0.29408335700179467,
+    0.2939836584441794,
+    0.29388513805924643,
+    0.29387534071850097,
+    0.29388045147083086,
+    0.29388641811908767,
+    0.2938952677880436,
+    0.2939170767216088,
+    0.2939379698068982,
+    0.29395796373916183,
+    0.2939769929795212,
+    0.29399500476406665
+   ],
+   "q_end": 0.29399500476406665,
+   "Fz_end": 28.14931139362099
+  },
+  "stickmem": {
+   "normal_termination": false
+  }
+ },
+ "gpufe": {},
+ "febio_only": true,
+ "verdict": {},
+ "prov": {
+  "time": "2026-12-14 19:01:12",
+  "git": "abd7990",
+  "dirty_gpufe": true,
+  "inputs": {},
+  "opts": {},
+  "gpu": ""
+ },
+ "legs": {
+  "reset": {
+   "opts": {},
+   "reset_rule": true,
+   "against": "prod"
+  },
+  "reset_fp": {
+   "opts": {
+    "auto_penalty_modulus": "febio"
+   },
+   "reset_rule": true,
+   "against": "prod"
+  },
+  "rmap": {
+   "opts": {
+    "friction_anchor": "return_map"
+   },
+   "reset_rule": false,
+   "against": "stickmem"
+  },
+  "rmap_fp": {
+   "opts": {
+    "friction_anchor": "return_map",
+    "auto_penalty_modulus": "febio"
+   },
+   "reset_rule": false,
+   "against": "stickmem"
+  },
+  "shipped": {
+   "opts": {},
+   "reset_rule": false,
+   "against": null
+  }
+ }
+}
