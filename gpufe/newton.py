@@ -156,7 +156,7 @@ class NewtonSolver(S.Solver):
 
     def _dynamic_entries(self, x):
         """COO entries of the blocks whose node lists move with the solution (contact pairs) or that switch on and off."""
-        R, C, V = [], [], []; FL = []; FR = []; PS = []; PT = []; nonsym = self._nonsym()
+        R, C, V = [], [], []; FL = []; FR = []; PS = []; PT = []; PN = []; nonsym = self._nonsym()
         def add_blocks(nodes, K):                          # nodes (E, n), K (E, n, 3, n, 3)
             r, c = self._blocks(nodes); R.append(r); C.append(c); V.append(K.reshape(-1))
         for p in self.passes:
@@ -165,6 +165,9 @@ class NewtonSolver(S.Solver):
             if p.pt:                                                      # slave side at the facet integration points: exact tangent of
                 G = (p.SW, p.DR, p.DS, p.GW, p.eps * psf)                 # the force of each point on its 4 facet nodes + 3 master nodes
                 if p.kind == 'tied': PT.append((torch.cat([p.SN, p.anchor_tri], 1), *G, p.anchor_L, p.tie_off, p.anchor_ok.to(DT)))
+                elif p.mu == 0 and p.sn:                                  # contact direction of the slave facet
+                    tri = p.project(x)[0]
+                    PN.append((torch.cat([p.SN, tri], 1), *G, torch.full_like(p.eps, p.R), p.lam * psf, torch.full_like(p.eps, p.l0)))
                 elif p.mu == 0:
                     tri, L, q, nrm, d = p.project(x); vn = p.vertex_normals(x)
                     PS.append((torch.cat([p.SN, tri], 1), *G, torch.full_like(p.eps, p.R), p.lam * psf, vn[tri[:, 0]], vn[tri[:, 1]], vn[tri[:, 2]], torch.full_like(p.eps, p.l0)))
@@ -210,7 +213,7 @@ class NewtonSolver(S.Solver):
             Kc = -dK.permute(1, 2, 3, 0).reshape(len(kk), 21, 21)
             if not nonsym: Kc = 0.5 * (Kc + Kc.transpose(1, 2))
             add_blocks(nodes, Kc.reshape(len(kk), 7, 3, 7, 3))
-        for lst, fn in ((PS, contact.pair_forces_pt), (PT, contact.pair_tied_pt)):
+        for lst, fn in ((PS, contact.pair_forces_pt), (PN, contact.pair_forces_ptn), (PT, contact.pair_tied_pt)):
             if not lst: continue
             args = [torch.cat([f[i] for f in lst]) for i in range(len(lst[0]))]; nodes, rest = args[0], args[1:]
             xe = x[nodes]; ne = len(nodes)

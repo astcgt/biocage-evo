@@ -97,8 +97,11 @@ class Pass:
     (facet_points; penalty of the point's own facet, area of the current facet), as FEBio's sliding-elastic and tied-elastic
     interfaces do; the per-point arrays (anchor, gap, forces, multiplier) then have one row per integration point, and s
     stays the list of slave nodes."""
-    def __init__(self, slave_faces, master_faces, X, eps_node, dev, kind, mu=0.0, search_radius=1.0, k_cand=8, eps_face=None, points=False):
+    def __init__(self, slave_faces, master_faces, X, eps_node, dev, kind, mu=0.0, search_radius=1.0, k_cand=8, eps_face=None, points=False, slave_normal=False):
         self.kind = kind; self.mu = mu; self.R = search_radius; self.K = k_cand
+        self.sn = bool(slave_normal)                                  # contact direction = normal of the slave facet at the point (points only)
+        if self.sn and not points: raise ValueError('contact_normal="slave" needs contact_points="gauss"')
+        if self.sn and kind != 'tied' and mu > 0: raise NotImplementedError('friction with contact_normal="slave"')
         self.fric = mu > 0                                            # friction branch on / off; mu itself may follow a load curve
         nodes, A, _ = node_areas(slave_faces, X)
         self.s = torch.tensor(nodes, device=dev); self.A = torch.tensor(A, dtype=DT, device=dev)
@@ -179,7 +182,7 @@ class Pass:
         if self.cand is None: self.search(x)
         if self.pt:
             if self._fn is None:
-                fn = tied_fn_pt if self.kind == 'tied' else sliding_fn_pt
+                fn = tied_fn_pt if self.kind == 'tied' else (sliding_fn_ptn if self.sn else sliding_fn_pt)
                 self._fn = torch.compile(fn, dynamic=False) if COMPILE else fn
             G = (self.SN, self.SW, self.DR, self.DS, self.GW, self.eps * psf)
             if self.kind == 'tied':
@@ -405,4 +408,64 @@ def pair_tied_pt(xe, SW, DR, DS, GW, eps, L, off, ok):
     ps, dA = pt_geom(xe[:, 0:4], SW, DR, DS, GW)
     q = (L[:, :, None] * xe[:, 4:7]).sum(1)
     fs = -(eps * dA)[:, None] * (ps - q - off) * ok[:, None]
+    return torch.cat([SW[:, :, None] * fs[:, None, :], -L[:, :, None] * fs[:, None, :]], 1)
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# integration points with the contact direction of the slave facet (Pass with points=True, slave_normal=True): FEBio's
+# sliding-elastic geometry. The direction is the unit normal nu of the slave facet at the point (current positions,
+# towards the master); the point is projected along nu onto the plane of its closest master triangle; the gap is
+# g = nu . (ps - q) (> 0: penetration); the force -p nu acts on the point and +p nu on the master at q. The two forces
+# are on one line, so the pair has no moment. Frictionless only.
+def pt_geom_n(xs, SW, DR, DS, GW):
+    """xs (n, 4, 3) facet nodes -> position (n, 3), current area (n,) and unit facet normal (n, 3) of each point."""
+    ps = (SW[:, :, None] * xs).sum(1)
+    g0 = (DR[:, :, None] * xs).sum(1); g1 = (DS[:, :, None] * xs).sum(1)
+    cr = torch.cross(g0, g1, dim=-1); nn = torch.sqrt((cr ** 2).sum(-1) + 1e-300)
+    return ps, GW * nn, cr / nn[:, None]
+
+
+def slave_ray(ps, nu, a, b, c, qc, l0: float):
+    """gap g along nu to the plane of the triangle a, b, c, barycentrics L of the hit q = ps - g nu (not clamped), fade W
+    from the closest point qc (as gap_normal: 1 inside the surface, 0 at an offset l0 beside its boundary) and the
+    'facing' flag (the triangle normal is against nu)."""
+    e1 = b - a; e2 = c - a
+    nt = torch.cross(e1, e2, dim=-1); nt = nt / nt.norm(dim=-1, keepdim=True).clamp_min(1e-30)
+    den = (nt * nu).sum(-1); face = den < -0.2
+    g = (nt * (ps - a)).sum(-1) / torch.where(face, den, torch.full_like(den, -1.0))
+    v = ps - g[:, None] * nu - a
+    d11 = (e1 * e1).sum(-1); d12 = (e1 * e2).sum(-1); d22 = (e2 * e2).sum(-1); v1 = (v * e1).sum(-1); v2 = (v * e2).sum(-1)
+    det = (d11 * d22 - d12 * d12).clamp_min(1e-300)
+    l1 = (d22 * v1 - d12 * v2) / det; l2 = (d11 * v2 - d12 * v1) / det
+    L = torch.stack([1.0 - l1 - l2, l1, l2], -1)
+    dv = qc - ps
+    lt = (dv - (dv * nt).sum(-1, keepdim=True) * nt + 1e-300).norm(dim=-1)
+    u = (1.0 - lt / l0).clamp(0.0, 1.0); W = u * u * (3 - 2 * u)
+    return g, L, W, face
+
+
+def sliding_fn_ptn(x, SN, SW, DR, DS, GW, eps, T, R: float, mu, anchor_tri, anchor_L, anchor_ok, N: int, lam, tri_all, l0: float, fric: bool):
+    """same arguments and results as sliding_fn_pt (the friction arguments are not used)."""
+    ps, dA, nu = pt_geom_n(x[SN], SW, DR, DS, GW); k = eps * dA
+    tri, Lc, qc, nf, d = _project(ps, T, x)
+    g, L, W, face = slave_ray(ps, nu, x[tri[:, 0]], x[tri[:, 1]], x[tri[:, 2]], qc, l0)
+    g = torch.where((d < R) & face, g, torch.full_like(g, -1.0))
+    pn = k * smooth_pos(g + lam / k) * W
+    fs = -pn[:, None] * nu
+    f = torch.zeros(N, 3, dtype=x.dtype, device=x.device)
+    f.index_add_(0, SN.reshape(-1), (SW[:, :, None] * fs[:, None, :]).reshape(-1, 3))
+    f.index_add_(0, tri.reshape(-1), (-L[:, :, None] * fs[:, None, :]).reshape(-1, 3))
+    return f, fs, pn, torch.zeros_like(g, dtype=torch.bool), g
+
+
+def pair_forces_ptn(xe, SW, DR, DS, GW, eps, R, lam, l0):
+    """force of one integration point on its chosen master triangle, same formula as sliding_fn_ptn; xe (n, 7, 3) = the
+    four facet nodes, a, b, c. Returns nodal forces (n, 7, 3). Used for the (autodiff) tangent: every term depends on
+    these seven nodes only, so the tangent is the exact one."""
+    ps, dA, nu = pt_geom_n(xe[:, 0:4], SW, DR, DS, GW); k = eps * dA; a, b, c = xe[:, 4], xe[:, 5], xe[:, 6]
+    Lc = closest_on_tris(ps[:, None], a[:, None], b[:, None], c[:, None])[:, 0]
+    qc = Lc[:, 0:1] * a + Lc[:, 1:2] * b + Lc[:, 2:3] * c
+    g, L, W, face = slave_ray(ps, nu, a, b, c, qc, l0)
+    g = torch.where(((qc - ps).norm(dim=-1) < R) & face, g, torch.full_like(g, -1.0))
+    fs = -(k * smooth_pos(g + lam / k) * W)[:, None] * nu
     return torch.cat([SW[:, :, None] * fs[:, None, :], -L[:, :, None] * fs[:, None, :]], 1)

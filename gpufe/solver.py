@@ -40,7 +40,7 @@ class Solver:
     def __init__(self, model, opts=None):
         o = dict(compile=True, coarse_every=200, clusters=(('C3', 'C3_'), ('C4', 'C4_'), ('cage', 'cage')), tol_r=1e-4, tol_dx=1e-6, max_iter=200000, min_iter=50, search_every=50, contact_penalty_mult=1.0,
                  friction_override=None, disable_contacts=(), log_every=0, increments_per_step=None, verbose=True,
-                 auto_penalty_modulus='exact', contact_points='nodes')
+                 auto_penalty_modulus='exact', contact_points='nodes', contact_normal='master')
         o.update(opts or {}); self.o = o
         self.m = model; self.dev = model['dev']; self.feb = model['feb']; N = model['N']
         self.X0 = model['X0']; self.x = self.X0.clone()
@@ -150,8 +150,11 @@ class Solver:
                 else:
                     eps_f = np.full(len(slave), pen)
                 if self.o['contact_points'] not in ('nodes', 'gauss'): raise ValueError('contact_points: %r' % (self.o['contact_points'],))
+                if self.o['contact_normal'] not in ('master', 'slave'): raise ValueError('contact_normal: %r' % (self.o['contact_normal'],))
+                if self.o['contact_normal'] == 'slave' and self.o['contact_points'] != 'gauss': raise ValueError('contact_normal="slave" needs contact_points="gauss"')
                 if self.o['contact_points'] == 'gauss':                       # slave side at the facet integration points, as FEBio
-                    p = contact.Pass(slave, master, X, self._node_eps(slave, eps_f), self.dev, kind, mu=mu, search_radius=sr, eps_face=eps_f, points=True)
+                    p = contact.Pass(slave, master, X, self._node_eps(slave, eps_f), self.dev, kind, mu=mu, search_radius=sr, eps_face=eps_f, points=True,
+                                     slave_normal=self.o['contact_normal'] == 'slave')   # 'slave': FEBio's contact direction (normal of the slave facet at the point)
                 else: p = contact.Pass(slave, master, X, self._node_eps(slave, eps_f), self.dev, kind, mu=mu, search_radius=sr)
                 p.name = c['name']; p.plc = plc; p.init_time = init; p.tied_done = False
                 p.mu0 = mu; p.mu_lc = c.get('fric_lc') if kind == 'sliding' else None      # friction coefficient = mu0 * load curve
