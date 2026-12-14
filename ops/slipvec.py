@@ -205,7 +205,86 @@ def selftest():
     print('face_profile', 'OK' if ok else f'FAIL {a} {b}'); return ok
 
 
+# ---- SLIPVEC2 (pre-registration results/method/fric/SLIPVEC2_PREREGISTRATION.md, 2026-12-14 22:58) ----
+OUT2 = os.path.join(E, 'results/method/fric/slipvec2.json'); FILL_TOL = 0.05
+
+
+def rules2():
+    d = json.load(open(OUT)); val = d['validation']; rows = [v for v in val.values() if 'profile' in v]
+    faces = [v['profile'][s] for v in rows for s in SURF]
+    g1 = all(abs(f['ratio_p50'] - MU) <= 0.015 and f['ratio_max'] <= 1.2 * MU for f in faces)
+    g2 = len(rows) == 20 and all(v['profile'][s]['U'] is not None for v in rows for s in SURF) and all(v['profile']['U_both'] is not None for v in rows)
+    out = dict(_meta=dict(prereg='results/method/fric/SLIPVEC2_PREREGISTRATION.md', gate1=dict(passed=g1, note='threshold set after seeing the SLIPVEC gate read-outs: a record, not a test'), gate2=dict(passed=g2)))
+    if g1 and g2:
+        on = np.array([v['mu_onset'] for v in rows]); muU = np.array([MU * max(v['profile']['cage_top']['U'], v['profile']['cage_bot']['U']) for v in rows])
+        muB = np.array([MU * v['profile']['U_both'] for v in rows]); lb = np.array(['LB' in v['window'] for v in rows]); ag = lambda x: np.abs(x - on) <= BAND
+        out['rules'] = dict(rule1=dict(muU_agree=int(ag(muU).sum()), n=20, verdict='通過' if ag(muU).sum() >= 14 else '不通過'),
+                            rule2=dict(lateral_muUboth_agree=int(ag(muB)[lb].sum()), n=int(lb.sum()), verdict='通過' if ag(muB)[lb].sum() >= 7 else '不通過'),
+                            rule3=dict(flex_ext_muU_agree=int(ag(muU)[~lb].sum()), n=int((~lb).sum()), verdict='通過' if ag(muU)[~lb].sum() >= 7 else '不通過'))
+        out['per_window'] = [dict(design=v['design'], window=v['window'], mode=v.get('mode'), mu_onset=float(o), mu_U=float(a), mu_Uboth=float(b),
+                                  U_top=v['profile']['cage_top']['U'], U_bot=v['profile']['cage_bot']['U'], C_top=v['profile']['cage_top']['C'],
+                                  C_bot=v['profile']['cage_bot']['C'], S_top=v['profile']['cage_top']['S'], S_bot=v['profile']['cage_bot']['S'])
+                             for v, o, a, b in zip(rows, on, muU, muB)]
+    else: out['rules'] = 'void: a gate failed'
+    prev = json.load(open(OUT2)) if os.path.exists(OUT2) else {}
+    out['fill'] = prev.get('fill'); json.dump(out, open(OUT2, 'w'), indent=1, default=float)
+    print(json.dumps({k: v for k, v in out.items() if k not in ('per_window', 'fill')}, indent=1, ensure_ascii=False))
+
+
+def profile_nearest(cd, t_list):
+    X0, quads = surfaces(cd); S = read_states(os.path.join(cd, 'case.xplt'), t_list, tol=FILL_TOL)
+    Xref = np.zeros((max(X0) + 1, 3))
+    for i, x in X0.items(): Xref[i] = x
+    res = {}
+    for t in t_list:
+        if not S: res[t] = dict(error='no state within %.2f' % FILL_TOL); continue
+        st = min(S, key=lambda s: abs(s['time'] - t))
+        if abs(st['time'] - t) > FILL_TOL: res[t] = dict(error='no state within %.2f' % FILL_TOL); continue
+        U = next(iter(st['node']['displacement'].values())); Xcur = Xref.copy(); Xcur[1:len(U) + 1] += U
+        tr, pr = st['face'].get('contact traction', {}), st['face'].get('contact pressure', {})
+        if not all(s in tr and s in pr for s in SURF): res[t] = dict(error='face data missing'); continue
+        row = {s: face_profile(tr[s], pr[s], quads[s], Xcur) for s in SURF}
+        Ft = sum(np.array(row[s]['Ft_N']) for s in SURF); Fn = sum(row[s]['Fn_N'] for s in SURF)
+        row['U_both'] = float(np.linalg.norm(Ft) / (MU * Fn)) if Fn > 0 else None; row['t_state'] = st['time']; row['dt'] = float(st['time'] - t)
+        res[t] = row
+    return res
+
+
+def job2(a):
+    key, cd, ts = a
+    try: return key, profile_nearest(cd, ts)
+    except Exception as ex: return key, dict(error=repr(ex))
+
+
+def fill2(jobs):
+    fill, tasks = {}, []
+    ver = json.load(open(os.path.join(E, 'results/method/fric/verdicts.json')))
+    for p, d in ver.items():
+        if p.startswith('_'): continue
+        for w in ('extension', 'flexion'):
+            x = d['windows'].get(w)
+            if not x or not x.get('set'): continue
+            cd = os.path.join(R, x['set'], x['case_dir'], f'w_{w}')
+            src = os.path.join(E, f'results/method/obs01/FRIC__{p}__{w}.' + ('t19rom.json' if w == 'extension' else 'e04.json'))
+            if not os.path.isdir(cd) or not os.path.exists(src): fill[f'{p}/{w}'] = dict(error='window or time source missing'); continue
+            j = json.load(open(src)); t = j['t_eval'] if w == 'extension' else j['windows'][w]['t']
+            fill[f'{p}/{w}'] = dict(set=x['set'], read_at='ROM' if w == 'extension' else 'e04 evaluation time', t=t); tasks.append((f'{p}/{w}', cd, [t]))
+    from multiprocessing import Pool
+    with Pool(jobs) as pool: done = pool.map(job2, tasks, chunksize=1)
+    for k, res in done:
+        r = res if 'error' in res else next(iter(res.values()))
+        if 'error' in r: fill[k]['error'] = r['error']; continue
+        fill[k].update(t_state=r['t_state'], dt=r['dt'], U_top=r['cage_top']['U'], U_bot=r['cage_bot']['U'], U_both=r['U_both'],
+                       C_top=r['cage_top']['C'], C_bot=r['cage_bot']['C'], S_top=r['cage_top']['S'], S_bot=r['cage_bot']['S'])
+    prev = json.load(open(OUT2)) if os.path.exists(OUT2) else {}
+    prev['fill'] = fill; json.dump(prev, open(OUT2, 'w'), indent=1, default=float)
+    print('fill rows', len(fill), 'computed', sum(1 for v in fill.values() if 'error' not in v), {e: sum(1 for v in fill.values() if v.get('error') == e) for e in set(v.get('error') for v in fill.values() if 'error' in v)})
+
+
 if __name__ == '__main__':
-    ap = argparse.ArgumentParser(); ap.add_argument('--jobs', type=int, default=6); ap.add_argument('--test', action='store_true'); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument('--jobs', type=int, default=6); ap.add_argument('--test', action='store_true')
+    ap.add_argument('--rules2', action='store_true'); ap.add_argument('--fill2', action='store_true'); a = ap.parse_args()
     if a.test: sys.exit(0 if selftest() else 1)
+    if a.rules2: rules2(); sys.exit(0)
+    if a.fill2: fill2(a.jobs); sys.exit(0)
     main(a.jobs)
