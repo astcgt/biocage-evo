@@ -164,6 +164,51 @@ for k, r in list(best.items()):
                               margin_basis=MARGIN_BASIS[src] + ('; applied to a route-E (relative-drive) stick-law window although the margin was measured on joint-driven pairs - approximation (audit 2026-11-13 S5)' if r['set'] in ('physio_fric5r', 'physio_relGr') else ''), first_increment_pattern=folded_early(r),
                               superseded=dict(set=r['set'], case_dir=r.get('case_dir'), t_last=log_tail(r['set'], r.get('case_dir'), r['window'])[1]))
         best[k] = fb
+# MU03_DT_STEP (pre-registration results/method/fric/MU03_DT_STEP_PREREGISTRATION.md, verdict 通過, audit MU03_DT_STEP_CONCLUSION_AUDIT.md;
+# PI pending item 39 (b), chosen 2026-12-14): the small-window-step windows classified 算得出 by their registered read-outs replace the slot ONLY
+# where no production-step mu 0.3 window reached an evaluation point. Explicit (design, window) whitelist from the three read-out files
+# (mu03_dt_pilot2_p104.json, mu03_dt_ext.json classes.computable, mu03_dt_step.json new_windows 算得出); the step-comparison windows
+# (p061 / p129 extension, p079 flexion, p086 / p146 extension) keep their production slot, p079 extension (讀值不可用) and p104_void1 are not used.
+# Small-step rows stay out of MU03_SETS, so they do not feed the 0.35 -> 0.3 shift statistics (mu_shift_max_mm). The evaluation point follows
+# this program's rule (1.5 N m when reached, else intact ROM); the registered read-outs were at intact ROM.
+SMALL_STEP_SETS = ('pilot_mu03Grdt', 'pilot_mu03rdt5')
+for s_ in SMALL_STEP_SETS:
+    MU[s_] = 0.3; WINDOW_LAW[s_] = 'stick memory (patch 6+7)'; WINDOW_DRIVE[s_] = WINDOW_DRIVE['physio_fric5r']
+PROCESS['pilot_mu03Grdt'] = PROCESS['physio_relG']; PROCESS['pilot_mu03rdt5'] = PROCESS['physio_fric5']
+def _small_step_whitelist():
+    wl = {}
+    j = json.load(open(os.path.join(OUT, 'mu03_dt_pilot2_p104.json')))
+    if j.get('verdict') == 'computable': wl[('p104', 'extension')] = 'pilot_mu03Grdt'
+    for p_ in json.load(open(os.path.join(OUT, 'mu03_dt_ext.json')))['classes'].get('computable', []): wl[(p_, 'extension')] = 'pilot_mu03Grdt'
+    st = json.load(open(os.path.join(OUT, 'mu03_dt_step.json')))
+    if st.get('verdict') == '通過':
+        for x in st['new_windows']:
+            if x['class_small'] == '算得出': wl[(x['design'], x['window'])] = 'pilot_mu03rdt5'
+    else: wl = {}                                                     # registered rule: only after 通過
+    return wl
+SMALL_STEP = _small_step_whitelist(); small_step_log = []
+for (p_, wn_), s_ in sorted(SMALL_STEP.items()):
+    cur = best.get((p_, wn_))
+    if cur is not None and cur['set'] in MU03_SETS and (cur.get('rom_reached') or cur.get('fric_reached')):
+        small_step_log.append(dict(design=p_, window=wn_, used=False, why='a production-step mu 0.3 window reached an evaluation point')); continue
+    cd_ = R + f'{s_}/{p_}/w_{wn_}'; f_ = one(cd_)
+    if not f_: small_step_log.append(dict(design=p_, window=wn_, used=False, why='e04 failed')); continue
+    r_ = json.load(open(f_))['windows'][wn_]; u_ = r_['cage_translation_tied_mm']
+    row_ = dict(set=s_, design=p_, case_dir=p_, window=wn_, insertion_process=PROCESS.get(s_), window_law=WINDOW_LAW.get(s_), window_drive=WINDOW_DRIVE.get(s_),
+                fric_reached=r_['target_reached'], fric_M=r_['M_at_target'], fric_translation_mm=math.hypot(u_[0], u_[1]), fric_posterior_mm=-u_[0], window_check=r_.get('window_check'),
+                fric_mu_from_tractions=r_['mu_squeeze'], small_step=dict(window_dt=0.005, rule='small window step (pending item 39 b)', replaced=dict(set=(cur or {}).get('set'), case_dir=(cur or {}).get('case_dir'), fallback=bool((cur or {}).get('fallback')))))
+    t_ = tied.get(p_, {}).get(wn_)                              # same tied reference fields as the other rows (QA D-20261215-11 follow-up: compare.json rows share one layout)
+    row_.update(tied_mu_squeeze=t_['mu_squeeze'] if t_ else None, tied_slip_bound_mm=t_['one_face_slip_bound_mm'] if t_ else None,
+                tied_translation_mm=math.hypot(*t_['cage_translation_tied_mm'][:2]) if t_ else None, tied_source=t_['source'] if t_ else None)
+    row_.update(at_intact_rom(cd_, wn_))
+    if not (row_.get('rom_reached') or row_.get('fric_reached')): small_step_log.append(dict(design=p_, window=wn_, used=False, why='no evaluation point in this program')); continue
+    best[(p_, wn_)] = row_
+    small_step_log.append(dict(design=p_, window=wn_, used=True, set=s_, eval_point='1.5Nm' if row_['fric_reached'] else 'ROM', replaced_set=(cur or {}).get('set')))
+json.dump(small_step_log, open(os.path.join(OUT, 'small_step_slots.json'), 'w'), indent=1)
+# 2026-12-15 (QA D-20261215-11): the used small-step rows go into compare.json too. fric_compression.py takes t_rom from compare.json; without
+# these rows the 9 extension slots judged at intact ROM got no compression read (holds None) although the rule (2026-12-08) reads at that state.
+rows += [best[(x['design'], x['window'])] for x in small_step_log if x['used']]
+json.dump(rows, open(os.path.join(OUT, 'compare.json'), 'w'), indent=1)
 verd = {}
 for (p, wn), r in sorted(best.items()):
     d = verd.setdefault(p, dict(verdict=None, reasons=[], windows={}, missing=[]))
@@ -181,7 +226,7 @@ for (p, wn), r in sorted(best.items()):
     elif ev_point and GREY_LO <= post <= GREY_HI: grey.append(f'{wn}@{ev_point} post {post:.3f} in grey zone [{GREY_LO}, {GREY_HI}]')
     d['windows'][wn] = dict(set=r['set'], case_dir=r.get('case_dir'), window_drive=r.get('window_drive'), window_solver=SOLVER(r['set']), grey_sub=(None if post is None else ('grey-low' if GREY_LO <= post < 0.50 else 'grey-high' if 0.50 <= post <= GREY_HI else None)), usable=usable, eval_point=ev_point, monotonic=(r.get('window_check') or {}).get('monotonic'),
                             u_h_at_rom=r.get('u_h_at_rom'), post_at_rom=r.get('post_at_rom'), u_h_at_1p5Nm=r.get('fric_translation_mm'), post_at_1p5Nm=r.get('fric_posterior_mm'),
-                            rot_max_deg=r.get('rot_max_deg'), bad=bad, grey=grey, fallback=r.get('fallback'), insertion_process=r.get('insertion_process'), window_law=r.get('window_law'))
+                            rot_max_deg=r.get('rot_max_deg'), bad=bad, grey=grey, fallback=r.get('fallback'), insertion_process=r.get('insertion_process'), window_law=r.get('window_law'), small_step=r.get('small_step'))
     d['reasons'] += bad; d.setdefault('grey', []).extend(grey)
 for p, d in verd.items():
     d['missing'] = [w for w in REQ if not d['windows'].get(w, {}).get('usable')]
@@ -244,7 +289,7 @@ for _d in verd.values():                          # audit D-20261121-B1/7: every
         if _w.get('set'): _w['mu'] = MU.get(_w['set'], 0.35)
 best35 = {}
 for r in rows:                                   # the winner per (design, window) WITHOUT the mu 0.3 sets = the mu 0.35 result kept on file
-    if 'note' in r or r['set'] in FALLBACK_ONLY or r['set'] in MU03_SETS: continue
+    if 'note' in r or r['set'] in FALLBACK_ONLY or r['set'] in MU03_SETS or r['set'] in SMALL_STEP_SETS: continue   # small-step rows are mu 0.3 (in compare.json since QA D-20261215-11)
     k = (r['design'], r['window']); _key = (r['set'] in STICK_SETS, bool(r.get('fric_reached') or r.get('rom_reached')) if r['set'] in STICK_SETS else False, RANK[r['set']])
     if k not in best35 or _key > best35[k][0]: best35[k] = (_key, r)
 _shifts = []

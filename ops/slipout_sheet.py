@@ -59,7 +59,11 @@ def holdout(v):
 def tags(row):
     t = []
     s = row['screening']
-    if s.get('governing_motion'): t.append('screening: ' + ('lateral bending' if s['governing_motion'].startswith('LB') else ('axial rotation' if s['governing_motion'].startswith('AR') else s['governing_motion'])) + ' needs the most friction')
+    if s.get('governing_motion'):
+        mname = 'lateral bending' if s['governing_motion'].startswith('LB') else ('axial rotation' if s['governing_motion'].startswith('AR') else s['governing_motion'])
+        # 2026-12-15 (QA D-20261214-45): where the friction ramp test measured an onset above the tied value, the tied ranking names no governing motion
+        if (row.get('min_friction_coefficient') or {}).get('below_direct_lower_bound'): t.append('screening ranks ' + mname + ' highest (ranking only: the friction ramp test measured onset above the tied value; no governing motion stated)')
+        else: t.append('screening: ' + mname + ' needs the most friction')
     f = row['friction_mu03']
     sens = [w for w, x in (f.get('windows') or {}).items() if x.get('change_vs_mu035_mm') is not None and abs(x['change_vs_mu035_mm']) > U_READ]
     ins = [w for w, x in (f.get('windows') or {}).items() if x.get('change_vs_mu035_mm') is not None and abs(x['change_vs_mu035_mm']) <= U_READ]
@@ -148,6 +152,7 @@ def build():
                       else (dict(value=scr['coverage_run']['mu_req_max'], basis='screening (coverage run, one amplitude pass' + (', lower bound' if scr['coverage_run']['lower_bound'] or not scr['coverage_run']['six_windows'] else '') + ('' if scr['coverage_run']['six_windows'] else ', from %d of 6 windows' % sum(v is not None for v in scr['coverage_run']['mu_req_per_motion'].values()))
                                  + '; verdict class ' + str(scr['reason_none']) + ')', governing_motion=scr['coverage_run']['governing_motion']) if scr.get('coverage_run')
                             else dict(value=None, basis='none: ' + (scr['reason_none'] or 'no read-out'), governing_motion=None))))
+        if best.get('below_direct_lower_bound'): best['screening_top_motion'], best['governing_motion'] = best['governing_motion'], None   # QA D-20261214-45: ranking only, no governing motion
         row = dict(design=p, family=r.get('family'), d_mm=fnum(r.get('d_mm')), E_soft=fnum(r.get('hp_E_soft')), E_hard=fnum(r.get('hp_E_hard')), theta=fnum(r.get('hp_theta')),
                    min_friction_coefficient=best, screening=scr, friction_mu03=fr, direct_test=direct, repeated_motion=cyc,
                    computability=dict(screening=scr['available'], screening_coverage_run=bool(scr.get('coverage_run')), friction_single_motion=bool(fv and fv.get('verdict') != 'open'), direct_test=bool(direct.get('all_six_resolved')), repeated_motion=bool(cyc.get('complete'))))

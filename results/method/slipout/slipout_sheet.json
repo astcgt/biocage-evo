@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "generated": "2026-12-14 23:08",
+  "generated": "2026-12-15 01:11",
   "n": 149,
   "limits": {
    "posterior_mm": 0.55,
@@ -295,9 +295,10 @@
    "min_friction_coefficient": {
     "value": 0.126,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_right",
+    "governing_motion": null,
     "direct_lower_bound": 0.20016529292716692,
-    "below_direct_lower_bound": true
+    "below_direct_lower_bound": true,
+    "screening_top_motion": "LB_right"
    },
    "screening": {
     "available": true,
@@ -466,7 +467,7 @@
     }
    },
    "observation_tags": [
-    "screening: lateral bending needs the most friction",
+    "screening ranks lateral bending highest (ranking only: the friction ramp test measured onset above the tied value; no governing motion stated)",
     "translation changes with the coefficient between 0.30 and 0.35 (flexion): partial slip likely",
     "flexion: in-plane translation over 1.0 mm at the intact range of motion"
    ],
@@ -5193,9 +5194,10 @@
    "min_friction_coefficient": {
     "value": 0.1146,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_left",
+    "governing_motion": null,
     "direct_lower_bound": 0.18449024705722503,
-    "below_direct_lower_bound": true
+    "below_direct_lower_bound": true,
+    "screening_top_motion": "LB_left"
    },
    "screening": {
     "available": true,
@@ -5364,7 +5366,7 @@
     }
    },
    "observation_tags": [
-    "screening: lateral bending needs the most friction",
+    "screening ranks lateral bending highest (ranking only: the friction ramp test measured onset above the tied value; no governing motion stated)",
     "translation does not change between 0.30 and 0.35: not friction-limited at this level (elastic / rocking motion likely)",
     "flexion: in-plane translation over 1.0 mm at the intact range of motion"
    ],
@@ -8465,9 +8467,10 @@
    "min_friction_coefficient": {
     "value": 0.1347,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_right",
+    "governing_motion": null,
     "direct_lower_bound": 0.19012449978673243,
-    "below_direct_lower_bound": true
+    "below_direct_lower_bound": true,
+    "screening_top_motion": "LB_right"
    },
    "screening": {
     "available": true,
@@ -8676,7 +8679,7 @@
     }
    },
    "observation_tags": [
-    "screening: lateral bending needs the most friction",
+    "screening ranks lateral bending highest (ranking only: the friction ramp test measured onset above the tied value; no governing motion stated)",
     "translation does not change between 0.30 and 0.35: not friction-limited at this level (elastic / rocking motion likely)"
    ],
    "hypotheses": {
@@ -8897,10 +8900,10 @@
      "extension": {
       "usable": true,
       "eval_point": "ROM",
-      "posterior_mm": 0.2364273254643824,
+      "posterior_mm": 0.23974737316911032,
       "direction": "posterior",
-      "u_h_at_rom_mm": 0.236427436344983,
-      "mu": 0.35,
+      "u_h_at_rom_mm": 0.23974739599321732,
+      "mu": 0.3,
       "change_vs_mu035_mm": null,
       "fallback": null
      },
@@ -8964,24 +8967,24 @@
     "extension": {
      "read_at": "ROM",
      "utilisation_top": {
-      "value": 0.5782400445894286,
+      "value": 0.5663999044730459,
       "mode": "one-face slip at the C3 face",
       "status": "not validated (SLIPVEC2 rule 3 not passed)"
      },
      "utilisation_bottom": {
-      "value": 0.46655521530980326,
+      "value": 0.4497988935295043,
       "mode": "one-face slip at the C4 face",
       "status": "not validated (SLIPVEC2 rule 3 not passed)"
      },
      "utilisation_both": {
-      "value": 0.06500947332907597,
+      "value": 0.0605843487009357,
       "mode": "both faces (expulsion)",
       "status": "not validated (SLIPVEC2 rule 2 not passed)"
      },
-     "slipping_area_top": 0.7150629132279096,
-     "slipping_area_bottom": 0.7122926204535902,
-     "contact_area_top": 0.35596757572973964,
-     "contact_area_bottom": 0.26068830322948944,
+     "slipping_area_top": 0.7557127685173344,
+     "slipping_area_bottom": 0.6410988962394087,
+     "contact_area_top": 0.3691342059351822,
+     "contact_area_bottom": 0.2620123874089921,
      "onset_mode": {
       "value": null,
       "status": null
@@ -9923,10 +9926,10 @@
      "extension": {
       "usable": true,
       "eval_point": "ROM",
-      "posterior_mm": 0.3182789104121491,
+      "posterior_mm": 0.29368757820065144,
       "direction": "posterior",
-      "u_h_at_rom_mm": 0.3182806028236465,
-      "mu": 0.35,
+      "u_h_at_rom_mm": 0.2936882629108301,
+      "mu": 0.3,
       "change_vs_mu035_mm": null,
       "fallback": null
      },
@@ -9988,24 +9991,24 @@
     "extension": {
      "read_at": "ROM",
      "utilisation_top": {
-      "value": 0.5907579959989249,
+      "value": 0.600339331041986,
       "mode": "one-face slip at the C3 face",
       "status": "not validated (SLIPVEC2 rule 3 not passed)"
      },
      "utilisation_bottom": {
-      "value": 0.4691320867553656,
+      "value": 0.4954305025805872,
       "mode": "one-face slip at the C4 face",
       "status": "not validated (SLIPVEC2 rule 3 not passed)"
      },
      "utilisation_both": {
-      "value": 0.05405680691334491,
+      "value": 0.05993543270995402,
       "mode": "both faces (expulsion)",
       "status": "not validated (SLIPVEC2 rule 2 not passed)"
      },
-     "slipping_area_top": 0.7334413229568374,
-     "slipping_area_bottom": 0.3739428233387774,
-     "contact_area_top": 0.32236325315903464,
-     "contact_area_bottom": 0.18261584407312725,
+     "slipping_area_top": 0.8550751516188424,
+     "slipping_area_bottom": 0.4650378705524128,
+     "contact_area_top": 0.323470836444967,
+     "contact_area_bottom": 0.18190021729702424,
      "onset_mode": {
       "value": null,
       "status": null
@@ -10461,9 +10464,10 @@
    "min_friction_coefficient": {
     "value": 0.1384,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_left",
+    "governing_motion": null,
     "direct_lower_bound": 0.294037372200214,
-    "below_direct_lower_bound": true
+    "below_direct_lower_bound": true,
+    "screening_top_motion": "LB_left"
    },
    "screening": {
     "available": true,
@@ -10632,7 +10636,7 @@
     }
    },
    "observation_tags": [
-    "screening: lateral bending needs the most friction",
+    "screening ranks lateral bending highest (ranking only: the friction ramp test measured onset above the tied value; no governing motion stated)",
     "translation changes with the coefficient between 0.30 and 0.35 (extension, flexion): partial slip likely"
    ],
    "hypotheses": {
@@ -11588,10 +11592,10 @@
      "extension": {
       "usable": true,
       "eval_point": "ROM",
-      "posterior_mm": 0.28633200393983954,
+      "posterior_mm": 0.30184429921638983,
       "direction": "posterior",
-      "u_h_at_rom_mm": 0.2863321479320779,
-      "mu": 0.35,
+      "u_h_at_rom_mm": 0.30184430078798524,
+      "mu": 0.3,
       "change_vs_mu035_mm": null,
       "fallback": null
      },
@@ -11688,24 +11692,24 @@
     "extension": {
      "read_at": "ROM",
      "utilisation_top": {
-      "value": 0.5979262939656182,
+      "value": 0.5854363142047602,
       "mode": "one-face slip at the C3 face",
       "status": "not validated (SLIPVEC2 rule 3 not passed)"
      },
      "utilisation_bottom": {
-      "value": 0.5147961667958008,
+      "value": 0.5045680710898002,
       "mode": "one-face slip at the C4 face",
       "status": "not validated (SLIPVEC2 rule 3 not passed)"
      },
      "utilisation_both": {
-      "value": 0.0667363606095265,
+      "value": 0.05934436235816447,
       "mode": "both faces (expulsion)",
       "status": "not validated (SLIPVEC2 rule 2 not passed)"
      },
-     "slipping_area_top": 0.7946671408538726,
-     "slipping_area_bottom": 0.7063250192429629,
-     "contact_area_top": 0.42466521283022723,
-     "contact_area_bottom": 0.22227916615205717,
+     "slipping_area_top": 0.8311648042130118,
+     "slipping_area_bottom": 0.6981708422232236,
+     "contact_area_top": 0.4663572121192788,
+     "contact_area_bottom": 0.2214283069826273,
      "onset_mode": {
       "value": null,
       "status": null
@@ -12221,10 +12225,10 @@
      "flexion": {
       "usable": true,
       "eval_point": "1.5Nm",
-      "posterior_mm": -0.8173783717425411,
+      "posterior_mm": -0.8850202901139994,
       "direction": "anterior",
-      "u_h_at_rom_mm": 1.1736668427882748,
-      "mu": 0.35,
+      "u_h_at_rom_mm": 1.1832747565892712,
+      "mu": 0.3,
       "change_vs_mu035_mm": null,
       "fallback": null
      }
@@ -12250,24 +12254,24 @@
     "flexion": {
      "read_at": "e04 evaluation time",
      "utilisation_top": {
-      "value": 0.3838400114671736,
+      "value": 0.3488203869783577,
       "mode": "one-face slip at the C3 face",
       "status": "not validated (SLIPVEC2 rule 3 not passed)"
      },
      "utilisation_bottom": {
-      "value": 0.31709057672930474,
+      "value": 0.2863326477731183,
       "mode": "one-face slip at the C4 face",
       "status": "not validated (SLIPVEC2 rule 3 not passed)"
      },
      "utilisation_both": {
-      "value": 0.0828884795655459,
+      "value": 0.06762762803291548,
       "mode": "both faces (expulsion)",
       "status": "not validated (SLIPVEC2 rule 2 not passed)"
      },
-     "slipping_area_top": 0.9694800710083946,
-     "slipping_area_bottom": 0.8007760729937086,
-     "contact_area_top": 0.5127197374722438,
-     "contact_area_bottom": 0.22001446782238804,
+     "slipping_area_top": 0.9391536645418014,
+     "slipping_area_bottom": 0.8803374585982988,
+     "contact_area_top": 0.5155926362231533,
+     "contact_area_bottom": 0.22369072183737718,
      "onset_mode": {
       "value": null,
       "status": null
@@ -13571,23 +13575,12 @@
      "extension": {
       "usable": true,
       "eval_point": "ROM",
-      "posterior_mm": 0.3274862919118262,
+      "posterior_mm": 0.2652123963106509,
       "direction": "posterior",
-      "u_h_at_rom_mm": 0.3274879149773686,
-      "mu": 0.35,
+      "u_h_at_rom_mm": 0.2652129697367465,
+      "mu": 0.3,
       "change_vs_mu035_mm": null,
-      "fallback": {
-       "source": "physio_relG_pl (production law, same checkpoint)",
-       "margin_mm": 0.0581,
-       "rule": "PI 2026-11-10 item 1: production-law read-out + law-change shift margin, flagged",
-       "margin_basis": "max(abs_p90 fric3_to_fric5_shift.json 0.0431, abs_max relG_law_shift.json 0.05806208706318722) over n 4 process-G control pairs (ops/law_shift.py); applied to a route-E (relative-drive) stick-law window although the margin was measured on joint-driven pairs - approximation (audit 2026-11-13 S5)",
-       "first_increment_pattern": false,
-       "superseded": {
-        "set": "physio_relGr",
-        "case_dir": "p095",
-        "t_last": 3.54466
-       }
-      }
+      "fallback": null
      },
      "flexion": {
       "usable": true,
@@ -13647,24 +13640,24 @@
     "extension": {
      "read_at": "ROM",
      "utilisation_top": {
-      "value": 0.5724722922840317,
+      "value": 0.6130690616463106,
       "mode": "one-face slip at the C3 face",
       "status": "not validated (SLIPVEC2 rule 3 not passed)"
      },
      "utilisation_bottom": {
-      "value": 0.4306217569038202,
+      "value": 0.475676363910841,
       "mode": "one-face slip at the C4 face",
       "status": "not validated (SLIPVEC2 rule 3 not passed)"
      },
      "utilisation_both": {
-      "value": 0.06558616026448802,
+      "value": 0.07470336157085967,
       "mode": "both faces (expulsion)",
       "status": "not validated (SLIPVEC2 rule 2 not passed)"
      },
-     "slipping_area_top": 0.5279900945520306,
-     "slipping_area_bottom": 0.2524419134410555,
-     "contact_area_top": 0.32496550887453357,
-     "contact_area_bottom": 0.21706338000266906,
+     "slipping_area_top": 0.8784096013985222,
+     "slipping_area_bottom": 0.45573582653033434,
+     "contact_area_top": 0.36003690072089095,
+     "contact_area_bottom": 0.18847393547359417,
      "onset_mode": {
       "value": null,
       "status": null
@@ -14896,23 +14889,12 @@
      "extension": {
       "usable": true,
       "eval_point": "ROM",
-      "posterior_mm": 0.4163466650812996,
+      "posterior_mm": 0.34655744549316964,
       "direction": "posterior",
-      "u_h_at_rom_mm": 0.4163466687251694,
-      "mu": 0.35,
+      "u_h_at_rom_mm": 0.346557604736505,
+      "mu": 0.3,
       "change_vs_mu035_mm": null,
-      "fallback": {
-       "source": "physio_relG_pl (production law, same checkpoint)",
-       "margin_mm": 0.0581,
-       "rule": "PI 2026-11-10 item 1: production-law read-out + law-change shift margin, flagged",
-       "margin_basis": "max(abs_p90 fric3_to_fric5_shift.json 0.0431, abs_max relG_law_shift.json 0.05806208706318722) over n 4 process-G control pairs (ops/law_shift.py); applied to a route-E (relative-drive) stick-law window although the margin was measured on joint-driven pairs - approximation (audit 2026-11-13 S5)",
-       "first_increment_pattern": false,
-       "superseded": {
-        "set": "physio_relGr",
-        "case_dir": "p104",
-        "t_last": 3.55455
-       }
-      }
+      "fallback": null
      },
      "flexion": {
       "usable": true,
@@ -14972,24 +14954,24 @@
     "extension": {
      "read_at": "ROM",
      "utilisation_top": {
-      "value": 0.6396246654035297,
+      "value": 0.6495656941037385,
       "mode": "one-face slip at the C3 face",
       "status": "not validated (SLIPVEC2 rule 3 not passed)"
      },
      "utilisation_bottom": {
-      "value": 0.5779394207976365,
+      "value": 0.5829621044085385,
       "mode": "one-face slip at the C4 face",
       "status": "not validated (SLIPVEC2 rule 3 not passed)"
      },
      "utilisation_both": {
-      "value": 0.03930563531556552,
+      "value": 0.05202915675181005,
       "mode": "both faces (expulsion)",
       "status": "not validated (SLIPVEC2 rule 2 not passed)"
      },
-     "slipping_area_top": 0.6732539193981381,
-     "slipping_area_bottom": 0.36925325636547424,
-     "contact_area_top": 0.4400018485363495,
-     "contact_area_bottom": 0.20443268752940755,
+     "slipping_area_top": 0.9201358878823037,
+     "slipping_area_bottom": 0.706196065311128,
+     "contact_area_top": 0.44331450066578815,
+     "contact_area_bottom": 0.19556228610447293,
      "onset_mode": {
       "value": null,
       "status": null
@@ -15009,12 +14991,10 @@
    "hypotheses": {
     "mechanism": [
      "lateral bending needs the most friction: the bending moment tilts C3 sideways and the cage faces must carry the in-plane shear by friction",
-     "extension pushes the cage posteriorly (0.42 mm at the evaluation point; limit 0.55 mm): C3 rotates back and the posterior contact unloads",
      "partial slip: the translation changes with the friction coefficient, so friction limits the motion"
     ],
     "redesign": [
      "raise the distraction height (rank correlation with the required coefficient -0.99 inside a family; no other feature passes once height is fixed)",
-     "at the same distraction height: stiffer material near the contact faces, higher axial and bending stiffness, less height loss under 100 N (correlations -0.51, -0.45, -0.45, +0.45 with the extension posterior displacement)",
      "raise the effective friction of the faces (surface texture or teeth) - not modelled on this platform; needs a bench test of PLCL on bone"
     ],
     "basis": "hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated"
@@ -15030,9 +15010,10 @@
    "min_friction_coefficient": {
     "value": 0.1321,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_left",
+    "governing_motion": null,
     "direct_lower_bound": 0.19350725123475063,
-    "below_direct_lower_bound": true
+    "below_direct_lower_bound": true,
+    "screening_top_motion": "LB_left"
    },
    "screening": {
     "available": true,
@@ -15231,7 +15212,7 @@
     }
    },
    "observation_tags": [
-    "screening: lateral bending needs the most friction",
+    "screening ranks lateral bending highest (ranking only: the friction ramp test measured onset above the tied value; no governing motion stated)",
     "translation does not change between 0.30 and 0.35: not friction-limited at this level (elastic / rocking motion likely)",
     "repeated motion: walks posterior every cycle (total +3.59 mm in 8 cycles)",
     "repeated motion: one cycle moved +1.76 mm (sudden step)"
@@ -16851,10 +16832,10 @@
      "extension": {
       "usable": true,
       "eval_point": "ROM",
-      "posterior_mm": 0.23322725491107615,
+      "posterior_mm": 0.23286239770476674,
       "direction": "posterior",
-      "u_h_at_rom_mm": 0.23322744950445035,
-      "mu": 0.35,
+      "u_h_at_rom_mm": 0.2328631397858857,
+      "mu": 0.3,
       "change_vs_mu035_mm": null,
       "fallback": null
      },
@@ -16916,24 +16897,24 @@
     "extension": {
      "read_at": "ROM",
      "utilisation_top": {
-      "value": 0.5491160562372425,
+      "value": 0.5966077155714097,
       "mode": "one-face slip at the C3 face",
       "status": "not validated (SLIPVEC2 rule 3 not passed)"
      },
      "utilisation_bottom": {
-      "value": 0.3888643491143911,
+      "value": 0.41862358926811977,
       "mode": "one-face slip at the C4 face",
       "status": "not validated (SLIPVEC2 rule 3 not passed)"
      },
      "utilisation_both": {
-      "value": 0.07644804912316322,
+      "value": 0.08724087432542396,
       "mode": "both faces (expulsion)",
       "status": "not validated (SLIPVEC2 rule 2 not passed)"
      },
-     "slipping_area_top": 0.7569139000854564,
-     "slipping_area_bottom": 0.4859011429499643,
-     "contact_area_top": 0.27479539083229737,
-     "contact_area_bottom": 0.22933446321177295,
+     "slipping_area_top": 0.8142310575223037,
+     "slipping_area_bottom": 0.42217634003855525,
+     "contact_area_top": 0.30880986845085207,
+     "contact_area_bottom": 0.18500869974818676,
      "onset_mode": {
       "value": null,
       "status": null
@@ -17614,10 +17595,10 @@
      "extension": {
       "usable": true,
       "eval_point": "ROM",
-      "posterior_mm": 0.27052434714571943,
+      "posterior_mm": 0.2725359467581664,
       "direction": "posterior",
-      "u_h_at_rom_mm": 0.27052445246522816,
-      "mu": 0.35,
+      "u_h_at_rom_mm": 0.2725359660981592,
+      "mu": 0.3,
       "change_vs_mu035_mm": null,
       "fallback": null
      },
@@ -17706,24 +17687,24 @@
     "extension": {
      "read_at": "ROM",
      "utilisation_top": {
-      "value": 0.5861141835116251,
+      "value": 0.5708143802636826,
       "mode": "one-face slip at the C3 face",
       "status": "not validated (SLIPVEC2 rule 3 not passed)"
      },
      "utilisation_bottom": {
-      "value": 0.4909002566233766,
+      "value": 0.4691703964875195,
       "mode": "one-face slip at the C4 face",
       "status": "not validated (SLIPVEC2 rule 3 not passed)"
      },
      "utilisation_both": {
-      "value": 0.06725823941262052,
+      "value": 0.06143348775409619,
       "mode": "both faces (expulsion)",
       "status": "not validated (SLIPVEC2 rule 2 not passed)"
      },
-     "slipping_area_top": 0.7686249544521164,
-     "slipping_area_bottom": 0.6410631893279573,
-     "contact_area_top": 0.39537105937940287,
-     "contact_area_bottom": 0.22954129347706942,
+     "slipping_area_top": 0.7943321620716836,
+     "slipping_area_bottom": 0.6077637661404275,
+     "contact_area_top": 0.4036717275552381,
+     "contact_area_bottom": 0.2267863420022565,
      "onset_mode": {
       "value": null,
       "status": null
@@ -18578,10 +18559,10 @@
      "extension": {
       "usable": true,
       "eval_point": "ROM",
-      "posterior_mm": 0.20395102832840553,
+      "posterior_mm": 0.19953828267566848,
       "direction": "posterior",
-      "u_h_at_rom_mm": 0.20395275929721673,
-      "mu": 0.35,
+      "u_h_at_rom_mm": 0.19953964188406056,
+      "mu": 0.3,
       "change_vs_mu035_mm": null,
       "fallback": null
      },
@@ -18643,24 +18624,24 @@
     "extension": {
      "read_at": "ROM",
      "utilisation_top": {
-      "value": 0.5446860534151255,
+      "value": 0.536845193006806,
       "mode": "one-face slip at the C3 face",
       "status": "not validated (SLIPVEC2 rule 3 not passed)"
      },
      "utilisation_bottom": {
-      "value": 0.36359918508419214,
+      "value": 0.3570273536900134,
       "mode": "one-face slip at the C4 face",
       "status": "not validated (SLIPVEC2 rule 3 not passed)"
      },
      "utilisation_both": {
-      "value": 0.08440657492584498,
+      "value": 0.08162921499780647,
       "mode": "both faces (expulsion)",
       "status": "not validated (SLIPVEC2 rule 2 not passed)"
      },
-     "slipping_area_top": 0.747120618280034,
-     "slipping_area_bottom": 0.48640180388018406,
-     "contact_area_top": 0.26440195266687705,
-     "contact_area_bottom": 0.23969181213852092,
+     "slipping_area_top": 0.6750765088106004,
+     "slipping_area_bottom": 0.3869324467797158,
+     "contact_area_top": 0.26048221606816546,
+     "contact_area_bottom": 0.24192715871345652,
      "onset_mode": {
       "value": null,
       "status": null
@@ -18725,10 +18706,10 @@
      "extension": {
       "usable": true,
       "eval_point": "ROM",
-      "posterior_mm": 0.28391376232415894,
+      "posterior_mm": 0.26523300934095206,
       "direction": "posterior",
-      "u_h_at_rom_mm": 0.2852031022658461,
-      "mu": 0.35,
+      "u_h_at_rom_mm": 0.26523366952468713,
+      "mu": 0.3,
       "change_vs_mu035_mm": null,
       "fallback": null
      },
@@ -18790,24 +18771,24 @@
     "extension": {
      "read_at": "ROM",
      "utilisation_top": {
-      "value": 0.5800302356562165,
+      "value": 0.6128544887250341,
       "mode": "one-face slip at the C3 face",
       "status": "not validated (SLIPVEC2 rule 3 not passed)"
      },
      "utilisation_bottom": {
-      "value": 0.48371987218300944,
+      "value": 0.47386454604731143,
       "mode": "one-face slip at the C4 face",
       "status": "not validated (SLIPVEC2 rule 3 not passed)"
      },
      "utilisation_both": {
-      "value": 0.09812072476264787,
+      "value": 0.07534200525367139,
       "mode": "both faces (expulsion)",
       "status": "not validated (SLIPVEC2 rule 2 not passed)"
      },
-     "slipping_area_top": 0.799140480544303,
-     "slipping_area_bottom": 0.4514951727295273,
-     "contact_area_top": 0.3330905064554962,
-     "contact_area_bottom": 0.21059919420994083,
+     "slipping_area_top": 0.8751408594568703,
+     "slipping_area_bottom": 0.4442248042909017,
+     "contact_area_top": 0.35896878435241836,
+     "contact_area_bottom": 0.18847491849032202,
      "onset_mode": {
       "value": null,
       "status": null
@@ -21203,9 +21184,10 @@
    "min_friction_coefficient": {
     "value": 0.1386,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_right",
+    "governing_motion": null,
     "direct_lower_bound": 0.29568025935305164,
-    "below_direct_lower_bound": true
+    "below_direct_lower_bound": true,
+    "screening_top_motion": "LB_right"
    },
    "screening": {
     "available": true,
@@ -21374,7 +21356,7 @@
     }
    },
    "observation_tags": [
-    "screening: lateral bending needs the most friction",
+    "screening ranks lateral bending highest (ranking only: the friction ramp test measured onset above the tied value; no governing motion stated)",
     "translation changes with the coefficient between 0.30 and 0.35 (extension): partial slip likely",
     "flexion: in-plane translation over 1.0 mm at the intact range of motion"
    ],
@@ -21439,10 +21421,10 @@
      "flexion": {
       "usable": true,
       "eval_point": "1.5Nm",
-      "posterior_mm": -0.21601074690797945,
+      "posterior_mm": -0.21775861257575252,
       "direction": "anterior",
-      "u_h_at_rom_mm": 0.6825608131143668,
-      "mu": 0.35,
+      "u_h_at_rom_mm": 0.5259815850813541,
+      "mu": 0.3,
       "change_vs_mu035_mm": null,
       "fallback": null
      }
@@ -21482,24 +21464,24 @@
     "flexion": {
      "read_at": "e04 evaluation time",
      "utilisation_top": {
-      "value": 0.7813073772917949,
+      "value": 0.8004363096325153,
       "mode": "one-face slip at the C3 face",
       "status": "not validated (SLIPVEC2 rule 3 not passed)"
      },
      "utilisation_bottom": {
-      "value": 0.47643009460906754,
+      "value": 0.4781965460599908,
       "mode": "one-face slip at the C4 face",
       "status": "not validated (SLIPVEC2 rule 3 not passed)"
      },
      "utilisation_both": {
-      "value": 0.14638388353121834,
+      "value": 0.15516996934685032,
       "mode": "both faces (expulsion)",
       "status": "not validated (SLIPVEC2 rule 2 not passed)"
      },
-     "slipping_area_top": 0.9303855834235825,
-     "slipping_area_bottom": 0.7315907986366038,
-     "contact_area_top": 0.7903792901194758,
-     "contact_area_bottom": 0.5904195166824497,
+     "slipping_area_top": 0.9306798409828365,
+     "slipping_area_bottom": 0.7211311522918813,
+     "contact_area_top": 0.7775693898204536,
+     "contact_area_bottom": 0.5526706406292107,
      "onset_mode": {
       "value": null,
       "status": null

@@ -6391,7 +6391,7 @@
    "holds": true,
    "sustained": 0.07265431524201045,
    "peak": {
-    "extension": 0.12069981397213772,
+    "extension": 0.13054982744501803,
     "flexion": 0.11984184289364082
    },
    "pooled": null
@@ -7739,9 +7739,9 @@
   },
   "compression_under_friction": {
    "holds": true,
-   "sustained": 0.025188202257141773,
+   "sustained": 0.017174781351674856,
    "peak": {
-    "extension": 0.027547430442033394,
+    "extension": 0.02129695717920102,
     "flexion": 0.05385194245956694
    },
    "pooled": null
@@ -9660,7 +9660,7 @@
    "holds": true,
    "sustained": 0.050269890882930296,
    "peak": {
-    "extension": 0.06430890363775878,
+    "extension": 0.07048935531247637,
     "flexion": 0.1241638827299816
    },
    "pooled": [
@@ -10563,7 +10563,7 @@
    "sustained": 0.05076753414016129,
    "peak": {
     "extension": 0.088003283089027,
-    "flexion": 0.22185702013903083
+    "flexion": 0.23243692577778727
    },
    "pooled": [
     "p086",
@@ -11784,20 +11784,7 @@
     "soft_face_locking": null,
     "numerical_flags": null,
     "verdict_source": null,
-    "fallback": {
-     "extension": {
-      "source": "physio_relG_pl (production law, same checkpoint)",
-      "margin_mm": 0.0581,
-      "rule": "PI 2026-11-10 item 1: production-law read-out + law-change shift margin, flagged",
-      "margin_basis": "max(abs_p90 fric3_to_fric5_shift.json 0.0431, abs_max relG_law_shift.json 0.05806208706318722) over n 4 process-G control pairs (ops/law_shift.py); applied to a route-E (relative-drive) stick-law window although the margin was measured on joint-driven pairs - approximation (audit 2026-11-13 S5)",
-      "first_increment_pattern": false,
-      "superseded": {
-       "set": "physio_relGr",
-       "case_dir": "p095",
-       "t_last": 3.54466
-      }
-     }
-    },
+    "fallback": {},
     "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)"
    },
    "interface_shear": {
@@ -11841,7 +11828,7 @@
    "holds": true,
    "sustained": 0.022768584909610135,
    "peak": {
-    "extension": 0.024640392220687708,
+    "extension": 0.026779967771933554,
     "flexion": 0.05191600591520495
    },
    "pooled": [
@@ -11851,26 +11838,12 @@
   },
   "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
   "window_law": {
-   "extension": "production (fallback)",
+   "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"
   },
   "window_drive": {
-   "extension": "absolute rigid joint (Lagrange multipliers; snaps C3 to its t=0 orientation at activation: insertion tilt measured over the 70 checkpoints - production 0.08-1.53 deg, median 0.21; process G 0.46-1.31 deg, median 0.87)",
+   "extension": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a; drive moment = rigid-body reaction)",
    "flexion": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a; drive moment = rigid-body reaction)"
-  },
-  "friction_fallback": {
-   "extension": {
-    "source": "physio_relG_pl (production law, same checkpoint)",
-    "margin_mm": 0.0581,
-    "rule": "PI 2026-11-10 item 1: production-law read-out + law-change shift margin, flagged",
-    "margin_basis": "max(abs_p90 fric3_to_fric5_shift.json 0.0431, abs_max relG_law_shift.json 0.05806208706318722) over n 4 process-G control pairs (ops/law_shift.py); applied to a route-E (relative-drive) stick-law window although the margin was measured on joint-driven pairs - approximation (audit 2026-11-13 S5)",
-    "first_increment_pattern": false,
-    "superseded": {
-     "set": "physio_relGr",
-     "case_dir": "p095",
-     "t_last": 3.54466
-    }
-   }
   }
  },
  "p096": {
@@ -12995,20 +12968,7 @@
     "soft_face_locking": null,
     "numerical_flags": null,
     "verdict_source": null,
-    "fallback": {
-     "extension": {
-      "source": "physio_relG_pl (production law, same checkpoint)",
-      "margin_mm": 0.0581,
-      "rule": "PI 2026-11-10 item 1: production-law read-out + law-change shift margin, flagged",
-      "margin_basis": "max(abs_p90 fric3_to_fric5_shift.json 0.0431, abs_max relG_law_shift.json 0.05806208706318722) over n 4 process-G control pairs (ops/law_shift.py); applied to a route-E (relative-drive) stick-law window although the margin was measured on joint-driven pairs - approximation (audit 2026-11-13 S5)",
-      "first_increment_pattern": false,
-      "superseded": {
-       "set": "physio_relGr",
-       "case_dir": "p104",
-       "t_last": 3.55455
-      }
-     }
-    },
+    "fallback": {},
     "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)"
    },
    "interface_shear": {
@@ -13050,33 +13010,19 @@
    "holds": true,
    "sustained": 0.021590170606038937,
    "peak": {
-    "extension": 0.03527187143392207,
+    "extension": 0.036432494584099945,
     "flexion": 0.10549054825037282
    },
    "pooled": null
   },
   "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
   "window_law": {
-   "extension": "production (fallback)",
+   "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"
   },
   "window_drive": {
-   "extension": "absolute rigid joint (Lagrange multipliers; snaps C3 to its t=0 orientation at activation: insertion tilt measured over the 70 checkpoints - production 0.08-1.53 deg, median 0.21; process G 0.46-1.31 deg, median 0.87)",
+   "extension": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a; drive moment = rigid-body reaction)",
    "flexion": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a; drive moment = rigid-body reaction)"
-  },
-  "friction_fallback": {
-   "extension": {
-    "source": "physio_relG_pl (production law, same checkpoint)",
-    "margin_mm": 0.0581,
-    "rule": "PI 2026-11-10 item 1: production-law read-out + law-change shift margin, flagged",
-    "margin_basis": "max(abs_p90 fric3_to_fric5_shift.json 0.0431, abs_max relG_law_shift.json 0.05806208706318722) over n 4 process-G control pairs (ops/law_shift.py); applied to a route-E (relative-drive) stick-law window although the margin was measured on joint-driven pairs - approximation (audit 2026-11-13 S5)",
-    "first_increment_pattern": false,
-    "superseded": {
-     "set": "physio_relGr",
-     "case_dir": "p104",
-     "t_last": 3.55455
-    }
-   }
   }
  },
  "p105": {
@@ -15289,7 +15235,7 @@
    "holds": true,
    "sustained": 0.022417427457196985,
    "peak": {
-    "extension": 0.022622935476331936,
+    "extension": 0.025463981408211524,
     "flexion": 0.03903536798277969
    },
    "pooled": null
@@ -15300,7 +15246,7 @@
    "flexion": "stick memory (patch 6+7)"
   },
   "window_drive": {
-   "extension": "absolute rigid joint (Lagrange multipliers; snaps C3 to its t=0 orientation at activation: insertion tilt measured over the 70 checkpoints - production 0.08-1.53 deg, median 0.21; process G 0.46-1.31 deg, median 0.87)",
+   "extension": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a; drive moment = rigid-body reaction)",
    "flexion": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a; drive moment = rigid-body reaction)"
   }
  },
@@ -16043,7 +15989,7 @@
    "holds": true,
    "sustained": 0.05306483172608857,
    "peak": {
-    "extension": 0.06410957872250203,
+    "extension": 0.06900081593509273,
     "flexion": 0.115304791885097
    },
    "pooled": null
@@ -17162,7 +17108,7 @@
    "holds": true,
    "sustained": 0.025108728099141858,
    "peak": {
-    "extension": 0.024450630182973217,
+    "extension": 0.027155361761800445,
     "flexion": 0.03479101449983277
    },
    "pooled": [
@@ -17309,20 +17255,7 @@
     "soft_face_locking": null,
     "numerical_flags": null,
     "verdict_source": null,
-    "fallback": {
-     "extension": {
-      "source": "physio_relG_pl (production law, same checkpoint)",
-      "margin_mm": 0.0581,
-      "rule": "PI 2026-11-10 item 1: production-law read-out + law-change shift margin, flagged",
-      "margin_basis": "max(abs_p90 fric3_to_fric5_shift.json 0.0431, abs_max relG_law_shift.json 0.05806208706318722) over n 4 process-G control pairs (ops/law_shift.py); applied to a route-E (relative-drive) stick-law window although the margin was measured on joint-driven pairs - approximation (audit 2026-11-13 S5)",
-      "first_increment_pattern": false,
-      "superseded": {
-       "set": "physio_relGr",
-       "case_dir": "p095",
-       "t_last": 3.54466
-      }
-     }
-    },
+    "fallback": {},
     "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)"
    },
    "interface_shear": {
@@ -17366,7 +17299,7 @@
    "holds": true,
    "sustained": 0.02276871347504881,
    "peak": {
-    "extension": 0.023057176268579074,
+    "extension": 0.026778293194591546,
     "flexion": 0.05180609811746638
    },
    "pooled": [
@@ -17376,26 +17309,12 @@
   },
   "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)",
   "window_law": {
-   "extension": "production (fallback)",
+   "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"
   },
   "window_drive": {
-   "extension": "absolute rigid joint (Lagrange multipliers; snaps C3 to its t=0 orientation at activation: insertion tilt measured over the 70 checkpoints - production 0.08-1.53 deg, median 0.21; process G 0.46-1.31 deg, median 0.87)",
+   "extension": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a; drive moment = rigid-body reaction)",
    "flexion": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a; drive moment = rigid-body reaction)"
-  },
-  "friction_fallback": {
-   "extension": {
-    "source": "physio_relG_pl (production law, same checkpoint)",
-    "margin_mm": 0.0581,
-    "rule": "PI 2026-11-10 item 1: production-law read-out + law-change shift margin, flagged",
-    "margin_basis": "max(abs_p90 fric3_to_fric5_shift.json 0.0431, abs_max relG_law_shift.json 0.05806208706318722) over n 4 process-G control pairs (ops/law_shift.py); applied to a route-E (relative-drive) stick-law window although the margin was measured on joint-driven pairs - approximation (audit 2026-11-13 S5)",
-    "first_increment_pattern": false,
-    "superseded": {
-     "set": "physio_relGr",
-     "case_dir": "p095",
-     "t_last": 3.54466
-    }
-   }
   }
  },
  "p129": {
@@ -20470,10 +20389,10 @@
   },
   "compression_under_friction": {
    "holds": true,
-   "sustained": 0.09619351429614857,
+   "sustained": 0.0961382001067392,
    "peak": {
     "extension": 0.13446569379164489,
-    "flexion": 0.1510727407634169
+    "flexion": 0.16166268711393425
    },
    "pooled": null
   },
