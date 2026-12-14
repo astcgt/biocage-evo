@@ -37,6 +37,10 @@ def window(wd, wn):
     txt = open(log, errors='ignore').read()[-4000:]
     end = 'normal' if 'N O R M A L' in txt else ('error' if 'E R R O R' in txt else 'unended')
     stop = [f for f in ('TIME_CAP_' + wn, 'INTERRUPTED_not_rerun_' + wn) if os.path.exists(os.path.join(os.path.dirname(wd), f))]
+    # 2026-12-14 10:4x (audit D-20261214-4, before any arm was read): the registration counts a window stopped by the 6-hour cap, by the watchdog, or
+    # interrupted as 'cannot be computed' (算不出), and fric_compare.py reads only windows with an end line. Such a window gets no read-out and no cache file.
+    if end == 'unended' or stop or 'watchdog' in txt:
+        return dict(status='算不出', end=end, stops=stop, watchdog='watchdog' in txt)
     o = os.path.join(E04, os.path.relpath(wd, A).replace('/', '__') + '.json'); os.makedirs(E04, exist_ok=True)
     if not os.path.exists(o):
         r = subprocess.run(['timeout', '1500', sys.executable, os.path.join(EV, 'methods/e04_dislocation.py'), wd, o], capture_output=True, text=True)
@@ -89,6 +93,11 @@ if __name__ == '__main__':
         for k in ARMS:
             pd = sorted(glob.glob(os.path.join(A, f'pilot_rel56{k}/{p}_gpu*')))
             d['arms'][k] = dict(parent=parent_slip(pd[0] if pd else None), windows={w: window(os.path.join(A, f'pilot_rel56{k}r', p, 'w_' + w), w) for w in WINS})
+        # gate 2 (registration): the b deck must be byte-identical to the stored production parent, else the b arm is void and the design is 算不出
+        sb = sorted(glob.glob(os.path.join(A, f'pilot_mu03/{p}_gpu*/case.feb'))); bb = os.path.join(A, f'pilot_rel56b/{p}/case.feb')
+        d['gate2_b_deck_identical'] = bool(sb and os.path.exists(bb) and open(sb[0], 'rb').read() == open(bb, 'rb').read())
+        if not d['gate2_b_deck_identical']:
+            for w in WINS: d['arms']['b']['windows'][w] = dict(status='算不出', note='gate 2: b deck differs from the stored parent')
         P = lambda k, w: d['arms'][k]['windows'][w].get('posterior_mm')
         cmp = {}
         for w in WINS:
