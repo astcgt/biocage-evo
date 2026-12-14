@@ -21,7 +21,8 @@ unregistered or modified-code runs, conclusion audits, and one status file from 
 Restriction in our own study: {{RESTRICTION}}. In plain words: until the verification plan passes, gpufe results are
 for development and cross-checks only. The item table with links to every conclusion audit is in
 [results/gpufe_verify/VERIFICATION.md](results/gpufe_verify/VERIFICATION.md); the plan with every pass rule is
-[docs/GPUFE_VERIFICATION_PLAN.md](docs/GPUFE_VERIFICATION_PLAN.md). The status lines above are generated from
+[docs/GPUFE_VERIFICATION_PLAN.md](docs/GPUFE_VERIFICATION_PLAN.md). The records were written in Traditional Chinese; each
+Markdown record carries a complete English translation first and the Chinese original below it. The status lines above are generated from
 [results/gpufe_verify/status.json](results/gpufe_verify/status.json) at export (source commit {{COMMIT}}), not typed.
 
 ## What the solver does
@@ -93,9 +94,9 @@ How a check becomes a claim, in five steps. See [harness/WORKFLOW.md](harness/WO
 gpufe/                  solver core and the gate checks
 gpufe/verify/           verification programs, run wrapper, provenance, status check
 common/xplt.py          FEBio plot-file reader
-docs/                   verification plan (Traditional Chinese)
+docs/                   verification plan (English translation first, Chinese original below)
 results/gpufe_verify/   status.json, generated VERIFICATION.md, gate reports, registered read-outs,
-                        pre-registrations and conclusion audits (v2/, Traditional Chinese)
+                        pre-registrations and conclusion audits (v2/; English translation first, Chinese original below)
 harness/                workflow description and the push scan
 EXPORT_MANIFEST.json    source commit, every file, every change made on export, files withheld
 ```
@@ -103,7 +104,8 @@ EXPORT_MANIFEST.json    source commit, every file, every change made on export, 
 ## What this first version leaves out
 
 Some FEBio findings of the project are still under review. The programs and records that rest on them (the V20 item)
-are withheld, and one explanatory comment in `gpufe/solver.py` is shortened; the code itself is unchanged.
+are withheld. One explanatory comment in `gpufe/solver.py` (the auto-penalty option `'febio'`) is shortened; the code
+itself is unchanged, so the formula stays visible in the code.
 `EXPORT_MANIFEST.json` lists every withheld file and every change made on export.
 
 ## License and citation

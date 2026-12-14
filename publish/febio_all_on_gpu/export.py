@@ -11,7 +11,8 @@ every change made on export and why, files withheld). Exit 1 when a check fails:
 import os, re, sys, json, shutil, subprocess, hashlib
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
-DEST = os.path.abspath(sys.argv[1]); REV = sys.argv[2] if len(sys.argv) > 2 else 'HEAD'
+ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]; STAMP = '--stamp' in sys.argv   # --stamp: record the source hash in each translation
+DEST = os.path.abspath(ARGS[0]); REV = ARGS[1] if len(ARGS) > 1 else 'HEAD'
 git = lambda *a: subprocess.run(['git', '-C', ROOT, *a], capture_output=True, check=True).stdout
 COMMIT = git('rev-parse', '--short', REV).decode().strip()
 TRACKED = git('ls-tree', '-r', '--name-only', REV).decode().split('\n')
@@ -140,6 +141,23 @@ def strip_paths(o):
 
 
 changes, bad = [], []
+CJK = re.compile('[\u4e00-\u9fff]'); TR = os.path.join(HERE, 'translations')
+NOTE = '> English translation first; the Chinese original follows below, unchanged. ／ 前面是英文翻譯；後面是中文原文，未改動。\n\n'
+
+
+def bilingual(out, zh):
+    """Markdown written in Chinese: the complete English translation (translations/<path>) first, the Chinese original below.
+    Each translation carries the sha256 of the Chinese text it translates; a changed source makes the export fail."""
+    h = hashlib.sha256(zh.encode('utf-8')).hexdigest(); tp = os.path.join(TR, out); head = f'<!-- translation of {out}; source sha256 {h} -->'
+    if not os.path.exists(tp): bad.append(f'{out}: no English translation in translations/'); return zh
+    en = open(tp, encoding='utf-8').read(); first, body = (en.split('\n', 1) if en.startswith('<!-- translation of') else ('', en))
+    if STAMP and first != head: open(tp, 'w', encoding='utf-8').write(head + '\n' + body); first = head
+    if first != head: bad.append(f'{out}: translation not stamped for the current source (review it, then run with --stamp)')
+    if '**判定**：' in body: bad.append(f'{out}: translation contains the verdict token of the Chinese records')
+    changes.append(dict(file=out, why='complete English translation placed first; Chinese original unchanged below'))
+    return NOTE + body.strip('\n') + '\n\n---\n\n<a id="chinese-original"></a>\n\n**中文原文（Chinese original）**\n\n' + zh
+
+
 for name in os.listdir(DEST) if os.path.isdir(DEST) else []:
     if name != '.git': p = os.path.join(DEST, name); shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
 os.makedirs(DEST, exist_ok=True)
@@ -167,6 +185,7 @@ for p in SRC:
     if p.endswith('.json') and p != 'results/gpufe_verify/status.json':
         if strip_paths(json.loads(raw)) != strip_paths(json.loads(txt)): bad.append(f'{p}: content changed beyond path strings')
     out = RENAME.get(p, p)
+    if out.endswith('.md') and CJK.search(txt): txt = bilingual(out, txt)
     os.makedirs(os.path.dirname(os.path.join(DEST, out)) or DEST, exist_ok=True)
     with open(os.path.join(DEST, out), 'w', encoding='utf-8') as f: f.write(txt)
     if p.endswith('.sh'): os.chmod(os.path.join(DEST, out), 0o755)
@@ -177,24 +196,45 @@ sys.path.insert(0, os.path.join(DEST, 'gpufe/verify'))
 cnt = subprocess.run([sys.executable, os.path.join(DEST, 'gpufe/verify/status.py')], capture_output=True, text=True)
 EN, ZH, NOTP = cnt.stdout.split('\n')[:3]
 WORD = dict(PASSED='PASSED', OPEN='OPEN', DEV='DEV', NOT_GPUFE='not a gpufe item', FAILED_PART='part', FAILED='FAILED')
-plan = show('docs/GPUFE_VERIFICATION_PLAN.md').decode('utf-8')
-title = {}
-for line in plan.splitlines():
-    c = [x.strip() for x in line.split('|')]
-    if len(c) > 3 and re.fullmatch(r'V\d+[ab]?', c[1]) and c[1] not in title: title[c[1]] = c[2]
+def titles(text):
+    t = {}
+    for line in text.splitlines():
+        c = [x.strip() for x in line.split('|')]
+        if len(c) > 3 and re.fullmatch(r'V\d+[ab]?', c[1]) and c[1] not in t: t[c[1]] = c[2]
+    return t
+title = titles(show('docs/GPUFE_VERIFICATION_PLAN.md').decode('utf-8'))
+_tp = os.path.join(TR, 'docs/GPUFE_VERIFICATION_PLAN.md'); title_en = titles(open(_tp, encoding='utf-8').read()) if os.path.exists(_tp) else {}
+RESTRICTION_ZH = {'R04 stays: gpufe results are not used to rank a design or to give a verdict; label GPUFE suspended':
+                  'R04 照舊：gpufe 的結果不用來排名設計，也不用來給判定；GPUFE 能力標籤暫停'}.get(STATUS['restriction'])
+if RESTRICTION_ZH is None: bad.append('restriction in status.json changed: update its Chinese text in export.py')
 key = lambda k: (int(re.sub(r'\D', '', k)), k)
-rows = []
+rows, rows_zh = [], []
 for k in sorted(list(STATUS['items']) + list(STATUS['sub_items']), key=key):
     v = STATUS['items'].get(k) or STATUS['sub_items'][k]; a = v.get('audit') or ''
-    rec = ('withheld in this copy' if a in STATUS['withheld_records'] else f'[{os.path.basename(a)}]({os.path.relpath(a, "results/gpufe_verify")})') if a else ''
-    cav = v.get('caveat', '')
-    rows.append(f"| {k} | {title.get(k, '')} | {rec} | {WORD[v['status']]}{(' - ' + cav) if cav else ''} |")
-VER = ('# gpufe verification: status\n\nGenerated by publish/febio_all_on_gpu/export.py from `status.json` (source commit '
-       f'{COMMIT}). The plan with every pass rule is [docs/GPUFE_VERIFICATION_PLAN.md](../../docs/GPUFE_VERIFICATION_PLAN.md) '
-       '(Traditional Chinese, as are the pre-registrations and audits in v2/).\n\n'
-       f'{EN}.\n\n{ZH}。\n\n{NOTP[0].upper() + NOTP[1:]}.\n\n'
+    link = f'[{os.path.basename(a)}]({os.path.relpath(a, "results/gpufe_verify")})' if a else ''
+    rec, rec_zh = (('withheld in this copy', '此公開版未放') if a in STATUS['withheld_records'] else (link, link)) if a else ('', '')
+    cav, cav_zh = v.get('caveat', ''), v.get('caveat_zh', '')
+    for t in (title, title_en):                                         # an item planned as sub-items (V2a, V2b): join their titles
+        if k not in t and (k + 'a') in t: t[k] = ' / '.join(t[x] for x in (k + 'a', k + 'b') if x in t)
+    if k in title and k not in title_en: bad.append(f'{k}: no English plan title (translation of the plan missing?)')
+    rows.append(f"| {k} | {title_en.get(k, '')} | {rec} | {WORD[v['status']]}{(' - ' + cav) if cav else ''} |")
+    rows_zh.append(f"| {k} | {title.get(k, '')} | {rec_zh} | {WORD[v['status']]}{(' - ' + cav_zh) if cav_zh else ''} |")
+NOTP_ZH = '未通過或未完成：' + NOTP.split(':', 1)[1].strip()
+VER = ('# gpufe verification: status\n\nEnglish first; the complete Chinese version follows below.\n\n'
+       'Generated by publish/febio_all_on_gpu/export.py from `status.json` (source commit '
+       f'{COMMIT}). The plan with every pass rule is [docs/GPUFE_VERIFICATION_PLAN.md](../../docs/GPUFE_VERIFICATION_PLAN.md). '
+       'The plan, the pre-registrations and the audits in v2/ were written in Traditional Chinese; each carries a complete English '
+       'translation first and the Chinese original below it.\n\n'
+       f'{EN}.\n\n{NOTP[0].upper() + NOTP[1:]}. (FAILED_PART: some registered parts failed; part = the same in the table.)\n\n'
        f"Restriction: {STATUS['restriction']}.\n\n"
-       '| Item | Plan title | Conclusion audit | Status |\n|---|---|---|---|\n' + '\n'.join(rows) + '\n')
+       '| Item | Plan title | Conclusion audit | Status |\n|---|---|---|---|\n' + '\n'.join(rows) + '\n\n---\n\n'
+       '# gpufe 驗證：狀態（中文版，與上面英文版內容相同）\n\n'
+       f'由 publish/febio_all_on_gpu/export.py 從 `status.json` 自動產生（來源 commit {COMMIT}）。每一項的通過規則在驗證計畫 '
+       '[docs/GPUFE_VERIFICATION_PLAN.md](../../docs/GPUFE_VERIFICATION_PLAN.md)。計畫、v2/ 裡的預先註冊與稽核原本用繁體中文寫；'
+       '每份前面是完整的英文翻譯，後面是中文原文。\n\n'
+       f'{ZH}。\n\n{NOTP_ZH}。（FAILED_PART：有註冊的部分沒通過；表中的 part 意思相同。）\n\n'
+       f'限制：{RESTRICTION_ZH}。\n\n'
+       '| 項目 | 計畫標題 | 結論稽核 | 狀態 |\n|---|---|---|---|\n' + '\n'.join(rows_zh) + '\n')
 open(os.path.join(DEST, 'results/gpufe_verify/VERIFICATION.md'), 'w', encoding='utf-8').write(VER)
 chk = subprocess.run([sys.executable, os.path.join(DEST, 'gpufe/verify/status.py'), '--check'], capture_output=True, text=True)
 if chk.returncode: bad.append('status.py --check in the export: ' + chk.stdout[-400:])
@@ -238,12 +278,26 @@ REPRO = (f"{sum(bool(g['passed_rerun']) for g in RP.values())} of {len(RP)} gate
          f"repository; the largest difference from the shipped reports was {max(g['max_diff_over_largest_value_of_same_name'] for g in RP.values()):.0e} "
          "of the largest value of the same quantity (relative to the value itself, up to "
          f"{max(g['max_rel_diff'] for g in RP.values()):.1f}, on values near zero)")
+REPRO_ZH = (f"從這個 repo 的乾淨複本重跑 gate 檢查，{len(RP)} 個裡 {sum(bool(g['passed_rerun']) for g in RP.values())} 個通過；"
+            f"和附帶報告的最大差，是同一個量最大值的 {max(g['max_diff_over_largest_value_of_same_name'] for g in RP.values()):.0e}"
+            f"（若除以該值本身，最大到 {max(g['max_rel_diff'] for g in RP.values()):.1f}，發生在接近零的值上）")
+CHECKS_ZH = ('- **從這個 repo 的乾淨複本跑完的程式**（它們自己寫小模型；清單由 '
+             '[results/gpufe_verify/fresh_clone_programs.json](results/gpufe_verify/fresh_clone_programs.json) 產生）：' +
+             '、'.join(f"`{k}`" + ('（FEBio）' if klass.get(k, {}).get('febio') else '') for k in RAN) +
+             '。（FEBio）= 也會跑 FEBio 4 來比對。`v16_anchor_rule.py` 另外需要一個帶 GPU-FEBio-Converger 黏著記憶補丁的 FEBio 版本'
+             '（`FEBIO_STICKMEM_BIN`）。\n- **其他程式**（`gpufe/verify/` 裡）沒有從複本跑過。很多程式要用參數給模型路徑（研究模型不公開）；其中 ' +
+             str(len(NEED)) + ' 支還會載入這個 repo 沒有的模組，或指到私有的研究資料夾（`GPUFE_STUDY_ROOT`）：' +
+             '、'.join(f"`{os.path.basename(k)}`" for k in NEED) +
+             '。[gpufe/verify/CHECK_DEPENDENCIES.json](gpufe/verify/CHECK_DEPENDENCIES.json) 逐支列出它載入、但這裡沒有的模組，以及它對研究資料夾的引用。'
+             '放出來是為了讓人讀得到每個檢查的方法。')
 for dp, _, fs in os.walk(os.path.join(HERE, 'static')):
     for fn in fs:
         s = os.path.join(dp, fn); rel = os.path.relpath(s, os.path.join(HERE, 'static'))
         os.makedirs(os.path.dirname(os.path.join(DEST, rel)) or DEST, exist_ok=True)
         txt = open(s, encoding='utf-8').read().replace('{{COUNT_EN}}', EN).replace('{{COUNT_ZH}}', ZH).replace('{{COMMIT}}', COMMIT).replace('{{REPRO}}', REPRO).replace('{{CHECKS}}', CHECKS).replace('{{NOT_PASSED}}', NOTP[0].upper() + NOTP[1:])
-        txt = txt.replace('{{RESTRICTION}}', STATUS['restriction'])
+        txt = txt.replace('{{RESTRICTION}}', STATUS['restriction']).replace('{{RESTRICTION_ZH}}', RESTRICTION_ZH or '')
+        txt = txt.replace('{{NOT_PASSED_ZH}}', NOTP_ZH).replace('{{REPRO_ZH}}', REPRO_ZH).replace('{{CHECKS_ZH}}', CHECKS_ZH)
+        if '{{' in txt: bad.append(f'{rel}: placeholder left')
         open(os.path.join(DEST, rel), 'w', encoding='utf-8').write(txt)
         if fn.endswith('.sh'): os.chmod(os.path.join(DEST, rel), 0o755)
 
