@@ -39,7 +39,8 @@ def skew(v):
 class Solver:
     def __init__(self, model, opts=None):
         o = dict(compile=True, coarse_every=200, clusters=(('C3', 'C3_'), ('C4', 'C4_'), ('cage', 'cage')), tol_r=1e-4, tol_dx=1e-6, max_iter=200000, min_iter=50, search_every=50, contact_penalty_mult=1.0,
-                 friction_override=None, disable_contacts=(), log_every=0, increments_per_step=None, verbose=True)
+                 friction_override=None, disable_contacts=(), log_every=0, increments_per_step=None, verbose=True,
+                 auto_penalty_modulus='exact')
         o.update(opts or {}); self.o = o
         self.m = model; self.dev = model['dev']; self.feb = model['feb']; N = model['N']
         self.X0 = model['X0']; self.x = self.X0.clone()
@@ -87,7 +88,16 @@ class Solver:
 
     # ------------------------------------------------------------------ setup
     def _face_eps(self, faces):
-        """FEBio auto penalty E_n * A / V per facet, from the deformable element that owns the facet."""
+        """FEBio auto penalty E_n * A / V per facet, from the deformable element that owns the facet.
+        Option auto_penalty_modulus: 'exact' (default) takes the normal modulus 1 / E_n = S_ijkl n_i n_j n_k n_l with the true
+        compliance tensor. 'febio' takes what FEContactInterface::AutoPenalty computes: tens4ds::inverse() inverts the 6 x 6 matrix
+        of the stiffness components and stores the result as tensor components, so the three shear entries of n n count twice
+        each (1 / E_n = 1 / E + (3 / G) (nx^2 ny^2 + ny^2 nz^2 + nz^2 nx^2) for an isotropic material). The two forms are equal
+        only for a facet normal along a global axis; at a tilt of 38 degrees the FEBio penalty of the cage face is 0.33 times
+        the exact one."""
+        mode = self.o['auto_penalty_modulus']
+        if mode not in ('exact', 'febio'): raise ValueError('auto_penalty_modulus: %r' % (mode,))
+        sh = 2.0 if mode == 'febio' else 1.0
         X = self.feb['X']; owner = {}
         node_el = {}
         need = set(np.concatenate(faces).tolist())
@@ -104,7 +114,7 @@ class Solver:
             A = 0.5 * np.linalg.norm(nrm); n = nrm / (2 * A)
             if own is None: eps.append(0.0); continue
             conn, D, V = self.m['blocks_mech'][own[0]]
-            Sv = np.linalg.inv(D); v = np.array([n[0]**2, n[1]**2, n[2]**2, n[0] * n[1], n[1] * n[2], n[2] * n[0]])
+            Sv = np.linalg.inv(D); v = np.array([n[0]**2, n[1]**2, n[2]**2, sh * n[0] * n[1], sh * n[1] * n[2], sh * n[2] * n[0]])
             En = 1.0 / (v @ Sv @ v)
             eps.append(En * A / V[own[1]])
         return np.array(eps)

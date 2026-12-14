@@ -34,6 +34,12 @@ for a in sys.argv[4:]:
     k, v = a.split('=', 1); OPT[k] = json.loads(v)
 SNAP = OPT.pop('snap', []); RESUME = OPT.pop('resume', None); PLOT = OPT.pop('plot', 0)
 RETIE = OPT.pop('retie_at', [])                                       # probe: form every tie again at these times (what a FEBio restart does to a tied-elastic contact with init_time)
+if RETIE == 'restart':                                                # the time of the FEBio restart, from the files of the split run: restart.feb beside the deck
+    import xml.etree.ElementTree as _ET                               # names the window step, and that step is the last one of the deck; the restart time is
+    _rs = _ET.parse(os.path.join(os.path.dirname(path), 'restart.feb')).getroot().find('Step').get('name')   # the sum of the lengths of the steps before it
+    _st = feb.read(path)['steps']
+    if _st[-1]['name'] != _rs: raise SystemExit(f'restart.feb names step {_rs!r}, the last step of the deck is {_st[-1]["name"]!r}')
+    RETIE = [float(sum(q['control']['time_steps'] * q['control']['step_size'] for q in _st[:-1]))]
 t_all = time.time(); m = feb.read(path); s = newton.NewtonSolver(mdl.build(m), OPT); setup = time.time() - t_all
 RUN = os.path.join(OUT, 'runs', tag); os.makedirs(RUN, exist_ok=True)
 if PLOT: import xplt_write; plot = xplt_write.Plot(os.devnull if PLOT == 2 else os.path.join(RUN, 'case.xplt'), s)
@@ -45,6 +51,7 @@ ids = {l['file']: torch.tensor(l['ids'], device=s.dev) - 1 for l in logs if l['k
 cage_f = next((f for f in ids if 'cage' in f), None); c4_f = next((f for f in ids if 'C4' in f), None)
 rep = dict(prov=provenance([path], OPT), case=os.path.relpath(os.path.abspath(path), os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(OUT))))), setup_s=setup, rows=[], stop=None, run_dir=os.path.relpath(RUN, os.path.dirname(OUT)),
            resumed_from=os.path.relpath(os.path.abspath(RESUME), os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(OUT))))) if RESUME else None)
+rep['retie_at'] = RETIE
 rep['plot'] = bool(PLOT); t_run = time.time(); n_inc = [0]
 
 
