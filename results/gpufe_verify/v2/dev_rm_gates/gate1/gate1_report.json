@@ -1,0 +1,122 @@
+{
+ "gate": "1 patch tests (GPU vs FEBio 4, identical input)",
+ "all_passed": true,
+ "cases": [
+  {
+   "case": "neo_hex",
+   "febio_normal": true,
+   "worst_rel_err": 1.4778283868933093e-12,
+   "passed": true,
+   "per_time": {
+    "0.5": {
+     "stress_rel_err": 5.189015594680488e-13,
+     "stress_scale": 6.04383999766,
+     "reaction_rel_err": 5.693433527047149e-13,
+     "reaction_scale": 6.06529904914
+    },
+    "1.0": {
+     "stress_rel_err": 1.4180523849950202e-12,
+     "stress_scale": 11.5546616331,
+     "reaction_rel_err": 1.4778283868933093e-12,
+     "reaction_scale": 11.6209825685
+    }
+   }
+  },
+  {
+   "case": "neo_tet",
+   "febio_normal": true,
+   "worst_rel_err": 4.134858732274065e-12,
+   "passed": true,
+   "per_time": {
+    "0.5": {
+     "stress_rel_err": 8.219247867702036e-13,
+     "stress_scale": 6.0438399977,
+     "reaction_rel_err": 9.245038072599242e-13,
+     "reaction_scale": 5.29638449226
+    },
+    "1.0": {
+     "stress_rel_err": 4.134858732274065e-12,
+     "stress_scale": 11.5546616332,
+     "reaction_rel_err": 2.6058057928618875e-12,
+     "reaction_scale": 10.0842690569
+    }
+   }
+  },
+  {
+   "case": "ortho_tet",
+   "febio_normal": true,
+   "worst_rel_err": 1.7029156822038226e-12,
+   "passed": true,
+   "per_time": {
+    "0.5": {
+     "stress_rel_err": 3.134140296932206e-13,
+     "stress_scale": 828.672478476,
+     "reaction_rel_err": 5.977497897940387e-13,
+     "reaction_scale": 832.824134827
+    },
+    "1.0": {
+     "stress_rel_err": 1.7029156822038226e-12,
+     "stress_scale": 1783.69661046,
+     "reaction_rel_err": 1.2465791510836478e-12,
+     "reaction_scale": 1798.62771778
+    }
+   }
+  },
+  {
+   "case": "hm_fiber_hex",
+   "febio_normal": true,
+   "worst_rel_err": 3.3242511508643245e-12,
+   "passed": true,
+   "per_time": {
+    "0.5": {
+     "stress_rel_err": 8.183469942522428e-13,
+     "stress_scale": 0.59381243078,
+     "reaction_rel_err": 9.834242714812307e-13,
+     "reaction_scale": 0.503336098044
+    },
+    "1.0": {
+     "stress_rel_err": 2.8066944087156703e-12,
+     "stress_scale": 1.66247002645,
+     "reaction_rel_err": 3.3242511508643245e-12,
+     "reaction_scale": 1.35741562731
+    }
+   }
+  },
+  {
+   "case": "gent_prestrain_hex",
+   "febio_normal": true,
+   "worst_rel_err": 3.3712138192476167e-12,
+   "passed": true,
+   "per_time": {
+    "0.5": {
+     "stress_rel_err": 2.7883725311258173e-12,
+     "stress_scale": 175.843476711,
+     "reaction_rel_err": 2.8055626209164653e-12,
+     "reaction_scale": 176.579414957
+    },
+    "1.0": {
+     "stress_rel_err": 3.3712138192476167e-12,
+     "stress_scale": 115.041186002,
+     "reaction_rel_err": 1.4416048781069417e-12,
+     "reaction_scale": 115.79796439
+    }
+   }
+  },
+  {
+   "case": "spring_smooth",
+   "febio_normal": true,
+   "worst_rel_err": 5.245549254287292e-08,
+   "passed": true,
+   "per_time": {
+    "0.5": {
+     "reaction_rel_err": 5.245549254287292e-08,
+     "reaction_scale": 2.06633095041
+    },
+    "1.0": {
+     "reaction_rel_err": 1.6170177242380756e-08,
+     "reaction_scale": 9.73917339151
+    }
+   }
+  }
+ ]
+}

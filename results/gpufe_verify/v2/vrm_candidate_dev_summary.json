@@ -1,0 +1,245 @@
+{
+ "prov": {
+  "time": "2026-12-14 19:45:12",
+  "git": "6b8bf92",
+  "dirty_gpufe": true,
+  "inputs": {},
+  "opts": {},
+  "gpu": ""
+ },
+ "note": "development, no verdict: passed items run again with friction_anchor=return_map as the candidate default; the legs named shipped / narrow of the v11 reports carry the candidate default here",
+ "gates_all_passed": {
+  "gate1": true,
+  "gate1b": true,
+  "gate1c": true,
+  "gate1d": true,
+  "gate1e": true
+ },
+ "v11": {
+  "a": {
+   "params": {
+    "mu": 0.2,
+    "press": 0.01,
+    "drag": 0.3
+   },
+   "verdict": {
+    "shipped": "pass",
+    "narrow": "pass"
+   },
+   "err": {
+    "shipped": 0.0043865154452175925,
+    "narrow": 0.0026990209071250937
+   },
+   "iterations": {
+    "shipped": 76,
+    "narrow": 144
+   }
+  },
+  "b": {
+   "params": {
+    "mu": 0.3,
+    "press": 0.01,
+    "drag": 0.3
+   },
+   "verdict": {
+    "shipped": "pass",
+    "narrow": "pass"
+   },
+   "err": {
+    "shipped": 0.002425251732464847,
+    "narrow": 0.0025379372162241216
+   },
+   "iterations": {
+    "shipped": 81,
+    "narrow": 151
+   }
+  },
+  "c": {
+   "params": {
+    "mu": 0.35,
+    "press": 0.01,
+    "drag": 0.3
+   },
+   "verdict": {
+    "shipped": "pass",
+    "narrow": "pass"
+   },
+   "err": {
+    "shipped": 0.0024194874093898455,
+    "narrow": 0.0025346451261362307
+   },
+   "iterations": {
+    "shipped": 81,
+    "narrow": 155
+   }
+  },
+  "d": {
+   "params": {
+    "mu": 0.5,
+    "press": 0.01,
+    "drag": 0.3
+   },
+   "verdict": {
+    "shipped": "pass",
+    "narrow": "pass"
+   },
+   "err": {
+    "shipped": 0.002577639755047656,
+    "narrow": 0.002687956495330268
+   },
+   "iterations": {
+    "shipped": 81,
+    "narrow": 160
+   }
+  },
+  "e": {
+   "params": {
+    "mu": 0.2,
+    "press": 0.04,
+    "drag": 0.3
+   },
+   "verdict": {
+    "shipped": "pass",
+    "narrow": "pass"
+   },
+   "err": {
+    "shipped": 0.010496910963567752,
+    "narrow": 0.010549783569072518
+   },
+   "iterations": {
+    "shipped": 81,
+    "narrow": 162
+   }
+  },
+  "f": {
+   "params": {
+    "mu": 0.3,
+    "press": 0.04,
+    "drag": 0.3
+   },
+   "verdict": {
+    "shipped": "pass",
+    "narrow": "pass"
+   },
+   "err": {
+    "shipped": 0.009812328621512195,
+    "narrow": 0.009848827868237006
+   },
+   "iterations": {
+    "shipped": 80,
+    "narrow": 159
+   }
+  },
+  "g": {
+   "params": {
+    "mu": 0.35,
+    "press": 0.04,
+    "drag": 0.3
+   },
+   "verdict": {
+    "shipped": "pass",
+    "narrow": "pass"
+   },
+   "err": {
+    "shipped": 0.012864155772802328,
+    "narrow": 0.009802384979895606
+   },
+   "iterations": {
+    "shipped": 67,
+    "narrow": 157
+   }
+  },
+  "h": {
+   "params": {
+    "mu": 0.5,
+    "press": 0.04,
+    "drag": 0.3
+   },
+   "verdict": {
+    "shipped": "pass",
+    "narrow": "pass"
+   },
+   "err": {
+    "shipped": 0.012637857147960507,
+    "narrow": 0.010287604557498997
+   },
+   "iterations": {
+    "shipped": 65,
+    "narrow": 154
+   }
+  }
+ },
+ "v11_worst_err": 0.012864155772802328,
+ "v11_all_pass": true,
+ "v7": {
+  "T": {
+   "case": "biocage_simulation_test_oct2026/human_study/al_v2/physio_fix/p063_gpu3/case.feb",
+   "repeat_pass": true,
+   "bit_identical": true,
+   "against_projection": {
+    "bit_identical": true,
+    "increments": [
+     340,
+     340
+    ],
+    "iterations": [
+     940,
+     940
+    ],
+    "max_abs_diff": 0.0
+   },
+   "stop": [
+    "finished",
+    "finished"
+   ],
+   "t_end": [
+    9.5,
+    9.5
+   ],
+   "cage_vs_c4_against_febio": {
+    "febio_norm_last": 0.00851904359458829,
+    "projection_norm_last": 0.007568491275868116,
+    "return_map_norm_last": 0.007568491275868116,
+    "projection_diff_last_mm": 0.003714228901225776,
+    "return_map_diff_last_mm": 0.003714228901225776,
+    "projection_max_diff_mm": 0.00422952735844209,
+    "return_map_max_diff_mm": 0.00422952735844209
+   }
+  },
+  "F": {
+   "case": "biocage_simulation_test_oct2026/human_study/al_v2/pilot_mu03rN/p038/w_extension/case.feb",
+   "repeat_pass": true,
+   "bit_identical": true,
+   "against_projection": {
+    "bit_identical": false,
+    "increments": [
+     240,
+     248
+    ],
+    "iterations": [
+     2033,
+     1779
+    ],
+    "max_abs_diff": null
+   },
+   "stop": [
+    "finished",
+    "finished"
+   ],
+   "t_end": [
+    3.9999999999999982,
+    3.9999999999999982
+   ],
+   "cage_vs_c4_against_febio": {
+    "febio_norm_last": 0.785342175377419,
+    "projection_norm_last": 0.7767752509624248,
+    "return_map_norm_last": 0.7771131586875873,
+    "projection_diff_last_mm": 0.013294731241848419,
+    "return_map_diff_last_mm": 0.012738010239689089,
+    "projection_max_diff_mm": 0.04084581386368367,
+    "return_map_max_diff_mm": 0.03919148776550959
+   }
+  }
+ },
+ "v5b": "not run: v05b_stick_slip_normal.py calls the point law directly and builds no solver; the option changes only where the stick point of a node that slipped is placed at the start of an increment"
+}
