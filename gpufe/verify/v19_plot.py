@@ -193,9 +193,26 @@ elif mode == 'recompute':
 elif mode == 'gpufe':
     d = copy_dir('gp', skip=('case.xplt', 'C3pot.txt', 'cage_nodes.txt', 'C4_endplate_nodes.txt', 'drive.txt', 'push_reaction.txt', 'case.log'))
     for f in ('case.xplt', 'C3pot.txt', 'cage_nodes.txt', 'C4_endplate_nodes.txt'): os.symlink(os.path.join(rund, f), os.path.join(d, f))
-    if os.path.exists(os.path.join(rund, 'drive.txt')): os.symlink(os.path.join(rund, 'drive.txt'), os.path.join(d, 'drive.txt'))   # joint-driven window: the joint moment of the gpufe run
+    fe = verdicts(cd, _read(os.path.join(cd, 'case.xplt')))
+    # same-time rule (argument 'sametime', off by default): a FEBio window that does not reach the target is read at its last valid
+    # logged state; when that state is earlier than the window end (the later FEBio rows are dropped by e03.target_bracket), the gpufe
+    # moment log is cut at the same time, so that both codes are read at one time. 'sametime=<t>' forces the cut (development test).
+    ST = next((a for a in sys.argv[5:] if a.startswith('sametime')), None); cut = None
+    if ST and '=' in ST: cut = float(ST.split('=')[1])
+    elif ST:
+        for w in json.load(open(os.path.join(cd, 'physio_schedule.json')))['windows']:
+            f = fe['e04'].get('windows', {}).get(w['name'])
+            if isinstance(f, dict) and not f['target_reached'] and f['t'] < w['t_peak'] - 1e-6: cut = f['t'] if cut is None else min(cut, f['t'])
+    rep['same_time'] = dict(asked=bool(ST), cut=cut)
+    if os.path.exists(os.path.join(rund, 'drive.txt')):                # joint-driven window: the joint moment of the gpufe run
+        if cut is None: os.symlink(os.path.join(rund, 'drive.txt'), os.path.join(d, 'drive.txt'))
+        else:
+            blocks = open(os.path.join(rund, 'drive.txt')).read().split('*Step')[1:]
+            keep = [b for b in blocks if float(b.split('*Time')[1].split('=')[1].split()[0]) <= cut + 1e-9]
+            rep['same_time'].update(blocks=len(blocks), kept=len(keep))
+            with open(os.path.join(d, 'drive.txt'), 'w') as fo: fo.write(''.join('*Step' + b for b in keep))
     pf = _read(os.path.join(d, 'case.xplt')); rep['states'] = len(pf['states']); rep['run_dir'] = os.path.relpath(rund, OUT)
-    got = verdicts(d, pf); rep['n_numbers'] = count(got); fe = verdicts(cd, _read(os.path.join(cd, 'case.xplt')))
+    got = verdicts(d, pf); rep['n_numbers'] = count(got)
     short = lambda o: {n: ({k: v for k, v in r.items() if k != 'states'} if n == 'e07' else r) for n, r in o.items()}   # e07: without the per-state list
     rep['gpufe'] = short(got); rep['febio'] = short(fe)
     run = json.load(open(os.path.join(OUT, 'v20_window_' + os.path.basename(rund) + '.json'))); chk = {}

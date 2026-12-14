@@ -10,6 +10,8 @@ Per window (design x {flexion, extension}) the reports are
 Against the first registration (v20_read.py): the reader audit and the penalty-form check are known facts of the
 registration, not gates; the reference measure is R (detrended) and not J; the report name carries the prefix; the
 target_reached flip is counted only when FEBio's largest valid moment is more than 5 % away from the target.
+A window that does not reach the target in both codes must be read at one time (v19_plot.py with 'sametime'); a different
+read-out time is a failed window. The comparison reports must be made with 'sametime' (gate).
 
 usage: v20b_read.py <prefix> <refprefix> <design> [<design> ...]      (registered: v20b hold p039 p046 p121 p131 p137)
 """
@@ -48,6 +50,12 @@ for d in designs:
         near = bool(sp and sp.get('margin') is not None and abs(sp['margin'] - 1.0) <= NEAR)   # FEBio's largest valid moment within 5 % of the target
         W['target_reached']['counted'] = not near
         if W['target_reached']['febio'] != W['target_reached']['gpufe'] and not near: rep['flips'].append(f'{tag}: target_reached differs')
+        W['read_time'] = dict(febio=f4.get('t'), gpufe=g4.get('t')); W['same_time'] = v.get('same_time')
+        W['gate_same_time_rule'] = bool((v.get('same_time') or {}).get('asked')); gate_ok &= W['gate_same_time_rule']
+        time_ok = True                                                # not-reached windows: both codes read at one time (same-time rule of v19_plot.py)
+        if not W['target_reached']['febio'] and not W['target_reached']['gpufe']: time_ok = abs(g4['t'] - f4['t']) <= 1e-6
+        W['read_time']['ok'] = bool(time_ok)
+        if not time_ok: rep['failed_numbers'].append(f"{tag}: read-out time gpufe {g4['t']} febio {f4['t']}")
         nums = []
         c = cmp('mu_squeeze', g4.get('mu_squeeze'), f4.get('mu_squeeze')); c['counted'] = W['reference_valid_for_mu_squeeze']; nums.append(c)
         if c['counted']: n_valid_mu += 1
@@ -57,7 +65,7 @@ for d in designs:
             c = cmp('M_end', g4.get('M_at_target'), f4.get('M_at_target')); c['counted'] = True; nums.append(c)
         f3 = (fe.get('e03') or {}).get('windows', {}).get(w, {}); g3 = (ge.get('e03') or {}).get('windows', {}).get(w, {})
         W['e03_mu_drop_descriptive'] = dict(febio=f3.get('mu_drop'), gpufe=g3.get('mu_drop'))
-        W['numbers'] = nums; W['ok'] = all(x['ok'] for x in nums if x['counted']); n_counted += sum(1 for x in nums if x['counted'])
+        W['numbers'] = nums; W['ok'] = time_ok and all(x['ok'] for x in nums if x['counted']); n_counted += sum(1 for x in nums if x['counted'])
         for x in nums:
             if x['counted'] and not x['ok']: rep['failed_numbers'].append(f"{tag}: {x['name']} gpufe {x['gpufe']} febio {x['febio']}")
         mu[w] = (f4.get('mu_squeeze'), g4.get('mu_squeeze'))

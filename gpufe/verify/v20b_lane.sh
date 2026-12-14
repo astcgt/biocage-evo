@@ -11,7 +11,7 @@ R=$1; PRE=$2; REF=$3; A=$4; S=$5; shift 5; NAMES=""
 for dd in "$@"; do d=${dd%%_*}; NAMES="$NAMES $d"
   for w in flexion extension; do T=${PRE}_${d}_$w; D=$A/$dd/w_$w
     bash $G $R $T v20_window.py $D/case.feb 3000 $T plot=1 deterministic=true 'auto_penalty_modulus="febio"' 'retie_at="restart"' > $S/lane_$T.out 2>&1
-    bash $G $R ${PRE}e_${d}_$w v19_plot.py gpufe $O/runs/$T $D $T > $S/lane_e_$T.out 2>&1
+    bash $G $R ${PRE}e_${d}_$w v19_plot.py gpufe $O/runs/$T $D $T sametime > $S/lane_e_$T.out 2>&1
     echo done > $S/lane_$T.done
   done
 done
