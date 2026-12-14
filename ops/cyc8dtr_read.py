@@ -53,7 +53,7 @@ if started and ended:
 verdict = '算不出' if not gate2 else ('無法判定' if not (started and ended) else ('通過' if row.get('stable') else '不通過'))
 res = dict(pre_registration='results/method/e10/CYC8DTR_PREREGISTRATION.md', design='p094', gate2=dict(ok=gate2, max_abs_dev_mm=gate_dev, error=g.get('error')),
            reference=dict(source='results/method/e10/cyc8dt/p094.json', state=rs['state'], peaks=len(rs['post']), max_inplane_mm=rs['max_inplane']),
-           replicate=row, verdict=verdict, designs={'p094': dict(confirmed=verdict == '通過', verdict=verdict, peaks_inplane=row.get('peaks_inplane') or [])},
+           replicate=row, verdict=verdict, designs={'p094': dict(confirmed=verdict == '通過', verdict=verdict, peaks_inplane=(row.get('peaks_inplane') or []) if gate2 else [])},   # audit 2026-12-14d: a void read (gate 2 failed) passes no peaks to the verdict chain
            rule='通過 -> ops/collect_split.py may pass p094 on its CYC8DT record; otherwise p094 stays [數值]/cycles-pass-not-confirmed (open)')
 json.dump(res, open(os.path.join(E, 'results/method/e10/cyc8dtr.json'), 'w'), indent=1, ensure_ascii=False)
 print(json.dumps(dict(gate2=res['gate2'], replicate=row, verdict=verdict), ensure_ascii=False))

@@ -81,6 +81,10 @@ def hypotheses(row):
     mech, red = [], []
     s, f, c = row['screening'], row['friction_mu03'], row['repeated_motion']
     g = (row['min_friction_coefficient'] or {}).get('governing_motion') or ''
+    if (row.get('direct_test') or {}).get('available') and not (row.get('direct_test') or {}).get('all_six_resolved'):
+        # audit 2026-12-14d D-20261214-45: the friction ramp test (MURAMP) retracted the tied value as the onset coefficient and could not decide the
+        # governing motion (H2 無法判定) -> no governing-motion hypothesis for these designs
+        g = ''; mech.append('governing motion not stated: the friction ramp test could not decide it (axial-rotation windows unresolved) and the tied governing motion is not used')
     ext = ((f.get('windows') or {}).get('extension') or {}); post = ext.get('posterior_mm')
     if g.startswith('LB'):
         mech.append('lateral bending needs the most friction: the bending moment tilts C3 sideways and the cage faces must carry the in-plane shear by friction')
@@ -137,7 +141,8 @@ def build():
         cyc = cycle_block(c.get('peak_posterior_mm') or [], c.get('complete'), c.get('state'), src) if c else dict(source=None, complete=False, reason='no repeated-motion run (only designs that passed the single motion were run)')
         if c and c.get('complete') and len(c.get('peak_posterior_mm') or []) == 8: ho[p] = dict(source=src, state=c.get('state'), **holdout(c['peak_posterior_mm']))
         best = (dict(value=direct['mu_onset_max'], basis='direct (friction ramp test, six motions resolved)', governing_motion=direct['governing_motion']) if direct.get('all_six_resolved')
-                else (dict(value=scr['mu_req_max'], basis='screening (tied estimate' + (', lower bound' if scr['lower_bound'] else '') + ')', governing_motion=scr['governing_motion']) if scr['available']
+                else (dict(value=scr['mu_req_max'], basis='screening (tied estimate' + (', lower bound' if scr['lower_bound'] else '') + ')', governing_motion=scr['governing_motion'],
+                           direct_lower_bound=direct.get('mu_onset_lower_bound'), below_direct_lower_bound=(None if direct.get('mu_onset_lower_bound') is None else bool(scr['mu_req_max'] < direct['mu_onset_lower_bound']))) if scr['available']
                       else (dict(value=scr['coverage_run']['mu_req_max'], basis='screening (coverage run, one amplitude pass' + (', lower bound' if scr['coverage_run']['lower_bound'] or not scr['coverage_run']['six_windows'] else '') + ('' if scr['coverage_run']['six_windows'] else ', from %d of 6 windows' % sum(v is not None for v in scr['coverage_run']['mu_req_per_motion'].values()))
                                  + '; verdict class ' + str(scr['reason_none']) + ')', governing_motion=scr['coverage_run']['governing_motion']) if scr.get('coverage_run')
                             else dict(value=None, basis='none: ' + (scr['reason_none'] or 'no read-out'), governing_motion=None))))
@@ -170,11 +175,11 @@ if __name__ == '__main__':
                    max_abs_error_mm=max(err, default=None)), open(os.path.join(OUT, 'forecast_holdout.json'), 'w'), indent=1)
     with open(os.path.join(OUT, 'slipout_sheet.csv'), 'w', newline='') as f:
         w = csv.writer(f); w.writerow(['design', 'family', 'd_mm', 'min_mu', 'min_mu_basis', 'governing_motion', 'fric03_verdict', 'ext_posterior_mm', 'flex_posterior_mm', 'ext_change_vs_035_mm',
-                                       'cyc_source', 'cyc_complete', 'cyc_state', 'cyc1_mm', 'cyc_last_mm', 'cyc_rate_mm_per_cycle', 'cyc_direction', 'first_cycle_over_1mm', 'forecast_cycles_to_1mm', 'tags', 'mechanism_hypotheses', 'redesign_hypotheses'])
+                                       'cyc_source', 'cyc_complete', 'cyc_state', 'cyc1_mm', 'cyc_last_mm', 'cyc_rate_mm_per_cycle', 'cyc_direction', 'first_cycle_over_1mm', 'forecast_cycles_to_1mm', 'tags', 'mechanism_hypotheses', 'redesign_hypotheses', 'direct_lower_bound_mu', 'min_mu_below_direct_lower_bound'])
         for r in rows:
             fw = r['friction_mu03']['windows']; c = r['repeated_motion']; v = c.get('peak_posterior_mm') or []
             w.writerow([r['design'], r['family'], r['d_mm'], r['min_friction_coefficient']['value'], r['min_friction_coefficient']['basis'], r['min_friction_coefficient']['governing_motion'], r['friction_mu03']['verdict'],
                         (fw.get('extension') or {}).get('posterior_mm'), (fw.get('flexion') or {}).get('posterior_mm'), (fw.get('extension') or {}).get('change_vs_mu035_mm'),
                         c.get('source'), c.get('complete'), c.get('state'), v[0] if v else None, v[-1] if v else None, c.get('rate_last3_mm_per_cycle'), c.get('direction'), c.get('first_cycle_over_1p0'),
-                        (c.get('forecast') or {}).get('cycles_to_1p0'), ' | '.join(r['observation_tags']), ' | '.join(r['hypotheses']['mechanism']), ' | '.join(r['hypotheses']['redesign'])])
+                        (c.get('forecast') or {}).get('cycles_to_1p0'), ' | '.join(r['observation_tags']), ' | '.join(r['hypotheses']['mechanism']), ' | '.join(r['hypotheses']['redesign']), (r['direct_test'] or {}).get('mu_onset_lower_bound'), r['min_friction_coefficient'].get('below_direct_lower_bound')])
     print(json.dumps(meta['counts']), 'hold-out n', len(ho))

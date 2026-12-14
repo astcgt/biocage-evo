@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "generated": "2026-12-14 19:35",
+  "generated": "2026-12-14 19:53",
   "n": 149,
   "limits": {
    "posterior_mm": 0.55,
@@ -112,7 +112,9 @@
    "min_friction_coefficient": {
     "value": 0.1257,
     "basis": "screening (tied estimate, lower bound)",
-    "governing_motion": "LB_left"
+    "governing_motion": "LB_left",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -175,7 +177,9 @@
    "min_friction_coefficient": {
     "value": 0.126,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": 0.20016529292716692,
+    "below_direct_lower_bound": true
    },
    "screening": {
     "available": true,
@@ -291,12 +295,11 @@
    ],
    "hypotheses": {
     "mechanism": [
-     "lateral bending needs the most friction: the bending moment tilts C3 sideways and the cage faces must carry the in-plane shear by friction",
+     "governing motion not stated: the friction ramp test could not decide it (axial-rotation windows unresolved) and the tied governing motion is not used",
      "extension pushes the cage posteriorly (0.41 mm at the evaluation point; limit 0.55 mm): C3 rotates back and the posterior contact unloads",
      "partial slip: the translation changes with the friction coefficient, so friction limits the motion"
     ],
     "redesign": [
-     "raise the distraction height (rank correlation with the required coefficient -0.99 inside a family; no other feature passes once height is fixed)",
      "at the same distraction height: stiffer material near the contact faces, higher axial and bending stiffness, less height loss under 100 N (correlations -0.51, -0.45, -0.45, +0.45 with the extension posterior displacement)",
      "raise the effective friction of the faces (surface texture or teeth) - not modelled on this platform; needs a bench test of PLCL on bone"
     ],
@@ -313,7 +316,9 @@
    "min_friction_coefficient": {
     "value": 0.0863,
     "basis": "screening (tied estimate, lower bound)",
-    "governing_motion": "LB_left"
+    "governing_motion": "LB_left",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -376,7 +381,9 @@
    "min_friction_coefficient": {
     "value": 0.0903,
     "basis": "screening (tied estimate, lower bound)",
-    "governing_motion": "LB_left"
+    "governing_motion": "LB_left",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -1029,7 +1036,9 @@
    "min_friction_coefficient": {
     "value": 0.1283,
     "basis": "screening (tied estimate, lower bound)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -1092,7 +1101,9 @@
    "min_friction_coefficient": {
     "value": 0.1268,
     "basis": "screening (tied estimate, lower bound)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -1182,7 +1193,9 @@
    "min_friction_coefficient": {
     "value": 0.0952,
     "basis": "screening (tied estimate, lower bound)",
-    "governing_motion": "LB_left"
+    "governing_motion": "LB_left",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -1841,7 +1854,9 @@
    "min_friction_coefficient": {
     "value": 0.0988,
     "basis": "screening (tied estimate, lower bound)",
-    "governing_motion": "LB_left"
+    "governing_motion": "LB_left",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -1989,7 +2004,9 @@
    "min_friction_coefficient": {
     "value": 0.1329,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -2079,7 +2096,9 @@
    "min_friction_coefficient": {
     "value": 0.0776,
     "basis": "screening (tied estimate, lower bound)",
-    "governing_motion": "LB_left"
+    "governing_motion": "LB_left",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -2142,7 +2161,9 @@
    "min_friction_coefficient": {
     "value": 0.0997,
     "basis": "screening (tied estimate, lower bound)",
-    "governing_motion": "LB_left"
+    "governing_motion": "LB_left",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -2205,7 +2226,9 @@
    "min_friction_coefficient": {
     "value": 0.0756,
     "basis": "screening (tied estimate, lower bound)",
-    "governing_motion": "LB_left"
+    "governing_motion": "LB_left",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -2718,7 +2741,9 @@
    "min_friction_coefficient": {
     "value": 0.0883,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -2926,7 +2951,9 @@
    "min_friction_coefficient": {
     "value": 0.1146,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_left"
+    "governing_motion": "LB_left",
+    "direct_lower_bound": 0.18449024705722503,
+    "below_direct_lower_bound": true
    },
    "screening": {
     "available": true,
@@ -3042,11 +3069,9 @@
    ],
    "hypotheses": {
     "mechanism": [
-     "lateral bending needs the most friction: the bending moment tilts C3 sideways and the cage faces must carry the in-plane shear by friction"
+     "governing motion not stated: the friction ramp test could not decide it (axial-rotation windows unresolved) and the tied governing motion is not used"
     ],
-    "redesign": [
-     "raise the distraction height (rank correlation with the required coefficient -0.99 inside a family; no other feature passes once height is fixed)"
-    ],
+    "redesign": [],
     "basis": "hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated"
    }
   },
@@ -3060,7 +3085,9 @@
    "min_friction_coefficient": {
     "value": 0.0998,
     "basis": "screening (tied estimate, lower bound)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -3285,7 +3312,9 @@
    "min_friction_coefficient": {
     "value": 0.0906,
     "basis": "screening (tied estimate, lower bound)",
-    "governing_motion": "LB_left"
+    "governing_motion": "LB_left",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -3764,7 +3793,9 @@
    "min_friction_coefficient": {
     "value": 0.0755,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -3933,7 +3964,9 @@
    "min_friction_coefficient": {
     "value": 0.081,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -4019,7 +4052,9 @@
    "min_friction_coefficient": {
     "value": 0.1384,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_left"
+    "governing_motion": "LB_left",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -4108,7 +4143,9 @@
    "min_friction_coefficient": {
     "value": 0.1079,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_left"
+    "governing_motion": "LB_left",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -4541,7 +4578,9 @@
    "min_friction_coefficient": {
     "value": 0.0896,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -4604,7 +4643,9 @@
    "min_friction_coefficient": {
     "value": 0.131,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_left"
+    "governing_motion": "LB_left",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -4733,7 +4774,9 @@
    "min_friction_coefficient": {
     "value": 0.1209,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_left"
+    "governing_motion": "LB_left",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -4823,7 +4866,9 @@
    "min_friction_coefficient": {
     "value": 0.1347,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": 0.19012449978673243,
+    "below_direct_lower_bound": true
    },
    "screening": {
     "available": true,
@@ -4978,11 +5023,10 @@
    ],
    "hypotheses": {
     "mechanism": [
-     "lateral bending needs the most friction: the bending moment tilts C3 sideways and the cage faces must carry the in-plane shear by friction",
+     "governing motion not stated: the friction ramp test could not decide it (axial-rotation windows unresolved) and the tied governing motion is not used",
      "extension pushes the cage posteriorly (0.46 mm at the evaluation point; limit 0.55 mm): C3 rotates back and the posterior contact unloads"
     ],
     "redesign": [
-     "raise the distraction height (rank correlation with the required coefficient -0.99 inside a family; no other feature passes once height is fixed)",
      "at the same distraction height: stiffer material near the contact faces, higher axial and bending stiffness, less height loss under 100 N (correlations -0.51, -0.45, -0.45, +0.45 with the extension posterior displacement)"
     ],
     "basis": "hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated"
@@ -4998,7 +5042,9 @@
    "min_friction_coefficient": {
     "value": 0.1311,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_left"
+    "governing_motion": "LB_left",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -5106,7 +5152,9 @@
    "min_friction_coefficient": {
     "value": 0.0813,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -5195,7 +5243,9 @@
    "min_friction_coefficient": {
     "value": 0.1291,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -5284,7 +5334,9 @@
    "min_friction_coefficient": {
     "value": 0.0965,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -5373,7 +5425,9 @@
    "min_friction_coefficient": {
     "value": 0.1048,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_left"
+    "governing_motion": "LB_left",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -5493,7 +5547,9 @@
    "min_friction_coefficient": {
     "value": 0.081,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -5579,7 +5635,9 @@
    "min_friction_coefficient": {
     "value": 0.1116,
     "basis": "screening (tied estimate, lower bound)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -5642,7 +5700,9 @@
    "min_friction_coefficient": {
     "value": 0.1178,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -5705,7 +5765,9 @@
    "min_friction_coefficient": {
     "value": 0.1003,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_left"
+    "governing_motion": "LB_left",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -5791,7 +5853,9 @@
    "min_friction_coefficient": {
     "value": 0.131,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_left"
+    "governing_motion": "LB_left",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -5880,7 +5944,9 @@
    "min_friction_coefficient": {
     "value": 0.1291,
     "basis": "screening (tied estimate, lower bound)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -5943,7 +6009,9 @@
    "min_friction_coefficient": {
     "value": 0.0896,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -6027,7 +6095,9 @@
    "min_friction_coefficient": {
     "value": 0.1384,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_left"
+    "governing_motion": "LB_left",
+    "direct_lower_bound": 0.294037372200214,
+    "below_direct_lower_bound": true
    },
    "screening": {
     "available": true,
@@ -6142,12 +6212,11 @@
    ],
    "hypotheses": {
     "mechanism": [
-     "lateral bending needs the most friction: the bending moment tilts C3 sideways and the cage faces must carry the in-plane shear by friction",
+     "governing motion not stated: the friction ramp test could not decide it (axial-rotation windows unresolved) and the tied governing motion is not used",
      "extension pushes the cage posteriorly (0.62 mm at the evaluation point; limit 0.55 mm): C3 rotates back and the posterior contact unloads",
      "partial slip: the translation changes with the friction coefficient, so friction limits the motion"
     ],
     "redesign": [
-     "raise the distraction height (rank correlation with the required coefficient -0.99 inside a family; no other feature passes once height is fixed)",
      "at the same distraction height: stiffer material near the contact faces, higher axial and bending stiffness, less height loss under 100 N (correlations -0.51, -0.45, -0.45, +0.45 with the extension posterior displacement)",
      "raise the effective friction of the faces (surface texture or teeth) - not modelled on this platform; needs a bench test of PLCL on bone"
     ],
@@ -6164,7 +6233,9 @@
    "min_friction_coefficient": {
     "value": 0.1391,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_left"
+    "governing_motion": "LB_left",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -6251,7 +6322,9 @@
    "min_friction_coefficient": {
     "value": 0.131,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -6357,7 +6430,9 @@
    "min_friction_coefficient": {
     "value": 0.1151,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -6443,7 +6518,9 @@
    "min_friction_coefficient": {
     "value": 0.1257,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -6612,7 +6689,9 @@
    "min_friction_coefficient": {
     "value": 0.1331,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -6702,7 +6781,9 @@
    "min_friction_coefficient": {
     "value": 0.0932,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -6828,7 +6909,9 @@
    "min_friction_coefficient": {
     "value": 0.1089,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_left"
+    "governing_motion": "LB_left",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -6932,7 +7015,9 @@
    "min_friction_coefficient": {
     "value": 0.081,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -7018,7 +7103,9 @@
    "min_friction_coefficient": {
     "value": 0.1277,
     "basis": "screening (tied estimate, lower bound)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -7081,7 +7168,9 @@
    "min_friction_coefficient": {
     "value": 0.1227,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_left"
+    "governing_motion": "LB_left",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -7254,7 +7343,9 @@
    "min_friction_coefficient": {
     "value": 0.0932,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -7597,7 +7688,9 @@
    "min_friction_coefficient": {
     "value": 0.1329,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_left"
+    "governing_motion": "LB_left",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -7687,7 +7780,9 @@
    "min_friction_coefficient": {
     "value": 0.1386,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -7777,7 +7872,9 @@
    "min_friction_coefficient": {
     "value": 0.1146,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -7900,7 +7997,9 @@
    "min_friction_coefficient": {
     "value": 0.0901,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -8082,7 +8181,9 @@
    "min_friction_coefficient": {
     "value": 0.0824,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -8332,7 +8433,9 @@
    "min_friction_coefficient": {
     "value": 0.1227,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_left"
+    "governing_motion": "LB_left",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -8422,7 +8525,9 @@
    "min_friction_coefficient": {
     "value": 0.1011,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_left"
+    "governing_motion": "LB_left",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -8512,7 +8617,9 @@
    "min_friction_coefficient": {
     "value": 0.1426,
     "basis": "screening (tied estimate, lower bound)",
-    "governing_motion": "LB_left"
+    "governing_motion": "LB_left",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -8684,7 +8791,9 @@
    "min_friction_coefficient": {
     "value": 0.1161,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -8785,7 +8894,9 @@
    "min_friction_coefficient": {
     "value": 0.1321,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_left"
+    "governing_motion": "LB_left",
+    "direct_lower_bound": 0.19350725123475063,
+    "below_direct_lower_bound": true
    },
    "screening": {
     "available": true,
@@ -8932,13 +9043,12 @@
    ],
    "hypotheses": {
     "mechanism": [
-     "lateral bending needs the most friction: the bending moment tilts C3 sideways and the cage faces must carry the in-plane shear by friction",
+     "governing motion not stated: the friction ramp test could not decide it (axial-rotation windows unresolved) and the tied governing motion is not used",
      "extension pushes the cage posteriorly (0.45 mm at the evaluation point; limit 0.55 mm): C3 rotates back and the posterior contact unloads",
      "ratcheting: a small net slip in the same direction every cycle (posterior)",
      "sudden step in one cycle: stick-slip (the contact holds, then lets go at once)"
     ],
     "redesign": [
-     "raise the distraction height (rank correlation with the required coefficient -0.99 inside a family; no other feature passes once height is fixed)",
      "at the same distraction height: stiffer material near the contact faces, higher axial and bending stiffness, less height loss under 100 N (correlations -0.51, -0.45, -0.45, +0.45 with the extension posterior displacement)",
      "remove the net slip per cycle: higher distraction or higher face friction; check with the 8-cycle run, not with a single motion"
     ],
@@ -9040,7 +9150,9 @@
    "min_friction_coefficient": {
     "value": 0.0908,
     "basis": "screening (tied estimate, lower bound)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -9188,7 +9300,9 @@
    "min_friction_coefficient": {
     "value": 0.0816,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -9314,7 +9428,9 @@
    "min_friction_coefficient": {
     "value": 0.1113,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_left"
+    "governing_motion": "LB_left",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -9437,7 +9553,9 @@
    "min_friction_coefficient": {
     "value": 0.1306,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_left"
+    "governing_motion": "LB_left",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -9559,7 +9677,9 @@
    "min_friction_coefficient": {
     "value": 0.1311,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -9649,7 +9769,9 @@
    "min_friction_coefficient": {
     "value": 0.1356,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -9738,7 +9860,9 @@
    "min_friction_coefficient": {
     "value": 0.1397,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -9828,7 +9952,9 @@
    "min_friction_coefficient": {
     "value": 0.079,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -9912,7 +10038,9 @@
    "min_friction_coefficient": {
     "value": 0.0845,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -9998,7 +10126,9 @@
    "min_friction_coefficient": {
     "value": 0.1329,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_left"
+    "governing_motion": "LB_left",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -10258,7 +10388,9 @@
    "min_friction_coefficient": {
     "value": 0.1093,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_left"
+    "governing_motion": "LB_left",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -10350,7 +10482,9 @@
    "min_friction_coefficient": {
     "value": 0.0897,
     "basis": "screening (tied estimate, lower bound)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -10489,7 +10623,9 @@
    "min_friction_coefficient": {
     "value": 0.135,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -10576,7 +10712,9 @@
    "min_friction_coefficient": {
     "value": 0.1139,
     "basis": "screening (tied estimate, lower bound)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -10639,7 +10777,9 @@
    "min_friction_coefficient": {
     "value": 0.1131,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -10759,7 +10899,9 @@
    "min_friction_coefficient": {
     "value": 0.1267,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_left"
+    "governing_motion": "LB_left",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -10974,7 +11116,9 @@
    "min_friction_coefficient": {
     "value": 0.081,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -11060,7 +11204,9 @@
    "min_friction_coefficient": {
     "value": 0.0901,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -11146,7 +11292,9 @@
    "min_friction_coefficient": {
     "value": 0.1155,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_left"
+    "governing_motion": "LB_left",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -11236,7 +11384,9 @@
    "min_friction_coefficient": {
     "value": 0.1079,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_left"
+    "governing_motion": "LB_left",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -11322,7 +11472,9 @@
    "min_friction_coefficient": {
     "value": 0.1209,
     "basis": "screening (tied estimate, lower bound)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -11450,7 +11602,9 @@
    "min_friction_coefficient": {
     "value": 0.1191,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -11538,7 +11692,9 @@
    "min_friction_coefficient": {
     "value": 0.1351,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -11628,7 +11784,9 @@
    "min_friction_coefficient": {
     "value": 0.1139,
     "basis": "screening (tied estimate, lower bound)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -11691,7 +11849,9 @@
    "min_friction_coefficient": {
     "value": 0.1385,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_left"
+    "governing_motion": "LB_left",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -11948,7 +12108,9 @@
    "min_friction_coefficient": {
     "value": 0.1282,
     "basis": "screening (tied estimate, lower bound)",
-    "governing_motion": "LB_left"
+    "governing_motion": "LB_left",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -12011,7 +12173,9 @@
    "min_friction_coefficient": {
     "value": 0.131,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -12117,7 +12281,9 @@
    "min_friction_coefficient": {
     "value": 0.0974,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_left"
+    "governing_motion": "LB_left",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -12292,7 +12458,9 @@
    "min_friction_coefficient": {
     "value": 0.1227,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_left"
+    "governing_motion": "LB_left",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -12382,7 +12550,9 @@
    "min_friction_coefficient": {
     "value": 0.1329,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_left"
+    "governing_motion": "LB_left",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -12472,7 +12642,9 @@
    "min_friction_coefficient": {
     "value": 0.1546,
     "basis": "screening (tied estimate, lower bound)",
-    "governing_motion": "LB_left"
+    "governing_motion": "LB_left",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -12535,7 +12707,9 @@
    "min_friction_coefficient": {
     "value": 0.1386,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": 0.29568025935305164,
+    "below_direct_lower_bound": true
    },
    "screening": {
     "available": true,
@@ -12651,12 +12825,11 @@
    ],
    "hypotheses": {
     "mechanism": [
-     "lateral bending needs the most friction: the bending moment tilts C3 sideways and the cage faces must carry the in-plane shear by friction",
+     "governing motion not stated: the friction ramp test could not decide it (axial-rotation windows unresolved) and the tied governing motion is not used",
      "extension pushes the cage posteriorly (0.60 mm at the evaluation point; limit 0.55 mm): C3 rotates back and the posterior contact unloads",
      "partial slip: the translation changes with the friction coefficient, so friction limits the motion"
     ],
     "redesign": [
-     "raise the distraction height (rank correlation with the required coefficient -0.99 inside a family; no other feature passes once height is fixed)",
      "at the same distraction height: stiffer material near the contact faces, higher axial and bending stiffness, less height loss under 100 N (correlations -0.51, -0.45, -0.45, +0.45 with the extension posterior displacement)",
      "raise the effective friction of the faces (surface texture or teeth) - not modelled on this platform; needs a bench test of PLCL on bone"
     ],
@@ -12673,7 +12846,9 @@
    "min_friction_coefficient": {
     "value": 0.1055,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_left"
+    "governing_motion": "LB_left",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -12775,7 +12950,9 @@
    "min_friction_coefficient": {
     "value": 0.1472,
     "basis": "screening (tied estimate, lower bound)",
-    "governing_motion": "LB_left"
+    "governing_motion": "LB_left",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -12838,7 +13015,9 @@
    "min_friction_coefficient": {
     "value": 0.1293,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_right"
+    "governing_motion": "LB_right",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
@@ -12926,7 +13105,9 @@
    "min_friction_coefficient": {
     "value": 0.135,
     "basis": "screening (tied estimate)",
-    "governing_motion": "LB_left"
+    "governing_motion": "LB_left",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null
    },
    "screening": {
     "available": true,
