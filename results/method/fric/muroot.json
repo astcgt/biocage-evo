@@ -1,0 +1,2183 @@
+{
+ "_meta": {
+  "prereg": "results/method/fric/MUROOT_PREREGISTRATION.md",
+  "band": 0.03,
+  "gate1": {
+   "passed": true,
+   "n": 36,
+   "max_abs_diff": 0.0
+  },
+  "gate2": {
+   "passed": true
+  },
+  "gate3": {
+   "n_missing": 0
+  }
+ },
+ "windows": {
+  "p002/flexion": {
+   "mu_onset": 0.15366255418513164,
+   "status": "onset",
+   "tied": {
+    "source": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/physio_rot_dyn/p002_gpu3",
+    "Q_sq_tied": 0.0009132320120181683,
+    "stored_mu_squeeze": 0.0009132320120181683,
+    "faces": {
+     "bot": {
+      "area": 40.6681524728608,
+      "mu_scaled": 0.1796117228138708,
+      "mu_force": 0.32616053832641095,
+      "tension_frac": 0.4955070594720997,
+      "N_net": 141.6344618208591,
+      "cancel_index": 2.0457389385734595,
+      "comp_area_frac": 0.5663781830577215,
+      "local_ratio_p50": 0.4567840373554061,
+      "local_ratio_p90": 0.9499901917749536,
+      "local_frac_ge_onset": 0.8751882951358387
+     },
+     "top": {
+      "area": 38.51420074167288,
+      "mu_scaled": 0.20268100767172376,
+      "mu_force": 0.24619726101215533,
+      "tension_frac": 0.4476384749879393,
+      "N_net": 127.46905964764147,
+      "cancel_index": 2.794789824793342,
+      "comp_area_frac": 0.5914573089834558,
+      "local_ratio_p50": 0.4940803855847993,
+      "local_ratio_p90": 2.232861632358748,
+      "local_frac_ge_onset": 0.9593474426866047
+     }
+    },
+    "Q_A_tied": 0.20268100767172376,
+    "Q_A_tied_face": "top"
+   },
+   "fric": {
+    "gate3": true,
+    "t_hold": 3.9022414684295654,
+    "Q_C": 0.01402614439990689,
+    "faces_hold": {
+     "bot": {
+      "area": 40.6681524728608,
+      "mu_scaled": 0.04022686561657794,
+      "mu_force": 0.06194206011445952,
+      "tension_frac": 0.08124066165973143,
+      "N_net": 232.1895630585857,
+      "cancel_index": 7.089387563228847,
+      "comp_area_frac": 0.549234972396578,
+      "local_ratio_p50": 1.2753936944787996,
+      "local_ratio_p90": 8.302163709532904,
+      "local_frac_ge_onset": 0.9446245433843781
+     },
+     "top": {
+      "area": 38.51420074167288,
+      "mu_scaled": 0.07158506062142025,
+      "mu_force": 0.07042883628961949,
+      "tension_frac": 0.030125020002490736,
+      "N_net": 228.918294877545,
+      "cancel_index": 4.027227591617566,
+      "comp_area_frac": 0.6893147655834877,
+      "local_ratio_p50": 0.4525259453751831,
+      "local_ratio_p90": 2.7379730310782255,
+      "local_frac_ge_onset": 0.9167846808998061
+     }
+    },
+    "Q_A_fric": 0.07158506062142025,
+    "Q_A_fric_face": "top",
+    "t_onset": 4.442085266113281,
+    "s_top_mm": 0.2544024722572997,
+    "s_bot_mm": 0.030090565095619397,
+    "r": 0.10576907391336775,
+    "mode": "top one-face",
+    "mean_change_mm": 0.10024735639680474,
+    "c3_vs_c4_change_mm": 0.08390801034471009,
+    "hard_fit_change_mm": 0.1165405670534478,
+    "Q_D": 1.1625300780217123
+   }
+  },
+  "p002/extension": {
+   "mu_onset": 0.20016529292716692,
+   "status": "onset",
+   "tied": {
+    "source": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/physio_rot_dyn/p002_gpu3",
+    "Q_sq_tied": 0.014149527296583333,
+    "stored_mu_squeeze": 0.014149527296583333,
+    "faces": {
+     "bot": {
+      "area": 40.6681524728608,
+      "mu_scaled": 0.13821754729487917,
+      "mu_force": 0.4931961924147657,
+      "tension_frac": 1.7263755689102935,
+      "N_net": 87.90145936121594,
+      "cancel_index": 2.5019165212320944,
+      "comp_area_frac": 0.590975942263398,
+      "local_ratio_p50": 0.38296899396638234,
+      "local_ratio_p90": 1.0292699365599358,
+      "local_frac_ge_onset": 0.8751886469336441
+     },
+     "top": {
+      "area": 38.51420074167288,
+      "mu_scaled": 0.07930674140606592,
+      "mu_force": 0.5776579378813586,
+      "tension_frac": 1.255183749386637,
+      "N_net": 109.30647069358822,
+      "cancel_index": 5.130660457069057,
+      "comp_area_frac": 0.6164453494983334,
+      "local_ratio_p50": 0.3480325608838484,
+      "local_ratio_p90": 0.8871090449385645,
+      "local_frac_ge_onset": 0.7946818085014605
+     }
+    },
+    "Q_A_tied": 0.13821754729487917,
+    "Q_A_tied_face": "bot"
+   },
+   "fric": {
+    "gate3": true,
+    "t_hold": 3.9023356437683105,
+    "Q_C": 0.053869799441354914,
+    "faces_hold": {
+     "bot": {
+      "area": 40.6681524728608,
+      "mu_scaled": 0.18133968201842007,
+      "mu_force": 0.18059404052461953,
+      "tension_frac": 0.02775563193164395,
+      "N_net": 100.30166717756863,
+      "cancel_index": 1.7173010051240494,
+      "comp_area_frac": 0.5335221154421267,
+      "local_ratio_p50": 0.7555564042072349,
+      "local_ratio_p90": 7.83732061184363,
+      "local_frac_ge_onset": 0.9133471642679849
+     },
+     "top": {
+      "area": 38.51420074167288,
+      "mu_scaled": 0.0675577249752456,
+      "mu_force": 0.06724343300407963,
+      "tension_frac": 0.006645427543208437,
+      "N_net": 103.28773602030125,
+      "cancel_index": 3.0164195986027313,
+      "comp_area_frac": 0.7088243077875647,
+      "local_ratio_p50": 0.33238714338036135,
+      "local_ratio_p90": 2.845583415501647,
+      "local_frac_ge_onset": 0.6910053241476326
+     }
+    },
+    "Q_A_fric": 0.18133968201842007,
+    "Q_A_fric_face": "bot",
+    "t_onset": 4.271519184112549,
+    "s_top_mm": 0.01598588443101678,
+    "s_bot_mm": 0.09576127897549418,
+    "r": 0.856945948839312,
+    "mode": "bottom one-face",
+    "mean_change_mm": 0.10134360224325974,
+    "c3_vs_c4_change_mm": 0.12289385704335243,
+    "hard_fit_change_mm": 0.10327786377742212,
+    "Q_D": 1.01908617309181
+   }
+  },
+  "p002/LB_right": {
+   "mu_onset": 0.16585170574827046,
+   "status": "onset",
+   "tied": {
+    "source": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/physio_rot_dyn/p002_gpu3",
+    "Q_sq_tied": 0.12595963588567843,
+    "stored_mu_squeeze": 0.12595963588567843,
+    "faces": {
+     "bot": {
+      "area": 40.6681524728608,
+      "mu_scaled": 0.784647483644809,
+      "mu_force": 0.4068121392834144,
+      "tension_frac": 0.6092753595604156,
+      "N_net": 112.96318513265622,
+      "cancel_index": 1.4026607779220428,
+      "comp_area_frac": 0.6348474818733892,
+      "local_ratio_p50": 0.5493171432063036,
+      "local_ratio_p90": 1.133680716162075,
+      "local_frac_ge_onset": 1.0
+     },
+     "top": {
+      "area": 38.51420074167288,
+      "mu_scaled": 0.3955762143474341,
+      "mu_force": 0.3880568150362787,
+      "tension_frac": 0.6785535065509775,
+      "N_net": 114.72971857613348,
+      "cancel_index": 1.6293492672320073,
+      "comp_area_frac": 0.6352773222640777,
+      "local_ratio_p50": 0.3159122192872711,
+      "local_ratio_p90": 0.7084856794655756,
+      "local_frac_ge_onset": 0.7544794631060061
+     }
+    },
+    "Q_A_tied": 0.784647483644809,
+    "Q_A_tied_face": "bot"
+   },
+   "fric": {
+    "gate3": true,
+    "t_hold": 3.902479648590088,
+    "Q_C": 0.1638971157382237,
+    "faces_hold": {
+     "bot": {
+      "area": 40.6681524728608,
+      "mu_scaled": 0.3020020608828895,
+      "mu_force": 0.2599639104128427,
+      "tension_frac": 0.01637420409809374,
+      "N_net": 152.88553873517415,
+      "cancel_index": 1.3198977215874395,
+      "comp_area_frac": 0.6145596213449913,
+      "local_ratio_p50": 1.1801147339789138,
+      "local_ratio_p90": 11.222549928534274,
+      "local_frac_ge_onset": 0.9258526160024413
+     },
+     "top": {
+      "area": 38.51420074167288,
+      "mu_scaled": 0.17486754366568202,
+      "mu_force": 0.1200706314129603,
+      "tension_frac": 0.005370868841275414,
+      "N_net": 154.63102349608795,
+      "cancel_index": 2.315867132371524,
+      "comp_area_frac": 0.6150911533280714,
+      "local_ratio_p50": 0.38781229335878203,
+      "local_ratio_p90": 7.631594939570599,
+      "local_frac_ge_onset": 0.8153881209638681
+     }
+    },
+    "Q_A_fric": 0.3020020608828895,
+    "Q_A_fric_face": "bot",
+    "t_onset": 4.39781379699707,
+    "s_top_mm": 0.06971542994726718,
+    "s_bot_mm": 0.1056305907757899,
+    "r": 0.6024122494494684,
+    "mode": "both faces",
+    "mean_change_mm": 0.10023980841807943,
+    "c3_vs_c4_change_mm": 0.0575191975790528,
+    "hard_fit_change_mm": 0.10022100244034225,
+    "Q_D": 0.999812390126897
+   }
+  },
+  "p002/LB_left": {
+   "mu_onset": 0.15986635292636345,
+   "status": "onset",
+   "tied": {
+    "source": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/physio_rot_dyn/p002_gpu3",
+    "Q_sq_tied": 0.12577046044767404,
+    "stored_mu_squeeze": 0.12577046044767404,
+    "faces": {
+     "bot": {
+      "area": 40.6681524728608,
+      "mu_scaled": 0.7817819939171079,
+      "mu_force": 0.40624821816964535,
+      "tension_frac": 0.6102040125334599,
+      "N_net": 113.06747110685195,
+      "cancel_index": 1.403120919965017,
+      "comp_area_frac": 0.6338259030314106,
+      "local_ratio_p50": 0.5485906299252044,
+      "local_ratio_p90": 1.1336594533124653,
+      "local_frac_ge_onset": 1.0
+     },
+     "top": {
+      "area": 38.51420074167288,
+      "mu_scaled": 0.3924950555185454,
+      "mu_force": 0.38845525987773094,
+      "tension_frac": 0.6765319661783313,
+      "N_net": 114.958892006291,
+      "cancel_index": 1.6172719192978975,
+      "comp_area_frac": 0.6341190859072497,
+      "local_ratio_p50": 0.3185950097803996,
+      "local_ratio_p90": 0.6928739404129489,
+      "local_frac_ge_onset": 0.7669940994054371
+     }
+    },
+    "Q_A_tied": 0.7817819939171079,
+    "Q_A_tied_face": "bot"
+   },
+   "fric": {
+    "gate3": true,
+    "t_hold": 3.905374765396118,
+    "Q_C": 0.16454929376920377,
+    "faces_hold": {
+     "bot": {
+      "area": 40.6681524728608,
+      "mu_scaled": 0.30051334733427354,
+      "mu_force": 0.25897045072877833,
+      "tension_frac": 0.015268558477125802,
+      "N_net": 153.47045994593887,
+      "cancel_index": 1.3185321162177095,
+      "comp_area_frac": 0.6149585320748046,
+      "local_ratio_p50": 1.1640628539560152,
+      "local_ratio_p90": 10.712808008045931,
+      "local_frac_ge_onset": 0.9292715202408404
+     },
+     "top": {
+      "area": 38.51420074167288,
+      "mu_scaled": 0.17433908511460938,
+      "mu_force": 0.11765389878633055,
+      "tension_frac": 0.006733644570764595,
+      "N_net": 154.97794727785768,
+      "cancel_index": 2.3884371520692844,
+      "comp_area_frac": 0.6047816705874252,
+      "local_ratio_p50": 0.41065389079668235,
+      "local_ratio_p90": 6.806570334288149,
+      "local_frac_ge_onset": 0.8207815683642831
+     }
+    },
+    "Q_A_fric": 0.30051334733427354,
+    "Q_A_fric_face": "bot",
+    "t_onset": 4.419461727142334,
+    "s_top_mm": 0.07215001455265942,
+    "s_bot_mm": 0.10639486925613467,
+    "r": 0.5958998487465721,
+    "mode": "both faces",
+    "mean_change_mm": 0.10016008460345291,
+    "c3_vs_c4_change_mm": 0.053807884902513675,
+    "hard_fit_change_mm": 0.09998018082250745,
+    "Q_D": 0.9982038375700488
+   }
+  },
+  "p002/AR_left": {
+   "mu_onset": null,
+   "status": "not_computable_ramp",
+   "tied": {
+    "source": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/physio_rot_dyn/p002_gpu3",
+    "Q_sq_tied": 0.06859371936898465,
+    "stored_mu_squeeze": 0.06859371936898465,
+    "faces": {
+     "bot": {
+      "area": 40.6681524728608,
+      "mu_scaled": 2.1308995705006497,
+      "mu_force": 0.06651122495553054,
+      "tension_frac": 0.10759261107191141,
+      "N_net": 111.0441719216183,
+      "cancel_index": 12.941986293455768,
+      "comp_area_frac": 0.8058962925084862,
+      "local_ratio_p50": 1.384461131254951,
+      "local_ratio_p90": 5.9901866840373215
+     },
+     "top": {
+      "area": 38.51420074167288,
+      "mu_scaled": 2.3017233457793145,
+      "mu_force": 0.16560903446894798,
+      "tension_frac": 0.21118114643069238,
+      "N_net": 112.99900934427681,
+      "cancel_index": 10.250138916478827,
+      "comp_area_frac": 0.7832178913372536,
+      "local_ratio_p50": 1.358681702293088,
+      "local_ratio_p90": 4.669387997649964
+     }
+    },
+    "Q_A_tied": 2.3017233457793145,
+    "Q_A_tied_face": "top"
+   }
+  },
+  "p002/AR_right": {
+   "mu_onset": null,
+   "status": "not_computable_ramp",
+   "tied": {
+    "source": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/physio_rot_dyn/p002_gpu3",
+    "Q_sq_tied": 0.06807966594076544,
+    "stored_mu_squeeze": 0.06807966594076544,
+    "faces": {
+     "bot": {
+      "area": 40.6681524728608,
+      "mu_scaled": 2.1190968122691025,
+      "mu_force": 0.0644031921851584,
+      "tension_frac": 0.1080830666035234,
+      "N_net": 111.10568973388936,
+      "cancel_index": 12.966589955403233,
+      "comp_area_frac": 0.8080332285415968,
+      "local_ratio_p50": 1.383434208905855,
+      "local_ratio_p90": 5.987482344907669
+     },
+     "top": {
+      "area": 38.51420074167288,
+      "mu_scaled": 2.292833005396353,
+      "mu_force": 0.1651971792805067,
+      "tension_frac": 0.21114815053567873,
+      "N_net": 112.8138017366731,
+      "cancel_index": 10.237933184086263,
+      "comp_area_frac": 0.7884560850135337,
+      "local_ratio_p50": 1.3418720425194544,
+      "local_ratio_p90": 4.622536475176829
+     }
+    },
+    "Q_A_tied": 2.292833005396353,
+    "Q_A_tied_face": "top"
+   }
+  },
+  "p038/flexion": {
+   "mu_onset": 0.14260616724483002,
+   "status": "onset",
+   "tied": {
+    "source": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/physio_rot_dyn/p038_gpu3",
+    "Q_sq_tied": 0.0012479963060669835,
+    "stored_mu_squeeze": 0.0012479963060669835,
+    "faces": {
+     "bot": {
+      "area": 40.6681524728608,
+      "mu_scaled": 0.20384705939793873,
+      "mu_force": 0.23725830990352886,
+      "tension_frac": 0.27429678178752975,
+      "N_net": 154.49091852005864,
+      "cancel_index": 1.7926608233719288,
+      "comp_area_frac": 0.6638837330909395,
+      "local_ratio_p50": 0.5818343790947997,
+      "local_ratio_p90": 1.3075644792515206,
+      "local_frac_ge_onset": 0.9040374130321429
+     },
+     "top": {
+      "area": 38.51420074167288,
+      "mu_scaled": 0.22307103046010907,
+      "mu_force": 0.1920730799803124,
+      "tension_frac": 0.19194912650227453,
+      "N_net": 142.98712829558232,
+      "cancel_index": 2.480787639848899,
+      "comp_area_frac": 0.6533621956279906,
+      "local_ratio_p50": 0.5372665036632043,
+      "local_ratio_p90": 2.0703518863446573,
+      "local_frac_ge_onset": 0.971198613893177
+     }
+    },
+    "Q_A_tied": 0.22307103046010907,
+    "Q_A_tied_face": "top"
+   },
+   "fric": {
+    "gate3": true,
+    "t_hold": 3.9062910079956055,
+    "Q_C": 0.0086844235935681,
+    "faces_hold": {
+     "bot": {
+      "area": 40.6681524728608,
+      "mu_scaled": 0.036450160669136,
+      "mu_force": 0.04251273731165542,
+      "tension_frac": 0.05398967331354867,
+      "N_net": 252.56428047192162,
+      "cancel_index": 7.317407985075836,
+      "comp_area_frac": 0.5900907426827805,
+      "local_ratio_p50": 1.2133350188920304,
+      "local_ratio_p90": 7.868356165098318,
+      "local_frac_ge_onset": 0.945182297408149
+     },
+     "top": {
+      "area": 38.51420074167288,
+      "mu_scaled": 0.05801429820475225,
+      "mu_force": 0.05951879697292,
+      "tension_frac": 0.024777463289443687,
+      "N_net": 244.5607966840613,
+      "cancel_index": 4.540978484567415,
+      "comp_area_frac": 0.7130548639486485,
+      "local_ratio_p50": 0.39796050486844026,
+      "local_ratio_p90": 1.6969454202504732,
+      "local_frac_ge_onset": 0.919472412012951
+     }
+    },
+    "Q_A_fric": 0.05801429820475225,
+    "Q_A_fric_face": "top",
+    "t_onset": 4.482945919036865,
+    "s_top_mm": 0.24271043743298604,
+    "s_bot_mm": 0.020406486417923423,
+    "r": 0.07755672314520672,
+    "mode": "top one-face",
+    "mean_change_mm": 0.10004954324109284,
+    "c3_vs_c4_change_mm": 0.06291833752153936,
+    "hard_fit_change_mm": 0.11821650373531499,
+    "Q_D": 1.1815796445011708
+   }
+  },
+  "p038/extension": {
+   "mu_onset": 0.18449024705722503,
+   "status": "onset",
+   "tied": {
+    "source": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/physio_rot_dyn/p038_gpu3",
+    "Q_sq_tied": 0.012915891672105743,
+    "stored_mu_squeeze": 0.012915891672105743,
+    "faces": {
+     "bot": {
+      "area": 40.6681524728608,
+      "mu_scaled": 0.12176677110310442,
+      "mu_force": 0.4902581138399261,
+      "tension_frac": 1.7034521688938227,
+      "N_net": 90.45592498513543,
+      "cancel_index": 2.513479442634497,
+      "comp_area_frac": 0.590167816607639,
+      "local_ratio_p50": 0.3728975850011514,
+      "local_ratio_p90": 1.0091816602256574,
+      "local_frac_ge_onset": 0.8784607261859431
+     },
+     "top": {
+      "area": 38.51420074167288,
+      "mu_scaled": 0.0685124593709766,
+      "mu_force": 0.5749844850239524,
+      "tension_frac": 1.2451909403402626,
+      "N_net": 111.95551079463789,
+      "cancel_index": 5.271802682644406,
+      "comp_area_frac": 0.615844342082978,
+      "local_ratio_p50": 0.33962905861175036,
+      "local_ratio_p90": 0.855902332958007,
+      "local_frac_ge_onset": 0.818180013991702
+     }
+    },
+    "Q_A_tied": 0.12176677110310442,
+    "Q_A_tied_face": "bot"
+   },
+   "fric": {
+    "gate3": true,
+    "t_hold": 3.9025490283966064,
+    "Q_C": 0.05267995886898043,
+    "faces_hold": {
+     "bot": {
+      "area": 40.6681524728608,
+      "mu_scaled": 0.16350367598156293,
+      "mu_force": 0.1660432931208864,
+      "tension_frac": 0.012381774225145288,
+      "N_net": 102.63125200631855,
+      "cancel_index": 1.7529827515815517,
+      "comp_area_frac": 0.547076657165581,
+      "local_ratio_p50": 0.6097304357212044,
+      "local_ratio_p90": 5.322050118239262,
+      "local_frac_ge_onset": 0.8777939895203407
+     },
+     "top": {
+      "area": 38.51420074167288,
+      "mu_scaled": 0.0536943393871383,
+      "mu_force": 0.05353679303763968,
+      "tension_frac": 0.006452916872347014,
+      "N_net": 104.96963865638176,
+      "cancel_index": 3.7020305023355435,
+      "comp_area_frac": 0.7048028696229478,
+      "local_ratio_p50": 0.28368729575081914,
+      "local_ratio_p90": 1.7887879044378896,
+      "local_frac_ge_onset": 0.7283716389758288
+     }
+    },
+    "Q_A_fric": 0.16350367598156293,
+    "Q_A_fric_face": "bot",
+    "t_onset": 4.329892158508301,
+    "s_top_mm": 0.03561097008655358,
+    "s_bot_mm": 0.09584028237782259,
+    "r": 0.7290937178692588,
+    "mode": "both faces",
+    "mean_change_mm": 0.1018060426329059,
+    "c3_vs_c4_change_mm": 0.14339656008146598,
+    "hard_fit_change_mm": 0.1034042323536618,
+    "Q_D": 1.0156983778116069
+   }
+  },
+  "p038/LB_right": {
+   "mu_onset": 0.16709450238617365,
+   "status": "onset",
+   "tied": {
+    "source": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/physio_rot_dyn/p038_gpu3",
+    "Q_sq_tied": 0.11452115103732453,
+    "stored_mu_squeeze": 0.11452115103732453,
+    "faces": {
+     "bot": {
+      "area": 40.6681524728608,
+      "mu_scaled": 0.7406732172933367,
+      "mu_force": 0.3655582291420355,
+      "tension_frac": 0.49347566618244837,
+      "N_net": 120.84743346355697,
+      "cancel_index": 1.4253897928626151,
+      "comp_area_frac": 0.6465193214604562,
+      "local_ratio_p50": 0.4996149260543475,
+      "local_ratio_p90": 1.0752522848828152,
+      "local_frac_ge_onset": 1.0
+     },
+     "top": {
+      "area": 38.51420074167288,
+      "mu_scaled": 0.4166642720491246,
+      "mu_force": 0.33864389651400034,
+      "tension_frac": 0.546967369210939,
+      "N_net": 123.96614364027866,
+      "cancel_index": 1.6988226168121192,
+      "comp_area_frac": 0.65509900118293,
+      "local_ratio_p50": 0.29883118317658547,
+      "local_ratio_p90": 0.6995799748793293,
+      "local_frac_ge_onset": 0.7204467122969553
+     }
+    },
+    "Q_A_tied": 0.7406732172933367,
+    "Q_A_tied_face": "bot"
+   },
+   "fric": {
+    "gate3": true,
+    "t_hold": 3.9000542163848877,
+    "Q_C": 0.17197485165868717,
+    "faces_hold": {
+     "bot": {
+      "area": 40.6681524728608,
+      "mu_scaled": 0.3080049548789386,
+      "mu_force": 0.2734155723339916,
+      "tension_frac": 0.01474138222393782,
+      "N_net": 163.28587022795767,
+      "cancel_index": 1.3096787174965687,
+      "comp_area_frac": 0.6190371339048465,
+      "local_ratio_p50": 0.8633673948661296,
+      "local_ratio_p90": 14.089555978450505,
+      "local_frac_ge_onset": 0.9126986727283187
+     },
+     "top": {
+      "area": 38.51420074167288,
+      "mu_scaled": 0.18546803498015513,
+      "mu_force": 0.10709923475287514,
+      "tension_frac": 0.00498673233711709,
+      "N_net": 166.18831276250964,
+      "cancel_index": 2.6018216186655856,
+      "comp_area_frac": 0.6117770390210837,
+      "local_ratio_p50": 0.36680380056500245,
+      "local_ratio_p90": 7.793588581666149,
+      "local_frac_ge_onset": 0.8181251995722524
+     }
+    },
+    "Q_A_fric": 0.3080049548789386,
+    "Q_A_fric_face": "bot",
+    "t_onset": 4.392263889312744,
+    "s_top_mm": 0.06301388220240725,
+    "s_bot_mm": 0.10914529418057392,
+    "r": 0.6339789517682863,
+    "mode": "both faces",
+    "mean_change_mm": 0.10000595056929755,
+    "c3_vs_c4_change_mm": 0.06018152129685304,
+    "hard_fit_change_mm": 0.10058050093305786,
+    "Q_D": 1.0057451617677708
+   }
+  },
+  "p038/LB_left": {
+   "mu_onset": 0.16010384592223662,
+   "status": "onset",
+   "tied": {
+    "source": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/physio_rot_dyn/p038_gpu3",
+    "Q_sq_tied": 0.11459225241633966,
+    "stored_mu_squeeze": 0.11459225241633966,
+    "faces": {
+     "bot": {
+      "area": 40.6681524728608,
+      "mu_scaled": 0.7392907992605198,
+      "mu_force": 0.3649860841128967,
+      "tension_frac": 0.4943867413111207,
+      "N_net": 120.92640896702102,
+      "cancel_index": 1.4258115551740773,
+      "comp_area_frac": 0.6443858781650585,
+      "local_ratio_p50": 0.4995507408063439,
+      "local_ratio_p90": 1.0669190811999731,
+      "local_frac_ge_onset": 1.0
+     },
+     "top": {
+      "area": 38.51420074167288,
+      "mu_scaled": 0.4156240885048725,
+      "mu_force": 0.3387687629685154,
+      "tension_frac": 0.5448546114437021,
+      "N_net": 124.16000152832203,
+      "cancel_index": 1.6854655485867367,
+      "comp_area_frac": 0.6524287370995354,
+      "local_ratio_p50": 0.3038132444232411,
+      "local_ratio_p90": 0.6838444408459567,
+      "local_frac_ge_onset": 0.7267518436586003
+     }
+    },
+    "Q_A_tied": 0.7392907992605198,
+    "Q_A_tied_face": "bot"
+   },
+   "fric": {
+    "gate3": true,
+    "t_hold": 3.900059700012207,
+    "Q_C": 0.17253876789337189,
+    "faces_hold": {
+     "bot": {
+      "area": 40.6681524728608,
+      "mu_scaled": 0.3064517226800346,
+      "mu_force": 0.27198571699209245,
+      "tension_frac": 0.012834083710243784,
+      "N_net": 164.23665142148639,
+      "cancel_index": 1.3105889149846723,
+      "comp_area_frac": 0.6181940140447898,
+      "local_ratio_p50": 0.8478662437330344,
+      "local_ratio_p90": 15.23427532704937,
+      "local_frac_ge_onset": 0.9204385709126885
+     },
+     "top": {
+      "area": 38.51420074167288,
+      "mu_scaled": 0.184783822903214,
+      "mu_force": 0.10562694970597353,
+      "tension_frac": 0.005465646919465473,
+      "N_net": 166.89693245689588,
+      "cancel_index": 2.6499238899421362,
+      "comp_area_frac": 0.6097077764735306,
+      "local_ratio_p50": 0.3867613007420371,
+      "local_ratio_p90": 6.800309317318776,
+      "local_frac_ge_onset": 0.8475192819358232
+     }
+    },
+    "Q_A_fric": 0.3064517226800346,
+    "Q_A_fric_face": "bot",
+    "t_onset": 4.4181976318359375,
+    "s_top_mm": 0.0659200565223172,
+    "s_bot_mm": 0.10928743345875834,
+    "r": 0.6237600542680147,
+    "mode": "both faces",
+    "mean_change_mm": 0.10001663292584817,
+    "c3_vs_c4_change_mm": 0.05510101190383424,
+    "hard_fit_change_mm": 0.10054726573603524,
+    "Q_D": 1.0053054456510297
+   }
+  },
+  "p038/AR_left": {
+   "mu_onset": null,
+   "status": "not_computable_ramp",
+   "tied": {
+    "source": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/physio_rot_dyn/p038_gpu3",
+    "Q_sq_tied": 0.052121419331383756,
+    "stored_mu_squeeze": 0.052121419331383756,
+    "faces": {
+     "bot": {
+      "area": 40.6681524728608,
+      "mu_scaled": 1.940078387781401,
+      "mu_force": 0.08064202650657269,
+      "tension_frac": 0.11386250783818322,
+      "N_net": 119.63303156935477,
+      "cancel_index": 10.16826046306694,
+      "comp_area_frac": 0.7898581754018914,
+      "local_ratio_p50": 1.1120938459280827,
+      "local_ratio_p90": 5.145737621683553
+     },
+     "top": {
+      "area": 38.51420074167288,
+      "mu_scaled": 2.0348928023585127,
+      "mu_force": 0.17313129751152284,
+      "tension_frac": 0.23386454208740848,
+      "N_net": 122.66816499508617,
+      "cancel_index": 9.478481136615201,
+      "comp_area_frac": 0.7842006752408113,
+      "local_ratio_p50": 1.0953783273239985,
+      "local_ratio_p90": 3.5616540015332334
+     }
+    },
+    "Q_A_tied": 2.0348928023585127,
+    "Q_A_tied_face": "top"
+   }
+  },
+  "p038/AR_right": {
+   "mu_onset": null,
+   "status": "not_computable_ramp",
+   "tied": {
+    "source": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/physio_rot_dyn/p038_gpu3",
+    "Q_sq_tied": 0.052800256914455154,
+    "stored_mu_squeeze": 0.052800256914455154,
+    "faces": {
+     "bot": {
+      "area": 40.6681524728608,
+      "mu_scaled": 1.9541681548062717,
+      "mu_force": 0.07973255948480545,
+      "tension_frac": 0.11465943324457434,
+      "N_net": 119.87982000106152,
+      "cancel_index": 10.248825016403433,
+      "comp_area_frac": 0.7837904598761722,
+      "local_ratio_p50": 1.0952396576221797,
+      "local_ratio_p90": 5.205214626863197
+     },
+     "top": {
+      "area": 38.51420074167288,
+      "mu_scaled": 2.041785332285854,
+      "mu_force": 0.17450565750017968,
+      "tension_frac": 0.23716727637533574,
+      "N_net": 122.78668985915317,
+      "cancel_index": 9.617672850543583,
+      "comp_area_frac": 0.7810324120524993,
+      "local_ratio_p50": 1.1172408532060967,
+      "local_ratio_p90": 3.3324817605118797
+     }
+    },
+    "Q_A_tied": 2.041785332285854,
+    "Q_A_tied_face": "top"
+   }
+  },
+  "p062/flexion": {
+   "mu_onset": 0.1674811952890467,
+   "status": "onset",
+   "tied": {
+    "source": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/physio_rot_split2/p062/w_flexion",
+    "Q_sq_tied": 0.025567873078839048,
+    "stored_mu_squeeze": 0.025567873078839048,
+    "faces": {
+     "bot": {
+      "area": 40.66815247286079,
+      "mu_scaled": 0.1275455963423563,
+      "mu_force": 0.43363340513090737,
+      "tension_frac": 0.7968946610746876,
+      "N_net": 130.2420650948603,
+      "cancel_index": 2.435464689209536,
+      "comp_area_frac": 0.5281445648491171,
+      "local_ratio_p50": 0.22555136970101292,
+      "local_ratio_p90": 0.6590000231789025,
+      "local_frac_ge_onset": 0.6623894911716889
+     },
+     "top": {
+      "area": 38.51420074167289,
+      "mu_scaled": 0.20414020364531596,
+      "mu_force": 0.3794167483276089,
+      "tension_frac": 0.814333400468547,
+      "N_net": 113.91778164999299,
+      "cancel_index": 2.7669299893703356,
+      "comp_area_frac": 0.5423952156178543,
+      "local_ratio_p50": 0.4122971060814142,
+      "local_ratio_p90": 1.196484940709281,
+      "local_frac_ge_onset": 0.926702385688284
+     }
+    },
+    "Q_A_tied": 0.20414020364531596,
+    "Q_A_tied_face": "top"
+   },
+   "fric": {
+    "gate3": true,
+    "t_hold": 3.9003169536590576,
+    "Q_C": 0.03302900659980423,
+    "faces_hold": {
+     "bot": {
+      "area": 40.66815247286079,
+      "mu_scaled": 0.08239492881947663,
+      "mu_force": 0.08193166007463586,
+      "tension_frac": 0.013015609465225767,
+      "N_net": 200.67367147127004,
+      "cancel_index": 2.2271894450993397,
+      "comp_area_frac": 0.6902420076953699,
+      "local_ratio_p50": 1.8888247023507574,
+      "local_ratio_p90": 9.346413702637793,
+      "local_frac_ge_onset": 0.8897215176484166
+     },
+     "top": {
+      "area": 38.51420074167289,
+      "mu_scaled": 0.02029818046219626,
+      "mu_force": 0.018791030762481935,
+      "tension_frac": 0.018119485320243503,
+      "N_net": 196.40472315911424,
+      "cancel_index": 11.389139555724638,
+      "comp_area_frac": 0.6252654923222384,
+      "local_ratio_p50": 0.6302480962887554,
+      "local_ratio_p90": 6.360498504554962,
+      "local_frac_ge_onset": 0.8843200384144846
+     }
+    },
+    "Q_A_fric": 0.08239492881947663,
+    "Q_A_fric_face": "bot",
+    "t_onset": 4.3930158615112305,
+    "s_top_mm": 0.25773532561467727,
+    "s_bot_mm": 0.05651848774504003,
+    "r": 0.1798498072013686,
+    "mode": "top one-face",
+    "mean_change_mm": 0.10250175210536357,
+    "c3_vs_c4_change_mm": 0.1093126561828333,
+    "hard_fit_change_mm": 0.1060886773261769,
+    "Q_D": 1.0349937942243783
+   }
+  },
+  "p062/extension": {
+   "mu_onset": 0.18469547446575837,
+   "status": "onset",
+   "tied": {
+    "source": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/physio_rot_split2/p062/w_extension",
+    "Q_sq_tied": 0.014613803701651489,
+    "stored_mu_squeeze": 0.014613803701651489,
+    "faces": {
+     "bot": {
+      "area": 40.66815247286079,
+      "mu_scaled": 0.1300193050655699,
+      "mu_force": 0.5160347667624363,
+      "tension_frac": 1.7772330820445512,
+      "N_net": 88.82392515583699,
+      "cancel_index": 2.7079241395624543,
+      "comp_area_frac": 0.5828929074125883,
+      "local_ratio_p50": 0.3314944548050724,
+      "local_ratio_p90": 0.8813103631112501,
+      "local_frac_ge_onset": 0.8292445098292337
+     },
+     "top": {
+      "area": 38.51420074167289,
+      "mu_scaled": 0.07722405365091578,
+      "mu_force": 0.5922265833472119,
+      "tension_frac": 1.3211864467787502,
+      "N_net": 107.45869501661404,
+      "cancel_index": 4.660209754407424,
+      "comp_area_frac": 0.6022938321684288,
+      "local_ratio_p50": 0.2678970425729609,
+      "local_ratio_p90": 0.9814723095836582,
+      "local_frac_ge_onset": 0.7095497442843213
+     }
+    },
+    "Q_A_tied": 0.1300193050655699,
+    "Q_A_tied_face": "bot"
+   },
+   "fric": {
+    "gate3": true,
+    "t_hold": 3.90714168548584,
+    "Q_C": 0.05136718527146164,
+    "faces_hold": {
+     "bot": {
+      "area": 40.66815247286079,
+      "mu_scaled": 0.22678131621754521,
+      "mu_force": 0.22678417682330498,
+      "tension_frac": 0.015271989929238384,
+      "N_net": 96.76214758456462,
+      "cancel_index": 1.3369877910333132,
+      "comp_area_frac": 0.5688747822173001,
+      "local_ratio_p50": 1.4377451634507994,
+      "local_ratio_p90": 18.162957902100157,
+      "local_frac_ge_onset": 0.9415783038301355
+     },
+     "top": {
+      "area": 38.51420074167289,
+      "mu_scaled": 0.11182275535133121,
+      "mu_force": 0.11126512119323427,
+      "tension_frac": 0.0036009676472651556,
+      "N_net": 102.28650698702111,
+      "cancel_index": 1.8748068823965407,
+      "comp_area_frac": 0.7231084038202112,
+      "local_ratio_p50": 0.29498148621819276,
+      "local_ratio_p90": 2.5384695126142693,
+      "local_frac_ge_onset": 0.7809263927032747
+     }
+    },
+    "Q_A_fric": 0.22678131621754521,
+    "Q_A_fric_face": "bot",
+    "t_onset": 4.3274970054626465,
+    "s_top_mm": 0.01288494234912612,
+    "s_bot_mm": 0.11508160911211779,
+    "r": 0.8993100759378635,
+    "mode": "bottom one-face",
+    "mean_change_mm": 0.10065445010688413,
+    "c3_vs_c4_change_mm": 0.09886764997845042,
+    "hard_fit_change_mm": 0.09975998609582196,
+    "Q_D": 0.9911135174837044
+   }
+  },
+  "p062/LB_right": {
+   "mu_onset": 0.19012449978673243,
+   "status": "onset",
+   "tied": {
+    "source": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/physio_rot_split2/p062/w_LB_right",
+    "Q_sq_tied": 0.1346887602247712,
+    "stored_mu_squeeze": 0.1346887602247712,
+    "faces": {
+     "bot": {
+      "area": 40.66815247286079,
+      "mu_scaled": 0.7535086646827438,
+      "mu_force": 0.4635017162582251,
+      "tension_frac": 0.7709128270563088,
+      "N_net": 107.52332307832326,
+      "cancel_index": 1.3419487924822509,
+      "comp_area_frac": 0.6107250994549509,
+      "local_ratio_p50": 0.5996892391174592,
+      "local_ratio_p90": 1.2006928975992446,
+      "local_frac_ge_onset": 0.9923724682144952
+     },
+     "top": {
+      "area": 38.51420074167289,
+      "mu_scaled": 0.344399259137268,
+      "mu_force": 0.45797355487217584,
+      "tension_frac": 0.8918321891276264,
+      "N_net": 106.39657478838211,
+      "cancel_index": 1.5824041233773418,
+      "comp_area_frac": 0.5930377818062604,
+      "local_ratio_p50": 0.2438583947151153,
+      "local_ratio_p90": 0.6930039866479479,
+      "local_frac_ge_onset": 0.6340888037862566
+     }
+    },
+    "Q_A_tied": 0.7535086646827438,
+    "Q_A_tied_face": "bot"
+   },
+   "fric": {
+    "gate3": true,
+    "t_hold": 3.900618076324463,
+    "Q_C": 0.15754587081487234,
+    "faces_hold": {
+     "bot": {
+      "area": 40.66815247286079,
+      "mu_scaled": 0.2910141273077161,
+      "mu_force": 0.2736183307913923,
+      "tension_frac": 0.013225608270661281,
+      "N_net": 135.8639052872579,
+      "cancel_index": 1.1671246146332883,
+      "comp_area_frac": 0.5741842338116526,
+      "local_ratio_p50": 1.0749868521453498,
+      "local_ratio_p90": 14.519798102441944,
+      "local_frac_ge_onset": 0.9088811032323291
+     },
+     "top": {
+      "area": 38.51420074167289,
+      "mu_scaled": 0.15454854316320518,
+      "mu_force": 0.11266521437414734,
+      "tension_frac": 0.0036455162501325736,
+      "N_net": 139.48445384242262,
+      "cancel_index": 2.1728971696767316,
+      "comp_area_frac": 0.7035349575733142,
+      "local_ratio_p50": 0.5547454543600006,
+      "local_ratio_p90": 11.090326216921277,
+      "local_frac_ge_onset": 0.8438071885963174
+     }
+    },
+    "Q_A_fric": 0.2910141273077161,
+    "Q_A_fric_face": "bot",
+    "t_onset": 4.311753273010254,
+    "s_top_mm": 0.0560510730167262,
+    "s_bot_mm": 0.10652149610493093,
+    "r": 0.6552242895615326,
+    "mode": "both faces",
+    "mean_change_mm": 0.10210618958901549,
+    "c3_vs_c4_change_mm": 0.08369892629588223,
+    "hard_fit_change_mm": 0.10308706718987079,
+    "Q_D": 1.009606446042139
+   }
+  },
+  "p062/LB_left": {
+   "mu_onset": 0.18489272529973136,
+   "status": "onset",
+   "tied": {
+    "source": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/physio_rot_split2/p062/w_LB_left",
+    "Q_sq_tied": 0.13463792513822878,
+    "stored_mu_squeeze": 0.13463792513822878,
+    "faces": {
+     "bot": {
+      "area": 40.66815247286079,
+      "mu_scaled": 0.7517314720286389,
+      "mu_force": 0.46316826009247547,
+      "tension_frac": 0.7734654621776468,
+      "N_net": 107.48371744966076,
+      "cancel_index": 1.3427436721823884,
+      "comp_area_frac": 0.6084211822674315,
+      "local_ratio_p50": 0.5983932227578586,
+      "local_ratio_p90": 1.1747004410891317,
+      "local_frac_ge_onset": 0.9959167813123488
+     },
+     "top": {
+      "area": 38.51420074167289,
+      "mu_scaled": 0.34165964978125346,
+      "mu_force": 0.45841652813177863,
+      "tension_frac": 0.8905082635811684,
+      "N_net": 106.57960532141584,
+      "cancel_index": 1.5725076942148655,
+      "comp_area_frac": 0.5915091598792842,
+      "local_ratio_p50": 0.24536760370143693,
+      "local_ratio_p90": 0.6852987111113998,
+      "local_frac_ge_onset": 0.6498617192919302
+     }
+    },
+    "Q_A_tied": 0.7517314720286389,
+    "Q_A_tied_face": "bot"
+   },
+   "fric": {
+    "gate3": true,
+    "t_hold": 3.9013445377349854,
+    "Q_C": 0.15987674944688327,
+    "faces_hold": {
+     "bot": {
+      "area": 40.66815247286079,
+      "mu_scaled": 0.28815174384932607,
+      "mu_force": 0.2695755710108452,
+      "tension_frac": 0.012602101274906213,
+      "N_net": 136.68142617720633,
+      "cancel_index": 1.1693035957965798,
+      "comp_area_frac": 0.5827448145947297,
+      "local_ratio_p50": 1.1530878337927577,
+      "local_ratio_p90": 14.557371318800376,
+      "local_frac_ge_onset": 0.9196900521526604
+     },
+     "top": {
+      "area": 38.51420074167289,
+      "mu_scaled": 0.15143043458000907,
+      "mu_force": 0.1062248436793889,
+      "tension_frac": 0.004100837411820613,
+      "N_net": 140.27677845624962,
+      "cancel_index": 2.276963261198943,
+      "comp_area_frac": 0.6977162932769342,
+      "local_ratio_p50": 0.5279170392501067,
+      "local_ratio_p90": 8.45179509384071,
+      "local_frac_ge_onset": 0.8385258534000054
+     }
+    },
+    "Q_A_fric": 0.28815174384932607,
+    "Q_A_fric_face": "bot",
+    "t_onset": 4.328815460205078,
+    "s_top_mm": 0.06170797979634261,
+    "s_bot_mm": 0.1049840781930739,
+    "r": 0.6298085191301644,
+    "mode": "both faces",
+    "mean_change_mm": 0.10087821246675069,
+    "c3_vs_c4_change_mm": 0.07694535407623988,
+    "hard_fit_change_mm": 0.10172314942717839,
+    "Q_D": 1.0083758121775421
+   }
+  },
+  "p062/AR_left": {
+   "mu_onset": null,
+   "status": "not_computable_ramp",
+   "tied": {
+    "source": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/physio_rot_split2/p062/w_AR_left",
+    "Q_sq_tied": 0.07404210329571226,
+    "stored_mu_squeeze": 0.07404210329571226,
+    "faces": {
+     "bot": {
+      "area": 40.66815247286079,
+      "mu_scaled": 2.3443687160413513,
+      "mu_force": 0.04814589459984271,
+      "tension_frac": 0.1116654961119409,
+      "N_net": 104.16292155590965,
+      "cancel_index": 18.353081063920893,
+      "comp_area_frac": 0.8044287956008025,
+      "local_ratio_p50": 1.7006008337648004,
+      "local_ratio_p90": 8.206590499065983
+     },
+     "top": {
+      "area": 38.51420074167289,
+      "mu_scaled": 2.748802861267879,
+      "mu_force": 0.18128051041371943,
+      "tension_frac": 0.19467044055006752,
+      "N_net": 103.55620737554602,
+      "cancel_index": 10.36386028863966,
+      "comp_area_frac": 0.7692423414315275,
+      "local_ratio_p50": 1.6976391680734768,
+      "local_ratio_p90": 7.56644364569777
+     }
+    },
+    "Q_A_tied": 2.748802861267879,
+    "Q_A_tied_face": "top"
+   }
+  },
+  "p062/AR_right": {
+   "mu_onset": null,
+   "status": "stopped_unresolved",
+   "tied": {
+    "source": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/physio_rot_split2/p062/w_AR_right",
+    "Q_sq_tied": 0.07367430550401774,
+    "stored_mu_squeeze": 0.07367430550401774,
+    "faces": {
+     "bot": {
+      "area": 40.66815247286079,
+      "mu_scaled": 2.333369068842423,
+      "mu_force": 0.04588942819587628,
+      "tension_frac": 0.11218191129793766,
+      "N_net": 104.38619349466968,
+      "cancel_index": 18.56196549954066,
+      "comp_area_frac": 0.8096713794713383,
+      "local_ratio_p50": 1.7216733747996587,
+      "local_ratio_p90": 8.630668801286438
+     },
+     "top": {
+      "area": 38.51420074167289,
+      "mu_scaled": 2.7324225575718586,
+      "mu_force": 0.18109616666694991,
+      "tension_frac": 0.19514844702714934,
+      "N_net": 103.58072863153984,
+      "cancel_index": 10.384341906313058,
+      "comp_area_frac": 0.7670618398620184,
+      "local_ratio_p50": 1.6662176783700353,
+      "local_ratio_p90": 7.546938408195414
+     }
+    },
+    "Q_A_tied": 2.7324225575718586,
+    "Q_A_tied_face": "top"
+   }
+  },
+  "p075/flexion": {
+   "mu_onset": null,
+   "status": "stopped_unresolved",
+   "tied": {
+    "source": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/physio_rot_split4/p051_gpu1/w_flexion",
+    "Q_sq_tied": 0.022326223617003368,
+    "stored_mu_squeeze": 0.022326223617003368,
+    "faces": {
+     "bot": {
+      "area": 40.66815247286079,
+      "mu_scaled": 0.2009454811472182,
+      "mu_force": 0.2537719512416024,
+      "tension_frac": 0.3146969755421735,
+      "N_net": 139.85667106966196,
+      "cancel_index": 1.8170784771937811,
+      "comp_area_frac": 0.7440147396595245,
+      "local_ratio_p50": 0.6623931525840934,
+      "local_ratio_p90": 1.9573434675607742
+     },
+     "top": {
+      "area": 38.51420074167288,
+      "mu_scaled": 0.17415660818595843,
+      "mu_force": 0.15386247421413754,
+      "tension_frac": 0.22617747532605076,
+      "N_net": 131.4957377742789,
+      "cancel_index": 2.88428662047267,
+      "comp_area_frac": 0.6267004691491481,
+      "local_ratio_p50": 0.41152469212546805,
+      "local_ratio_p90": 2.0685075819085865
+     }
+    },
+    "Q_A_tied": 0.2009454811472182,
+    "Q_A_tied_face": "bot"
+   }
+  },
+  "p075/extension": {
+   "mu_onset": 0.294037372200214,
+   "status": "onset",
+   "tied": {
+    "source": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/physio_rot_split4/p051_gpu1/w_extension",
+    "Q_sq_tied": 0.014288762443700498,
+    "stored_mu_squeeze": 0.014288762443700498,
+    "faces": {
+     "bot": {
+      "area": 40.66815247286079,
+      "mu_scaled": 0.5602755717149468,
+      "mu_force": 0.5430244537771252,
+      "tension_frac": 1.6020597333883495,
+      "N_net": 73.6830416630865,
+      "cancel_index": 1.6725382054242186,
+      "comp_area_frac": 0.6358514863910153,
+      "local_ratio_p50": 0.4616323340234991,
+      "local_ratio_p90": 1.485808561995567,
+      "local_frac_ge_onset": 0.6976550811933251
+     },
+     "top": {
+      "area": 38.51420074167288,
+      "mu_scaled": 0.40806790303822243,
+      "mu_force": 0.5678937824029965,
+      "tension_frac": 0.9942183130546866,
+      "N_net": 93.13493037414695,
+      "cancel_index": 2.0965574172647026,
+      "comp_area_frac": 0.6115566497623318,
+      "local_ratio_p50": 0.27665736333708973,
+      "local_ratio_p90": 1.2722345572726863,
+      "local_frac_ge_onset": 0.46818210186377124
+     }
+    },
+    "Q_A_tied": 0.5602755717149468,
+    "Q_A_tied_face": "bot"
+   },
+   "fric": {
+    "gate3": true,
+    "t_hold": 3.9006521701812744,
+    "Q_C": 0.0663701448569194,
+    "faces_hold": {
+     "bot": {
+      "area": 40.66815247286079,
+      "mu_scaled": 0.17661159977421823,
+      "mu_force": 0.17878936097738354,
+      "tension_frac": 0.015468435534101866,
+      "N_net": 103.68869239868485,
+      "cancel_index": 1.6934710812874687,
+      "comp_area_frac": 0.6288601434556434,
+      "local_ratio_p50": 1.1120136988472036,
+      "local_ratio_p90": 5.454564785997627,
+      "local_frac_ge_onset": 0.7744224520919932
+     },
+     "top": {
+      "area": 38.51420074167288,
+      "mu_scaled": 0.04497716706205409,
+      "mu_force": 0.04473113037315838,
+      "tension_frac": 0.004289327108436178,
+      "N_net": 100.35087435022557,
+      "cancel_index": 4.600127936760931,
+      "comp_area_frac": 0.8466355108111208,
+      "local_ratio_p50": 0.20074126838792059,
+      "local_ratio_p90": 1.3590938670370458,
+      "local_frac_ge_onset": 0.3651603245506469
+     }
+    },
+    "Q_A_fric": 0.17661159977421823,
+    "Q_A_fric_face": "bot",
+    "t_onset": 3.9225339889526367,
+    "s_top_mm": 0.0029056426236817837,
+    "s_bot_mm": 0.08966048720496458,
+    "r": 0.9686100884949974,
+    "mode": "bottom one-face",
+    "mean_change_mm": 0.10232359636309023,
+    "c3_vs_c4_change_mm": 0.11811799035692934,
+    "hard_fit_change_mm": 0.10857706980474935,
+    "Q_D": 1.0611146760271108
+   }
+  },
+  "p075/LB_right": {
+   "mu_onset": 0.14737221581912668,
+   "status": "onset",
+   "tied": {
+    "source": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/physio_rot_split4/p051_gpu1/w_LB_right",
+    "Q_sq_tied": 0.13833562759306176,
+    "stored_mu_squeeze": 0.13833562759306176,
+    "faces": {
+     "bot": {
+      "area": 40.66815247286079,
+      "mu_scaled": 0.8357370411531722,
+      "mu_force": 0.35050678703875154,
+      "tension_frac": 0.45800921735535327,
+      "N_net": 107.07006989534071,
+      "cancel_index": 1.3895248943000753,
+      "comp_area_frac": 0.6432210078181146,
+      "local_ratio_p50": 0.5708481629977045,
+      "local_ratio_p90": 1.2536833839684738,
+      "local_frac_ge_onset": 0.9687055276070008
+     },
+     "top": {
+      "area": 38.51420074167288,
+      "mu_scaled": 0.4266665223770038,
+      "mu_force": 0.3135165934409686,
+      "tension_frac": 0.5147323831221076,
+      "N_net": 109.04619742856248,
+      "cancel_index": 1.580465156192911,
+      "comp_area_frac": 0.6265234036009062,
+      "local_ratio_p50": 0.21825804550016387,
+      "local_ratio_p90": 0.6386230024892167,
+      "local_frac_ge_onset": 0.5987776061674907
+     }
+    },
+    "Q_A_tied": 0.8357370411531722,
+    "Q_A_tied_face": "bot"
+   },
+   "fric": {
+    "gate3": true,
+    "t_hold": 3.9002411365509033,
+    "Q_C": 0.12578387910976735,
+    "faces_hold": {
+     "bot": {
+      "area": 40.66815247286079,
+      "mu_scaled": 0.20557655634025182,
+      "mu_force": 0.16897006802715395,
+      "tension_frac": 0.01354262151858134,
+      "N_net": 128.60965141041498,
+      "cancel_index": 1.8700942188734049,
+      "comp_area_frac": 0.6912157930875192,
+      "local_ratio_p50": 0.44530434171672933,
+      "local_ratio_p90": 4.989362366204256,
+      "local_frac_ge_onset": 0.8635148826211044
+     },
+     "top": {
+      "area": 38.51420074167288,
+      "mu_scaled": 0.15214617710975278,
+      "mu_force": 0.12501864085870357,
+      "tension_frac": 0.004693814361444747,
+      "N_net": 128.89289525748308,
+      "cancel_index": 1.8703755064988576,
+      "comp_area_frac": 0.7185651873131582,
+      "local_ratio_p50": 0.3299676054088338,
+      "local_ratio_p90": 3.928989082047871,
+      "local_frac_ge_onset": 0.8740403525973472
+     }
+    },
+    "Q_A_fric": 0.20557655634025182,
+    "Q_A_fric_face": "bot",
+    "t_onset": 4.466036796569824,
+    "s_top_mm": 0.07475278034928085,
+    "s_bot_mm": 0.12022765896420663,
+    "r": 0.6166139505456026,
+    "mode": "both faces",
+    "mean_change_mm": 0.10008869414723667,
+    "c3_vs_c4_change_mm": 0.06463484161572565,
+    "hard_fit_change_mm": 0.10128136785123977,
+    "Q_D": 1.0119161680963547
+   }
+  },
+  "p075/LB_left": {
+   "mu_onset": null,
+   "status": "stopped_unresolved",
+   "tied": {
+    "source": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/physio_rot_split4/p051_gpu1/w_LB_left",
+    "Q_sq_tied": 0.13837163482068046,
+    "stored_mu_squeeze": 0.13837163482068046,
+    "faces": {
+     "bot": {
+      "area": 40.66815247286079,
+      "mu_scaled": 0.83146928549345,
+      "mu_force": 0.3501534874996887,
+      "tension_frac": 0.4587661105260981,
+      "N_net": 107.3615209201764,
+      "cancel_index": 1.3886352946265101,
+      "comp_area_frac": 0.6431415637600719,
+      "local_ratio_p50": 0.5648165456381279,
+      "local_ratio_p90": 1.2583841180180346
+     },
+     "top": {
+      "area": 38.51420074167288,
+      "mu_scaled": 0.42179018588684414,
+      "mu_force": 0.3146819868741623,
+      "tension_frac": 0.5151045280596881,
+      "N_net": 109.4019179130988,
+      "cancel_index": 1.5743121913087261,
+      "comp_area_frac": 0.625723425371719,
+      "local_ratio_p50": 0.21433237856162693,
+      "local_ratio_p90": 0.6314399947478813
+     }
+    },
+    "Q_A_tied": 0.83146928549345,
+    "Q_A_tied_face": "bot"
+   }
+  },
+  "p075/AR_left": {
+   "mu_onset": null,
+   "status": "stopped_unresolved",
+   "tied": {
+    "source": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/physio_rot_split4/p051_gpu1/w_AR_left",
+    "Q_sq_tied": 0.008942009421602552,
+    "stored_mu_squeeze": 0.008942009421602552,
+    "faces": {
+     "bot": {
+      "area": 40.66815247286079,
+      "mu_scaled": 1.4888382295960885,
+      "mu_force": 0.26767930346326246,
+      "tension_frac": 0.08223588234232096,
+      "N_net": 96.13269165054187,
+      "cancel_index": 3.6091067506848304,
+      "comp_area_frac": 0.7947870170654319,
+      "local_ratio_p50": 1.0340105077434296,
+      "local_ratio_p90": 3.628440359347607
+     },
+     "top": {
+      "area": 38.51420074167288,
+      "mu_scaled": 1.6442545036714287,
+      "mu_force": 0.2740844206070895,
+      "tension_frac": 0.13102473656868546,
+      "N_net": 96.74717644010933,
+      "cancel_index": 3.5271903619777243,
+      "comp_area_frac": 0.7926158852469675,
+      "local_ratio_p50": 0.8750218942366621,
+      "local_ratio_p90": 3.5257079897917363
+     }
+    },
+    "Q_A_tied": 1.6442545036714287,
+    "Q_A_tied_face": "top"
+   }
+  },
+  "p075/AR_right": {
+   "mu_onset": null,
+   "status": "stopped_unresolved",
+   "tied": {
+    "source": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/physio_rot_split4/p051_gpu1/w_AR_right",
+    "Q_sq_tied": 0.00829521851626482,
+    "stored_mu_squeeze": 0.00829521851626482,
+    "faces": {
+     "bot": {
+      "area": 40.66815247286079,
+      "mu_scaled": 1.4882659198070662,
+      "mu_force": 0.2672707346678412,
+      "tension_frac": 0.08127916422153432,
+      "N_net": 96.249552655798,
+      "cancel_index": 3.6254807654446037,
+      "comp_area_frac": 0.7986890441906142,
+      "local_ratio_p50": 1.0482304967658598,
+      "local_ratio_p90": 3.7385757736858762
+     },
+     "top": {
+      "area": 38.51420074167288,
+      "mu_scaled": 1.6414275575404011,
+      "mu_force": 0.27246039885007267,
+      "tension_frac": 0.13169415387180444,
+      "N_net": 96.7534461947845,
+      "cancel_index": 3.5473075298872434,
+      "comp_area_frac": 0.7975026604724639,
+      "local_ratio_p50": 0.8656069131801392,
+      "local_ratio_p90": 3.334271834084819
+     }
+    },
+    "Q_A_tied": 1.6414275575404011,
+    "Q_A_tied_face": "top"
+   }
+  },
+  "p105/flexion": {
+   "mu_onset": 0.1802443227613928,
+   "status": "onset",
+   "tied": {
+    "source": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/physio_rot/p105_gpu3",
+    "Q_sq_tied": 0.021881620151967294,
+    "stored_mu_squeeze": 0.021881620151967294,
+    "faces": {
+     "bot": {
+      "area": 40.66815247286079,
+      "mu_scaled": 0.12487505545628372,
+      "mu_force": 0.4490417835414119,
+      "tension_frac": 0.8499754123594868,
+      "N_net": 128.74491158364535,
+      "cancel_index": 2.7262234542722537,
+      "comp_area_frac": 0.5248551475442664,
+      "local_ratio_p50": 0.25011663943836254,
+      "local_ratio_p90": 0.7135175761204239,
+      "local_frac_ge_onset": 0.7046854460081284
+     },
+     "top": {
+      "area": 38.51420074167289,
+      "mu_scaled": 0.19657194938785666,
+      "mu_force": 0.39332600139301394,
+      "tension_frac": 0.9034940713923567,
+      "N_net": 110.44356711398784,
+      "cancel_index": 3.0647422562866966,
+      "comp_area_frac": 0.5372782775705749,
+      "local_ratio_p50": 0.44106433691631114,
+      "local_ratio_p90": 1.199499976822056,
+      "local_frac_ge_onset": 0.9293153956389717
+     }
+    },
+    "Q_A_tied": 0.19657194938785666,
+    "Q_A_tied_face": "top"
+   },
+   "fric": {
+    "gate3": true,
+    "t_hold": 3.904881715774536,
+    "Q_C": 0.06068784377075643,
+    "faces_hold": {
+     "bot": {
+      "area": 40.66815247286079,
+      "mu_scaled": 0.09215252381877553,
+      "mu_force": 0.09095658744433119,
+      "tension_frac": 0.021993755874540805,
+      "N_net": 204.09044493706196,
+      "cancel_index": 2.2469511728578553,
+      "comp_area_frac": 0.6681764445340375,
+      "local_ratio_p50": 1.9865081816048047,
+      "local_ratio_p90": 10.307487091478968,
+      "local_frac_ge_onset": 0.8930585702087308
+     },
+     "top": {
+      "area": 38.51420074167289,
+      "mu_scaled": 0.027163546870810806,
+      "mu_force": 0.0265057458994404,
+      "tension_frac": 0.027482654337393497,
+      "N_net": 196.80822936253114,
+      "cancel_index": 9.979222975810215,
+      "comp_area_frac": 0.6068265055558616,
+      "local_ratio_p50": 0.858732258599795,
+      "local_ratio_p90": 10.548560148280002,
+      "local_frac_ge_onset": 0.9172359789672644
+     }
+    },
+    "Q_A_fric": 0.09215252381877553,
+    "Q_A_fric_face": "bot",
+    "t_onset": 4.3439412117004395,
+    "s_top_mm": 0.2935748377859568,
+    "s_bot_mm": 0.05466426842723736,
+    "r": 0.15697337677455314,
+    "mode": "top one-face",
+    "mean_change_mm": 0.10088199669410781,
+    "c3_vs_c4_change_mm": 0.14649906156110268,
+    "hard_fit_change_mm": 0.10430293013054574,
+    "Q_D": 1.0339102471059411
+   }
+  },
+  "p105/extension": {
+   "mu_onset": 0.19350725123475063,
+   "status": "onset",
+   "tied": {
+    "source": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/physio_rot/p105_gpu3",
+    "Q_sq_tied": 0.015557359154941167,
+    "stored_mu_squeeze": 0.015557359154941167,
+    "faces": {
+     "bot": {
+      "area": 40.66815247286079,
+      "mu_scaled": 0.1318947567902113,
+      "mu_force": 0.5141729459976568,
+      "tension_frac": 1.7675757849025164,
+      "N_net": 88.98842312802658,
+      "cancel_index": 2.946047065985861,
+      "comp_area_frac": 0.5814750743870374,
+      "local_ratio_p50": 0.35430070324331414,
+      "local_ratio_p90": 0.9556869562894581,
+      "local_frac_ge_onset": 0.8598595386017187
+     },
+     "top": {
+      "area": 38.51420074167289,
+      "mu_scaled": 0.07386697892292396,
+      "mu_force": 0.5931800736328532,
+      "tension_frac": 1.3091776390136318,
+      "N_net": 108.81434609495767,
+      "cancel_index": 5.291486607946279,
+      "comp_area_frac": 0.604656403381989,
+      "local_ratio_p50": 0.32462490727475685,
+      "local_ratio_p90": 0.9291940359860251,
+      "local_frac_ge_onset": 0.7375449720765084
+     }
+    },
+    "Q_A_tied": 0.1318947567902113,
+    "Q_A_tied_face": "bot"
+   },
+   "fric": {
+    "gate3": true,
+    "t_hold": 3.9038658142089844,
+    "Q_C": 0.05200507553115345,
+    "faces_hold": {
+     "bot": {
+      "area": 40.66815247286079,
+      "mu_scaled": 0.2235100391196665,
+      "mu_force": 0.2219136532177386,
+      "tension_frac": 0.022806691776499688,
+      "N_net": 95.27416276171348,
+      "cancel_index": 1.5556224096783615,
+      "comp_area_frac": 0.5344198881018613,
+      "local_ratio_p50": 1.542546219845268,
+      "local_ratio_p90": 16.495934312407677,
+      "local_frac_ge_onset": 0.9599653692923219
+     },
+     "top": {
+      "area": 38.51420074167289,
+      "mu_scaled": 0.10675399983134556,
+      "mu_force": 0.10613645815867499,
+      "tension_frac": 0.004188071713030698,
+      "N_net": 101.20432089494031,
+      "cancel_index": 2.0677697624491147,
+      "comp_area_frac": 0.728038887493661,
+      "local_ratio_p50": 0.33145903913951774,
+      "local_ratio_p90": 3.9130164438069013,
+      "local_frac_ge_onset": 0.7897553587624324
+     }
+    },
+    "Q_A_fric": 0.2235100391196665,
+    "Q_A_fric_face": "bot",
+    "t_onset": 4.294673919677734,
+    "s_top_mm": 0.011608070019834079,
+    "s_bot_mm": 0.11598483664153837,
+    "r": 0.9090226069491344,
+    "mode": "bottom one-face",
+    "mean_change_mm": 0.10049761663951894,
+    "c3_vs_c4_change_mm": 0.09637508936406668,
+    "hard_fit_change_mm": 0.09898321126218246,
+    "Q_D": 0.9849309324143617
+   }
+  },
+  "p105/LB_right": {
+   "mu_onset": null,
+   "status": "stopped_unresolved",
+   "tied": {
+    "source": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/physio_rot/p105_gpu3",
+    "Q_sq_tied": 0.13188582862812048,
+    "stored_mu_squeeze": 0.13188582862812048,
+    "faces": {
+     "bot": {
+      "area": 40.66815247286079,
+      "mu_scaled": 0.7413797247216094,
+      "mu_force": 0.46982624584645194,
+      "tension_frac": 0.8032865130221821,
+      "N_net": 106.89443309179964,
+      "cancel_index": 1.38219047918395,
+      "comp_area_frac": 0.6134601938878821,
+      "local_ratio_p50": 0.6575091386275792,
+      "local_ratio_p90": 1.3977752061650972
+     },
+     "top": {
+      "area": 38.51420074167289,
+      "mu_scaled": 0.33033874592180823,
+      "mu_force": 0.46390482986896614,
+      "tension_frac": 0.9204521878154145,
+      "N_net": 105.65793227423012,
+      "cancel_index": 1.6924514190681472,
+      "comp_area_frac": 0.5957375868940714,
+      "local_ratio_p50": 0.2911856123320967,
+      "local_ratio_p90": 0.7833374729892956
+     }
+    },
+    "Q_A_tied": 0.7413797247216094,
+    "Q_A_tied_face": "bot"
+   }
+  },
+  "p105/LB_left": {
+   "mu_onset": 0.1842927064836449,
+   "status": "onset",
+   "tied": {
+    "source": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/physio_rot/p105_gpu3",
+    "Q_sq_tied": 0.1321041769027029,
+    "stored_mu_squeeze": 0.1321041769027029,
+    "faces": {
+     "bot": {
+      "area": 40.66815247286079,
+      "mu_scaled": 0.7391109909025245,
+      "mu_force": 0.4696192821837404,
+      "tension_frac": 0.8059690861439288,
+      "N_net": 106.86214541841998,
+      "cancel_index": 1.3826616055809275,
+      "comp_area_frac": 0.6098399142529912,
+      "local_ratio_p50": 0.6604320659660673,
+      "local_ratio_p90": 1.3507937595043424,
+      "local_frac_ge_onset": 0.9964624812609217
+     },
+     "top": {
+      "area": 38.51420074167289,
+      "mu_scaled": 0.3268684116693215,
+      "mu_force": 0.4645155834071958,
+      "tension_frac": 0.9194750769511966,
+      "N_net": 105.86710306956425,
+      "cancel_index": 1.6820199389663792,
+      "comp_area_frac": 0.5952367656670833,
+      "local_ratio_p50": 0.2925941380850527,
+      "local_ratio_p90": 0.7811230683149935,
+      "local_frac_ge_onset": 0.7326848913345513
+     }
+    },
+    "Q_A_tied": 0.7391109909025245,
+    "Q_A_tied_face": "bot"
+   },
+   "fric": {
+    "gate3": true,
+    "t_hold": 3.900787830352783,
+    "Q_C": 0.15707330786854035,
+    "faces_hold": {
+     "bot": {
+      "area": 40.66815247286079,
+      "mu_scaled": 0.2925916460505636,
+      "mu_force": 0.2768131479362312,
+      "tension_frac": 0.018709421064801487,
+      "N_net": 137.07828730116864,
+      "cancel_index": 1.2190071862676854,
+      "comp_area_frac": 0.5674931636539033,
+      "local_ratio_p50": 1.3971396571083052,
+      "local_ratio_p90": 13.92769733785619,
+      "local_frac_ge_onset": 0.9237649933067232
+     },
+     "top": {
+      "area": 38.51420074167289,
+      "mu_scaled": 0.1559001942619268,
+      "mu_force": 0.1140022583178417,
+      "tension_frac": 0.007477863467019393,
+      "N_net": 140.81058340988943,
+      "cancel_index": 2.284193082468877,
+      "comp_area_frac": 0.6795906012248661,
+      "local_ratio_p50": 0.7357808770791362,
+      "local_ratio_p90": 9.72175912121467,
+      "local_frac_ge_onset": 0.8667310443337457
+     }
+    },
+    "Q_A_fric": 0.2925916460505636,
+    "Q_A_fric_face": "bot",
+    "t_onset": 4.328952312469482,
+    "s_top_mm": 0.05071929515173886,
+    "s_bot_mm": 0.10393390405099426,
+    "r": 0.6720449663297846,
+    "mode": "both faces",
+    "mean_change_mm": 0.10014949554951892,
+    "c3_vs_c4_change_mm": 0.08446869049431405,
+    "hard_fit_change_mm": 0.10088080023930283,
+    "Q_D": 1.0073021305376653
+   }
+  },
+  "p105/AR_left": {
+   "mu_onset": null,
+   "status": "not_computable_ramp",
+   "tied": {
+    "source": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/physio_rot/p105_gpu3",
+    "Q_sq_tied": 0.08206503179435051,
+    "stored_mu_squeeze": 0.08206503179435051,
+    "faces": {
+     "bot": {
+      "area": 40.66815247286079,
+      "mu_scaled": 2.448779128177384,
+      "mu_force": 0.01973314953714702,
+      "tension_frac": 0.11685077107903549,
+      "N_net": 105.35440431194347,
+      "cancel_index": 21.016014026860233,
+      "comp_area_frac": 0.8017754585928272,
+      "local_ratio_p50": 1.8124874320246656,
+      "local_ratio_p90": 8.731501407599913
+     },
+     "top": {
+      "area": 38.51420074167289,
+      "mu_scaled": 2.8089055584087963,
+      "mu_force": 0.16760597437094424,
+      "tension_frac": 0.19388227375699596,
+      "N_net": 104.77257492373141,
+      "cancel_index": 12.350758167332973,
+      "comp_area_frac": 0.7809486679761742,
+      "local_ratio_p50": 1.8783953066874568,
+      "local_ratio_p90": 8.045166524094725
+     }
+    },
+    "Q_A_tied": 2.8089055584087963,
+    "Q_A_tied_face": "top"
+   }
+  },
+  "p105/AR_right": {
+   "mu_onset": null,
+   "status": "not_computable_ramp",
+   "tied": {
+    "source": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/physio_rot/p105_gpu3",
+    "Q_sq_tied": 0.08169325305013965,
+    "stored_mu_squeeze": 0.08169325305013965,
+    "faces": {
+     "bot": {
+      "area": 40.66815247286079,
+      "mu_scaled": 2.44144979265176,
+      "mu_force": 0.015761406980166988,
+      "tension_frac": 0.12005735138242166,
+      "N_net": 105.47879642113978,
+      "cancel_index": 21.183490351527418,
+      "comp_area_frac": 0.8008861088807131,
+      "local_ratio_p50": 1.8130999076159058,
+      "local_ratio_p90": 8.23383530334476
+     },
+     "top": {
+      "area": 38.51420074167289,
+      "mu_scaled": 2.8018649157969246,
+      "mu_force": 0.16873946811163834,
+      "tension_frac": 0.19509677602089914,
+      "N_net": 104.67869042538933,
+      "cancel_index": 12.285804512972643,
+      "comp_area_frac": 0.7821545960561835,
+      "local_ratio_p50": 1.8600669474312412,
+      "local_ratio_p90": 8.964125392511486
+     }
+    },
+    "Q_A_tied": 2.8018649157969246,
+    "Q_A_tied_face": "top"
+   }
+  },
+  "p145/flexion": {
+   "mu_onset": null,
+   "status": "stopped_unresolved",
+   "tied": {
+    "source": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/physio_rot_split4/p093_gpu2/w_flexion",
+    "Q_sq_tied": 0.03103209730728437,
+    "stored_mu_squeeze": 0.03103209730728437,
+    "faces": {
+     "bot": {
+      "area": 40.66815247286079,
+      "mu_scaled": 0.19503007876512005,
+      "mu_force": 0.3232037709063765,
+      "tension_frac": 0.4823089599257837,
+      "N_net": 134.20781521606622,
+      "cancel_index": 1.9030350253471309,
+      "comp_area_frac": 0.624866339339406,
+      "local_ratio_p50": 0.6897328055585064,
+      "local_ratio_p90": 2.146828820749718
+     },
+     "top": {
+      "area": 38.51420074167288,
+      "mu_scaled": 0.15352573903003258,
+      "mu_force": 0.2108440586469203,
+      "tension_frac": 0.4187374035041727,
+      "N_net": 123.43000146892808,
+      "cancel_index": 3.1101571724250543,
+      "comp_area_frac": 0.5827224547743722,
+      "local_ratio_p50": 0.3828983942218198,
+      "local_ratio_p90": 1.5348395340470542
+     }
+    },
+    "Q_A_tied": 0.19503007876512005,
+    "Q_A_tied_face": "bot"
+   }
+  },
+  "p145/extension": {
+   "mu_onset": 0.29568025935305164,
+   "status": "onset",
+   "tied": {
+    "source": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/physio_rot_split4/p093_gpu2/w_extension",
+    "Q_sq_tied": 0.016029517009733766,
+    "stored_mu_squeeze": 0.016029517009733766,
+    "faces": {
+     "bot": {
+      "area": 40.66815247286079,
+      "mu_scaled": 0.33419609864650945,
+      "mu_force": 0.49418467224245277,
+      "tension_frac": 1.6774577660724452,
+      "N_net": 78.81918942021842,
+      "cancel_index": 1.9281719539164621,
+      "comp_area_frac": 0.6165451158557421,
+      "local_ratio_p50": 0.512797868326711,
+      "local_ratio_p90": 1.5932738087650373,
+      "local_frac_ge_onset": 0.6794431352521366
+     },
+     "top": {
+      "area": 38.51420074167288,
+      "mu_scaled": 0.2274928238536217,
+      "mu_force": 0.5618228991210468,
+      "tension_frac": 1.1522025371238036,
+      "N_net": 98.42826709707755,
+      "cancel_index": 3.113886965328416,
+      "comp_area_frac": 0.6084253631468926,
+      "local_ratio_p50": 0.26818105121128577,
+      "local_ratio_p90": 0.8515082125057192,
+      "local_frac_ge_onset": 0.4569750926098452
+     }
+    },
+    "Q_A_tied": 0.33419609864650945,
+    "Q_A_tied_face": "bot"
+   },
+   "fric": {
+    "gate3": true,
+    "t_hold": 3.901136636734009,
+    "Q_C": 0.06213228700793795,
+    "faces_hold": {
+     "bot": {
+      "area": 40.66815247286079,
+      "mu_scaled": 0.1712969480512081,
+      "mu_force": 0.17213052652984462,
+      "tension_frac": 0.026691543007114616,
+      "N_net": 102.92745256390533,
+      "cancel_index": 1.7561935835559694,
+      "comp_area_frac": 0.5877069593990928,
+      "local_ratio_p50": 1.2279657778508661,
+      "local_ratio_p90": 6.224544979640255,
+      "local_frac_ge_onset": 0.7911126981620797
+     },
+     "top": {
+      "area": 38.51420074167288,
+      "mu_scaled": 0.04551293286643014,
+      "mu_force": 0.04545096216772455,
+      "tension_frac": 0.0036405078706438915,
+      "N_net": 101.94807290630506,
+      "cancel_index": 4.584712720787428,
+      "comp_area_frac": 0.8091083484716578,
+      "local_ratio_p50": 0.2036683868477463,
+      "local_ratio_p90": 1.515380617906951,
+      "local_frac_ge_onset": 0.3741764777987276
+     }
+    },
+    "Q_A_fric": 0.1712969480512081,
+    "Q_A_fric_face": "bot",
+    "t_onset": 3.916198492050171,
+    "s_top_mm": 0.0018926919307711686,
+    "s_bot_mm": 0.08924884046285834,
+    "r": 0.9792334857549151,
+    "mode": "bottom one-face",
+    "mean_change_mm": 0.10154874864974218,
+    "c3_vs_c4_change_mm": 0.11597323400967857,
+    "hard_fit_change_mm": 0.10688756048989911,
+    "Q_D": 1.0525738811274903
+   }
+  },
+  "p145/LB_right": {
+   "mu_onset": 0.11573634841165906,
+   "status": "onset",
+   "tied": {
+    "source": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/physio_rot_split4/p093_gpu2/w_LB_right",
+    "Q_sq_tied": 0.13864950889639166,
+    "stored_mu_squeeze": 0.13864950889639166,
+    "faces": {
+     "bot": {
+      "area": 40.66815247286079,
+      "mu_scaled": 0.8130099148882874,
+      "mu_force": 0.39516578758407256,
+      "tension_frac": 0.5872190390281237,
+      "N_net": 105.96398952376609,
+      "cancel_index": 1.3747698462975664,
+      "comp_area_frac": 0.6293067202130571,
+      "local_ratio_p50": 0.63483905962215,
+      "local_ratio_p90": 1.79447061230367,
+      "local_frac_ge_onset": 0.9921529494187736
+     },
+     "top": {
+      "area": 38.51420074167288,
+      "mu_scaled": 0.3662736031776462,
+      "mu_force": 0.3747394477815885,
+      "tension_frac": 0.6588128645884441,
+      "N_net": 107.79683383129988,
+      "cancel_index": 1.4146365859044476,
+      "comp_area_frac": 0.6291348754511172,
+      "local_ratio_p50": 0.22625085937894968,
+      "local_ratio_p90": 0.6697252298777411,
+      "local_frac_ge_onset": 0.7319709937214072
+     }
+    },
+    "Q_A_tied": 0.8130099148882874,
+    "Q_A_tied_face": "bot"
+   },
+   "fric": {
+    "gate3": true,
+    "t_hold": 3.9001142978668213,
+    "Q_C": 0.13711618419103644,
+    "faces_hold": {
+     "bot": {
+      "area": 40.66815247286079,
+      "mu_scaled": 0.2264799878284054,
+      "mu_force": 0.1770457954940602,
+      "tension_frac": 0.02233134625919088,
+      "N_net": 132.22238640619508,
+      "cancel_index": 1.8676523624845855,
+      "comp_area_frac": 0.6417406919229924,
+      "local_ratio_p50": 0.6162125556143921,
+      "local_ratio_p90": 4.677272275709784,
+      "local_frac_ge_onset": 0.9316721437656234
+     },
+     "top": {
+      "area": 38.51420074167288,
+      "mu_scaled": 0.17455613610683232,
+      "mu_force": 0.1468992033710986,
+      "tension_frac": 0.008571219413301913,
+      "N_net": 131.83698189391535,
+      "cancel_index": 1.6988222303077705,
+      "comp_area_frac": 0.63388700442373,
+      "local_ratio_p50": 0.38800277485285556,
+      "local_ratio_p90": 5.971135757467691,
+      "local_frac_ge_onset": 0.888709823488025
+     }
+    },
+    "Q_A_fric": 0.2264799878284054,
+    "Q_A_fric_face": "bot",
+    "t_onset": 4.584367275238037,
+    "s_top_mm": 0.08339190523475284,
+    "s_bot_mm": 0.11489852063575906,
+    "r": 0.5794456294667014,
+    "mode": "both faces",
+    "mean_change_mm": 0.10047045289453042,
+    "c3_vs_c4_change_mm": 0.06841440012504858,
+    "hard_fit_change_mm": 0.099941178982304,
+    "Q_D": 0.9947320441286153
+   }
+  },
+  "p145/LB_left": {
+   "mu_onset": 0.11610802757760705,
+   "status": "onset",
+   "tied": {
+    "source": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/physio_rot_split4/p093_gpu2/w_LB_left",
+    "Q_sq_tied": 0.13861353803550633,
+    "stored_mu_squeeze": 0.13861353803550633,
+    "faces": {
+     "bot": {
+      "area": 40.66815247286079,
+      "mu_scaled": 0.8114935117636388,
+      "mu_force": 0.39439292227374084,
+      "tension_frac": 0.5875775593077159,
+      "N_net": 106.0710234174539,
+      "cancel_index": 1.3755380708460039,
+      "comp_area_frac": 0.6306770250016479,
+      "local_ratio_p50": 0.632141851898758,
+      "local_ratio_p90": 1.7617240756443975,
+      "local_frac_ge_onset": 0.9921699235806304
+     },
+     "top": {
+      "area": 38.51420074167288,
+      "mu_scaled": 0.3653100133596012,
+      "mu_force": 0.3758327571417302,
+      "tension_frac": 0.6585385101042243,
+      "N_net": 107.9983918861436,
+      "cancel_index": 1.4121410923738769,
+      "comp_area_frac": 0.6248853551657226,
+      "local_ratio_p50": 0.22269811336222817,
+      "local_ratio_p90": 0.6605137653890735,
+      "local_frac_ge_onset": 0.7176107424016339
+     }
+    },
+    "Q_A_tied": 0.8114935117636388,
+    "Q_A_tied_face": "bot"
+   },
+   "fric": {
+    "gate3": true,
+    "t_hold": 3.9000630378723145,
+    "Q_C": 0.13745030792312615,
+    "faces_hold": {
+     "bot": {
+      "area": 40.66815247286079,
+      "mu_scaled": 0.22462841160985747,
+      "mu_force": 0.1734518810759886,
+      "tension_frac": 0.019877238874831248,
+      "N_net": 134.1259188166047,
+      "cancel_index": 1.8815766621152061,
+      "comp_area_frac": 0.647547362153938,
+      "local_ratio_p50": 0.654604218171028,
+      "local_ratio_p90": 4.917362765534741,
+      "local_frac_ge_onset": 0.931032101210937
+     },
+     "top": {
+      "area": 38.51420074167288,
+      "mu_scaled": 0.17098218313914795,
+      "mu_force": 0.14293731311641708,
+      "tension_frac": 0.009193213727840254,
+      "N_net": 133.49965611079497,
+      "cancel_index": 1.754028057497475,
+      "comp_area_frac": 0.6296610578054876,
+      "local_ratio_p50": 0.39432419373219985,
+      "local_ratio_p90": 6.033013023892693,
+      "local_frac_ge_onset": 0.8912975687790625
+     }
+    },
+    "Q_A_fric": 0.22462841160985747,
+    "Q_A_fric_face": "bot",
+    "t_onset": 4.5822434425354,
+    "s_top_mm": 0.0877508089393892,
+    "s_bot_mm": 0.114711665488173,
+    "r": 0.5665823546437736,
+    "mode": "both faces",
+    "mean_change_mm": 0.10031526961665774,
+    "c3_vs_c4_change_mm": 0.06715403831629313,
+    "hard_fit_change_mm": 0.10029978195910733,
+    "Q_D": 0.9998456101687251
+   }
+  },
+  "p145/AR_left": {
+   "mu_onset": null,
+   "status": "not_computable_ramp",
+   "tied": {
+    "source": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/physio_rot_split4/p093_gpu2/w_AR_left",
+    "Q_sq_tied": 0.04371853597206416,
+    "stored_mu_squeeze": 0.04371853597206416,
+    "faces": {
+     "bot": {
+      "area": 40.66815247286079,
+      "mu_scaled": 1.918618832707663,
+      "mu_force": 0.20259665982156563,
+      "tension_frac": 0.10722413672331728,
+      "N_net": 96.3367107307814,
+      "cancel_index": 5.616050883202391,
+      "comp_area_frac": 0.7937469713650591,
+      "local_ratio_p50": 1.3551894661174424,
+      "local_ratio_p90": 4.896277774425361
+     },
+     "top": {
+      "area": 38.51420074167288,
+      "mu_scaled": 2.1976195569204906,
+      "mu_force": 0.258641599764328,
+      "tension_frac": 0.1586333296788668,
+      "N_net": 97.27769446527113,
+      "cancel_index": 4.709877274385362,
+      "comp_area_frac": 0.8053967582102455,
+      "local_ratio_p50": 0.9701130195232246,
+      "local_ratio_p90": 4.042025977205924
+     }
+    },
+    "Q_A_tied": 2.1976195569204906,
+    "Q_A_tied_face": "top"
+   }
+  },
+  "p145/AR_right": {
+   "mu_onset": null,
+   "status": "not_computable_ramp",
+   "tied": {
+    "source": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/physio_rot_split4/p093_gpu2/w_AR_right",
+    "Q_sq_tied": 0.04324325956319103,
+    "stored_mu_squeeze": 0.04324325956319103,
+    "faces": {
+     "bot": {
+      "area": 40.66815247286079,
+      "mu_scaled": 1.9189849475046488,
+      "mu_force": 0.2021385549254337,
+      "tension_frac": 0.10707975355822523,
+      "N_net": 96.50545986227598,
+      "cancel_index": 5.676584001425659,
+      "comp_area_frac": 0.7931564664114877,
+      "local_ratio_p50": 1.333662459815808,
+      "local_ratio_p90": 4.772868037694612
+     },
+     "top": {
+      "area": 38.51420074167288,
+      "mu_scaled": 2.1961436764099904,
+      "mu_force": 0.25619825794651974,
+      "tension_frac": 0.160750347752393,
+      "N_net": 97.30759325305947,
+      "cancel_index": 4.772885386689695,
+      "comp_area_frac": 0.8091366694111013,
+      "local_ratio_p50": 0.9694829660555189,
+      "local_ratio_p90": 4.233639561873726
+     }
+    },
+    "Q_A_tied": 2.1961436764099904,
+    "Q_A_tied_face": "top"
+   }
+  }
+ },
+ "rules": {
+  "n_onset": 20,
+  "n_flex_ext": 10,
+  "A": {
+   "one_face_flex_ext": 9,
+   "Q_A_fric_agree": 2,
+   "verdict": "\u90e8\u5206"
+  },
+  "B": {
+   "flex_ext_below": 4,
+   "cancel_index_median": 3.803128410196642,
+   "local_frac_median": 0.8237122619104679,
+   "verdict": "\u4e0d\u6210\u7acb"
+  },
+  "C": {
+   "Q_C_agree": 9,
+   "verdict": "\u4e0d\u6210\u7acb"
+  },
+  "D": {
+   "Q_D_median": 1.0089911291098406,
+   "n": 20,
+   "verdict": "\u4e0d\u6210\u7acb"
+  }
+ }
+}
