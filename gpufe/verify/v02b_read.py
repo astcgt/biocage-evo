@@ -41,7 +41,9 @@ def main():
     pre, ctl = sys.argv[1], sys.argv[2]; designs = sys.argv[3:]; listed = None
     if designs and designs[0].startswith('units='):
         ftag = designs[0][6:]; designs = designs[1:]
-        listed = sorted(k for k in json.load(open(os.path.join(OUT, 'v02b_facts_%s.json' % ftag)))['judgeable_units'] if k.split()[0] in designs)
+        fp = os.path.join(OUT, 'v02b_facts_%s.json' % ftag); import hashlib
+        facts_sha = hashlib.sha256(open(fp, 'rb').read()).hexdigest()
+        listed = sorted(k for k in json.load(open(fp))['judgeable_units'] if k.split()[0] in designs)
     rep = dict(prov=provenance(), rules=dict(TOL=TOL, F_MIN=F_MIN, READER_TOL=READER_TOL, MIN_STATES=MIN_STATES, MIN_UNIT_FRAC=MIN_UNIT_FRAC),
                designs=designs, units={}, missing=[], gates_failed=[])
     for d in designs:
@@ -61,7 +63,7 @@ def main():
     judged_units = {k: u for k, u in rep['units'].items() if len(u['judged']) >= MIN_STATES}
     enough = len(judged_units) >= MIN_UNIT_FRAC * n_units
     if listed is not None:                                               # fixed list: exactly these units are judged
-        rep['units_listed'] = listed; rep['listed_not_judged'] = sorted(k for k in listed if k not in judged_units)
+        rep['units_listed'] = listed; rep['facts_sha256'] = facts_sha; rep['listed_not_judged'] = sorted(k for k in listed if k not in judged_units)
         rep['judged_not_listed'] = sorted(k for k in judged_units if k not in listed)
         enough = bool(listed) and not rep['listed_not_judged']; n_units = len(listed)
         judged_units = {k: u for k, u in judged_units.items() if k in listed}
