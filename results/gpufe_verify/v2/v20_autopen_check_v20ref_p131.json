@@ -1,0 +1,69 @@
+{
+ "prov": {
+  "time": "2026-12-14 09:41:33",
+  "git": "df7173f",
+  "dirty_gpufe": true,
+  "inputs": {},
+  "opts": {},
+  "gpu": "0"
+ },
+ "case": "biocage_simulation_test_oct2026/human_study/al_v2/tied_cov_split/p131_gpu6",
+ "interfaces": {
+  "cage_C3": {
+   "surface": "cage_top",
+   "facets": 935,
+   "facets_checked": 234,
+   "t": 3.5,
+   "states_used": 3,
+   "penalty_constant_in_time_max_rel": 2.384185791015625e-07,
+   "tilt_from_nearest_axis_deg": {
+    "median": 8.216720150064127,
+    "max": 31.740075005941087
+   },
+   "exact": {
+    "ratio_febio_over_gpufe_median": 0.8536642713239229,
+    "ratio_min": 0.366991454259131,
+    "rel_diff_median": 0.1463357286760772,
+    "rel_diff_max": 0.633008545740869
+   },
+   "febio": {
+    "ratio_febio_over_gpufe_median": 1.0000484440717643,
+    "ratio_min": 0.9999999029252332,
+    "rel_diff_median": 4.8444071764186525e-05,
+    "rel_diff_max": 0.0007540758884088117
+   },
+   "febio_form_agrees": true,
+   "exact_form_differs": true
+  },
+  "cage_C4": {
+   "surface": "cage_bot",
+   "facets": 935,
+   "facets_checked": 265,
+   "t": 3.5,
+   "states_used": 3,
+   "penalty_constant_in_time_max_rel": 2.384185791015625e-07,
+   "tilt_from_nearest_axis_deg": {
+    "median": 22.72511877524463,
+    "max": 41.61748431657287
+   },
+   "exact": {
+    "ratio_febio_over_gpufe_median": 0.4760926324420636,
+    "ratio_min": 0.321666299125978,
+    "rel_diff_median": 0.5239073675579364,
+    "rel_diff_max": 0.678333700874022
+   },
+   "febio": {
+    "ratio_febio_over_gpufe_median": 1.0000447903075929,
+    "ratio_min": 0.9999999419718504,
+    "rel_diff_median": 4.479030759285685e-05,
+    "rel_diff_max": 0.0017095255128225517
+   },
+   "febio_form_agrees": true,
+   "exact_form_differs": true
+  }
+ },
+ "no_data": false,
+ "PASS": true,
+ "control_exact_form_differs": true,
+ "wall_s": 8.336528301239014
+}
