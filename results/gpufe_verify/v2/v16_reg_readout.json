@@ -1,0 +1,138 @@
+{
+ "prov": {
+  "time": "2026-12-14 20:04:56",
+  "git": "d1e7684",
+  "dirty_gpufe": true,
+  "inputs": {},
+  "opts": {},
+  "gpu": "0"
+ },
+ "reports": {
+  "reg_a": {
+   "params": {
+    "mu": 0.2,
+    "press": 0.01,
+    "drag": 0.3
+   },
+   "verdict": {
+    "reset": "pass",
+    "reset2": "pass",
+    "rmap": "pass",
+    "shipped": "reported"
+   },
+   "febio_builds_differ": 0.0036675898682042574,
+   "diff": {
+    "reset": {
+     "against": "prod",
+     "diff": 0.003225633257261523,
+     "diff_prod": 0.003225633257261523,
+     "diff_stickmem": 0.006175943690607533
+    },
+    "reset2": {
+     "against": "prod",
+     "diff": 0.003225334518458106,
+     "diff_prod": 0.003225334518458106,
+     "diff_stickmem": 0.005071067034128768
+    },
+    "rmap": {
+     "against": "stickmem",
+     "diff": 0.003876352984829856,
+     "diff_prod": 0.0032334599527582275,
+     "diff_stickmem": 0.003876352984829856
+    },
+    "shipped": {
+     "against": null,
+     "diff": null,
+     "diff_prod": 0.0032256332573880886,
+     "diff_stickmem": 0.003928504549948336
+    }
+   }
+  },
+  "reg_b": {
+   "params": {
+    "mu": 0.3,
+    "press": 0.01,
+    "drag": 0.3
+   },
+   "verdict": {
+    "reset": "pass",
+    "reset2": "pass",
+    "rmap": "fail",
+    "shipped": "reported"
+   },
+   "febio_builds_differ": 0.189284606309006,
+   "diff": {
+    "reset": {
+     "against": "prod",
+     "diff": 0.0030717616173647766,
+     "diff_prod": 0.0030717616173647766,
+     "diff_stickmem": 0.19206883081440687
+    },
+    "reset2": {
+     "against": "prod",
+     "diff": 0.0030717876642425796,
+     "diff_prod": 0.0030717876642425796,
+     "diff_stickmem": 0.19206600877695168
+    },
+    "rmap": {
+     "against": "stickmem",
+     "diff": 0.19207709507147722,
+     "diff_prod": 0.00307509540752741,
+     "diff_stickmem": 0.19207709507147722
+    },
+    "shipped": {
+     "against": null,
+     "diff": null,
+     "diff_prod": 0.003071761628416677,
+     "diff_stickmem": 0.1920688308145845
+    }
+   }
+  },
+  "reg_f": {
+   "params": {
+    "mu": 0.3,
+    "press": 0.04,
+    "drag": 0.3
+   },
+   "verdict": {
+    "reset": "fail",
+    "reset2": "fail",
+    "rmap": "not computable",
+    "shipped": "reported"
+   },
+   "febio_builds_differ": null,
+   "diff": {
+    "reset": {
+     "against": "prod",
+     "diff": 0.10362000042962709,
+     "diff_prod": 0.10362000042962709,
+     "diff_stickmem": null
+    },
+    "reset2": {
+     "against": "prod",
+     "diff": 0.010540056869643249,
+     "diff_prod": 0.010540056869643249,
+     "diff_stickmem": null
+    },
+    "rmap": {
+     "against": "stickmem",
+     "diff": null,
+     "diff_prod": 0.07287854121260928,
+     "diff_stickmem": null
+    },
+    "shipped": {
+     "against": null,
+     "diff": null,
+     "diff_prod": 0.07351675822808842,
+     "diff_stickmem": null
+    }
+   }
+  }
+ },
+ "legs": {
+  "reset": "fail",
+  "reset2": "fail",
+  "rmap": "not computable",
+  "shipped": "reported"
+ }
+}

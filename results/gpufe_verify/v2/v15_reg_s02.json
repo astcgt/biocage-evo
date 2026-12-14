@@ -1,0 +1,96 @@
+{
+ "kind": "slide",
+ "params": {
+  "mu": 0.2,
+  "press": 0.01,
+  "drag": 0.3
+ },
+ "t_slide": 0.85,
+ "gpufe": {
+  "shipped": {
+   "converged": true,
+   "increments": 40,
+   "iterations": 81,
+   "controls": {
+    "C3_mu_5pct_high": 0.04648577080419192,
+    "C2_wrong_sign": -1.0553218065609706,
+    "B": 0.11836173487448096,
+    "ok": true
+   },
+   "B": {
+    "force_rel": 6.596605135637342e-14,
+    "control_not_turned_back": 0.11836173487448096,
+    "control_ok": true,
+    "flags_equal": true,
+    "gap_diff": 4.618701254788249e-16,
+    "in_contact": 16,
+    "sticking": 0,
+    "pass": true
+   },
+   "C2_lowest_over_D_end": -0.0024689197880053276,
+   "C2_pass": true,
+   "C3_window_dissipation": 0.12957863821271925,
+   "C3_reference": 0.12942463058295278,
+   "C3_err": 0.0011899406555984093,
+   "C3_pass": true,
+   "D_end": 0.4196219243138575,
+   "stick_max_sliding": 0.0,
+   "fade_max": 8.949933016921818e-10,
+   "pass": true
+  },
+  "rmap": {
+   "converged": true,
+   "increments": 40,
+   "iterations": 76,
+   "controls": {
+    "C3_mu_5pct_high": 0.04667305343719008,
+    "C2_wrong_sign": -1.0552592797539664,
+    "B": 0.11836200593566407,
+    "ok": true
+   },
+   "B": {
+    "force_rel": 8.273363601085895e-14,
+    "control_not_turned_back": 0.11836200593566407,
+    "control_ok": true,
+    "flags_equal": true,
+    "gap_diff": 3.929148673087468e-16,
+    "in_contact": 16,
+    "sticking": 0,
+    "pass": true
+   },
+   "C2_lowest_over_D_end": -0.0024663434686076325,
+   "C2_pass": true,
+   "C3_window_dissipation": 0.12971500643631417,
+   "C3_reference": 0.12958628916693374,
+   "C3_err": 0.0009932938909502642,
+   "C3_pass": true,
+   "D_end": 0.4200602574645594,
+   "stick_max_sliding": 0.0,
+   "fade_max": 8.945679752514479e-10,
+   "pass": true
+  }
+ },
+ "verdict": {
+  "shipped": "pass",
+  "rmap": "pass"
+ },
+ "prov": {
+  "time": "2026-12-14 20:03:14",
+  "git": "d1e7684",
+  "dirty_gpufe": true,
+  "inputs": {},
+  "opts": {},
+  "gpu": "0"
+ },
+ "legs": {
+  "shipped": {},
+  "rmap": {
+   "friction_anchor": "return_map"
+  }
+ },
+ "tol": {
+  "slip_mm": 0.001,
+  "energy": 0.01,
+  "objectivity": 1e-09
+ }
+}

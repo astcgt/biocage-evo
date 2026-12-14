@@ -61,10 +61,14 @@
    "status": "OPEN"
   },
   "V15": {
-   "status": "OPEN"
+   "status": "PASSED",
+   "audit": "results/gpufe_verify/v2/GPUFE_V15_CONCLUSION_AUDIT.md",
+   "note": "registered 2026-12-14 (shipped defaults; block decks 10 and 650 MPa at 0.5 and 0.9 of the friction limit, normal force 8 N, 160 increments; sliding decks mu 0.35 and 0.2): a deck turned by 10 degrees gives the turned answer within 7e-12 mm (threshold 0.001 mm); contact forces are objective to 3e-13; energy balance within 0.76 % (threshold 1 %); the dissipation books never fall below -0.44 % of the external work (allowance -1 %); sliding dissipation equals mu x normal force x travel within 0.19 %. Every read-out has a control that fired. The leg with friction_anchor=\"return_map\" passes too. Not tested: a rigid rotation of the pair during a run"
   },
   "V16": {
-   "status": "OPEN"
+   "status": "FAILED_PART",
+   "audit": "results/gpufe_verify/v2/GPUFE_V16_CONCLUSION_AUDIT.md",
+   "note": "registered 2026-12-14 (three sliding decks on which FEBio keeps the fixed increments): gpufe with FEBio's anchor rule (a new stick point for every node in every increment, and again after the first line search; put in by the test program) differs from FEBio 4 as shipped by 0.32 %, 0.31 % and 1.05 % of mu (threshold 1 %): the third deck is above the threshold, on the sliding plateau. Without the second reset the third deck differs by 10.4 %, with the shipped defaults by 7.4 %. Second pair (not in the plan, pending item 64): return_map against the stick-memory FEBio build 0.39 % on one deck, 19.2 % on the second (that FEBio run dips to 0.24), not computable on the third (that FEBio run does not finish)"
   },
   "V17": {
    "status": "NOT_GPUFE"
@@ -205,6 +209,18 @@
    "item": "V12",
    "verdict": "不通過",
    "audit": "results/gpufe_verify/v2/GPUFE_V12_CONCLUSION_AUDIT.md"
+  },
+  {
+   "name": "V15",
+   "item": "V15",
+   "verdict": "通過",
+   "audit": "results/gpufe_verify/v2/GPUFE_V15_CONCLUSION_AUDIT.md"
+  },
+  {
+   "name": "V16",
+   "item": "V16",
+   "verdict": "不通過",
+   "audit": "results/gpufe_verify/v2/GPUFE_V16_CONCLUSION_AUDIT.md"
   }
  ]
 }
