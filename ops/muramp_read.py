@@ -88,10 +88,10 @@ def read(wd):
     th3 = {t: c3[t][2][DOF[w['dof']]] for t in times}; th_start = min(c3, key=lambda a: abs(a - 3.5)); th0 = c3[th_start][2][DOF[w['dof']]] if abs(th_start - 3.5) < 0.03 else None
     log = open(os.path.join(wd, 'case.log'), errors='ignore').read()[-6000:] if os.path.exists(os.path.join(wd, 'case.log')) else ''
     ended = 'NORMAL' if 'N O R M A L' in log else ('ERROR' if 'E R R O R' in log else 'running or not started')
-    # 2026-12-13 06:2x, after the pre-registration commit and before any window ended: a window with the lane's end record and no end line in its log was
+    # 2026-12-13 06:11 (file time; committed only 2026-12-14 in 98b5c57), after the pre-registration commit and before any window ended (first end 07:19): a window with the lane's end record and no end line in its log was
     # stopped from outside (watchdog, time cap); a window without an end record is 'running' whatever its states show (before: 'not_computable_ramp').
     if ended == 'running or not started' and os.path.exists(os.path.join(os.path.dirname(wd), 'resources' + ('' if wn == 'extension' else '_' + wn) + '.json')): ended = 'STOPPED'
-    # 2026-12-14 19:4x, after the final read: the lane's 6-hour cap kills the launcher before it writes the end record, but leaves TIME_CAP_<window>;
+    # 2026-12-14 19:24-19:29, after the final read: the lane's 6-hour cap kills the launcher before it writes the end record, but leaves TIME_CAP_<window>;
     # such a window is stopped, not running (it moves between two unresolved states; no count of the rule changes).
     if ended == 'running or not started' and os.path.exists(os.path.join(os.path.dirname(wd), 'TIME_CAP_' + wn)): ended = 'STOPPED'
     out = dict(window_dir=os.path.relpath(wd, R), window=wn, ended=ended, watchdog='watchdog' in log, mu0=mu0, mu_tail=tail, hold=hold,
