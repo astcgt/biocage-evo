@@ -70,28 +70,38 @@ Verdict of the second registration (GPUFE_V20B): **not passed**. The first regis
   difference of 0.13 % of the normal force (0.28 N of 214 N on p121 extension) is 6 % of the read-out.
 
 Development after the read-out (no verdict; p121 is a development design from here on):
-- The gpufe number does not depend on its own numerics: window time step halved -6.07 %, residual floor ten times
-  lower -6.05 % (`v2/v19_gpufe_dev_v20c_p121_ext_dt2.json`, `v2/v19_gpufe_dev_v20c_p121_ext_r005.json`).
+- The failed number does not move with the window time step (halved: -6.07 %) or with the residual floor (ten times
+  lower: -6.05 %) of gpufe (`v2/v19_gpufe_dev_v20c_p121_ext_dt2.json`, `v2/v19_gpufe_dev_v20c_p121_ext_r005.json`). Other
+  numerical settings were not varied.
 - The difference in net push is there from the middle of the window on and grows smoothly with the load (0.19 N at
   t 3.75, 0.28 N at t 3.95; `v2/v20b_traj_p121_extension.json`). gpufe gives 0.5 to 1.9 % more drive moment at the same
   rotation in all five windows that do not reach the target.
-- The FEBio states that the verdict programs accept carry a force residual on the driven rigid body of 0.4 to 7.5 N
-  (gpufe 0.1 to 0.5 N; field `window_check.rb_fres_max` of `v2/v19_gpufe_v20b_*.json`). The window with the largest
-  FEBio residual (p121 extension, 7.5 N, two states dropped by the filter) has the largest difference, the window with the
-  smallest (p121 flexion, 0.4 N) the smallest but one; correlation with |difference| 0.54 over ten windows. This is a
-  candidate cause found after the read-out, not a proven one: the smooth growth with the load speaks for a systematic
-  difference of the two models as well (tie at slave nodes in gpufe, at facet integration points in FEBio).
-- A third registration needs new designs (the platform's tied coverage run has FEBio windows that gpufe has not seen),
-  a cause that is found on the development designs first, and a FEBio-only rule for the force residual of the reference.
+- Checked and not supported: a force residual of the FEBio reference as the cause. The FEBio states carry a force residual
+  on the driven rigid body of 0.4 to 7.5 N (largest value in the window; gpufe 0.1 to 0.5 N), but the difference in net
+  push in newtons does not follow it (correlation -0.12 over ten windows), and on p121 extension the difference is smooth
+  through the two states the verdict filter drops.
+- Cause on the gpufe side, measured on FEBio's own states (`v2/v20b_laws_on_febio_*.json`): the gpufe contact laws
+  ('febio' penalty form, tie formed as FEBio does) are evaluated on the displacement field of FEBio and compared with the
+  sliding contact force FEBio itself reports. Soft development design p012: 52 and 53 N against 56 and 54 N (3 to 6 %
+  low), cage out of balance by 2.5 N. Uniform stiff p131: 53 and 49 N against 20 and 19 N at t 3.5 (2.7 times), 120 and
+  98 N against 70 and 54 N at t 3.95. Mixed-face p121: 37 and 16 N against 6.3 and 5.9 N at t 3.5 (6 and 2.7 times),
+  82 and 28 N against 18.5 and 12.6 N at t 3.95, cage out of balance by 20 to 53 N. The per-facet penalties agree (to
+  2e-3), so the difference is where the gap is taken and summed: gpufe at the slave nodes with their tributary areas,
+  FEBio at the integration points of the slave facets. On soft faces the two agree; on stiff and mixed faces the node rule
+  gives 1.7 to 6 times the force on the same state. The development designs were soft-faced, which is why they agreed.
+- Next for V20: contact evaluated at the facet integration points as an option of gpufe (development), then a new
+  registration on designs gpufe has not seen (the platform's tied coverage run has such FEBio windows).
 
 Penalty form of the other items: every registered item except V20B ran with the default `auto_penalty_modulus='exact'`
-(V3, V4, V5b, V7, V19, V21A/C/D, V22). FEBio itself uses the lower form on tilted facets. On the friction development
-design p014 the 'febio' form brings the slip before the window from 22 % to 10 % below FEBio (0.0335 and 0.0385 against
-0.0430 mm) and makes the difference at the end of the window larger (0.0029 to 0.0077 mm; largest difference in the window
-0.0135 and 0.0126 mm): no clear gain (`v2/v20_window_dev_v21p_p014_ex.json`, `v2/v20_window_dev_v21p_p014_fb.json`;
-per-facet check `v2/v20_autopen_check_dev_p014.json`: 'febio' form median 3e-4, 'exact' form 15 to 28 % off). The default
-stays 'exact'; the 'febio' form is switched on for runs that are compared with FEBio on tied decks (self-authorised, same
-pattern as the option `deterministic`).
+(V3, V4, V5b, V7, V19, V21A/C/D, V22). FEBio itself uses the lower form on tilted facets. One friction development
+design (p014) was run with both forms from t 0: the slip before the window is 0.0335 mm ('exact') and 0.0385 mm ('febio')
+against FEBio 0.0430 mm (22 % and 10 % low); the difference at the end of the window is 0.0029 and 0.0077 mm; the largest
+difference in the window 0.0135 and 0.0126 mm (`v2/v20_window_dev_v21p_p014_ex.json`, `v2/v20_window_dev_v21p_p014_fb.json`).
+On this friction deck the per-facet check of the 'febio' form FAILED its criteria (median 3e-4, but single facets up to
+0.18 off, against 1.7e-3 on tied decks; the 'exact' form is 15 to 28 % off in the median; `v2/v20_autopen_check_dev_p014.json`),
+so the form is not yet shown to be FEBio's penalty on friction decks, and one design does not decide whether it matters
+for V21. The default stays 'exact'; the 'febio' form is switched on for runs that are compared with FEBio on tied decks
+(self-authorised, same pattern as the option `deterministic`).
 
 ## V21a: friction production decks against FEBio (registered, 2026-12-13)
 
