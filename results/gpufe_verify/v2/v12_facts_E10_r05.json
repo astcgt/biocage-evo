@@ -1,0 +1,111 @@
+{
+ "params": {
+  "E_up": 10.0,
+  "ratio": 0.5,
+  "Fn": 6.0,
+  "mu": 0.3
+ },
+ "tol": 0.01,
+ "febio_only": true,
+ "runs": [
+  {
+   "history": "hold",
+   "n": 10,
+   "febio": {
+    "normal_termination": true,
+    "complete": true,
+    "x_end": 2.21358847345,
+    "drift": 0.11410731132000018
+   },
+   "gpufe": {}
+  },
+  {
+   "history": "hold",
+   "n": 20,
+   "febio": {
+    "normal_termination": true,
+    "complete": true,
+    "x_end": 2.33846762409,
+    "drift": 0.22806097568000006
+   },
+   "gpufe": {}
+  },
+  {
+   "history": "hold",
+   "n": 40,
+   "febio": {
+    "normal_termination": true,
+    "complete": true,
+    "x_end": 2.58922448233,
+    "drift": 0.4562335646400002
+   },
+   "gpufe": {}
+  },
+  {
+   "history": "cycle",
+   "n": 10,
+   "febio": {
+    "normal_termination": true,
+    "complete": true,
+    "x_end": 2.16780608227,
+    "ratchet": 0.04553852651000012,
+    "hold": 0.02278639362999968
+   },
+   "gpufe": {}
+  },
+  {
+   "history": "cycle",
+   "n": 20,
+   "febio": {
+    "normal_termination": true,
+    "complete": true,
+    "x_end": 2.24727797634,
+    "ratchet": 0.0912859361199998,
+    "hold": 0.04558539180999999
+   },
+   "gpufe": {}
+  },
+  {
+   "history": "cycle",
+   "n": 40,
+   "febio": {
+    "normal_termination": true,
+    "complete": true,
+    "x_end": 2.40685739535,
+    "ratchet": 0.18264192014000002,
+    "hold": 0.09122455751999992
+   },
+   "gpufe": {}
+  }
+ ],
+ "summary": {
+  "febio": {
+   "verdict": "fail",
+   "worst": 0.4562335646400002,
+   "spread_over_n": 0.3756360088799999
+  }
+ },
+ "prov": {
+  "time": "2026-12-14 18:07:38",
+  "git": "db36ae1",
+  "dirty_gpufe": true,
+  "inputs": {},
+  "opts": {},
+  "gpu": ""
+ },
+ "legs": {
+  "shipped": {},
+  "narrow": {
+   "res_abs": "deck",
+   "contact_delta": 1e-05
+  },
+  "rmap": {
+   "friction_anchor": "return_map"
+  },
+  "rmap_narrow": {
+   "res_abs": "deck",
+   "contact_delta": 1e-05,
+   "friction_anchor": "return_map"
+  }
+ }
+}

@@ -121,6 +121,7 @@ class Pass:
         self.cand = None
         self.anchor_tri = torch.zeros(n, 3, dtype=torch.long, device=dev); self.anchor_L = torch.zeros(n, 3, dtype=DT, device=dev)
         self.anchor_ok = torch.zeros(n, dtype=torch.bool, device=dev)
+        self.rmap = False; self.psf_last = 1.0                        # anchor rule of a node that slipped (set_anchor); penalty scale of the last force call
         self.tie_off = None
         self.lam = torch.zeros(n, dtype=DT, device=dev)                # augmented Lagrangian multiplier per slave node (N)
         self.force_n = torch.zeros(n, dtype=DT, device=dev); self.force_t = torch.zeros(n, 3, dtype=DT, device=dev)
@@ -165,6 +166,20 @@ class Pass:
         physically correct rule is used; FEBio is therefore not the reference for sustained or cyclic friction."""
         tri, L, q, nrm, d = self.project(x)
         keep = self.stick & self.anchor_ok
+        if self.rmap and not self.pt:
+            # option friction_anchor='return_map' (plan item V12; return mapping, Wriggers 2006): a node that slipped keeps the
+            # elastic stretch of the friction limit. Its anchor is put at the point of its master triangle whose tangential
+            # offset from the node is ft / k (ft = tangential part of its converged force), so the stick trial of the next
+            # increment starts on the friction limit and not at zero. With the default rule (re-anchor at the projection) the
+            # node drops its tangential force at every increment start, the load moves to its neighbours and a block held
+            # near the limit creeps with the number of increments.
+            fs = self.force_t; fn = (fs * nrm).sum(-1, keepdim=True); ft = fs - fn * nrm; ps = self.pos(x)
+            slipped = self.anchor_ok & ~self.stick & (self.force_n > 0) & (d < self.R)
+            dq = q - ps; A = q - (dq - (dq * nrm).sum(-1, keepdim=True) * nrm) + ft / (self.k * self.psf_last).clamp_min(1e-300)[:, None]
+            a, b, c = x[tri[:, 0]], x[tri[:, 1]], x[tri[:, 2]]; v0, v1, v2 = b - a, c - a, A - a
+            d00, d01, d11, d20, d21 = (v0 * v0).sum(-1), (v0 * v1).sum(-1), (v1 * v1).sum(-1), (v2 * v0).sum(-1), (v2 * v1).sum(-1)
+            den = (d00 * d11 - d01 * d01).clamp_min(1e-300); v = (d11 * d20 - d01 * d21) / den; w = (d00 * d21 - d01 * d20) / den
+            L = torch.where(slipped[:, None], torch.stack([1 - v - w, v, w], 1), L)
         self.anchor_tri = torch.where(keep[:, None], self.anchor_tri, tri)
         self.anchor_L = torch.where(keep[:, None], self.anchor_L, L)
         self.anchor_ok = keep | (d < self.R)
@@ -196,7 +211,7 @@ class Pass:
         if self._fn is None:
             fn = tied_fn if self.kind == 'tied' else sliding_fn
             self._fn = torch.compile(fn, dynamic=False) if COMPILE else fn
-        k = self.k * psf
+        k = self.k * psf; self.psf_last = float(psf)
         if self.kind == 'tied':
             fa, fs = self._fn(x, self.s, self.anchor_tri, self.anchor_L, self.tie_off, self.anchor_ok, k, x.shape[0])
             self.force_t = fs

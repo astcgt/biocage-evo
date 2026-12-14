@@ -40,7 +40,7 @@ class Solver:
     def __init__(self, model, opts=None):
         o = dict(compile=True, coarse_every=200, clusters=(('C3', 'C3_'), ('C4', 'C4_'), ('cage', 'cage')), tol_r=1e-4, tol_dx=1e-6, max_iter=200000, min_iter=50, search_every=50, contact_penalty_mult=1.0,
                  friction_override=None, disable_contacts=(), log_every=0, increments_per_step=None, verbose=True,
-                 auto_penalty_modulus='exact', contact_points='nodes', contact_normal='master')
+                 auto_penalty_modulus='exact', contact_points='nodes', contact_normal='master', friction_anchor='projection')
         o.update(opts or {}); self.o = o
         self.m = model; self.dev = model['dev']; self.feb = model['feb']; N = model['N']
         self.X0 = model['X0']; self.x = self.X0.clone()
@@ -157,6 +157,8 @@ class Solver:
                                      slave_normal=self.o['contact_normal'] == 'slave')   # 'slave': FEBio's contact direction (normal of the slave facet at the point)
                 else: p = contact.Pass(slave, master, X, self._node_eps(slave, eps_f), self.dev, kind, mu=mu, search_radius=sr)
                 p.name = c['name']; p.plc = plc; p.init_time = init; p.tied_done = False
+                if self.o['friction_anchor'] not in ('projection', 'return_map'): raise ValueError('friction_anchor: %r' % (self.o['friction_anchor'],))
+                p.rmap = self.o['friction_anchor'] == 'return_map'   # anchor of a node that slipped: its projection (default) or the friction limit (contact.Pass.set_anchor)
                 p.mu0 = mu; p.mu_lc = c.get('fric_lc') if kind == 'sliding' else None      # friction coefficient = mu0 * load curve
                 p.laugon = kind == 'sliding' and bool(c.get('laugon', 0)); p.atol = c.get('tolerance', 0.1)   # FEBio augmented Lagrangian
                 p.minaug, p.maxaug = int(c.get('minaug', 0)), int(c.get('maxaug', 10))
