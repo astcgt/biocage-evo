@@ -45,7 +45,9 @@
    "status": "OPEN"
   },
   "V11": {
-   "status": "OPEN"
+   "status": "PASSED",
+   "audit": "results/gpufe_verify/v2/GPUFE_V11_CONCLUSION_AUDIT.md",
+   "note": "registered 2026-12-14: Newton solver, node rule, shipped defaults; two-block deck of gate 1c, static steps; mu 0.2, 0.3, 0.35, 0.5 at two loads (normal force about 7 N and 28 N): tangential / normal force within 1.27 % of mu (threshold 2 %); with rounding 1e-5 mm within 1.06 %. One deck family only; the error grows with the load (0.27 % at 7 N, 1.27 % at 28 N)"
   },
   "V12": {
    "status": "OPEN"
@@ -189,6 +191,12 @@
    "item": "V8, V9",
    "verdict": "不通過",
    "audit": "results/gpufe_verify/v2/GPUFE_V8V9_CONCLUSION_AUDIT.md"
+  },
+  {
+   "name": "V11",
+   "item": "V11",
+   "verdict": "通過",
+   "audit": "results/gpufe_verify/v2/GPUFE_V11_CONCLUSION_AUDIT.md"
   }
  ]
 }

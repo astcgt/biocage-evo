@@ -1,0 +1,59 @@
+{
+ "params": {
+  "mu": 0.35,
+  "press": 0.01,
+  "drag": 0.3
+ },
+ "tol": 0.02,
+ "t_slide": 0.85,
+ "febio": {
+  "normal_termination": true,
+  "t_end": 1.0,
+  "err": 0.1515471659731027,
+  "Fz_end": 6.9621746695010005,
+  "increments": 159
+ },
+ "gpufe": {
+  "shipped": {
+   "converged": true,
+   "t_end": 1.0,
+   "increments": 40,
+   "iterations": 81,
+   "err": 0.002496649162907959,
+   "Fz_end": 7.116698193079209,
+   "stick_max_sliding": 0.0,
+   "Fz_vs_febio": 0.02219472089017316
+  },
+  "narrow": {
+   "converged": true,
+   "t_end": 1.0,
+   "increments": 40,
+   "iterations": 160,
+   "err": 0.0025346365613846244,
+   "Fz_end": 7.105507870769232,
+   "stick_max_sliding": 0.0,
+   "Fz_vs_febio": 0.02058741816635634
+  }
+ },
+ "febio_only": false,
+ "verdict": {
+  "febio": "fail",
+  "shipped": "pass",
+  "narrow": "pass"
+ },
+ "prov": {
+  "time": "2026-12-14 17:57:38",
+  "git": "e046df9",
+  "dirty_gpufe": true,
+  "inputs": {},
+  "opts": {},
+  "gpu": "0"
+ },
+ "legs": {
+  "shipped": {},
+  "narrow": {
+   "res_abs": "deck",
+   "contact_delta": 1e-05
+  }
+ }
+}
