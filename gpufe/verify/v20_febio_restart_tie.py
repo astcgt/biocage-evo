@@ -13,11 +13,13 @@ between t 0.5 and t 1 and then held. Step 1 is t 0 - 1, step 2 (t 1 - 2) only ho
   continuous: both steps in one run.            restart: step 1 with a checkpoint (-dump=2), step 2 by 'febio4 -r'.
 Read at t 1 and t 2: the overlap of the two faces (mean uz of the lower face - mean uz of the upper face) and the sum of
 the reaction force on the top face. Nothing is loaded in step 2, so both must stay as they are at t 1.
+Second part: the continuous deck in gpufe, with the fixed penalty and with auto_penalty 1 (penalty 10, as the cage
+ties of the study): the overlap (the stretch of the tie) must equal FEBio's within 1e-3.
 Expected if the tie is formed again: the overlap about doubles and the force drops (linear estimate from the run itself:
 the blocks' stiffness k and the tie stretch g at t 1 give the new force f' = (d - g) / (1 / k + g / f)); the report gives
 the measured and the estimated ratios. 'tie_formed_again_at_restart' = the measured overlap ratio is within 0.01 of the
 estimate while the continuous run keeps the overlap.
-usage: python v20_febio_restart_tie.py
+usage: CUDA_VISIBLE_DEVICES=n python v20_febio_restart_tie.py
 """
 import os, sys, json, shutil, subprocess, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -42,9 +44,9 @@ bottom = np.where(X[:18, 2] < 1e-9)[0]; top = 18 + np.where(X[18:, 2] > 2 - 1e-9
 f_low = np.unique(np.array(low_top)); f_up = np.unique(np.array(up_bot))
 
 
-def deck(path, steps):
+def deck(path, steps, penalty=EPS, auto=0, nu=0.3):
     L = ['<?xml version="1.0" encoding="ISO-8859-1"?>', '<febio_spec version="2.5">', '<Module type="solid"/>',
-         '<Material>' + ''.join(f'<material id="{i}" name="m{i}" type="neo-Hookean"><density>1</density><E>100</E><v>0.3</v></material>' for i in (1, 2)) + '</Material>',
+         '<Material>' + ''.join(f'<material id="{i}" name="m{i}" type="neo-Hookean"><density>1</density><E>100</E><v>{nu}</v></material>' for i in (1, 2)) + '</Material>',
          '<Geometry><Nodes>'] + [f'<node id="{i + 1}">{x[0]:.12g},{x[1]:.12g},{x[2]:.12g}</node>' for i, x in enumerate(X)] + ['</Nodes>']
     for nm, mat, H, o in (('low', 1, H1, 0), ('up', 2, H2, 4)):
         L += [f'<Elements type="hex8" mat="{mat}" name="{nm}">'] + [f'<elem id="{o + i + 1}">' + ','.join(str(v + 1) for v in e) + '</elem>' for i, e in enumerate(H)] + ['</Elements>']
@@ -53,7 +55,7 @@ def deck(path, steps):
         L.append(f'<Surface name="{nm}">' + ''.join(f'<quad4 id="{i + 1}">' + ','.join(str(v + 1) for v in q) + '</quad4>' for i, q in enumerate(F)) + '</Surface>')
     L += ['<SurfacePair name="tie"><master surface="s_low"/><slave surface="s_up"/></SurfacePair>', '</Geometry>',
           '<Boundary><fix bc="x,y,z" node_set="bottom"/><fix bc="x,y" node_set="top"/><prescribe bc="z" node_set="top"><scale lc="1">-0.1</scale><relative>0</relative></prescribe></Boundary>',
-          f'<Contact><contact type="tied-elastic" name="tie" surface_pair="tie"><laugon>0</laugon><penalty>{EPS}</penalty><auto_penalty>0</auto_penalty><two_pass>0</two_pass>'
+          f'<Contact><contact type="tied-elastic" name="tie" surface_pair="tie"><laugon>0</laugon><penalty>{penalty}</penalty><auto_penalty>{auto}</auto_penalty><two_pass>0</two_pass>'
           '<search_tol>0.01</search_tol><search_radius>1.0</search_radius><symmetric_stiffness>0</symmetric_stiffness><knmult>1</knmult><init_time>0.5</init_time></contact></Contact>',
           '<LoadData><loadcurve id="1" type="linear"><point>0,0</point><point>0.5,0</point><point>1,1</point><point>2,1</point></loadcurve></LoadData>',
           '<Output><logfile><node_data data="ux;uy;uz" file="u.txt" delim=",">' + ','.join(str(i + 1) for i in range(len(X))) + '</node_data>'
@@ -89,5 +91,17 @@ k = abs(a['top_force_N']) / (0.1 - a['overlap_mm'])                     # stiffn
 f2 = (0.1 - a['overlap_mm']) / (1 / k + a['overlap_mm'] / abs(a['top_force_N'])); rep['expected_if_tie_formed_again'] = dict(force_ratio=f2 / abs(a['top_force_N']), overlap_ratio=1 + f2 / abs(a['top_force_N']))
 rep['tie_kept_in_continuous_run'] = bool(abs(rep['continuous_hold_changes']['overlap_ratio'] - 1) < 1e-6)
 rep['tie_formed_again_at_restart'] = bool(abs(rep['restart_hold_changes']['overlap_ratio'] - rep['expected_if_tie_formed_again']['overlap_ratio']) < 0.01 and rep['tie_kept_in_continuous_run'])
+# second part: the same continuous deck in gpufe, with the fixed penalty and with auto_penalty 1 (penalty 10, as the cage ties of the study)
+import torch, feb, model as mdl, newton
+rep['gpufe_vs_febio_continuous'] = {}
+for name, pen, auto, nu in (('fixed_penalty', EPS, 0, 0.3), ('auto_penalty', 10.0, 1, 0.3), ('fixed_penalty_uniform_stress', EPS, 0, 0.0), ('auto_penalty_uniform_stress', 10.0, 1, 0.0)):
+    d = os.path.join(RUNS, 'gp_' + name); os.makedirs(d); deck(os.path.join(d, 'case.feb'), ('load', 'hold'), pen, auto, nu); okf = febio(d, ['-i', 'case.feb']); Ff = read(d)
+    sv = newton.NewtonSolver(mdl.build(feb.read(os.path.join(d, 'case.feb'))), dict(verbose=False, dtol=1e-7, etol=1e-9, res_abs=1e-10, quasi=False)); G = {}
+    def cb(sol, row):
+        u = (sol.x - sol.X0).cpu().numpy(); G[round(sol.t, 6)] = float(u[f_low, 2].mean() - u[f_up, 2].mean()); G['f'] = float(sum(p.force_t[:, 2].sum() for p in sol.passes if p.kind == 'tied'))
+    sv.run(on_increment=cb)
+    rep['gpufe_vs_febio_continuous'][name] = dict(febio_normal=okf, overlap_febio_t2=Ff[2.0]['overlap_mm'], overlap_gpufe_t2=G[2.0], top_force_febio_t2=Ff[2.0]['top_force_N'], tie_force_gpufe_t2=G['f'],
+                                                  overlap_rel_diff_max=max(abs(G[t] - Ff[t]['overlap_mm']) for t in Ff if 0.6 <= t) / abs(Ff[2.0]['overlap_mm']))
+rep['gpufe_tie_stretch_equals_febio'] = {k_: bool(v['overlap_rel_diff_max'] < 1e-3) for k_, v in rep['gpufe_vs_febio_continuous'].items()}
 json.dump(rep, open(os.path.join(OUT, 'v20_febio_restart_tie.json'), 'w'), indent=1)
 print(json.dumps({k_: v for k_, v in rep.items() if k_ != 'febio'}, indent=1))

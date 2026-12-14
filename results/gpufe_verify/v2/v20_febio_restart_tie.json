@@ -45,5 +45,45 @@
   "overlap_ratio": 1.9527653903132225
  },
  "tie_kept_in_continuous_run": true,
- "tie_formed_again_at_restart": true
+ "tie_formed_again_at_restart": true,
+ "gpufe_vs_febio_continuous": {
+  "fixed_penalty": {
+   "febio_normal": true,
+   "overlap_febio_t2": 0.0047234609686777895,
+   "overlap_gpufe_t2": 0.005317134277867196,
+   "top_force_febio_t2": 22.25102370536,
+   "tie_force_gpufe_t2": 22.224921230201783,
+   "overlap_rel_diff_max": 0.12568608339040585
+  },
+  "auto_penalty": {
+   "febio_normal": true,
+   "overlap_febio_t2": 0.004723460968666673,
+   "overlap_gpufe_t2": 0.005317134277867223,
+   "top_force_febio_t2": 22.25102370536,
+   "tie_force_gpufe_t2": 22.224921230201844,
+   "overlap_rel_diff_max": 0.1256860833906987
+  },
+  "fixed_penalty_uniform_stress": {
+   "febio_normal": true,
+   "overlap_febio_t2": 0.004875007598199997,
+   "overlap_gpufe_t2": 0.0048750075982157,
+   "top_force_febio_t2": 19.500030392859998,
+   "tie_force_gpufe_t2": 19.500030392862577,
+   "overlap_rel_diff_max": 3.340997480885791e-10
+  },
+  "auto_penalty_uniform_stress": {
+   "febio_normal": true,
+   "overlap_febio_t2": 0.004875007598199997,
+   "overlap_gpufe_t2": 0.0048750075982157345,
+   "top_force_febio_t2": 19.500030392859998,
+   "tie_force_gpufe_t2": 19.500030392862747,
+   "overlap_rel_diff_max": 3.3409832472794546e-10
+  }
+ },
+ "gpufe_tie_stretch_equals_febio": {
+  "fixed_penalty": false,
+  "auto_penalty": false,
+  "fixed_penalty_uniform_stress": true,
+  "auto_penalty_uniform_stress": true
+ }
 }
