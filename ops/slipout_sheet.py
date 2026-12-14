@@ -62,8 +62,8 @@ def tags(row):
     if s.get('governing_motion'):
         mname = 'lateral bending' if s['governing_motion'].startswith('LB') else ('axial rotation' if s['governing_motion'].startswith('AR') else s['governing_motion'])
         # 2026-12-15 (QA D-20261214-45): where the friction ramp test measured an onset above the tied value, the tied ranking names no governing motion
-        if (row.get('min_friction_coefficient') or {}).get('below_direct_lower_bound'): t.append('screening ranks ' + mname + ' highest (ranking only: the friction ramp test measured onset above the tied value; no governing motion stated)')
-        else: t.append('screening: ' + mname + ' needs the most friction')
+        # pending item 64 甲' (2026-12-15): the tied value ranks designs and motions; it is not the minimum friction coefficient and names no governing motion
+        t.append('screening ranks ' + mname + ' highest (ranking only' + ('; the friction ramp test measured onset above the tied value' if (row.get('screening_rank') or {}).get('below_direct_lower_bound') else '') + ')')
     f = row['friction_mu03']
     sens = [w for w, x in (f.get('windows') or {}).items() if x.get('change_vs_mu035_mm') is not None and abs(x['change_vs_mu035_mm']) > U_READ]
     ins = [w for w, x in (f.get('windows') or {}).items() if x.get('change_vs_mu035_mm') is not None and abs(x['change_vs_mu035_mm']) <= U_READ]
@@ -84,7 +84,9 @@ def hypotheses(row):
     and the correlations of docs/DESIGN_PRINCIPLES.md (same distraction height; correlations, not causes). Nothing here was verified by simulating a redesign."""
     mech, red = [], []
     s, f, c = row['screening'], row['friction_mu03'], row['repeated_motion']
-    g = (row['min_friction_coefficient'] or {}).get('governing_motion') or ''
+    g = (row['min_friction_coefficient'] or {}).get('governing_motion') or ''      # pending item 64 甲': only the friction ramp test (six motions) names it
+    if not g and s.get('available'):
+        red.append('raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)')
     if (row.get('direct_test') or {}).get('available') and not (row.get('direct_test') or {}).get('all_six_resolved'):
         # audit 2026-12-14d D-20261214-45: the friction ramp test (MURAMP) retracted the tied value as the onset coefficient and could not decide the
         # governing motion (H2 無法判定) -> no governing-motion hypothesis for these designs
@@ -146,15 +148,21 @@ def build():
         src, c = (('CYC8DT (window step 0.005)', CDT[p]) if p in CDT and CDT[p].get('complete') else (('CYC8M03', C8[p]) if p in C8 else (None, None)))
         cyc = cycle_block(c.get('peak_posterior_mm') or [], c.get('complete'), c.get('state'), src) if c else dict(source=None, complete=False, reason='no repeated-motion run (only designs that passed the single motion were run)')
         if c and c.get('complete') and len(c.get('peak_posterior_mm') or []) == 8: ho[p] = dict(source=src, state=c.get('state'), **holdout(c['peak_posterior_mm']))
-        best = (dict(value=direct['mu_onset_max'], basis='direct (friction ramp test, six motions resolved)', governing_motion=direct['governing_motion']) if direct.get('all_six_resolved')
+        rank = (None if direct.get('all_six_resolved')
                 else (dict(value=scr['mu_req_max'], basis='screening (tied estimate' + (', lower bound' if scr['lower_bound'] else '') + ')', governing_motion=scr['governing_motion'],
                            direct_lower_bound=direct.get('mu_onset_lower_bound'), below_direct_lower_bound=(None if direct.get('mu_onset_lower_bound') is None else bool(scr['mu_req_max'] < direct['mu_onset_lower_bound']))) if scr['available']
                       else (dict(value=scr['coverage_run']['mu_req_max'], basis='screening (coverage run, one amplitude pass' + (', lower bound' if scr['coverage_run']['lower_bound'] or not scr['coverage_run']['six_windows'] else '') + ('' if scr['coverage_run']['six_windows'] else ', from %d of 6 windows' % sum(v is not None for v in scr['coverage_run']['mu_req_per_motion'].values()))
                                  + '; verdict class ' + str(scr['reason_none']) + ')', governing_motion=scr['coverage_run']['governing_motion']) if scr.get('coverage_run')
                             else dict(value=None, basis='none: ' + (scr['reason_none'] or 'no read-out'), governing_motion=None))))
-        if best.get('below_direct_lower_bound'): best['screening_top_motion'], best['governing_motion'] = best['governing_motion'], None   # QA D-20261214-45: ranking only, no governing motion
+        # pending item 64 甲' (2026-12-15, PI: the tied value only ranks; 「不再寫成最少需要的摩擦係數」): the minimum friction coefficient comes only from the
+        # friction ramp test (six motions resolved); otherwise it is not measured (a lower bound when some motions resolved). The tied value moves to screening_rank.
+        if rank is not None:
+            rank['top_motion'] = rank.pop('governing_motion'); rank['status'] = "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
+        best = (dict(value=direct['mu_onset_max'], basis='direct (friction ramp test, six motions resolved)', governing_motion=direct['governing_motion']) if direct.get('all_six_resolved')
+                else dict(value=None, basis=('not measured: friction ramp test with %d of 6 motions resolved' % direct.get('motions_resolved', 0)) if direct.get('available') else 'not measured: no friction ramp test',
+                          lower_bound=direct.get('mu_onset_lower_bound'), lower_bound_motion=direct.get('lower_bound_motion'), governing_motion=None))
         row = dict(design=p, family=r.get('family'), d_mm=fnum(r.get('d_mm')), E_soft=fnum(r.get('hp_E_soft')), E_hard=fnum(r.get('hp_E_hard')), theta=fnum(r.get('hp_theta')),
-                   min_friction_coefficient=best, screening=scr, friction_mu03=fr, direct_test=direct, repeated_motion=cyc,
+                   min_friction_coefficient=best, screening_rank=rank, screening=scr, friction_mu03=fr, direct_test=direct, repeated_motion=cyc,
                    computability=dict(screening=scr['available'], screening_coverage_run=bool(scr.get('coverage_run')), friction_single_motion=bool(fv and fv.get('verdict') != 'open'), direct_test=bool(direct.get('all_six_resolved')), repeated_motion=bool(cyc.get('complete'))))
         prof = {}   # slip profile (PI 2026-12-14: a vector of slip aspects; no single score, no probability wording)
         for w in ('flexion', 'extension'):
@@ -184,7 +192,7 @@ if __name__ == '__main__':
     if '--test' in sys.argv: sys.exit(0 if selftest() else 1)
     os.makedirs(OUT, exist_ok=True); rows, ho = build()
     meta = dict(generated=time.strftime('%Y-%m-%d %H:%M'), n=len(rows), limits=dict(posterior_mm=POST_LIM, any_direction_mm=ANY_LIM, read_out_uncertainty_mm=U_READ),
-                note='Compiled from existing read-outs; verdict files are not changed. mu 0.3 is the adopted coefficient (no bench value for PLCL on bone). observation_tags describe the numbers; they are not verified mechanisms. MURAMP (6 designs, audit results/method/fric/MURAMP_CONCLUSION_AUDIT.md): H1 撤回 - the tied required coefficient matched the measured onset coefficient in 3 of 20 resolved windows and was lower in the other 17, so a screening value is a ranking value, not the minimum friction (read at a different posture). MUROOT: flexion/extension onset is one-face slip (top face in flexion, bottom face in extension), lateral bending both faces; the tied value describes only the both-face (expulsion) mode. slip_profile: contact utilisation at mu 0.3 per face (1 = the face resultant at the friction limit); SLIPVEC2: no utilisation predicted the measured onset (rules 1-3 not passed), so these columns are descriptive and not validated.',
+                note='Compiled from existing read-outs; verdict files are not changed. mu 0.3 is the adopted coefficient (no bench value for PLCL on bone). observation_tags describe the numbers; they are not verified mechanisms. MURAMP (6 designs, audit results/method/fric/MURAMP_CONCLUSION_AUDIT.md): H1 撤回 - the tied required coefficient matched the measured onset coefficient in 3 of 20 resolved windows and was lower in the other 17, so a screening value is a ranking value, not the minimum friction. Pending item 64 甲′ (2026-12-15): min_friction_coefficient comes only from the friction ramp test; the tied value is in screening_rank (ranking only). MUROOT: flexion/extension onset is one-face slip (top face in flexion, bottom face in extension), lateral bending both faces; the tied value describes only the both-face (expulsion) mode. slip_profile: contact utilisation at mu 0.3 per face (1 = the face resultant at the friction limit); SLIPVEC2: no utilisation predicted the measured onset (rules 1-3 not passed), so these columns are descriptive and not validated.',
                 counts=dict(screening=sum(r['computability']['screening'] for r in rows), screening_coverage_run=sum(r['computability']['screening_coverage_run'] for r in rows), friction_single_motion=sum(r['computability']['friction_single_motion'] for r in rows),
                             direct_test=sum(r['computability']['direct_test'] for r in rows), repeated_motion=sum(r['computability']['repeated_motion'] for r in rows)))
     json.dump(dict(_meta=meta, rows=rows), open(os.path.join(OUT, 'slipout_sheet.json'), 'w'), indent=1, ensure_ascii=False)
@@ -192,13 +200,13 @@ if __name__ == '__main__':
     json.dump(dict(rule='rate = mean of the changes between cycles 2-5; predicted cycle 8 = cycle 5 + 3 x rate', designs=ho, n=len(ho), n_within_0p06=sum(e <= 0.06 for e in err),
                    max_abs_error_mm=max(err, default=None)), open(os.path.join(OUT, 'forecast_holdout.json'), 'w'), indent=1)
     with open(os.path.join(OUT, 'slipout_sheet.csv'), 'w', newline='') as f:
-        w = csv.writer(f); w.writerow(['design', 'family', 'd_mm', 'min_mu', 'min_mu_basis', 'governing_motion', 'fric03_verdict', 'ext_posterior_mm', 'flex_posterior_mm', 'ext_change_vs_035_mm',
-                                       'cyc_source', 'cyc_complete', 'cyc_state', 'cyc1_mm', 'cyc_last_mm', 'cyc_rate_mm_per_cycle', 'cyc_direction', 'first_cycle_over_1mm', 'forecast_cycles_to_1mm', 'tags', 'mechanism_hypotheses', 'redesign_hypotheses', 'direct_lower_bound_mu', 'min_mu_below_direct_lower_bound', 'ext_U_top', 'ext_U_bot', 'ext_U_both', 'flex_U_top', 'flex_U_bot', 'flex_U_both', 'ext_onset_mode', 'flex_onset_mode'])
+        w = csv.writer(f); w.writerow(['design', 'family', 'd_mm', 'min_mu_direct', 'min_mu_basis', 'governing_motion_direct', 'screening_rank_value', 'screening_top_motion', 'fric03_verdict', 'ext_posterior_mm', 'flex_posterior_mm', 'ext_change_vs_035_mm',
+                                       'cyc_source', 'cyc_complete', 'cyc_state', 'cyc1_mm', 'cyc_last_mm', 'cyc_rate_mm_per_cycle', 'cyc_direction', 'first_cycle_over_1mm', 'forecast_cycles_to_1mm', 'tags', 'mechanism_hypotheses', 'redesign_hypotheses', 'direct_lower_bound_mu', 'screening_below_direct_lower_bound', 'ext_U_top', 'ext_U_bot', 'ext_U_both', 'flex_U_top', 'flex_U_bot', 'flex_U_both', 'ext_onset_mode', 'flex_onset_mode'])
         for r in rows:
             fw = r['friction_mu03']['windows']; c = r['repeated_motion']; v = c.get('peak_posterior_mm') or []
-            w.writerow([r['design'], r['family'], r['d_mm'], r['min_friction_coefficient']['value'], r['min_friction_coefficient']['basis'], r['min_friction_coefficient']['governing_motion'], r['friction_mu03']['verdict'],
+            w.writerow([r['design'], r['family'], r['d_mm'], r['min_friction_coefficient']['value'], r['min_friction_coefficient']['basis'], r['min_friction_coefficient']['governing_motion'], (r['screening_rank'] or {}).get('value'), (r['screening_rank'] or {}).get('top_motion'), r['friction_mu03']['verdict'],
                         (fw.get('extension') or {}).get('posterior_mm'), (fw.get('flexion') or {}).get('posterior_mm'), (fw.get('extension') or {}).get('change_vs_mu035_mm'),
                         c.get('source'), c.get('complete'), c.get('state'), v[0] if v else None, v[-1] if v else None, c.get('rate_last3_mm_per_cycle'), c.get('direction'), c.get('first_cycle_over_1p0'),
-                        (c.get('forecast') or {}).get('cycles_to_1p0'), ' | '.join(r['observation_tags']), ' | '.join(r['hypotheses']['mechanism']), ' | '.join(r['hypotheses']['redesign']), (r['direct_test'] or {}).get('mu_onset_lower_bound'), r['min_friction_coefficient'].get('below_direct_lower_bound')]
+                        (c.get('forecast') or {}).get('cycles_to_1p0'), ' | '.join(r['observation_tags']), ' | '.join(r['hypotheses']['mechanism']), ' | '.join(r['hypotheses']['redesign']), (r['direct_test'] or {}).get('mu_onset_lower_bound'), (r['screening_rank'] or {}).get('below_direct_lower_bound')]
                        + [r['slip_profile'][w][q]['value'] for w in ('extension', 'flexion') for q in ('utilisation_top', 'utilisation_bottom', 'utilisation_both')] + [r['slip_profile'][w]['onset_mode']['value'] for w in ('extension', 'flexion')])
     print(json.dumps(meta['counts']), 'hold-out n', len(ho))
