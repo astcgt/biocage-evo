@@ -592,3 +592,9 @@ grep -q "NUMSTAB LANE DONE gpu 2" $OLD/human_study/al_v2/gap_1208/lane_numstab_2
 grep -q "NUMSTAB LANE DONE gpu 3" $OLD/human_study/al_v2/gap_1208/lane_numstab_3.log 2>/dev/null || tmux has-session -t =biocage_numstab_c1 2>/dev/null || tmux new-session -d -s biocage_numstab_c1 "cd '$EVO' && bash ops/numstab_lane.sh run 3 4 48 pilot_numstab_c/p036:flexion"
 grep -q "NUMSTAB LANE DONE gpu 6" $OLD/human_study/al_v2/gap_1208/lane_numstab_6.log 2>/dev/null || tmux has-session -t =biocage_numstab_c2 2>/dev/null || tmux new-session -d -s biocage_numstab_c2 "cd '$EVO' && bash ops/numstab_lane.sh run 6 4 48 pilot_numstab_c/p110:flexion"
 grep -q "CYC8DTR LANE DONE" $OLD/human_study/al_v2/gap_1208/lane_cyc8dtr.log 2>/dev/null || tmux has-session -t =biocage_cyc8dtr 2>/dev/null || tmux new-session -d -s biocage_cyc8dtr "cd '$EVO' && bash ops/cyc8dtr_lane.sh 2 4"
+# 2026-12-15 00:2x G56 stage 1 (pre-registration results/method/fric/G56_PREREGISTRATION.md, commit 51af317; PI pending item 56, rule triggered by REL56).
+# ops/g56_lane.sh is restart-safe (one run per step). Stage 2 lanes are added here when the stage-1 gate has passed.
+g56() { s=$1; g=$2; shift 2; [ -f $OLD/human_study/al_v2/pilot_g56_lane_gpu${g}_$(echo "$*" | tr ' :' '_-' | cut -c1-120).done ] && return
+        tmux has-session -t =$s 2>/dev/null || tmux new-session -d -s $s "cd '$EVO' && bash ops/g56_lane.sh $g $*"; }
+g56 biocage_g56_A 6 p077:G p105:G p062:G
+g56 biocage_g56_B 6 p077:Gd p105:Gd p062:Gd

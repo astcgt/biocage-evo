@@ -14,7 +14,8 @@ GKEYS = {'all_dynamic': True, 'follower_in_release': [2.0, 2.5], 'insertion_proc
 ARM = {'G': {}, 'Gd': {'release_dtmax': 0.025, 'physio_dt': 0.0125}}
 arm, ids = sys.argv[1], sys.argv[2:]
 cls = json.load(open('human_study/current_settings.json'))['classes']['human_study/al_v2/pilot_mu03G/']
-assert all(cls[k] == v for k, v in GKEYS.items()), 'G keys differ from the pilot_mu03G class'
+ref = json.load(open(A + 'pilot_mu03G/p039_params.json'))   # insertion_process is a params label, not a settings-class key: checked against a stored G deck
+assert all(cls.get(k, ref[k]) == v and ref[k] == v for k, v in GKEYS.items()), 'G keys differ from the pilot_mu03G class / stored G params'
 bad = 0
 for p in ids:
     out = A + f'pilot_g56{arm}/{p}'
