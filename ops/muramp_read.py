@@ -91,6 +91,9 @@ def read(wd):
     # 2026-12-13 06:2x, after the pre-registration commit and before any window ended: a window with the lane's end record and no end line in its log was
     # stopped from outside (watchdog, time cap); a window without an end record is 'running' whatever its states show (before: 'not_computable_ramp').
     if ended == 'running or not started' and os.path.exists(os.path.join(os.path.dirname(wd), 'resources' + ('' if wn == 'extension' else '_' + wn) + '.json')): ended = 'STOPPED'
+    # 2026-12-14 19:4x, after the final read: the lane's 6-hour cap kills the launcher before it writes the end record, but leaves TIME_CAP_<window>;
+    # such a window is stopped, not running (it moves between two unresolved states; no count of the rule changes).
+    if ended == 'running or not started' and os.path.exists(os.path.join(os.path.dirname(wd), 'TIME_CAP_' + wn)): ended = 'STOPPED'
     out = dict(window_dir=os.path.relpath(wd, R), window=wn, ended=ended, watchdog='watchdog' in log, mu0=mu0, mu_tail=tail, hold=hold,
                theta_target_rad=float(hold['frac']) * float(sch['rot_rad'][wn]) * w['sign'], onset_mm=ONSET_MM)
     if not times: out.update(hold_reached=False, n_states=0, status='running' if ended == 'running or not started' else 'not_computable_ramp'); return out
