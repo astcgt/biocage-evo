@@ -1,0 +1,103 @@
+{
+ "case": "hertz",
+ "params": {
+  "R": 30.0,
+  "d": 0.012,
+  "h": 0.05,
+  "E": 400.0,
+  "v": 0.3,
+  "pen": 10.0,
+  "b": 10.0
+ },
+ "tol": {
+  "peak": 0.05,
+  "width_in_h": 1.0,
+  "p_min": 0.02
+ },
+ "mesh": {
+  "nodes": 7574,
+  "block_elements": 3456,
+  "cylinder_elements": 94,
+  "h_cylinder": 0.064
+ },
+ "runs": {
+  "test": {
+   "febio": {
+    "normal_termination": true,
+    "t_end": 1.0,
+    "Rz": 21.553454624943342,
+    "P_per_length": 2.155345462494334,
+    "a_hertz": 0.4327776575759852,
+    "p0_hertz": 3.170532289933957,
+    "a_over_h": 8.655553151519703,
+    "p_max": 3.2520458698272705,
+    "peak": 0.025709746010822432,
+    "a_num": 0.4500000000000003,
+    "width_in_h": 0.34444684848030205,
+    "profile_rms": 0.05862717718856298,
+    "load_from_pressure": 0.0032069928880131826,
+    "strain_scale": 0.014425921919199506
+   },
+   "gpufe": {
+    "shipped": {
+     "converged": false,
+     "skipped": true
+    },
+    "nodes_wide": {
+     "converged": false,
+     "skipped": true
+    },
+    "nodes": {
+     "converged": false,
+     "skipped": true
+    },
+    "gauss_master": {
+     "converged": false,
+     "skipped": true
+    },
+    "gauss_slave": {
+     "converged": false,
+     "skipped": true
+    }
+   }
+  }
+ },
+ "prov": {
+  "time": "2026-12-14 17:27:53",
+  "git": "d547095",
+  "dirty_gpufe": true,
+  "inputs": {},
+  "opts": {},
+  "gpu": null
+ },
+ "legs": {
+  "shipped": {},
+  "nodes_wide": {
+   "res_abs": "deck"
+  },
+  "nodes": {
+   "res_abs": "deck",
+   "contact_delta": 1e-05
+  },
+  "gauss_master": {
+   "res_abs": "deck",
+   "contact_delta": 1e-05,
+   "contact_points": "gauss"
+  },
+  "gauss_slave": {
+   "res_abs": "deck",
+   "contact_delta": 1e-05,
+   "contact_points": "gauss",
+   "contact_normal": "slave"
+  }
+ },
+ "febio_only": true,
+ "verdict": {
+  "febio": "pass",
+  "shipped": "not run",
+  "nodes_wide": "not run",
+  "nodes": "not run",
+  "gauss_master": "not run",
+  "gauss_slave": "not run"
+ }
+}

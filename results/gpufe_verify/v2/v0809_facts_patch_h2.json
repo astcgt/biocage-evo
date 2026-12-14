@@ -1,0 +1,130 @@
+{
+ "case": "patch",
+ "params": {
+  "nl": 5,
+  "nu": 8,
+  "d": 0.015,
+  "E": 400.0,
+  "v": 0.2,
+  "pen": 10.0,
+  "master": "hex"
+ },
+ "tol": {
+  "dev": 0.01,
+  "control": 0.001
+ },
+ "runs": {
+  "test": {
+   "febio": {
+    "normal_termination": true,
+    "t_end": 1.0,
+    "Rz": 26.013688509734003,
+    "mean_szz": -1.6258555318583752,
+    "szz_min": -1.64594007775,
+    "szz_max": -1.6100363952,
+    "dev": 0.012353216812977186,
+    "dev_lower": 0.012353216812977186,
+    "dev_upper": 0.009729730808427761,
+    "dev_lower_top": 0.012353216812977186,
+    "dev_upper_bottom": 0.009729730808427761
+   },
+   "gpufe": {
+    "shipped": {
+     "converged": false,
+     "skipped": true
+    },
+    "nodes_wide": {
+     "converged": false,
+     "skipped": true
+    },
+    "nodes": {
+     "converged": false,
+     "skipped": true
+    },
+    "gauss_master": {
+     "converged": false,
+     "skipped": true
+    },
+    "gauss_slave": {
+     "converged": false,
+     "skipped": true
+    }
+   }
+  },
+  "control": {
+   "febio": {
+    "normal_termination": true,
+    "t_end": 1.0,
+    "Rz": 26.015298580982996,
+    "mean_szz": -1.6259561613114373,
+    "szz_min": -1.62595616131,
+    "szz_max": -1.62595616131,
+    "dev": 8.839595722065496e-13,
+    "dev_lower": 8.839595722065496e-13,
+    "dev_upper": 8.839595722065496e-13,
+    "dev_lower_top": 8.839595722065496e-13,
+    "dev_upper_bottom": 8.839595722065496e-13
+   },
+   "gpufe": {
+    "shipped": {
+     "converged": false,
+     "skipped": true
+    },
+    "nodes_wide": {
+     "converged": false,
+     "skipped": true
+    },
+    "nodes": {
+     "converged": false,
+     "skipped": true
+    },
+    "gauss_master": {
+     "converged": false,
+     "skipped": true
+    },
+    "gauss_slave": {
+     "converged": false,
+     "skipped": true
+    }
+   }
+  }
+ },
+ "prov": {
+  "time": "2026-12-14 17:27:41",
+  "git": "d547095",
+  "dirty_gpufe": true,
+  "inputs": {},
+  "opts": {},
+  "gpu": null
+ },
+ "legs": {
+  "shipped": {},
+  "nodes_wide": {
+   "res_abs": "deck"
+  },
+  "nodes": {
+   "res_abs": "deck",
+   "contact_delta": 1e-05
+  },
+  "gauss_master": {
+   "res_abs": "deck",
+   "contact_delta": 1e-05,
+   "contact_points": "gauss"
+  },
+  "gauss_slave": {
+   "res_abs": "deck",
+   "contact_delta": 1e-05,
+   "contact_points": "gauss",
+   "contact_normal": "slave"
+  }
+ },
+ "febio_only": true,
+ "verdict": {
+  "febio": "fail",
+  "shipped": "not run",
+  "nodes_wide": "not run",
+  "nodes": "not run",
+  "gauss_master": "not run",
+  "gauss_slave": "not run"
+ }
+}
