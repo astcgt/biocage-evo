@@ -102,8 +102,8 @@ Development after the read-out (no verdict; p121 is a development design from he
   0.005 mm by mistake, showed ratios of 1.7 to 6; those numbers were wrong and are withdrawn.)
 - Second difference seen on the way: gpufe rounds the penalty law over 0.005 mm in static steps (1e-5 mm in dynamic
   steps). On stiff faces the penetration is below 0.001 mm, so in the static steps (insertion, release: where the tie is
-  formed) the rounding can change the force by a large factor (indicative: the window states evaluated with the static
-  width give 3 to 10 times the force). To be tested with `contact_delta`.
+  formed) the rounding changes the law. Tested with `contact_delta` (below): the read-out of p131 extension moves by
+  about 1 % with the width; with 1e-5 mm in the static steps some designs do not converge at the end of the insertion.
 - Development windows with the new option (no verdict; all seven designs are development designs now). mu_squeeze, gpufe /
   FEBio - 1, node rule (the registered runs and the earlier development runs) against `contact_points="gauss"` with the
   rounding width 1e-5 mm in every step (`v2/v19_gpufe_dev_v20i_*.json`, `v2/v19_gpufe_dev_v20h_p131_ext_gauss_d1e-5.json`;
@@ -136,16 +136,41 @@ Development after the read-out (no verdict; p121 is a development design from he
   static steps p121 does not converge at t 1.99 (end of the insertion); with the default width it runs. (An earlier
   version of this paragraph said "N_total within 0.5 % everywhere" and "the contact law is now FEBio's"; the first was
   wrong for p131 extension, the second was not measured. Both are withdrawn.)
-- The law still differs from FEBio's in the contact direction (measured 2026-12-14 on FEBio's own states of the two
-  windows with the largest differences, `v2/v20b_laws_on_febio_{p137_flexion,p131_extension}_*_d1e-5.json`). gpufe pushes
-  along the smoothed normal of the master surface at the closest point; FEBio pushes along the normal of the slave facet
-  at the integration point. In-plane part (x) of
-  the sliding force on the cage, gpufe law minus FEBio: -0.20 to -0.27 N on p137 flexion and +0.21 to +0.59 N on p131
-  extension from t 3.75 on with the master normal; -0.06 N and -0.03 to -0.05 N with the same force along the slave
-  normal. The differences in net push of the two windows were -0.22 N and +0.10 N: same sign, same size. So the contact
-  direction is a measured difference of the law of this size; that it is the whole cause of the two residuals is not
-  shown until windows run with it. A further option `contact_normal="slave"` (with `contact_points="gauss"`; default
-  'master') is in development for that.
+- Contact direction: a measured difference of the law that is NOT the cause of the residuals. gpufe pushes along the
+  smoothed normal of the master surface at the closest point; FEBio pushes along the normal of the slave facet at the
+  integration point. On FEBio's own states of the two windows with the largest differences
+  (`v2/v20b_laws_on_febio_{p137_flexion,p131_extension}_*_d1e-5.json`) the in-plane part (x) of the sliding force on the
+  cage, gpufe law minus FEBio, is -0.20 to -0.27 N (p137 flexion) and +0.21 to +0.59 N (p131 extension) from t 3.75 on
+  with the master normal, and -0.06 N and -0.03 to -0.05 N with a further option `contact_normal="slave"` (FEBio's
+  direction; needs `contact_points="gauss"`, frictionless only, default 'master'). The windows run with that option
+  (`v2/v19_gpufe_dev_v20m_*.json`, table `v2/v20_dev_table_m.json`) did not move:
+
+  | window | master normal | slave normal |
+  |---|---|---|
+  | p137 flexion | -8.07 % | -7.98 % |
+  | p131 extension | +4.04 % | +4.11 % |
+  | p131 flexion | +2.04 % | +2.12 % |
+  | p000 flexion | -1.35 % | -0.54 % |
+
+  Over the 10 windows that ran with rounding 1e-5 mm in every step: largest 7.98 %, mean 1.66 %, 7 within 1 %, N_total
+  largest 0.91 %; p121 with the default rounding: -0.10 % and +0.30 %. Cost of the option: p039 stops at t 1.99 (end of
+  the insertion) with it, where the master normal ran. It is not a candidate configuration for V20.
+- General finding of this development: agreement of the contact force on FEBio's own states has not predicted agreement
+  of the read-out, in either direction. The node rule is 9 to 21 N off on FEBio's states of p131 and gave +0.01 % and
+  +0.86 % on p131 extension; the slave-normal law is within 0.1 N there and gives +4.11 %. The read-out is a small
+  in-plane resultant (1.6 to 22 N in these windows) of normal forces of 177 to 354 N, read from the stresses of the cage
+  face elements.
+- Where the difference appears (one window each, `v2/v20b_traj_dev_v20m_*.json`; observations, no cause claimed):
+  p137 flexion starts equal (net push 2.819 against 2.811 N at t 3.5) and differs inside the window (-0.08 N at t 3.55,
+  +0.20 N at 3.75, -0.38 N at 3.80, -0.21 N at 4.0; the push passes through a minimum near zero in both programs).
+  p131 differs at the window start already (+0.11 N at t 3.5) and keeps a drive-moment offset of 13 to 19 N mm through
+  both windows. The continuous p131 flexion deck of the platform (no restart, `pilot_tie53c`; FEBio itself differs by
+  +0.47 % from its restart window there) gives gpufe / FEBio +2.02 % against +2.12 % on the restart window
+  (`v2/v19_gpufe_dev_v20n_p131_cont.json`): on that window the tie formed again at the restart is not the cause.
+- State of V20 after this: three contact laws tried (slave nodes; integration points with the master normal; integration
+  points with the slave normal). Differences of 0.0005 to 0.0007 in mu_squeeze (0.10 to 0.22 N in net push) remain on
+  p131 and p137 with each integration-point law. No further solver option is added for V20 before the PI gives the rule
+  of pending item 59.
 - Checks of the solver change: the tangent of the new contact against the residual has order 2 down to a relative size of
   1.5e-5 (`v2/v05_taylor_dev_pt_p121_t3.75.json`); with the default options the two registered deterministic runs
   of V7 are repeated bit-identically (tied deck `v2/v07_repeat_dev_v20g_T.json`, friction deck
