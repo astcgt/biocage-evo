@@ -6,7 +6,9 @@
    "status": "DEV"
   },
   "V2": {
-   "status": "OPEN"
+   "status": "FAILED_PART",
+   "audit": "results/gpufe_verify/v2/GPUFE_V2B2_CONCLUSION_AUDIT.md",
+   "note": "V2a not started. V2b registered twice 2026-12-14: first not computable (16 of 48 units judged; designs chosen by file existence, most FEBio windows stopped early); second on 4 designs chosen from FEBio-only facts (12 fixed units, 131 states, sliding force 5.6-92.7 N): the node rule (contact_points=\"nodes\", the default point rule; run with the FEBio penalty rule and rounding 1e-5 mm, both non-default) not passed (max e_F 0.87, 11 of 12 units above 0.05); the integration-point laws (options, off by default, frictionless only) within 0.05 (master normal max 0.019, slave normal max 0.011). Tied interfaces and facet joints not tested (no force in the FEBio plot file). PI pending item 61"
   },
   "V3": {
    "status": "PASSED",
@@ -165,6 +167,18 @@
    "item": "V20",
    "verdict": "不通過",
    "audit": "results/gpufe_verify/v2/GPUFE_V20B_CONCLUSION_AUDIT.md"
+  },
+  {
+   "name": "V2B",
+   "item": "V2",
+   "verdict": "算不出",
+   "audit": "results/gpufe_verify/v2/GPUFE_V2B_CONCLUSION_AUDIT.md"
+  },
+  {
+   "name": "V2B2",
+   "item": "V2",
+   "verdict": "不通過",
+   "audit": "results/gpufe_verify/v2/GPUFE_V2B2_CONCLUSION_AUDIT.md"
   }
  ]
 }

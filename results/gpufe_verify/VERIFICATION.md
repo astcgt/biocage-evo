@@ -27,8 +27,9 @@ OPEN = not started.
 | P3 | which equations gpufe approximates | - | chosen: the production equations (dynamic steps); PI pending item 47 | gate 1e |
 | V22 | worth it (stop rule): speed and completion on the tied decks | >= 5 times FEBio + cuDSS, C3 history within 5 % | PASSED: p062 9.3 times, hold-out p063 9.4 times, C3 within 2.7 % / 2.3 % | `v2/GPUFE_V22_CONCLUSION_AUDIT.md` (with an erratum: FEBio's thx / thy / thz are the rotation vector; verdict unchanged); regression on the working tree that became commit b6cc2c6: `v2/v22_speed_regress2_p062_tied.json` (961 iterations, as registered) (same 961 iterations, same 2.7 %) |
 | V1 | the reader drops nothing silently | 0 defects | DEV: whole-tree audit, 0 defects and 0 unknown entries on the production friction decks (p014, p038 extension / flexion, p026) and the tied decks; restart step equals the last deck step. 2026-12-14: Step/Constraints is read (rigid joint, one form; others raise), 0 defects and 0 unknown on the p000 tied windows; the stick-memory restart check now applies only to decks with friction (it failed on a tied deck, where it has no meaning). Open parts of V1: echo checks, auto-penalty error, stage-switch tests | `v2/v01_reader_audit_dev.json`, `v2/v01_reader_audit_dev_holdout.json`, `v2/v01_reader_audit_tied_v22.json` |
+| V2 | same state, same forces (two parts: V2a, V2b) | see V2a, V2b | part: V2a OPEN; V2b registered, the node rule not passed (row V2b) | rows V2a, V2b |
 | V2a | same internal forces for the same state | <= 1e-4 or the noise floor | OPEN | |
-| V2b | same contact resultants | <= 5 % | OPEN | |
+| V2b | same contact resultants | <= 5 % | part: registered twice 2026-12-14 (FEBio states of the platform set `tied_cov_split`, t >= 3.5; force and moment of each cage face against FEBio's own 'contact force' and traction). First (GPUFE_V2B): not computable, 16 of 48 units judged. Second (GPUFE_V2B2; 4 designs chosen from FEBio-only facts, 12 fixed units, 131 states, sliding force 5.6-92.7 N): node rule (`contact_points="nodes"`, the default point rule; run with `auto_penalty_modulus="febio"` and rounding 1e-5 mm, both non-default) **not passed**, max e_F 0.87, 11 of 12 units above 0.05; integration-point laws (options `contact_points="gauss"`, off by default, frictionless only) within 0.05: master normal max e_F 0.019, slave normal max 0.011. Tied interfaces and facet joints not tested (FEBio writes no force for them). Whether a result with an option on counts: PI pending item 61 | `v2/GPUFE_V2B_CONCLUSION_AUDIT.md`, `v2/GPUFE_V2B2_CONCLUSION_AUDIT.md`, `v2/v02b_v2b2_readout.json`; section "V2b" below |
 | V3 | materials right over the production strain range | <= 1e-6 | PASSED: 12 material blocks (9 distinct parameter sets; the 6 cage sets were not used in development) of two solved hold-out states (p105 extension, p093 flexion; strain measure up to 0.94), 200 deformation gradients each against one-element FEBio models: worst 1.5e-8 (set by undeformed samples through the denominator floor); above the floor 2e-12 to 4e-12 for the cage materials and 3.4e-10 at most for bone. The control of the registered run (first stiffness parameter + 1e-4) is 20 to 200 times the limit. Control as the plan asks, registered afterwards (CTL2X): all moduli + 2e-6 reads 2.0000e-6 to 2.0002e-6 (flagged), + 5e-7 reads 5.0000e-7 to 5.0019e-7 (not flagged), 12 blocks. The fibre material of the intact segment is not covered | `v2/GPUFE_V3_CONCLUSION_AUDIT.md`, `v2/GPUFE_CTL2X_CONCLUSION_AUDIT.md` |
 | V4 | objectivity | <= 1e-8 | PASSED: 7.6e-13 on a production friction deck (p131), 9.2e-13 on the intact segment deck (fibre material; the same model as in development, another load file). The control row of the registered script cannot fail and proves nothing. Control as the plan asks, registered afterwards (CTL2X): a frame-fixed gain error sized to 2e-8 reads 2.000e-8 (flagged) and one sized to 5e-9 reads 5.000e-9 (not flagged) in all 14 rows of the two decks. Element forces and springs only; contact objectivity is V15 | `v2/GPUFE_STAGE1A_CONCLUSION_AUDIT.md`, `v2/GPUFE_CTL2X_CONCLUSION_AUDIT.md` |
 | V5 | tangent consistent with the residual | order 1.9-2.1; deliberate approximations stated | DEV: element tangents against automatic differentiation 5e-15; global Taylor test order 2.0 without friction. With friction the order is 2 only for steps below 1e-7 mm (the stick range is a few nanometres). Deliberate approximation: master vertex normals constant in the tangent (relative size 1e-4) | `v2/v05_tangent_w_extension.json`, `v2/v05_taylor_dev_prod_t2.35.json`, `v2/v05_taylor_dev_p062_t1.5.json` |
@@ -42,6 +43,63 @@ OPEN = not started.
 | V20 | tied cage, three designs, verdict indicators | <= 5 %, no verdict flip | part FAILED on hold-out designs (GPUFE_V20B, registered 2026-12-14). Configuration: the two options that copy FEBio (`auto_penalty_modulus="febio"`: FEBio's automatic contact penalty counts the shear terms twice, down to 0.33 times on tilted facets; `retie_at="restart"`: a FEBio restart forms the tie again), both off by default. Five hold-out designs (p039, p046, p121, p131, p137), ten FEBio restart windows, all gpufe runs finished, gates passed, 0 verdict flips (target reached 10 of 10 equal, worst motion 5 of 5 equal). 34 of 35 counted numbers are within 5 %: N_total <= 0.8 %, e05 peak <= 2.7 %, drive moment <= 1.9 %, mu_squeeze <= 3.6 % in nine windows; one number is outside: mu_squeeze of p121 extension, -6.07 % (0.01617 against 0.01722; net push 2.53 against 2.81 N at a total normal force of 214 N). Cause not found; the FEBio reference residual of that window (2.4 %) does not explain it. Development designs had shown <= 1.2 % on mu_squeeze: optimistic. First registration (GPUFE_V20): void at its gates, verdict '算不出', three errors of the checking tools, no hold-out run. The hold-out designs are used up. The plan's designs (p062 + radial + family B) were replaced by the hold-out designs: PI pending item 58; items 53, 54, 57 | `v2/GPUFE_V20B_PREREGISTRATION.md`, `v2/GPUFE_V20B_CONCLUSION_AUDIT.md`, `v2/v20b_readout.json`, `v2/v20b_traj_p121_extension.json`, `v2/GPUFE_V20_CONCLUSION_AUDIT.md`, `v2/v20_autopen_check_dev_p000.json` |
 | V21 | friction cage | outside the band by more than 5 % = disagreement unless the cause is quantified | part V21a FAILED twice (V21A, V21D, below); cause test V21C void; increment convergence, penalty sensitivity, friction-coefficient sweep OPEN (increment convergence: development runs say it will not pass in the follower-load step) | `v2/GPUFE_V21A_CONCLUSION_AUDIT.md`, `v2/GPUFE_V21C_CONCLUSION_AUDIT.md`, `v2/GPUFE_V21D_CONCLUSION_AUDIT.md` |
 | V23 | release safety (no false pass) | >= 30 failing samples, 0 false passes | OPEN | |
+
+## V2b: contact resultant on the same state (registered twice, 2026-12-14)
+
+Question: on a state that FEBio solved, does the contact law of gpufe give the force and the moment that FEBio gives? No gpufe
+solve is involved: the FEBio displacements are put into gpufe and the contact force is evaluated once. Program
+`gpufe/verify/v02b_contact_resultant.py`, judge `gpufe/verify/v02b_read.py` (threshold 0.05 on e_F and e_M, states with a force
+of at least 5 N, at least 6 states per window; all frozen in the registrations). Reference per cage face: FEBio's own
+'contact force' (net vector) and the moment of its facet tractions. Interfaces: the two frictionless sliding interfaces of the
+cage (`cage_C3`, `cage_C4`). The tied interfaces and the facet joints are **not tested**: the FEBio plot file holds no force
+for them.
+
+Configuration of all three laws: `auto_penalty_modulus="febio"` and rounding width 1e-5 mm (what a window run uses). Both are
+not the shipped defaults. So the row "node rule" is the default point rule with FEBio's penalty rule, not the whole shipped
+default; the shipped penalty rule (`exact`) was not measured on these states.
+
+- First registration (GPUFE_V2B, 8 designs taken by file existence): **not computable**. Only 16 of 48 units could be judged
+  (rule: at least 39), because most FEBio windows of the set stopped early or carry a sliding force below 5 N.
+- Second registration (GPUFE_V2B2): designs p087, p091, p108, p136 chosen from FEBio-only facts
+  (`gpufe/verify/v02b_febio_facts.py`, list `v2/v02b_facts_reserve.json`), the 12 judgeable units fixed before the run.
+  All 12 listed units were judged (131 states); control detected (node rule e_F 0.66 on the
+  development window p131 extension).
+
+| Law | Verdict | States above 0.05 | Units above | max e_F | max e_M |
+|---|---|---|---|---|---|
+| node rule (`contact_points="nodes"`, default point rule) | **not passed** | 122 of 131 | 11 of 12 | 0.871 (p091 extension cage_bot) | 0.353 |
+| integration points, master normal (option) | within the threshold | 0 of 131 | 0 of 12 | 0.0185 | 0.0097 |
+| integration points, slave normal (option) | within the threshold | 0 of 131 | 0 of 12 | 0.0106 | 0.0067 |
+
+Per unit (max over its judged states, e_F / e_M):
+
+| Unit | States | FEBio force, N | node rule | integration points, master normal | integration points, slave normal |
+|---|---|---|---|---|---|
+| p087 extension cage_bot | 7 | 41.6-67.4 | 0.047 / 0.009 | 0.0176 / 0.0029 | 0.0002 / 0.0002 |
+| p087 extension cage_top | 7 | 43.3-71.3 | 0.063 / 0.018 | 0.0096 / 0.0013 | 0.0001 / 0.0002 |
+| p091 extension cage_bot | 7 | 5.6-6.4 | 0.871 / 0.152 | 0.0128 / 0.0048 | 0.0059 / 0.0037 |
+| p091 extension cage_top | 8 | 56.1-87.5 | 0.072 / 0.018 | 0.0087 / 0.0017 | 0.0001 / 0.0003 |
+| p091 flexion cage_bot | 7 | 6.9-7.7 | 0.831 / 0.261 | 0.0089 / 0.0018 | 0.0005 / 0.0004 |
+| p091 flexion cage_top | 8 | 56.1-92.7 | 0.066 / 0.009 | 0.0085 / 0.0014 | 0.0001 / 0.0003 |
+| p108 extension cage_bot | 16 | 8.8-12.5 | 0.606 / 0.100 | 0.0185 / 0.0097 | 0.0106 / 0.0067 |
+| p108 extension cage_top | 17 | 10.7-24.4 | 0.517 / 0.353 | 0.0042 / 0.0019 | 0.0004 / 0.0010 |
+| p108 flexion cage_bot | 16 | 8.2-9.8 | 0.801 / 0.211 | 0.0129 / 0.0049 | 0.0063 / 0.0049 |
+| p108 flexion cage_top | 17 | 10.7-27.9 | 0.517 / 0.353 | 0.0042 / 0.0027 | 0.0004 / 0.0023 |
+| p136 extension cage_bot | 10 | 11.1-13.7 | 0.329 / 0.149 | 0.0154 / 0.0070 | 0.0090 / 0.0059 |
+| p136 extension cage_top | 11 | 11.0-24.1 | 0.346 / 0.253 | 0.0073 / 0.0023 | 0.0004 / 0.0009 |
+
+What this does and does not say:
+
+- The node rule differs from FEBio most where the sliding force is small (5-28 N: e_F up to 0.87) and least where it is
+  large (40-93 N: e_F 0.02-0.07). It is another discretisation of the same contact, not a coding error: gates 1b-1e pass.
+- The same-state difference does not carry over to the verdict numbers one to one. In the development windows of V20 (own
+  equilibrium, no verdict) the node rule is within 6.1 % of FEBio's mu_squeeze, the integration-point laws within 8.1 % and
+  8.0 % (`v2/v20_dev_table_all.json`, `v2/v20_dev_table_m.json`). Why a large force difference gives a small read-out
+  difference is not explained.
+- The integration-point laws have no friction (the production decks use friction 0.3) and lost designs to non-convergence in
+  the V20 development windows (p121 with master normal and rounding 1e-5 mm, p039 with slave normal).
+- The solver default is unchanged. Every passed item (V3, V4, V7, V19, V22) ran with the node rule. Which law the remaining
+  items use is the PI's decision (plan item V10; platform pending item 61).
 
 ## V20: tied cage against the FEBio restart windows (registered twice, 2026-12-14)
 
