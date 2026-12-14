@@ -1,0 +1,303 @@
+{
+ "prov": {
+  "time": "2026-12-14 16:23:59",
+  "git": "406c1d7",
+  "dirty_gpufe": true,
+  "inputs": {},
+  "opts": {},
+  "gpu": "0"
+ },
+ "parent": "biocage_simulation_test_oct2026/human_study/al_v2/tied_cov_split/p044_gpu5",
+ "window": "extension",
+ "contact_delta": 1e-05,
+ "laws": {
+  "nodes": {
+   "contact_points": "nodes"
+  },
+  "gauss_master": {
+   "contact_points": "gauss",
+   "contact_normal": "master"
+  },
+  "gauss_slave": {
+   "contact_points": "gauss",
+   "contact_normal": "slave"
+  }
+ },
+ "face_of_interface": {
+  "cage_C3": "cage_top",
+  "cage_C4": "cage_bot"
+ },
+ "states": {
+  "3.5000": {
+   "febio": {
+    "cage_top": {
+     "F": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "F_from_traction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "M": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "c": [
+      -0.8221742333554546,
+      0.0013131664571372484,
+      8.640369487761575
+     ],
+     "r_g": 4.143905738439568,
+     "facets_loaded": 0,
+     "facets": 554,
+     "reader_check": null
+    },
+    "cage_bot": {
+     "F": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "F_from_traction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "M": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "c": [
+      -0.9835635892119395,
+      -0.00034267869230382556,
+      4.559984145727795
+     ],
+     "r_g": 4.128539030249052,
+     "facets_loaded": 0,
+     "facets": 554,
+     "reader_check": null
+    },
+    "facet_joints": {
+     "C34_L_FC_master": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "C34_L_FC_slave": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "C34_R_FC_master": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "C34_R_FC_slave": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "nodes": {
+    "cage_top": {
+     "F": [
+      0.01209521582842053,
+      8.480890765825348e-05,
+      -0.06992614364742164
+     ],
+     "M": [
+      -0.0027466364646933777,
+      -0.2992591292206621,
+      -0.00033597811780850147
+     ],
+     "e_F": null,
+     "e_M": null
+    },
+    "cage_bot": {
+     "F": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "M": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "e_F": null,
+     "e_M": null
+    },
+    "cage_out_of_balance": [
+     0.6776870690962289,
+     -0.005954398050831602,
+     -1.812447483740371
+    ],
+    "facet_joints": {
+     "C34_L_FC": [
+      [
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "C34_R_FC": [
+      [
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    }
+   },
+   "gauss_master": {
+    "cage_top": {
+     "F": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "M": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "e_F": null,
+     "e_M": null
+    },
+    "cage_bot": {
+     "F": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "M": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "e_F": null,
+     "e_M": null
+    },
+    "cage_out_of_balance": [
+     0.4776593272405334,
+     -0.004582917337952332,
+     -1.1390392938881888
+    ],
+    "facet_joints": {
+     "C34_L_FC": [
+      [
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "C34_R_FC": [
+      [
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    }
+   },
+   "gauss_slave": {
+    "cage_top": {
+     "F": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "M": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "e_F": null,
+     "e_M": null
+    },
+    "cage_bot": {
+     "F": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "M": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "e_F": null,
+     "e_M": null
+    },
+    "cage_out_of_balance": [
+     0.4776593272405325,
+     -0.00458291733795237,
+     -1.1390392938881604
+    ],
+    "facet_joints": {
+     "C34_L_FC": [
+      [
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "C34_R_FC": [
+      [
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "gates": {
+  "slave_nodes_are_face_nodes": {
+   "nodes:cage_C3": true,
+   "nodes:cage_C4": true,
+   "gauss_master:cage_C3": true,
+   "gauss_master:cage_C4": true,
+   "gauss_slave:cage_C3": true,
+   "gauss_slave:cage_C4": true
+  }
+ }
+}

@@ -1,7 +1,10 @@
 """V2b read-out (the only judge): the registered rules applied to the reports of v02b_contact_resultant.py.
 
-usage: v02b_read.py <prefix> <control tag> <design> [<design> ...]        -> v02b_<prefix>_readout.json
+usage: v02b_read.py <prefix> <control tag> [units=<facts tag>] <design> [<design> ...]        -> v02b_<prefix>_readout.json
 reads v02b_<prefix>_<design>_<window>.json (window: flexion, extension) and the control report v02b_<control tag>.json.
+With units=<facts tag> (second registration) the units to judge are fixed before the run: the 'judgeable_units' of
+v02b_facts_<facts tag>.json (made by v02b_febio_facts.py from FEBio's files only) that belong to the given designs. Then every
+listed unit must be judged (the rule 'at least MIN_UNIT_FRAC of the units' is not used), and other units are reported only.
 
 Rules (frozen in the registration):
   unit            one cage face of one window of one design (design, window, face)
@@ -35,7 +38,10 @@ def units_of(rep):
 
 
 def main():
-    pre, ctl = sys.argv[1], sys.argv[2]; designs = sys.argv[3:]
+    pre, ctl = sys.argv[1], sys.argv[2]; designs = sys.argv[3:]; listed = None
+    if designs and designs[0].startswith('units='):
+        ftag = designs[0][6:]; designs = designs[1:]
+        listed = sorted(k for k in json.load(open(os.path.join(OUT, 'v02b_facts_%s.json' % ftag)))['judgeable_units'] if k.split()[0] in designs)
     rep = dict(prov=provenance(), rules=dict(TOL=TOL, F_MIN=F_MIN, READER_TOL=READER_TOL, MIN_STATES=MIN_STATES, MIN_UNIT_FRAC=MIN_UNIT_FRAC),
                designs=designs, units={}, missing=[], gates_failed=[])
     for d in designs:
@@ -53,6 +59,12 @@ def main():
     rep['control'] = control
     n_units = len(designs) * len(WINDOWS) * len(FACES)
     judged_units = {k: u for k, u in rep['units'].items() if len(u['judged']) >= MIN_STATES}
+    enough = len(judged_units) >= MIN_UNIT_FRAC * n_units
+    if listed is not None:                                               # fixed list: exactly these units are judged
+        rep['units_listed'] = listed; rep['listed_not_judged'] = sorted(k for k in listed if k not in judged_units)
+        rep['judged_not_listed'] = sorted(k for k in judged_units if k not in listed)
+        enough = bool(listed) and not rep['listed_not_judged']; n_units = len(listed)
+        judged_units = {k: u for k, u in judged_units.items() if k in listed}
     rep['n_units'] = n_units; rep['n_units_judged'] = len(judged_units); rep['units_not_judged'] = sorted(k for k in rep['units'] if k not in judged_units)
     rep['laws'] = {}
     for law in LAWS:
@@ -62,7 +74,7 @@ def main():
         res = dict(judged_states=len(rows), max_e_F=worst_F and dict(value=worst_F[0], unit=worst_F[2], t=worst_F[3]),
                    max_e_M=worst_M and dict(value=worst_M[1], unit=worst_M[2], t=worst_M[3]), units_above=above,
                    states_above=sum(1 for eF, eM, k, t in rows if eF > TOL or eM > TOL))
-        if rep['missing'] or rep['gates_failed'] or not control.get('detected') or len(judged_units) < MIN_UNIT_FRAC * n_units:
+        if rep['missing'] or rep['gates_failed'] or not control.get('detected') or not enough:
             res['verdict'] = 'not computable'
         else: res['verdict'] = 'fail' if above else 'pass'
         rep['laws'][law] = res
