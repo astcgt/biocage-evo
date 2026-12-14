@@ -4,8 +4,9 @@ Deck: the two-block deck of gate 1c (gate1c_friction.write: lower block clamped,
 and then dragged along x by `drag` until t 1; sliding-elastic, automatic penalty, one pass, static steps). FEBio 4 and gpufe on
 the same input. Number: err = max over the increments with t >= 0.85 of |Fx / Fz - mu| / mu, Fx and Fz = reaction of the
 prescribed top face. Threshold 0.02 (plan). The reference is Coulomb's law, not FEBio: FEBio's own err is written to the report as a
-fact and does not enter the verdict of gpufe (FEBio 4 without the stick-memory option takes a new anchor in every time step and
-reads up to 15 % below mu on these decks when the slip of one step is small). A leg passes if it converges to t 1, every
+fact and does not enter the verdict of gpufe (FEBio 4 reads up to 15 % below mu on some of these decks; likely cause, not tested:
+without the stick-memory option it takes a new anchor in every time step, and the slip of one step is then too small to reach
+the friction limit). A leg passes if it converges to t 1, every
 contact node slides in every judged increment (so the judged state is sliding) and err <= 0.02.
 
 Legs of gpufe (opts of NewtonSolver; everything not named is the shipped default; friction exists only in the node rule):
