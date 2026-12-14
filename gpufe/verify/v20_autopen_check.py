@@ -14,7 +14,9 @@ isotropic owner 1 / E_n(febio) = 1 / E + (3 / G) (nx^2 ny^2 + ny^2 nz^2 + nz^2 n
 
 usage: v20_autopen_check.py <FEBio case dir with case.feb and case.xplt> <tag>
 Passes when, for every checked interface, the 'febio' form agrees with FEBio's own penalty (median relative difference
-< 1e-4, largest < 5e-3: the plot file is single precision) and the 'exact' form does not (control: the check can fail).
+< 1e-4, largest < 5e-3: the plot file is single precision). Control (reported, needs tilted facets): the 'exact' form
+differs by more than 5 %, so the check can fail. An interface is checked when at least 50 of its facets are in sliding
+contact in a plot state; a design with no such interface gives NO DATA (PASS = null), not a failure.
 Limit: the owner materials of the checked surfaces are isotropic at the reference state; the form for an anisotropic owner
 follows from the same source lines but is not measured here.
 """
@@ -61,9 +63,12 @@ for c in fb['contacts']:
                        rel_diff_median=float(np.median(d)), rel_diff_max=float(d.max()))
     r['febio_form_agrees'] = bool(r['febio']['rel_diff_median'] < 1e-4 and r['febio']['rel_diff_max'] < 5e-3 and drift < 1e-5)
     r['exact_form_differs'] = bool(r['exact']['rel_diff_max'] > 5e-2)
-    ok_all &= r['febio_form_agrees'] and r['exact_form_differs']; rep['interfaces'][c['name']] = r
+    ok_all &= r['febio_form_agrees']; rep['interfaces'][c['name']] = r
     print('%-10s facets %d checked %d  tilt median %.1f max %.1f deg | febio form: median %.1e max %.1e | exact form: ratio median %.3f min %.3f'
           % (c['name'], r['facets'], r['facets_checked'], r['tilt_from_nearest_axis_deg']['median'], r['tilt_from_nearest_axis_deg']['max'],
              r['febio']['rel_diff_median'], r['febio']['rel_diff_max'], r['exact']['ratio_febio_over_gpufe_median'], r['exact']['ratio_min']), flush=True)
-rep['PASS'] = bool(ok_all and len(rep['interfaces']) > 0); rep['wall_s'] = time.time() - t0
-save(f'v20_autopen_check_{tag}', rep); print('PASS' if rep['PASS'] else 'FAIL', flush=True)
+rep['no_data'] = len(rep['interfaces']) == 0                       # no cage face has 50 facets in sliding contact in any plot state: nothing to check
+rep['PASS'] = None if rep['no_data'] else bool(ok_all)                # the gate: the 'febio' form agrees on every checked interface
+rep['control_exact_form_differs'] = any(r['exact_form_differs'] for r in rep['interfaces'].values())   # control (needs tilted facets): the check can fail
+rep['wall_s'] = time.time() - t0
+save(f'v20_autopen_check_{tag}', rep); print('NO DATA' if rep['no_data'] else ('PASS' if rep['PASS'] else 'FAIL'), '| control (exact form differs):', rep['control_exact_form_differs'], flush=True)
