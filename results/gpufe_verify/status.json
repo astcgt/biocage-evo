@@ -32,10 +32,14 @@
    "caveat_zh": "只有打開 deterministic 選項才通過（預設關；要互相比較的計算一律打開：PI 2026-12-14 對待決第 52 題選甲，依平台 DECISIONS 2026-12-14 10:5x 的紀錄）；預設設定下兩次計算差 1.2e-4 與 0.003 mm，不通過"
   },
   "V8": {
-   "status": "OPEN"
+   "status": "FAILED",
+   "audit": "results/gpufe_verify/v2/GPUFE_V8V9_CONCLUSION_AUDIT.md",
+   "note": "registered 2026-12-14 (own decks; the public models named in the plan were not used): on two decks with meshes that do not match, every gpufe configuration is above 1 % (largest element stress deviation: node rule 10 to 16 %, integration-point options 7 to 11 % and 5 to 7 % on matching meshes, where the node rule is exact); FEBio itself 0.27 % and 1.2 %. Triangle master (described only): FEBio 41 %, integration-point options equal to FEBio to 5 digits, node rule 49 %"
   },
   "V9": {
-   "status": "OPEN"
+   "status": "FAILED_PART",
+   "audit": "results/gpufe_verify/v2/GPUFE_V8V9_CONCLUSION_AUDIT.md",
+   "note": "registered 2026-12-14 (own decks): the shipped defaults (static steps: rounding 0.005 mm) not passed, contact width 1.03 and 1.21 elements too large, load 20 and 25 % above FEBio; with the rounding of the dynamic production steps (contact_delta=1e-5, not the static default) the node rule and both integration-point options are within 1 % of the Hertz peak pressure and 0.5 element of the width (FEBio: 3 %, 0.34 element)"
   },
   "V10": {
    "status": "OPEN"
@@ -179,6 +183,12 @@
    "item": "V2",
    "verdict": "不通過",
    "audit": "results/gpufe_verify/v2/GPUFE_V2B2_CONCLUSION_AUDIT.md"
+  },
+  {
+   "name": "V8V9",
+   "item": "V8, V9",
+   "verdict": "不通過",
+   "audit": "results/gpufe_verify/v2/GPUFE_V8V9_CONCLUSION_AUDIT.md"
   }
  ]
 }

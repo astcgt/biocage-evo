@@ -31,7 +31,7 @@ txt = open(os.path.join(V, 'VERIFICATION.md'), encoding='utf-8').read(); rows = 
 for line in txt.splitlines():
     c = [x.strip() for x in line.split('|')]
     if len(c) > 5 and re.fullmatch(r'V\d+[ab]?(-V\d+)?', c[1]): rows[c[1]] = c[4]
-WORD = dict(PASSED='PASSED', OPEN='OPEN', DEV='DEV', NOT_GPUFE='not a gpufe item', FAILED_PART='part')
+WORD = dict(PASSED='PASSED', OPEN='OPEN', DEV='DEV', NOT_GPUFE='not a gpufe item', FAILED_PART='part', FAILED='FAILED')
 for k, v in list(it.items()) + list(sub.items()):
     cell = rows.get(k)
     if cell is None:

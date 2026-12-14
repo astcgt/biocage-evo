@@ -1,0 +1,178 @@
+{
+ "case": "hertz",
+ "params": {
+  "R": 30.0,
+  "d": 0.012,
+  "h": 0.05,
+  "E": 400.0,
+  "v": 0.3,
+  "pen": 10.0,
+  "b": 10.0
+ },
+ "tol": {
+  "peak": 0.05,
+  "width_in_h": 1.0,
+  "p_min": 0.02
+ },
+ "mesh": {
+  "nodes": 7574,
+  "block_elements": 3456,
+  "cylinder_elements": 94,
+  "h_cylinder": 0.064
+ },
+ "runs": {
+  "test": {
+   "febio": {
+    "normal_termination": true,
+    "t_end": 1.0,
+    "Rz": 21.553454624943342,
+    "P_per_length": 2.155345462494334,
+    "a_hertz": 0.4327776575759852,
+    "p0_hertz": 3.170532289933957,
+    "a_over_h": 8.655553151519703,
+    "p_max": 3.2520458698272705,
+    "peak": 0.025709746010822432,
+    "a_num": 0.4500000000000003,
+    "width_in_h": 0.34444684848030205,
+    "profile_rms": 0.05862717718856298,
+    "load_from_pressure": 0.0032069928880131826,
+    "strain_scale": 0.014425921919199506
+   },
+   "gpufe": {
+    "shipped": {
+     "converged": true,
+     "t_end": 0.9999999999999999,
+     "increments": 10,
+     "iterations": 92,
+     "rounding": 0.005,
+     "Rz": 25.786616029600587,
+     "P_per_length": 2.5786616029600586,
+     "a_hertz": 0.4733730879624555,
+     "p0_hertz": 3.467934710347659,
+     "a_over_h": 9.467461759249108,
+     "p_max": 3.3647054424828817,
+     "peak": -0.029766785273310004,
+     "a_num": 0.5250000000000001,
+     "width_in_h": 1.0325382407508932,
+     "profile_rms": 0.03353769904591041,
+     "load_from_pressure": 0.0011203456164694536,
+     "strain_scale": 0.01577910293208185
+    },
+    "nodes_wide": {
+     "converged": true,
+     "t_end": 0.9999999999999999,
+     "increments": 10,
+     "iterations": 141,
+     "rounding": 0.005,
+     "Rz": 25.806584072579362,
+     "P_per_length": 2.5806584072579364,
+     "a_hertz": 0.47355633234381944,
+     "p0_hertz": 3.469277160027981,
+     "a_over_h": 9.471126646876389,
+     "p_max": 3.365120642038033,
+     "peak": -0.030022541637782507,
+     "a_num": 0.5250000000000001,
+     "width_in_h": 1.0288733531236138,
+     "profile_rms": 0.033834900853164346,
+     "load_from_pressure": -1.6436849625822703e-07,
+     "strain_scale": 0.015785211078127314
+    },
+    "nodes": {
+     "converged": true,
+     "t_end": 0.9999999999999999,
+     "increments": 10,
+     "iterations": 192,
+     "rounding": 1e-05,
+     "Rz": 21.534930993646192,
+     "P_per_length": 2.1534930993646193,
+     "a_hertz": 0.4325916470948997,
+     "p0_hertz": 3.1691695757868112,
+     "a_over_h": 8.651832941897993,
+     "p_max": 3.1743380241457717,
+     "peak": 0.0016308525736359325,
+     "a_num": 0.42500000000000004,
+     "width_in_h": -0.15183294189799357,
+     "profile_rms": 0.009666709948187847,
+     "load_from_pressure": -2.9892063602154906e-08,
+     "strain_scale": 0.01441972156982999
+    },
+    "gauss_master": {
+     "converged": true,
+     "t_end": 0.9999999999999999,
+     "increments": 10,
+     "iterations": 182,
+     "rounding": 1e-05,
+     "Rz": 21.554306311652137,
+     "P_per_length": 2.155430631165214,
+     "a_hertz": 0.43278620811565693,
+     "p0_hertz": 3.1705949312502337,
+     "a_over_h": 8.655724162313138,
+     "p_max": 3.167268816090327,
+     "peak": -0.0010490508034072255,
+     "a_num": 0.45000000000000007,
+     "width_in_h": 0.34427583768686265,
+     "profile_rms": 0.006080524375467883,
+     "load_from_pressure": 3.375829202845182e-07,
+     "strain_scale": 0.014426206937188565
+    },
+    "gauss_slave": {
+     "converged": true,
+     "t_end": 0.9999999999999999,
+     "increments": 10,
+     "iterations": 187,
+     "rounding": 1e-05,
+     "Rz": 21.55520772881125,
+     "P_per_length": 2.155520772881125,
+     "a_hertz": 0.4327952577419794,
+     "p0_hertz": 3.17066122887897,
+     "a_over_h": 8.655905154839587,
+     "p_max": 3.1667639595582964,
+     "peak": -0.0012291661074278482,
+     "a_num": 0.45000000000000007,
+     "width_in_h": 0.3440948451604131,
+     "profile_rms": 0.006948273193163134,
+     "load_from_pressure": 9.549465995739581e-08,
+     "strain_scale": 0.014426508591399314
+    }
+   }
+  }
+ },
+ "prov": {
+  "time": "2026-12-14 17:34:55",
+  "git": "098b870",
+  "dirty_gpufe": true,
+  "inputs": {},
+  "opts": {},
+  "gpu": "0"
+ },
+ "legs": {
+  "shipped": {},
+  "nodes_wide": {
+   "res_abs": "deck"
+  },
+  "nodes": {
+   "res_abs": "deck",
+   "contact_delta": 1e-05
+  },
+  "gauss_master": {
+   "res_abs": "deck",
+   "contact_delta": 1e-05,
+   "contact_points": "gauss"
+  },
+  "gauss_slave": {
+   "res_abs": "deck",
+   "contact_delta": 1e-05,
+   "contact_points": "gauss",
+   "contact_normal": "slave"
+  }
+ },
+ "febio_only": false,
+ "verdict": {
+  "febio": "pass",
+  "shipped": "fail",
+  "nodes_wide": "fail",
+  "nodes": "pass",
+  "gauss_master": "pass",
+  "gauss_slave": "pass"
+ }
+}

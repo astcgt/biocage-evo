@@ -1,0 +1,178 @@
+{
+ "case": "hertz",
+ "params": {
+  "R": 80.0,
+  "d": 0.01,
+  "h": 0.0625,
+  "E": 400.0,
+  "v": 0.3,
+  "pen": 10.0,
+  "b": 10.0
+ },
+ "tol": {
+  "peak": 0.05,
+  "width_in_h": 1.0,
+  "p_min": 0.02
+ },
+ "mesh": {
+  "nodes": 5698,
+  "block_elements": 2576,
+  "cylinder_elements": 75,
+  "h_cylinder": 0.08
+ },
+ "runs": {
+  "test": {
+   "febio": {
+    "normal_termination": true,
+    "t_end": 1.0,
+    "Rz": 20.430882577654113,
+    "P_per_length": 2.0430882577654113,
+    "a_hertz": 0.6880726843125805,
+    "p0_hertz": 1.890309572287309,
+    "a_over_h": 11.009162949001288,
+    "p_max": 1.9506293535232544,
+    "peak": 0.03191000147291079,
+    "a_num": 0.6875,
+    "width_in_h": -0.009162949001288112,
+    "profile_rms": 0.04466366339976215,
+    "load_from_pressure": 0.0018387458817772373,
+    "strain_scale": 0.008600908553907256
+   },
+   "gpufe": {
+    "shipped": {
+     "converged": true,
+     "t_end": 0.9999999999999999,
+     "increments": 10,
+     "iterations": 90,
+     "rounding": 0.005,
+     "Rz": 25.468541963111434,
+     "P_per_length": 2.5468541963111435,
+     "a_hertz": 0.7682327101146391,
+     "p0_hertz": 2.1105294233918657,
+     "a_over_h": 12.291723361834226,
+     "p_max": 2.045097600165537,
+     "peak": -0.031002563859627297,
+     "a_num": 0.84375,
+     "width_in_h": 1.2082766381657741,
+     "profile_rms": 0.03466586276909354,
+     "load_from_pressure": 0.002637622527350336,
+     "strain_scale": 0.009602908876432989
+    },
+    "nodes_wide": {
+     "converged": true,
+     "t_end": 0.9999999999999999,
+     "increments": 10,
+     "iterations": 130,
+     "rounding": 0.005,
+     "Rz": 25.520674822792454,
+     "P_per_length": 2.5520674822792455,
+     "a_hertz": 0.7690185755540996,
+     "p0_hertz": 2.112688394379395,
+     "a_over_h": 12.304297208865593,
+     "p_max": 2.0454000432525645,
+     "peak": -0.03184963353130754,
+     "a_num": 0.84375,
+     "width_in_h": 1.1957027911344067,
+     "profile_rms": 0.03463398028919015,
+     "load_from_pressure": -6.258112494883505e-08,
+     "strain_scale": 0.009612732194426245
+    },
+    "nodes": {
+     "converged": true,
+     "t_end": 0.9999999999999999,
+     "increments": 10,
+     "iterations": 172,
+     "rounding": 1e-05,
+     "Rz": 20.42174758219493,
+     "P_per_length": 2.0421747582194927,
+     "a_hertz": 0.6879188426081634,
+     "p0_hertz": 1.8898869302422072,
+     "a_over_h": 11.006701481730614,
+     "p_max": 1.8728108078907895,
+     "peak": -0.009035525923886456,
+     "a_num": 0.71875,
+     "width_in_h": 0.49329851826938587,
+     "profile_rms": 0.027731649537882343,
+     "load_from_pressure": -2.39878440089214e-06,
+     "strain_scale": 0.008598985532602042
+    },
+    "gauss_master": {
+     "converged": true,
+     "t_end": 0.9999999999999999,
+     "increments": 10,
+     "iterations": 182,
+     "rounding": 1e-05,
+     "Rz": 20.43170415051819,
+     "P_per_length": 2.043170415051819,
+     "a_hertz": 0.6880865186675303,
+     "p0_hertz": 1.8903475787569515,
+     "a_over_h": 11.009384298680486,
+     "p_max": 1.8783206770264436,
+     "peak": -0.006362270021482819,
+     "a_num": 0.71875,
+     "width_in_h": 0.4906157013195145,
+     "profile_rms": 0.025994664462702693,
+     "load_from_pressure": 1.354383272200721e-11,
+     "strain_scale": 0.008601081483344129
+    },
+    "gauss_slave": {
+     "converged": true,
+     "t_end": 0.9999999999999999,
+     "increments": 10,
+     "iterations": 200,
+     "rounding": 1e-05,
+     "Rz": 20.433608387968494,
+     "P_per_length": 2.0433608387968496,
+     "a_hertz": 0.6881185827963984,
+     "p0_hertz": 1.8904356670230724,
+     "a_over_h": 11.009897324742374,
+     "p_max": 1.8758580744860993,
+     "peak": -0.007711234394941813,
+     "a_num": 0.71875,
+     "width_in_h": 0.4901026752576261,
+     "profile_rms": 0.026738602772634942,
+     "load_from_pressure": -8.280478103195321e-08,
+     "strain_scale": 0.00860148228495498
+    }
+   }
+  }
+ },
+ "prov": {
+  "time": "2026-12-14 17:35:34",
+  "git": "098b870",
+  "dirty_gpufe": true,
+  "inputs": {},
+  "opts": {},
+  "gpu": "0"
+ },
+ "legs": {
+  "shipped": {},
+  "nodes_wide": {
+   "res_abs": "deck"
+  },
+  "nodes": {
+   "res_abs": "deck",
+   "contact_delta": 1e-05
+  },
+  "gauss_master": {
+   "res_abs": "deck",
+   "contact_delta": 1e-05,
+   "contact_points": "gauss"
+  },
+  "gauss_slave": {
+   "res_abs": "deck",
+   "contact_delta": 1e-05,
+   "contact_points": "gauss",
+   "contact_normal": "slave"
+  }
+ },
+ "febio_only": false,
+ "verdict": {
+  "febio": "pass",
+  "shipped": "fail",
+  "nodes_wide": "fail",
+  "nodes": "pass",
+  "gauss_master": "pass",
+  "gauss_slave": "pass"
+ }
+}
