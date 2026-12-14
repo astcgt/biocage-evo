@@ -1,0 +1,125 @@
+{
+ "preregistration": "results/method/fric/MU03_DT_STEP_PREREGISTRATION.md",
+ "U_mm": 0.031,
+ "gate1": [
+  {
+   "set": "pilot_mu03Gr",
+   "design": "p061",
+   "window": "extension",
+   "ok": true,
+   "out": "{\"baseline_ok\": true, \"stored_vs_read\": {\"rom_reached\": [true, true], \"t_rom\": [3.874102356155166, 3.874102356155166], \"u_h_at_rom\": [0.4716863738945167, 0.4716863738945167], \"post_at_rom\": [0.4716840205907975, 0.4716840205907975]}}"
+  },
+  {
+   "set": "pilot_mu03r",
+   "design": "p086",
+   "window": "extension",
+   "ok": true,
+   "out": "{\"baseline_ok\": true, \"stored_vs_read\": {\"rom_reached\": [true, true], \"t_rom\": [3.882502634360248, 3.882502634360248], \"u_h_at_rom\": [0.46008871693151016, 0.46008871693151016], \"post_at_rom\": [0.46008832781939096, 0.46008832781939096]}}"
+  }
+ ],
+ "gate1_ok": true,
+ "step_effect": [
+  {
+   "design": "p061",
+   "window": "extension",
+   "small_step": "pilot_mu03Grdt",
+   "production_step": "pilot_mu03Gr",
+   "class_small": "算得出",
+   "class_base": "算得出",
+   "d_post": 0.001501677953150593,
+   "d_uh": 0.0015010795489701634,
+   "post_small": 0.4731856985439481,
+   "post_base": 0.4716840205907975,
+   "t_rom_small": 3.8741023607258462,
+   "t_rom_base": 3.874102356155166,
+   "within_U": true
+  },
+  {
+   "design": "p129",
+   "window": "extension",
+   "small_step": "pilot_mu03Grdt",
+   "production_step": "pilot_mu03Gr",
+   "class_small": "算得出",
+   "class_base": "算得出",
+   "d_post": 0.006545448492124684,
+   "d_uh": 0.006545730103988123,
+   "post_small": 0.39785630604263994,
+   "post_base": 0.39131085755051526,
+   "t_rom_small": 3.8708549693850767,
+   "t_rom_base": 3.8708549686396996,
+   "within_U": true
+  },
+  {
+   "design": "p079",
+   "window": "flexion",
+   "small_step": "pilot_mu03rdt5",
+   "production_step": "pilot_mu03r",
+   "class_small": "算得出",
+   "class_base": "算得出",
+   "d_post": -0.009371973281518509,
+   "d_uh": 0.009372010492240568,
+   "post_small": -1.1271189280425664,
+   "post_base": -1.117746954761048,
+   "t_rom_small": 3.918081058041987,
+   "t_rom_base": 3.9180810580452445,
+   "within_U": true
+  },
+  {
+   "design": "p086",
+   "window": "extension",
+   "small_step": "pilot_mu03rdt5",
+   "production_step": "pilot_mu03r",
+   "class_small": "算得出",
+   "class_base": "算得出",
+   "d_post": -0.011809283297371576,
+   "d_uh": -0.01180885770770379,
+   "post_small": 0.4482790445220194,
+   "post_base": 0.46008832781939096,
+   "t_rom_small": 3.88250263419629,
+   "t_rom_base": 3.882502634360248,
+   "within_U": true
+  },
+  {
+   "design": "p146",
+   "window": "extension",
+   "small_step": "pilot_mu03rdt5",
+   "production_step": "pilot_mu03r",
+   "class_small": "算得出",
+   "class_base": "算得出",
+   "d_post": 0.002785628307060861,
+   "d_uh": 0.0027855409163650147,
+   "post_small": 0.3250366517915061,
+   "post_base": 0.32225102348444523,
+   "t_rom_small": 3.861736791629769,
+   "t_rom_base": 3.8617367912781786,
+   "within_U": true
+  }
+ ],
+ "n_computable": 5,
+ "max_abs_d_post": 0.011809283297371576,
+ "max_abs_d_uh": 0.01180885770770379,
+ "verdict": "通過",
+ "new_windows": [
+  {
+   "design": "p079",
+   "window": "extension",
+   "class_small": "算得出但讀值不可用",
+   "post_at_rom": null,
+   "u_h_at_rom": null
+  },
+  {
+   "design": "p086",
+   "window": "flexion",
+   "class_small": "算得出",
+   "post_at_rom": -1.183274611436988,
+   "u_h_at_rom": 1.1832747565892712
+  },
+  {
+   "design": "p146",
+   "window": "flexion",
+   "class_small": "算得出",
+   "post_at_rom": -0.5259813305362337,
+   "u_h_at_rom": 0.5259815850813541
+  }
+ ]
+}
