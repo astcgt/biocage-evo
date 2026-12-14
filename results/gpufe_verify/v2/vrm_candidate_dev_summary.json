@@ -1,7 +1,7 @@
 {
  "prov": {
-  "time": "2026-12-14 19:45:12",
-  "git": "6b8bf92",
+  "time": "2026-12-14 20:18:40",
+  "git": "1223651",
   "dirty_gpufe": true,
   "inputs": {},
   "opts": {},
@@ -175,6 +175,67 @@
   "T": {
    "case": "biocage_simulation_test_oct2026/human_study/al_v2/physio_fix/p063_gpu3/case.feb",
    "repeat_pass": true,
+   "counts": {
+    "projection": {
+     "increments": 340,
+     "iterations": 940,
+     "cuts": 0,
+     "rejected_steps": 39
+    },
+    "return_map": {
+     "increments": 340,
+     "iterations": 940,
+     "cuts": 0,
+     "rejected_steps": 39
+    }
+   },
+   "c3_max_diff_against_febio": {
+    "x": {
+     "projection": 0.005829741448657999,
+     "return_map": 0.005829741448657999,
+     "febio_max_abs": 0.258500897591
+    },
+    "z": {
+     "projection": 0.005286252249840362,
+     "return_map": 0.005286252249840362,
+     "febio_max_abs": 0.654688882434
+    },
+    "thy": {
+     "projection": 0.0008277330503354621,
+     "return_map": 0.0008277330503354621,
+     "febio_max_abs": 0.0411402781288
+    },
+    "Fx": {
+     "projection": 1.2268582752391746,
+     "return_map": 1.2268582752391746,
+     "febio_max_abs": 8.06870001636
+    },
+    "Fy": {
+     "projection": 0.12125851022988653,
+     "return_map": 0.12125851022988653,
+     "febio_max_abs": 0.120874579908
+    },
+    "Fz": {
+     "projection": 16.577542839661266,
+     "return_map": 16.577542839661266,
+     "febio_max_abs": 100.030561248
+    },
+    "Mx": {
+     "projection": 1.6783613276248015,
+     "return_map": 1.6783613276248015,
+     "febio_max_abs": 1500.00566905
+    },
+    "My": {
+     "projection": 21.835709227883285,
+     "return_map": 21.835709227883285,
+     "febio_max_abs": 1500.1482622
+    },
+    "Mz": {
+     "projection": 1.307973640799233,
+     "return_map": 1.307973640799233,
+     "febio_max_abs": 1444.14522069
+    }
+   },
    "bit_identical": true,
    "against_projection": {
     "bit_identical": true,
@@ -209,6 +270,67 @@
   "F": {
    "case": "biocage_simulation_test_oct2026/human_study/al_v2/pilot_mu03rN/p038/w_extension/case.feb",
    "repeat_pass": true,
+   "counts": {
+    "projection": {
+     "increments": 240,
+     "iterations": 2033,
+     "cuts": 1,
+     "rejected_steps": 7
+    },
+    "return_map": {
+     "increments": 248,
+     "iterations": 1779,
+     "cuts": 3,
+     "rejected_steps": 7
+    }
+   },
+   "c3_max_diff_against_febio": {
+    "x": {
+     "projection": 0.06428629401436661,
+     "return_map": 0.061649021754304895,
+     "febio_max_abs": 0.444527688579
+    },
+    "z": {
+     "projection": 0.008291434588488245,
+     "return_map": 0.007766339273257095,
+     "febio_max_abs": 1.67048979176
+    },
+    "thy": {
+     "projection": 0.0009140286727086777,
+     "return_map": 0.0008774427445267519,
+     "febio_max_abs": 0.167688158905
+    },
+    "Fx": {
+     "projection": 0.42145504205226475,
+     "return_map": 0.4124559312198129,
+     "febio_max_abs": 0.288087554174
+    },
+    "Fy": {
+     "projection": 0.013353222644278854,
+     "return_map": 0.0220304861889363,
+     "febio_max_abs": 0.0132782872507
+    },
+    "Fz": {
+     "projection": 0.09320893903198169,
+     "return_map": 1.6968559479812768,
+     "febio_max_abs": 100.123255303
+    },
+    "Mx": {
+     "projection": 1.507607837607034,
+     "return_map": 4.269132063885936,
+     "febio_max_abs": 1.83814035597
+    },
+    "My": {
+     "projection": 53.19694840495333,
+     "return_map": 51.94661418236984,
+     "febio_max_abs": 574.34215635
+    },
+    "Mz": {
+     "projection": 4.35713426291669,
+     "return_map": 4.4275140704705205,
+     "febio_max_abs": 5.70506989074
+    }
+   },
    "bit_identical": true,
    "against_projection": {
     "bit_identical": false,

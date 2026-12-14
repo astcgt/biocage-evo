@@ -6,8 +6,8 @@
 
 ## 結論句
 
-V16（gpufe 與 FEBio 的摩擦差異能不能用黏著點規則解釋）註冊判「不通過」：gpufe 換成 FEBio 的規則（含每個增量第一次線搜尋後再重設一次）之後，三個算例裡兩個與 FEBio 差 0.3 % 的 μ，第三個差 1.05 %（門檻 1 %）。
-大部分的差被解釋了：第三個算例上，出廠預設的 gpufe 與 FEBio 差 7.4 %，只換「每個增量重設」差 10.4 %，再加「線搜尋後重設」降到 1.05 %；起滑前兩個增量的比值對到 0.001 以內。剩下的 1 % 落在滑動平台上，原因沒有查。
+V16（gpufe 與 FEBio 的摩擦差異能不能用黏著點規則解釋）註冊判「不通過」：三個算例裡只有第三個有差異可以解釋：前兩個算例上，出廠預設、換規則、不換規則，和 FEBio 的差都是同一個 0.32 % 與 0.31 %（規則在那裡沒有作用，所以它們不是「解釋成功」的證據）。在第三個算例上，gpufe 換成 FEBio 的規則（含每個增量第一次線搜尋後再重設一次）之後還差 1.05 %（門檻 1 %）。
+這一個算例上大部分的差被解釋了：出廠預設的 gpufe 與 FEBio 差 7.4 %，只換「每個增量重設」差 10.4 %，再加「線搜尋後重設」降到 1.05 %；起滑前兩個增量的比值對到 0.001 以內。剩下的 1 % 落在滑動平台上，原因沒有查。
 
 ## 一、方法
 
@@ -37,7 +37,7 @@ V16（gpufe 與 FEBio 的摩擦差異能不能用黏著點規則解釋）註冊�
 1. 4 個註冊名稱各跑一次、結束碼 0；程式與註冊在同一個 commit（d1e7684）；來源紀錄的 `dirty_gpufe` 是 true，原因是別條工作線的 `gpufe/verify/v17g_hold_restart.py`（證據：results/gpufe_verify/v2/v16_reg_readout.json、results/gpufe_verify/v2/GPUFE_V16_PREREGISTRATION.md）
 2. 閘門過：`reg_f` 上出廠 FEBio 拖動段前兩個增量的比值是 0.1269、0.2334，共 20 個拖動增量，與事實表相同（證據：results/gpufe_verify/v2/v16_reg_f.json、results/gpufe_verify/v2/v16_facts_f.json）
 3. 偵測對照過：`reset` 支線（少了線搜尋後那一步）在 `reg_f` 差 10.4 %，大於 5 %；最大差在第 2 個拖動增量（0.2645 對 0.2334）（證據：results/gpufe_verify/v2/v16_reg_f.json）
-4. `reset2` 支線（判定線）：`reg_a` 0.32 %、`reg_b` 0.31 % → 過；`reg_f` 1.05 % → 不過。`reg_f` 前兩個增量與 FEBio 差 −0.0003、−0.0008；最大差在第 11 個拖動增量（0.2970 對 0.2939），在滑動平台上（證據：results/gpufe_verify/v2/v16_reg_f.json、results/gpufe_verify/v2/v16_reg_readout.json）
+4. `reset2` 支線（判定線）：`reg_a` 0.32 %、`reg_b` 0.31 % → 過（這兩格三個支線的數字相同，規則沒有作用）；`reg_f` 1.05 % → 不過。`reg_f` 前兩個增量與 FEBio 差 −0.0003、−0.0008；最大差在第 11 個拖動增量（0.2970 對 0.2939），在滑動平台上（證據：results/gpufe_verify/v2/v16_reg_f.json、results/gpufe_verify/v2/v16_reg_readout.json）
 5. `rmap` 支線（對有黏著記憶的 FEBio）：`reg_a` 0.39 % → 過；`reg_b` 19.2 % → 不過，那個 FEBio 在最後 7 個增量的比值從 0.2985 掉到 0.2417 再回到 0.293 附近，gpufe 一直是 0.299；`reg_f` 那個 FEBio 沒算完 → 算不出。支線記「算不出」（證據：results/gpufe_verify/v2/v16_reg_b.json、results/gpufe_verify/v2/v16_reg_readout.json）
 6. `shipped`（出廠預設，只列出）：對出廠 FEBio 差 0.32 %、0.31 %、7.4 %（證據：results/gpufe_verify/v2/v16_reg_readout.json）
 7. 預測對錯：五項都對（判定不通過；`reg_f` 1.05 %；前兩個增量 0.001 以內；`reset` 10 %；`rmap` 三格；全部收斂）。預測直接來自同參數的開發運算（證據：results/gpufe_verify/v2/GPUFE_V16_PREREGISTRATION.md、results/gpufe_verify/v2/v16_dev_f2.json）

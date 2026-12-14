@@ -40,6 +40,7 @@ sys.path.insert(0, G); sys.path.insert(0, HERE)
 OUT = os.path.join(ROOT, 'results/gpufe_verify/v2')
 TOL_SLIP, TOL_E, TOL_OBJ, THETA, MU, T_SLIDE = 1e-3, 0.01, 1e-9, 10.0, 0.3, 0.85                       # frozen in the registration
 LEGS = dict(shipped=dict(), rmap=dict(friction_anchor='return_map'))
+START = {}          # contact state at the reference configuration of the run in progress (development read-out, see books_from_start)
 
 
 def roty(deg):
@@ -136,10 +137,19 @@ def books(recs, Wext):
     return np.array(Wc), np.array(D)
 
 
+def books_from_start(recs):
+    """development read-out added after the registered run: the same books with the contact force and the spring energy that the
+    reference state already carries (the registered books start from zero force and zero energy). Returns the lowest value of
+    D and of its change between two records."""
+    r0 = dict(recs[0], f=START['f'], Us=START['Us']); Wc, D = books([r0] + list(recs[1:]), None); D = D + START['Us']
+    return float(min(np.diff(D).min(), D.min())), float(np.abs(START['f']).sum(0)[2] / 2), float(START['Us'])
+
+
 def gpu_run(fp, opts, on):
     import feb, model as mdl, newton, contact
     d0 = contact.DELTA
     try:
+        s0 = newton.NewtonSolver(mdl.build(feb.read(fp)), dict(verbose=False, log_every=0, **opts)); START.clear(); START.update(record(s0)); del s0   # the reference state: surfaces that touch carry the rounded penalty force
         s = newton.NewtonSolver(mdl.build(feb.read(fp)), dict(verbose=False, log_every=0, **opts)); rows = []
         def cb(sol, r_): rows.append(dict(t=round(sol.t, 6), converged=bool(r_['converged']), iters=int(r_['iters']), **on(sol, r_)))
         s.run(on_increment=cb); obj = objectivity(s)
@@ -185,6 +195,7 @@ def block(tag, E, ratio, Fn=6.0, n=20, febio_only=0):
             out.update(A_frame_diff=A, A_pass=bool(A <= TOL_SLIP), B=o0, B_rotated_deck=o1, C1_balance=C1, C1_pass=bool(C1 <= TOL_E), C2_lowest_over_Wext=C2, C2_pass=bool(C2 >= -TOL_E),
                        W_ext_end=float(We[-1]), U_el_end=float(Ue[-1]), U_spring_end=float(r0[-1]['Us']), D_end=float(D[-1]), x_end=float(r0[-1]['u'][0]), stick_end=float(np.mean([s_.mean() for s_ in r0[-1]['stick']])),
                        fade_max=float(max(r['fade'] for r in r0)))
+            lo, f0, u0 = books_from_start(recs); out['dev_C2_books_from_start'] = dict(lowest_over_Wext=lo / sc, contact_force_at_reference_N=f0, spring_energy_at_reference=u0, plate_z_first_increment=float(r0[0]['u'][2]))
             out['controls'] = ctl; out['pass'] = bool(out['A_pass'] and o0['pass'] and o1['pass'] and out['C1_pass'] and out['C2_pass'])
         rep['gpufe'][name] = out
     rep['verdict'] = {k: ('not computable' if (not v.get('converged')) or not v['controls']['ok'] else ('pass' if v['pass'] else 'fail')) for k, v in rep['gpufe'].items()}

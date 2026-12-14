@@ -1,0 +1,602 @@
+{
+ "prov": {
+  "time": "2026-12-14 20:20:17",
+  "git": "1223651",
+  "dirty_gpufe": true,
+  "inputs": {},
+  "opts": {},
+  "gpu": ""
+ },
+ "febio": "biocage_simulation_test_oct2026/third_party/FEBio/cbuild_fric/bin/febio4",
+ "note": "x = plate position minus its position in the first record of the log (t 0); FEBio as shipped: the x_end of the registered V12 report on the same scale",
+ "rows": [
+  {
+   "case": "E10_r05",
+   "params": {
+    "E_up": 10.0,
+    "ratio": 0.5,
+    "Fn": 6.0,
+    "mu": 0.3
+   },
+   "history": "hold",
+   "n": 10,
+   "normal_termination": true,
+   "x_05": 0.09036268408000003,
+   "x_10": 0.09036159553000012,
+   "drift_or_change": -1.0885499999169213e-06,
+   "stop": null,
+   "gpufe_x_end": {
+    "shipped": 0.08724876033398865,
+    "narrow": 0.08726941890018014,
+    "rmap": 0.08605010681203562,
+    "rmap_narrow": 0.0860545422473955
+   },
+   "febio_as_shipped_x_end": 0.2135884734500002
+  },
+  {
+   "case": "E10_r05",
+   "params": {
+    "E_up": 10.0,
+    "ratio": 0.5,
+    "Fn": 6.0,
+    "mu": 0.3
+   },
+   "history": "hold",
+   "n": 20,
+   "normal_termination": true,
+   "x_05": 0.08909949874,
+   "x_10": 0.08909949955000007,
+   "drift_or_change": 8.100000670197005e-10,
+   "stop": null,
+   "gpufe_x_end": {
+    "shipped": 0.08706134910149887,
+    "narrow": 0.08726941890018902,
+    "rmap": 0.08604790936736895,
+    "rmap_narrow": 0.08605454224740527
+   },
+   "febio_as_shipped_x_end": 0.3384676240900002
+  },
+  {
+   "case": "E10_r05",
+   "params": {
+    "E_up": 10.0,
+    "ratio": 0.5,
+    "Fn": 6.0,
+    "mu": 0.3
+   },
+   "history": "hold",
+   "n": 40,
+   "normal_termination": true,
+   "x_05": 0.08864126884000001,
+   "x_10": 0.08864126877,
+   "drift_or_change": -7.000000579182597e-11,
+   "stop": null,
+   "gpufe_x_end": {
+    "shipped": 0.08692633215168066,
+    "narrow": 0.08701930379489098,
+    "rmap": 0.08605229128475833,
+    "rmap_narrow": 0.08605024790184213
+   },
+   "febio_as_shipped_x_end": 0.5892244823300001
+  },
+  {
+   "case": "E10_r05",
+   "params": {
+    "E_up": 10.0,
+    "ratio": 0.5,
+    "Fn": 6.0,
+    "mu": 0.3
+   },
+   "history": "cycle",
+   "n": 10,
+   "normal_termination": true,
+   "x_05": 0.09036268408000003,
+   "x_10": 0.08992681412000003,
+   "drift_or_change": -0.00043586996000000156,
+   "stop": null,
+   "gpufe_x_end": {
+    "shipped": 0.08724875458898329,
+    "narrow": 0.08726941890018014,
+    "rmap": 0.08605010160114435,
+    "rmap_narrow": 0.0860545422473955
+   },
+   "febio_as_shipped_x_end": 0.16780608226999982
+  },
+  {
+   "case": "E10_r05",
+   "params": {
+    "E_up": 10.0,
+    "ratio": 0.5,
+    "Fn": 6.0,
+    "mu": 0.3
+   },
+   "history": "cycle",
+   "n": 20,
+   "normal_termination": true,
+   "x_05": 0.08909949874,
+   "x_10": 0.08865932322999992,
+   "drift_or_change": -0.0004401755100000848,
+   "stop": null,
+   "gpufe_x_end": {
+    "shipped": 0.08706134910223295,
+    "narrow": 0.08726941890018858,
+    "rmap": 0.08599289149922584,
+    "rmap_narrow": 0.08605454224740527
+   },
+   "febio_as_shipped_x_end": 0.24727797633999993
+  },
+  {
+   "case": "E10_r05",
+   "params": {
+    "E_up": 10.0,
+    "ratio": 0.5,
+    "Fn": 6.0,
+    "mu": 0.3
+   },
+   "history": "cycle",
+   "n": 40,
+   "normal_termination": true,
+   "x_05": 0.08864126884000001,
+   "x_10": 0.08822630149000021,
+   "drift_or_change": -0.00041496734999979523,
+   "stop": null,
+   "gpufe_x_end": {
+    "shipped": 0.08692633215168066,
+    "narrow": 0.08701930379489098,
+    "rmap": 0.08602903172926202,
+    "rmap_narrow": 0.08605024790184213
+   },
+   "febio_as_shipped_x_end": 0.4068573953499999
+  },
+  {
+   "case": "E10_r09",
+   "params": {
+    "E_up": 10.0,
+    "ratio": 0.9,
+    "Fn": 6.0,
+    "mu": 0.3
+   },
+   "history": "hold",
+   "n": 10,
+   "normal_termination": false,
+   "x_05": null,
+   "x_10": null,
+   "drift_or_change": null,
+   "stop": {
+    "message": "Max nr of reformations reached.",
+    "failed_at": 0.5
+   },
+   "gpufe_x_end": {
+    "shipped": 0.21433430274630383,
+    "narrow": 0.22763005871078001,
+    "rmap": 0.16735508308682934,
+    "rmap_narrow": 0.1678047585857645
+   },
+   "febio_as_shipped_x_end": null
+  },
+  {
+   "case": "E10_r09",
+   "params": {
+    "E_up": 10.0,
+    "ratio": 0.9,
+    "Fn": 6.0,
+    "mu": 0.3
+   },
+   "history": "hold",
+   "n": 20,
+   "normal_termination": false,
+   "x_05": null,
+   "x_10": null,
+   "drift_or_change": null,
+   "stop": {
+    "message": "Max nr of reformations reached.",
+    "failed_at": 0.5
+   },
+   "gpufe_x_end": {
+    "shipped": 0.24838361991745628,
+    "narrow": 0.2760048155179786,
+    "rmap": 0.16760275766863386,
+    "rmap_narrow": 0.16777207623608725
+   },
+   "febio_as_shipped_x_end": null
+  },
+  {
+   "case": "E10_r09",
+   "params": {
+    "E_up": 10.0,
+    "ratio": 0.9,
+    "Fn": 6.0,
+    "mu": 0.3
+   },
+   "history": "hold",
+   "n": 40,
+   "normal_termination": false,
+   "x_05": null,
+   "x_10": null,
+   "drift_or_change": null,
+   "stop": {
+    "message": "Max nr of reformations reached.",
+    "failed_at": 0.5
+   },
+   "gpufe_x_end": {
+    "shipped": 0.2816113993891396,
+    "narrow": 0.2468784828312931,
+    "rmap": 0.16751386447790195,
+    "rmap_narrow": 0.1675883322008518
+   },
+   "febio_as_shipped_x_end": null
+  },
+  {
+   "case": "E10_r09",
+   "params": {
+    "E_up": 10.0,
+    "ratio": 0.9,
+    "Fn": 6.0,
+    "mu": 0.3
+   },
+   "history": "cycle",
+   "n": 10,
+   "normal_termination": false,
+   "x_05": null,
+   "x_10": null,
+   "drift_or_change": null,
+   "stop": {
+    "message": "Max nr of reformations reached.",
+    "failed_at": 0.5
+   },
+   "gpufe_x_end": {
+    "shipped": 0.19932194672659675,
+    "narrow": 0.20679157598717324,
+    "rmap": 0.16723891417382952,
+    "rmap_narrow": 0.16780475838141107
+   },
+   "febio_as_shipped_x_end": null
+  },
+  {
+   "case": "E10_r09",
+   "params": {
+    "E_up": 10.0,
+    "ratio": 0.9,
+    "Fn": 6.0,
+    "mu": 0.3
+   },
+   "history": "cycle",
+   "n": 20,
+   "normal_termination": false,
+   "x_05": null,
+   "x_10": null,
+   "drift_or_change": null,
+   "stop": {
+    "message": "Max nr of reformations reached.",
+    "failed_at": 0.5
+   },
+   "gpufe_x_end": {
+    "shipped": 0.20795617501585517,
+    "narrow": 0.21545449432817443,
+    "rmap": 0.1674806032505185,
+    "rmap_narrow": 0.1677720758284369
+   },
+   "febio_as_shipped_x_end": null
+  },
+  {
+   "case": "E10_r09",
+   "params": {
+    "E_up": 10.0,
+    "ratio": 0.9,
+    "Fn": 6.0,
+    "mu": 0.3
+   },
+   "history": "cycle",
+   "n": 40,
+   "normal_termination": false,
+   "x_05": null,
+   "x_10": null,
+   "drift_or_change": null,
+   "stop": {
+    "message": "Max nr of reformations reached.",
+    "failed_at": 0.5
+   },
+   "gpufe_x_end": {
+    "shipped": 0.22467324007189204,
+    "narrow": 0.23485669722721325,
+    "rmap": 0.16728952562870103,
+    "rmap_narrow": 0.16758833218000357
+   },
+   "febio_as_shipped_x_end": null
+  },
+  {
+   "case": "E650_r05",
+   "params": {
+    "E_up": 650.0,
+    "ratio": 0.5,
+    "Fn": 6.0,
+    "mu": 0.3
+   },
+   "history": "hold",
+   "n": 10,
+   "normal_termination": true,
+   "x_05": 0.002560457269999983,
+   "x_10": 0.002560457089999968,
+   "drift_or_change": -1.8000001489326678e-10,
+   "stop": null,
+   "gpufe_x_end": {
+    "shipped": 0.0025476885880537647,
+    "narrow": 0.0025422823236687098,
+    "rmap": 0.0025351876717902844,
+    "rmap_narrow": 0.002528436318752325
+   },
+   "febio_as_shipped_x_end": 0.004507127930000188
+  },
+  {
+   "case": "E650_r05",
+   "params": {
+    "E_up": 650.0,
+    "ratio": 0.5,
+    "Fn": 6.0,
+    "mu": 0.3
+   },
+   "history": "hold",
+   "n": 20,
+   "normal_termination": true,
+   "x_05": 0.002562464359999961,
+   "x_10": 0.0025624643699999616,
+   "drift_or_change": 1.000000082740371e-11,
+   "stop": null,
+   "gpufe_x_end": {
+    "shipped": 0.002547689466717129,
+    "narrow": 0.0025422823236687098,
+    "rmap": 0.0025354528436933865,
+    "rmap_narrow": 0.002528436318752325
+   },
+   "febio_as_shipped_x_end": 0.0064102831200001376
+  },
+  {
+   "case": "E650_r05",
+   "params": {
+    "E_up": 650.0,
+    "ratio": 0.5,
+    "Fn": 6.0,
+    "mu": 0.3
+   },
+   "history": "hold",
+   "n": 40,
+   "normal_termination": true,
+   "x_05": 0.002563795129999935,
+   "x_10": 0.002563795129999935,
+   "drift_or_change": 0.0,
+   "stop": null,
+   "gpufe_x_end": {
+    "shipped": 0.0025476897546929944,
+    "narrow": 0.0025422823236687098,
+    "rmap": 0.0025354990466646132,
+    "rmap_narrow": 0.002528436318752325
+   },
+   "febio_as_shipped_x_end": 0.010222817589999877
+  },
+  {
+   "case": "E650_r05",
+   "params": {
+    "E_up": 650.0,
+    "ratio": 0.5,
+    "Fn": 6.0,
+    "mu": 0.3
+   },
+   "history": "cycle",
+   "n": 10,
+   "normal_termination": true,
+   "x_05": 0.002560457269999983,
+   "x_10": 0.0025651914800000064,
+   "drift_or_change": 4.734210000023609e-06,
+   "stop": null,
+   "gpufe_x_end": {
+    "shipped": 0.002547688598365516,
+    "narrow": 0.0025422823236687098,
+    "rmap": 0.002534840583786613,
+    "rmap_narrow": 0.002528436318752325
+   },
+   "febio_as_shipped_x_end": 0.0038079252799998464
+  },
+  {
+   "case": "E650_r05",
+   "params": {
+    "E_up": 650.0,
+    "ratio": 0.5,
+    "Fn": 6.0,
+    "mu": 0.3
+   },
+   "history": "cycle",
+   "n": 20,
+   "normal_termination": true,
+   "x_05": 0.002562464359999961,
+   "x_10": 0.00256056264999982,
+   "drift_or_change": -1.9017100001406106e-06,
+   "stop": null,
+   "gpufe_x_end": {
+    "shipped": 0.002547689466716241,
+    "narrow": 0.0025422823236687098,
+    "rmap": 0.0025350525484191255,
+    "rmap_narrow": 0.002528436318752325
+   },
+   "febio_as_shipped_x_end": 0.005020178360000127
+  },
+  {
+   "case": "E650_r05",
+   "params": {
+    "E_up": 650.0,
+    "ratio": 0.5,
+    "Fn": 6.0,
+    "mu": 0.3
+   },
+   "history": "cycle",
+   "n": 40,
+   "normal_termination": true,
+   "x_05": 0.002563795129999935,
+   "x_10": 0.00255997991000001,
+   "drift_or_change": -3.81521999992529e-06,
+   "stop": null,
+   "gpufe_x_end": {
+    "shipped": 0.0025476897546929944,
+    "narrow": 0.0025422823236687098,
+    "rmap": 0.002535283926008214,
+    "rmap_narrow": 0.002528436318752325
+   },
+   "febio_as_shipped_x_end": 0.007447674609999844
+  },
+  {
+   "case": "E650_r09",
+   "params": {
+    "E_up": 650.0,
+    "ratio": 0.9,
+    "Fn": 6.0,
+    "mu": 0.3
+   },
+   "history": "hold",
+   "n": 10,
+   "normal_termination": false,
+   "x_05": null,
+   "x_10": null,
+   "drift_or_change": null,
+   "stop": {
+    "message": "Max nr of reformations reached.",
+    "failed_at": 0.5
+   },
+   "gpufe_x_end": {
+    "shipped": 0.005575878917531751,
+    "narrow": 0.005834851685183606,
+    "rmap": 0.0049197363031525665,
+    "rmap_narrow": 0.004961078203248315
+   },
+   "febio_as_shipped_x_end": 0.008269317549999933
+  },
+  {
+   "case": "E650_r09",
+   "params": {
+    "E_up": 650.0,
+    "ratio": 0.9,
+    "Fn": 6.0,
+    "mu": 0.3
+   },
+   "history": "hold",
+   "n": 20,
+   "normal_termination": false,
+   "x_05": null,
+   "x_10": null,
+   "drift_or_change": null,
+   "stop": {
+    "message": "Max nr of reformations reached.",
+    "failed_at": 0.5
+   },
+   "gpufe_x_end": {
+    "shipped": 0.006039176774556454,
+    "narrow": 0.006327197713267063,
+    "rmap": 0.004930833269778168,
+    "rmap_narrow": 0.004961078202873503
+   },
+   "febio_as_shipped_x_end": 0.011894538650000008
+  },
+  {
+   "case": "E650_r09",
+   "params": {
+    "E_up": 650.0,
+    "ratio": 0.9,
+    "Fn": 6.0,
+    "mu": 0.3
+   },
+   "history": "hold",
+   "n": 40,
+   "normal_termination": false,
+   "x_05": null,
+   "x_10": null,
+   "drift_or_change": null,
+   "stop": {
+    "message": "Max nr of reformations reached.",
+    "failed_at": 0.5
+   },
+   "gpufe_x_end": {
+    "shipped": 0.0066488569917513285,
+    "narrow": 0.007216742127934994,
+    "rmap": 0.00494423340713257,
+    "rmap_narrow": 0.0049579716512486716
+   },
+   "febio_as_shipped_x_end": 0.019150733440000067
+  },
+  {
+   "case": "E650_r09",
+   "params": {
+    "E_up": 650.0,
+    "ratio": 0.9,
+    "Fn": 6.0,
+    "mu": 0.3
+   },
+   "history": "cycle",
+   "n": 10,
+   "normal_termination": false,
+   "x_05": null,
+   "x_10": null,
+   "drift_or_change": null,
+   "stop": {
+    "message": "Max nr of reformations reached.",
+    "failed_at": 0.5
+   },
+   "gpufe_x_end": {
+    "shipped": 0.005354528663218394,
+    "narrow": 0.005527231326267978,
+    "rmap": 0.004912801613449647,
+    "rmap_narrow": 0.004961078126388019
+   },
+   "febio_as_shipped_x_end": 0.006911317160000152
+  },
+  {
+   "case": "E650_r09",
+   "params": {
+    "E_up": 650.0,
+    "ratio": 0.9,
+    "Fn": 6.0,
+    "mu": 0.3
+   },
+   "history": "cycle",
+   "n": 20,
+   "normal_termination": false,
+   "x_05": null,
+   "x_10": null,
+   "drift_or_change": null,
+   "stop": {
+    "message": "Max nr of reformations reached.",
+    "failed_at": 0.5
+   },
+   "gpufe_x_end": {
+    "shipped": 0.005466739325803216,
+    "narrow": 0.005725925684463062,
+    "rmap": 0.004916363043576011,
+    "rmap_narrow": 0.004961078129990915
+   },
+   "febio_as_shipped_x_end": 0.009145222819999965
+  },
+  {
+   "case": "E650_r09",
+   "params": {
+    "E_up": 650.0,
+    "ratio": 0.9,
+    "Fn": 6.0,
+    "mu": 0.3
+   },
+   "history": "cycle",
+   "n": 40,
+   "normal_termination": false,
+   "x_05": null,
+   "x_10": null,
+   "drift_or_change": null,
+   "stop": {
+    "message": "Max nr of reformations reached.",
+    "failed_at": 0.5
+   },
+   "gpufe_x_end": {
+    "shipped": 0.005620467082693592,
+    "narrow": 0.005881249567927904,
+    "rmap": 0.004922397192492101,
+    "rmap_narrow": 0.004957971630645597
+   },
+   "febio_as_shipped_x_end": 0.013624190649999868
+  }
+ ]
+}

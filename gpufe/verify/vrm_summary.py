@@ -17,7 +17,9 @@ rep = {}
 for k in ('T', 'F'):
     a = L(f'v07_repeat_dev_rm_{k}.json'); p = list(a['pairs'].values())[0]; b = list(L(f'v07_repeat_dev_rm_{k}_vs_projection.json')['pairs'].values())[0]
     w0, w1 = L(f'v20_window_v07_{k}_a.json'), L(f'v20_window_dev_rm_{k}_det1.json'); c0, c1 = w0['compare'].get('cage_vs_c4_mm', {}), w1['compare'].get('cage_vs_c4_mm', {})
-    rep[k] = dict(case=w1['case'], repeat_pass=a['pass'], bit_identical=p['bit_identical'], against_projection=dict(bit_identical=b['bit_identical'], increments=b['increments'], iterations=b['iterations'], max_abs_diff=b.get('max_abs_diff')),
+    c3 = lambda w, q: w['compare'].get('c3', {}).get(q, {}).get('max_diff'); cnt = lambda w: {q: w['counts'].get(q) for q in ('increments', 'iterations', 'cuts', 'rejected_steps')}
+    rep[k] = dict(case=w1['case'], repeat_pass=a['pass'], counts=dict(projection=cnt(w0), return_map=cnt(w1)),
+                  c3_max_diff_against_febio={q: dict(projection=c3(w0, q), return_map=c3(w1, q), febio_max_abs=w1['compare'].get('c3', {}).get(q, {}).get('febio_max_abs')) for q in ('x', 'z', 'thy', 'Fx', 'Fy', 'Fz', 'Mx', 'My', 'Mz')}, bit_identical=p['bit_identical'], against_projection=dict(bit_identical=b['bit_identical'], increments=b['increments'], iterations=b['iterations'], max_abs_diff=b.get('max_abs_diff')),
                   stop=[w0['stop'], w1['stop']], t_end=[w0['t_end'], w1['t_end']],
                   cage_vs_c4_against_febio=dict(febio_norm_last=c1.get('febio_norm_last'), projection_norm_last=c0.get('gpufe_norm_last'), return_map_norm_last=c1.get('gpufe_norm_last'),
                                                 projection_diff_last_mm=c0.get('diff_last_mm'), return_map_diff_last_mm=c1.get('diff_last_mm'), projection_max_diff_mm=c0.get('max_diff_mm'), return_map_max_diff_mm=c1.get('max_diff_mm')))
