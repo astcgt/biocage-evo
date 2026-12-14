@@ -32,7 +32,7 @@ LAWS = dict(nodes=dict(contact_points='nodes'), gauss_master=dict(contact_points
 FACE = {'cage_C3': 'cage_top', 'cage_C4': 'cage_bot'}; DELTA = 1e-5
 fb = feb.read(os.path.join(W, 'case.feb')); Xn = np.asarray(fb['X'])
 par = xplt.read(os.path.join(D, 'case.xplt')); win = xplt.read(os.path.join(W, 'case.xplt')); sid = {v: k for k, v in win['surfaces'].items()}
-rep = dict(prov=provenance(), parent=os.path.relpath(D, os.path.dirname(os.path.dirname(ROOT))), window=w, contact_delta=DELTA, laws=LAWS, face_of_interface=FACE, states={}, gates={})
+rep = dict(prov=provenance(), parent=os.path.relpath(D, os.path.dirname(ROOT)), window=w, contact_delta=DELTA, laws=LAWS, face_of_interface=FACE, states={}, gates={})
 def disp(st): return np.asarray(st['node']['displacement'][0]).reshape(-1, 3)
 def febio_side(st):
     x = Xn + disp(st); r = {}
