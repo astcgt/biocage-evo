@@ -50,7 +50,9 @@
    "note": "registered 2026-12-14: Newton solver, node rule, shipped defaults; two-block deck of gate 1c, static steps; mu 0.2, 0.3, 0.35, 0.5 at two loads (normal force about 7 N and 28 N): tangential / normal force within 1.27 % of mu (threshold 2 %); with rounding 1e-5 mm within 1.06 %. One deck family only; the error grows with the load (0.27 % at 7 N, 1.27 % at 28 N)"
   },
   "V12": {
-   "status": "OPEN"
+   "status": "FAILED_PART",
+   "audit": "results/gpufe_verify/v2/GPUFE_V12_CONCLUSION_AUDIT.md",
+   "note": "registered 2026-12-14 (block deck of the verifier role, static steps, force control, mu 0.3, normal force 6 N): with the shipped defaults a soft block (10 MPa) held at 0.9 of the friction limit drifts 0.047, 0.082, 0.115 mm in the hold for 10, 20, 40 increments (threshold 0.01 mm) and 0.021 to 0.024 mm over three load cycles; the other three cases (soft block at 0.5; 650 MPa block at 0.5 and 0.9) stay within 0.0023 mm. With the option friction_anchor=\"return_map\" (off by default) all four cases pass: drift at most 0.0007 mm, at most 0.0003 mm between the increment counts"
   },
   "V13": {
    "status": "OPEN"
@@ -197,6 +199,12 @@
    "item": "V11",
    "verdict": "通過",
    "audit": "results/gpufe_verify/v2/GPUFE_V11_CONCLUSION_AUDIT.md"
+  },
+  {
+   "name": "V12",
+   "item": "V12",
+   "verdict": "不通過",
+   "audit": "results/gpufe_verify/v2/GPUFE_V12_CONCLUSION_AUDIT.md"
   }
  ]
 }

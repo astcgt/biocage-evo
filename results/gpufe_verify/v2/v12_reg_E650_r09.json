@@ -1,0 +1,365 @@
+{
+ "params": {
+  "E_up": 650.0,
+  "ratio": 0.9,
+  "Fn": 6.0,
+  "mu": 0.3
+ },
+ "tol": 0.01,
+ "febio_only": false,
+ "runs": [
+  {
+   "history": "hold",
+   "n": 10,
+   "febio": {
+    "normal_termination": true,
+    "complete": true,
+    "x_end": 2.00826931755,
+    "drift": 0.0033048340500001494
+   },
+   "gpufe": {
+    "shipped": {
+     "converged": true,
+     "increments": 10,
+     "iterations": 15,
+     "stick_at_end": 0.6875,
+     "complete": true,
+     "x_end": 0.005575878917531751,
+     "drift": 0.0006762324149423016
+    },
+    "narrow": {
+     "converged": true,
+     "increments": 10,
+     "iterations": 38,
+     "stick_at_end": 0.8125,
+     "complete": true,
+     "x_end": 0.005834851685183606,
+     "drift": 0.0008737736955981568
+    },
+    "rmap": {
+     "converged": true,
+     "increments": 10,
+     "iterations": 15,
+     "stick_at_end": 0.25,
+     "complete": true,
+     "x_end": 0.0049197363031525665,
+     "drift": 2.008980056311671e-05
+    },
+    "rmap_narrow": {
+     "converged": true,
+     "increments": 10,
+     "iterations": 29,
+     "stick_at_end": 0.875,
+     "complete": true,
+     "x_end": 0.004961078203248315,
+     "drift": 2.1366330926753108e-10
+    }
+   }
+  },
+  {
+   "history": "hold",
+   "n": 20,
+   "febio": {
+    "normal_termination": true,
+    "complete": true,
+    "x_end": 2.01189453865,
+    "drift": 0.006615194970000182
+   },
+   "gpufe": {
+    "shipped": {
+     "converged": true,
+     "increments": 20,
+     "iterations": 23,
+     "stick_at_end": 0.875,
+     "complete": true,
+     "x_end": 0.006039176774556454,
+     "drift": 0.0011386531830557267
+    },
+    "narrow": {
+     "converged": true,
+     "increments": 20,
+     "iterations": 73,
+     "stick_at_end": 0.6875,
+     "complete": true,
+     "x_end": 0.006327197713267063,
+     "drift": 0.0013661197236820577
+    },
+    "rmap": {
+     "converged": true,
+     "increments": 20,
+     "iterations": 23,
+     "stick_at_end": 0.25,
+     "complete": true,
+     "x_end": 0.004930833269778168,
+     "drift": 3.1124818943961685e-05
+    },
+    "rmap_narrow": {
+     "converged": true,
+     "increments": 20,
+     "iterations": 49,
+     "stick_at_end": 1.0,
+     "complete": true,
+     "x_end": 0.004961078202873503,
+     "drift": 2.1328849797441762e-10
+    }
+   }
+  },
+  {
+   "history": "hold",
+   "n": 40,
+   "febio": {
+    "normal_termination": true,
+    "complete": true,
+    "x_end": 2.01915073344,
+    "drift": 0.013231876559999911
+   },
+   "gpufe": {
+    "shipped": {
+     "converged": true,
+     "increments": 40,
+     "iterations": 42,
+     "stick_at_end": 0.875,
+     "complete": true,
+     "x_end": 0.0066488569917513285,
+     "drift": 0.0017879871071855291
+    },
+    "narrow": {
+     "converged": true,
+     "increments": 40,
+     "iterations": 147,
+     "stick_at_end": 0.75,
+     "complete": true,
+     "x_end": 0.007216742127934994,
+     "drift": 0.0022708909359834273
+    },
+    "rmap": {
+     "converged": true,
+     "increments": 40,
+     "iterations": 42,
+     "stick_at_end": 0.25,
+     "complete": true,
+     "x_end": 0.00494423340713257,
+     "drift": 4.350616336434854e-05
+    },
+    "rmap_narrow": {
+     "converged": true,
+     "increments": 40,
+     "iterations": 91,
+     "stick_at_end": 1.0,
+     "complete": true,
+     "x_end": 0.0049579716512486716,
+     "drift": 2.1393375959632976e-10
+    }
+   }
+  },
+  {
+   "history": "cycle",
+   "n": 10,
+   "febio": {
+    "normal_termination": true,
+    "complete": true,
+    "x_end": 2.00691131716,
+    "ratchet": 0.0012861983800003252,
+    "hold": 0.0006606352800000437
+   },
+   "gpufe": {
+    "shipped": {
+     "converged": true,
+     "increments": 10,
+     "iterations": 15,
+     "stick_at_end": 0.8125,
+     "complete": true,
+     "x_end": 0.005354528663218394,
+     "ratchet": 0.00036546194809750077,
+     "hold": 8.942021253144361e-05
+    },
+    "narrow": {
+     "converged": true,
+     "increments": 10,
+     "iterations": 36,
+     "stick_at_end": 0.5,
+     "complete": true,
+     "x_end": 0.005527231326267978,
+     "ratchet": 0.000388596558558163,
+     "hold": 0.00017755677812480997
+    },
+    "rmap": {
+     "converged": true,
+     "increments": 10,
+     "iterations": 21,
+     "stick_at_end": 0.25,
+     "complete": true,
+     "x_end": 0.004912801613449647,
+     "ratchet": 9.327810055470565e-06,
+     "hold": 3.8273008047262636e-06
+    },
+    "rmap_narrow": {
+     "converged": true,
+     "increments": 10,
+     "iterations": 33,
+     "stick_at_end": 0.8125,
+     "complete": true,
+     "x_end": 0.004961078126388019,
+     "ratchet": 1.2719425512841553e-10,
+     "hold": 9.608758233525805e-12
+    }
+   }
+  },
+  {
+   "history": "cycle",
+   "n": 20,
+   "febio": {
+    "normal_termination": true,
+    "complete": true,
+    "x_end": 2.00914522282,
+    "ratchet": 0.002543271760000021,
+    "hold": 0.0013226073800001181
+   },
+   "gpufe": {
+    "shipped": {
+     "converged": true,
+     "increments": 20,
+     "iterations": 23,
+     "stick_at_end": 0.75,
+     "complete": true,
+     "x_end": 0.005466739325803216,
+     "ratchet": 0.00036560438726285227,
+     "hold": 0.00020061134703963646
+    },
+    "narrow": {
+     "converged": true,
+     "increments": 20,
+     "iterations": 67,
+     "stick_at_end": 0.6875,
+     "complete": true,
+     "x_end": 0.005725925684463062,
+     "ratchet": 0.000388596558558163,
+     "hold": 0.00037625113631944984
+    },
+    "rmap": {
+     "converged": true,
+     "increments": 20,
+     "iterations": 25,
+     "stick_at_end": 0.25,
+     "complete": true,
+     "x_end": 0.004916363043576011,
+     "ratchet": 9.634485649279156e-06,
+     "hold": 7.0201070925257625e-06
+    },
+    "rmap_narrow": {
+     "converged": true,
+     "increments": 20,
+     "iterations": 61,
+     "stick_at_end": 0.9375,
+     "complete": true,
+     "x_end": 0.004961078129990915,
+     "ratchet": 1.3155787570440225e-10,
+     "hold": 8.848033417052648e-12
+    }
+   }
+  },
+  {
+   "history": "cycle",
+   "n": 40,
+   "febio": {
+    "normal_termination": true,
+    "complete": true,
+    "x_end": 2.01362419065,
+    "ratchet": 0.005059062449999985,
+    "hold": 0.0026462713199997268
+   },
+   "gpufe": {
+    "shipped": {
+     "converged": true,
+     "increments": 40,
+     "iterations": 42,
+     "stick_at_end": 0.8125,
+     "complete": true,
+     "x_end": 0.005620467082693592,
+     "ratchet": 0.0003263199008447515,
+     "hold": 0.0004332772972830412
+    },
+    "narrow": {
+     "converged": true,
+     "increments": 40,
+     "iterations": 133,
+     "stick_at_end": 0.6875,
+     "complete": true,
+     "x_end": 0.005881249567927904,
+     "ratchet": 0.00038865350975347823,
+     "hold": 0.0005467448662228591
+    },
+    "rmap": {
+     "converged": true,
+     "increments": 40,
+     "iterations": 44,
+     "stick_at_end": 0.25,
+     "complete": true,
+     "x_end": 0.004922397192492101,
+     "ratchet": 9.501842930692561e-06,
+     "hold": 1.2168105793186612e-05
+    },
+    "rmap_narrow": {
+     "converged": true,
+     "increments": 40,
+     "iterations": 122,
+     "stick_at_end": 0.875,
+     "complete": true,
+     "x_end": 0.004957971630645597,
+     "ratchet": 1.4472822940092556e-10,
+     "hold": 4.86024553936204e-11
+    }
+   }
+  }
+ ],
+ "summary": {
+  "febio": {
+   "verdict": "fail",
+   "worst": 0.013231876559999911,
+   "spread_over_n": 0.010881415890000135
+  },
+  "shipped": {
+   "verdict": "pass",
+   "worst": 0.0017879871071855291,
+   "spread_over_n": 0.0010729780742195771
+  },
+  "narrow": {
+   "verdict": "pass",
+   "worst": 0.0022708909359834273,
+   "spread_over_n": 0.0013818904427513878
+  },
+  "rmap": {
+   "verdict": "pass",
+   "worst": 4.350616336434854e-05,
+   "spread_over_n": 2.4497103980003487e-05
+  },
+  "rmap_narrow": {
+   "verdict": "pass",
+   "worst": 2.1393375959632976e-10,
+   "spread_over_n": 3.106551999643159e-06
+  }
+ },
+ "prov": {
+  "time": "2026-12-14 18:40:52",
+  "git": "3b91466",
+  "dirty_gpufe": true,
+  "inputs": {},
+  "opts": {},
+  "gpu": "0"
+ },
+ "legs": {
+  "shipped": {},
+  "narrow": {
+   "res_abs": "deck",
+   "contact_delta": 1e-05
+  },
+  "rmap": {
+   "friction_anchor": "return_map"
+  },
+  "rmap_narrow": {
+   "res_abs": "deck",
+   "contact_delta": 1e-05,
+   "friction_anchor": "return_map"
+  }
+ }
+}

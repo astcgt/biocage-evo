@@ -1,0 +1,156 @@
+{
+ "prov": {
+  "time": "2026-12-14 18:40:59",
+  "git": "3b91466",
+  "dirty_gpufe": true,
+  "inputs": {},
+  "opts": {},
+  "gpu": "0"
+ },
+ "reports": {
+  "reg_E10_r05": {
+   "params": {
+    "E_up": 10.0,
+    "ratio": 0.5,
+    "Fn": 6.0,
+    "mu": 0.3
+   },
+   "summary": {
+    "febio": {
+     "verdict": "fail",
+     "worst": 0.4562335646400002,
+     "spread_over_n": 0.3756360088799999
+    },
+    "shipped": {
+     "verdict": "pass",
+     "worst": 0.0013254240282964957,
+     "spread_over_n": 0.00032242818230798775
+    },
+    "narrow": {
+     "verdict": "pass",
+     "worst": 0.0012148770609083925,
+     "spread_over_n": 0.00025011510529804326
+    },
+    "rmap": {
+     "verdict": "pass",
+     "worst": 0.00031198429416656737,
+     "spread_over_n": 4.3819173893844265e-06
+    },
+    "rmap_narrow": {
+     "verdict": "pass",
+     "worst": 4.098028583143787e-10,
+     "spread_over_n": 4.294345563149449e-06
+    }
+   }
+  },
+  "reg_E10_r09": {
+   "params": {
+    "E_up": 10.0,
+    "ratio": 0.9,
+    "Fn": 6.0,
+    "mu": 0.3
+   },
+   "summary": {
+    "febio": {
+     "verdict": "not computable"
+    },
+    "shipped": {
+     "verdict": "fail",
+     "worst": 0.11499361628056892,
+     "spread_over_n": 0.06727709664283577
+    },
+    "narrow": {
+     "verdict": "fail",
+     "worst": 0.10842147343492714,
+     "spread_over_n": 0.048374756807198604
+    },
+    "rmap": {
+     "verdict": "pass",
+     "worst": 0.0007266861662351687,
+     "spread_over_n": 0.0002476745818045245
+    },
+    "rmap_narrow": {
+     "verdict": "pass",
+     "worst": 1.6989261109046083e-08,
+     "spread_over_n": 0.0002164263849127046
+    }
+   }
+  },
+  "reg_E650_r05": {
+   "params": {
+    "E_up": 650.0,
+    "ratio": 0.5,
+    "Fn": 6.0,
+    "mu": 0.3
+   },
+   "summary": {
+    "febio": {
+     "verdict": "pass",
+     "worst": 0.006944828630000011,
+     "spread_over_n": 0.00571568965999969
+    },
+    "shipped": {
+     "verdict": "pass",
+     "worst": 1.4086611936470206e-05,
+     "spread_over_n": 1.1666392296660888e-09
+    },
+    "narrow": {
+     "verdict": "pass",
+     "worst": 1.3846009651707902e-05,
+     "spread_over_n": 0.0
+    },
+    "rmap": {
+     "verdict": "pass",
+     "worst": 1.8204892224815694e-06,
+     "spread_over_n": 3.1137487432886246e-07
+    },
+    "rmap_narrow": {
+     "verdict": "pass",
+     "worst": 4.735323244631218e-12,
+     "spread_over_n": 0.0
+    }
+   }
+  },
+  "reg_E650_r09": {
+   "params": {
+    "E_up": 650.0,
+    "ratio": 0.9,
+    "Fn": 6.0,
+    "mu": 0.3
+   },
+   "summary": {
+    "febio": {
+     "verdict": "fail",
+     "worst": 0.013231876559999911,
+     "spread_over_n": 0.010881415890000135
+    },
+    "shipped": {
+     "verdict": "pass",
+     "worst": 0.0017879871071855291,
+     "spread_over_n": 0.0010729780742195771
+    },
+    "narrow": {
+     "verdict": "pass",
+     "worst": 0.0022708909359834273,
+     "spread_over_n": 0.0013818904427513878
+    },
+    "rmap": {
+     "verdict": "pass",
+     "worst": 4.350616336434854e-05,
+     "spread_over_n": 2.4497103980003487e-05
+    },
+    "rmap_narrow": {
+     "verdict": "pass",
+     "worst": 2.1393375959632976e-10,
+     "spread_over_n": 3.106551999643159e-06
+    }
+   }
+  }
+ },
+ "legs": {
+  "shipped": "fail",
+  "narrow": "fail",
+  "rmap": "pass",
+  "rmap_narrow": "pass"
+ }
+}
