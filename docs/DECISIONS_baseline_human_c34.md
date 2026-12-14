@@ -701,7 +701,7 @@ Decisions agreed with the PI during the review sessions. Anything not listed is 
 ## Free-form evolutionary design (evo), PI 2026-10-25
 Goal (PI): PLCL-only BIOCAGE, shape and material grown freely (evolution-like) to go beyond human-imagined designs; minimum
 constraints = surgery-compatible + no nerve / bone harm; maximum freedom otherwise. Plan: `human_study/evo/PLAN.md`.
-- Roles: four adversarial AI roles (Claude, headless) + a computational engine (evolution + simulation):
+- Roles: four adversarial AI roles (headless LLM agents) + a computational engine (evolution + simulation):
   designer (free ideation / mutation), verifier (reliability + reproducibility of the evaluation pipeline),
   safety guard (minimum purpose + nerve / bone safety), red team (finds and amplifies holes in all others, reports options).
 - Space: STRICTLY inside the disc space (inset footprint, between the endplates); no bone penetration (no teeth / keels / screws),
@@ -731,7 +731,7 @@ constraints = surgery-compatible + no nerve / bone harm; maximum freedom otherwi
   (6) twist in flexion / extension (I-001): define precisely, search literature, analyse, propose fixes before using the numbers;
   (7) AL objective: wait for the real-friction GPU results before changing it;
   (8) start verifier, safety guard, red team now (designer later);
-  (9) all roles on claude-opus-5-5, observe for one day.
+  (9) all roles on the largest model, observe for one day.
 - 2026-10-26 BUG FOUND (I-001, while analysing the 'twist in flexion'): h14 physio moment curves lacked the window-start
   point (ts, 0), so each moment ramped from t 3.5 instead of starting at its own window: at the flexion peak C3 also carried
   Rx 299 / Rz 166 N mm, at the right-LB peak Rz 833 N mm (p062 C3pot.txt). Every physio run so far (76 AL pre-runs,
@@ -755,7 +755,7 @@ constraints = surgery-compatible + no nerve / bone harm; maximum freedom otherwi
   radiographic marker for now, imaging follow-up assumed possible (out of scope); (d) insertion: any feasible insertion method
   may be considered (oblique, staged, ...); the 53-60 % compression needed for a front slide-in and the permanent-set risk of
   hard PLCL must be faced: analyst to research surgical distraction / endplate preparation practice; (e) commit the work
-  (author austonliuyi only, no Claude attribution).
+  (author austonliuyi only, no tool attribution).
 - 2026-10-26 insertion feasibility (analyst, for PI): native C3-C4 gap in the footprint 2.95-5.30 mm (concave endplates, tallest
   in the middle). A contour-matched cage (design A, all AL designs) slid in from anterior WITHOUT compression needs an extra
   transient parallel distraction of 2.35 mm beyond the final distraction d (total 2.85-3.85 mm over native for d 0.5-1.5);

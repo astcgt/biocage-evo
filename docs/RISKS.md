@@ -1,6 +1,6 @@
 # Risk analysis (2026-10-31)
 
-L / M / H = likelihood and impact. Owner = who watches it (integrator = main Claude session; roles as in GOVERNANCE.md).
+L / M / H = likelihood and impact. Owner = who watches it (integrator = main session; roles as in GOVERNANCE.md).
 
 ## A. Scientific validity of the main claim
 

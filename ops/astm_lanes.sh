@@ -7,8 +7,8 @@
 # for lane R (11-20 11:10: p077/.claim/lane_R, so F skips it and R ends with it): batch.sh has no claim check. Marker ASTM LANE <L> DONE.
 L=$1; [ "$L" = F ] || [ "$L" = R ] || { echo "usage: $0 F|R"; exit 2; }
 cd /raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026
-A=human_study/al_v2; EV=../biocage-evo; mkdir -p /tmp/claude-1024
-python - <<'P' | { [ "$L" = R ] && tac || cat; } > /tmp/claude-1024/astm_list_$L.txt
+A=human_study/al_v2; EV=../biocage-evo; mkdir -p /tmp/biocage_lanes
+python - <<'P' | { [ "$L" = R ] && tac || cat; } > /tmp/biocage_lanes/astm_list_$L.txt
 import json
 E='/raid/jupyter-alz.ee09/projects/claude-work/biocage-evo/'
 cls=json.load(open(E+'results/method/split/verdict_classes_merged.json'))['classes']; fr=json.load(open(E+'results/method/fric/verdicts.json'))
@@ -28,5 +28,5 @@ while read p src; do
   done
   wait
   echo "$(date +%H:%M) $p $(python $EV/methods/e11_astm.py $d $EV/results/method/e11/$p.json | tail -1)"
-done < /tmp/claude-1024/astm_list_$L.txt
+done < /tmp/biocage_lanes/astm_list_$L.txt
 echo "ASTM LANE $L DONE"

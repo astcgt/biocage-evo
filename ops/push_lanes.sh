@@ -8,8 +8,8 @@
 # Marker PUSH LANE <tag> DONE in pilot_push/batch_lane<tag>.log.
 G=$1; L=$2; shift 2; [ -n "$G" ] && [ -n "$L" ] && [ $# -gt 0 ] || { echo "usage: $0 <gpu> <lane tag> <design...>"; exit 2; }
 cd /raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026
-A=human_study/al_v2; mkdir -p /tmp/claude-1024
-python - "$@" <<'P' > /tmp/claude-1024/push_lanes_$L.txt
+A=human_study/al_v2; mkdir -p /tmp/biocage_lanes
+python - "$@" <<'P' > /tmp/biocage_lanes/push_lanes_$L.txt
 import json, sys
 E='/raid/jupyter-alz.ee09/projects/claude-work/biocage-evo/'
 cls=json.load(open(E+'results/method/split/verdict_classes_merged.json'))['classes']; fr=json.load(open(E+'results/method/fric/verdicts.json'))
@@ -31,5 +31,5 @@ while read p set cd dst; do
     sleep 300
   done
   echo "$(date +%H:%M) $p push_post $(python -c "import json;print(json.load(open('$d/resources_push_post.json')).get('normal'))" 2>/dev/null)"
-done < /tmp/claude-1024/push_lanes_$L.txt
+done < /tmp/biocage_lanes/push_lanes_$L.txt
 echo "PUSH LANE $L DONE"

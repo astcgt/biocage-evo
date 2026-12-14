@@ -47,6 +47,15 @@ def one(job):
     # must not reuse the read-out of the mu 0.35 window of the same design -> the set is part of the tag for those sets
     _set = os.path.relpath(cd, R).split('/')[0]; tag = f'{cfg}__{p}__{wn}' if not _set.startswith('pilot_mu03') else f'{cfg}__{_set}__{p}__{wn}'; res = dict(config=cfg, design=p, window=wn, case_dir=os.path.relpath(cd, R), eval_point=evp)
     if not os.path.exists(os.path.join(cd, 'case.xplt')): res['status'] = 'no_xplt'; return res
+    # 2026-12-08: a cached read-out is used only for the window directory that produced it (<tag>.src names it); another source of the same
+    # design and window (another set, another run directory) drops the cached files and is read again
+    rel = os.path.relpath(cd, R); srcf = os.path.join(OUT, f'{tag}.src')
+    try: same = open(srcf).read().strip() == rel
+    except OSError: same = False
+    if not same:
+        for x in ('e04', 'e06', 't19rom', 'e06rom'):
+            if os.path.exists(os.path.join(OUT, f'{tag}.{x}.json')): os.remove(os.path.join(OUT, f'{tag}.{x}.json'))
+        open(srcf, 'w').write(rel + '\n')
     if cfg == 'FRIC' and evp in ('ROM', 'rom'):                     # friction windows judged at the intact ROM: read T19 / e06 there, not at e04's drive-end bracket
         import e04_dislocation as e4, e06_hard_stress as e6
         try:

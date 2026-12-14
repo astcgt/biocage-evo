@@ -255,6 +255,8 @@ reference runs.
 
 ---
 
+**Note on tool names and agent records (2026-12-08).** The role programs under `roles/` call a language-model agent tool by its command name; that is part of the study design (section 3). `work/agents/` holds the agent work records committed up to 2026-12-08; new records are not committed (`.gitignore`). Result files written by the programs carry absolute paths, which contain the name of the parent folder of this checkout.
+
 ## 8. Limitations
 
 - One subject-specific, idealised left-right symmetric C3-C4 model; patient variability is not yet included.

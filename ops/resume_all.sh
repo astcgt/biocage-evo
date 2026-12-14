@@ -1,7 +1,7 @@
 #!/bin/bash
 # Bring all unattended BIOCAGE work back after a Jupyter server stop / cull (which kills every process of this account).
 # Idempotent: starts only what is not already running. Called by ~/.jupyter/jupyter_server_config.py at every server start.
-# the server-start PATH lacks ~/.local/bin (claude) and cuda: without this, foreman / role rounds fail "claude: command not found" (11-01 23:21)
+# the server-start PATH lacks ~/.local/bin (the agent CLI) and cuda: without this, foreman / role rounds fail with "command not found" (11-01 23:21)
 export PATH="/raid/jupyter-alz.ee09/.local/bin:/raid/jupyter-alz.ee09/bin:/usr/local/cuda/bin:$PATH"
 OLD="/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026"
 EVO="$(cd "$(dirname "$0")/.." && pwd)"
@@ -287,7 +287,7 @@ for a in "biocage_pushB0:0:0:" "biocage_pushB1:3:1:p110 p114 p120" "biocage_push
   IFS=: read -r s g l ds <<< "$a"; f=$OLD/$A/pilot_push/batch_lane$l.log
   if [ -f "$f" ] && ! grep -q "PUSH LANE $l DONE" "$f" && ! tmux has-session -t $s 2>/dev/null && ! pgrep -u "$USER" -f "pilot_push/push_batch.sh $g $l " >/dev/null && ! pgrep -u "$USER" -f "ops/push_lanes.sh $g $l " >/dev/null; then
     if [ -z "$ds" ]; then
-      tmux new-session -d -s $s "mkdir -p /tmp/claude-1024; cd '$OLD/$A' && bash pilot_push/push_batch.sh $g $l 2 2>&1 | tee -a pilot_push/batch_lane$l.log"
+      tmux new-session -d -s $s "mkdir -p /tmp/biocage_lanes; cd '$OLD/$A' && bash pilot_push/push_batch.sh $g $l 2 2>&1 | tee -a pilot_push/batch_lane$l.log"
     else
       tmux new-session -d -s $s "bash '$EVO/ops/push_lanes.sh' $g $l $ds 2>&1 | tee -a '$f'; sleep 86400"
     fi
@@ -297,7 +297,7 @@ done
 # resources.json (an interrupted test re-runs, ~5 min). Marker ASTM BATCH DONE (foreman 11-19 12:0x)
 f=$OLD/$A/astm_f2077/batch.log
 if [ -f "$f" ] && ! grep -q 'ASTM BATCH DONE' "$f" && ! ls $OLD/$A/astm_f2077/lane_*.log >/dev/null 2>&1 && ! tmux has-session -t biocage_astm 2>/dev/null && ! pgrep -u "$USER" -f "astm_f2077/batch.sh" >/dev/null; then
-  tmux new-session -d -s biocage_astm "mkdir -p /tmp/claude-1024; cd '$OLD/$A' && bash astm_f2077/batch.sh 2>&1 | tee -a astm_f2077/batch.log"
+  tmux new-session -d -s biocage_astm "mkdir -p /tmp/biocage_lanes; cd '$OLD/$A' && bash astm_f2077/batch.sh 2>&1 | tee -a astm_f2077/batch.log"
 fi
 # ASTM 2-lane hand-over (ops/astm_lanes.sh F|R, tmux biocage_astmF / biocage_astmR, log astm_f2077/lane_<L>.log): once a lane log
 # exists batch.sh is not restarted; a lane re-takes its own claims, skips e11 / resources.json. Marker ASTM LANE <L> DONE (foreman 11-20 08:1x)
@@ -374,6 +374,16 @@ for a in "0:p075 p093" "1:p039 p064"; do
     if tmux has-session -t biocage_push2r 2>/dev/null; then tmux new-window -t biocage_push2r "$cmd"; else tmux new-session -d -s biocage_push2r "$cmd"; fi
   fi
 done
+# 11-22 19:1x push2 retry split lanes ops/push2r_split.sh <gpu> 4 <design> (tmux biocage_push2r): p114 GPU 1, p094 GPU 2, off the serial
+# GPU 0 retry lane (finish_lane.sh push2 leaves both out). Marker PUSH2 SPLIT <gpu> DONE in push2_split_<log>.log (foreman 11-22 19:1x)
+# + p143 GPU 2, log push2_split_g2b.log (foreman 11-22 20:14)
+for a in "1:p114:g1" "2:p094:g2" "2:p143:g2b"; do
+  IFS=: read -r g ds l <<< "$a"; f=$OLD/$A/pilot_push/push2_split_$l.log
+  if [ -f "$f" ] && ! grep -q "PUSH2 SPLIT $g DONE" "$f" && ! pgrep -u "$USER" -f "push2r_split.sh $g 4 $ds" >/dev/null && ! pgrep -u "$USER" -f "push2r_lane.sh $g 4 $ds" >/dev/null; then
+    cmd="bash '$EVO/ops/push2r_split.sh' $g 4 $ds >> '$f' 2>&1"
+    if tmux has-session -t biocage_push2r 2>/dev/null; then tmux new-window -t biocage_push2r "$cmd"; else tmux new-session -d -s biocage_push2r "$cmd"; fi
+  fi
+done
 # 11-21 14:40 pilot_mu03/drive_mu03rN.sh (tmux biocage_mu03N, by hand) = 2 h51 halves; G half moved 14:46 from GPU 5 (other user 39.7 / 40 GB)
 # to GPU 4 via ops/mu03rN_lane.sh G 4 (tmux biocage_mu03NG). Relaunch each half on its own: marker h51 RELG_PL DONE in drive_N_<half>.log
 # (not MU03RN DONE, the driver echoes it when fric alone ends). Guards: the driver, the lane script, the half's h51 run (foreman 11-21 14:5x)
@@ -386,8 +396,12 @@ for a in "fric:0,3:p014:extension" "G:4:p095:extension"; do
 done
 # 11-21 15:20 pilot_mu03/drive_mu03r_e.sh fric 0 / G 1 / G 3 (tmux biocage_mu03e, by hand): h51 build skips valid dirs, run skips done
 # windows; relaunch through ops/mu03e_lane.sh (resumes an interrupted h18 insertion first). Marker MU03R_E <kind> lane <gpu> DONE (foreman 11-21 15:5x)
-for a in "fric:0:drive_e_fric.log:p036 p066 p067 p094 p124 p146" "G:1:drive_e_G1.log:p039 p050 p064 p068 p071 p082 p084 p088 p097" \
-         "G:3:drive_e_G3.log:p101 p109 p116 p121 p127 p130 p140 p149"; do
+# 11-22 16:13 G 0 p097 (foreman, tmux biocage_mu03e): G1's last design moved to idle GPU 0; p097 left out of the G:1 resume list so only
+# one wrapper resumes its insertion (the live G1 driver still has p097 in its argv and skips it via the p097_gpu0 dir / done markers)
+# 11-22 18:1x G 3 p088 (foreman, log drive_e_G3_p088.log: drive_e_G3.log already holds lane 3's DONE): G1's p088 moved to idle GPU 3,
+# left out of the G:1 list; the live G1 driver is kill -STOPped until G0 + G3_p088 are DONE (ops/g1_release.sh), then skips p088 / p097
+for a in "fric:0:drive_e_fric.log:p036 p066 p067 p094 p124 p146" "G:1:drive_e_G1.log:p039 p050 p064 p068 p071 p082 p084" \
+         "G:3:drive_e_G3.log:p101 p109 p116 p121 p127 p130 p140 p149" "G:0:drive_e_G0.log:p097" "G:3:drive_e_G3_p088.log:p088"; do
   IFS=: read -r k g lg ds <<< "$a"; f=$OLD/$A/pilot_mu03/$lg
   if [ -f "$f" ] && ! grep -q "MU03R_E $k lane $g DONE" "$f" && ! pgrep -u "$USER" -f "drive_mu03r_e.sh $k $g " >/dev/null && ! pgrep -u "$USER" -f "mu03e_lane.sh $k $g " >/dev/null; then
     cmd="bash '$EVO/ops/mu03e_lane.sh' $k $g $ds >> '$f' 2>&1"
@@ -466,9 +480,115 @@ for a in "push2:$OLD/$A/pilot_push/push2_retry.log:PUSH2 FINISH DONE:push2_finis
     if tmux has-session -t =biocage_finish 2>/dev/null; then tmux new-window -t =biocage_finish "$cmd"; else tmux new-session -d -s biocage_finish "$cmd"; fi
   fi
 done
+# 2026-12-08 mu 0.3 8-cycle campaign (PI pending item 20 option A; pre-registration results/method/e10/CYC8M03_PREREGISTRATION.md):
+# 5 lanes (12-09: p111 / p131 moved to a 6th list "6:p111 p131", retire watcher ops/cyc8m03_retire.sh; 16:5x p065 moved to "6:p065", lane-script guard skips 3:p065; 17:5x p131 moved to "3:p131", guard skips 6:p131; 19:5x p101 moved to "6:p101", guard skips 5:p101) ops/cyc8m03_drive.sh <gpu> 6 <designs> in tmux biocage_cyc8m03; the lane script skips finished stages, so relaunching a
+# lane resumes its list. Done = "LANE <gpu> [<designs>] DONE" in pilot_cyc8m03/lanes.log.
+f=$OLD/$A/pilot_cyc8m03/lanes.log
+for a in "3:p036 p039 p066 p088" "5:p124 p052 p067 p101" "6:p077 p064 p094 p120 p146" "6:p111 p131" "6:p065" "0:p139 p082 p105 p121" "3:p140 p063 p083 p110 p129 p065" "3:p131" "6:p101"; do
+  IFS=: read -r g ds <<< "$a"
+  if [ -f "$f" ] && ! grep -qF "LANE $g [$ds] DONE" "$f" && ! pgrep -u "$USER" -f "cyc8m03_drive.sh $g 6 $ds" >/dev/null; then
+    cmd="bash '$EVO/ops/cyc8m03_drive.sh' $g 6 $ds"
+    if tmux has-session -t =biocage_cyc8m03 2>/dev/null; then tmux new-window -t =biocage_cyc8m03 "$cmd"; else tmux new-session -d -s biocage_cyc8m03 "$cmd"; fi
+  fi
+done
+# 2026-12-08 gap lane (platform capability rows DIV-03 / NUM-16; pre-registrations results/method/fric/MU03_DT_PILOT_PREREGISTRATION.md and
+# results/method/numconv/NUM16_LAYERFIX_PREREGISTRATION.md): platform human_study/al_v2/gap_1208/gap_lane.sh <gpu> 2 in tmux biocage_gap, 2 threads
+# behind wait_quota.sh; the script skips finished stages. Done = "GAP_LANE_DONE" in gap_1208/lane.log.
+f=$OLD/$A/gap_1208/lane.log
+if [ -f "$f" ] && ! grep -qF "GAP_LANE_DONE" "$f" && ! pgrep -u "$USER" -f "gap_1208/gap_lane.sh" >/dev/null; then
+  tmux has-session -t =biocage_gap 2>/dev/null || tmux new-session -d -s biocage_gap "cd '$OLD' && bash $A/gap_1208/gap_lane.sh 6 2 >> $A/gap_1208/lane.log 2>&1"
+fi
+# 2026-12-08 gap lane 2 (second run of the p104 mu 0.3 small-step pilot; pre-registration results/method/fric/MU03_DT_PILOT2_PREREGISTRATION.md):
+# waits for lane 1 itself; at most two starts (file attempts in the case directory). Done = "GAP_LANE2_DONE" in gap_1208/lane2.log.
+f=$OLD/$A/gap_1208/lane2.log
+if [ -f "$f" ] && ! grep -qF "GAP_LANE2_DONE" "$f" && ! pgrep -u "$USER" -f "gap_1208/gap_lane2.sh" >/dev/null; then
+  tmux has-session -t =biocage_gap2 2>/dev/null || tmux new-session -d -s biocage_gap2 "cd '$OLD' && bash $A/gap_1208/gap_lane2.sh 6 2 >> $A/gap_1208/lane2.log 2>&1"
+fi
+# 2026-12-08 gap lane 3 (8 process-G extension windows at mu 0.3 with window step 0.005; pre-registration results/method/fric/MU03_DT_EXT_PREREGISTRATION.md):
+# one start per window (file attempts in each case directory), so a restart skips a window that was interrupted. Done = "GAP_LANE3_DONE" in gap_1208/lane3.log.
+f=$OLD/$A/gap_1208/lane3.log
+if [ -f "$f" ] && ! grep -qF "GAP_LANE3_DONE" "$f" && ! pgrep -u "$USER" -f "gap_1208/gap_lane3.sh" >/dev/null; then
+  tmux has-session -t =biocage_gap3 2>/dev/null || tmux new-session -d -s biocage_gap3 "cd '$OLD' && bash $A/gap_1208/gap_lane3.sh run 6 2 >> $A/gap_1208/lane3.log 2>&1"
+fi
+# 2026-12-11 05:39 platform smoke lanes (new design smoke_A: p901 GPU 3, p902 GPU 6; not a verdict source), started by hand in tmux
+# biocage_smoke_<pid> as human_study/al_v2/gap_1208/smoke_1211/lane.sh <gpu> <pid>; the lane skips stages with a <pid>_<stage>.done marker.
+# Done = "LANE DONE <pid>" in smoke_1211/lane_<pid>.log (foreman 12-11 05:4x)
+for gp in 3:p901 6:p902; do
+  g=${gp%%:*}; p=${gp#*:}; f=$OLD/$A/gap_1208/smoke_1211/lane_$p.log
+  if [ -f "$f" ] && ! grep -qF "LANE DONE $p" "$f" && ! pgrep -u "$USER" -f "smoke_1211/lane.sh [0-9] $p" >/dev/null; then
+    tmux has-session -t =biocage_smoke_$p 2>/dev/null || tmux new-session -d -s biocage_smoke_$p "cd '$OLD' && bash $A/gap_1208/smoke_1211/lane.sh $g $p"
+  fi
+done
+# 2026-12-12 13:2x tied-stage smoke lanes (smoke_A prerun + split: p901 GPU 3, p902 GPU 6; not a verdict source), tmux biocage_tied_<pid>
+# as human_study/al_v2/gap_1208/tied_1212/lane.sh <gpu> <pid>; stages with a <pid>_<stage>.done marker are skipped. Done = "LANE DONE <pid>" in tied_1212/lane_<pid>.log
+for gp in 3:p901 6:p902; do
+  g=${gp%%:*}; p=${gp#*:}; f=$OLD/$A/gap_1208/tied_1212/lane_$p.log
+  if [ -f "$f" ] && ! grep -qF "LANE DONE $p" "$f" && ! pgrep -u "$USER" -f "tied_1212/lane.sh [0-9] $p" >/dev/null; then
+    tmux has-session -t =biocage_tied_$p 2>/dev/null || tmux new-session -d -s biocage_tied_$p "cd '$OLD' && bash $A/gap_1208/tied_1212/lane.sh $g $p"
+  fi
+done
 # FEBio core pinner (foreman 11-10 22:5x): moves each new FEBio run once to disjoint idle cores on its GPU's NUMA node (log work/ops/febio_pin.log)
 tmux has-session -t febio_pin 2>/dev/null || pgrep -u "$USER" -f "ops/febio_pin.sh" >/dev/null || tmux new-session -d -s febio_pin "cd '$EVO' && while true; do ops/febio_pin.sh; echo \"\$(date '+%m-%d %H:%M:%S') febio_pin exit \$?, restart in 30 s\" >> work/ops/febio_pin.log; sleep 30; done"
 # report real work as Jupyter activity so the idle culler does not stop a computing server (PI-authorised 2026-10-26)
 tmux has-session -t evo_keepalive 2>/dev/null || tmux new-session -d -s evo_keepalive "cd '$EVO' && python ops/activity_keepalive.py"
 echo "$(date -Is) resume_all" >> "$EVO/work/agents/resume_all.log"
 tmux ls
+
+# 2026-12-11 10:4x CYC8DT (8-cycle runs with window time step 0.005, pre-registration results/method/e10/CYC8DT_PREREGISTRATION.md):
+# after a restart the driver only RECORDS an interrupted run (one run per design, no rerun); ended designs are skipped.
+if ! grep -q "8-cycle window ended" $OLD/human_study/al_v2/pilot_cyc8m03rNdt/lanes.log 2>/dev/null || [ "$(grep -c '8-cycle window ended\|NOT rerun' $OLD/human_study/al_v2/pilot_cyc8m03rNdt/lanes.log)" -lt 4 ]; then
+  bash "$EVO/ops/cyc8dt_drive.sh"
+fi
+
+# 2026-12-13 MURAMP (friction ramp test, pre-registration results/method/fric/MURAMP_PREREGISTRATION.md, commit a14337d): the lanes are restart-safe
+# (finished insertions / windows are skipped; an interrupted window is only RECORDED, one run per window). Relaunch a lane that has no 'LANE DONE' line.
+MW="LB_right LB_left extension flexion AR_left AR_right"
+ml() {  # <session> <gpu> <iset> <wset> <windows> <designs...>
+  s=$1; g=$2; i=$3; w=$4; wins=$5; shift 5
+  grep -qF "LANE DONE gpu $g: $*" $OLD/human_study/al_v2/$w/lanes.log 2>/dev/null && return
+  tmux has-session -t =$s 2>/dev/null || tmux new-session -d -s $s "cd '$EVO' && bash ops/muramp_lane.sh $g $i $w '$wins' $*"
+}
+ml biocage_muramp_g3 3 pilot_muramp pilot_murampr "$MW" p062 p075
+ml biocage_muramp_g5 5 pilot_muramp pilot_murampr "$MW" p002 p145
+ml biocage_muramp_g6 6 pilot_muramp pilot_murampr "$MW" p038 p105
+ml biocage_muramp_S 3 pilot_murampS pilot_murampSr "LB_right extension" p062
+# 2026-12-13 staged re-read of the whole-run tied caches (pending item 34; live caches untouched; finished files are skipped)
+grep -q "REREAD STAGE DONE" $EVO/results/method/reread_stage/stage.log 2>/dev/null || tmux has-session -t =evo_reread 2>/dev/null || tmux new-session -d -s evo_reread "cd '$EVO' && python3 ops/reread_tied_cache.py stage 3 > results/method/reread_stage/stage.log 2>&1"
+# 2026-12-13 TIEDCOV (tied coverage run, pre-registration results/method/slipout/TIEDCOV_PREREGISTRATION.md, commit 17532cf): lanes share one design list
+# (designs.txt, written at the first launch); a design is claimed atomically, so a relaunched lane never reruns one (claimed and unfinished = interrupted, recorded).
+# Lanes A / B run beside the MURAMP lanes (8 cores); C / D are started by hand when MURAMP lanes end (add them here when started).
+TC=$OLD/human_study/al_v2/tied_cov_split
+if [ -f $TC/designs.txt ]; then
+  tl() { n=$1; g=$2; shift 2; grep -q "LANE DONE $n " $TC/lane_$n.log 2>/dev/null && return
+         tmux has-session -t =biocage_tiedcov_$n 2>/dev/null || tmux new-session -d -s biocage_tiedcov_$n "cd '$EVO' && bash ops/tiedcov_lane.sh $n $g $*"; }
+  tl A 5 $(cat $TC/designs.txt); tl B 6 $(tac $TC/designs.txt)
+  # 2026-12-13 09:39 foreman: lane D started on GPU 3 (4 cores) when the MURAMP S lane ended 08:43 (its 6 cores were idle; 26 -> 30 of 32).
+  # Not 'C': lane_C.log holds a 09:37 'LANE DONE C' line from a mis-launch (no design run), which tl would read as finished.
+  tl D 3 $(cat $TC/designs.txt)
+fi
+# 2026-12-14 00:4x foreman: REL49 lanes (pre-registration results/method/fric/REL49_PREREGISTRATION.md, commit e195d74), started 12-13 23:45 by hand,
+# were not covered. ops/rel49_lane.sh is restart-safe (a started step without an end record is recorded as interrupted, NOT rerun; finished steps
+# are skipped) and writes a .done marker per lane. Relaunch a lane that has no marker and no session (same GPU and arm lists as the 23:45 launch).
+rl() { s=$1; shift; [ -f $OLD/human_study/al_v2/pilot_rel49_lane_gpu$1_$(shift; echo "$*" | tr ' ' '_').done ] && return
+       pgrep -u "$USER" -f "ops/rel49_lane.sh $*\$" >/dev/null && return
+       tmux has-session -t =$s 2>/dev/null || tmux new-session -d -s $s "cd '$EVO' && bash ops/rel49_lane.sh $*"; }
+rl biocage_rel49_A 2 b d e s
+rl biocage_rel49_B 2 G Gd k0 k1
+# 2026-12-14 10:1x REL56 lanes (pre-registration results/method/fric/REL56_PREREGISTRATION.md, commit b5b893d; PI pending item 56 甲). ops/rel56_lane.sh is
+# restart-safe (a started step without an end record is recorded as interrupted, NOT rerun) and writes a .done marker per lane. Relaunch a lane with no marker and no session.
+r56() { s=$1; g=$2; shift 2; [ -f $OLD/human_study/al_v2/pilot_rel56_lane_gpu${g}_$(echo "$*" | tr ' :' '_-').done ] && return
+        tmux has-session -t =$s 2>/dev/null || tmux new-session -d -s $s "cd '$EVO' && bash ops/rel56_lane.sh $g $*"; }
+r56 biocage_rel56_A 2 p077:b p077:d p077:e p062:e
+r56 biocage_rel56_B 6 p105:b p105:d p105:e p062:b p062:d
+# 2026-12-14 12:0x TIE5357 (items 53, 57; commit 6645ce9) and MU03_DT_STEP (item 39 b/c; commit 6645ce9) lanes. Both are restart-safe (claims / attempts files:
+# a started run is never started again). Relaunch when the log has no LANE DONE line and no session exists.
+grep -q "TIE5357 LANE DONE" $OLD/human_study/al_v2/pilot_tie53c/lane.log 2>/dev/null || tmux has-session -t =biocage_tie5357 2>/dev/null || tmux new-session -d -s biocage_tie5357 "cd '$EVO' && bash ops/tie5357_lane.sh run 5"
+grep -q "MU03_DT_STEP LANE DONE" $OLD/human_study/al_v2/gap_1208/lane_dtstep.log 2>/dev/null || tmux has-session -t =biocage_dtstep 2>/dev/null || tmux new-session -d -s biocage_dtstep "cd '$EVO' && bash ops/mu03_dt_step_lane.sh run 6 2"
+# 2026-12-14 12:2x TIEDCOV2 lanes (pre-registration results/method/slipout/TIEDCOV2_PREREGISTRATION.md, commit 481347b). Restart-safe (claims: a claimed design is never rerun).
+grep -q "LANE DONE A" $OLD/human_study/al_v2/tied_cov_split_b/lane_A.log 2>/dev/null || tmux has-session -t =biocage_tiedcov2_A 2>/dev/null || tmux new-session -d -s biocage_tiedcov2_A "cd '$EVO' && bash ops/tiedcov2_lane.sh A 3 p000 p006 p008 p010 p012 p016 p017 p019 p020 p022 p025 p030 p031 p032 p034 p037 p039 p040 p043 p044 p046 p089 p090 p096 p099 p103 p106 p118 p119 p121 p126 p137"
+grep -q "LANE DONE B" $OLD/human_study/al_v2/tied_cov_split_b/lane_B.log 2>/dev/null || tmux has-session -t =biocage_tiedcov2_B 2>/dev/null || tmux new-session -d -s biocage_tiedcov2_B "cd '$EVO' && bash ops/tiedcov2_lane.sh B 5 p137 p126 p121 p119 p118 p106 p103 p099 p096 p090 p089 p046 p044 p043 p040 p039 p037 p034 p032 p031 p030 p025 p022 p020 p019 p017 p016 p012 p010 p008 p006 p000 "
+# NUMSTAB (pre-registration results/method/fric/NUMSTAB_PREREGISTRATION.md, 3ca4862): one start per window (attempts_<w> files), so a restart only resumes not-started windows
+grep -q "NUMSTAB LANE DONE gpu 2" $OLD/human_study/al_v2/gap_1208/lane_numstab_2.log 2>/dev/null || tmux has-session -t =biocage_numstab_w 2>/dev/null || tmux new-session -d -s biocage_numstab_w "cd '$EVO' && bash ops/numstab_lane.sh run 2 4 3 pilot_numstab_r/p036:extension pilot_numstab_r/p036:flexion pilot_numstab_r/p110:extension pilot_numstab_r/p110:flexion pilot_numstab_r/p094:extension pilot_numstab_r/p094:flexion"
+grep -q "NUMSTAB LANE DONE gpu 3" $OLD/human_study/al_v2/gap_1208/lane_numstab_3.log 2>/dev/null || tmux has-session -t =biocage_numstab_c1 2>/dev/null || tmux new-session -d -s biocage_numstab_c1 "cd '$EVO' && bash ops/numstab_lane.sh run 3 4 48 pilot_numstab_c/p036:flexion"
+grep -q "NUMSTAB LANE DONE gpu 6" $OLD/human_study/al_v2/gap_1208/lane_numstab_6.log 2>/dev/null || tmux has-session -t =biocage_numstab_c2 2>/dev/null || tmux new-session -d -s biocage_numstab_c2 "cd '$EVO' && bash ops/numstab_lane.sh run 6 4 48 pilot_numstab_c/p110:flexion"
+grep -q "CYC8DTR LANE DONE" $OLD/human_study/al_v2/gap_1208/lane_cyc8dtr.log 2>/dev/null || tmux has-session -t =biocage_cyc8dtr 2>/dev/null || tmux new-session -d -s biocage_cyc8dtr "cd '$EVO' && bash ops/cyc8dtr_lane.sh 2 4"

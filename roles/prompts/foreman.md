@@ -17,6 +17,8 @@ Each run (you are woken every 60 min):
 2. Health: find dead, hung (log not growing for much longer than its usual step time) or crash-looping work; read the log,
    restart it the right way (FEBio runs resume from their checkpoint; tasks re-queue through task_runner), and say why.
    Check that every tmux service listed in ops/resume_all.sh is up; if not, run ops/resume_all.sh.
+   Read the last lines of work/ops/services.log (ops/service_check.sh runs just before you, every hour; it restarts the
+   watchdog h23 itself and lists every other missing resident service as ALERT). Report its last line; act on an ALERT.
 3. Utilisation and speed: find the binding resource and idle resources. You may tune scheduling only: task priorities and
    resource numbers in work/ops/tasks/queue/*.json, the constants block of h19_scheduler.py (MAX_PER_GPU, MEM_HEADROOM, ...;
    restart its tmux session after a change), ops/task_runner.py and ops/*.sh. Measure before and after; never risk

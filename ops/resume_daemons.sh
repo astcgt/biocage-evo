@@ -6,4 +6,6 @@
 export PATH="/raid/jupyter-alz.ee09/.local/bin:/raid/jupyter-alz.ee09/bin:/usr/local/cuda/bin:$PATH"
 OLD="/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026"
 export USER="${USER:-$(id -un)}"
+# 2026-12-09: a session whose watchdog process is gone (pane left open) is replaced, not kept (ops/service_check.sh calls this every hour)
+pgrep -u "$USER" -f 'scripts/5_compute/h23_watchdog\.py' > /dev/null || tmux kill-session -t biocage_watchdog 2>/dev/null
 tmux has-session -t biocage_watchdog 2>/dev/null || tmux new-session -d -s biocage_watchdog "cd '$OLD' && python scripts/5_compute/h23_watchdog.py 2>> human_study/watchdog.err"
