@@ -22,6 +22,9 @@ Checks (thresholds of the plan: slip 0.001 mm, energy 1 %):
   C3 sliding dissipation (slide): in the sliding window (t >= 0.85) the growth of D equals mu * normal force * travel of the top
      face (trapezoid) within 1 %.
 A leg passes a report if every check of the report passes and every run converged to t 1.
+Controls on the read-outs (a report whose controls do not fire is 'not computable'): A without turning the answer back must exceed
+0.001 mm; B without turning the forces back must exceed 1e-6; C1 with the strain energy 10 % too high must exceed 1 %; C2 with the
+contact work of the wrong sign must fall below -1 %; C3 with mu 5 % too high must exceed 1 %.
 
 Legs of gpufe (opts of NewtonSolver; everything not named is the shipped default):
   shipped  {}                                  rmap  friction_anchor='return_map'
@@ -118,8 +121,8 @@ def objectivity(sol):
     xr = x @ Q.T + b
     for p in sol.passes: p.forces(xr, f1, p.psf_last); st1.append(p.stick.clone()); g1.append(p.gap.clone())
     for p in sol.passes: p.forces(x, torch.zeros_like(x), p.psf_last)                                   # leave the passes as they were
-    err = float((f1 @ Q - f0).norm(dim=-1).max() / f0.norm(dim=-1).max().clamp_min(1e-300))
-    return dict(force_rel=err, flags_equal=bool(all(bool((u == v).all()) for u, v in zip(st0, st1))), gap_diff=float(max((u - v).abs().max() for u, v in zip(g0, g1))),
+    err = float((f1 @ Q - f0).norm(dim=-1).max() / f0.norm(dim=-1).max().clamp_min(1e-300)); ctl = float((f1 - f0).norm(dim=-1).max() / f0.norm(dim=-1).max().clamp_min(1e-300))
+    return dict(force_rel=err, control_not_turned_back=ctl, control_ok=bool(ctl > 1e3 * TOL_OBJ), flags_equal=bool(all(bool((u == v).all()) for u, v in zip(st0, st1))), gap_diff=float(max((u - v).abs().max() for u, v in zip(g0, g1))),
                 in_contact=int(sum(int((p.force_n > 0).sum()) for p in sol.passes)), sticking=int(sum(int(s_.sum()) for s_ in st0)),
                 **{'pass': bool(err <= TOL_OBJ and all(bool((u == v).all()) for u, v in zip(st0, st1)) and max((u - v).abs().max() for u, v in zip(g0, g1)) <= TOL_OBJ)})
 
@@ -172,17 +175,19 @@ def block(tag, E, ratio, Fn=6.0, n=20, febio_only=0):
         out = dict(converged=bool(conv), increments=len(r0), iterations=[sum(r['iters'] for r in r0), sum(r['iters'] for r in r1)])
         if conv:
             k = dk[0.0]; Qm = dk[THETA]['Q']; uref = r0[0]['u'] * 0                                           # the solver reports the plate displacement
-            A = float(max(np.linalg.norm(Qm.T @ b['u'] - a['u']) for a, b in zip(r0, r1)))
+            A = float(max(np.linalg.norm(Qm.T @ b['u'] - a['u']) for a, b in zip(r0, r1))); Actl = float(max(np.linalg.norm(b['u'] - a['u']) for a, b in zip(r0, r1)))
             recs = [dict(X=k['X'], x=k['X'], f=np.zeros_like(k['X']), Us=0.0)] + r0; ts = [0.0] + [r['t'] for r in r0]; us = [uref] + [r['u'] for r in r0]
             We = np.concatenate([[0.0], np.cumsum([0.5 * (k['force'](ts[i]) + k['force'](ts[i + 1])) @ (us[i + 1] - us[i]) for i in range(len(r0))])])
             Ue = np.array([strain_energy(k['X'], r['x'], k['groups']) for r in recs]); Wc, D = books(recs, We); sc = float(np.abs(We).max())
             C1 = float(np.abs(We + Wc - Ue).max() / sc); C2 = float(min(np.diff(D).min(), D.min()) / sc)
+            C1ctl = float(np.abs(We + Wc - 1.1 * Ue).max() / sc); Dw = Wc - np.array([r.get('Us', 0.0) for r in recs]); C2ctl = float(min(np.diff(Dw).min(), Dw.min()) / sc)   # controls: strain energy 10 % too high; contact work with the wrong sign
+            ctl = dict(A_not_turned_back=Actl, C1_energy_10pct_high=C1ctl, C2_wrong_sign=C2ctl, B=o0['control_not_turned_back'], ok=bool(Actl > TOL_SLIP and C1ctl > TOL_E and C2ctl < -TOL_E and o0['control_ok'] and o1['control_ok']))
             out.update(A_frame_diff=A, A_pass=bool(A <= TOL_SLIP), B=o0, B_rotated_deck=o1, C1_balance=C1, C1_pass=bool(C1 <= TOL_E), C2_lowest_over_Wext=C2, C2_pass=bool(C2 >= -TOL_E),
                        W_ext_end=float(We[-1]), U_el_end=float(Ue[-1]), U_spring_end=float(r0[-1]['Us']), D_end=float(D[-1]), x_end=float(r0[-1]['u'][0]), stick_end=float(np.mean([s_.mean() for s_ in r0[-1]['stick']])),
                        fade_max=float(max(r['fade'] for r in r0)))
-            out['pass'] = bool(out['A_pass'] and o0['pass'] and o1['pass'] and out['C1_pass'] and out['C2_pass'])
+            out['controls'] = ctl; out['pass'] = bool(out['A_pass'] and o0['pass'] and o1['pass'] and out['C1_pass'] and out['C2_pass'])
         rep['gpufe'][name] = out
-    rep['verdict'] = {k: ('not computable' if not v.get('converged') else ('pass' if v['pass'] else 'fail')) for k, v in rep['gpufe'].items()}
+    rep['verdict'] = {k: ('not computable' if (not v.get('converged')) or not v['controls']['ok'] else ('pass' if v['pass'] else 'fail')) for k, v in rep['gpufe'].items()}
     return rep
 
 
@@ -201,11 +206,13 @@ def slide(tag, mu, press=0.04, drag=0.3):
             i0 = next(i for i, r in enumerate(rows) if r['t'] >= T_SLIDE - 1e-9)
             ref = float(sum(mu * 0.5 * (abs(rows[i]['Fn']) + abs(rows[i + 1]['Fn'])) * abs(rows[i + 1]['xt'] - rows[i]['xt']) for i in range(i0, len(rows) - 1)))
             C3 = float(abs((D[-1] - D[i0]) / ref - 1)); C2 = float(min(np.diff(np.concatenate([[0.0], D])).min(), D.min()) / D[-1])
+            C3ctl = float(abs((D[-1] - D[i0]) / (1.05 * ref) - 1)); Dw = Wc[1:] - np.array([r['Us'] for r in rows]); C2ctl = float(min(np.diff(np.concatenate([[0.0], Dw])).min(), Dw.min()) / D[-1])   # controls: mu 5 % too high; wrong sign
+            out['controls'] = dict(C3_mu_5pct_high=C3ctl, C2_wrong_sign=C2ctl, B=obj['control_not_turned_back'], ok=bool(C3ctl > TOL_E and C2ctl < -TOL_E and obj['control_ok']))
             out.update(B=obj, C2_lowest_over_D_end=C2, C2_pass=bool(C2 >= -TOL_E), C3_window_dissipation=float(D[-1] - D[i0]), C3_reference=ref, C3_err=C3, C3_pass=bool(C3 <= TOL_E), D_end=float(D[-1]),
                        stick_max_sliding=float(max(np.mean([s_.mean() for s_ in r['stick']]) for r in rows[i0:])), fade_max=float(max(r['fade'] for r in rows)))
             out['pass'] = bool(obj['pass'] and out['C2_pass'] and out['C3_pass'])
         rep['gpufe'][name] = out
-    rep['verdict'] = {k: ('not computable' if not v.get('converged') else ('pass' if v['pass'] else 'fail')) for k, v in rep['gpufe'].items()}
+    rep['verdict'] = {k: ('not computable' if (not v.get('converged')) or not v['controls']['ok'] else ('pass' if v['pass'] else 'fail')) for k, v in rep['gpufe'].items()}
     return rep
 
 
@@ -216,7 +223,7 @@ if __name__ == '__main__':
         reps = {t: json.load(open(os.path.join(OUT, f'v15_{t}.json'))) for t in sys.argv[3:]}; legs = {}
         for k in LEGS:
             vv = [r['verdict'].get(k, 'not computable') for r in reps.values()]; legs[k] = 'not computable' if 'not computable' in vv else ('pass' if all(x == 'pass' for x in vv) else 'fail')
-        keys = ('A_frame_diff', 'C1_balance', 'C2_lowest_over_Wext', 'C2_lowest_over_D_end', 'C3_err')
+        keys = ('A_frame_diff', 'C1_balance', 'C2_lowest_over_Wext', 'C2_lowest_over_D_end', 'C3_err', 'controls')
         res = dict(prov=provenance(), reports={t: dict(kind=r['kind'], params=r['params'], verdict=r['verdict'], febio=r.get('febio'),
                                                        numbers={k: dict({q: v[q] for q in keys if q in v}, B_force_rel=(v.get('B') or {}).get('force_rel'), B_pass=(v.get('B') or {}).get('pass')) for k, v in r['gpufe'].items()}) for t, r in reps.items()}, legs=legs)
         json.dump(res, open(os.path.join(OUT, f'v15_{tag}_readout.json'), 'w'), indent=1); print(json.dumps(res['legs'])); raise SystemExit(0)
