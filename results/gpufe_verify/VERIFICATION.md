@@ -38,7 +38,7 @@ OPEN = not started.
 | V7 | reproducible | <= 1e-6 | PASSED with the option `deterministic` on (PI decision on pending item 52, option A, 2026-12-14: off by default, on for runs that are compared; taken from the record in the platform DECISIONS of 2026-12-14 10:5x). Registered 2026-12-14. With the option `deterministic` (off by default: ordered scatter-add of the array library and the deterministic mode of the linear solver) repeated runs are bit-identical: tied p063 on the same GPU twice and on another GPU of the same model (340 increments, 940 iterations), friction p038 extension over its full length on the same GPU twice (240 increments, 2033 iterations); largest difference 0 against the threshold 1e-6; controls (2e-6 caught, 5e-7 not) as expected. With the default settings the same two inputs run twice differ by 1.2e-4 mm and 0.003 mm: not passed. Cause (development probe): the element force assembly and the linear solve differ in the last bits from call to call, and the stop rule turns that into different iteration counts. Cost of the option: tied p062 154 s against 103 s (5.5 against 8.2 times FEBio), friction p014 1012 s against 549 s, 7 to 15 GB device memory per factorisation. With the default settings the item does not pass; V22 keeps its pass at the default settings. Not covered: another GPU model, a friction deck on another GPU | `v2/GPUFE_V7_CONCLUSION_AUDIT.md`, `v2/v07_repeat_v07_T.json`, `v2/v07_repeat_v07_F.json`, `v2/v20_window_dev_v7_p062_base.json`, `v2/v20_window_dev_v7_p062_floor_det_a.json`, `v2/v20_window_dev_v7_p014_det_a.json` |
 | V8 | uniform pressure passes the interface (patch test) | <= 1 % | FAILED: registered 2026-12-14 (own decks). Largest element stress deviation on meshes that do not match: node rule 10 to 16 %, integration-point options 7 to 11 % (and 5 to 7 % on matching meshes); FEBio 0.27 % and 1.2 % | `v2/GPUFE_V8V9_CONCLUSION_AUDIT.md`, `v2/v0809_reg_readout.json`; section "V8 and V9" below |
 | V9 | curved contact (Hertz) | peak <= 5 %, width <= 1 element | part: registered 2026-12-14 (own decks, static steps). Shipped defaults (rounding 0.005 mm) not passed: width 1.03 and 1.21 elements too large, load 20 and 25 % above FEBio. With rounding 1e-5 mm (the value of the dynamic production steps; `contact_delta=1e-5`) the node rule and both integration-point options within 1 % of the peak and 0.5 element | `v2/GPUFE_V8V9_CONCLUSION_AUDIT.md`, `v2/v0809_reg_readout.json` |
-| V10-V16 | formulation difference (V10) and friction benchmarks (V11-V16) | see plan | OPEN (V11-V16 wait for the PI decision on the contact law, platform pending item 61). Related gate results: gate 1c (Coulomb ratio within 0.5 %; normal force 3 % above FEBio at every load, cause open), gate 1d (stick memory) | `gate1c/gate1c_report.json`, `gate1d/gate1d_report.json` |
+| V10-V16 | formulation difference (V10) and friction benchmarks (V11-V16) | see plan | OPEN. Friction exists only in the node rule, so V11-V16 test the node rule (rounding widths as separate configurations); which law the solver keeps is platform pending item 61. Related gate results: gate 1c (Coulomb ratio within 0.5 %; normal force 3 % above FEBio at every load, cause open), gate 1d (stick memory) | `gate1c/gate1c_report.json`, `gate1d/gate1d_report.json` |
 | V17 | uncertainty of FEBio's own friction result | see plan | not a gpufe item; see the plan and `v2/v17*.json` | |
 | V18 | intact segment, six directions | see plan | OPEN. Development: the rotation drive of the windows (FEBio generic rigid joint, one prescribed Ry) can now be run; LB / AR windows (prescribe_Rx / Rz) still raise | `v2/v20_joint_toy.json` |
 | V19 | output through the verdict programs | identical | PASSED after a second registered check (status raised by the rule written in that registration; self-authorised, the PI can set it back to part). First registration 2026-12-14, total verdict NOT PASSED: A, the plan criterion (FEBio data through the gpufe plot-file writer, same output of e03 / e04 / e05 / e07) passed 3 of 3 (tied p063, friction p038 extension, p093 flexion; bit-identical files, one-float-step controls caught); B (exporter stress and strain on FEBio displacements, bound 1 % or three times the float32 storage noise) passed 3 of 3, worst 0.64 of the bound; C read-in (gpufe run directories through the verdict programs) passed 2 of 2; C 'a run with and without plot output is the same run' FAILED 2 of 2 (1.2e-4 mm tied, 0.003 mm friction). Repeats without plot differ as much, so that check cannot separate the plot output from the scatter of the solver. Second registration (V19S): fingerprint of the whole solver state (about 34 000 arrays and values, bit-exact) before and after every plot call: the same at 240 of 240 increments (friction p038 extension, full run) and 340 of 340 (tied p063); controls (plot change not undone, one value moved by one float step, one random number; 41 in all) all caught. Limits: the fingerprint does not see the inside of the GPU libraries; two runs of the same input still differ (V7); tied decks driven by a joint are not covered (gpufe has no joint and writes no drive.txt) | `v2/GPUFE_V19_CONCLUSION_AUDIT.md`, `v2/GPUFE_V19S_CONCLUSION_AUDIT.md` |
@@ -116,23 +116,44 @@ V8, patch test: two stacked blocks, all nodes held sideways, top face pushed dow
 largest deviation of an element stress from the mean (threshold 1 %), on the deck with meshes that do not match ("test") and on the
 same deck with matching meshes ("matching"; a configuration passes only if both are within 1 %).
 
-| Solver and configuration | quad master 3 x 3 / 5 x 5: test, matching | quad master 5 x 5 / 8 x 8: test, matching | triangle master 3 x 3 / 5 x 5 (described): test, matching | V8 |
-|---|---|---|---|---|
-| FEBio 4 | 0.27 %, 2.2e-14 % | 1.24 %, 8.8e-11 % | 40.61 %, 37 % | fail |
-| gpufe, shipped defaults (node rule, rounding 0.005 mm, floor 0.05 N) | 15.95 %, 0.0013 % | 9.99 %, 0.024 % | 49.04 %, 51 % | fail |
-| gpufe, node rule, rounding 0.005 mm | 15.95 %, 9.5e-07 % | 10.02 %, 5.7e-08 % | 49.05 %, 51 % | fail |
-| gpufe, node rule, rounding 1e-5 mm | 16.41 %, 1.7e-08 % | 11.03 %, 6.1e-11 % | 48.64 %, 51 % | fail |
-| gpufe, integration points, master normal, rounding 1e-5 mm | 10.98 %, 6.8 % | 7.33 %, 5.4 % | 40.61 %, 37 % | fail |
-| gpufe, integration points, slave normal, rounding 1e-5 mm | 10.98 %, 6.8 % | 7.33 %, 5.4 % | 40.61 %, 37 % | fail |
+| Solver and configuration | quad master 3 x 3 / 5 x 5: test, matching | quad master 5 x 5 / 8 x 8: test, matching | V8 |
+|---|---|---|---|
+| FEBio 4 | 0.27 %, 2.2e-14 % | 1.24 %, 8.8e-11 % | fail |
+| gpufe, shipped defaults (node rule, rounding 0.005 mm, floor 0.05 N) | 15.95 %, 0.0013 % | 9.99 %, 0.024 % | fail |
+| gpufe, node rule, rounding 0.005 mm | 15.95 %, 9.5e-07 % | 10.02 %, 5.7e-08 % | fail |
+| gpufe, node rule, rounding 1e-5 mm | 16.41 %, 1.7e-08 % | 11.03 %, 6.1e-11 % | fail |
+| gpufe, integration points, master normal, rounding 1e-5 mm | 10.98 %, 6.8 % | 7.33 %, 5.4 % | fail |
+| gpufe, integration points, slave normal, rounding 1e-5 mm | 10.98 %, 6.8 % | 7.33 %, 5.4 % | fail |
 
 - The node rule is exact on matching meshes and 10 to 16 % off when the meshes do not match.
-- The integration-point options are 5 to 7 % off even on matching meshes with a quadrilateral master: gpufe splits each quadrilateral
-  master facet into two triangles, FEBio uses the four-node facet. With a triangle master (the bone side of the production decks) they
-  equal FEBio to five digits.
-- With a triangle master FEBio itself is 37 to 41 % off: a quadrilateral face loads a tetrahedral mesh with forces that are not the
-  consistent loads of that mesh. This is a number of one small deck (two element layers, largest single element), not a statement
-  about the production decks. The force resultant is not affected (top reaction of every configuration within 0.6 % of FEBio at
-  rounding 1e-5 mm).
+- The integration-point options are 5 to 7 % off even on matching meshes with a quadrilateral master. Likely cause (inferred, not
+  tested directly): gpufe splits each quadrilateral master facet into two triangles, FEBio uses the four-node facet.
+- The force resultant is not affected: the top reaction of every configuration at rounding 1e-5 mm is within 0.6 % of FEBio.
+
+**Withdrawn (2026-12-14, after the registered run): the third deck of the registration, `reg_patch_t1` (triangle master), is void.**
+Its lower block was split into five tetrahedra per cell with one orientation (`gate1_patch.tets_from_hexes`). Neighbouring cells
+then do not share their face diagonals: the mesh is not conforming (216 boundary triangles instead of 84), and the block alone,
+without any contact, gives a stress deviation of 32 % in FEBio (`v2/v0809_meshcheck_nl3.json`, `v2/v0809_meshcheck_nl5.json`). The numbers
+of that deck (FEBio 37 to 41 %) came from the mesh, not from the contact, and the sentence "FEBio itself is 37 to 41 % off with a
+triangle master" is withdrawn. The deck was registered as "described only", so the verdict does not change. The same splitter is
+used by the tetrahedral cases of gates 1, 1b and 1e; those compare gpufe with FEBio on the same input, so their comparison stands,
+but their meshes are not conforming either (open point).
+
+Development after the registration (no verdict): the same patch test with a conforming triangle master (six tetrahedra per cell,
+`master=kuhn`; block alone: deviation 0e+00 and 2e-16). A quadrilateral face on triangles is never a matching mesh, so both columns
+are tests; the second value is the upper block with the node positions of the lower block.
+
+| Solver and configuration | triangle master 3 x 3 / 5 x 5: 5 x 5 on it, 3 x 3 on it | triangle master 5 x 5 / 8 x 8: 8 x 8 on it, 5 x 5 on it |
+|---|---|---|
+| FEBio 4 | 1.40 %, 4.91 % | 1.71 %, 3.12 % |
+| gpufe, shipped defaults (node rule, rounding 0.005 mm, floor 0.05 N) | 15.63 %, 19.13 % | 10.79 %, 11.72 % |
+| gpufe, node rule, rounding 0.005 mm | 15.64 %, 19.15 % | 10.76 %, 11.69 % |
+| gpufe, node rule, rounding 1e-5 mm | 15.31 %, 18.89 % | 10.10 %, 11.20 % |
+| gpufe, integration points, master normal, rounding 1e-5 mm | 1.40 %, 4.91 % | 1.74 %, 3.12 % |
+| gpufe, integration points, slave normal, rounding 1e-5 mm | 1.40 %, 4.91 % | 1.74 %, 3.12 % |
+
+- With a triangle master (the bone side of the production decks) the integration-point options give FEBio's numbers (equal to
+  two to five digits); FEBio itself is 1.4 to 4.9 % off the uniform stress, the node rule 10 to 19 %.
 
 V9, Hertz: a rigid cylinder on an elastic block in plane strain. Each solver against the Hertz solution at its own load: peak
 pressure within 5 % and contact half width within one element h.

@@ -7,7 +7,9 @@ patch  Two stacked blocks of the same footprint (4 x 4 x 2 mm each), meshes that
        solution is a uniform stress szz. Number: dev = max over the elements of |szz_e - mean| / |mean| (Taylor & Papadopoulos
        1991: a uniform stress must pass the interface unchanged). Control: the same deck with matching meshes (n_u = n_l);
        FEBio must give the uniform stress there (deck valid), and a law passes only if it passes on both decks.
-       master=tet: the lower block is tet4, so the master facets are triangles (the bone side of the production decks);
+       master=kuhn: the lower block is tet4 (six per cell, conforming), so the master facets are triangles (the bone side of the
+       production decks). master=tet (five per cell) is NOT a conforming mesh: it was used by the registered deck reg_patch_t1,
+       which is void for that reason; kept only so that the report can be reproduced.
        master=hex: quadrilateral master facets (gpufe splits each into two triangles).
 hertz  A rigid cylinder (radius R, all its nodes prescribed) pressed on an elastic block in plane strain (all nodes held in y).
        Slave = block top (fine, flat), master = cylinder, one pass. Each solver is compared with the Hertz solution at its own
@@ -26,9 +28,10 @@ Legs of gpufe (opts of NewtonSolver; everything not named is the shipped default
 res_abs='deck' = FEBio's own floor (min_residual of the deck); the shipped floor of 0.05 N is plan item V6, not tested here.
 The slave facets are flat and normal to z, so auto_penalty_modulus 'exact' (default) and 'febio' give the same penalty.
 
-usage: v0809_contact_bench.py patch <tag> [nl=4 nu=5 d=0.02 E=400 v=0.3 pen=1 master=hex|tet]
+usage: v0809_contact_bench.py patch <tag> [nl=4 nu=5 d=0.02 E=400 v=0.3 pen=1 master=hex|kuhn|tet]
        v0809_contact_bench.py hertz <tag> [R=50 d=0.012 h=0.0625 E=400 v=0.3 pen=10 b=10]
        v0809_contact_bench.py read  <prefix> <judged report tags ...> [desc=<tag>,<tag>]   -> v0809_<prefix>_readout.json
+       v0809_contact_bench.py meshcheck <tag> [nl=3]                 (FEBio only: is the tet block a valid mesh?)
        febio_only=1 on a patch / hertz line: FEBio alone (facts for choosing the decks; no gpufe run)
 out:   results/gpufe_verify/v2/v0809_<tag>.json
 """
@@ -49,6 +52,22 @@ def grid(gx, gy, gz):
     H = [[i_(i, j, k), i_(i + 1, j, k), i_(i + 1, j + 1, k), i_(i, j + 1, k), i_(i, j, k + 1), i_(i + 1, j, k + 1), i_(i + 1, j + 1, k + 1), i_(i, j + 1, k + 1)]
          for k in range(nz) for j in range(ny) for i in range(nx)]
     return X, np.array(H)
+
+
+KUHN = ((0, 1, 2, 6), (0, 1, 5, 6), (0, 3, 2, 6), (0, 3, 7, 6), (0, 4, 5, 6), (0, 4, 7, 6))
+
+
+def kuhn_tets(X, H):
+    """six tetrahedra per hexahedron around the diagonal 0-6 (Kuhn): the face diagonals of neighbouring cells match, so the mesh is
+    conforming. (gate1_patch.tets_from_hexes uses five tetrahedra with one orientation: neighbouring cells then do NOT share their
+    face diagonals; a block of it alone, without contact, does not give a uniform stress. Found 2026-12-14.)"""
+    T = []
+    for h in H:
+        for q in KUHN:
+            tt = [h[i] for i in q]; P = X[tt]
+            if np.linalg.det(np.c_[P[1] - P[0], P[2] - P[0], P[3] - P[0]]) < 0: tt[1], tt[2] = tt[2], tt[1]
+            T.append(tt)
+    return np.array(T)
 
 
 def deck(path, X, parts, mats, sets, fixes, presc, master, slave, pen, steps=10):
@@ -114,9 +133,9 @@ def patch(tag, nl=4, nu=5, d=0.02, E=400.0, v=0.3, pen=1.0, master='hex'):
         Xb = Xb + [0, 0, 2.0]; X = np.vstack([Xa, Xb]); Hb = Hb + len(Xa)
         base = np.where(X[:len(Xa), 2] < 1e-9)[0]; top = len(Xa) + np.where(Xb[:, 2] > 4 - 1e-9)[0]
         mf = [[h[4], h[5], h[6], h[7]] for h in Ha if all(X[h[4:8], 2] > 2 - 1e-9)]
-        if master == 'tet':                                                # lower block of tet4: the master facets are triangles (as the bone side of the production decks)
-            from gate1_patch import tets_from_hexes
-            Ha = tets_from_hexes(X, Ha); mf = []
+        if master in ('tet', 'kuhn'):                                      # lower block of tet4: the master facets are triangles (as the bone side of the production decks)
+            from gate1_patch import tets_from_hexes                         # 'tet': five per cell, NOT conforming (kept: the registered deck reg_patch_t1, void); 'kuhn': conforming
+            Ha = (tets_from_hexes if master == 'tet' else kuhn_tets)(X, Ha); mf = []
             for q in Ha:
                 for f in ((0, 1, 2), (0, 1, 3), (0, 2, 3), (1, 2, 3)):
                     f = [q[i] for i in f]
@@ -173,6 +192,34 @@ def hertz(tag, R=50.0, d=0.012, h=0.0625, E=400.0, v=0.3, pen=10.0, b=10.0):
     return rep
 
 
+def meshcheck(tag, nl=3):
+    """is the tet4 block of the patch deck a valid mesh? (1) every interior triangle belongs to two tetrahedra: the boundary then has
+    two triangles per boundary quadrilateral; (2) FEBio on the block alone (no contact, same constraints, top face pushed down)
+    gives a uniform szz. For both splitters: 'tet' (gate1_patch.tets_from_hexes, five per cell) and 'kuhn' (six per cell)."""
+    import collections
+    from gate1_patch import tets_from_hexes, read_log
+    from paths import FEBIO, MKL
+    nl = int(nl); X, H = grid(*(np.linspace(0, L, n + 1) for L, n in ((4, nl), (4, nl), (2, 2)))); out = dict(case='meshcheck', params=dict(nl=nl), splitters={})
+    base = np.where(X[:, 2] < 1e-9)[0]; top = np.where(X[:, 2] > 2 - 1e-9)[0]; ids = lambda a: ''.join(f'<node id="{i + 1}"/>' for i in a)
+    for name, fn in (('tet', tets_from_hexes), ('kuhn', kuhn_tets)):
+        T = fn(X, H); cnt = collections.Counter(tuple(sorted(q[list(f)])) for q in T for f in ((0, 1, 2), (0, 1, 3), (0, 2, 3), (1, 2, 3)))
+        dd = os.path.join(OUT, 'runs', f'v0809_{tag}', name); os.makedirs(dd, exist_ok=True)
+        L = ['<?xml version="1.0" encoding="ISO-8859-1"?>', '<febio_spec version="2.5">', '<Module type="solid"/>',
+             '<Control><time_steps>10</time_steps><step_size>0.1</step_size><max_refs>25</max_refs><max_ups>0</max_ups><dtol>1e-5</dtol><etol>1e-6</etol><rtol>0</rtol><lstol>0.9</lstol><analysis type="static"/></Control>',
+             '<Material><material id="1" name="m" type="neo-Hookean"><density>1</density><E>400</E><v>0.3</v></material></Material>', '<Geometry><Nodes>']
+        L += [f'<node id="{i + 1}">{x[0]:.12g},{x[1]:.12g},{x[2]:.12g}</node>' for i, x in enumerate(X)] + ['</Nodes>', '<Elements type="tet4" mat="1" name="b">']
+        L += [f'<elem id="{i + 1}">' + ','.join(str(v + 1) for v in e) + '</elem>' for i, e in enumerate(T)] + ['</Elements>']
+        L += [f'<NodeSet name="all">{ids(range(len(X)))}</NodeSet>', f'<NodeSet name="base">{ids(base)}</NodeSet>', f'<NodeSet name="top">{ids(top)}</NodeSet>', '</Geometry><Boundary>',
+              '<fix bc="x,y" node_set="all"/>', '<fix bc="z" node_set="base"/>', '<prescribe bc="z" node_set="top"><scale lc="1">-0.015</scale><relative>0</relative></prescribe>', '</Boundary>',
+              '<LoadData><loadcurve id="1" type="linear"><point>0,0</point><point>1,1</point></loadcurve></LoadData>',
+              '<Output><logfile><element_data data="sz" file="sz.txt" delim=",">' + ','.join(str(i + 1) for i in range(len(T))) + '</element_data></logfile></Output></febio_spec>']
+        open(os.path.join(dd, 'case.feb'), 'w').write('\n'.join(L)); ok = run_febio(dd); b = read_log(os.path.join(dd, 'sz.txt')); sz = b[max(b)][:, 0]
+        nb = sum(1 for v in cnt.values() if v == 1); want = 2 * (2 * nl * nl + 4 * nl * 2); dev = float(np.abs(sz / sz.mean() - 1).max())
+        out['splitters'][name] = dict(tets=len(T), per_cell=len(T) / len(H), boundary_triangles=nb, boundary_triangles_of_a_conforming_mesh=want, faces_in_more_than_two=sum(1 for v in cnt.values() if v > 2),
+                                      febio_normal=ok, block_alone_dev=dev, valid=bool(nb == want and ok and dev <= TOL_CTL))
+    return out
+
+
 def verdict(rep):
     """per solver and leg: 'pass' / 'fail' / 'not computable' (a gate failed)."""
     T = rep['runs']['test']; rows = dict(febio=T['febio'], **T['gpufe']); out = {}
@@ -202,6 +249,9 @@ if __name__ == '__main__':
                 v_ = [r[k] for r in rs.values()]; legs[k] = 'not computable' if (not v_ or 'not computable' in v_) else ('pass' if all(x == 'pass' for x in v_) else 'fail')
             res['items'][item] = dict(reports=rs, legs=legs)
         json.dump(res, open(os.path.join(OUT, f'v0809_{tag}_readout.json'), 'w'), indent=1); print(json.dumps(res['items'], indent=1)); raise SystemExit(0)
+    if mode == 'meshcheck':
+        rep = meshcheck(tag, **{a.split('=')[0]: float(a.split('=')[1]) for a in sys.argv[3:]}); rep['prov'] = provenance()
+        json.dump(rep, open(os.path.join(OUT, f'v0809_{tag}.json'), 'w'), indent=1); print(json.dumps(rep['splitters'], indent=1)); raise SystemExit(0)
     kw = {a.split('=')[0]: (a.split('=')[1] if a.split('=')[0] == 'master' else float(a.split('=')[1])) for a in sys.argv[3:]}
     ONLY_FEBIO = bool(kw.pop('febio_only', 0))
     rep = (patch if mode == 'patch' else hertz)(tag, **kw); rep['prov'] = provenance(); rep['legs'] = LEGS; rep['febio_only'] = ONLY_FEBIO; rep['verdict'] = verdict(rep)

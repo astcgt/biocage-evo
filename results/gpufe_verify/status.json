@@ -34,7 +34,7 @@
   "V8": {
    "status": "FAILED",
    "audit": "results/gpufe_verify/v2/GPUFE_V8V9_CONCLUSION_AUDIT.md",
-   "note": "registered 2026-12-14 (own decks; the public models named in the plan were not used): on two decks with meshes that do not match, every gpufe configuration is above 1 % (largest element stress deviation: node rule 10 to 16 %, integration-point options 7 to 11 % and 5 to 7 % on matching meshes, where the node rule is exact); FEBio itself 0.27 % and 1.2 %. Triangle master (described only): FEBio 41 %, integration-point options equal to FEBio to 5 digits, node rule 49 %"
+   "note": "registered 2026-12-14 (own decks; the public models named in the plan were not used): on two decks with meshes that do not match, every gpufe configuration is above 1 % (largest element stress deviation: node rule 10 to 16 %, integration-point options 7 to 11 % and 5 to 7 % on matching meshes, where the node rule is exact); FEBio itself 0.27 % and 1.2 %. The third deck (triangle master, described only) is void: its tetrahedral mesh was not conforming (v0809_meshcheck_nl3.json). Development with a conforming triangle master (no verdict): FEBio 1.4 to 4.9 %, integration-point options equal to FEBio, node rule 10 to 19 %"
   },
   "V9": {
    "status": "FAILED_PART",

@@ -31,7 +31,7 @@ V9：出廠預設（靜態步的圓角寬度 0.005 mm）不過，接觸寬度多
   - docs/GPUFE_VERIFICATION_PLAN.md：相容。V10 寫公式差異由 V2b、V8、V9 定量；這裡補上 V8、V9。偏離：計畫指定的公開模型沒有用（論文抓不到；FEBio 公開測試集是 4.0 格式，讀檔器只收 2.5），改用自己寫的同類算例。
   - results/gpufe_verify/v2/GPUFE_V2B2_CONCLUSION_AUDIT.md：相容。那裡節點算法的合力與 FEBio 不同；這裡它在不對齊的網格上傳不了均勻壓力。
   - results/gpufe_verify/gate1c/gate1c_report.json：相容。那裡低載重、寬圓角的對照列與 FEBio 差 209 %；這裡寬圓角讓 Hertz 的接觸寬度多出一個元素以上。
-  - results/gpufe_verify/v2/v0809_dev_patch_b_tet.json：相容。開發時三角形主面上積分點算法與 FEBio 的偏差相同到 5 位數；註冊的算例也是（0.40613 對 0.40613）。
+  - results/gpufe_verify/v2/v0809_meshcheck_nl3.json：矛盾。註冊寫「三角形主面的算例過不了閘門，不是算例壞掉」。跑完之後檢查，這句話錯了：那個四面體網格不是相容網格（每格切 5 個、方向都一樣，相鄰格子的對角線對不上；邊界三角形 216 個，應該是 84 個），單獨一塊、沒有接觸，FEBio 的偏差就有 32 %。處理：`reg_patch_t1` 作廢，它的數字一個都不用；它本來就不計入判定，所以判定不變。
   - results/gpufe_verify/v2/v20_dev_table_all.json：待定。節點算法在這裡的局部應力偏差是 10 % 到 16 %，但它在 V20 開發窗口上的判定讀數與 FEBio 最多差 6.1 %。局部應力差多少會進到判定讀數，沒有查清楚。
 
 ## 四、邏輯
@@ -42,8 +42,9 @@ V9：出廠預設（靜態步的圓角寬度 0.005 mm）不過，接觸寬度多
 4. V9 閘門過：FEBio 的峰值差 +2.6 % 與 +3.2 %，寬度差 0.34 與 −0.01 個元素（證據：results/gpufe_verify/v2/v0809_reg_hertz_1.json、results/gpufe_verify/v2/v0809_reg_hertz_2.json）
 5. V9 出廠預設支線：峰值差 −3.0 % 與 −3.1 %（在 5 % 內），寬度差 +1.03 與 +1.21 個元素（超過 1）→ 不過；只改殘差下限的支線相同（+1.03、+1.20）（證據：results/gpufe_verify/v2/v0809_reg_hertz_1.json、results/gpufe_verify/v2/v0809_reg_hertz_2.json）
 6. V9 圓角 1e-5 的三支：峰值差 +0.2 % 與 −0.9 %（節點）、−0.1 % 與 −0.6 %（主面法線）、−0.1 % 與 −0.8 %（從面法線）；寬度差 −0.15 到 +0.49 個元素 → 各自過（證據：results/gpufe_verify/v2/v0809_reg_hertz_1.json、results/gpufe_verify/v2/v0809_reg_hertz_2.json）
-7. 只描述的算例（三角形主面）：FEBio 自己的 dev 是 0.406（對照 0.373）；兩種積分點算法與 FEBio 相同到 5 位數；節點算法 0.486 到 0.491（對照 0.509 到 0.512）（證據：results/gpufe_verify/v2/v0809_reg_patch_t1.json）
-8. 預測對錯：第 1、3、4、5 項對。第 2 項方向對（五支都不過；節點的對照 ≤ 1e-3；積分點在對照上也不過），但範圍寫錯兩處：節點支線在第一個算例到 16.4 %（預測上限 16 %），積分點支線到 11.0 %（預測上限 9 %）（證據：results/gpufe_verify/v2/GPUFE_V8V9_PREREGISTRATION.md、results/gpufe_verify/v2/v0809_reg_readout.json）
+7. 只描述的算例（三角形主面）作廢：網格檢查顯示它的四面體網格不相容，單獨一塊的偏差就有 0.32；它的數字（FEBio 0.406 等）來自網格，不是接觸（證據：results/gpufe_verify/v2/v0809_meshcheck_nl3.json、results/gpufe_verify/v2/v0809_meshcheck_nl5.json）
+8. 預測對錯：第 1、4、5 項對。第 3 項作廢（算例無效）。第 2 項方向對（五支都不過；節點的對照 ≤ 1e-3；積分點在對照上也不過），但範圍寫錯兩處：節點支線在第一個算例到 16.4 %（預測上限 16 %），積分點支線到 11.0 %（預測上限 9 %）（證據：results/gpufe_verify/v2/GPUFE_V8V9_PREREGISTRATION.md、results/gpufe_verify/v2/v0809_reg_readout.json）
+9. 註冊之後的開發（不是判定）：改用相容的三角形主面（每格切 6 個；單獨一塊的偏差是 0）。FEBio 的偏差 1.4 % 到 4.9 %；兩種積分點算法與 FEBio 相同（兩到五位數）；節點算法 10 % 到 19 %（證據：results/gpufe_verify/v2/v0809_dev_patch_c_kuhn1.json、results/gpufe_verify/v2/v0809_dev_patch_c_kuhn2.json）
 
 ## 五、尺度
 
@@ -55,7 +56,7 @@ V9：出廠預設（靜態步的圓角寬度 0.005 mm）不過，接觸寬度多
 
 - 不能說「V9 通過」：項目判定看出廠預設，出廠預設在靜態步不過。「圓角 1e-5 之後過」要寫明設定；正式流程的動態步本來就用 1e-5，但動態步沒有在這裡考。
 - 不能說「gpufe 的接觸在正式算例上錯了 10 % 到 16 %」：這是兩層元素厚的小方塊、單一元素的最大偏差；合力沒有錯（頂面反力與 FEBio 差 0.6 % 與 5.5 %，圓角 1e-5 時差 0.1 % 到 0.5 %）。
-- 不能說「積分點算法比較好所以該換」：它在網格對齊時反而不過（gpufe 把四邊形主面切成兩個三角形），而且沒有摩擦。
-- 不能把「FEBio 在三角形主面上偏差 41 %」當成平台結論：只有這一個小算例，照實列給負責人。
+- 不能說「積分點算法比較好所以該換」：它在網格對齊時反而不過（推測原因是 gpufe 把四邊形主面切成兩個三角形；沒有直接測），而且沒有摩擦。
+- 不能用 `reg_patch_t1` 的任何數字：那個算例作廢。「FEBio 在三角形主面上偏差 37 % 到 41 %」這句話收回。相容網格上的數字（第 9 步）是開發結果，不是判定。
 - 不能說這是獨立驗證：算例是自己寫的，開發時看過同類算例；計畫指定的公開模型沒有用到。
 - 不能改求解器預設、不能動門檻、不能解除限制 R04 或改能力標籤。

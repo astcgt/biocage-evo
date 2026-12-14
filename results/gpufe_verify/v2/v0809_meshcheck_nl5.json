@@ -1,0 +1,36 @@
+{
+ "case": "meshcheck",
+ "params": {
+  "nl": 5
+ },
+ "splitters": {
+  "tet": {
+   "tets": 250,
+   "per_cell": 5.0,
+   "boundary_triangles": 600,
+   "boundary_triangles_of_a_conforming_mesh": 180,
+   "faces_in_more_than_two": 0,
+   "febio_normal": true,
+   "block_alone_dev": 0.2229167540899768,
+   "valid": false
+  },
+  "kuhn": {
+   "tets": 300,
+   "per_cell": 6.0,
+   "boundary_triangles": 180,
+   "boundary_triangles_of_a_conforming_mesh": 180,
+   "faces_in_more_than_two": 0,
+   "febio_normal": true,
+   "block_alone_dev": 2.220446049250313e-16,
+   "valid": true
+  }
+ },
+ "prov": {
+  "time": "2026-12-14 17:46:33",
+  "git": "09ae670",
+  "dirty_gpufe": true,
+  "inputs": {},
+  "opts": {},
+  "gpu": null
+ }
+}
