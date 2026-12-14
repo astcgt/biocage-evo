@@ -1,0 +1,651 @@
+{
+ "gate1": {
+  "ok": true,
+  "rows": {
+   "p077 extension": {
+    "stored_eval_point": "ROM",
+    "stored": 0.4460031601309474,
+    "read_eval_point": "ROM",
+    "read": 0.4460031601309474,
+    "ok": true
+   },
+   "p077 flexion": {
+    "stored_eval_point": "1.5Nm",
+    "stored": -0.2326201208971264,
+    "read_eval_point": "1.5Nm",
+    "read": -0.2326201208971264,
+    "ok": true
+   },
+   "p105 extension": {
+    "stored_eval_point": "ROM",
+    "stored": 0.4457410398799427,
+    "read_eval_point": "ROM",
+    "read": 0.4457410398799427,
+    "ok": true
+   },
+   "p105 flexion": {
+    "stored_eval_point": "1.5Nm",
+    "stored": -0.1694326108846164,
+    "read_eval_point": "1.5Nm",
+    "read": -0.1694326108846164,
+    "ok": true
+   },
+   "p062 extension": {
+    "stored_eval_point": "ROM",
+    "stored": 0.4555790809185965,
+    "read_eval_point": "ROM",
+    "read": 0.4555790809185965,
+    "ok": true
+   },
+   "p062 flexion": {
+    "stored_eval_point": "1.5Nm",
+    "stored": -0.19624775906461456,
+    "read_eval_point": "1.5Nm",
+    "read": -0.19624775906461456,
+    "ok": true
+   }
+  }
+ },
+ "thresholds": {
+  "U_mm": 0.031,
+  "grey": [
+   0.45,
+   0.55
+  ],
+  "any_direction_mm": 1.0
+ },
+ "designs": {
+  "p077": {
+   "stored": {
+    "extension": {
+     "stored_eval_point": "ROM",
+     "stored": 0.4460031601309474,
+     "read_eval_point": "ROM",
+     "read": 0.4460031601309474,
+     "ok": true
+    },
+    "flexion": {
+     "stored_eval_point": "1.5Nm",
+     "stored": -0.2326201208971264,
+     "read_eval_point": "1.5Nm",
+     "read": -0.2326201208971264,
+     "ok": true
+    }
+   },
+   "arms": {
+    "b": {
+     "parent": {
+      "run_dir": "biocage_simulation_test_oct2026/human_study/al_v2/pilot_rel56b/p077_gpu2",
+      "t_last": 3.5,
+      "reached": true,
+      "slip": [
+       0.013233342363578815,
+       0.0002022457595413646,
+       -0.020598251974666318
+      ]
+     },
+     "windows": {
+      "extension": {
+       "end": "normal",
+       "stops": [],
+       "fric_reached": false,
+       "fric_posterior_mm": 0.6751877752734461,
+       "fric_translation_mm": 0.6751877754672483,
+       "rom_reached": true,
+       "rot_max_deg": 9.431506674878285,
+       "t_rom": 3.8881650699682484,
+       "u_h_at_rom": 0.4460031759161089,
+       "post_at_rom": 0.4460031600568404,
+       "status": "read",
+       "eval_point": "ROM",
+       "posterior_mm": 0.4460031600568404,
+       "any_direction_mm": 0.4460031759161089,
+       "window_class": "pass"
+      },
+      "flexion": {
+       "end": "normal",
+       "stops": [],
+       "fric_reached": true,
+       "fric_posterior_mm": -0.23262012092161433,
+       "fric_translation_mm": 0.2326203033018306,
+       "rom_reached": true,
+       "rot_max_deg": 7.012382705131397,
+       "t_rom": 3.914725525292733,
+       "u_h_at_rom": 0.41021119640845094,
+       "post_at_rom": -0.4102104764569491,
+       "status": "read",
+       "eval_point": "1.5Nm",
+       "posterior_mm": -0.23262012092161433,
+       "any_direction_mm": 0.2326203033018306,
+       "window_class": "pass"
+      }
+     }
+    },
+    "d": {
+     "parent": {
+      "run_dir": "biocage_simulation_test_oct2026/human_study/al_v2/pilot_rel56d/p077_gpu2",
+      "t_last": 3.5,
+      "reached": true,
+      "slip": [
+       0.07392406084355592,
+       0.0001352466412607493,
+       -0.020776423353865474
+      ]
+     },
+     "windows": {
+      "extension": {
+       "end": "normal",
+       "stops": [],
+       "fric_reached": false,
+       "fric_posterior_mm": 0.6832383379990226,
+       "fric_translation_mm": 0.683238424611736,
+       "rom_reached": true,
+       "rot_max_deg": 9.372961524940244,
+       "t_rom": 3.891338379744548,
+       "u_h_at_rom": 0.45564068603905605,
+       "post_at_rom": 0.4556406198213596,
+       "status": "read",
+       "eval_point": "ROM",
+       "posterior_mm": 0.4556406198213596,
+       "any_direction_mm": 0.45564068603905605,
+       "window_class": "grey"
+      },
+      "flexion": {
+       "end": "normal",
+       "stops": [],
+       "fric_reached": true,
+       "fric_posterior_mm": -0.3057872060427929,
+       "fric_translation_mm": 0.30578720632901635,
+       "rom_reached": true,
+       "rot_max_deg": 7.070928105504778,
+       "t_rom": 3.9106707202980813,
+       "u_h_at_rom": 0.5018277748361304,
+       "post_at_rom": -0.5018265458760554,
+       "status": "read",
+       "eval_point": "1.5Nm",
+       "posterior_mm": -0.3057872060427929,
+       "any_direction_mm": 0.30578720632901635,
+       "window_class": "pass"
+      }
+     }
+    },
+    "e": {
+     "parent": {
+      "run_dir": "biocage_simulation_test_oct2026/human_study/al_v2/pilot_rel56e/p077_gpu2",
+      "t_last": 3.5,
+      "reached": true,
+      "slip": [
+       0.13460744660778762,
+       -0.0004614344465171201,
+       -0.018184000730110332
+      ]
+     },
+     "windows": {
+      "extension": {
+       "end": "normal",
+       "stops": [],
+       "fric_reached": false,
+       "fric_posterior_mm": 0.6745516661923964,
+       "fric_translation_mm": 0.674551674504996,
+       "rom_reached": true,
+       "rot_max_deg": 9.14217015375038,
+       "t_rom": 3.90384785951991,
+       "u_h_at_rom": 0.46604821839769583,
+       "post_at_rom": 0.4660482160914624,
+       "status": "read",
+       "eval_point": "ROM",
+       "posterior_mm": 0.4660482160914624,
+       "any_direction_mm": 0.46604821839769583,
+       "window_class": "grey"
+      },
+      "flexion": {
+       "end": "normal",
+       "stops": [],
+       "fric_reached": true,
+       "fric_posterior_mm": -0.36635467377510317,
+       "fric_translation_mm": 0.36635689317472486,
+       "rom_reached": true,
+       "rot_max_deg": 7.301729144846626,
+       "t_rom": 3.894685550185936,
+       "u_h_at_rom": 0.5718485571599253,
+       "post_at_rom": -0.5718434370375516,
+       "status": "read",
+       "eval_point": "1.5Nm",
+       "posterior_mm": -0.36635467377510317,
+       "any_direction_mm": 0.36635689317472486,
+       "window_class": "pass"
+      }
+     }
+    }
+   },
+   "gate2_b_deck_identical": true,
+   "slip_t3p5_differences_mm": {
+    "d-b": 0.06069101699212208,
+    "e-b": 0.12139992694220134,
+    "e-d": 0.0607416660225189
+   },
+   "comparisons": {
+    "extension": {
+     "b_minus_stored": 7.410699831567058e-11,
+     "d_minus_b": 0.00963745976451924,
+     "e_minus_b": 0.020045056034622033,
+     "e_minus_d": 0.010407596270102792,
+     "classes": {
+      "b": "pass",
+      "d": "grey",
+      "e": "grey"
+     },
+     "label": "穩定"
+    },
+    "flexion": {
+     "b_minus_stored": 2.4487939453976537e-11,
+     "d_minus_b": 0.07316708512117859,
+     "e_minus_b": 0.13373455285348884,
+     "e_minus_d": 0.060567467732310254,
+     "classes": {
+      "b": "pass",
+      "d": "pass",
+      "e": "pass"
+     },
+     "label": "持續累積"
+    }
+   }
+  },
+  "p105": {
+   "stored": {
+    "extension": {
+     "stored_eval_point": "ROM",
+     "stored": 0.4457410398799427,
+     "read_eval_point": "ROM",
+     "read": 0.4457410398799427,
+     "ok": true
+    },
+    "flexion": {
+     "stored_eval_point": "1.5Nm",
+     "stored": -0.1694326108846164,
+     "read_eval_point": "1.5Nm",
+     "read": -0.1694326108846164,
+     "ok": true
+    }
+   },
+   "arms": {
+    "b": {
+     "parent": {
+      "run_dir": "biocage_simulation_test_oct2026/human_study/al_v2/pilot_rel56b/p105_gpu6",
+      "t_last": 3.5,
+      "reached": true,
+      "slip": [
+       0.006940398648666185,
+       0.00012436038269504775,
+       -0.01220989000652259
+      ]
+     },
+     "windows": {
+      "extension": {
+       "end": "normal",
+       "stops": [],
+       "fric_reached": false,
+       "fric_posterior_mm": 0.6632219478069504,
+       "fric_translation_mm": 0.6632220115673777,
+       "rom_reached": true,
+       "rot_max_deg": 9.332964380169972,
+       "t_rom": 3.8935063415731377,
+       "u_h_at_rom": 0.44564304152389755,
+       "post_at_rom": 0.4456428829647463,
+       "status": "read",
+       "eval_point": "ROM",
+       "posterior_mm": 0.4456428829647463,
+       "any_direction_mm": 0.44564304152389755,
+       "window_class": "pass"
+      },
+      "flexion": {
+       "end": "normal",
+       "stops": [],
+       "fric_reached": true,
+       "fric_posterior_mm": -0.16963553808829465,
+       "fric_translation_mm": 0.16963559535700476,
+       "rom_reached": true,
+       "rot_max_deg": 7.110924818435472,
+       "t_rom": 3.907900584028601,
+       "u_h_at_rom": 0.33404975040964907,
+       "post_at_rom": -0.3340419756387606,
+       "status": "read",
+       "eval_point": "1.5Nm",
+       "posterior_mm": -0.16963553808829465,
+       "any_direction_mm": 0.16963559535700476,
+       "window_class": "pass"
+      }
+     }
+    },
+    "d": {
+     "parent": {
+      "run_dir": "biocage_simulation_test_oct2026/human_study/al_v2/pilot_rel56d/p105_gpu6",
+      "t_last": 3.5,
+      "reached": true,
+      "slip": [
+       0.05412885712676676,
+       0.0003803333409196697,
+       -0.010319621941113064
+      ]
+     },
+     "windows": {
+      "extension": {
+       "end": "normal",
+       "stops": [],
+       "fric_reached": false,
+       "fric_posterior_mm": 0.6632210321103649,
+       "fric_translation_mm": 0.6632211919738514,
+       "rom_reached": true,
+       "rot_max_deg": 9.243722924322189,
+       "t_rom": 3.898343433100829,
+       "u_h_at_rom": 0.4548721684565469,
+       "post_at_rom": 0.4548718774655966,
+       "status": "read",
+       "eval_point": "ROM",
+       "posterior_mm": 0.4548718774655966,
+       "any_direction_mm": 0.4548721684565469,
+       "window_class": "grey"
+      },
+      "flexion": {
+       "end": "normal",
+       "stops": [],
+       "fric_reached": true,
+       "fric_posterior_mm": -0.21768924215624624,
+       "fric_translation_mm": 0.2176893398317509,
+       "rom_reached": true,
+       "rot_max_deg": 7.200173478390852,
+       "t_rom": 3.9017192359411523,
+       "u_h_at_rom": 0.3888218181781677,
+       "post_at_rom": -0.3888183208960325,
+       "status": "read",
+       "eval_point": "1.5Nm",
+       "posterior_mm": -0.21768924215624624,
+       "any_direction_mm": 0.2176893398317509,
+       "window_class": "pass"
+      }
+     }
+    },
+    "e": {
+     "parent": {
+      "run_dir": "biocage_simulation_test_oct2026/human_study/al_v2/pilot_rel56e/p105_gpu6",
+      "t_last": 3.5,
+      "reached": true,
+      "slip": [
+       0.09920620750833442,
+       0.0005829874846882335,
+       -0.00851320584120875
+      ]
+     },
+     "windows": {
+      "extension": {
+       "end": "normal",
+       "stops": [],
+       "fric_reached": false,
+       "fric_posterior_mm": 0.6697330106573555,
+       "fric_translation_mm": 0.6697332266939512,
+       "rom_reached": true,
+       "rot_max_deg": 9.26925241992656,
+       "t_rom": 3.896959555912287,
+       "u_h_at_rom": 0.4628430167641069,
+       "post_at_rom": 0.46284247173416987,
+       "status": "read",
+       "eval_point": "ROM",
+       "posterior_mm": 0.46284247173416987,
+       "any_direction_mm": 0.4628430167641069,
+       "window_class": "grey"
+      },
+      "flexion": {
+       "end": "normal",
+       "stops": [],
+       "fric_reached": true,
+       "fric_posterior_mm": -0.2684952859314881,
+       "fric_translation_mm": 0.26849533876587606,
+       "rom_reached": true,
+       "rot_max_deg": 7.174661642229057,
+       "t_rom": 3.903486000179007,
+       "u_h_at_rom": 0.44052237432081987,
+       "post_at_rom": -0.44051954294284007,
+       "status": "read",
+       "eval_point": "1.5Nm",
+       "posterior_mm": -0.2684952859314881,
+       "any_direction_mm": 0.26849533876587606,
+       "window_class": "pass"
+      }
+     }
+    }
+   },
+   "gate2_b_deck_identical": true,
+   "slip_t3p5_differences_mm": {
+    "d-b": 0.0472269970361643,
+    "e-b": 0.09234097301396382,
+    "e-d": 0.04511398591623886
+   },
+   "comparisons": {
+    "extension": {
+     "b_minus_stored": 9.815691519637904e-05,
+     "d_minus_b": 0.009228994500850296,
+     "e_minus_b": 0.01719958876942357,
+     "e_minus_d": 0.007970594268573272,
+     "classes": {
+      "b": "pass",
+      "d": "grey",
+      "e": "grey"
+     },
+     "label": "穩定"
+    },
+    "flexion": {
+     "b_minus_stored": 0.00020292720367826034,
+     "d_minus_b": 0.04805370406795159,
+     "e_minus_b": 0.09885974784319343,
+     "e_minus_d": 0.05080604377524184,
+     "classes": {
+      "b": "pass",
+      "d": "pass",
+      "e": "pass"
+     },
+     "label": "持續累積"
+    }
+   }
+  },
+  "p062": {
+   "stored": {
+    "extension": {
+     "stored_eval_point": "ROM",
+     "stored": 0.4555790809185965,
+     "read_eval_point": "ROM",
+     "read": 0.4555790809185965,
+     "ok": true
+    },
+    "flexion": {
+     "stored_eval_point": "1.5Nm",
+     "stored": -0.19624775906461456,
+     "read_eval_point": "1.5Nm",
+     "read": -0.19624775906461456,
+     "ok": true
+    }
+   },
+   "arms": {
+    "b": {
+     "parent": {
+      "run_dir": "biocage_simulation_test_oct2026/human_study/al_v2/pilot_rel56b/p062_gpu6",
+      "t_last": 3.5,
+      "reached": true,
+      "slip": [
+       0.009590753821260033,
+       0.0002329511734571261,
+       -0.015710096309255142
+      ]
+     },
+     "windows": {
+      "extension": {
+       "end": "normal",
+       "stops": [],
+       "fric_reached": false,
+       "fric_posterior_mm": 0.6781674543307795,
+       "fric_translation_mm": 0.6781674950781257,
+       "rom_reached": true,
+       "rot_max_deg": 9.337015519338923,
+       "t_rom": 3.893286753396892,
+       "u_h_at_rom": 0.45718073738560505,
+       "post_at_rom": 0.4571806353597415,
+       "status": "read",
+       "eval_point": "ROM",
+       "posterior_mm": 0.4571806353597415,
+       "any_direction_mm": 0.45718073738560505,
+       "window_class": "grey"
+      },
+      "flexion": {
+       "end": "normal",
+       "stops": [],
+       "fric_reached": true,
+       "fric_posterior_mm": -0.1956097879279466,
+       "fric_translation_mm": 0.19561033273586786,
+       "rom_reached": true,
+       "rot_max_deg": 7.1068737653066325,
+       "t_rom": 3.908181158274437,
+       "u_h_at_rom": 0.3344671267703695,
+       "post_at_rom": -0.3344659600426789,
+       "status": "read",
+       "eval_point": "1.5Nm",
+       "posterior_mm": -0.1956097879279466,
+       "any_direction_mm": 0.19561033273586786,
+       "window_class": "pass"
+      }
+     }
+    },
+    "d": {
+     "parent": {
+      "run_dir": "biocage_simulation_test_oct2026/human_study/al_v2/pilot_rel56d/p062_gpu6",
+      "t_last": 3.5,
+      "reached": true,
+      "slip": [
+       0.06098949941531466,
+       0.00022503428066187974,
+       -0.013293593884571651
+      ]
+     },
+     "windows": {
+      "extension": {
+       "end": "normal",
+       "stops": [],
+       "fric_reached": false,
+       "fric_posterior_mm": 0.6745119228591954,
+       "fric_translation_mm": 0.6745119880024991,
+       "rom_reached": true,
+       "rot_max_deg": 9.220368127178082,
+       "t_rom": 3.8996093146360775,
+       "u_h_at_rom": 0.46699257325636795,
+       "post_at_rom": 0.46699246927601296,
+       "status": "read",
+       "eval_point": "ROM",
+       "posterior_mm": 0.46699246927601296,
+       "any_direction_mm": 0.46699257325636795,
+       "window_class": "grey"
+      },
+      "flexion": {
+       "end": "normal",
+       "stops": [],
+       "fric_reached": true,
+       "fric_posterior_mm": -0.247382814547264,
+       "fric_translation_mm": 0.24738306168387633,
+       "rom_reached": true,
+       "rot_max_deg": 7.223529623825067,
+       "t_rom": 3.900101596476169,
+       "u_h_at_rom": 0.39486956544353596,
+       "post_at_rom": -0.39486789422366547,
+       "status": "read",
+       "eval_point": "1.5Nm",
+       "posterior_mm": -0.247382814547264,
+       "any_direction_mm": 0.24738306168387633,
+       "window_class": "pass"
+      }
+     }
+    },
+    "e": {
+     "parent": {
+      "run_dir": "biocage_simulation_test_oct2026/human_study/al_v2/pilot_rel56e/p062_gpu2",
+      "t_last": 3.5,
+      "reached": true,
+      "slip": [
+       0.09865778094916351,
+       0.00040083453239880904,
+       -0.012228783597433601
+      ]
+     },
+     "windows": {
+      "extension": {
+       "end": "normal",
+       "stops": [],
+       "fric_reached": false,
+       "fric_posterior_mm": 0.6962514687764493,
+       "fric_translation_mm": 0.6962514688078426,
+       "rom_reached": true,
+       "rot_max_deg": 9.287813015610563,
+       "t_rom": 3.8959535315364144,
+       "u_h_at_rom": 0.4778263685997804,
+       "post_at_rom": 0.47782636710370563,
+       "status": "read",
+       "eval_point": "ROM",
+       "posterior_mm": 0.47782636710370563,
+       "any_direction_mm": 0.4778263685997804,
+       "window_class": "grey"
+      },
+      "flexion": {
+       "end": "normal",
+       "stops": [],
+       "fric_reached": true,
+       "fric_posterior_mm": -0.2916765791018541,
+       "fric_translation_mm": 0.2916766311175727,
+       "rom_reached": true,
+       "rot_max_deg": 7.156098431012732,
+       "t_rom": 3.904771692638472,
+       "u_h_at_rom": 0.44419841439797275,
+       "post_at_rom": -0.44419777006122335,
+       "status": "read",
+       "eval_point": "1.5Nm",
+       "posterior_mm": -0.2916765791018541,
+       "any_direction_mm": 0.2916766311175727,
+       "window_class": "pass"
+      }
+     }
+    }
+   },
+   "gate2_b_deck_identical": true,
+   "slip_t3p5_differences_mm": {
+    "d-b": 0.05145552055210444,
+    "e-b": 0.08913519531824897,
+    "e-d": 0.037683738673191705
+   },
+   "comparisons": {
+    "extension": {
+     "b_minus_stored": 0.0016015544411450144,
+     "d_minus_b": 0.00981183391627144,
+     "e_minus_b": 0.020645731743964113,
+     "e_minus_d": 0.010833897827692673,
+     "classes": {
+      "b": "grey",
+      "d": "grey",
+      "e": "grey"
+     },
+     "label": "穩定"
+    },
+    "flexion": {
+     "b_minus_stored": 0.0006379711366679697,
+     "d_minus_b": 0.0517730266193174,
+     "e_minus_b": 0.09606679117390754,
+     "e_minus_d": 0.04429376455459014,
+     "classes": {
+      "b": "pass",
+      "d": "pass",
+      "e": "pass"
+     },
+     "label": "持續累積"
+    }
+   }
+  }
+ },
+ "n_comparisons": 6,
+ "n_computed": 6,
+ "n_over_U": 3,
+ "verdict": "持續累積"
+}
