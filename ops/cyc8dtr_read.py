@@ -43,13 +43,17 @@ if started and ended:
         if s['complete'] and s['state'] != rs['state']: why.append(f"state {s['state']} vs CYC8DT {rs['state']}")
         if dp and max(dp) > U: why.append(f'extension-peak posterior difference {max(dp):.4f} mm > U')
         if di and max(di) > U: why.append(f'peak any-direction difference {max(di):.4f} mm > U')
-        if (s['max_inplane'] or 0) > LIMIT: why.append(f"peak any-direction translation {s['max_inplane']:.3f} mm > 1.0")
+        # 2026-12-14 15:4x correction before any read (audit D-20261214-36): no pass by absence
+        if s['complete'] and set(s['pk']) != set(rs['pk']): why.append(f"peak any-direction read-outs {len(s['pk'])} of the {len(rs['pk'])} of CYC8DT (missing or off-peak)")
+        if s['max_inplane'] is None: why.append('max_inplane_mm missing')
+        elif s['max_inplane'] > LIMIT: why.append(f"peak any-direction translation {s['max_inplane']:.3f} mm > 1.0")
         row.update(complete=s['complete'], state=s['state'], t_end=s['t_end'], peaks_done=len(s['post']), max_abs_diff_posterior_mm=round(max(dp), 4) if dp else None,
-                   common_inplane_peaks=len(ck), max_abs_diff_inplane_mm=round(max(di), 4) if di else None, max_inplane_mm=s['max_inplane'], stable=not why, why=why)
+                   common_inplane_peaks=len(ck), max_abs_diff_inplane_mm=round(max(di), 4) if di else None, max_inplane_mm=s['max_inplane'], stable=not why, why=why,
+                   peaks_inplane=peaks_inplane(d))   # read by ops/collect_split.py: a computed replicate peak > 1.0 mm fails the design (pre-registration, FE-802 rule)
 verdict = '算不出' if not gate2 else ('無法判定' if not (started and ended) else ('通過' if row.get('stable') else '不通過'))
 res = dict(pre_registration='results/method/e10/CYC8DTR_PREREGISTRATION.md', design='p094', gate2=dict(ok=gate2, max_abs_dev_mm=gate_dev, error=g.get('error')),
            reference=dict(source='results/method/e10/cyc8dt/p094.json', state=rs['state'], peaks=len(rs['post']), max_inplane_mm=rs['max_inplane']),
-           replicate=row, verdict=verdict, designs={'p094': dict(confirmed=verdict == '通過', verdict=verdict)},
+           replicate=row, verdict=verdict, designs={'p094': dict(confirmed=verdict == '通過', verdict=verdict, peaks_inplane=row.get('peaks_inplane') or [])},
            rule='通過 -> ops/collect_split.py may pass p094 on its CYC8DT record; otherwise p094 stays [數值]/cycles-pass-not-confirmed (open)')
 json.dump(res, open(os.path.join(E, 'results/method/e10/cyc8dtr.json'), 'w'), indent=1, ensure_ascii=False)
 print(json.dumps(dict(gate2=res['gate2'], replicate=row, verdict=verdict), ensure_ascii=False))

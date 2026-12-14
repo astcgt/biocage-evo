@@ -204,6 +204,7 @@ def cycle_record(q):
     r = cyc8.get(q)
     if r is None: return None
     src = 'CYC8M03 ' + q; small = cyc8dt.get(q); replaced = None; lb = over_limit_peaks(r, 'CYC8M03') + (over_limit_peaks(small, 'CYC8DT') if not r['complete'] else [])
+    if not r['complete']: lb += over_limit_peaks(cyc8dtr.get(q), 'CYC8DTR')   # computed peaks of the replicate count the same (CYC8DTR pre-registration; audit D-20261214-37)
     if not r['complete'] and small and small.get('complete'):
         a, b = r.get('peak_posterior_mm') or [], small.get('peak_posterior_mm') or []; k = min(len(a), len(b)); dv = [abs(x - y) for x, y in zip(a[:k], b[:k])]
         pa = {(x['cycle'], x['window']): x['inplane_mm'] for x in r.get('peaks_inplane') or [] if abs(x['t_state'] - x['t_nominal']) <= CYC_PEAK_TOL}
