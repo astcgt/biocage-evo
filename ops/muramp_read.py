@@ -88,16 +88,19 @@ def read(wd):
     th3 = {t: c3[t][2][DOF[w['dof']]] for t in times}; th_start = min(c3, key=lambda a: abs(a - 3.5)); th0 = c3[th_start][2][DOF[w['dof']]] if abs(th_start - 3.5) < 0.03 else None
     log = open(os.path.join(wd, 'case.log'), errors='ignore').read()[-6000:] if os.path.exists(os.path.join(wd, 'case.log')) else ''
     ended = 'NORMAL' if 'N O R M A L' in log else ('ERROR' if 'E R R O R' in log else 'running or not started')
+    # 2026-12-13 06:2x, after the pre-registration commit and before any window ended: a window with the lane's end record and no end line in its log was
+    # stopped from outside (watchdog, time cap); a window without an end record is 'running' whatever its states show (before: 'not_computable_ramp').
+    if ended == 'running or not started' and os.path.exists(os.path.join(os.path.dirname(wd), 'resources' + ('' if wn == 'extension' else '_' + wn) + '.json')): ended = 'STOPPED'
     out = dict(window_dir=os.path.relpath(wd, R), window=wn, ended=ended, watchdog='watchdog' in log, mu0=mu0, mu_tail=tail, hold=hold,
                theta_target_rad=float(hold['frac']) * float(sch['rot_rad'][wn]) * w['sign'], onset_mm=ONSET_MM)
-    if not times: out.update(hold_reached=False, n_states=0, status='not_computable_ramp'); return out
+    if not times: out.update(hold_reached=False, n_states=0, status='running' if ended == 'running or not started' else 'not_computable_ramp'); return out
     out.update(series(times, U, [th3[t] for t in times], mu0, tail, t_hold))
     if out.get('hold_reached') and th0 is not None: out['theta_rel_hold_rad'] = float(out['theta_hold_rad'] - th0)   # rotation since the window start (the drive is relative)
     t_last = tail[-1][0]
-    if not out['hold_reached']: out['status'] = 'not_computable_ramp'
+    if ended == 'running or not started': out['status'] = 'running'
+    elif not out['hold_reached']: out['status'] = 'not_computable_ramp'
     elif out.get('mu_onset') is not None: out['status'] = 'onset'
     elif ended == 'NORMAL' and out['t_end'] >= t_last - 1e-6: out['status'] = 'no_onset_to_end'
-    elif ended == 'running or not started': out['status'] = 'running'
     else: out['status'] = 'stopped_unresolved'
     out['resolved'] = out['status'] in ('onset', 'no_onset_to_end')
     return out
