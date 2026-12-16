@@ -598,3 +598,8 @@ g56() { s=$1; g=$2; shift 2; [ -f $OLD/human_study/al_v2/pilot_g56_lane_gpu${g}_
         tmux has-session -t =$s 2>/dev/null || tmux new-session -d -s $s "cd '$EVO' && bash ops/g56_lane.sh $g $*"; }
 g56 biocage_g56_A 6 p077:G p105:G p062:G
 g56 biocage_g56_B 6 p077:Gd p105:Gd p062:Gd
+# 2026-12-17 00:2x G56 stage 2: gate 1 passed (results/method/fric/G56_CONCLUSION_AUDIT.md, 5 of 6 computable, all within U). The pre-registered order
+# P1 (p014 reuses REL49), P2, P3 is dealt in turn to three lanes on GPUs 3, 5, 6.
+g56 biocage_g56_s2_3 3 p139:G p086:G p142:G p092:G p014:G p002:G p063:G p072:G p065:G p038:G p146:G p110:G p036:G p093:G
+g56 biocage_g56_s2_5 5 p122:G p148:G p102:G p026:G p125:G p076:G p060:G p081:G p079:G p078:G p094:G p067:G p114:G p051:G
+g56 biocage_g56_s2_6 6 p112:G p100:G p117:G p143:G p135:G p111:G p113:G p133:G p132:G p131:G p124:G p066:G p145:G p075:G
