@@ -132,7 +132,7 @@ def build():
         if tc and tc.get('n_windows'):                       # tied read-out of the coverage run: one amplitude pass, the design as built (its compression class is not changed)
             scr['coverage_run'] = dict(set='tied_cov_split', mu_req_per_motion=tc['mu_req'], reached=tc['reached'], mu_req_max=tc['mu_req_max'], governing_motion=tc['governing_motion'],
                                        six_windows=tc['six_windows'], lower_bound=tc['lower_bound'], sustained_compression=tc.get('sustained_compression'))
-        t2 = TC2.get(p)
+        t2 = TC2.get(p)   # QA D-20261217-12: a TIEDCOV2 value (six motions reached) replaces a screening lower bound in screening_rank (TIEDCOV2 pre-registration, output list)
         if t2 and scr.get('coverage_run'):                  # TIEDCOV2: a motion that reached the target in either round gives a value (round 2 first), else the larger lower bound
             scr['coverage_run'].update(set='tied_cov_split + tied_cov_split_b (TIEDCOV2 merge, two amplitude passes)', mu_req_per_motion={w: x['mu'] for w, x in t2['windows'].items()},
                                        reached={w: x['reached'] for w, x in t2['windows'].items()}, mu_req_max=t2['mu_req_max'], governing_motion=t2['governing_motion'],
@@ -156,9 +156,9 @@ def build():
         if c and c.get('complete') and len(c.get('peak_posterior_mm') or []) == 8: ho[p] = dict(source=src, state=c.get('state'), **holdout(c['peak_posterior_mm']))
         rank = (None if direct.get('all_six_resolved')
                 else (dict(value=scr['mu_req_max'], basis='screening (tied estimate' + (', lower bound' if scr['lower_bound'] else '') + ')', governing_motion=scr['governing_motion'],
-                           direct_lower_bound=direct.get('mu_onset_lower_bound'), below_direct_lower_bound=(None if direct.get('mu_onset_lower_bound') is None else bool(scr['mu_req_max'] < direct['mu_onset_lower_bound']))) if scr['available']
+                           direct_lower_bound=direct.get('mu_onset_lower_bound'), below_direct_lower_bound=(None if direct.get('mu_onset_lower_bound') is None else bool(scr['mu_req_max'] < direct['mu_onset_lower_bound']))) if scr['available'] and not (t2 and t2.get('has_value') and scr['lower_bound'] and scr.get('coverage_run'))
                       else (dict(value=scr['coverage_run']['mu_req_max'], basis='screening (coverage run, ' + ('two amplitude passes' if 'TIEDCOV2' in scr['coverage_run']['set'] else 'one amplitude pass') + (', lower bound' if scr['coverage_run']['lower_bound'] or not scr['coverage_run']['six_windows'] else '') + ('' if scr['coverage_run']['six_windows'] else ', from %d of 6 windows' % sum(v is not None for v in scr['coverage_run']['mu_req_per_motion'].values()))
-                                 + '; verdict class ' + str(scr['reason_none']) + ')', governing_motion=scr['coverage_run']['governing_motion']) if scr.get('coverage_run')
+                                 + ('; verdict class ' + str(scr['reason_none']) if scr['reason_none'] else '; replaces the screening lower bound ' + str(scr['mu_req_max'])) + ')', governing_motion=scr['coverage_run']['governing_motion']) if scr.get('coverage_run')
                             else dict(value=None, basis='none: ' + (scr['reason_none'] or 'no read-out'), governing_motion=None))))
         # pending item 64 甲' (2026-12-15, PI: the tied value only ranks; 「不再寫成最少需要的摩擦係數」): the minimum friction coefficient comes only from the
         # friction ramp test (six motions resolved); otherwise it is not measured (a lower bound when some motions resolved). The tied value moves to screening_rank.
