@@ -203,6 +203,11 @@ CYC8DTR = os.path.join(E, 'results/method/e10/cyc8dtr.json'); cyc8dtr = json.loa
 # the open class [數值]/pass-not-reproduced, until a separately pre-registered fix step shows a stable reading. Used only when gate 2 of the read-out passed.
 NUMSTAB = os.path.join(E, 'results/method/fric/numstab.json'); _ns = json.load(open(NUMSTAB)) if os.path.exists(NUMSTAB) else {}
 numstab_unstable = {q: _ns for q, ok in (_ns.get('design_stable') or {}).items() if ok is False} if _ns.get('gate2_ok') else {}
+# CYC8P036 (pre-registration results/method/e10/CYC8P036_PREREGISTRATION.md, written before the runs): the NUMSTAB fix step for p036, two small-step
+# 8-cycle runs. confirmed -> the design leaves [數值]/pass-not-reproduced and its 8-cycle record becomes run A, which must meet the 8-cycle gate itself;
+# a computed peak (within 0.05 s of the peak time) of either run above 1.0 mm fails the design (FE-802 rule); otherwise it stays open.
+FIX8 = os.path.join(E, 'results/method/e10/cyc8p036.json'); _f8 = json.load(open(FIX8)) if os.path.exists(FIX8) else {}
+fix8 = {q: dict(x, runs=_f8.get('runs') or {}) for q, x in (_f8.get('designs') or {}).items()}
 def over_limit_peaks(r, src):
     return [dict(pk, source=src) for pk in (r or {}).get('peaks_inplane') or [] if pk['inplane_mm'] > CYC_INPLANE_LIMIT and abs(pk['t_state'] - pk['t_nominal']) <= CYC_PEAK_TOL]
 def cycle_record(q):
@@ -395,10 +400,19 @@ for p in sorted(set(best) | set(comp) | set(lastj)):
         elif not ok8: move('open', '[數值]/cycles-not-computable', '8 圈算不出（CYC8M03：求解器在第 8 圈前停算，' + ', '.join(f"{q} t {x['t_end']:.2f}、後伸峰值 {x['peaks_done']} 個" for q, x in recs.items()) + '）；數值問題，不是設計失敗')
         else: c['reason'] = (c.get('reason') or '') + '8 圈：' + ', '.join(f"{q} {recs[q]['state']}" for q in ok8) + ''.join('；' + n for q in ok8 for n in recs[q].get('notes', []))
     if c['verdict'] == 'pass' and p in lists['both'] and p in numstab_unstable:   # NUMSTAB (see above)
+        fx = fix8.get(p) or {}; ra = (fx.get('runs') or {}).get('A') or {}
+        over = [pk for pk in fx.get('peaks_inplane') or [] if pk['inplane_mm'] > CYC_INPLANE_LIMIT and abs(pk['t_state'] - pk['t_nominal']) <= CYC_PEAK_TOL]
         bad = [f"{x['design']} 8 圈峰值差 {x['max_abs_d_peak']:.4f} mm" for x in numstab_unstable[p].get('cycles') or [] if x.get('design') == p and not x.get('ok')] + \
               [f"{x['design']} {x['window']} {x.get('class')}" for x in numstab_unstable[p].get('windows') or [] if isinstance(x, dict) and x.get('design') == p and not x.get('ok')]
-        move('open', '[數值]/pass-not-reproduced', '同輸入換執行緒數重跑不穩定（NUMSTAB，U = 0.031 mm）：' + ('；'.join(bad) or p) +
-             '；PI 2026-12-14「需要解決並確定數值穩定與正確」：要等另一份預先註冊的修正步驟證明讀值穩定才算通過')
+        if over: move('fail', 'DESIGN/cyclic-displacement-limit-lowerbound', '修正步驟 CYC8P036 的小步長 8 圈算出的峰值任何方向平移超過 1.0 毫米（PI 2026-12-14 第 45 題 (a)）：' +
+                      f"第 {over[0]['cycle']} 圈{'屈曲' if over[0]['window'] == 'flexion' else '後伸'}峰值 {over[0]['inplane_mm']:.2f} mm")
+        elif fx.get('confirmed') and ra.get('state') == 'ratcheting': move('fail', 'DESIGN/cyclic-ratcheting', '修正步驟 CYC8P036 通過重現，但 8 圈紀錄（' + str(fx.get('record')) + '）持續累積')
+        elif fx.get('confirmed') and ra.get('state') in ('steady', 'settling') and ra.get('max_inplane_mm') is not None and ra['max_inplane_mm'] <= CYC_INPLANE_LIMIT:
+            c['cycles_8_fix'] = dict(source=fx.get('record'), state=ra['state'], max_inplane_mm=ra['max_inplane_mm'], peak_posterior_mm=ra.get('peak_posterior_mm'))
+            c['reason'] = (c.get('reason') or '') + '；NUMSTAB 不穩定，修正步驟 CYC8P036 通過：8 圈紀錄改用 ' + str(fx.get('record')) + f"（{ra['state']}，最大 {ra['max_inplane_mm']:.3f} mm）"
+        else:
+            move('open', '[數值]/pass-not-reproduced', '同輸入換執行緒數重跑不穩定（NUMSTAB，U = 0.031 mm）：' + ('；'.join(bad) or p) +
+                 '；PI 2026-12-14「需要解決並確定數值穩定與正確」：要等另一份預先註冊的修正步驟證明讀值穩定才算通過' + (f"（CYC8P036：{fx.get('verdict')}）" if fx else ''))
     if fv: c['insertion_process'] = fv.get('insertion_process'); c['window_law'] = {w: x.get('window_law') for w, x in (fv.get('windows') or {}).items()}; c['window_drive'] = {w: x.get('window_drive') for w, x in (fv.get('windows') or {}).items()}   # provenance (PI 2026-11-10 option a; window_drive 2026-11-17)
     if fv and any((x or {}).get('fallback') for x in (fv.get('windows') or {}).values()):
         c['friction_fallback'] = {w: x['fallback'] for w, x in fv['windows'].items() if x.get('fallback')}   # PI 2026-11-10 item 1: production-law read-out + 0.043 mm margin

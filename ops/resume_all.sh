@@ -603,3 +603,6 @@ g56 biocage_g56_B 6 p077:Gd p105:Gd p062:Gd
 g56 biocage_g56_s2_3 3 p139:G p086:G p142:G p092:G p014:G p002:G p063:G p072:G p065:G p038:G p146:G p110:G p036:G p093:G
 g56 biocage_g56_s2_5 5 p122:G p148:G p102:G p026:G p125:G p076:G p060:G p081:G p079:G p078:G p094:G p067:G p114:G p051:G
 g56 biocage_g56_s2_6 6 p112:G p100:G p117:G p143:G p135:G p111:G p113:G p133:G p132:G p131:G p124:G p066:G p145:G p075:G
+# 2026-12-17 CYC8P036 (pre-registration results/method/e10/CYC8P036_PREREGISTRATION.md, ee26cc6): one start per run (attempts_flexion), never rerun
+grep -q "CYC8P036 LANE DONE" $OLD/human_study/al_v2/gap_1208/lane_cyc8p036_A.log 2>/dev/null || tmux has-session -t =biocage_cyc8p036_A 2>/dev/null || tmux new-session -d -s biocage_cyc8p036_A "cd '$EVO' && bash ops/cyc8p036_lane.sh A 2 6"
+grep -q "CYC8P036 LANE DONE" $OLD/human_study/al_v2/gap_1208/lane_cyc8p036_B.log 2>/dev/null || tmux has-session -t =biocage_cyc8p036_B 2>/dev/null || tmux new-session -d -s biocage_cyc8p036_B "cd '$EVO' && bash ops/cyc8p036_lane.sh B 2 4"
