@@ -60,3 +60,6 @@ PI 2026-12-14（原話）：「如果會碰到這種收斂問題的設計都是�
 - results/method/fric/numstab.json（閘門 2、每個運算的分類與差值、判定、各設計是否穩定），results/method/fric/numstab/（每個讀值檔）。
 - 結論稽核 results/method/fric/NUMSTAB_CONCLUSION_AUDIT.md（postflight --check）。
 - 平台 human_study/DECISIONS.md 一筆；「不通過」時 ops/collect_split.py 的新類別與性質測試。
+
+## 判讀後勘誤（2026-12-17 00:3x，結果已讀；不改任何判準）
+- 「資料與構築」與「背景一致性」兩處寫 p094 兩條路徑共同 7 個後伸峰值的差最大 0.0126 毫米。從 results/method/e10/cyc8m03_summary.json 與 cyc8dt_summary.json 重算是 0.0131 毫米（後方，7 個共同峰值），任意方向 0.016 毫米（14 個共同峰值），與 CYC8DTR 預先註冊相同。0.0126 是筆誤；這個數字只是背景，不進任何判準。

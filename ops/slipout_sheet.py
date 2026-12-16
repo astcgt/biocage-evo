@@ -120,6 +120,7 @@ def build():
     for r in (json.load(open(fmr))['rows'] if os.path.exists(fmr) else []):
         if r['set'] == 'pilot_murampr': MR.setdefault(r['design'], {})[r['window']] = r
     ftc = os.path.join(E, 'results/method/slipout/tiedcov_summary.json'); TC = json.load(open(ftc))['designs'] if os.path.exists(ftc) else {}   # coverage run TIEDCOV (outside the verdict chain)
+    ft2 = os.path.join(E, 'results/method/slipout/tiedcov2_summary.json'); TC2 = json.load(open(ft2))['designs'] if os.path.exists(ft2) else {}   # retarget round TIEDCOV2: both rounds merged per motion (its pre-registration, output list)
     fsv = os.path.join(E, 'results/method/fric/slipvec2.json'); SV = (json.load(open(fsv)).get('fill') or {}) if os.path.exists(fsv) else {}   # SLIPVEC2 (2026-12-14): contact utilisation at mu 0.3, NOT validated
     fkn = os.path.join(E, 'results/method/fric/muroot_kin.json'); KN = json.load(open(fkn))['windows'] if os.path.exists(fkn) else {}       # MUROOT: measured onset mode (6 designs)
     rows, ho = [], {}
@@ -131,6 +132,11 @@ def build():
         if tc and tc.get('n_windows'):                       # tied read-out of the coverage run: one amplitude pass, the design as built (its compression class is not changed)
             scr['coverage_run'] = dict(set='tied_cov_split', mu_req_per_motion=tc['mu_req'], reached=tc['reached'], mu_req_max=tc['mu_req_max'], governing_motion=tc['governing_motion'],
                                        six_windows=tc['six_windows'], lower_bound=tc['lower_bound'], sustained_compression=tc.get('sustained_compression'))
+        t2 = TC2.get(p)
+        if t2 and scr.get('coverage_run'):                  # TIEDCOV2: a motion that reached the target in either round gives a value (round 2 first), else the larger lower bound
+            scr['coverage_run'].update(set='tied_cov_split + tied_cov_split_b (TIEDCOV2 merge, two amplitude passes)', mu_req_per_motion={w: x['mu'] for w, x in t2['windows'].items()},
+                                       reached={w: x['reached'] for w, x in t2['windows'].items()}, mu_req_max=t2['mu_req_max'], governing_motion=t2['governing_motion'],
+                                       six_windows=t2['n_windows'] == 6, lower_bound=not t2['has_value'])
         fv = V.get(p); fr = dict(available=bool(fv), verdict=(fv or {}).get('verdict'), insertion_process=('process G' if 'G' in ((fv or {}).get('insertion_process') or '')[:12] else 'production') if fv else None, windows={})
         for w, x in ((fv or {}).get('windows') or {}).items():
             ev = x.get('eval_point'); post = x.get('post_at_rom') if ev == 'ROM' else x.get('post_at_1p5Nm'); m35 = (x.get('mu035') or {})
@@ -151,7 +157,7 @@ def build():
         rank = (None if direct.get('all_six_resolved')
                 else (dict(value=scr['mu_req_max'], basis='screening (tied estimate' + (', lower bound' if scr['lower_bound'] else '') + ')', governing_motion=scr['governing_motion'],
                            direct_lower_bound=direct.get('mu_onset_lower_bound'), below_direct_lower_bound=(None if direct.get('mu_onset_lower_bound') is None else bool(scr['mu_req_max'] < direct['mu_onset_lower_bound']))) if scr['available']
-                      else (dict(value=scr['coverage_run']['mu_req_max'], basis='screening (coverage run, one amplitude pass' + (', lower bound' if scr['coverage_run']['lower_bound'] or not scr['coverage_run']['six_windows'] else '') + ('' if scr['coverage_run']['six_windows'] else ', from %d of 6 windows' % sum(v is not None for v in scr['coverage_run']['mu_req_per_motion'].values()))
+                      else (dict(value=scr['coverage_run']['mu_req_max'], basis='screening (coverage run, ' + ('two amplitude passes' if 'TIEDCOV2' in scr['coverage_run']['set'] else 'one amplitude pass') + (', lower bound' if scr['coverage_run']['lower_bound'] or not scr['coverage_run']['six_windows'] else '') + ('' if scr['coverage_run']['six_windows'] else ', from %d of 6 windows' % sum(v is not None for v in scr['coverage_run']['mu_req_per_motion'].values()))
                                  + '; verdict class ' + str(scr['reason_none']) + ')', governing_motion=scr['coverage_run']['governing_motion']) if scr.get('coverage_run')
                             else dict(value=None, basis='none: ' + (scr['reason_none'] or 'no read-out'), governing_motion=None))))
         # pending item 64 甲' (2026-12-15, PI: the tied value only ranks; 「不再寫成最少需要的摩擦係數」): the minimum friction coefficient comes only from the

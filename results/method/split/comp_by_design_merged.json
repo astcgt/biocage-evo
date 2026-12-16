@@ -3196,9 +3196,9 @@
    }
   },
   "source": "physio_rot_split4/p036_gpu2/w_AR_left",
-  "verdict": "pass",
-  "class": "PASS",
-  "reason": "8 \u5708\uff1ap036 steady\uff1b8-cycle total posterior drift 0.123 mm at the extension peak (the rule reads only the last two changes)\uff1ball 7 cycle-to-cycle changes posterior",
+  "verdict": "open",
+  "class": "[\u6578\u503c]/pass-not-reproduced",
+  "reason": "\u540c\u8f38\u5165\u63db\u57f7\u884c\u7dd2\u6578\u91cd\u8dd1\u4e0d\u7a69\u5b9a\uff08NUMSTAB\uff0cU = 0.031 mm\uff09\uff1ap036 8 \u5708\u5cf0\u503c\u5dee 0.0320 mm\uff1bPI 2026-12-14\u300c\u9700\u8981\u89e3\u6c7a\u4e26\u78ba\u5b9a\u6578\u503c\u7a69\u5b9a\u8207\u6b63\u78ba\u300d\uff1a\u8981\u7b49\u53e6\u4e00\u4efd\u9810\u5148\u8a3b\u518a\u7684\u4fee\u6b63\u6b65\u9a5f\u8b49\u660e\u8b80\u503c\u7a69\u5b9a\u624d\u7b97\u901a\u904e",
   "gates": {
    "tied_screening": {
     "verdict": "pass",
@@ -11536,9 +11536,9 @@
    }
   },
   "source": "physio_rot_dyn/p094_gpu2",
-  "verdict": "open",
-  "class": "[\u6578\u503c]/cycles-pass-not-confirmed",
-  "reason": "8 \u5708\u901a\u904e\u7684\u552f\u4e00\u4f9d\u64da\u662f\u53d6\u4ee3\u505c\u7b97\u6b63\u5f0f\u904b\u7b97\u7684\u5c0f\u6b65\u9577\u5e8f\u5217\uff08p094 CYC8DT p094 (window step 0.005; the production run stopped at t 17.49)\uff09\uff1bCYC8DT \u9810\u5148\u8a3b\u518a\u4e0d\u5141\u8a31\u7528\u5b83\u6539\u901a\u904e\u540d\u55ae\uff0cPI 2026-12-14\u300c\u9700\u8981\u89e3\u6c7a\u4e26\u78ba\u5b9a\u6578\u503c\u7a69\u5b9a\u8207\u6b63\u78ba\u300d\uff1a\u8981\u7b49\u5c0f\u6b65\u9577\u5e8f\u5217\u7684\u7368\u7acb\u91cd\u8dd1\u4e00\u81f4\u624d\u7b97\u901a\u904e\uff08\u7a3d\u6838 D-20261214-12\uff09",
+  "verdict": "pass",
+  "class": "PASS",
+  "reason": "8 \u5708\uff1ap094 steady\uff1b8-cycle total posterior drift 0.152 mm at the extension peak (the rule reads only the last two changes)\uff1ball 7 cycle-to-cycle changes posterior",
   "gates": {
    "tied_screening": {
     "verdict": "pass",
@@ -11640,7 +11640,7 @@
     "max_abs_diff_inplane_mm": 0.016,
     "agree": true
    },
-   "confirmed_by_replicate": false,
+   "confirmed_by_replicate": true,
    "notes": [
     "8-cycle total posterior drift 0.152 mm at the extension peak (the rule reads only the last two changes)",
     "all 7 cycle-to-cycle changes posterior"

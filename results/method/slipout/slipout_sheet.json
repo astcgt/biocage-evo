@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "generated": "2026-12-15 01:24",
+  "generated": "2026-12-17 00:27",
   "n": 149,
   "limits": {
    "posterior_mm": 0.55,
@@ -32,8 +32,8 @@
     "governing_motion": null
    },
    "screening_rank": {
-    "value": 0.0794,
-    "basis": "screening (coverage run, one amplitude pass, lower bound; verdict class DESIGN/compression-sustained)",
+    "value": 0.0833,
+    "basis": "screening (coverage run, two amplitude passes, lower bound; verdict class DESIGN/compression-sustained)",
     "top_motion": "LB_left",
     "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
    },
@@ -53,14 +53,14 @@
     "reason_none": "DESIGN/compression-sustained",
     "tied_class": "DESIGN/compression-sustained",
     "coverage_run": {
-     "set": "tied_cov_split",
+     "set": "tied_cov_split + tied_cov_split_b (TIEDCOV2 merge, two amplitude passes)",
      "mu_req_per_motion": {
-      "flexion": 0.02204409131804229,
+      "flexion": 0.021794955529967557,
       "extension": 0.019491287749433827,
-      "LB_right": 0.05247788197094384,
-      "LB_left": 0.07935052390012091,
-      "AR_left": 0.024565713547452517,
-      "AR_right": 0.02446156179835373
+      "LB_right": 0.08315345386007039,
+      "LB_left": 0.08330979203717659,
+      "AR_left": 0.0370646389568524,
+      "AR_right": 0.029864747967607276
      },
      "reached": {
       "flexion": true,
@@ -70,7 +70,7 @@
       "AR_left": false,
       "AR_right": false
      },
-     "mu_req_max": 0.0794,
+     "mu_req_max": 0.0833,
      "governing_motion": "LB_left",
      "six_windows": true,
      "lower_bound": true,
@@ -923,9 +923,9 @@
     "governing_motion": null
    },
    "screening_rank": {
-    "value": 0.1153,
-    "basis": "screening (coverage run, one amplitude pass, lower bound; verdict class DESIGN/compression-sustained)",
-    "top_motion": "flexion",
+    "value": 0.1156,
+    "basis": "screening (coverage run, two amplitude passes, lower bound; verdict class DESIGN/compression-sustained)",
+    "top_motion": "AR_left",
     "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
    },
    "screening": {
@@ -944,14 +944,14 @@
     "reason_none": "DESIGN/compression-sustained",
     "tied_class": "DESIGN/compression-sustained",
     "coverage_run": {
-     "set": "tied_cov_split",
+     "set": "tied_cov_split + tied_cov_split_b (TIEDCOV2 merge, two amplitude passes)",
      "mu_req_per_motion": {
       "flexion": 0.11533513575154634,
       "extension": 0.10946132952795745,
-      "LB_right": 0.11462153939481787,
-      "LB_left": 0.11423218326376057,
-      "AR_left": 0.11455276909149519,
-      "AR_right": 0.11459636197685845
+      "LB_right": 0.11464770868388531,
+      "LB_left": 0.11427748673142121,
+      "AR_left": 0.11563327019358265,
+      "AR_right": 0.11533151350151027
      },
      "reached": {
       "flexion": false,
@@ -961,8 +961,8 @@
       "AR_left": false,
       "AR_right": false
      },
-     "mu_req_max": 0.1153,
-     "governing_motion": "flexion",
+     "mu_req_max": 0.1156,
+     "governing_motion": "AR_left",
      "six_windows": true,
      "lower_bound": true,
      "sustained_compression": 0.35084039690333746
@@ -1196,7 +1196,7 @@
    },
    "screening_rank": {
     "value": 0.1141,
-    "basis": "screening (coverage run, one amplitude pass, lower bound; verdict class DESIGN/compression-sustained)",
+    "basis": "screening (coverage run, two amplitude passes, lower bound; verdict class DESIGN/compression-sustained)",
     "top_motion": "AR_right",
     "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
    },
@@ -1216,13 +1216,13 @@
     "reason_none": "DESIGN/compression-sustained",
     "tied_class": "DESIGN/compression-sustained",
     "coverage_run": {
-     "set": "tied_cov_split",
+     "set": "tied_cov_split + tied_cov_split_b (TIEDCOV2 merge, two amplitude passes)",
      "mu_req_per_motion": {
       "flexion": 0.11134286640837907,
       "extension": 0.11364873758849074,
-      "LB_right": 0.11359394785176145,
+      "LB_right": 0.11361147497490814,
       "LB_left": 0.11357370661206546,
-      "AR_left": 0.1132324959303301,
+      "AR_left": 0.11403941240165552,
       "AR_right": 0.11405051330623349
      },
      "reached": {
@@ -1467,8 +1467,8 @@
     "governing_motion": null
    },
    "screening_rank": {
-    "value": 0.1158,
-    "basis": "screening (coverage run, one amplitude pass, lower bound; verdict class DESIGN/compression-sustained)",
+    "value": 0.1247,
+    "basis": "screening (coverage run, two amplitude passes, lower bound; verdict class DESIGN/compression-sustained)",
     "top_motion": "extension",
     "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
    },
@@ -1488,14 +1488,14 @@
     "reason_none": "DESIGN/compression-sustained",
     "tied_class": "DESIGN/compression-sustained",
     "coverage_run": {
-     "set": "tied_cov_split",
+     "set": "tied_cov_split + tied_cov_split_b (TIEDCOV2 merge, two amplitude passes)",
      "mu_req_per_motion": {
-      "flexion": 0.10417976361883877,
-      "extension": 0.11579637702419038,
-      "LB_right": 0.11112886086163422,
+      "flexion": 0.10421419867121277,
+      "extension": 0.12469311111451524,
+      "LB_right": 0.11251941124565315,
       "LB_left": 0.11116161269374947,
-      "AR_left": 0.11101582611209831,
-      "AR_right": 0.11030450561459645
+      "AR_left": 0.11111005030937808,
+      "AR_right": 0.11109367332213325
      },
      "reached": {
       "flexion": false,
@@ -1505,7 +1505,7 @@
       "AR_left": false,
       "AR_right": false
      },
-     "mu_req_max": 0.1158,
+     "mu_req_max": 0.1247,
      "governing_motion": "extension",
      "six_windows": true,
      "lower_bound": true,
@@ -1739,9 +1739,9 @@
     "governing_motion": null
    },
    "screening_rank": {
-    "value": 0.0858,
-    "basis": "screening (coverage run, one amplitude pass, lower bound; verdict class DESIGN/compression-sustained)",
-    "top_motion": "LB_right",
+    "value": 0.0878,
+    "basis": "screening (coverage run, two amplitude passes, lower bound; verdict class DESIGN/compression-sustained)",
+    "top_motion": "LB_left",
     "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
    },
    "screening": {
@@ -1760,14 +1760,14 @@
     "reason_none": "DESIGN/compression-sustained",
     "tied_class": "DESIGN/compression-sustained",
     "coverage_run": {
-     "set": "tied_cov_split",
+     "set": "tied_cov_split + tied_cov_split_b (TIEDCOV2 merge, two amplitude passes)",
      "mu_req_per_motion": {
-      "flexion": 0.020692770229531653,
+      "flexion": 0.020694504222246106,
       "extension": 0.019001311942087703,
       "LB_right": 0.0857801395862293,
-      "LB_left": 0.08484298151931567,
-      "AR_left": 0.02319443259528458,
-      "AR_right": 0.01726488629847075
+      "LB_left": 0.08777602884768694,
+      "AR_left": 0.028415639299948104,
+      "AR_right": 0.024069431372708075
      },
      "reached": {
       "flexion": true,
@@ -1777,8 +1777,8 @@
       "AR_left": false,
       "AR_right": false
      },
-     "mu_req_max": 0.0858,
-     "governing_motion": "LB_right",
+     "mu_req_max": 0.0878,
+     "governing_motion": "LB_left",
      "six_windows": true,
      "lower_bound": true,
      "sustained_compression": 0.3429329112038882
@@ -2306,7 +2306,7 @@
    },
    "screening_rank": {
     "value": 0.0721,
-    "basis": "screening (coverage run, one amplitude pass, lower bound; verdict class DESIGN/compression-sustained)",
+    "basis": "screening (coverage run, two amplitude passes, lower bound; verdict class DESIGN/compression-sustained)",
     "top_motion": "LB_right",
     "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
    },
@@ -2326,14 +2326,14 @@
     "reason_none": "DESIGN/compression-sustained",
     "tied_class": "DESIGN/compression-sustained",
     "coverage_run": {
-     "set": "tied_cov_split",
+     "set": "tied_cov_split + tied_cov_split_b (TIEDCOV2 merge, two amplitude passes)",
      "mu_req_per_motion": {
-      "flexion": 0.0008636584018697335,
-      "extension": 0.009492877113116138,
+      "flexion": 0.001996639379999711,
+      "extension": 0.0263410258211022,
       "LB_right": 0.07209610905483285,
       "LB_left": 0.06417129805967618,
       "AR_left": 0.02402484094038781,
-      "AR_right": 0.017164668518643334
+      "AR_right": 0.023775107385344555
      },
      "reached": {
       "flexion": false,
@@ -2453,8 +2453,8 @@
     "governing_motion": null
    },
    "screening_rank": {
-    "value": 0.0813,
-    "basis": "screening (coverage run, one amplitude pass, lower bound; verdict class DESIGN/compression-sustained)",
+    "value": 0.1248,
+    "basis": "screening (coverage run, two amplitude passes, lower bound; verdict class DESIGN/compression-sustained)",
     "top_motion": "LB_right",
     "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
    },
@@ -2474,24 +2474,24 @@
     "reason_none": "DESIGN/compression-sustained",
     "tied_class": "DESIGN/compression-sustained",
     "coverage_run": {
-     "set": "tied_cov_split",
+     "set": "tied_cov_split + tied_cov_split_b (TIEDCOV2 merge, two amplitude passes)",
      "mu_req_per_motion": {
-      "flexion": 0.01637525276597089,
-      "extension": 0.029868293324128613,
-      "LB_right": 0.08128435497174655,
-      "LB_left": 0.0756966285511727,
-      "AR_left": 0.01360843654019375,
-      "AR_right": 0.013218063430032045
+      "flexion": 0.030785088817687052,
+      "extension": 0.03565368346927199,
+      "LB_right": 0.12476034895624741,
+      "LB_left": 0.08199932991022121,
+      "AR_left": 0.02791848601025064,
+      "AR_right": 0.0176053448166395
      },
      "reached": {
       "flexion": false,
       "extension": false,
-      "LB_right": false,
+      "LB_right": true,
       "LB_left": false,
-      "AR_left": false,
+      "AR_left": true,
       "AR_right": false
      },
-     "mu_req_max": 0.0813,
+     "mu_req_max": 0.1248,
      "governing_motion": "LB_right",
      "six_windows": true,
      "lower_bound": true,
@@ -2726,7 +2726,7 @@
    },
    "screening_rank": {
     "value": 0.1151,
-    "basis": "screening (coverage run, one amplitude pass, lower bound; verdict class DESIGN/compression-sustained)",
+    "basis": "screening (coverage run, two amplitude passes, lower bound; verdict class DESIGN/compression-sustained)",
     "top_motion": "flexion",
     "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
    },
@@ -2746,22 +2746,22 @@
     "reason_none": "DESIGN/compression-sustained",
     "tied_class": "DESIGN/compression-sustained",
     "coverage_run": {
-     "set": "tied_cov_split",
+     "set": "tied_cov_split + tied_cov_split_b (TIEDCOV2 merge, two amplitude passes)",
      "mu_req_per_motion": {
       "flexion": 0.11514296231386689,
       "extension": 0.10280537886980447,
       "LB_right": 0.10938776646297622,
       "LB_left": 0.10928502448505459,
-      "AR_left": 0.10952131808857483,
-      "AR_right": 0.10954557673858441
+      "AR_left": 0.10881875757593,
+      "AR_right": 0.10871865964484348
      },
      "reached": {
       "flexion": false,
       "extension": false,
       "LB_right": false,
       "LB_left": false,
-      "AR_left": false,
-      "AR_right": false
+      "AR_left": true,
+      "AR_right": true
      },
      "mu_req_max": 0.1151,
      "governing_motion": "flexion",
@@ -2873,9 +2873,9 @@
     "governing_motion": null
    },
    "screening_rank": {
-    "value": 0.1164,
-    "basis": "screening (coverage run, one amplitude pass, lower bound; verdict class DESIGN/compression-sustained)",
-    "top_motion": "LB_right",
+    "value": 0.1175,
+    "basis": "screening (coverage run, two amplitude passes, lower bound; verdict class DESIGN/compression-sustained)",
+    "top_motion": "extension",
     "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
    },
    "screening": {
@@ -2894,10 +2894,10 @@
     "reason_none": "DESIGN/compression-sustained",
     "tied_class": "DESIGN/compression-sustained",
     "coverage_run": {
-     "set": "tied_cov_split",
+     "set": "tied_cov_split + tied_cov_split_b (TIEDCOV2 merge, two amplitude passes)",
      "mu_req_per_motion": {
       "flexion": 0.10959276828764707,
-      "extension": 0.11542753794727341,
+      "extension": 0.11753864658555026,
       "LB_right": 0.11642736214532486,
       "LB_left": 0.11613216036089231,
       "AR_left": 0.11596890555688011,
@@ -2911,8 +2911,8 @@
       "AR_left": false,
       "AR_right": false
      },
-     "mu_req_max": 0.1164,
-     "governing_motion": "LB_right",
+     "mu_req_max": 0.1175,
+     "governing_motion": "extension",
      "six_windows": true,
      "lower_bound": true,
      "sustained_compression": 0.3417730954408271
@@ -3145,8 +3145,8 @@
     "governing_motion": null
    },
    "screening_rank": {
-    "value": 0.1178,
-    "basis": "screening (coverage run, one amplitude pass, lower bound; verdict class DESIGN/compression-sustained)",
+    "value": 0.1245,
+    "basis": "screening (coverage run, two amplitude passes, lower bound; verdict class DESIGN/compression-sustained)",
     "top_motion": "extension",
     "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
    },
@@ -3166,13 +3166,13 @@
     "reason_none": "DESIGN/compression-sustained",
     "tied_class": "DESIGN/compression-sustained",
     "coverage_run": {
-     "set": "tied_cov_split",
+     "set": "tied_cov_split + tied_cov_split_b (TIEDCOV2 merge, two amplitude passes)",
      "mu_req_per_motion": {
-      "flexion": 0.09973551410850443,
-      "extension": 0.11782670055242425,
-      "LB_right": 0.11400981267747064,
-      "LB_left": 0.11430214634174067,
-      "AR_left": 0.11410566038133806,
+      "flexion": 0.10165467656544251,
+      "extension": 0.12446209789044639,
+      "LB_right": 0.1162568593814708,
+      "LB_left": 0.11451368852849982,
+      "AR_left": 0.11445314978717727,
       "AR_right": 0.11404411766585944
      },
      "reached": {
@@ -3183,7 +3183,7 @@
       "AR_left": false,
       "AR_right": false
      },
-     "mu_req_max": 0.1178,
+     "mu_req_max": 0.1245,
      "governing_motion": "extension",
      "six_windows": true,
      "lower_bound": true,
@@ -3548,7 +3548,7 @@
    },
    "screening_rank": {
     "value": 0.1122,
-    "basis": "screening (coverage run, one amplitude pass, lower bound; verdict class DESIGN/compression-sustained)",
+    "basis": "screening (coverage run, two amplitude passes, lower bound; verdict class DESIGN/compression-sustained)",
     "top_motion": "LB_left",
     "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
    },
@@ -3568,14 +3568,14 @@
     "reason_none": "DESIGN/compression-sustained",
     "tied_class": "DESIGN/compression-sustained",
     "coverage_run": {
-     "set": "tied_cov_split",
+     "set": "tied_cov_split + tied_cov_split_b (TIEDCOV2 merge, two amplitude passes)",
      "mu_req_per_motion": {
       "flexion": 0.00462558594221335,
       "extension": 0.029490061870423738,
       "LB_right": 0.10873326550142975,
       "LB_left": 0.11215648736505045,
-      "AR_left": 0.024374709304754542,
-      "AR_right": 0.015254854789690768
+      "AR_left": 0.035759682584521904,
+      "AR_right": 0.025443606916773897
      },
      "reached": {
       "flexion": false,
@@ -4243,8 +4243,8 @@
     "governing_motion": null
    },
    "screening_rank": {
-    "value": 0.1168,
-    "basis": "screening (coverage run, one amplitude pass, lower bound; verdict class DESIGN/compression-sustained)",
+    "value": 0.1171,
+    "basis": "screening (coverage run, two amplitude passes, lower bound; verdict class DESIGN/compression-sustained)",
     "top_motion": "AR_right",
     "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
    },
@@ -4264,14 +4264,14 @@
     "reason_none": "DESIGN/compression-sustained",
     "tied_class": "DESIGN/compression-sustained",
     "coverage_run": {
-     "set": "tied_cov_split",
+     "set": "tied_cov_split + tied_cov_split_b (TIEDCOV2 merge, two amplitude passes)",
      "mu_req_per_motion": {
-      "flexion": 0.11601013132946311,
+      "flexion": 0.11636300456586951,
       "extension": 0.11542883140039727,
-      "LB_right": 0.11626348500160968,
+      "LB_right": 0.11631667948265113,
       "LB_left": 0.11557051442666993,
       "AR_left": 0.11676129324540531,
-      "AR_right": 0.11679775320589215
+      "AR_right": 0.1170501109241658
      },
      "reached": {
       "flexion": false,
@@ -4281,7 +4281,7 @@
       "AR_left": false,
       "AR_right": false
      },
-     "mu_req_max": 0.1168,
+     "mu_req_max": 0.1171,
      "governing_motion": "AR_right",
      "six_windows": true,
      "lower_bound": true,
@@ -4392,7 +4392,7 @@
    },
    "screening_rank": {
     "value": 0.1124,
-    "basis": "screening (coverage run, one amplitude pass, lower bound; verdict class DESIGN/compression-sustained)",
+    "basis": "screening (coverage run, two amplitude passes, lower bound; verdict class DESIGN/compression-sustained)",
     "top_motion": "flexion",
     "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
    },
@@ -4412,14 +4412,14 @@
     "reason_none": "DESIGN/compression-sustained",
     "tied_class": "DESIGN/compression-sustained",
     "coverage_run": {
-     "set": "tied_cov_split",
+     "set": "tied_cov_split + tied_cov_split_b (TIEDCOV2 merge, two amplitude passes)",
      "mu_req_per_motion": {
       "flexion": 0.11240322361317968,
       "extension": 0.1053169461835622,
       "LB_right": 0.11080160978567273,
       "LB_left": 0.11121986764759667,
       "AR_left": 0.1118236664087854,
-      "AR_right": 0.11174623904345889
+      "AR_right": 0.11183184849569187
      },
      "reached": {
       "flexion": false,
@@ -4539,8 +4539,8 @@
     "governing_motion": null
    },
    "screening_rank": {
-    "value": 0.1144,
-    "basis": "screening (coverage run, one amplitude pass, lower bound; verdict class DESIGN/compression-sustained)",
+    "value": 0.1203,
+    "basis": "screening (coverage run, two amplitude passes, lower bound; verdict class DESIGN/compression-sustained)",
     "top_motion": "extension",
     "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
    },
@@ -4560,14 +4560,14 @@
     "reason_none": "DESIGN/compression-sustained",
     "tied_class": "DESIGN/compression-sustained",
     "coverage_run": {
-     "set": "tied_cov_split",
+     "set": "tied_cov_split + tied_cov_split_b (TIEDCOV2 merge, two amplitude passes)",
      "mu_req_per_motion": {
       "flexion": 0.10462004632773525,
-      "extension": 0.11440500501962983,
-      "LB_right": 0.11262797217918999,
-      "LB_left": 0.11358947235317124,
-      "AR_left": 0.11271897248541082,
-      "AR_right": 0.11266920773764817
+      "extension": 0.12033454418207985,
+      "LB_right": 0.11347935336783664,
+      "LB_left": 0.11637647348893965,
+      "AR_left": 0.11285035915272136,
+      "AR_right": 0.11324232532285358
      },
      "reached": {
       "flexion": false,
@@ -4575,9 +4575,9 @@
       "LB_right": false,
       "LB_left": false,
       "AR_left": false,
-      "AR_right": false
+      "AR_right": true
      },
-     "mu_req_max": 0.1144,
+     "mu_req_max": 0.1203,
      "governing_motion": "extension",
      "six_windows": true,
      "lower_bound": true,
@@ -4812,7 +4812,7 @@
    },
    "screening_rank": {
     "value": 0.1153,
-    "basis": "screening (coverage run, one amplitude pass, lower bound; verdict class DESIGN/compression-sustained)",
+    "basis": "screening (coverage run, two amplitude passes, lower bound; verdict class DESIGN/compression-sustained)",
     "top_motion": "extension",
     "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
    },
@@ -4832,14 +4832,14 @@
     "reason_none": "DESIGN/compression-sustained",
     "tied_class": "DESIGN/compression-sustained",
     "coverage_run": {
-     "set": "tied_cov_split",
+     "set": "tied_cov_split + tied_cov_split_b (TIEDCOV2 merge, two amplitude passes)",
      "mu_req_per_motion": {
-      "flexion": 0.10514346175434916,
+      "flexion": 0.10514346178436454,
       "extension": 0.11533334756019242,
-      "LB_right": 0.10835991175952962,
-      "LB_left": 0.10449420420153897,
-      "AR_left": 0.10684154949061178,
-      "AR_right": 0.10925844813733744
+      "LB_right": 0.11007859825377099,
+      "LB_left": 0.10872579494535843,
+      "AR_left": 0.10918867278487984,
+      "AR_right": 0.1100957723949046
      },
      "reached": {
       "flexion": false,
@@ -5104,7 +5104,7 @@
     "governing_motion": "LB_right",
     "lower_bound": false,
     "reason_none": null,
-    "tied_class": "PASS"
+    "tied_class": "[數值]/pass-not-reproduced"
    },
    "friction_mu03": {
     "available": true,
@@ -5274,8 +5274,8 @@
     "governing_motion": null
    },
    "screening_rank": {
-    "value": 0.1293,
-    "basis": "screening (coverage run, one amplitude pass, lower bound; verdict class DESIGN/compression-sustained)",
+    "value": 0.1539,
+    "basis": "screening (coverage run, two amplitude passes, lower bound; verdict class DESIGN/compression-sustained)",
     "top_motion": "LB_left",
     "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
    },
@@ -5295,24 +5295,24 @@
     "reason_none": "DESIGN/compression-sustained",
     "tied_class": "DESIGN/compression-sustained",
     "coverage_run": {
-     "set": "tied_cov_split",
+     "set": "tied_cov_split + tied_cov_split_b (TIEDCOV2 merge, two amplitude passes)",
      "mu_req_per_motion": {
-      "flexion": 0.017072240641980103,
-      "extension": 0.03942947878601557,
-      "LB_right": 0.12849942991416113,
-      "LB_left": 0.12928772090705917,
-      "AR_left": 0.033243113938670445,
-      "AR_right": 0.03272256413751691
+      "flexion": 0.023788718483502832,
+      "extension": 0.04238973172613857,
+      "LB_right": 0.15357923923167682,
+      "LB_left": 0.15388349677053798,
+      "AR_left": 0.0463868294632912,
+      "AR_right": 0.04476674199413488
      },
      "reached": {
-      "flexion": false,
-      "extension": false,
-      "LB_right": false,
-      "LB_left": false,
+      "flexion": true,
+      "extension": true,
+      "LB_right": true,
+      "LB_left": true,
       "AR_left": false,
-      "AR_right": false
+      "AR_right": true
      },
-     "mu_req_max": 0.1293,
+     "mu_req_max": 0.1539,
      "governing_motion": "LB_left",
      "six_windows": true,
      "lower_bound": true,
@@ -5648,27 +5648,27 @@
     "reason_none": null,
     "tied_class": "DESIGN/compression-under-friction",
     "coverage_run": {
-     "set": "tied_cov_split",
+     "set": "tied_cov_split + tied_cov_split_b (TIEDCOV2 merge, two amplitude passes)",
      "mu_req_per_motion": {
-      "flexion": 0.03211875404109895,
-      "extension": 0.019345701731617457,
-      "LB_right": 0.07333480257439182,
-      "LB_left": 0.07390270774028872,
-      "AR_left": 0.005976794687290622,
-      "AR_right": 0.00594547900155396
+      "flexion": 0.03213674699191892,
+      "extension": 0.01903198607738261,
+      "LB_right": 0.09955308440794475,
+      "LB_left": 0.09927751671407169,
+      "AR_left": 0.007728898533978002,
+      "AR_right": 0.007079060587029868
      },
      "reached": {
       "flexion": true,
-      "extension": false,
-      "LB_right": false,
-      "LB_left": false,
-      "AR_left": false,
-      "AR_right": false
+      "extension": true,
+      "LB_right": true,
+      "LB_left": true,
+      "AR_left": true,
+      "AR_right": true
      },
-     "mu_req_max": 0.0739,
-     "governing_motion": "LB_left",
+     "mu_req_max": 0.0996,
+     "governing_motion": "LB_right",
      "six_windows": true,
-     "lower_bound": true,
+     "lower_bound": false,
      "sustained_compression": 0.07680704944103003
     }
    },
@@ -5834,7 +5834,7 @@
    },
    "screening_rank": {
     "value": 0.075,
-    "basis": "screening (coverage run, one amplitude pass, lower bound; verdict class DESIGN/compression-sustained)",
+    "basis": "screening (coverage run, two amplitude passes, lower bound; verdict class DESIGN/compression-sustained)",
     "top_motion": "LB_left",
     "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
    },
@@ -5854,14 +5854,14 @@
     "reason_none": "DESIGN/compression-sustained",
     "tied_class": "DESIGN/compression-sustained",
     "coverage_run": {
-     "set": "tied_cov_split",
+     "set": "tied_cov_split + tied_cov_split_b (TIEDCOV2 merge, two amplitude passes)",
      "mu_req_per_motion": {
-      "flexion": 0.0020265607923188257,
+      "flexion": 0.0031166081240904127,
       "extension": 0.03023183806104698,
       "LB_right": 0.05467397256834888,
       "LB_left": 0.07499295220758011,
-      "AR_left": 0.021007027332157407,
-      "AR_right": 0.022462775271127076
+      "AR_left": 0.021590203550335734,
+      "AR_right": 0.02329895355163858
      },
      "reached": {
       "flexion": false,
@@ -6236,7 +6236,7 @@
    },
    "screening_rank": {
     "value": 0.1115,
-    "basis": "screening (coverage run, one amplitude pass, lower bound; verdict class DESIGN/compression-sustained)",
+    "basis": "screening (coverage run, two amplitude passes, lower bound; verdict class DESIGN/compression-sustained)",
     "top_motion": "flexion",
     "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
    },
@@ -6256,22 +6256,22 @@
     "reason_none": "DESIGN/compression-sustained",
     "tied_class": "DESIGN/compression-sustained",
     "coverage_run": {
-     "set": "tied_cov_split",
+     "set": "tied_cov_split + tied_cov_split_b (TIEDCOV2 merge, two amplitude passes)",
      "mu_req_per_motion": {
       "flexion": 0.11148434018071812,
       "extension": 0.10373616113769081,
       "LB_right": 0.10841414489390248,
       "LB_left": 0.10856630904250367,
-      "AR_left": 0.10874845249438639,
-      "AR_right": 0.10881431888263773
+      "AR_left": 0.1087527018657014,
+      "AR_right": 0.10865443046617308
      },
      "reached": {
       "flexion": false,
       "extension": false,
       "LB_right": false,
       "LB_left": false,
-      "AR_left": false,
-      "AR_right": false
+      "AR_left": true,
+      "AR_right": true
      },
      "mu_req_max": 0.1115,
      "governing_motion": "flexion",
@@ -6384,7 +6384,7 @@
    },
    "screening_rank": {
     "value": 0.1129,
-    "basis": "screening (coverage run, one amplitude pass, lower bound, from 3 of 6 windows; verdict class DESIGN/compression-sustained)",
+    "basis": "screening (coverage run, two amplitude passes, lower bound, from 4 of 6 windows; verdict class DESIGN/compression-sustained)",
     "top_motion": "AR_right",
     "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
    },
@@ -6404,15 +6404,17 @@
     "reason_none": "DESIGN/compression-sustained",
     "tied_class": "DESIGN/compression-sustained",
     "coverage_run": {
-     "set": "tied_cov_split",
+     "set": "tied_cov_split + tied_cov_split_b (TIEDCOV2 merge, two amplitude passes)",
      "mu_req_per_motion": {
-      "LB_right": 0.11229414962906506,
+      "LB_right": 0.1125491085070281,
       "LB_left": 0.11266310209286805,
+      "AR_left": 0.11282986894842209,
       "AR_right": 0.11289010307067018
      },
      "reached": {
       "LB_right": false,
       "LB_left": false,
+      "AR_left": false,
       "AR_right": false
      },
      "mu_req_max": 0.1129,
@@ -6649,8 +6651,8 @@
     "governing_motion": null
    },
    "screening_rank": {
-    "value": 0.1159,
-    "basis": "screening (coverage run, one amplitude pass, lower bound; verdict class DESIGN/compression-sustained)",
+    "value": 0.1327,
+    "basis": "screening (coverage run, two amplitude passes, lower bound; verdict class DESIGN/compression-sustained)",
     "top_motion": "extension",
     "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
    },
@@ -6670,24 +6672,24 @@
     "reason_none": "DESIGN/compression-sustained",
     "tied_class": "DESIGN/compression-sustained",
     "coverage_run": {
-     "set": "tied_cov_split",
+     "set": "tied_cov_split + tied_cov_split_b (TIEDCOV2 merge, two amplitude passes)",
      "mu_req_per_motion": {
-      "flexion": 0.0950121463098389,
-      "extension": 0.11591423374873198,
-      "LB_right": 0.11324498049447762,
-      "LB_left": 0.113046784009518,
-      "AR_left": 0.11258774566521688,
-      "AR_right": 0.11214579082530376
+      "flexion": 0.09903918351785743,
+      "extension": 0.1326852895169468,
+      "LB_right": 0.1135321456038053,
+      "LB_left": 0.1155711876377377,
+      "AR_left": 0.11367397451682046,
+      "AR_right": 0.11239908376905583
      },
      "reached": {
       "flexion": false,
       "extension": false,
       "LB_right": false,
       "LB_left": false,
-      "AR_left": false,
+      "AR_left": true,
       "AR_right": false
      },
-     "mu_req_max": 0.1159,
+     "mu_req_max": 0.1327,
      "governing_motion": "extension",
      "six_windows": true,
      "lower_bound": true,
@@ -13188,7 +13190,7 @@
    },
    "screening_rank": {
     "value": 0.1062,
-    "basis": "screening (coverage run, one amplitude pass, lower bound; verdict class DESIGN/compression-sustained)",
+    "basis": "screening (coverage run, two amplitude passes, lower bound; verdict class DESIGN/compression-sustained)",
     "top_motion": "LB_right",
     "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
    },
@@ -13208,12 +13210,12 @@
     "reason_none": "DESIGN/compression-sustained",
     "tied_class": "DESIGN/compression-sustained",
     "coverage_run": {
-     "set": "tied_cov_split",
+     "set": "tied_cov_split + tied_cov_split_b (TIEDCOV2 merge, two amplitude passes)",
      "mu_req_per_motion": {
-      "flexion": 0.004857457867241766,
-      "extension": 0.04743010496859774,
+      "flexion": 0.004858981197363466,
+      "extension": 0.04745571490773246,
       "LB_right": 0.10615455927137757,
-      "LB_left": 0.0753238524706804,
+      "LB_left": 0.09441021252720594,
       "AR_left": 0.05285484855541404,
       "AR_right": 0.04253388278591308
      },
@@ -13335,8 +13337,8 @@
     "governing_motion": null
    },
    "screening_rank": {
-    "value": 0.0362,
-    "basis": "screening (coverage run, one amplitude pass, lower bound, from 5 of 6 windows; verdict class DESIGN/compression-sustained)",
+    "value": 0.0394,
+    "basis": "screening (coverage run, two amplitude passes, lower bound, from 5 of 6 windows; verdict class DESIGN/compression-sustained)",
     "top_motion": "LB_left",
     "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
    },
@@ -13356,13 +13358,13 @@
     "reason_none": "DESIGN/compression-sustained",
     "tied_class": "DESIGN/compression-sustained",
     "coverage_run": {
-     "set": "tied_cov_split",
+     "set": "tied_cov_split + tied_cov_split_b (TIEDCOV2 merge, two amplitude passes)",
      "mu_req_per_motion": {
       "extension": 0.028932166034615483,
       "LB_right": 0.025147511595690106,
-      "LB_left": 0.0362329297334489,
-      "AR_left": 0.01400706198157374,
-      "AR_right": 0.014024522366979065
+      "LB_left": 0.03935300704866105,
+      "AR_left": 0.015633637162280896,
+      "AR_right": 0.02074552227122522
      },
      "reached": {
       "extension": false,
@@ -13371,7 +13373,7 @@
       "AR_left": false,
       "AR_right": false
      },
-     "mu_req_max": 0.0362,
+     "mu_req_max": 0.0394,
      "governing_motion": "LB_left",
      "six_windows": false,
      "lower_bound": true,
@@ -13966,7 +13968,7 @@
     "governing_motion": "LB_right",
     "lower_bound": false,
     "reason_none": null,
-    "tied_class": "[數值]/cycles-pass-not-confirmed"
+    "tied_class": "PASS"
    },
    "friction_mu03": {
     "available": true,
@@ -14289,9 +14291,9 @@
     "governing_motion": null
    },
    "screening_rank": {
-    "value": 0.1312,
-    "basis": "screening (coverage run, one amplitude pass, lower bound; verdict class DESIGN/compression-sustained)",
-    "top_motion": "LB_left",
+    "value": 0.1377,
+    "basis": "screening (coverage run, two amplitude passes, lower bound; verdict class DESIGN/compression-sustained)",
+    "top_motion": "LB_right",
     "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
    },
    "screening": {
@@ -14310,14 +14312,14 @@
     "reason_none": "DESIGN/compression-sustained",
     "tied_class": "DESIGN/compression-sustained",
     "coverage_run": {
-     "set": "tied_cov_split",
+     "set": "tied_cov_split + tied_cov_split_b (TIEDCOV2 merge, two amplitude passes)",
      "mu_req_per_motion": {
-      "flexion": 0.0017792127799835797,
-      "extension": 0.03460649546745906,
-      "LB_right": 0.12815404553926935,
+      "flexion": 0.0076389081529997065,
+      "extension": 0.03806087021591526,
+      "LB_right": 0.13772533529647668,
       "LB_left": 0.13122283926956,
-      "AR_left": 0.027501272453326564,
-      "AR_right": 0.027699392125454237
+      "AR_left": 0.029985777792125922,
+      "AR_right": 0.029205399597352976
      },
      "reached": {
       "flexion": false,
@@ -14327,8 +14329,8 @@
       "AR_left": false,
       "AR_right": false
      },
-     "mu_req_max": 0.1312,
-     "governing_motion": "LB_left",
+     "mu_req_max": 0.1377,
+     "governing_motion": "LB_right",
      "six_windows": true,
      "lower_bound": true,
      "sustained_compression": 0.24644964181578374
@@ -14732,9 +14734,9 @@
     "governing_motion": null
    },
    "screening_rank": {
-    "value": 0.076,
-    "basis": "screening (coverage run, one amplitude pass, lower bound; verdict class DESIGN/compression-sustained)",
-    "top_motion": "LB_left",
+    "value": 0.1195,
+    "basis": "screening (coverage run, two amplitude passes, lower bound; verdict class DESIGN/compression-sustained)",
+    "top_motion": "LB_right",
     "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
    },
    "screening": {
@@ -14753,25 +14755,25 @@
     "reason_none": "DESIGN/compression-sustained",
     "tied_class": "DESIGN/compression-sustained",
     "coverage_run": {
-     "set": "tied_cov_split",
+     "set": "tied_cov_split + tied_cov_split_b (TIEDCOV2 merge, two amplitude passes)",
      "mu_req_per_motion": {
-      "flexion": 0.03122771792535498,
-      "extension": 0.027371296600489557,
-      "LB_right": 0.07211770489246791,
-      "LB_left": 0.07600643532030041,
-      "AR_left": 0.011734009415116878,
-      "AR_right": 0.01138346893657762
+      "flexion": 0.031617732104314185,
+      "extension": 0.03545678292354972,
+      "LB_right": 0.11948450669005052,
+      "LB_left": 0.11921993714369253,
+      "AR_left": 0.028325515534529524,
+      "AR_right": 0.028315303451480596
      },
      "reached": {
       "flexion": false,
       "extension": false,
-      "LB_right": false,
-      "LB_left": false,
-      "AR_left": false,
-      "AR_right": false
+      "LB_right": true,
+      "LB_left": true,
+      "AR_left": true,
+      "AR_right": true
      },
-     "mu_req_max": 0.076,
-     "governing_motion": "LB_left",
+     "mu_req_max": 0.1195,
+     "governing_motion": "LB_right",
      "six_windows": true,
      "lower_bound": true,
      "sustained_compression": 0.24915019758441295
@@ -15351,8 +15353,8 @@
     "governing_motion": null
    },
    "screening_rank": {
-    "value": 0.131,
-    "basis": "screening (coverage run, one amplitude pass, lower bound; verdict class DESIGN/compression-sustained)",
+    "value": 0.1558,
+    "basis": "screening (coverage run, two amplitude passes, lower bound; verdict class DESIGN/compression-sustained)",
     "top_motion": "LB_left",
     "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
    },
@@ -15372,24 +15374,24 @@
     "reason_none": "DESIGN/compression-sustained",
     "tied_class": "DESIGN/compression-sustained",
     "coverage_run": {
-     "set": "tied_cov_split",
+     "set": "tied_cov_split + tied_cov_split_b (TIEDCOV2 merge, two amplitude passes)",
      "mu_req_per_motion": {
-      "flexion": 0.006452890505291378,
-      "extension": 0.04354547250787357,
-      "LB_right": 0.13032783186203867,
-      "LB_left": 0.13101618213533933,
-      "AR_left": 0.03519463515185008,
-      "AR_right": 0.035344308183165654
+      "flexion": 0.011484635008484125,
+      "extension": 0.04611548977842341,
+      "LB_right": 0.13345928797952214,
+      "LB_left": 0.15577267622000895,
+      "AR_left": 0.04389867433341989,
+      "AR_right": 0.040392969133894494
      },
      "reached": {
       "flexion": false,
       "extension": false,
       "LB_right": false,
-      "LB_left": false,
+      "LB_left": true,
       "AR_left": false,
       "AR_right": false
      },
-     "mu_req_max": 0.131,
+     "mu_req_max": 0.1558,
      "governing_motion": "LB_left",
      "six_windows": true,
      "lower_bound": true,
@@ -15894,8 +15896,8 @@
     "governing_motion": null
    },
    "screening_rank": {
-    "value": 0.1288,
-    "basis": "screening (coverage run, one amplitude pass, lower bound; verdict class DESIGN/compression-sustained)",
+    "value": 0.1412,
+    "basis": "screening (coverage run, two amplitude passes, lower bound; verdict class DESIGN/compression-sustained)",
     "top_motion": "LB_left",
     "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
    },
@@ -15915,24 +15917,24 @@
     "reason_none": "DESIGN/compression-sustained",
     "tied_class": "DESIGN/compression-sustained",
     "coverage_run": {
-     "set": "tied_cov_split",
+     "set": "tied_cov_split + tied_cov_split_b (TIEDCOV2 merge, two amplitude passes)",
      "mu_req_per_motion": {
-      "flexion": 0.0019221779691648616,
-      "extension": 0.03336579102712406,
-      "LB_right": 0.12814249187899696,
-      "LB_left": 0.12881907081925598,
-      "AR_left": 0.021418979050773005,
-      "AR_right": 0.02179797297732011
+      "flexion": 0.0019256772654269042,
+      "extension": 0.04162172546540363,
+      "LB_right": 0.14110190894830318,
+      "LB_left": 0.14116000618292338,
+      "AR_left": 0.022556009859643327,
+      "AR_right": 0.027005829826773145
      },
      "reached": {
-      "flexion": false,
+      "flexion": true,
       "extension": false,
-      "LB_right": false,
-      "LB_left": false,
+      "LB_right": true,
+      "LB_left": true,
       "AR_left": false,
-      "AR_right": false
+      "AR_right": true
      },
-     "mu_req_max": 0.1288,
+     "mu_req_max": 0.1412,
      "governing_motion": "LB_left",
      "six_windows": true,
      "lower_bound": true,
@@ -17829,9 +17831,9 @@
     "governing_motion": null
    },
    "screening_rank": {
-    "value": 0.1269,
-    "basis": "screening (coverage run, one amplitude pass, lower bound; verdict class DESIGN/compression-sustained)",
-    "top_motion": "LB_left",
+    "value": 0.1403,
+    "basis": "screening (coverage run, two amplitude passes, lower bound; verdict class DESIGN/compression-sustained)",
+    "top_motion": "LB_right",
     "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
    },
    "screening": {
@@ -17850,25 +17852,25 @@
     "reason_none": "DESIGN/compression-sustained",
     "tied_class": "DESIGN/compression-sustained",
     "coverage_run": {
-     "set": "tied_cov_split",
+     "set": "tied_cov_split + tied_cov_split_b (TIEDCOV2 merge, two amplitude passes)",
      "mu_req_per_motion": {
-      "flexion": 0.0017147228195995912,
-      "extension": 0.03168490708976923,
-      "LB_right": 0.1262017312040676,
-      "LB_left": 0.12688046036497225,
-      "AR_left": 0.02187835411219867,
-      "AR_right": 0.021773469547506037
+      "flexion": 0.005188356727196599,
+      "extension": 0.0383202260877858,
+      "LB_right": 0.14025404498116606,
+      "LB_left": 0.14018304163306267,
+      "AR_left": 0.02761707897932248,
+      "AR_right": 0.027395125201233623
      },
      "reached": {
-      "flexion": false,
+      "flexion": true,
       "extension": false,
-      "LB_right": false,
-      "LB_left": false,
-      "AR_left": false,
-      "AR_right": false
+      "LB_right": true,
+      "LB_left": true,
+      "AR_left": true,
+      "AR_right": true
      },
-     "mu_req_max": 0.1269,
-     "governing_motion": "LB_left",
+     "mu_req_max": 0.1403,
+     "governing_motion": "LB_right",
      "six_windows": true,
      "lower_bound": true,
      "sustained_compression": 0.16915339429432869
@@ -17977,8 +17979,8 @@
     "governing_motion": null
    },
    "screening_rank": {
-    "value": 0.1281,
-    "basis": "screening (coverage run, one amplitude pass, lower bound; verdict class DESIGN/compression-sustained)",
+    "value": 0.1572,
+    "basis": "screening (coverage run, two amplitude passes, lower bound; verdict class DESIGN/compression-sustained)",
     "top_motion": "LB_left",
     "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
    },
@@ -17998,24 +18000,24 @@
     "reason_none": "DESIGN/compression-sustained",
     "tied_class": "DESIGN/compression-sustained",
     "coverage_run": {
-     "set": "tied_cov_split",
+     "set": "tied_cov_split + tied_cov_split_b (TIEDCOV2 merge, two amplitude passes)",
      "mu_req_per_motion": {
-      "flexion": 0.01259337429127399,
-      "extension": 0.04246071805780044,
+      "flexion": 0.012757281633351427,
+      "extension": 0.045634329612581404,
       "LB_right": 0.12795729898192137,
-      "LB_left": 0.1280664180722933,
-      "AR_left": 0.03549791372869177,
-      "AR_right": 0.036030977809180346
+      "LB_left": 0.1572308733448138,
+      "AR_left": 0.05003873867059399,
+      "AR_right": 0.04353156146214768
      },
      "reached": {
       "flexion": false,
       "extension": false,
       "LB_right": false,
-      "LB_left": false,
-      "AR_left": false,
+      "LB_left": true,
+      "AR_left": true,
       "AR_right": false
      },
-     "mu_req_max": 0.1281,
+     "mu_req_max": 0.1572,
      "governing_motion": "LB_left",
      "six_windows": true,
      "lower_bound": true,
@@ -18308,21 +18310,21 @@
     "reason_none": null,
     "tied_class": "[數值]/unstable-window",
     "coverage_run": {
-     "set": "tied_cov_split",
+     "set": "tied_cov_split + tied_cov_split_b (TIEDCOV2 merge, two amplitude passes)",
      "mu_req_per_motion": {
-      "flexion": 0.03816598157821669,
+      "flexion": 0.038165981578768424,
       "extension": 0.01721561628207223,
-      "LB_right": 0.08919035310891524,
-      "LB_left": 0.08909441073378163,
-      "AR_left": 0.03447210509447105,
-      "AR_right": 0.033468372169077526
+      "LB_right": 0.08919035310829919,
+      "LB_left": 0.08909441072785425,
+      "AR_left": 0.03452214982811915,
+      "AR_right": 0.034898519186421936
      },
      "reached": {
       "flexion": true,
       "extension": false,
       "LB_right": true,
       "LB_left": true,
-      "AR_left": false,
+      "AR_left": true,
       "AR_right": false
      },
      "mu_req_max": 0.0892,
@@ -19163,8 +19165,8 @@
     "governing_motion": null
    },
    "screening_rank": {
-    "value": 0.1073,
-    "basis": "screening (coverage run, one amplitude pass, lower bound; verdict class DESIGN/compression-sustained)",
+    "value": 0.1163,
+    "basis": "screening (coverage run, two amplitude passes, lower bound; verdict class DESIGN/compression-sustained)",
     "top_motion": "LB_left",
     "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
    },
@@ -19184,14 +19186,14 @@
     "reason_none": "DESIGN/compression-sustained",
     "tied_class": "DESIGN/compression-sustained",
     "coverage_run": {
-     "set": "tied_cov_split",
+     "set": "tied_cov_split + tied_cov_split_b (TIEDCOV2 merge, two amplitude passes)",
      "mu_req_per_motion": {
       "flexion": 0.005859405876370482,
       "extension": 0.032188236434414264,
-      "LB_right": 0.09676263750447843,
-      "LB_left": 0.10731552345289126,
-      "AR_left": 0.02506858923168336,
-      "AR_right": 0.025689989413039484
+      "LB_right": 0.11034499704311403,
+      "LB_left": 0.1163150659623332,
+      "AR_left": 0.027368767217706612,
+      "AR_right": 0.0259010812067003
      },
      "reached": {
       "flexion": false,
@@ -19201,7 +19203,7 @@
       "AR_left": false,
       "AR_right": false
      },
-     "mu_req_max": 0.1073,
+     "mu_req_max": 0.1163,
      "governing_motion": "LB_left",
      "six_windows": true,
      "lower_bound": true,
@@ -20870,8 +20872,8 @@
     "governing_motion": null
    },
    "screening_rank": {
-    "value": 0.124,
-    "basis": "screening (coverage run, one amplitude pass, lower bound; verdict class DESIGN/compression-peak-lowerbound)",
+    "value": 0.1342,
+    "basis": "screening (coverage run, two amplitude passes; verdict class DESIGN/compression-peak-lowerbound)",
     "top_motion": "LB_left",
     "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
    },
@@ -20891,27 +20893,27 @@
     "reason_none": "DESIGN/compression-peak-lowerbound",
     "tied_class": "DESIGN/compression-peak-lowerbound",
     "coverage_run": {
-     "set": "tied_cov_split",
+     "set": "tied_cov_split + tied_cov_split_b (TIEDCOV2 merge, two amplitude passes)",
      "mu_req_per_motion": {
-      "flexion": 0.00899956072631131,
-      "extension": 0.028096936046900542,
-      "LB_right": 0.12340178854502411,
-      "LB_left": 0.12399038180080925,
-      "AR_left": 0.020260331542202314,
-      "AR_right": 0.01997905207484084
+      "flexion": 0.008999560683401013,
+      "extension": 0.031140148758176413,
+      "LB_right": 0.13400058583031418,
+      "LB_left": 0.13417594473010303,
+      "AR_left": 0.025826180939736855,
+      "AR_right": 0.025718144845313855
      },
      "reached": {
       "flexion": true,
-      "extension": false,
-      "LB_right": false,
-      "LB_left": false,
-      "AR_left": false,
-      "AR_right": false
+      "extension": true,
+      "LB_right": true,
+      "LB_left": true,
+      "AR_left": true,
+      "AR_right": true
      },
-     "mu_req_max": 0.124,
+     "mu_req_max": 0.1342,
      "governing_motion": "LB_left",
      "six_windows": true,
-     "lower_bound": true,
+     "lower_bound": false,
      "sustained_compression": 0.13795215005420192
     }
    },
