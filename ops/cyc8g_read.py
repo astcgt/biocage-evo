@@ -90,6 +90,6 @@ res = dict(pre_registration='results/method/e10/CYC8G_PREREGISTRATION.md', U_mm=
            study_complete=all(d['verdict'] not in ('無法判定', '作廢') for d in designs.values()), n_pass=sum(d['verdict'] == '通過' for d in designs.values()),
            rule='collect_split.py: for G56-switched designs with a record here (or an identical design with one) the 8-cycle record is run A; 通過 keeps PASS, '
                 '算不出 -> [數值]/cycles-not-computable, 持續累積 -> DESIGN/cyclic-ratcheting, 超過位移限值 -> DESIGN/cyclic-displacement-limit(-lowerbound), '
-                '不重現 -> [數值]/pass-not-reproduced, 無法判定 -> no change yet')
+                '不重現 -> [數值]/pass-not-reproduced, 位移未讀 -> [觀測]/cycles-displacement-not-read, 無法判定 -> no change yet, 作廢 (gate 2 failed) -> no change')
 json.dump(res, open(os.path.join(E, 'results/method/e10/cyc8g.json'), 'w'), indent=1, ensure_ascii=False)
 print(json.dumps(dict(gate2=res['gate2'], verdicts={p: d['verdict'] for p, d in designs.items()}), ensure_ascii=False))

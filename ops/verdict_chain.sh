@@ -16,6 +16,6 @@ echo "$(date '+%m-%d %H:%M') CHAIN START" >> $LOG
 HOLDS='import json,sys; print(json.dumps({p: d.get("holds") for p, d in sorted(json.load(open("results/method/fric/compression_under_friction.json"))["designs"].items())}))'
 python3 ops/fric_compression.py 2 >> $LOG 2>&1 && h1=$(python3 -c "$HOLDS") && python3 ops/collect_split.py $W >> $LOG 2>&1 && python3 ops/mu_req_field.py >> $LOG 2>&1 && \
 python3 ops/shortcut_consistency.py >> $LOG 2>&1 && python3 ops/obs01_batch.py 2 >> $LOG 2>&1 && python3 ops/fric_compression.py 2 >> $LOG 2>&1 && h6=$(python3 -c "$HOLDS") && \
-python3 ops/slipout_sheet.py >> $LOG 2>&1 && \
-{ [ "$h1" = "$h6" ] || { echo "HOLDS CHANGED between step 1 and step 6: the verdicts of step 2 used another record. Run the chain again." >> $LOG; false; }; }
+{ [ "$h1" = "$h6" ] || { echo "HOLDS CHANGED between step 1 and step 6: the verdicts of step 2 used another record. Run the chain again." >> $LOG; false; }; } && \
+python3 ops/slipout_sheet.py >> $LOG 2>&1
 rc=$?; echo "$(date '+%m-%d %H:%M') CHAIN DONE rc=$rc" >> $LOG; exit $rc
