@@ -153,6 +153,7 @@ def build():
                                                          note='at least this coefficient (largest onset of %d of 6 resolved motions); unresolved motions may need more' % len(res))
         src, c = (('CYC8DT (window step 0.005)', CDT[p]) if p in CDT and CDT[p].get('complete') else (('CYC8M03', C8[p]) if p in C8 else (None, None)))
         cyc = cycle_block(c.get('peak_posterior_mm') or [], c.get('complete'), c.get('state'), src) if c else dict(source=None, complete=False, reason='no repeated-motion run (only designs that passed the single motion were run)')
+        if c: cyc['parent'] = 'one-step-release production parent (PI pending item 68 b: designs still passing after the G56 switch-over are rerun from the process-G parent, CYC8G)'   # QA D-20261217-20: every report states the 8-cycle parent
         if c and c.get('complete') and len(c.get('peak_posterior_mm') or []) == 8: ho[p] = dict(source=src, state=c.get('state'), **holdout(c['peak_posterior_mm']))
         rank = (None if direct.get('all_six_resolved')
                 else (dict(value=scr['mu_req_max'], basis='screening (tied estimate' + (', lower bound' if scr['lower_bound'] else '') + ')', governing_motion=scr['governing_motion'],

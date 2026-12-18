@@ -215,9 +215,10 @@ fix8 = {q: dict(x, runs=_f8.get('runs') or {}) for q, x in (_f8.get('designs') o
 # 通過 -> stays PASS (record run A); 算不出 -> [數值]/cycles-not-computable; 持續累積 -> DESIGN/cyclic-ratcheting; 超過位移限值 -> DESIGN/cyclic-displacement-limit;
 # 超過位移限值（下界）-> DESIGN/cyclic-displacement-limit-lowerbound; 不重現 -> [數值]/pass-not-reproduced. Used only when gate 2 of the read-out passed.
 CYC8G = os.path.join(E, 'results/method/e10/cyc8g.json'); _c8g = json.load(open(CYC8G)) if os.path.exists(CYC8G) else {}
-cyc8g = {q: x for q, x in (_c8g.get('designs') or {}).items() if x.get('verdict') != '無法判定'} if (_c8g.get('gate2') or {}).get('ok') else {}
+cyc8g = {q: x for q, x in (_c8g.get('designs') or {}).items() if x.get('verdict') not in ('無法判定', '作廢')} if (_c8g.get('gate2') or {}).get('ok') else {}
 CYC8G_CLASS = {'算不出': ('open', '[數值]/cycles-not-computable'), '持續累積': ('fail', 'DESIGN/cyclic-ratcheting'), '超過位移限值': ('fail', 'DESIGN/cyclic-displacement-limit'),
-               '超過位移限值（下界）': ('fail', 'DESIGN/cyclic-displacement-limit-lowerbound'), '不重現': ('open', '[數值]/pass-not-reproduced')}
+               '超過位移限值（下界）': ('fail', 'DESIGN/cyclic-displacement-limit-lowerbound'), '不重現': ('open', '[數值]/pass-not-reproduced'),
+               '位移未讀': ('open', '[觀測]/cycles-displacement-not-read')}   # 2026-12-18 pre-read correction (QA D-20261218-19 b); a void read-out (作廢, gate 2 failed) changes nothing (D-20261218-16)
 def g56_switched(q): return any((w or {}).get('g56') for w in ((fricv.get(q) or {}).get('windows') or {}).values())
 def over_limit_peaks(r, src):
     return [dict(pk, source=src) for pk in (r or {}).get('peaks_inplane') or [] if pk['inplane_mm'] > CYC_INPLANE_LIMIT and abs(pk['t_state'] - pk['t_nominal']) <= CYC_PEAK_TOL]

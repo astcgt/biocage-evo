@@ -2,7 +2,10 @@
 process-G parent recipe (class pilot_cyc8g56GNdt, window step 0.005) for p094, p110, p036, p086. Run A = pilot_cyc8g56GNdt/<p>_gpu* (6 threads),
 run B = pilot_cyc8g56GNdt/<p>r1_gpu* (4 threads; only for designs whose run A meets the 8-cycle gate).
   gate 2 (read-out): methods/e10_cycles.py (unchanged) must reproduce the cyc8m03_summary.json records of pilot_cyc8m03GN/p052 (process G) and
-                     pilot_cyc8m03rN/p110 (extension-peak posteriors to 5e-5 mm, max_inplane_mm to 1e-6 mm, state); else every design 算不出.
+                     pilot_cyc8m03rN/p110 (extension-peak posteriors to 5e-5 mm, max_inplane_mm to 1e-6 mm, state); else every design 作廢 (void: no class change;
+                     pre-read correction 2026-12-18, QA D-20261218-16).
+  pre-read correction 2026-12-18 (QA D-20261218-19): a computed peak (within 0.05 s of the peak time) over 1.0 mm fails as in FE-802 (complete -> 超過位移限值,
+                     incomplete -> 超過位移限值（下界）); a complete steady / settling run A without max_inplane_mm -> 位移未讀 (open).
   8-cycle gate (run A) = complete (8 extension peaks, 8 neutral read-outs), steady or settling, every peak any-direction translation <= 1.0 mm.
   reproduced (run B)   = complete, same state as A, every common extension-peak posterior and flexion / extension peak any-direction difference
                          <= U = 0.031 mm, the same 16 peak read-outs, every B peak <= 1.0 mm.
@@ -62,11 +65,13 @@ def run(tag):
 designs = {}
 for p in DESIGNS:
     ra, sa = run(p); rb, sb = run(p + 'r1'); why = []; cmp = {}
-    if not gate2: v = '算不出'
+    if not gate2: v = '作廢'
     elif not (ra['started'] and ra['ended']): v = '無法判定'
+    elif sa is not None and any(q_ > LIMIT for q_ in sa['pk'].values()): v = '超過位移限值' if sa['complete'] and not ra['time_cap_hit'] else '超過位移限值（下界）'   # FE-802: a computed peak over 1.0 mm fails (pre-read correction 2026-12-18)
     elif sa is None or not sa['complete'] or ra['time_cap_hit']: v = '算不出'
     elif sa['state'] == 'ratcheting': v = '持續累積'
-    elif sa['max_inplane'] is None or sa['max_inplane'] > LIMIT: v = '超過位移限值'
+    elif sa['max_inplane'] is None: v = '位移未讀'
+    elif sa['max_inplane'] > LIMIT: v = '超過位移限值'
     elif not (rb['started'] and rb['ended']): v = '無法判定'; why.append('run A meets the 8-cycle gate; run B not run / not ended')
     else:
         if sb is None or not sb['complete'] or rb['time_cap_hit']: why.append('run B not complete')
@@ -82,7 +87,7 @@ for p in DESIGNS:
     designs[p] = dict(verdict=v, confirmed=v == '通過', why=why, comparison=cmp, runs=dict(A=ra, B=rb),
                       record=(f'{CLS}/{p} (run A, process-G parent, window step 0.005, 6 threads)' if sa is not None else None))
 res = dict(pre_registration='results/method/e10/CYC8G_PREREGISTRATION.md', U_mm=U, gate2=dict(ok=gate2, designs=gate), designs=designs,
-           study_complete=all(d['verdict'] != '無法判定' for d in designs.values()), n_pass=sum(d['verdict'] == '通過' for d in designs.values()),
+           study_complete=all(d['verdict'] not in ('無法判定', '作廢') for d in designs.values()), n_pass=sum(d['verdict'] == '通過' for d in designs.values()),
            rule='collect_split.py: for G56-switched designs with a record here (or an identical design with one) the 8-cycle record is run A; 通過 keeps PASS, '
                 '算不出 -> [數值]/cycles-not-computable, 持續累積 -> DESIGN/cyclic-ratcheting, 超過位移限值 -> DESIGN/cyclic-displacement-limit(-lowerbound), '
                 '不重現 -> [數值]/pass-not-reproduced, 無法判定 -> no change yet')
