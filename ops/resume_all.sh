@@ -607,6 +607,7 @@ g56 biocage_g56_s2_6 6 p112:G p100:G p117:G p143:G p135:G p111:G p113:G p133:G p
 grep -q "CYC8P036 LANE DONE" $OLD/human_study/al_v2/gap_1208/lane_cyc8p036_A.log 2>/dev/null || tmux has-session -t =biocage_cyc8p036_A 2>/dev/null || tmux new-session -d -s biocage_cyc8p036_A "cd '$EVO' && bash ops/cyc8p036_lane.sh A 2 6"
 grep -q "CYC8P036 LANE DONE" $OLD/human_study/al_v2/gap_1208/lane_cyc8p036_B.log 2>/dev/null || tmux has-session -t =biocage_cyc8p036_B 2>/dev/null || tmux new-session -d -s biocage_cyc8p036_B "cd '$EVO' && bash ops/cyc8p036_lane.sh B 2 4"
 # CYC8G (pre-registration results/method/e10/CYC8G_PREREGISTRATION.md, pending item 68 b): stage 1 = run A of the four designs; one start per run (attempts file)
-for pg in p094:3 p110:5 p036:6 p086:3; do p=${pg%:*}; g=${pg#*:}
+# CYC8G2 (results/method/e10/CYC8G2_PREREGISTRATION.md, pending item 69 甲): p066, p146 run A, same lane script
+for pg in p094:3 p110:5 p036:6 p086:3 p066:5 p146:6; do p=${pg%:*}; g=${pg#*:}
   grep -q "CYC8G LANE DONE" $OLD/human_study/al_v2/gap_1208/lane_cyc8g_${p}_A.log 2>/dev/null || tmux has-session -t =biocage_cyc8g_${p}_A 2>/dev/null || tmux new-session -d -s biocage_cyc8g_${p}_A "cd '$EVO' && bash ops/cyc8g_lane.sh $p A $g 6"
 done

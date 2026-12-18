@@ -12,11 +12,15 @@ run B = pilot_cyc8g56GNdt/<p>r1_gpu* (4 threads; only for designs whose run A me
   per design: A not complete -> 算不出; A ratcheting -> 持續累積; A peak > 1.0 mm -> 超過位移限值; A meets the gate and B reproduced -> 通過;
               A meets the gate and B not complete / not reproduced -> 不重現 (B peak > 1.0 mm -> 超過位移限值 (lower bound));
               a run not started / not ended -> 無法判定 (pending).
-usage: python3 ops/cyc8g_read.py      -> results/method/e10/cyc8g.json and results/method/e10/cyc8g/<p><A|B>.json"""
+usage: python3 ops/cyc8g_read.py      -> results/method/e10/cyc8g.json and results/method/e10/cyc8g/<p><A|B>.json
+       python3 ops/cyc8g_read.py --study cyc8g2      -> CYC8G2 (p066, p146; results/method/e10/CYC8G2_PREREGISTRATION.md) -> results/method/e10/cyc8g2.json"""
 import os, sys, json, glob, subprocess
 E = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); P = os.path.join(os.path.dirname(E), 'biocage_simulation_test_oct2026'); A = os.path.join(P, 'human_study/al_v2')
 sys.path.insert(0, os.path.join(E, 'ops')); from cyc8m03_summary import peaks_inplane
 U = 0.031; LIMIT = 1.0; N = 8; TOL = 0.05; CLS = 'pilot_cyc8g56GNdt'; DESIGNS = ['p094', 'p110', 'p036', 'p086']
+STUDIES = {'cyc8g': (['p094', 'p110', 'p036', 'p086'], 'results/method/e10/CYC8G_PREREGISTRATION.md'),
+           'cyc8g2': (['p066', 'p146'], 'results/method/e10/CYC8G2_PREREGISTRATION.md')}   # CYC8G2: PI pending item 69 甲, same method
+STUDY = sys.argv[sys.argv.index('--study') + 1] if '--study' in sys.argv else 'cyc8g'; DESIGNS, PREREG = STUDIES[STUDY]
 OUT = os.path.join(E, 'results/method/e10/cyc8g'); os.makedirs(OUT, exist_ok=True)
 REF = json.load(open(os.path.join(E, 'results/method/e10/cyc8m03_summary.json')))['designs']
 GATE = {'p052': glob.glob(os.path.join(A, 'pilot_cyc8m03GN/p052_gpu*/w_flexion')), 'p110': [os.path.join(A, 'pilot_cyc8m03rN/p110/w_flexion')]}
@@ -86,10 +90,10 @@ for p in DESIGNS:
         v = '超過位移限值（下界）' if big_b else ('通過' if not why else '不重現')
     designs[p] = dict(verdict=v, confirmed=v == '通過', why=why, comparison=cmp, runs=dict(A=ra, B=rb),
                       record=(f'{CLS}/{p} (run A, process-G parent, window step 0.005, 6 threads)' if sa is not None else None))
-res = dict(pre_registration='results/method/e10/CYC8G_PREREGISTRATION.md', U_mm=U, gate2=dict(ok=gate2, designs=gate), designs=designs,
+res = dict(pre_registration=PREREG, study=STUDY, U_mm=U, gate2=dict(ok=gate2, designs=gate), designs=designs,
            study_complete=all(d['verdict'] not in ('無法判定', '作廢') for d in designs.values()), n_pass=sum(d['verdict'] == '通過' for d in designs.values()),
            rule='collect_split.py: for G56-switched designs with a record here (or an identical design with one) the 8-cycle record is run A; 通過 keeps PASS, '
                 '算不出 -> [數值]/cycles-not-computable, 持續累積 -> DESIGN/cyclic-ratcheting, 超過位移限值 -> DESIGN/cyclic-displacement-limit(-lowerbound), '
                 '不重現 -> [數值]/pass-not-reproduced, 位移未讀 -> [觀測]/cycles-displacement-not-read, 無法判定 -> no change yet, 作廢 (gate 2 failed) -> no change')
-json.dump(res, open(os.path.join(E, 'results/method/e10/cyc8g.json'), 'w'), indent=1, ensure_ascii=False)
+json.dump(res, open(os.path.join(E, f'results/method/e10/{STUDY}.json'), 'w'), indent=1, ensure_ascii=False)
 print(json.dumps(dict(gate2=res['gate2'], verdicts={p: d['verdict'] for p, d in designs.items()}), ensure_ascii=False))
