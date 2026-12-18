@@ -149,13 +149,10 @@
    "p062",
    "p072",
    "p076",
-   "p086",
    "p092",
-   "p100",
    "p117",
    "p122",
    "p135",
-   "p142",
    "p143"
   ],
   "DESIGN/cyclic-displacement-limit-lowerbound": [
@@ -179,6 +176,11 @@
    "p088",
    "p105"
   ],
+  "[\u89c0\u6e2c]/cycles-not-run": [
+   "p086",
+   "p100",
+   "p142"
+  ],
   "PASS": [
    "p094",
    "p110"
@@ -199,13 +201,10 @@
   "p062",
   "p072",
   "p076",
-  "p086",
   "p092",
-  "p100",
   "p117",
   "p122",
   "p135",
-  "p142",
   "p143"
  ],
  "shear_check_exceeded": [
@@ -265,8 +264,8 @@
  "shear_ranking": [
   {
    "design": "p145",
-   "shear_req_p99_MPa": 1.854,
-   "shear_req_max_MPa": 2.865,
+   "shear_req_p99_MPa": 1.962,
+   "shear_req_max_MPa": 2.943,
    "complete": true,
    "source": "own",
    "flag": "within",
@@ -275,8 +274,8 @@
   },
   {
    "design": "p093",
-   "shear_req_p99_MPa": 1.859,
-   "shear_req_max_MPa": 2.871,
+   "shear_req_p99_MPa": 1.965,
+   "shear_req_max_MPa": 2.95,
    "complete": true,
    "source": "own",
    "flag": "within",
@@ -285,18 +284,8 @@
   },
   {
    "design": "p114",
-   "shear_req_p99_MPa": 1.976,
-   "shear_req_max_MPa": 3.009,
-   "complete": true,
-   "source": "own",
-   "flag": "within",
-   "cls": "DESIGN/dislocation-friction",
-   "verdict": "fail"
-  },
-  {
-   "design": "p075",
-   "shear_req_p99_MPa": 2.123,
-   "shear_req_max_MPa": 3.037,
+   "shear_req_p99_MPa": 2.058,
+   "shear_req_max_MPa": 3.04,
    "complete": true,
    "source": "own",
    "flag": "within",
@@ -305,8 +294,18 @@
   },
   {
    "design": "p051",
-   "shear_req_p99_MPa": 2.136,
-   "shear_req_max_MPa": 3.065,
+   "shear_req_p99_MPa": 2.183,
+   "shear_req_max_MPa": 3.086,
+   "complete": true,
+   "source": "own",
+   "flag": "within",
+   "cls": "DESIGN/dislocation-friction",
+   "verdict": "fail"
+  },
+  {
+   "design": "p075",
+   "shear_req_p99_MPa": 2.186,
+   "shear_req_max_MPa": 3.089,
    "complete": true,
    "source": "own",
    "flag": "within",
@@ -315,8 +314,8 @@
   },
   {
    "design": "p092",
-   "shear_req_p99_MPa": 2.195,
-   "shear_req_max_MPa": 3.771,
+   "shear_req_p99_MPa": 2.377,
+   "shear_req_max_MPa": 3.887,
    "complete": true,
    "source": "own",
    "flag": "within",
@@ -325,8 +324,8 @@
   },
   {
    "design": "p117",
-   "shear_req_p99_MPa": 2.21,
-   "shear_req_max_MPa": 3.762,
+   "shear_req_p99_MPa": 2.38,
+   "shear_req_max_MPa": 3.89,
    "complete": true,
    "source": "own",
    "flag": "within",
@@ -335,18 +334,8 @@
   },
   {
    "design": "p143",
-   "shear_req_p99_MPa": 2.211,
-   "shear_req_max_MPa": 3.769,
-   "complete": true,
-   "source": "own",
-   "flag": "within",
-   "cls": "GREY/friction-posterior-0.45-0.55",
-   "verdict": "grey"
-  },
-  {
-   "design": "p060",
-   "shear_req_p99_MPa": 2.294,
-   "shear_req_max_MPa": 3.744,
+   "shear_req_p99_MPa": 2.384,
+   "shear_req_max_MPa": 3.903,
    "complete": true,
    "source": "own",
    "flag": "within",
@@ -355,8 +344,8 @@
   },
   {
    "design": "p072",
-   "shear_req_p99_MPa": 2.323,
-   "shear_req_max_MPa": 3.794,
+   "shear_req_p99_MPa": 2.513,
+   "shear_req_max_MPa": 3.896,
    "complete": true,
    "source": "own",
    "flag": "within",
@@ -364,19 +353,9 @@
    "verdict": "grey"
   },
   {
-   "design": "p142",
-   "shear_req_p99_MPa": 2.65,
-   "shear_req_max_MPa": 4.494,
-   "complete": true,
-   "source": "own",
-   "flag": "within",
-   "cls": "GREY/friction-posterior-0.45-0.55",
-   "verdict": "grey"
-  },
-  {
-   "design": "p100",
-   "shear_req_p99_MPa": 2.655,
-   "shear_req_max_MPa": 4.495,
+   "design": "p060",
+   "shear_req_p99_MPa": 2.515,
+   "shear_req_max_MPa": 3.903,
    "complete": true,
    "source": "own",
    "flag": "within",
@@ -385,13 +364,33 @@
   },
   {
    "design": "p086",
-   "shear_req_p99_MPa": 2.718,
-   "shear_req_max_MPa": 4.535,
+   "shear_req_p99_MPa": 2.9,
+   "shear_req_max_MPa": 4.653,
    "complete": true,
    "source": "own",
    "flag": "within",
-   "cls": "GREY/friction-posterior-0.45-0.55",
-   "verdict": "grey"
+   "cls": "[\u89c0\u6e2c]/cycles-not-run",
+   "verdict": "open"
+  },
+  {
+   "design": "p142",
+   "shear_req_p99_MPa": 2.902,
+   "shear_req_max_MPa": 4.578,
+   "complete": true,
+   "source": "own",
+   "flag": "within",
+   "cls": "[\u89c0\u6e2c]/cycles-not-run",
+   "verdict": "open"
+  },
+  {
+   "design": "p100",
+   "shear_req_p99_MPa": 2.911,
+   "shear_req_max_MPa": 4.617,
+   "complete": true,
+   "source": "own",
+   "flag": "within",
+   "cls": "[\u89c0\u6e2c]/cycles-not-run",
+   "verdict": "open"
   },
   {
    "design": "p061",
@@ -505,8 +504,8 @@
   },
   {
    "design": "p135",
-   "shear_req_p99_MPa": 11.767,
-   "shear_req_max_MPa": 25.948,
+   "shear_req_p99_MPa": 11.985,
+   "shear_req_max_MPa": 26.883,
    "complete": true,
    "source": "own",
    "flag": "exceeded",
@@ -515,8 +514,8 @@
   },
   {
    "design": "p113",
-   "shear_req_p99_MPa": 11.925,
-   "shear_req_max_MPa": 19.804,
+   "shear_req_p99_MPa": 12.199,
+   "shear_req_max_MPa": 20.464,
    "complete": true,
    "source": "own",
    "flag": "exceeded",
@@ -525,8 +524,8 @@
   },
   {
    "design": "p062",
-   "shear_req_p99_MPa": 12.024,
-   "shear_req_max_MPa": 23.809,
+   "shear_req_p99_MPa": 12.317,
+   "shear_req_max_MPa": 24.492,
    "complete": true,
    "source": "own",
    "flag": "exceeded",
@@ -534,19 +533,9 @@
    "verdict": "grey"
   },
   {
-   "design": "p122",
-   "shear_req_p99_MPa": 12.396,
-   "shear_req_max_MPa": 24.633,
-   "complete": true,
-   "source": "own",
-   "flag": "exceeded",
-   "cls": "GREY/friction-posterior-0.45-0.55",
-   "verdict": "grey"
-  },
-  {
-   "design": "p066",
-   "shear_req_p99_MPa": 12.538,
-   "shear_req_max_MPa": 20.613,
+   "design": "p146",
+   "shear_req_p99_MPa": 12.328,
+   "shear_req_max_MPa": 29.073,
    "complete": true,
    "source": "own",
    "flag": "exceeded",
@@ -554,29 +543,9 @@
    "verdict": "open"
   },
   {
-   "design": "p112",
-   "shear_req_p99_MPa": 12.592,
-   "shear_req_max_MPa": 21.22,
-   "complete": true,
-   "source": "own",
-   "flag": "exceeded",
-   "cls": "DESIGN/radial-mix-excluded",
-   "verdict": "fail"
-  },
-  {
-   "design": "p063",
-   "shear_req_p99_MPa": 12.773,
-   "shear_req_max_MPa": 25.508,
-   "complete": true,
-   "source": "own",
-   "flag": "exceeded",
-   "cls": "DESIGN/cyclic-displacement-limit-lowerbound",
-   "verdict": "fail"
-  },
-  {
-   "design": "p076",
-   "shear_req_p99_MPa": 12.801,
-   "shear_req_max_MPa": 27.85,
+   "design": "p122",
+   "shear_req_p99_MPa": 12.468,
+   "shear_req_max_MPa": 24.918,
    "complete": true,
    "source": "own",
    "flag": "exceeded",
@@ -584,9 +553,59 @@
    "verdict": "grey"
   },
   {
+   "design": "p112",
+   "shear_req_p99_MPa": 12.912,
+   "shear_req_max_MPa": 22.207,
+   "complete": true,
+   "source": "own",
+   "flag": "exceeded",
+   "cls": "DESIGN/radial-mix-excluded",
+   "verdict": "fail"
+  },
+  {
+   "design": "p076",
+   "shear_req_p99_MPa": 13.028,
+   "shear_req_max_MPa": 28.899,
+   "complete": true,
+   "source": "own",
+   "flag": "exceeded",
+   "cls": "GREY/friction-posterior-0.45-0.55",
+   "verdict": "grey"
+  },
+  {
+   "design": "p063",
+   "shear_req_p99_MPa": 13.121,
+   "shear_req_max_MPa": 26.367,
+   "complete": true,
+   "source": "own",
+   "flag": "exceeded",
+   "cls": "DESIGN/cyclic-displacement-limit-lowerbound",
+   "verdict": "fail"
+  },
+  {
+   "design": "p036",
+   "shear_req_p99_MPa": 13.275,
+   "shear_req_max_MPa": 24.681,
+   "complete": true,
+   "source": "own",
+   "flag": "exceeded",
+   "cls": "[\u6578\u503c]/pass-not-reproduced",
+   "verdict": "open"
+  },
+  {
+   "design": "p066",
+   "shear_req_p99_MPa": 13.652,
+   "shear_req_max_MPa": 27.442,
+   "complete": true,
+   "source": "own",
+   "flag": "exceeded",
+   "cls": "[\u6578\u503c]/cycles-not-computable",
+   "verdict": "open"
+  },
+  {
    "design": "p067",
-   "shear_req_p99_MPa": 13.193,
-   "shear_req_max_MPa": 26.455,
+   "shear_req_p99_MPa": 13.916,
+   "shear_req_max_MPa": 28.892,
    "complete": true,
    "source": "own",
    "flag": "exceeded",
@@ -595,43 +614,13 @@
   },
   {
    "design": "p065",
-   "shear_req_p99_MPa": 13.762,
-   "shear_req_max_MPa": 28.65,
+   "shear_req_p99_MPa": 14.002,
+   "shear_req_max_MPa": 30.319,
    "complete": true,
    "source": "own",
    "flag": "exceeded",
    "cls": "DESIGN/cyclic-displacement-limit-lowerbound",
    "verdict": "fail"
-  },
-  {
-   "design": "p133",
-   "shear_req_p99_MPa": 13.914,
-   "shear_req_max_MPa": 22.411,
-   "complete": true,
-   "source": "own",
-   "flag": "exceeded",
-   "cls": "DESIGN/radial-mix-excluded",
-   "verdict": "fail"
-  },
-  {
-   "design": "p105",
-   "shear_req_p99_MPa": 13.966,
-   "shear_req_max_MPa": 26.763,
-   "complete": true,
-   "source": "own",
-   "flag": "exceeded",
-   "cls": "DESIGN/cyclic-displacement-limit",
-   "verdict": "fail"
-  },
-  {
-   "design": "p146",
-   "shear_req_p99_MPa": 14.031,
-   "shear_req_max_MPa": 18.612,
-   "complete": true,
-   "source": "own",
-   "flag": "exceeded",
-   "cls": "[\u6578\u503c]/cycles-not-computable",
-   "verdict": "open"
   },
   {
    "design": "p104",
@@ -644,49 +633,19 @@
    "verdict": "fail"
   },
   {
-   "design": "p077",
-   "shear_req_p99_MPa": 14.636,
-   "shear_req_max_MPa": 30.362,
+   "design": "p105",
+   "shear_req_p99_MPa": 14.117,
+   "shear_req_max_MPa": 27.034,
    "complete": true,
    "source": "own",
    "flag": "exceeded",
-   "cls": "DESIGN/cyclic-displacement-limit-lowerbound",
+   "cls": "DESIGN/cyclic-displacement-limit",
    "verdict": "fail"
   },
   {
-   "design": "p139",
-   "shear_req_p99_MPa": 14.639,
-   "shear_req_max_MPa": 30.371,
-   "complete": true,
-   "source": "own",
-   "flag": "exceeded",
-   "cls": "DESIGN/cyclic-displacement-limit-lowerbound",
-   "verdict": "fail"
-  },
-  {
-   "design": "p036",
-   "shear_req_p99_MPa": 14.762,
-   "shear_req_max_MPa": 19.841,
-   "complete": true,
-   "source": "own",
-   "flag": "exceeded",
-   "cls": "[\u6578\u503c]/pass-not-reproduced",
-   "verdict": "open"
-  },
-  {
-   "design": "p026",
-   "shear_req_p99_MPa": 14.893,
-   "shear_req_max_MPa": 24.574,
-   "complete": true,
-   "source": "own",
-   "flag": "exceeded",
-   "cls": "DESIGN/radial-mix-excluded",
-   "verdict": "fail"
-  },
-  {
-   "design": "p081",
-   "shear_req_p99_MPa": 14.996,
-   "shear_req_max_MPa": 23.587,
+   "design": "p133",
+   "shear_req_p99_MPa": 14.277,
+   "shear_req_max_MPa": 23.177,
    "complete": true,
    "source": "own",
    "flag": "exceeded",
@@ -695,8 +654,8 @@
   },
   {
    "design": "p124",
-   "shear_req_p99_MPa": 15.159,
-   "shear_req_max_MPa": 28.708,
+   "shear_req_p99_MPa": 14.807,
+   "shear_req_max_MPa": 28.596,
    "complete": true,
    "source": "own",
    "flag": "exceeded",
@@ -704,9 +663,29 @@
    "verdict": "fail"
   },
   {
-   "design": "p125",
-   "shear_req_p99_MPa": 15.178,
-   "shear_req_max_MPa": 26.45,
+   "design": "p139",
+   "shear_req_p99_MPa": 14.817,
+   "shear_req_max_MPa": 31.513,
+   "complete": true,
+   "source": "own",
+   "flag": "exceeded",
+   "cls": "DESIGN/cyclic-displacement-limit-lowerbound",
+   "verdict": "fail"
+  },
+  {
+   "design": "p077",
+   "shear_req_p99_MPa": 14.818,
+   "shear_req_max_MPa": 31.431,
+   "complete": true,
+   "source": "own",
+   "flag": "exceeded",
+   "cls": "DESIGN/cyclic-displacement-limit-lowerbound",
+   "verdict": "fail"
+  },
+  {
+   "design": "p026",
+   "shear_req_p99_MPa": 14.95,
+   "shear_req_max_MPa": 25.289,
    "complete": true,
    "source": "own",
    "flag": "exceeded",
@@ -714,9 +693,9 @@
    "verdict": "fail"
   },
   {
-   "design": "p014",
-   "shear_req_p99_MPa": 15.328,
-   "shear_req_max_MPa": 26.682,
+   "design": "p081",
+   "shear_req_p99_MPa": 15.037,
+   "shear_req_max_MPa": 24.182,
    "complete": true,
    "source": "own",
    "flag": "exceeded",
@@ -725,8 +704,8 @@
   },
   {
    "design": "p111",
-   "shear_req_p99_MPa": 15.514,
-   "shear_req_max_MPa": 73.544,
+   "shear_req_p99_MPa": 15.536,
+   "shear_req_max_MPa": 34.461,
    "complete": true,
    "source": "own",
    "flag": "exceeded",
@@ -734,9 +713,29 @@
    "verdict": "fail"
   },
   {
-   "design": "p132",
-   "shear_req_p99_MPa": 15.686,
-   "shear_req_max_MPa": 27.693,
+   "design": "p125",
+   "shear_req_p99_MPa": 15.685,
+   "shear_req_max_MPa": 27.309,
+   "complete": true,
+   "source": "own",
+   "flag": "exceeded",
+   "cls": "DESIGN/radial-mix-excluded",
+   "verdict": "fail"
+  },
+  {
+   "design": "p014",
+   "shear_req_p99_MPa": 15.745,
+   "shear_req_max_MPa": 27.369,
+   "complete": true,
+   "source": "own",
+   "flag": "exceeded",
+   "cls": "DESIGN/radial-mix-excluded",
+   "verdict": "fail"
+  },
+  {
+   "design": "p148",
+   "shear_req_p99_MPa": 16.646,
+   "shear_req_max_MPa": 27.849,
    "complete": true,
    "source": "own",
    "flag": "exceeded",
@@ -745,8 +744,8 @@
   },
   {
    "design": "p094",
-   "shear_req_p99_MPa": 16.207,
-   "shear_req_max_MPa": 31.452,
+   "shear_req_p99_MPa": 16.691,
+   "shear_req_max_MPa": 32.548,
    "complete": true,
    "source": "own",
    "flag": "exceeded",
@@ -754,29 +753,9 @@
    "verdict": "pass"
   },
   {
-   "design": "p148",
-   "shear_req_p99_MPa": 16.348,
-   "shear_req_max_MPa": 26.954,
-   "complete": true,
-   "source": "own",
-   "flag": "exceeded",
-   "cls": "DESIGN/radial-mix-excluded",
-   "verdict": "fail"
-  },
-  {
-   "design": "p038",
-   "shear_req_p99_MPa": 16.636,
-   "shear_req_max_MPa": 29.648,
-   "complete": true,
-   "source": "own",
-   "flag": "exceeded",
-   "cls": "DESIGN/radial-mix-excluded",
-   "verdict": "fail"
-  },
-  {
-   "design": "p002",
-   "shear_req_p99_MPa": 16.667,
-   "shear_req_max_MPa": 28.328,
+   "design": "p132",
+   "shear_req_p99_MPa": 16.741,
+   "shear_req_max_MPa": 29.303,
    "complete": true,
    "source": "own",
    "flag": "exceeded",
@@ -785,8 +764,8 @@
   },
   {
    "design": "p110",
-   "shear_req_p99_MPa": 17.159,
-   "shear_req_max_MPa": 30.771,
+   "shear_req_p99_MPa": 16.858,
+   "shear_req_max_MPa": 32.646,
    "complete": true,
    "source": "own",
    "flag": "exceeded",
@@ -794,9 +773,9 @@
    "verdict": "pass"
   },
   {
-   "design": "p079",
-   "shear_req_p99_MPa": 17.364,
-   "shear_req_max_MPa": 28.807,
+   "design": "p002",
+   "shear_req_p99_MPa": 17.181,
+   "shear_req_max_MPa": 29.754,
    "complete": true,
    "source": "own",
    "flag": "exceeded",
@@ -834,9 +813,19 @@
    "verdict": "fail"
   },
   {
-   "design": "p095",
-   "shear_req_p99_MPa": 18.69,
-   "shear_req_max_MPa": 33.17,
+   "design": "p038",
+   "shear_req_p99_MPa": 17.641,
+   "shear_req_max_MPa": 31.639,
+   "complete": true,
+   "source": "own",
+   "flag": "exceeded",
+   "cls": "DESIGN/radial-mix-excluded",
+   "verdict": "fail"
+  },
+  {
+   "design": "p079",
+   "shear_req_p99_MPa": 17.85,
+   "shear_req_max_MPa": 30.372,
    "complete": true,
    "source": "own",
    "flag": "exceeded",
@@ -845,13 +834,23 @@
   },
   {
    "design": "p131",
-   "shear_req_p99_MPa": 18.692,
-   "shear_req_max_MPa": 33.874,
+   "shear_req_p99_MPa": 18.457,
+   "shear_req_max_MPa": 35.977,
    "complete": true,
    "source": "own",
    "flag": "exceeded",
    "cls": "[\u6578\u503c]/unstable-window",
    "verdict": "open"
+  },
+  {
+   "design": "p095",
+   "shear_req_p99_MPa": 18.69,
+   "shear_req_max_MPa": 33.17,
+   "complete": true,
+   "source": "own",
+   "flag": "exceeded",
+   "cls": "DESIGN/radial-mix-excluded",
+   "verdict": "fail"
   },
   {
    "design": "p128",

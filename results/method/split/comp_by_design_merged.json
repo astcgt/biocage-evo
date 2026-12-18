@@ -326,20 +326,20 @@
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "fail",
     "role": "check",
     "reasons": [
-     "p002: flexion@ROM shear p99 16.7 MPa > 3.0"
+     "p002: flexion@ROM shear p99 17.2 MPa > 3.0"
     ],
     "open_reason": null,
     "threshold_MPa": 3.0,
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
-     "extension": 2.605,
-     "flexion": 16.667
+     "extension": 2.631,
+     "flexion": 17.181
     }
    },
    "design_rule": {
@@ -353,26 +353,26 @@
    "verdict": "exceeded",
    "threshold_MPa": 3.0,
    "provisional": true,
-   "shear_req_p99_MPa": 16.667,
-   "shear_req_max_MPa": 28.328,
+   "shear_req_p99_MPa": 17.181,
+   "shear_req_max_MPa": 29.754,
    "shear_req_window": "flexion",
    "shear_req_complete": true,
    "shear_req_source": "own",
    "reasons": [
-    "p002: flexion@ROM shear p99 16.7 MPa > 3.0"
+    "p002: flexion@ROM shear p99 17.2 MPa > 3.0"
    ],
    "rule": "PI 2026-11-18: flag + ranking by shear_req; gate after the bond-strength test"
   },
   "compression_under_friction": {
    "holds": true,
-   "sustained": 0.015593187949110443,
+   "sustained": 0.012575276442778097,
    "peak": {
-    "extension": 0.02771568626906937,
-    "flexion": 0.07165007002087569
+    "extension": 0.028163423020690134,
+    "flexion": 0.07122143364961998
    },
    "pooled": null
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"
@@ -1404,20 +1404,20 @@
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "fail",
     "role": "check",
     "reasons": [
-     "p014: flexion@ROM shear p99 15.3 MPa > 3.0"
+     "p014: flexion@ROM shear p99 15.7 MPa > 3.0"
     ],
     "open_reason": null,
     "threshold_MPa": 3.0,
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
-     "extension": 2.491,
-     "flexion": 15.328
+     "extension": 2.495,
+     "flexion": 15.745
     }
    },
    "design_rule": {
@@ -1431,26 +1431,26 @@
    "verdict": "exceeded",
    "threshold_MPa": 3.0,
    "provisional": true,
-   "shear_req_p99_MPa": 15.328,
-   "shear_req_max_MPa": 26.682,
+   "shear_req_p99_MPa": 15.745,
+   "shear_req_max_MPa": 27.369,
    "shear_req_window": "flexion",
    "shear_req_complete": true,
    "shear_req_source": "own",
    "reasons": [
-    "p014: flexion@ROM shear p99 15.3 MPa > 3.0"
+    "p014: flexion@ROM shear p99 15.7 MPa > 3.0"
    ],
    "rule": "PI 2026-11-18: flag + ranking by shear_req; gate after the bond-strength test"
   },
   "compression_under_friction": {
    "holds": true,
-   "sustained": 0.018292611113566244,
+   "sustained": 0.013950527924278606,
    "peak": {
-    "extension": 0.03180808256572807,
-    "flexion": 0.08457118306805343
+    "extension": 0.031840040705805664,
+    "flexion": 0.08442773016599013
    },
    "pooled": null
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"
@@ -2307,13 +2307,13 @@
     "open_reason": null,
     "role": "check",
     "grey": [
-     "p026: extension@ROM post 0.471 in grey zone [0.45, 0.55]"
+     "p026: extension@ROM post 0.465 in grey zone [0.45, 0.55]"
     ],
     "soft_face_locking": null,
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "fail",
@@ -2325,8 +2325,8 @@
     "threshold_MPa": 3.0,
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
-     "extension": 2.798,
-     "flexion": 14.893
+     "extension": 2.811,
+     "flexion": 14.95
     }
    },
    "design_rule": {
@@ -2340,8 +2340,8 @@
    "verdict": "exceeded",
    "threshold_MPa": 3.0,
    "provisional": true,
-   "shear_req_p99_MPa": 14.893,
-   "shear_req_max_MPa": 24.574,
+   "shear_req_p99_MPa": 14.95,
+   "shear_req_max_MPa": 25.289,
    "shear_req_window": "flexion",
    "shear_req_complete": true,
    "shear_req_source": "own",
@@ -2354,20 +2354,20 @@
    "verdict": "grey",
    "note": "\u7070\u5340\uff1a\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design",
    "reasons": [
-    "p026: extension@ROM post 0.471 in grey zone [0.45, 0.55]"
+    "p026: extension@ROM post 0.465 in grey zone [0.45, 0.55]"
    ],
    "rule": "PI 2026-11-10"
   },
   "compression_under_friction": {
    "holds": true,
-   "sustained": 0.015528207346056205,
+   "sustained": 0.012869406173816525,
    "peak": {
-    "extension": 0.03429366571165309,
-    "flexion": 0.08823560126388108
+    "extension": 0.03439914623690441,
+    "flexion": 0.08652629212401133
    },
    "pooled": null
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"
@@ -3214,21 +3214,21 @@
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "fail",
     "role": "check",
     "reasons": [
-     "p036: extension@ROM shear p99 5.0 MPa > 3.0",
-     "p036: flexion@ROM shear p99 14.8 MPa > 3.0"
+     "p036: extension@ROM shear p99 4.0 MPa > 3.0",
+     "p036: flexion@ROM shear p99 13.3 MPa > 3.0"
     ],
     "open_reason": null,
     "threshold_MPa": 3.0,
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
-     "extension": 5.004,
-     "flexion": 14.762
+     "extension": 3.969,
+     "flexion": 13.275
     }
    },
    "design_rule": {
@@ -3241,23 +3241,23 @@
    "verdict": "exceeded",
    "threshold_MPa": 3.0,
    "provisional": true,
-   "shear_req_p99_MPa": 14.762,
-   "shear_req_max_MPa": 19.841,
+   "shear_req_p99_MPa": 13.275,
+   "shear_req_max_MPa": 24.681,
    "shear_req_window": "flexion",
    "shear_req_complete": true,
    "shear_req_source": "own",
    "reasons": [
-    "p036: extension@ROM shear p99 5.0 MPa > 3.0",
-    "p036: flexion@ROM shear p99 14.8 MPa > 3.0"
+    "p036: extension@ROM shear p99 4.0 MPa > 3.0",
+    "p036: flexion@ROM shear p99 13.3 MPa > 3.0"
    ],
    "rule": "PI 2026-11-18: flag + ranking by shear_req; gate after the bond-strength test"
   },
   "compression_under_friction": {
    "holds": true,
-   "sustained": 0.03384924256579094,
+   "sustained": 0.02794162475560295,
    "peak": {
-    "extension": 0.03670613970475159,
-    "flexion": 0.03284268650111996
+    "extension": 0.032296921969266694,
+    "flexion": 0.03256199148667933
    },
    "pooled": null
   },
@@ -3298,7 +3298,7 @@
    ],
    "pooled": null
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"
@@ -3490,20 +3490,20 @@
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "fail",
     "role": "check",
     "reasons": [
-     "p038: flexion@ROM shear p99 16.6 MPa > 3.0"
+     "p038: flexion@ROM shear p99 17.6 MPa > 3.0"
     ],
     "open_reason": null,
     "threshold_MPa": 3.0,
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
-     "extension": 2.245,
-     "flexion": 16.636
+     "extension": 2.278,
+     "flexion": 17.641
     }
    },
    "design_rule": {
@@ -3517,26 +3517,26 @@
    "verdict": "exceeded",
    "threshold_MPa": 3.0,
    "provisional": true,
-   "shear_req_p99_MPa": 16.636,
-   "shear_req_max_MPa": 29.648,
+   "shear_req_p99_MPa": 17.641,
+   "shear_req_max_MPa": 31.639,
    "shear_req_window": "flexion",
    "shear_req_complete": true,
    "shear_req_source": "own",
    "reasons": [
-    "p038: flexion@ROM shear p99 16.6 MPa > 3.0"
+    "p038: flexion@ROM shear p99 17.6 MPa > 3.0"
    ],
    "rule": "PI 2026-11-18: flag + ranking by shear_req; gate after the bond-strength test"
   },
   "compression_under_friction": {
    "holds": true,
-   "sustained": 0.023795788646649798,
+   "sustained": 0.015726342967009185,
    "peak": {
-    "extension": 0.026068816967989145,
-    "flexion": 0.068216763192332
+    "extension": 0.025353092980591217,
+    "flexion": 0.06857278503635399
    },
    "pooled": null
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"
@@ -4835,7 +4835,7 @@
   "source": "physio_rot_split4/p051_gpu1/w_AR_left",
   "verdict": "fail",
   "class": "DESIGN/dislocation-friction",
-  "reason": "\u771f\u5be6\u6469\u64e6\u5224\u5b9a\u4e0d\u901a\u904e\uff08\u5f8c\u65b9\u5e73\u79fb\u8d85\u904e 0.55 mm \u6216\u4efb\u5411\u8d85\u904e 1 mm\uff09: p051: extension@ROM u_h 0.62 post 0.62; p075: extension@ROM u_h 0.62 post 0.62",
+  "reason": "\u771f\u5be6\u6469\u64e6\u5224\u5b9a\u4e0d\u901a\u904e\uff08\u5f8c\u65b9\u5e73\u79fb\u8d85\u904e 0.55 mm \u6216\u4efb\u5411\u8d85\u904e 1 mm\uff09: p051: extension@ROM u_h 0.61 post 0.61; p075: extension@ROM u_h 0.60 post 0.60",
   "duplicates": [
    "p075"
   ],
@@ -4847,8 +4847,8 @@
    "dislocation_friction": {
     "verdict": "fail",
     "reasons": [
-     "p051: extension@ROM u_h 0.62 post 0.62",
-     "p075: extension@ROM u_h 0.62 post 0.62"
+     "p051: extension@ROM u_h 0.61 post 0.61",
+     "p075: extension@ROM u_h 0.60 post 0.60"
     ],
     "open_reason": null,
     "role": "check",
@@ -4857,7 +4857,7 @@
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "pass",
@@ -4867,8 +4867,8 @@
     "threshold_MPa": 3.0,
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
-     "extension": 0.506,
-     "flexion": 2.136
+     "extension": 0.496,
+     "flexion": 2.183
     }
    },
    "design_rule": {
@@ -4881,8 +4881,8 @@
    "verdict": "within",
    "threshold_MPa": 3.0,
    "provisional": true,
-   "shear_req_p99_MPa": 2.136,
-   "shear_req_max_MPa": 3.065,
+   "shear_req_p99_MPa": 2.183,
+   "shear_req_max_MPa": 3.086,
    "shear_req_window": "flexion",
    "shear_req_complete": true,
    "shear_req_source": "own",
@@ -4893,24 +4893,24 @@
    "verdict": "exceeded",
    "provisional": true,
    "reasons": [
-    "p051: extension@ROM u_h 0.62 post 0.62",
-    "p075: extension@ROM u_h 0.62 post 0.62"
+    "p051: extension@ROM u_h 0.61 post 0.61",
+    "p075: extension@ROM u_h 0.60 post 0.60"
    ],
    "rule": "PI 2026-11-22: a friction fail leaves the pass list (class DESIGN/dislocation-friction)"
   },
   "compression_under_friction": {
    "holds": false,
-   "sustained": 0.06049661504589783,
+   "sustained": 0.05515839411618343,
    "peak": {
-    "extension": 0.13840602264296706,
-    "flexion": 0.2816792820187476
+    "extension": 0.13718193184249122,
+    "flexion": 0.28469086396931165
    },
    "pooled": [
     "p051",
     "p075"
    ]
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"
@@ -5514,7 +5514,7 @@
   "source": "physio_rot_split2/p060_gpu3/w_AR_left",
   "verdict": "grey",
   "class": "GREY/friction-posterior-0.45-0.55",
-  "reason": "\u7070\u5340\uff1a\u6469\u64e6 run \u5f8c\u65b9\u5e73\u79fb 0.45-0.55 mm\uff0c\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design; p060: extension@ROM post 0.505 in grey zone [0.45, 0.55]; p072: extension@ROM post 0.504 in grey zone [0.45, 0.55]",
+  "reason": "\u7070\u5340\uff1a\u6469\u64e6 run \u5f8c\u65b9\u5e73\u79fb 0.45-0.55 mm\uff0c\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design; p060: extension@ROM post 0.503 in grey zone [0.45, 0.55]; p072: extension@ROM post 0.501 in grey zone [0.45, 0.55]",
   "duplicates": [
    "p072"
   ],
@@ -5529,14 +5529,14 @@
     "open_reason": null,
     "role": "check",
     "grey": [
-     "p060: extension@ROM post 0.505 in grey zone [0.45, 0.55]",
-     "p072: extension@ROM post 0.504 in grey zone [0.45, 0.55]"
+     "p060: extension@ROM post 0.503 in grey zone [0.45, 0.55]",
+     "p072: extension@ROM post 0.501 in grey zone [0.45, 0.55]"
     ],
     "soft_face_locking": null,
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "pass",
@@ -5546,8 +5546,8 @@
     "threshold_MPa": 3.0,
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
-     "extension": 0.476,
-     "flexion": 2.294
+     "extension": 0.474,
+     "flexion": 2.515
     }
    },
    "design_rule": {
@@ -5560,8 +5560,8 @@
    "verdict": "within",
    "threshold_MPa": 3.0,
    "provisional": true,
-   "shear_req_p99_MPa": 2.294,
-   "shear_req_max_MPa": 3.744,
+   "shear_req_p99_MPa": 2.515,
+   "shear_req_max_MPa": 3.903,
    "shear_req_window": "flexion",
    "shear_req_complete": true,
    "shear_req_source": "own",
@@ -5572,24 +5572,24 @@
    "verdict": "grey",
    "note": "\u7070\u5340\uff1a\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design",
    "reasons": [
-    "p060: extension@ROM post 0.505 in grey zone [0.45, 0.55]",
-    "p072: extension@ROM post 0.504 in grey zone [0.45, 0.55]"
+    "p060: extension@ROM post 0.503 in grey zone [0.45, 0.55]",
+    "p072: extension@ROM post 0.501 in grey zone [0.45, 0.55]"
    ],
    "rule": "PI 2026-11-10"
   },
   "compression_under_friction": {
    "holds": false,
-   "sustained": 0.06265503346745772,
+   "sustained": 0.054413063452627725,
    "peak": {
-    "extension": 0.13139086398819524,
-    "flexion": 0.26195615206742656
+    "extension": 0.13036582092152427,
+    "flexion": 0.2710101618552119
    },
    "pooled": [
     "p060",
     "p072"
    ]
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "AR_left": "production",
    "AR_right": "production",
@@ -5902,7 +5902,7 @@
   "source": "physio_rot_split2/p062/w_AR_left",
   "verdict": "grey",
   "class": "GREY/friction-posterior-0.45-0.55",
-  "reason": "\u7070\u5340\uff1a\u6469\u64e6 run \u5f8c\u65b9\u5e73\u79fb 0.45-0.55 mm\uff0c\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design; p062: extension@ROM post 0.456 in grey zone [0.45, 0.55]",
+  "reason": "\u7070\u5340\uff1a\u6469\u64e6 run \u5f8c\u65b9\u5e73\u79fb 0.45-0.55 mm\uff0c\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design; p062: extension@ROM post 0.455 in grey zone [0.45, 0.55]",
   "gates": {
    "tied_screening": {
     "verdict": "pass",
@@ -5914,27 +5914,27 @@
     "open_reason": null,
     "role": "check",
     "grey": [
-     "p062: extension@ROM post 0.456 in grey zone [0.45, 0.55]"
+     "p062: extension@ROM post 0.455 in grey zone [0.45, 0.55]"
     ],
     "soft_face_locking": null,
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "fail",
     "role": "check",
     "reasons": [
-     "p062: extension@ROM shear p99 6.1 MPa > 3.0",
-     "p062: flexion@ROM shear p99 12.0 MPa > 3.0"
+     "p062: extension@ROM shear p99 6.0 MPa > 3.0",
+     "p062: flexion@ROM shear p99 12.3 MPa > 3.0"
     ],
     "open_reason": null,
     "threshold_MPa": 3.0,
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
-     "extension": 6.062,
-     "flexion": 12.024
+     "extension": 6.048,
+     "flexion": 12.317
     }
    },
    "design_rule": {
@@ -5947,14 +5947,14 @@
    "verdict": "exceeded",
    "threshold_MPa": 3.0,
    "provisional": true,
-   "shear_req_p99_MPa": 12.024,
-   "shear_req_max_MPa": 23.809,
+   "shear_req_p99_MPa": 12.317,
+   "shear_req_max_MPa": 24.492,
    "shear_req_window": "flexion",
    "shear_req_complete": true,
    "shear_req_source": "own",
    "reasons": [
-    "p062: extension@ROM shear p99 6.1 MPa > 3.0",
-    "p062: flexion@ROM shear p99 12.0 MPa > 3.0"
+    "p062: extension@ROM shear p99 6.0 MPa > 3.0",
+    "p062: flexion@ROM shear p99 12.3 MPa > 3.0"
    ],
    "rule": "PI 2026-11-18: flag + ranking by shear_req; gate after the bond-strength test"
   },
@@ -5962,20 +5962,20 @@
    "verdict": "grey",
    "note": "\u7070\u5340\uff1a\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design",
    "reasons": [
-    "p062: extension@ROM post 0.456 in grey zone [0.45, 0.55]"
+    "p062: extension@ROM post 0.455 in grey zone [0.45, 0.55]"
    ],
    "rule": "PI 2026-11-10"
   },
   "compression_under_friction": {
    "holds": true,
-   "sustained": 0.017305531203838206,
+   "sustained": 0.01675980384683825,
    "peak": {
-    "extension": 0.04634514801062283,
-    "flexion": 0.06885781819891994
+    "extension": 0.046442816673296944,
+    "flexion": 0.06975470828206251
    },
    "pooled": null
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "AR_left": "production",
    "AR_right": "production",
@@ -6118,21 +6118,21 @@
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "fail",
     "role": "check",
     "reasons": [
-     "p063: extension@ROM shear p99 5.7 MPa > 3.0",
-     "p063: flexion@ROM shear p99 12.8 MPa > 3.0"
+     "p063: extension@ROM shear p99 5.8 MPa > 3.0",
+     "p063: flexion@ROM shear p99 13.1 MPa > 3.0"
     ],
     "open_reason": null,
     "threshold_MPa": 3.0,
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
-     "extension": 5.717,
-     "flexion": 12.773
+     "extension": 5.762,
+     "flexion": 13.121
     }
    },
    "design_rule": {
@@ -6145,23 +6145,23 @@
    "verdict": "exceeded",
    "threshold_MPa": 3.0,
    "provisional": true,
-   "shear_req_p99_MPa": 12.773,
-   "shear_req_max_MPa": 25.508,
+   "shear_req_p99_MPa": 13.121,
+   "shear_req_max_MPa": 26.367,
    "shear_req_window": "flexion",
    "shear_req_complete": true,
    "shear_req_source": "own",
    "reasons": [
-    "p063: extension@ROM shear p99 5.7 MPa > 3.0",
-    "p063: flexion@ROM shear p99 12.8 MPa > 3.0"
+    "p063: extension@ROM shear p99 5.8 MPa > 3.0",
+    "p063: flexion@ROM shear p99 13.1 MPa > 3.0"
    ],
    "rule": "PI 2026-11-18: flag + ranking by shear_req; gate after the bond-strength test"
   },
   "compression_under_friction": {
    "holds": true,
-   "sustained": 0.018084451936034553,
+   "sustained": 0.016827422778244203,
    "peak": {
-    "extension": 0.04459225328003014,
-    "flexion": 0.0654647671208311
+    "extension": 0.044807197832061246,
+    "flexion": 0.06634128055995868
    },
    "pooled": null
   },
@@ -6221,7 +6221,7 @@
    "small_step": null,
    "pooled": null
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"
@@ -6547,21 +6547,21 @@
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "fail",
     "role": "check",
     "reasons": [
      "p065: extension@ROM shear p99 4.0 MPa > 3.0",
-     "p065: flexion@ROM shear p99 13.8 MPa > 3.0"
+     "p065: flexion@ROM shear p99 14.0 MPa > 3.0"
     ],
     "open_reason": null,
     "threshold_MPa": 3.0,
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
-     "extension": 4.04,
-     "flexion": 13.762
+     "extension": 4.047,
+     "flexion": 14.002
     }
    },
    "design_rule": {
@@ -6574,23 +6574,23 @@
    "verdict": "exceeded",
    "threshold_MPa": 3.0,
    "provisional": true,
-   "shear_req_p99_MPa": 13.762,
-   "shear_req_max_MPa": 28.65,
+   "shear_req_p99_MPa": 14.002,
+   "shear_req_max_MPa": 30.319,
    "shear_req_window": "flexion",
    "shear_req_complete": true,
    "shear_req_source": "own",
    "reasons": [
     "p065: extension@ROM shear p99 4.0 MPa > 3.0",
-    "p065: flexion@ROM shear p99 13.8 MPa > 3.0"
+    "p065: flexion@ROM shear p99 14.0 MPa > 3.0"
    ],
    "rule": "PI 2026-11-18: flag + ranking by shear_req; gate after the bond-strength test"
   },
   "compression_under_friction": {
    "holds": true,
-   "sustained": 0.054877011539648295,
+   "sustained": 0.04651712746553829,
    "peak": {
-    "extension": 0.11939669149111917,
-    "flexion": 0.16474593749707228
+    "extension": 0.12103035693805124,
+    "flexion": 0.16609921108783804
    },
    "pooled": null
   },
@@ -6619,7 +6619,7 @@
    "small_step": null,
    "pooled": null
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"
@@ -6754,21 +6754,21 @@
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "fail",
     "role": "check",
     "reasons": [
-     "p066: extension@ROM shear p99 4.8 MPa > 3.0",
-     "p066: flexion@ROM shear p99 12.4 MPa > 3.0"
+     "p066: extension@ROM shear p99 4.2 MPa > 3.0",
+     "p066: flexion@ROM shear p99 13.7 MPa > 3.0"
     ],
     "open_reason": null,
     "threshold_MPa": 3.0,
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
-     "extension": 4.8,
-     "flexion": 12.418
+     "extension": 4.215,
+     "flexion": 13.652
     }
    },
    "design_rule": {
@@ -6781,23 +6781,23 @@
    "verdict": "exceeded",
    "threshold_MPa": 3.0,
    "provisional": true,
-   "shear_req_p99_MPa": 12.538,
-   "shear_req_max_MPa": 20.613,
+   "shear_req_p99_MPa": 13.652,
+   "shear_req_max_MPa": 27.442,
    "shear_req_window": "flexion",
    "shear_req_complete": true,
    "shear_req_source": "own",
    "reasons": [
-    "p066: extension@ROM shear p99 4.8 MPa > 3.0",
-    "p066: flexion@ROM shear p99 12.4 MPa > 3.0"
+    "p066: extension@ROM shear p99 4.2 MPa > 3.0",
+    "p066: flexion@ROM shear p99 13.7 MPa > 3.0"
    ],
    "rule": "PI 2026-11-18: flag + ranking by shear_req; gate after the bond-strength test"
   },
   "compression_under_friction": {
    "holds": true,
-   "sustained": 0.03529531231682919,
+   "sustained": 0.028570290267782888,
    "peak": {
-    "extension": 0.040362281932819745,
-    "flexion": 0.04552435283731053
+    "extension": 0.0398102702039913,
+    "flexion": 0.04547165998172771
    },
    "pooled": null
   },
@@ -6817,7 +6817,7 @@
    "small_step": null,
    "pooled": null
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"
@@ -6952,21 +6952,21 @@
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "fail",
     "role": "check",
     "reasons": [
-     "p067: extension@ROM shear p99 5.1 MPa > 3.0",
-     "p067: flexion@ROM shear p99 13.2 MPa > 3.0"
+     "p067: extension@ROM shear p99 4.8 MPa > 3.0",
+     "p067: flexion@ROM shear p99 13.9 MPa > 3.0"
     ],
     "open_reason": null,
     "threshold_MPa": 3.0,
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
-     "extension": 5.103,
-     "flexion": 13.193
+     "extension": 4.827,
+     "flexion": 13.916
     }
    },
    "design_rule": {
@@ -6979,23 +6979,23 @@
    "verdict": "exceeded",
    "threshold_MPa": 3.0,
    "provisional": true,
-   "shear_req_p99_MPa": 13.193,
-   "shear_req_max_MPa": 26.455,
+   "shear_req_p99_MPa": 13.916,
+   "shear_req_max_MPa": 28.892,
    "shear_req_window": "flexion",
    "shear_req_complete": true,
    "shear_req_source": "own",
    "reasons": [
-    "p067: extension@ROM shear p99 5.1 MPa > 3.0",
-    "p067: flexion@ROM shear p99 13.2 MPa > 3.0"
+    "p067: extension@ROM shear p99 4.8 MPa > 3.0",
+    "p067: flexion@ROM shear p99 13.9 MPa > 3.0"
    ],
    "rule": "PI 2026-11-18: flag + ranking by shear_req; gate after the bond-strength test"
   },
   "compression_under_friction": {
    "holds": true,
-   "sustained": 0.029221460725118255,
+   "sustained": 0.02385940471268701,
    "peak": {
-    "extension": 0.040937937539534584,
-    "flexion": 0.05338921449306526
+    "extension": 0.04046487421431311,
+    "flexion": 0.055192595255630014
    },
    "pooled": null
   },
@@ -7081,7 +7081,7 @@
    "small_step": null,
    "pooled": null
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"
@@ -7865,7 +7865,7 @@
   "source": "physio_rot_split2/p060_gpu3/w_AR_left",
   "verdict": "grey",
   "class": "GREY/friction-posterior-0.45-0.55",
-  "reason": "\u7070\u5340\uff1a\u6469\u64e6 run \u5f8c\u65b9\u5e73\u79fb 0.45-0.55 mm\uff0c\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design; p060: extension@ROM post 0.505 in grey zone [0.45, 0.55]; p072: extension@ROM post 0.504 in grey zone [0.45, 0.55]",
+  "reason": "\u7070\u5340\uff1a\u6469\u64e6 run \u5f8c\u65b9\u5e73\u79fb 0.45-0.55 mm\uff0c\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design; p060: extension@ROM post 0.503 in grey zone [0.45, 0.55]; p072: extension@ROM post 0.501 in grey zone [0.45, 0.55]",
   "duplicates": [
    "p060"
   ],
@@ -7880,14 +7880,14 @@
     "open_reason": null,
     "role": "check",
     "grey": [
-     "p060: extension@ROM post 0.505 in grey zone [0.45, 0.55]",
-     "p072: extension@ROM post 0.504 in grey zone [0.45, 0.55]"
+     "p060: extension@ROM post 0.503 in grey zone [0.45, 0.55]",
+     "p072: extension@ROM post 0.501 in grey zone [0.45, 0.55]"
     ],
     "soft_face_locking": null,
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "pass",
@@ -7897,8 +7897,8 @@
     "threshold_MPa": 3.0,
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
-     "extension": 0.476,
-     "flexion": 2.294
+     "extension": 0.474,
+     "flexion": 2.515
     }
    },
    "design_rule": {
@@ -7911,8 +7911,8 @@
    "verdict": "within",
    "threshold_MPa": 3.0,
    "provisional": true,
-   "shear_req_p99_MPa": 2.323,
-   "shear_req_max_MPa": 3.794,
+   "shear_req_p99_MPa": 2.513,
+   "shear_req_max_MPa": 3.896,
    "shear_req_window": "flexion",
    "shear_req_complete": true,
    "shear_req_source": "own",
@@ -7923,24 +7923,24 @@
    "verdict": "grey",
    "note": "\u7070\u5340\uff1a\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design",
    "reasons": [
-    "p060: extension@ROM post 0.505 in grey zone [0.45, 0.55]",
-    "p072: extension@ROM post 0.504 in grey zone [0.45, 0.55]"
+    "p060: extension@ROM post 0.503 in grey zone [0.45, 0.55]",
+    "p072: extension@ROM post 0.501 in grey zone [0.45, 0.55]"
    ],
    "rule": "PI 2026-11-10"
   },
   "compression_under_friction": {
    "holds": false,
-   "sustained": 0.06337968164190208,
+   "sustained": 0.05442639051768209,
    "peak": {
-    "extension": 0.13129859471562386,
-    "flexion": 0.26179457140067863
+    "extension": 0.1299603836922739,
+    "flexion": 0.2712080581967362
    },
    "pooled": [
     "p060",
     "p072"
    ]
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "AR_left": "production",
    "AR_right": "production",
@@ -8394,7 +8394,7 @@
   "source": "physio_rot_split4/p051_gpu1/w_AR_left",
   "verdict": "fail",
   "class": "DESIGN/dislocation-friction",
-  "reason": "\u771f\u5be6\u6469\u64e6\u5224\u5b9a\u4e0d\u901a\u904e\uff08\u5f8c\u65b9\u5e73\u79fb\u8d85\u904e 0.55 mm \u6216\u4efb\u5411\u8d85\u904e 1 mm\uff09: p051: extension@ROM u_h 0.62 post 0.62; p075: extension@ROM u_h 0.62 post 0.62",
+  "reason": "\u771f\u5be6\u6469\u64e6\u5224\u5b9a\u4e0d\u901a\u904e\uff08\u5f8c\u65b9\u5e73\u79fb\u8d85\u904e 0.55 mm \u6216\u4efb\u5411\u8d85\u904e 1 mm\uff09: p051: extension@ROM u_h 0.61 post 0.61; p075: extension@ROM u_h 0.60 post 0.60",
   "duplicates": [
    "p051"
   ],
@@ -8406,8 +8406,8 @@
    "dislocation_friction": {
     "verdict": "fail",
     "reasons": [
-     "p051: extension@ROM u_h 0.62 post 0.62",
-     "p075: extension@ROM u_h 0.62 post 0.62"
+     "p051: extension@ROM u_h 0.61 post 0.61",
+     "p075: extension@ROM u_h 0.60 post 0.60"
     ],
     "open_reason": null,
     "role": "check",
@@ -8416,7 +8416,7 @@
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "pass",
@@ -8426,8 +8426,8 @@
     "threshold_MPa": 3.0,
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
-     "extension": 0.506,
-     "flexion": 2.136
+     "extension": 0.496,
+     "flexion": 2.183
     }
    },
    "design_rule": {
@@ -8440,8 +8440,8 @@
    "verdict": "within",
    "threshold_MPa": 3.0,
    "provisional": true,
-   "shear_req_p99_MPa": 2.123,
-   "shear_req_max_MPa": 3.037,
+   "shear_req_p99_MPa": 2.186,
+   "shear_req_max_MPa": 3.089,
    "shear_req_window": "flexion",
    "shear_req_complete": true,
    "shear_req_source": "own",
@@ -8452,24 +8452,24 @@
    "verdict": "exceeded",
    "provisional": true,
    "reasons": [
-    "p051: extension@ROM u_h 0.62 post 0.62",
-    "p075: extension@ROM u_h 0.62 post 0.62"
+    "p051: extension@ROM u_h 0.61 post 0.61",
+    "p075: extension@ROM u_h 0.60 post 0.60"
    ],
    "rule": "PI 2026-11-22: a friction fail leaves the pass list (class DESIGN/dislocation-friction)"
   },
   "compression_under_friction": {
    "holds": false,
-   "sustained": 0.060599000570855065,
+   "sustained": 0.05515654708216063,
    "peak": {
-    "extension": 0.13823285112431402,
-    "flexion": 0.2812676568261779
+    "extension": 0.1371275647700663,
+    "flexion": 0.28477127324922574
    },
    "pooled": [
     "p051",
     "p075"
    ]
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"
@@ -8588,7 +8588,7 @@
   "source": "physio_rot/p076_gpu3",
   "verdict": "grey",
   "class": "GREY/friction-posterior-0.45-0.55",
-  "reason": "\u7070\u5340\uff1a\u6469\u64e6 run \u5f8c\u65b9\u5e73\u79fb 0.45-0.55 mm\uff0c\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design; p076: extension@ROM post 0.489 in grey zone [0.45, 0.55]",
+  "reason": "\u7070\u5340\uff1a\u6469\u64e6 run \u5f8c\u65b9\u5e73\u79fb 0.45-0.55 mm\uff0c\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design; p076: extension@ROM post 0.486 in grey zone [0.45, 0.55]",
   "gates": {
    "tied_screening": {
     "verdict": "pass",
@@ -8600,27 +8600,27 @@
     "open_reason": null,
     "role": "check",
     "grey": [
-     "p076: extension@ROM post 0.489 in grey zone [0.45, 0.55]"
+     "p076: extension@ROM post 0.486 in grey zone [0.45, 0.55]"
     ],
     "soft_face_locking": null,
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "fail",
     "role": "check",
     "reasons": [
      "p076: extension@ROM shear p99 4.0 MPa > 3.0",
-     "p076: flexion@ROM shear p99 12.8 MPa > 3.0"
+     "p076: flexion@ROM shear p99 13.0 MPa > 3.0"
     ],
     "open_reason": null,
     "threshold_MPa": 3.0,
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
-     "extension": 3.961,
-     "flexion": 12.801
+     "extension": 3.989,
+     "flexion": 13.028
     }
    },
    "design_rule": {
@@ -8633,14 +8633,14 @@
    "verdict": "exceeded",
    "threshold_MPa": 3.0,
    "provisional": true,
-   "shear_req_p99_MPa": 12.801,
-   "shear_req_max_MPa": 27.85,
+   "shear_req_p99_MPa": 13.028,
+   "shear_req_max_MPa": 28.899,
    "shear_req_window": "flexion",
    "shear_req_complete": true,
    "shear_req_source": "own",
    "reasons": [
     "p076: extension@ROM shear p99 4.0 MPa > 3.0",
-    "p076: flexion@ROM shear p99 12.8 MPa > 3.0"
+    "p076: flexion@ROM shear p99 13.0 MPa > 3.0"
    ],
    "rule": "PI 2026-11-18: flag + ranking by shear_req; gate after the bond-strength test"
   },
@@ -8648,20 +8648,20 @@
    "verdict": "grey",
    "note": "\u7070\u5340\uff1a\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design",
    "reasons": [
-    "p076: extension@ROM post 0.489 in grey zone [0.45, 0.55]"
+    "p076: extension@ROM post 0.486 in grey zone [0.45, 0.55]"
    ],
    "rule": "PI 2026-11-10"
   },
   "compression_under_friction": {
    "holds": true,
-   "sustained": 0.04965782289551158,
+   "sustained": 0.047984090399199174,
    "peak": {
-    "extension": 0.15002912091776072,
-    "flexion": 0.20441661828541657
+    "extension": 0.15096641949089296,
+    "flexion": 0.2066292260331862
    },
    "pooled": null
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"
@@ -8799,23 +8799,23 @@
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "fail",
     "role": "check",
     "reasons": [
      "p077: extension@ROM shear p99 3.9 MPa > 3.0",
-     "p077: flexion@ROM shear p99 14.6 MPa > 3.0",
+     "p077: flexion@ROM shear p99 14.8 MPa > 3.0",
      "p139: extension@ROM shear p99 3.9 MPa > 3.0",
-     "p139: flexion@ROM shear p99 14.6 MPa > 3.0"
+     "p139: flexion@ROM shear p99 14.8 MPa > 3.0"
     ],
     "open_reason": null,
     "threshold_MPa": 3.0,
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
-     "extension": 3.877,
-     "flexion": 14.636
+     "extension": 3.911,
+     "flexion": 14.818
     }
    },
    "design_rule": {
@@ -8828,25 +8828,25 @@
    "verdict": "exceeded",
    "threshold_MPa": 3.0,
    "provisional": true,
-   "shear_req_p99_MPa": 14.636,
-   "shear_req_max_MPa": 30.362,
+   "shear_req_p99_MPa": 14.818,
+   "shear_req_max_MPa": 31.431,
    "shear_req_window": "flexion",
    "shear_req_complete": true,
    "shear_req_source": "own",
    "reasons": [
     "p077: extension@ROM shear p99 3.9 MPa > 3.0",
-    "p077: flexion@ROM shear p99 14.6 MPa > 3.0",
+    "p077: flexion@ROM shear p99 14.8 MPa > 3.0",
     "p139: extension@ROM shear p99 3.9 MPa > 3.0",
-    "p139: flexion@ROM shear p99 14.6 MPa > 3.0"
+    "p139: flexion@ROM shear p99 14.8 MPa > 3.0"
    ],
    "rule": "PI 2026-11-18: flag + ranking by shear_req; gate after the bond-strength test"
   },
   "compression_under_friction": {
    "holds": true,
-   "sustained": 0.054978531777311136,
+   "sustained": 0.05008194246895726,
    "peak": {
-    "extension": 0.14478457924102253,
-    "flexion": 0.1966777580245145
+    "extension": 0.1460312131761774,
+    "flexion": 0.19888092288498227
    },
    "pooled": [
     "p077",
@@ -8886,7 +8886,7 @@
     "p139"
    ]
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"
@@ -9021,7 +9021,7 @@
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "fail",
@@ -9033,7 +9033,7 @@
     "threshold_MPa": 3.0,
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
-     "extension": 2.332,
+     "extension": 2.333,
      "flexion": 17.463
     }
    },
@@ -9060,14 +9060,14 @@
   },
   "compression_under_friction": {
    "holds": true,
-   "sustained": 0.020513775261903972,
+   "sustained": 0.01437677061775575,
    "peak": {
-    "extension": 0.02294165277921202,
-    "flexion": 0.06214244084766551
+    "extension": 0.023000187518764023,
+    "flexion": 0.06261082495954363
    },
    "pooled": null
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"
@@ -9202,20 +9202,20 @@
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "fail",
     "role": "check",
     "reasons": [
-     "p079: flexion@ROM shear p99 17.4 MPa > 3.0"
+     "p079: flexion@ROM shear p99 17.8 MPa > 3.0"
     ],
     "open_reason": null,
     "threshold_MPa": 3.0,
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
-     "extension": 2.813,
-     "flexion": 17.364
+     "extension": 2.674,
+     "flexion": 17.85
     }
    },
    "design_rule": {
@@ -9229,26 +9229,26 @@
    "verdict": "exceeded",
    "threshold_MPa": 3.0,
    "provisional": true,
-   "shear_req_p99_MPa": 17.364,
-   "shear_req_max_MPa": 28.807,
+   "shear_req_p99_MPa": 17.85,
+   "shear_req_max_MPa": 30.372,
    "shear_req_window": "flexion",
    "shear_req_complete": true,
    "shear_req_source": "own",
    "reasons": [
-    "p079: flexion@ROM shear p99 17.4 MPa > 3.0"
+    "p079: flexion@ROM shear p99 17.8 MPa > 3.0"
    ],
    "rule": "PI 2026-11-18: flag + ranking by shear_req; gate after the bond-strength test"
   },
   "compression_under_friction": {
    "holds": true,
-   "sustained": 0.014963738053171301,
+   "sustained": 0.011974891940994567,
    "peak": {
-    "extension": 0.02401314666088549,
-    "flexion": 0.06623672690492804
+    "extension": 0.025702527548922986,
+    "flexion": 0.06636918196927326
    },
    "pooled": null
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"
@@ -9418,13 +9418,13 @@
     "open_reason": null,
     "role": "check",
     "grey": [
-     "p081: extension@ROM post 0.499 in grey zone [0.45, 0.55]"
+     "p081: extension@ROM post 0.494 in grey zone [0.45, 0.55]"
     ],
     "soft_face_locking": null,
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "fail",
@@ -9437,8 +9437,8 @@
     "threshold_MPa": 3.0,
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
-     "extension": 3.096,
-     "flexion": 14.996
+     "extension": 3.113,
+     "flexion": 15.037
     }
    },
    "design_rule": {
@@ -9452,8 +9452,8 @@
    "verdict": "exceeded",
    "threshold_MPa": 3.0,
    "provisional": true,
-   "shear_req_p99_MPa": 14.996,
-   "shear_req_max_MPa": 23.587,
+   "shear_req_p99_MPa": 15.037,
+   "shear_req_max_MPa": 24.182,
    "shear_req_window": "flexion",
    "shear_req_complete": true,
    "shear_req_source": "own",
@@ -9467,20 +9467,20 @@
    "verdict": "grey",
    "note": "\u7070\u5340\uff1a\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design",
    "reasons": [
-    "p081: extension@ROM post 0.499 in grey zone [0.45, 0.55]"
+    "p081: extension@ROM post 0.494 in grey zone [0.45, 0.55]"
    ],
    "rule": "PI 2026-11-10"
   },
   "compression_under_friction": {
    "holds": true,
-   "sustained": 0.0145846932552856,
+   "sustained": 0.012412090046935876,
    "peak": {
-    "extension": 0.035116910244351256,
-    "flexion": 0.08778716628221446
+    "extension": 0.0352803309482753,
+    "flexion": 0.08628806968131408
    },
    "pooled": null
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"
@@ -10490,9 +10490,9 @@
    }
   },
   "source": "physio_rot_split3/p100_gpu3/w_AR_left",
-  "verdict": "grey",
-  "class": "GREY/friction-posterior-0.45-0.55",
-  "reason": "\u7070\u5340\uff1a\u6469\u64e6 run \u5f8c\u65b9\u5e73\u79fb 0.45-0.55 mm\uff0c\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design; p086: extension@ROM post 0.460 in grey zone [0.45, 0.55]; p100: extension@ROM post 0.461 in grey zone [0.45, 0.55]; p142: extension@ROM post 0.461 in grey zone [0.45, 0.55]",
+  "verdict": "open",
+  "class": "[\u89c0\u6e2c]/cycles-not-run",
+  "reason": "8 \u5708\u904b\u7b97\u6c92\u6709\u8dd1\uff08PI 2026-12-08 \u7b2c 20 \u984c\uff1a8 \u5708\u5167\u7a69\u5b9a\u6216\u6536\u6582\u4e2d\u662f\u901a\u904e\u7684\u5fc5\u8981\u689d\u4ef6\uff1b\u4e0d\u4ee5\u7f3a\u5e2d\u5224\u901a\u904e\uff09",
   "duplicates": [
    "p100",
    "p142"
@@ -10503,20 +10503,16 @@
     "cls": "PASS"
    },
    "dislocation_friction": {
-    "verdict": "grey",
+    "verdict": "pass",
     "reasons": [],
     "open_reason": null,
     "role": "check",
-    "grey": [
-     "p086: extension@ROM post 0.460 in grey zone [0.45, 0.55]",
-     "p100: extension@ROM post 0.461 in grey zone [0.45, 0.55]",
-     "p142: extension@ROM post 0.461 in grey zone [0.45, 0.55]"
-    ],
+    "grey": [],
     "soft_face_locking": null,
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "pass",
@@ -10527,7 +10523,7 @@
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
      "extension": 0.304,
-     "flexion": 2.718
+     "flexion": 2.9
     }
    },
    "design_rule": {
@@ -10540,30 +10536,20 @@
    "verdict": "within",
    "threshold_MPa": 3.0,
    "provisional": true,
-   "shear_req_p99_MPa": 2.718,
-   "shear_req_max_MPa": 4.535,
+   "shear_req_p99_MPa": 2.9,
+   "shear_req_max_MPa": 4.653,
    "shear_req_window": "flexion",
    "shear_req_complete": true,
    "shear_req_source": "own",
    "reasons": [],
    "rule": "PI 2026-11-18: flag + ranking by shear_req; gate after the bond-strength test"
   },
-  "friction_check": {
-   "verdict": "grey",
-   "note": "\u7070\u5340\uff1a\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design",
-   "reasons": [
-    "p086: extension@ROM post 0.460 in grey zone [0.45, 0.55]",
-    "p100: extension@ROM post 0.461 in grey zone [0.45, 0.55]",
-    "p142: extension@ROM post 0.461 in grey zone [0.45, 0.55]"
-   ],
-   "rule": "PI 2026-11-10"
-  },
   "compression_under_friction": {
    "holds": true,
-   "sustained": 0.05076753414016129,
+   "sustained": 0.043092624999764344,
    "peak": {
-    "extension": 0.088003283089027,
-    "flexion": 0.23243692577778727
+    "extension": 0.08731057284605936,
+    "flexion": 0.24923753328640996
    },
    "pooled": [
     "p086",
@@ -10571,7 +10557,7 @@
     "p142"
    ]
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"
@@ -11146,7 +11132,7 @@
   "source": "physio_rot_split3/p117_gpu1/w_AR_left",
   "verdict": "grey",
   "class": "GREY/friction-posterior-0.45-0.55",
-  "reason": "\u7070\u5340\uff1a\u6469\u64e6 run \u5f8c\u65b9\u5e73\u79fb 0.45-0.55 mm\uff0c\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design; p092: extension@ROM post 0.530 in grey zone [0.45, 0.55]; p117: extension@ROM post 0.531 in grey zone [0.45, 0.55]; p143: extension@ROM post 0.529 in grey zone [0.45, 0.55]",
+  "reason": "\u7070\u5340\uff1a\u6469\u64e6 run \u5f8c\u65b9\u5e73\u79fb 0.45-0.55 mm\uff0c\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design; p092: extension@ROM post 0.534 in grey zone [0.45, 0.55]; p117: extension@ROM post 0.529 in grey zone [0.45, 0.55]; p143: extension@ROM post 0.535 in grey zone [0.45, 0.55]",
   "duplicates": [
    "p117",
    "p143"
@@ -11162,15 +11148,15 @@
     "open_reason": null,
     "role": "check",
     "grey": [
-     "p092: extension@ROM post 0.530 in grey zone [0.45, 0.55]",
-     "p117: extension@ROM post 0.531 in grey zone [0.45, 0.55]",
-     "p143: extension@ROM post 0.529 in grey zone [0.45, 0.55]"
+     "p092: extension@ROM post 0.534 in grey zone [0.45, 0.55]",
+     "p117: extension@ROM post 0.529 in grey zone [0.45, 0.55]",
+     "p143: extension@ROM post 0.535 in grey zone [0.45, 0.55]"
     ],
     "soft_face_locking": null,
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "pass",
@@ -11180,8 +11166,8 @@
     "threshold_MPa": 3.0,
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
-     "extension": 0.336,
-     "flexion": 2.195
+     "extension": 0.348,
+     "flexion": 2.377
     }
    },
    "design_rule": {
@@ -11194,8 +11180,8 @@
    "verdict": "within",
    "threshold_MPa": 3.0,
    "provisional": true,
-   "shear_req_p99_MPa": 2.195,
-   "shear_req_max_MPa": 3.771,
+   "shear_req_p99_MPa": 2.377,
+   "shear_req_max_MPa": 3.887,
    "shear_req_window": "flexion",
    "shear_req_complete": true,
    "shear_req_source": "own",
@@ -11206,18 +11192,18 @@
    "verdict": "grey",
    "note": "\u7070\u5340\uff1a\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design",
    "reasons": [
-    "p092: extension@ROM post 0.530 in grey zone [0.45, 0.55]",
-    "p117: extension@ROM post 0.531 in grey zone [0.45, 0.55]",
-    "p143: extension@ROM post 0.529 in grey zone [0.45, 0.55]"
+    "p092: extension@ROM post 0.534 in grey zone [0.45, 0.55]",
+    "p117: extension@ROM post 0.529 in grey zone [0.45, 0.55]",
+    "p143: extension@ROM post 0.535 in grey zone [0.45, 0.55]"
    ],
    "rule": "PI 2026-11-10"
   },
   "compression_under_friction": {
-   "holds": true,
-   "sustained": 0.04721201277739078,
+   "holds": false,
+   "sustained": 0.038917750444104955,
    "peak": {
-    "extension": 0.10187422723579577,
-    "flexion": 0.23891634175422322
+    "extension": 0.10286056436782808,
+    "flexion": 0.2528384429742345
    },
    "pooled": [
     "p092",
@@ -11225,7 +11211,7 @@
     "p143"
    ]
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"
@@ -11344,7 +11330,7 @@
   "source": "physio_rot_split4/p093_gpu2/w_AR_left",
   "verdict": "fail",
   "class": "DESIGN/dislocation-friction",
-  "reason": "\u771f\u5be6\u6469\u64e6\u5224\u5b9a\u4e0d\u901a\u904e\uff08\u5f8c\u65b9\u5e73\u79fb\u8d85\u904e 0.55 mm \u6216\u4efb\u5411\u8d85\u904e 1 mm\uff09: p093: extension@ROM u_h 0.60 post 0.60; p145: extension@ROM u_h 0.60 post 0.60",
+  "reason": "\u771f\u5be6\u6469\u64e6\u5224\u5b9a\u4e0d\u901a\u904e\uff08\u5f8c\u65b9\u5e73\u79fb\u8d85\u904e 0.55 mm \u6216\u4efb\u5411\u8d85\u904e 1 mm\uff09: p093: extension@ROM u_h 0.62 post 0.62; p145: extension@ROM u_h 0.63 post 0.63",
   "duplicates": [
    "p145"
   ],
@@ -11356,8 +11342,8 @@
    "dislocation_friction": {
     "verdict": "fail",
     "reasons": [
-     "p093: extension@ROM u_h 0.60 post 0.60",
-     "p145: extension@ROM u_h 0.60 post 0.60"
+     "p093: extension@ROM u_h 0.62 post 0.62",
+     "p145: extension@ROM u_h 0.63 post 0.63"
     ],
     "open_reason": null,
     "role": "check",
@@ -11366,7 +11352,7 @@
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "pass",
@@ -11376,8 +11362,8 @@
     "threshold_MPa": 3.0,
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
-     "extension": 0.352,
-     "flexion": 1.859
+     "extension": 0.358,
+     "flexion": 1.965
     }
    },
    "design_rule": {
@@ -11390,8 +11376,8 @@
    "verdict": "within",
    "threshold_MPa": 3.0,
    "provisional": true,
-   "shear_req_p99_MPa": 1.859,
-   "shear_req_max_MPa": 2.871,
+   "shear_req_p99_MPa": 1.965,
+   "shear_req_max_MPa": 2.95,
    "shear_req_window": "flexion",
    "shear_req_complete": true,
    "shear_req_source": "own",
@@ -11402,24 +11388,24 @@
    "verdict": "exceeded",
    "provisional": true,
    "reasons": [
-    "p093: extension@ROM u_h 0.60 post 0.60",
-    "p145: extension@ROM u_h 0.60 post 0.60"
+    "p093: extension@ROM u_h 0.62 post 0.62",
+    "p145: extension@ROM u_h 0.63 post 0.63"
    ],
    "rule": "PI 2026-11-22: a friction fail leaves the pass list (class DESIGN/dislocation-friction)"
   },
   "compression_under_friction": {
    "holds": false,
-   "sustained": 0.0455901156370638,
+   "sustained": 0.038754980714702715,
    "peak": {
-    "extension": 0.10736608872709168,
-    "flexion": 0.25991715234775514
+    "extension": 0.10769245493862359,
+    "flexion": 0.2637681415553221
    },
    "pooled": [
     "p093",
     "p145"
    ]
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"
@@ -11554,21 +11540,21 @@
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "fail",
     "role": "check",
     "reasons": [
      "p094: extension@ROM shear p99 6.4 MPa > 3.0",
-     "p094: flexion@ROM shear p99 16.2 MPa > 3.0"
+     "p094: flexion@ROM shear p99 16.7 MPa > 3.0"
     ],
     "open_reason": null,
     "threshold_MPa": 3.0,
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
-     "extension": 6.44,
-     "flexion": 16.207
+     "extension": 6.419,
+     "flexion": 16.691
     }
    },
    "design_rule": {
@@ -11581,23 +11567,23 @@
    "verdict": "exceeded",
    "threshold_MPa": 3.0,
    "provisional": true,
-   "shear_req_p99_MPa": 16.207,
-   "shear_req_max_MPa": 31.452,
+   "shear_req_p99_MPa": 16.691,
+   "shear_req_max_MPa": 32.548,
    "shear_req_window": "flexion",
    "shear_req_complete": true,
    "shear_req_source": "own",
    "reasons": [
     "p094: extension@ROM shear p99 6.4 MPa > 3.0",
-    "p094: flexion@ROM shear p99 16.2 MPa > 3.0"
+    "p094: flexion@ROM shear p99 16.7 MPa > 3.0"
    ],
    "rule": "PI 2026-11-18: flag + ranking by shear_req; gate after the bond-strength test"
   },
   "compression_under_friction": {
    "holds": true,
-   "sustained": 0.017431844332023855,
+   "sustained": 0.014894108661059155,
    "peak": {
-    "extension": 0.03525400011029357,
-    "flexion": 0.03909669581292598
+    "extension": 0.03517691015061135,
+    "flexion": 0.039775996235284036
    },
    "pooled": null
   },
@@ -11647,7 +11633,7 @@
    ],
    "pooled": null
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"
@@ -12293,9 +12279,9 @@
    }
   },
   "source": "physio_rot_split3/p100_gpu3/w_AR_left",
-  "verdict": "grey",
-  "class": "GREY/friction-posterior-0.45-0.55",
-  "reason": "\u7070\u5340\uff1a\u6469\u64e6 run \u5f8c\u65b9\u5e73\u79fb 0.45-0.55 mm\uff0c\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design; p086: extension@ROM post 0.460 in grey zone [0.45, 0.55]; p100: extension@ROM post 0.461 in grey zone [0.45, 0.55]; p142: extension@ROM post 0.461 in grey zone [0.45, 0.55]",
+  "verdict": "open",
+  "class": "[\u89c0\u6e2c]/cycles-not-run",
+  "reason": "8 \u5708\u904b\u7b97\u6c92\u6709\u8dd1\uff08PI 2026-12-08 \u7b2c 20 \u984c\uff1a8 \u5708\u5167\u7a69\u5b9a\u6216\u6536\u6582\u4e2d\u662f\u901a\u904e\u7684\u5fc5\u8981\u689d\u4ef6\uff1b\u4e0d\u4ee5\u7f3a\u5e2d\u5224\u901a\u904e\uff09",
   "duplicates": [
    "p086",
    "p142"
@@ -12306,20 +12292,16 @@
     "cls": "PASS"
    },
    "dislocation_friction": {
-    "verdict": "grey",
+    "verdict": "pass",
     "reasons": [],
     "open_reason": null,
     "role": "check",
-    "grey": [
-     "p086: extension@ROM post 0.460 in grey zone [0.45, 0.55]",
-     "p100: extension@ROM post 0.461 in grey zone [0.45, 0.55]",
-     "p142: extension@ROM post 0.461 in grey zone [0.45, 0.55]"
-    ],
+    "grey": [],
     "soft_face_locking": null,
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "pass",
@@ -12330,7 +12312,7 @@
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
      "extension": 0.304,
-     "flexion": 2.718
+     "flexion": 2.9
     }
    },
    "design_rule": {
@@ -12343,30 +12325,20 @@
    "verdict": "within",
    "threshold_MPa": 3.0,
    "provisional": true,
-   "shear_req_p99_MPa": 2.655,
-   "shear_req_max_MPa": 4.495,
+   "shear_req_p99_MPa": 2.911,
+   "shear_req_max_MPa": 4.617,
    "shear_req_window": "flexion",
    "shear_req_complete": true,
    "shear_req_source": "own",
    "reasons": [],
    "rule": "PI 2026-11-18: flag + ranking by shear_req; gate after the bond-strength test"
   },
-  "friction_check": {
-   "verdict": "grey",
-   "note": "\u7070\u5340\uff1a\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design",
-   "reasons": [
-    "p086: extension@ROM post 0.460 in grey zone [0.45, 0.55]",
-    "p100: extension@ROM post 0.461 in grey zone [0.45, 0.55]",
-    "p142: extension@ROM post 0.461 in grey zone [0.45, 0.55]"
-   ],
-   "rule": "PI 2026-11-10"
-  },
   "compression_under_friction": {
    "holds": true,
-   "sustained": 0.05048627822783595,
+   "sustained": 0.043091326448274424,
    "peak": {
-    "extension": 0.08809136911180515,
-    "flexion": 0.2315363216577535
+    "extension": 0.08773467986345275,
+    "flexion": 0.24931247840103696
    },
    "pooled": [
     "p086",
@@ -12374,7 +12346,7 @@
     "p142"
    ]
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"
@@ -12715,13 +12687,13 @@
     "open_reason": null,
     "role": "check",
     "grey": [
-     "p102: extension@ROM post 0.467 in grey zone [0.45, 0.55]"
+     "p102: extension@ROM post 0.460 in grey zone [0.45, 0.55]"
     ],
     "soft_face_locking": null,
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "fail",
@@ -12733,7 +12705,7 @@
     "threshold_MPa": 3.0,
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
-     "extension": 1.129,
+     "extension": 1.082,
      "flexion": 5.538
     }
    },
@@ -12761,20 +12733,20 @@
    "verdict": "grey",
    "note": "\u7070\u5340\uff1a\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design",
    "reasons": [
-    "p102: extension@ROM post 0.467 in grey zone [0.45, 0.55]"
+    "p102: extension@ROM post 0.460 in grey zone [0.45, 0.55]"
    ],
    "rule": "PI 2026-11-10"
   },
   "compression_under_friction": {
    "holds": false,
-   "sustained": 0.1542047334971017,
+   "sustained": 0.15112509717827835,
    "peak": {
-    "extension": 0.2466833711746381,
-    "flexion": 0.3848097345283621
+    "extension": 0.24580878422339394,
+    "flexion": 0.38400953607671867
    },
    "pooled": null
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"
@@ -13150,21 +13122,21 @@
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "fail",
     "role": "check",
     "reasons": [
      "p105: extension@ROM shear p99 7.4 MPa > 3.0",
-     "p105: flexion@ROM shear p99 14.0 MPa > 3.0"
+     "p105: flexion@ROM shear p99 14.1 MPa > 3.0"
     ],
     "open_reason": null,
     "threshold_MPa": 3.0,
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
-     "extension": 7.383,
-     "flexion": 13.966
+     "extension": 7.362,
+     "flexion": 14.117
     }
    },
    "design_rule": {
@@ -13177,23 +13149,23 @@
    "verdict": "exceeded",
    "threshold_MPa": 3.0,
    "provisional": true,
-   "shear_req_p99_MPa": 13.966,
-   "shear_req_max_MPa": 26.763,
+   "shear_req_p99_MPa": 14.117,
+   "shear_req_max_MPa": 27.034,
    "shear_req_window": "flexion",
    "shear_req_complete": true,
    "shear_req_source": "own",
    "reasons": [
     "p105: extension@ROM shear p99 7.4 MPa > 3.0",
-    "p105: flexion@ROM shear p99 14.0 MPa > 3.0"
+    "p105: flexion@ROM shear p99 14.1 MPa > 3.0"
    ],
    "rule": "PI 2026-11-18: flag + ranking by shear_req; gate after the bond-strength test"
   },
   "compression_under_friction": {
    "holds": true,
-   "sustained": 0.012749391065814792,
+   "sustained": 0.012776707255438353,
    "peak": {
-    "extension": 0.035347692688189956,
-    "flexion": 0.05015521861312516
+    "extension": 0.0353369781434518,
+    "flexion": 0.050578092291915934
    },
    "pooled": null
   },
@@ -13331,7 +13303,7 @@
    ],
    "pooled": null
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"
@@ -13918,21 +13890,21 @@
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "fail",
     "role": "check",
     "reasons": [
-     "p110: extension@ROM shear p99 6.4 MPa > 3.0",
-     "p110: flexion@ROM shear p99 17.1 MPa > 3.0"
+     "p110: extension@ROM shear p99 6.2 MPa > 3.0",
+     "p110: flexion@ROM shear p99 16.8 MPa > 3.0"
     ],
     "open_reason": null,
     "threshold_MPa": 3.0,
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
-     "extension": 6.361,
-     "flexion": 17.101
+     "extension": 6.217,
+     "flexion": 16.793
     }
    },
    "design_rule": {
@@ -13945,23 +13917,23 @@
    "verdict": "exceeded",
    "threshold_MPa": 3.0,
    "provisional": true,
-   "shear_req_p99_MPa": 17.159,
-   "shear_req_max_MPa": 30.771,
+   "shear_req_p99_MPa": 16.858,
+   "shear_req_max_MPa": 32.646,
    "shear_req_window": "flexion",
    "shear_req_complete": true,
    "shear_req_source": "own",
    "reasons": [
-    "p110: extension@ROM shear p99 6.4 MPa > 3.0",
-    "p110: flexion@ROM shear p99 17.1 MPa > 3.0"
+    "p110: extension@ROM shear p99 6.2 MPa > 3.0",
+    "p110: flexion@ROM shear p99 16.8 MPa > 3.0"
    ],
    "rule": "PI 2026-11-18: flag + ranking by shear_req; gate after the bond-strength test"
   },
   "compression_under_friction": {
    "holds": true,
-   "sustained": 0.018785250823374483,
+   "sustained": 0.015289508976825744,
    "peak": {
-    "extension": 0.03499141250643271,
-    "flexion": 0.038656458986772176
+    "extension": 0.035299337572876066,
+    "flexion": 0.03922209777034822
    },
    "pooled": null
   },
@@ -14002,7 +13974,7 @@
    ],
    "pooled": null
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"
@@ -14137,21 +14109,21 @@
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "fail",
     "role": "check",
     "reasons": [
-     "p111: extension@ROM shear p99 5.7 MPa > 3.0",
+     "p111: extension@ROM shear p99 5.8 MPa > 3.0",
      "p111: flexion@ROM shear p99 15.5 MPa > 3.0"
     ],
     "open_reason": null,
     "threshold_MPa": 3.0,
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
-     "extension": 5.722,
-     "flexion": 15.514
+     "extension": 5.771,
+     "flexion": 15.536
     }
    },
    "design_rule": {
@@ -14164,23 +14136,23 @@
    "verdict": "exceeded",
    "threshold_MPa": 3.0,
    "provisional": true,
-   "shear_req_p99_MPa": 15.514,
-   "shear_req_max_MPa": 73.544,
+   "shear_req_p99_MPa": 15.536,
+   "shear_req_max_MPa": 34.461,
    "shear_req_window": "flexion",
    "shear_req_complete": true,
    "shear_req_source": "own",
    "reasons": [
-    "p111: extension@ROM shear p99 5.7 MPa > 3.0",
+    "p111: extension@ROM shear p99 5.8 MPa > 3.0",
     "p111: flexion@ROM shear p99 15.5 MPa > 3.0"
    ],
    "rule": "PI 2026-11-18: flag + ranking by shear_req; gate after the bond-strength test"
   },
   "compression_under_friction": {
    "holds": true,
-   "sustained": 0.021807029147052796,
+   "sustained": 0.020755776509131817,
    "peak": {
-    "extension": 0.060416528824345506,
-    "flexion": 0.08159001185510051
+    "extension": 0.06066373734895952,
+    "flexion": 0.08230703566113425
    },
    "pooled": null
   },
@@ -14314,7 +14286,7 @@
    "small_step": null,
    "pooled": null
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"
@@ -14440,31 +14412,29 @@
     "cls": "PASS"
    },
    "dislocation_friction": {
-    "verdict": "grey",
+    "verdict": "pass",
     "reasons": [],
     "open_reason": null,
     "role": "check",
-    "grey": [
-     "p112: extension@ROM post 0.458 in grey zone [0.45, 0.55]"
-    ],
+    "grey": [],
     "soft_face_locking": null,
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "fail",
     "role": "check",
     "reasons": [
-     "p112: flexion@ROM shear p99 12.6 MPa > 3.0"
+     "p112: flexion@ROM shear p99 12.9 MPa > 3.0"
     ],
     "open_reason": null,
     "threshold_MPa": 3.0,
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
-     "extension": 2.4,
-     "flexion": 12.592
+     "extension": 2.417,
+     "flexion": 12.912
     }
    },
    "design_rule": {
@@ -14478,34 +14448,26 @@
    "verdict": "exceeded",
    "threshold_MPa": 3.0,
    "provisional": true,
-   "shear_req_p99_MPa": 12.592,
-   "shear_req_max_MPa": 21.22,
+   "shear_req_p99_MPa": 12.912,
+   "shear_req_max_MPa": 22.207,
    "shear_req_window": "flexion",
    "shear_req_complete": true,
    "shear_req_source": "own",
    "reasons": [
-    "p112: flexion@ROM shear p99 12.6 MPa > 3.0"
+    "p112: flexion@ROM shear p99 12.9 MPa > 3.0"
    ],
    "rule": "PI 2026-11-18: flag + ranking by shear_req; gate after the bond-strength test"
   },
-  "friction_check": {
-   "verdict": "grey",
-   "note": "\u7070\u5340\uff1a\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design",
-   "reasons": [
-    "p112: extension@ROM post 0.458 in grey zone [0.45, 0.55]"
-   ],
-   "rule": "PI 2026-11-10"
-  },
   "compression_under_friction": {
    "holds": true,
-   "sustained": 0.019586587225638087,
+   "sustained": 0.016137652211016353,
    "peak": {
-    "extension": 0.04192923361891338,
-    "flexion": 0.11874903611682229
+    "extension": 0.042019110311330085,
+    "flexion": 0.11570848406320454
    },
    "pooled": null
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"
@@ -14636,26 +14598,26 @@
     "open_reason": null,
     "role": "check",
     "grey": [
-     "p113: extension@ROM post 0.505 in grey zone [0.45, 0.55]"
+     "p113: extension@ROM post 0.509 in grey zone [0.45, 0.55]"
     ],
     "soft_face_locking": null,
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "fail",
     "role": "check",
     "reasons": [
-     "p113: flexion@ROM shear p99 11.9 MPa > 3.0"
+     "p113: flexion@ROM shear p99 12.2 MPa > 3.0"
     ],
     "open_reason": null,
     "threshold_MPa": 3.0,
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
-     "extension": 2.601,
-     "flexion": 11.925
+     "extension": 2.635,
+     "flexion": 12.199
     }
    },
    "design_rule": {
@@ -14669,13 +14631,13 @@
    "verdict": "exceeded",
    "threshold_MPa": 3.0,
    "provisional": true,
-   "shear_req_p99_MPa": 11.925,
-   "shear_req_max_MPa": 19.804,
+   "shear_req_p99_MPa": 12.199,
+   "shear_req_max_MPa": 20.464,
    "shear_req_window": "flexion",
    "shear_req_complete": true,
    "shear_req_source": "own",
    "reasons": [
-    "p113: flexion@ROM shear p99 11.9 MPa > 3.0"
+    "p113: flexion@ROM shear p99 12.2 MPa > 3.0"
    ],
    "rule": "PI 2026-11-18: flag + ranking by shear_req; gate after the bond-strength test"
   },
@@ -14683,20 +14645,20 @@
    "verdict": "grey",
    "note": "\u7070\u5340\uff1a\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design",
    "reasons": [
-    "p113: extension@ROM post 0.505 in grey zone [0.45, 0.55]"
+    "p113: extension@ROM post 0.509 in grey zone [0.45, 0.55]"
    ],
    "rule": "PI 2026-11-10"
   },
   "compression_under_friction": {
    "holds": true,
-   "sustained": 0.017819579664263504,
+   "sustained": 0.01579881922931848,
    "peak": {
-    "extension": 0.04652696224981087,
-    "flexion": 0.13626718869809695
+    "extension": 0.04723206619950206,
+    "flexion": 0.1333491787635969
    },
    "pooled": null
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"
@@ -14815,7 +14777,7 @@
   "source": "physio_rot_dyn2/p114",
   "verdict": "fail",
   "class": "DESIGN/dislocation-friction",
-  "reason": "\u771f\u5be6\u6469\u64e6\u5224\u5b9a\u4e0d\u901a\u904e\uff08\u5f8c\u65b9\u5e73\u79fb\u8d85\u904e 0.55 mm \u6216\u4efb\u5411\u8d85\u904e 1 mm\uff09: p114: extension@ROM u_h 0.59 post 0.59",
+  "reason": "\u771f\u5be6\u6469\u64e6\u5224\u5b9a\u4e0d\u901a\u904e\uff08\u5f8c\u65b9\u5e73\u79fb\u8d85\u904e 0.55 mm \u6216\u4efb\u5411\u8d85\u904e 1 mm\uff09: p114: extension@ROM u_h 0.60 post 0.60",
   "gates": {
    "tied_screening": {
     "verdict": "pass",
@@ -14824,7 +14786,7 @@
    "dislocation_friction": {
     "verdict": "fail",
     "reasons": [
-     "p114: extension@ROM u_h 0.59 post 0.59"
+     "p114: extension@ROM u_h 0.60 post 0.60"
     ],
     "open_reason": null,
     "role": "check",
@@ -14833,7 +14795,7 @@
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "pass",
@@ -14843,8 +14805,8 @@
     "threshold_MPa": 3.0,
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
-     "extension": 0.386,
-     "flexion": 1.976
+     "extension": 0.387,
+     "flexion": 2.058
     }
    },
    "design_rule": {
@@ -14857,8 +14819,8 @@
    "verdict": "within",
    "threshold_MPa": 3.0,
    "provisional": true,
-   "shear_req_p99_MPa": 1.976,
-   "shear_req_max_MPa": 3.009,
+   "shear_req_p99_MPa": 2.058,
+   "shear_req_max_MPa": 3.04,
    "shear_req_window": "flexion",
    "shear_req_complete": true,
    "shear_req_source": "own",
@@ -14869,20 +14831,20 @@
    "verdict": "exceeded",
    "provisional": true,
    "reasons": [
-    "p114: extension@ROM u_h 0.59 post 0.59"
+    "p114: extension@ROM u_h 0.60 post 0.60"
    ],
    "rule": "PI 2026-11-22: a friction fail leaves the pass list (class DESIGN/dislocation-friction)"
   },
   "compression_under_friction": {
    "holds": false,
-   "sustained": 0.04933119189923163,
+   "sustained": 0.043824806200935554,
    "peak": {
-    "extension": 0.1177950498483652,
-    "flexion": 0.2642548699013159
+    "extension": 0.1174701061345074,
+    "flexion": 0.2694343190162781
    },
    "pooled": null
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"
@@ -15359,7 +15321,7 @@
   "source": "physio_rot_split3/p117_gpu1/w_AR_left",
   "verdict": "grey",
   "class": "GREY/friction-posterior-0.45-0.55",
-  "reason": "\u7070\u5340\uff1a\u6469\u64e6 run \u5f8c\u65b9\u5e73\u79fb 0.45-0.55 mm\uff0c\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design; p092: extension@ROM post 0.530 in grey zone [0.45, 0.55]; p117: extension@ROM post 0.531 in grey zone [0.45, 0.55]; p143: extension@ROM post 0.529 in grey zone [0.45, 0.55]",
+  "reason": "\u7070\u5340\uff1a\u6469\u64e6 run \u5f8c\u65b9\u5e73\u79fb 0.45-0.55 mm\uff0c\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design; p092: extension@ROM post 0.534 in grey zone [0.45, 0.55]; p117: extension@ROM post 0.529 in grey zone [0.45, 0.55]; p143: extension@ROM post 0.535 in grey zone [0.45, 0.55]",
   "duplicates": [
    "p092",
    "p143"
@@ -15375,15 +15337,15 @@
     "open_reason": null,
     "role": "check",
     "grey": [
-     "p092: extension@ROM post 0.530 in grey zone [0.45, 0.55]",
-     "p117: extension@ROM post 0.531 in grey zone [0.45, 0.55]",
-     "p143: extension@ROM post 0.529 in grey zone [0.45, 0.55]"
+     "p092: extension@ROM post 0.534 in grey zone [0.45, 0.55]",
+     "p117: extension@ROM post 0.529 in grey zone [0.45, 0.55]",
+     "p143: extension@ROM post 0.535 in grey zone [0.45, 0.55]"
     ],
     "soft_face_locking": null,
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "pass",
@@ -15393,8 +15355,8 @@
     "threshold_MPa": 3.0,
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
-     "extension": 0.336,
-     "flexion": 2.195
+     "extension": 0.348,
+     "flexion": 2.377
     }
    },
    "design_rule": {
@@ -15407,8 +15369,8 @@
    "verdict": "within",
    "threshold_MPa": 3.0,
    "provisional": true,
-   "shear_req_p99_MPa": 2.21,
-   "shear_req_max_MPa": 3.762,
+   "shear_req_p99_MPa": 2.38,
+   "shear_req_max_MPa": 3.89,
    "shear_req_window": "flexion",
    "shear_req_complete": true,
    "shear_req_source": "own",
@@ -15419,18 +15381,18 @@
    "verdict": "grey",
    "note": "\u7070\u5340\uff1a\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design",
    "reasons": [
-    "p092: extension@ROM post 0.530 in grey zone [0.45, 0.55]",
-    "p117: extension@ROM post 0.531 in grey zone [0.45, 0.55]",
-    "p143: extension@ROM post 0.529 in grey zone [0.45, 0.55]"
+    "p092: extension@ROM post 0.534 in grey zone [0.45, 0.55]",
+    "p117: extension@ROM post 0.529 in grey zone [0.45, 0.55]",
+    "p143: extension@ROM post 0.535 in grey zone [0.45, 0.55]"
    ],
    "rule": "PI 2026-11-10"
   },
   "compression_under_friction": {
-   "holds": true,
-   "sustained": 0.046417081896989384,
+   "holds": false,
+   "sustained": 0.0389130483079083,
    "peak": {
-    "extension": 0.10192758495033724,
-    "flexion": 0.23910342620600006
+    "extension": 0.10262082874699406,
+    "flexion": 0.2530347688099628
    },
    "pooled": [
     "p092",
@@ -15438,7 +15400,7 @@
     "p143"
    ]
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"
@@ -16171,7 +16133,7 @@
   "source": "physio_rot/p122_gpu3",
   "verdict": "grey",
   "class": "GREY/friction-posterior-0.45-0.55",
-  "reason": "\u7070\u5340\uff1a\u6469\u64e6 run \u5f8c\u65b9\u5e73\u79fb 0.45-0.55 mm\uff0c\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design; p122: extension@ROM post 0.456 in grey zone [0.45, 0.55]",
+  "reason": "\u7070\u5340\uff1a\u6469\u64e6 run \u5f8c\u65b9\u5e73\u79fb 0.45-0.55 mm\uff0c\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design; p122: extension@ROM post 0.454 in grey zone [0.45, 0.55]",
   "gates": {
    "tied_screening": {
     "verdict": "pass",
@@ -16183,27 +16145,27 @@
     "open_reason": null,
     "role": "check",
     "grey": [
-     "p122: extension@ROM post 0.456 in grey zone [0.45, 0.55]"
+     "p122: extension@ROM post 0.454 in grey zone [0.45, 0.55]"
     ],
     "soft_face_locking": null,
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "fail",
     "role": "check",
     "reasons": [
      "p122: extension@ROM shear p99 6.2 MPa > 3.0",
-     "p122: flexion@ROM shear p99 12.4 MPa > 3.0"
+     "p122: flexion@ROM shear p99 12.5 MPa > 3.0"
     ],
     "open_reason": null,
     "threshold_MPa": 3.0,
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
-     "extension": 6.155,
-     "flexion": 12.396
+     "extension": 6.185,
+     "flexion": 12.468
     }
    },
    "design_rule": {
@@ -16216,14 +16178,14 @@
    "verdict": "exceeded",
    "threshold_MPa": 3.0,
    "provisional": true,
-   "shear_req_p99_MPa": 12.396,
-   "shear_req_max_MPa": 24.633,
+   "shear_req_p99_MPa": 12.468,
+   "shear_req_max_MPa": 24.918,
    "shear_req_window": "flexion",
    "shear_req_complete": true,
    "shear_req_source": "own",
    "reasons": [
     "p122: extension@ROM shear p99 6.2 MPa > 3.0",
-    "p122: flexion@ROM shear p99 12.4 MPa > 3.0"
+    "p122: flexion@ROM shear p99 12.5 MPa > 3.0"
    ],
    "rule": "PI 2026-11-18: flag + ranking by shear_req; gate after the bond-strength test"
   },
@@ -16231,20 +16193,20 @@
    "verdict": "grey",
    "note": "\u7070\u5340\uff1a\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design",
    "reasons": [
-    "p122: extension@ROM post 0.456 in grey zone [0.45, 0.55]"
+    "p122: extension@ROM post 0.454 in grey zone [0.45, 0.55]"
    ],
    "rule": "PI 2026-11-10"
   },
   "compression_under_friction": {
    "holds": true,
-   "sustained": 0.016995552587558558,
+   "sustained": 0.016584877864501073,
    "peak": {
-    "extension": 0.04587258165092653,
-    "flexion": 0.06810034569316348
+    "extension": 0.04592235146381894,
+    "flexion": 0.06866426139101468
    },
    "pooled": null
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"
@@ -16527,21 +16489,21 @@
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "fail",
     "role": "check",
     "reasons": [
-     "p124: extension@ROM shear p99 5.3 MPa > 3.0",
-     "p124: flexion@ROM shear p99 15.0 MPa > 3.0"
+     "p124: extension@ROM shear p99 5.2 MPa > 3.0",
+     "p124: flexion@ROM shear p99 14.7 MPa > 3.0"
     ],
     "open_reason": null,
     "threshold_MPa": 3.0,
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
-     "extension": 5.317,
-     "flexion": 15.047
+     "extension": 5.218,
+     "flexion": 14.693
     }
    },
    "design_rule": {
@@ -16554,23 +16516,23 @@
    "verdict": "exceeded",
    "threshold_MPa": 3.0,
    "provisional": true,
-   "shear_req_p99_MPa": 15.159,
-   "shear_req_max_MPa": 28.708,
+   "shear_req_p99_MPa": 14.807,
+   "shear_req_max_MPa": 28.596,
    "shear_req_window": "flexion",
    "shear_req_complete": true,
    "shear_req_source": "own",
    "reasons": [
-    "p124: extension@ROM shear p99 5.3 MPa > 3.0",
-    "p124: flexion@ROM shear p99 15.0 MPa > 3.0"
+    "p124: extension@ROM shear p99 5.2 MPa > 3.0",
+    "p124: flexion@ROM shear p99 14.7 MPa > 3.0"
    ],
    "rule": "PI 2026-11-18: flag + ranking by shear_req; gate after the bond-strength test"
   },
   "compression_under_friction": {
    "holds": true,
-   "sustained": 0.025563529514336797,
+   "sustained": 0.02107041452245505,
    "peak": {
-    "extension": 0.04148169599825506,
-    "flexion": 0.05544235489822642
+    "extension": 0.04067394046897019,
+    "flexion": 0.05650009812517769
    },
    "pooled": null
   },
@@ -16672,7 +16634,7 @@
    "small_step": null,
    "pooled": null
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"
@@ -16807,20 +16769,20 @@
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "fail",
     "role": "check",
     "reasons": [
-     "p125: flexion@ROM shear p99 15.2 MPa > 3.0"
+     "p125: flexion@ROM shear p99 15.7 MPa > 3.0"
     ],
     "open_reason": null,
     "threshold_MPa": 3.0,
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
-     "extension": 2.465,
-     "flexion": 15.178
+     "extension": 2.482,
+     "flexion": 15.685
     }
    },
    "design_rule": {
@@ -16834,26 +16796,26 @@
    "verdict": "exceeded",
    "threshold_MPa": 3.0,
    "provisional": true,
-   "shear_req_p99_MPa": 15.178,
-   "shear_req_max_MPa": 26.45,
+   "shear_req_p99_MPa": 15.685,
+   "shear_req_max_MPa": 27.309,
    "shear_req_window": "flexion",
    "shear_req_complete": true,
    "shear_req_source": "own",
    "reasons": [
-    "p125: flexion@ROM shear p99 15.2 MPa > 3.0"
+    "p125: flexion@ROM shear p99 15.7 MPa > 3.0"
    ],
    "rule": "PI 2026-11-18: flag + ranking by shear_req; gate after the bond-strength test"
   },
   "compression_under_friction": {
    "holds": true,
-   "sustained": 0.017435814930139532,
+   "sustained": 0.013940463138320197,
    "peak": {
-    "extension": 0.03188001628421637,
-    "flexion": 0.08502845165734844
+    "extension": 0.03192314315404964,
+    "flexion": 0.08495475270412822
    },
    "pooled": null
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "AR_left": "production",
    "AR_right": "production",
@@ -17833,21 +17795,21 @@
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "fail",
     "role": "check",
     "reasons": [
      "p131: extension@ROM shear p99 5.4 MPa > 3.0",
-     "p131: flexion@ROM shear p99 18.7 MPa > 3.0"
+     "p131: flexion@ROM shear p99 18.5 MPa > 3.0"
     ],
     "open_reason": null,
     "threshold_MPa": 3.0,
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
-     "extension": 5.398,
-     "flexion": 18.692
+     "extension": 5.403,
+     "flexion": 18.457
     }
    },
    "design_rule": {
@@ -17860,23 +17822,23 @@
    "verdict": "exceeded",
    "threshold_MPa": 3.0,
    "provisional": true,
-   "shear_req_p99_MPa": 18.692,
-   "shear_req_max_MPa": 33.874,
+   "shear_req_p99_MPa": 18.457,
+   "shear_req_max_MPa": 35.977,
    "shear_req_window": "flexion",
    "shear_req_complete": true,
    "shear_req_source": "own",
    "reasons": [
     "p131: extension@ROM shear p99 5.4 MPa > 3.0",
-    "p131: flexion@ROM shear p99 18.7 MPa > 3.0"
+    "p131: flexion@ROM shear p99 18.5 MPa > 3.0"
    ],
    "rule": "PI 2026-11-18: flag + ranking by shear_req; gate after the bond-strength test"
   },
   "compression_under_friction": {
    "holds": true,
-   "sustained": 0.028051277498053685,
+   "sustained": 0.023742469825700493,
    "peak": {
-    "extension": 0.058092412915843196,
-    "flexion": 0.0739836892995064
+    "extension": 0.05888142034383948,
+    "flexion": 0.07596777328487579
    },
    "pooled": null
   },
@@ -17903,7 +17865,7 @@
    "small_step": null,
    "pooled": null
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"
@@ -18038,20 +18000,20 @@
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "fail",
     "role": "check",
     "reasons": [
-     "p132: flexion@ROM shear p99 15.7 MPa > 3.0"
+     "p132: flexion@ROM shear p99 16.7 MPa > 3.0"
     ],
     "open_reason": null,
     "threshold_MPa": 3.0,
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
-     "extension": 2.266,
-     "flexion": 15.686
+     "extension": 2.274,
+     "flexion": 16.741
     }
    },
    "design_rule": {
@@ -18065,26 +18027,26 @@
    "verdict": "exceeded",
    "threshold_MPa": 3.0,
    "provisional": true,
-   "shear_req_p99_MPa": 15.686,
-   "shear_req_max_MPa": 27.693,
+   "shear_req_p99_MPa": 16.741,
+   "shear_req_max_MPa": 29.303,
    "shear_req_window": "flexion",
    "shear_req_complete": true,
    "shear_req_source": "own",
    "reasons": [
-    "p132: flexion@ROM shear p99 15.7 MPa > 3.0"
+    "p132: flexion@ROM shear p99 16.7 MPa > 3.0"
    ],
    "rule": "PI 2026-11-18: flag + ranking by shear_req; gate after the bond-strength test"
   },
   "compression_under_friction": {
    "holds": true,
-   "sustained": 0.023736824724360853,
+   "sustained": 0.015646888266937456,
    "peak": {
-    "extension": 0.027603187152269944,
-    "flexion": 0.07513707462043993
+    "extension": 0.027834096599364172,
+    "flexion": 0.07531286018059846
    },
    "pooled": null
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"
@@ -18215,26 +18177,26 @@
     "open_reason": null,
     "role": "check",
     "grey": [
-     "p133: extension@ROM post 0.500 in grey zone [0.45, 0.55]"
+     "p133: extension@ROM post 0.495 in grey zone [0.45, 0.55]"
     ],
     "soft_face_locking": null,
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "fail",
     "role": "check",
     "reasons": [
-     "p133: flexion@ROM shear p99 13.9 MPa > 3.0"
+     "p133: flexion@ROM shear p99 14.3 MPa > 3.0"
     ],
     "open_reason": null,
     "threshold_MPa": 3.0,
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
-     "extension": 2.878,
-     "flexion": 13.914
+     "extension": 2.88,
+     "flexion": 14.277
     }
    },
    "design_rule": {
@@ -18248,13 +18210,13 @@
    "verdict": "exceeded",
    "threshold_MPa": 3.0,
    "provisional": true,
-   "shear_req_p99_MPa": 13.914,
-   "shear_req_max_MPa": 22.411,
+   "shear_req_p99_MPa": 14.277,
+   "shear_req_max_MPa": 23.177,
    "shear_req_window": "flexion",
    "shear_req_complete": true,
    "shear_req_source": "own",
    "reasons": [
-    "p133: flexion@ROM shear p99 13.9 MPa > 3.0"
+    "p133: flexion@ROM shear p99 14.3 MPa > 3.0"
    ],
    "rule": "PI 2026-11-18: flag + ranking by shear_req; gate after the bond-strength test"
   },
@@ -18262,20 +18224,20 @@
    "verdict": "grey",
    "note": "\u7070\u5340\uff1a\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design",
    "reasons": [
-    "p133: extension@ROM post 0.500 in grey zone [0.45, 0.55]"
+    "p133: extension@ROM post 0.495 in grey zone [0.45, 0.55]"
    ],
    "rule": "PI 2026-11-10"
   },
   "compression_under_friction": {
    "holds": true,
-   "sustained": 0.01507136774424273,
+   "sustained": 0.013641182803988587,
    "peak": {
-    "extension": 0.039002446833882154,
-    "flexion": 0.10163522885028424
+    "extension": 0.039010763139369874,
+    "flexion": 0.10077219942464073
    },
    "pooled": null
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"
@@ -18542,7 +18504,7 @@
   "source": "physio_rot/p135_gpu4",
   "verdict": "grey",
   "class": "GREY/friction-posterior-0.45-0.55",
-  "reason": "\u7070\u5340\uff1a\u6469\u64e6 run \u5f8c\u65b9\u5e73\u79fb 0.45-0.55 mm\uff0c\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design; p135: extension@ROM post 0.485 in grey zone [0.45, 0.55]",
+  "reason": "\u7070\u5340\uff1a\u6469\u64e6 run \u5f8c\u65b9\u5e73\u79fb 0.45-0.55 mm\uff0c\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design; p135: extension@ROM post 0.480 in grey zone [0.45, 0.55]",
   "gates": {
    "tied_screening": {
     "verdict": "pass",
@@ -18554,27 +18516,27 @@
     "open_reason": null,
     "role": "check",
     "grey": [
-     "p135: extension@ROM post 0.485 in grey zone [0.45, 0.55]"
+     "p135: extension@ROM post 0.480 in grey zone [0.45, 0.55]"
     ],
     "soft_face_locking": null,
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "fail",
     "role": "check",
     "reasons": [
-     "p135: extension@ROM shear p99 4.1 MPa > 3.0",
-     "p135: flexion@ROM shear p99 11.8 MPa > 3.0"
+     "p135: extension@ROM shear p99 4.2 MPa > 3.0",
+     "p135: flexion@ROM shear p99 12.0 MPa > 3.0"
     ],
     "open_reason": null,
     "threshold_MPa": 3.0,
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
-     "extension": 4.134,
-     "flexion": 11.767
+     "extension": 4.153,
+     "flexion": 11.985
     }
    },
    "design_rule": {
@@ -18587,14 +18549,14 @@
    "verdict": "exceeded",
    "threshold_MPa": 3.0,
    "provisional": true,
-   "shear_req_p99_MPa": 11.767,
-   "shear_req_max_MPa": 25.948,
+   "shear_req_p99_MPa": 11.985,
+   "shear_req_max_MPa": 26.883,
    "shear_req_window": "flexion",
    "shear_req_complete": true,
    "shear_req_source": "own",
    "reasons": [
-    "p135: extension@ROM shear p99 4.1 MPa > 3.0",
-    "p135: flexion@ROM shear p99 11.8 MPa > 3.0"
+    "p135: extension@ROM shear p99 4.2 MPa > 3.0",
+    "p135: flexion@ROM shear p99 12.0 MPa > 3.0"
    ],
    "rule": "PI 2026-11-18: flag + ranking by shear_req; gate after the bond-strength test"
   },
@@ -18602,20 +18564,20 @@
    "verdict": "grey",
    "note": "\u7070\u5340\uff1a\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design",
    "reasons": [
-    "p135: extension@ROM post 0.485 in grey zone [0.45, 0.55]"
+    "p135: extension@ROM post 0.480 in grey zone [0.45, 0.55]"
    ],
    "rule": "PI 2026-11-10"
   },
   "compression_under_friction": {
    "holds": true,
-   "sustained": 0.04326739927257931,
+   "sustained": 0.041142878433658,
    "peak": {
-    "extension": 0.1304841228943993,
-    "flexion": 0.17935953319548978
+    "extension": 0.13108969463628053,
+    "flexion": 0.18116295261735374
    },
    "pooled": null
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"
@@ -19097,23 +19059,23 @@
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "fail",
     "role": "check",
     "reasons": [
      "p077: extension@ROM shear p99 3.9 MPa > 3.0",
-     "p077: flexion@ROM shear p99 14.6 MPa > 3.0",
+     "p077: flexion@ROM shear p99 14.8 MPa > 3.0",
      "p139: extension@ROM shear p99 3.9 MPa > 3.0",
-     "p139: flexion@ROM shear p99 14.6 MPa > 3.0"
+     "p139: flexion@ROM shear p99 14.8 MPa > 3.0"
     ],
     "open_reason": null,
     "threshold_MPa": 3.0,
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
-     "extension": 3.877,
-     "flexion": 14.636
+     "extension": 3.911,
+     "flexion": 14.818
     }
    },
    "design_rule": {
@@ -19126,25 +19088,25 @@
    "verdict": "exceeded",
    "threshold_MPa": 3.0,
    "provisional": true,
-   "shear_req_p99_MPa": 14.639,
-   "shear_req_max_MPa": 30.371,
+   "shear_req_p99_MPa": 14.817,
+   "shear_req_max_MPa": 31.513,
    "shear_req_window": "flexion",
    "shear_req_complete": true,
    "shear_req_source": "own",
    "reasons": [
     "p077: extension@ROM shear p99 3.9 MPa > 3.0",
-    "p077: flexion@ROM shear p99 14.6 MPa > 3.0",
+    "p077: flexion@ROM shear p99 14.8 MPa > 3.0",
     "p139: extension@ROM shear p99 3.9 MPa > 3.0",
-    "p139: flexion@ROM shear p99 14.6 MPa > 3.0"
+    "p139: flexion@ROM shear p99 14.8 MPa > 3.0"
    ],
    "rule": "PI 2026-11-18: flag + ranking by shear_req; gate after the bond-strength test"
   },
   "compression_under_friction": {
    "holds": true,
-   "sustained": 0.054978531777311136,
+   "sustained": 0.050081628641981776,
    "peak": {
-    "extension": 0.14478457920251653,
-    "flexion": 0.19667775802080026
+    "extension": 0.14603135793219674,
+    "flexion": 0.19884051285079507
    },
    "pooled": [
     "p077",
@@ -19192,7 +19154,7 @@
     "p139"
    ]
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"
@@ -19595,9 +19557,9 @@
    }
   },
   "source": "physio_rot_split3/p100_gpu3/w_AR_left",
-  "verdict": "grey",
-  "class": "GREY/friction-posterior-0.45-0.55",
-  "reason": "\u7070\u5340\uff1a\u6469\u64e6 run \u5f8c\u65b9\u5e73\u79fb 0.45-0.55 mm\uff0c\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design; p086: extension@ROM post 0.460 in grey zone [0.45, 0.55]; p100: extension@ROM post 0.461 in grey zone [0.45, 0.55]; p142: extension@ROM post 0.461 in grey zone [0.45, 0.55]",
+  "verdict": "open",
+  "class": "[\u89c0\u6e2c]/cycles-not-run",
+  "reason": "8 \u5708\u904b\u7b97\u6c92\u6709\u8dd1\uff08PI 2026-12-08 \u7b2c 20 \u984c\uff1a8 \u5708\u5167\u7a69\u5b9a\u6216\u6536\u6582\u4e2d\u662f\u901a\u904e\u7684\u5fc5\u8981\u689d\u4ef6\uff1b\u4e0d\u4ee5\u7f3a\u5e2d\u5224\u901a\u904e\uff09",
   "duplicates": [
    "p086",
    "p100"
@@ -19608,20 +19570,16 @@
     "cls": "PASS"
    },
    "dislocation_friction": {
-    "verdict": "grey",
+    "verdict": "pass",
     "reasons": [],
     "open_reason": null,
     "role": "check",
-    "grey": [
-     "p086: extension@ROM post 0.460 in grey zone [0.45, 0.55]",
-     "p100: extension@ROM post 0.461 in grey zone [0.45, 0.55]",
-     "p142: extension@ROM post 0.461 in grey zone [0.45, 0.55]"
-    ],
+    "grey": [],
     "soft_face_locking": null,
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "pass",
@@ -19632,7 +19590,7 @@
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
      "extension": 0.304,
-     "flexion": 2.718
+     "flexion": 2.9
     }
    },
    "design_rule": {
@@ -19645,30 +19603,20 @@
    "verdict": "within",
    "threshold_MPa": 3.0,
    "provisional": true,
-   "shear_req_p99_MPa": 2.65,
-   "shear_req_max_MPa": 4.494,
+   "shear_req_p99_MPa": 2.902,
+   "shear_req_max_MPa": 4.578,
    "shear_req_window": "flexion",
    "shear_req_complete": true,
    "shear_req_source": "own",
    "reasons": [],
    "rule": "PI 2026-11-18: flag + ranking by shear_req; gate after the bond-strength test"
   },
-  "friction_check": {
-   "verdict": "grey",
-   "note": "\u7070\u5340\uff1a\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design",
-   "reasons": [
-    "p086: extension@ROM post 0.460 in grey zone [0.45, 0.55]",
-    "p100: extension@ROM post 0.461 in grey zone [0.45, 0.55]",
-    "p142: extension@ROM post 0.461 in grey zone [0.45, 0.55]"
-   ],
-   "rule": "PI 2026-11-10"
-  },
   "compression_under_friction": {
    "holds": true,
-   "sustained": 0.05130816557431011,
+   "sustained": 0.04309781525805345,
    "peak": {
-    "extension": 0.08781266533861835,
-    "flexion": 0.23224848968778028
+    "extension": 0.08793126883574767,
+    "flexion": 0.24829310733847137
    },
    "pooled": [
     "p086",
@@ -19676,7 +19624,7 @@
     "p142"
    ]
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"
@@ -19795,7 +19743,7 @@
   "source": "physio_rot_split3/p117_gpu1/w_AR_left",
   "verdict": "grey",
   "class": "GREY/friction-posterior-0.45-0.55",
-  "reason": "\u7070\u5340\uff1a\u6469\u64e6 run \u5f8c\u65b9\u5e73\u79fb 0.45-0.55 mm\uff0c\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design; p092: extension@ROM post 0.530 in grey zone [0.45, 0.55]; p117: extension@ROM post 0.531 in grey zone [0.45, 0.55]; p143: extension@ROM post 0.529 in grey zone [0.45, 0.55]",
+  "reason": "\u7070\u5340\uff1a\u6469\u64e6 run \u5f8c\u65b9\u5e73\u79fb 0.45-0.55 mm\uff0c\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design; p092: extension@ROM post 0.534 in grey zone [0.45, 0.55]; p117: extension@ROM post 0.529 in grey zone [0.45, 0.55]; p143: extension@ROM post 0.535 in grey zone [0.45, 0.55]",
   "duplicates": [
    "p092",
    "p117"
@@ -19811,15 +19759,15 @@
     "open_reason": null,
     "role": "check",
     "grey": [
-     "p092: extension@ROM post 0.530 in grey zone [0.45, 0.55]",
-     "p117: extension@ROM post 0.531 in grey zone [0.45, 0.55]",
-     "p143: extension@ROM post 0.529 in grey zone [0.45, 0.55]"
+     "p092: extension@ROM post 0.534 in grey zone [0.45, 0.55]",
+     "p117: extension@ROM post 0.529 in grey zone [0.45, 0.55]",
+     "p143: extension@ROM post 0.535 in grey zone [0.45, 0.55]"
     ],
     "soft_face_locking": null,
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "pass",
@@ -19829,8 +19777,8 @@
     "threshold_MPa": 3.0,
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
-     "extension": 0.336,
-     "flexion": 2.195
+     "extension": 0.348,
+     "flexion": 2.377
     }
    },
    "design_rule": {
@@ -19843,8 +19791,8 @@
    "verdict": "within",
    "threshold_MPa": 3.0,
    "provisional": true,
-   "shear_req_p99_MPa": 2.211,
-   "shear_req_max_MPa": 3.769,
+   "shear_req_p99_MPa": 2.384,
+   "shear_req_max_MPa": 3.903,
    "shear_req_window": "flexion",
    "shear_req_complete": true,
    "shear_req_source": "own",
@@ -19855,18 +19803,18 @@
    "verdict": "grey",
    "note": "\u7070\u5340\uff1a\u50c5\u4f9b\u5206\u6790\uff0c\u4e0d\u5f97\u4f5c\u70ba final design",
    "reasons": [
-    "p092: extension@ROM post 0.530 in grey zone [0.45, 0.55]",
-    "p117: extension@ROM post 0.531 in grey zone [0.45, 0.55]",
-    "p143: extension@ROM post 0.529 in grey zone [0.45, 0.55]"
+    "p092: extension@ROM post 0.534 in grey zone [0.45, 0.55]",
+    "p117: extension@ROM post 0.529 in grey zone [0.45, 0.55]",
+    "p143: extension@ROM post 0.535 in grey zone [0.45, 0.55]"
    ],
    "rule": "PI 2026-11-10"
   },
   "compression_under_friction": {
-   "holds": true,
-   "sustained": 0.04647892341774997,
+   "holds": false,
+   "sustained": 0.0389125829703176,
    "peak": {
-    "extension": 0.10185579123555066,
-    "flexion": 0.23929283903092596
+    "extension": 0.10299744656518085,
+    "flexion": 0.2527566884105912
    },
    "pooled": [
     "p092",
@@ -19874,7 +19822,7 @@
     "p143"
    ]
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"
@@ -20139,7 +20087,7 @@
   "source": "physio_rot_split4/p093_gpu2/w_AR_left",
   "verdict": "fail",
   "class": "DESIGN/dislocation-friction",
-  "reason": "\u771f\u5be6\u6469\u64e6\u5224\u5b9a\u4e0d\u901a\u904e\uff08\u5f8c\u65b9\u5e73\u79fb\u8d85\u904e 0.55 mm \u6216\u4efb\u5411\u8d85\u904e 1 mm\uff09: p093: extension@ROM u_h 0.60 post 0.60; p145: extension@ROM u_h 0.60 post 0.60",
+  "reason": "\u771f\u5be6\u6469\u64e6\u5224\u5b9a\u4e0d\u901a\u904e\uff08\u5f8c\u65b9\u5e73\u79fb\u8d85\u904e 0.55 mm \u6216\u4efb\u5411\u8d85\u904e 1 mm\uff09: p093: extension@ROM u_h 0.62 post 0.62; p145: extension@ROM u_h 0.63 post 0.63",
   "duplicates": [
    "p093"
   ],
@@ -20151,8 +20099,8 @@
    "dislocation_friction": {
     "verdict": "fail",
     "reasons": [
-     "p093: extension@ROM u_h 0.60 post 0.60",
-     "p145: extension@ROM u_h 0.60 post 0.60"
+     "p093: extension@ROM u_h 0.62 post 0.62",
+     "p145: extension@ROM u_h 0.63 post 0.63"
     ],
     "open_reason": null,
     "role": "check",
@@ -20161,7 +20109,7 @@
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "pass",
@@ -20171,8 +20119,8 @@
     "threshold_MPa": 3.0,
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
-     "extension": 0.352,
-     "flexion": 1.859
+     "extension": 0.358,
+     "flexion": 1.965
     }
    },
    "design_rule": {
@@ -20185,8 +20133,8 @@
    "verdict": "within",
    "threshold_MPa": 3.0,
    "provisional": true,
-   "shear_req_p99_MPa": 1.854,
-   "shear_req_max_MPa": 2.865,
+   "shear_req_p99_MPa": 1.962,
+   "shear_req_max_MPa": 2.943,
    "shear_req_window": "flexion",
    "shear_req_complete": true,
    "shear_req_source": "own",
@@ -20197,24 +20145,24 @@
    "verdict": "exceeded",
    "provisional": true,
    "reasons": [
-    "p093: extension@ROM u_h 0.60 post 0.60",
-    "p145: extension@ROM u_h 0.60 post 0.60"
+    "p093: extension@ROM u_h 0.62 post 0.62",
+    "p145: extension@ROM u_h 0.63 post 0.63"
    ],
    "rule": "PI 2026-11-22: a friction fail leaves the pass list (class DESIGN/dislocation-friction)"
   },
   "compression_under_friction": {
    "holds": false,
-   "sustained": 0.045689507357524924,
+   "sustained": 0.03874336428691005,
    "peak": {
-    "extension": 0.10722713932558936,
-    "flexion": 0.2592906327162055
+    "extension": 0.10773351161660577,
+    "flexion": 0.2639123438521344
    },
    "pooled": [
     "p093",
     "p145"
    ]
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"
@@ -20349,21 +20297,21 @@
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "fail",
     "role": "check",
     "reasons": [
-     "p146: extension@ROM shear p99 3.5 MPa > 3.0",
-     "p146: flexion@ROM shear p99 14.0 MPa > 3.0"
+     "p146: extension@ROM shear p99 3.4 MPa > 3.0",
+     "p146: flexion@ROM shear p99 12.3 MPa > 3.0"
     ],
     "open_reason": null,
     "threshold_MPa": 3.0,
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
-     "extension": 3.544,
-     "flexion": 14.031
+     "extension": 3.448,
+     "flexion": 12.328
     }
    },
    "design_rule": {
@@ -20376,23 +20324,23 @@
    "verdict": "exceeded",
    "threshold_MPa": 3.0,
    "provisional": true,
-   "shear_req_p99_MPa": 14.031,
-   "shear_req_max_MPa": 18.612,
+   "shear_req_p99_MPa": 12.328,
+   "shear_req_max_MPa": 29.073,
    "shear_req_window": "flexion",
    "shear_req_complete": true,
    "shear_req_source": "own",
    "reasons": [
-    "p146: extension@ROM shear p99 3.5 MPa > 3.0",
-    "p146: flexion@ROM shear p99 14.0 MPa > 3.0"
+    "p146: extension@ROM shear p99 3.4 MPa > 3.0",
+    "p146: flexion@ROM shear p99 12.3 MPa > 3.0"
    ],
    "rule": "PI 2026-11-18: flag + ranking by shear_req; gate after the bond-strength test"
   },
   "compression_under_friction": {
    "holds": true,
-   "sustained": 0.0961382001067392,
+   "sustained": 0.07793664023898955,
    "peak": {
-    "extension": 0.13446569379164489,
-    "flexion": 0.16166268711393425
+    "extension": 0.13104151573594808,
+    "flexion": 0.163113353215201
    },
    "pooled": null
   },
@@ -20417,7 +20365,7 @@
    "small_step": null,
    "pooled": null
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"
@@ -20697,20 +20645,20 @@
     "numerical_flags": null,
     "verdict_source": null,
     "fallback": {},
-    "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)"
+    "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)"
    },
    "interface_shear": {
     "verdict": "fail",
     "role": "check",
     "reasons": [
-     "p148: flexion@ROM shear p99 16.3 MPa > 3.0"
+     "p148: flexion@ROM shear p99 16.6 MPa > 3.0"
     ],
     "open_reason": null,
     "threshold_MPa": 3.0,
     "provisional": "PI 2026-11-04: threshold provisional, pending bond-strength test of the co-printed PLCL hard / soft interface",
     "shear_p99_at_rom": {
-     "extension": 2.878,
-     "flexion": 16.348
+     "extension": 2.857,
+     "flexion": 16.646
     }
    },
    "design_rule": {
@@ -20724,26 +20672,26 @@
    "verdict": "exceeded",
    "threshold_MPa": 3.0,
    "provisional": true,
-   "shear_req_p99_MPa": 16.348,
-   "shear_req_max_MPa": 26.954,
+   "shear_req_p99_MPa": 16.646,
+   "shear_req_max_MPa": 27.849,
    "shear_req_window": "flexion",
    "shear_req_complete": true,
    "shear_req_source": "own",
    "reasons": [
-    "p148: flexion@ROM shear p99 16.3 MPa > 3.0"
+    "p148: flexion@ROM shear p99 16.6 MPa > 3.0"
    ],
    "rule": "PI 2026-11-18: flag + ranking by shear_req; gate after the bond-strength test"
   },
   "compression_under_friction": {
    "holds": true,
-   "sustained": 0.013605650360309106,
+   "sustained": 0.011847168039979818,
    "peak": {
-    "extension": 0.028874996708312718,
-    "flexion": 0.07275769685558729
+    "extension": 0.028838612270415693,
+    "flexion": 0.07215105908381983
    },
    "pooled": null
   },
-  "insertion_process": "production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)",
+  "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
    "extension": "stick memory (patch 6+7)",
    "flexion": "stick memory (patch 6+7)"

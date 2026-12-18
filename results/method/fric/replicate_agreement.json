@@ -3,7 +3,9 @@
   "physio_fric5r",
   "physio_relGr",
   "pilot_mu03r",
-  "pilot_mu03Gr"
+  "pilot_mu03Gr",
+  "pilot_g56Gr",
+  "pilot_g56Grdt"
  ],
  "groups": [
   {
@@ -36,21 +38,27 @@
     "flexion@mu0.3": {
      "values": {
       "p092": {
-       "set": "pilot_mu03r",
+       "set": "pilot_g56Gr",
        "eval_point": "fric",
-       "u_h": 0.8510094578503129,
-       "post": -0.8510094376358076
+       "u_h": 0.8735516926955091,
+       "post": -0.8735516859136745
+      },
+      "p117": {
+       "set": "pilot_g56Gr",
+       "eval_point": "fric",
+       "u_h": 0.8747439348506055,
+       "post": -0.8747439293063742
       },
       "p143": {
-       "set": "pilot_mu03r",
+       "set": "pilot_g56Gr",
        "eval_point": "fric",
-       "u_h": 0.8506143344373962,
-       "post": -0.85061430266864
+       "u_h": 0.8746505809074592,
+       "post": -0.874650569676607
       }
      },
      "same_eval_point": true,
-     "spread_u_h_mm": 0.00039512341291669806,
-     "spread_post_mm": 0.00039513496716758745
+     "spread_u_h_mm": 0.0011922421550963902,
+     "spread_post_mm": 0.0011922433926997433
     },
     "extension": {
      "values": {
@@ -80,21 +88,27 @@
     "extension@mu0.3": {
      "values": {
       "p092": {
-       "set": "pilot_mu03r",
+       "set": "pilot_g56Grdt",
        "eval_point": "rom",
-       "u_h": 0.529685516409666,
-       "post": 0.5296847796156551
+       "u_h": 0.5342779848559026,
+       "post": 0.5342772736715998
+      },
+      "p117": {
+       "set": "pilot_g56Gr",
+       "eval_point": "rom",
+       "u_h": 0.5294262572188422,
+       "post": 0.5294257851621006
       },
       "p143": {
-       "set": "pilot_mu03r",
+       "set": "pilot_g56Gr",
        "eval_point": "rom",
-       "u_h": 0.5293162017808306,
-       "post": 0.5293153706367989
+       "u_h": 0.5347210794939387,
+       "post": 0.5347206623253236
       }
      },
      "same_eval_point": true,
-     "spread_u_h_mm": 0.00036931462883538213,
-     "spread_post_mm": 0.0003694089788561783
+     "spread_u_h_mm": 0.005294822275096478,
+     "spread_post_mm": 0.005294877163222966
     }
    }
   },
@@ -126,15 +140,22 @@
     },
     "flexion@mu0.3": {
      "values": {
-      "p145": {
-       "set": "pilot_mu03r",
+      "p093": {
+       "set": "pilot_g56Gr",
        "eval_point": "fric",
-       "u_h": 0.8823380990709064,
-       "post": -0.882337879626278
+       "u_h": 0.8821460054435785,
+       "post": -0.8821457009123564
+      },
+      "p145": {
+       "set": "pilot_g56Gr",
+       "eval_point": "fric",
+       "u_h": 0.881498128810569,
+       "post": -0.8814978103130096
       }
      },
-     "computed": 1,
-     "note": "fewer than two replicates computed in these sets"
+     "same_eval_point": true,
+     "spread_u_h_mm": 0.0006478766330094698,
+     "spread_post_mm": 0.0006478905993468898
     },
     "extension": {
      "values": {
@@ -158,21 +179,21 @@
     "extension@mu0.3": {
      "values": {
       "p093": {
-       "set": "pilot_mu03r",
+       "set": "pilot_g56Gr",
        "eval_point": "rom",
-       "u_h": 0.6010593459932199,
-       "post": 0.6010585505557939
+       "u_h": 0.6229750182699533,
+       "post": 0.6229730778332981
       },
       "p145": {
-       "set": "pilot_mu03r",
+       "set": "pilot_g56Gr",
        "eval_point": "rom",
-       "u_h": 0.5989182461089262,
-       "post": 0.5989174188504605
+       "u_h": 0.6265342509786814,
+       "post": 0.6265320738877203
       }
      },
      "same_eval_point": true,
-     "spread_u_h_mm": 0.0021410998842936735,
-     "spread_post_mm": 0.0021411317053334766
+     "spread_u_h_mm": 0.003559232708728155,
+     "spread_post_mm": 0.0035589960544221144
     }
    }
   },
@@ -444,21 +465,21 @@
     "flexion@mu0.3": {
      "values": {
       "p077": {
-       "set": "pilot_mu03r",
+       "set": "pilot_g56Grdt",
        "eval_point": "fric",
-       "u_h": 0.23262030327734387,
-       "post": -0.2326201208971264
+       "u_h": 0.20893018356874188,
+       "post": -0.20892992718116596
       },
       "p139": {
-       "set": "pilot_mu03r",
+       "set": "pilot_g56Grdt",
        "eval_point": "fric",
-       "u_h": 0.23262030326532443,
-       "post": -0.23262012088509815
+       "u_h": 0.20928088797059696,
+       "post": -0.20928064923336867
       }
      },
      "same_eval_point": true,
-     "spread_u_h_mm": 1.2019440998045638e-11,
-     "spread_post_mm": 1.2028239515515793e-11
+     "spread_u_h_mm": 0.0003507044018550842,
+     "spread_post_mm": 0.00035072205220271213
     },
     "extension": {
      "values": {
@@ -482,21 +503,21 @@
     "extension@mu0.3": {
      "values": {
       "p077": {
-       "set": "pilot_mu03r",
+       "set": "pilot_g56Gr",
        "eval_point": "rom",
-       "u_h": 0.4460031759902157,
-       "post": 0.4460031601309474
+       "u_h": 0.44237616801346324,
+       "post": 0.44237615503923255
       },
       "p139": {
-       "set": "pilot_mu03r",
+       "set": "pilot_g56Gr",
        "eval_point": "rom",
-       "u_h": 0.4460031759470662,
-       "post": 0.44600316008779545
+       "u_h": 0.4423763808144366,
+       "post": 0.44237636789619816
       }
      },
      "same_eval_point": true,
-     "spread_u_h_mm": 4.3149539497022715e-11,
-     "spread_post_mm": 4.315192647652566e-11
+     "spread_u_h_mm": 2.128009733426417e-07,
+     "spread_post_mm": 2.1285696560902068e-07
     }
    }
   },
@@ -529,21 +550,21 @@
     "flexion@mu0.3": {
      "values": {
       "p060": {
-       "set": "pilot_mu03r",
+       "set": "pilot_g56Gr",
        "eval_point": "fric",
-       "u_h": 0.8370544678398323,
-       "post": -0.8370541806259475
+       "u_h": 0.8505686456446163,
+       "post": -0.850568444856237
       },
       "p072": {
-       "set": "pilot_mu03r",
+       "set": "pilot_g56Gr",
        "eval_point": "fric",
-       "u_h": 0.8368967023676773,
-       "post": -0.836896391270162
+       "u_h": 0.8528145653893273,
+       "post": -0.8528143116131822
       }
      },
      "same_eval_point": true,
-     "spread_u_h_mm": 0.00015776547215495818,
-     "spread_post_mm": 0.00015778935578547593
+     "spread_u_h_mm": 0.002245919744711,
+     "spread_post_mm": 0.0022458667569452695
     },
     "extension": {
      "values": {
@@ -567,21 +588,21 @@
     "extension@mu0.3": {
      "values": {
       "p060": {
-       "set": "pilot_mu03r",
+       "set": "pilot_g56Gr",
        "eval_point": "rom",
-       "u_h": 0.505347046825665,
-       "post": 0.5053445671872578
+       "u_h": 0.5031941207750249,
+       "post": 0.5031924495375049
       },
       "p072": {
-       "set": "pilot_mu03r",
+       "set": "pilot_g56Gr",
        "eval_point": "rom",
-       "u_h": 0.5041803269010254,
-       "post": 0.5041781114441057
+       "u_h": 0.5008561803358108,
+       "post": 0.5008544233637777
       }
      },
      "same_eval_point": true,
-     "spread_u_h_mm": 0.0011667199246395699,
-     "spread_post_mm": 0.001166455743152106
+     "spread_u_h_mm": 0.0023379404392140923,
+     "spread_post_mm": 0.002338026173727137
     }
    }
   },
@@ -620,22 +641,28 @@
     },
     "flexion@mu0.3": {
      "values": {
-      "p100": {
-       "set": "pilot_mu03r",
+      "p086": {
+       "set": "pilot_g56Gr",
        "eval_point": "fric",
-       "u_h": 0.8798097386795485,
-       "post": -0.8798095247511443
+       "u_h": 0.916101937958177,
+       "post": -0.9161018751289306
+      },
+      "p100": {
+       "set": "pilot_g56Gr",
+       "eval_point": "fric",
+       "u_h": 0.9168135834329115,
+       "post": -0.9168135374221051
       },
       "p142": {
-       "set": "pilot_mu03r",
+       "set": "pilot_g56Grdt",
        "eval_point": "fric",
-       "u_h": 0.88812425374033,
-       "post": -0.8881241187135686
+       "u_h": 0.9060441584833783,
+       "post": -0.906044095128577
       }
      },
      "same_eval_point": true,
-     "spread_u_h_mm": 0.008314515060781513,
-     "spread_post_mm": 0.008314593962424288
+     "spread_u_h_mm": 0.010769424949533257,
+     "spread_post_mm": 0.010769442293528164
     },
     "extension": {
      "values": {
@@ -659,27 +686,27 @@
     "extension@mu0.3": {
      "values": {
       "p086": {
-       "set": "pilot_mu03r",
+       "set": "pilot_g56Grdt",
        "eval_point": "rom",
-       "u_h": 0.46008871693151016,
-       "post": 0.46008832781939096
+       "u_h": 0.4435603239896306,
+       "post": 0.4435603174049398
       },
       "p100": {
-       "set": "pilot_mu03r",
+       "set": "pilot_g56Gr",
        "eval_point": "rom",
-       "u_h": 0.4610732379001161,
-       "post": 0.4610727115211687
+       "u_h": 0.4474895532919689,
+       "post": 0.4474894957780247
       },
       "p142": {
-       "set": "pilot_mu03r",
+       "set": "pilot_g56Gr",
        "eval_point": "rom",
-       "u_h": 0.46053273640281334,
-       "post": 0.46053211754273504
+       "u_h": 0.44945044521493055,
+       "post": 0.44945039564326
       }
      },
      "same_eval_point": true,
-     "spread_u_h_mm": 0.000984520968605962,
-     "spread_post_mm": 0.0009843837017777246
+     "spread_u_h_mm": 0.005890121225299971,
+     "spread_post_mm": 0.005890078238320218
     }
    }
   },
@@ -712,21 +739,21 @@
     "flexion@mu0.3": {
      "values": {
       "p051": {
-       "set": "pilot_mu03r",
+       "set": "pilot_g56Gr",
        "eval_point": "fric",
-       "u_h": 0.8596794089859627,
-       "post": -0.8596790694719243
+       "u_h": 0.8574616499066261,
+       "post": -0.8574613634640644
       },
       "p075": {
-       "set": "pilot_mu03r",
+       "set": "pilot_g56Gr",
        "eval_point": "fric",
-       "u_h": 0.8536567186687308,
-       "post": -0.85365629630605
+       "u_h": 0.858447262538339,
+       "post": -0.8584469522658978
       }
      },
      "same_eval_point": true,
-     "spread_u_h_mm": 0.006022690317231905,
-     "spread_post_mm": 0.0060227731658742956
+     "spread_u_h_mm": 0.0009856126317129288,
+     "spread_post_mm": 0.0009855888018334147
     },
     "extension": {
      "values": {
@@ -750,21 +777,21 @@
     "extension@mu0.3": {
      "values": {
       "p051": {
-       "set": "pilot_mu03r",
+       "set": "pilot_g56Gr",
        "eval_point": "rom",
-       "u_h": 0.6205134705253287,
-       "post": 0.6205099268923919
+       "u_h": 0.6077624506308088,
+       "post": 0.6077584376321135
       },
       "p075": {
-       "set": "pilot_mu03r",
+       "set": "pilot_g56Gr",
        "eval_point": "rom",
-       "u_h": 0.6209585542487396,
-       "post": 0.6209551582250997
+       "u_h": 0.5972631784950142,
+       "post": 0.5972590894948637
       }
      },
      "same_eval_point": true,
-     "spread_u_h_mm": 0.0004450837234108995,
-     "spread_post_mm": 0.00044523133270779613
+     "spread_u_h_mm": 0.010499272135794602,
+     "spread_post_mm": 0.010499348137249731
     }
    }
   }
@@ -772,10 +799,10 @@
  "note": "Replicate agreement under one window set (PI 2026-11-11 decision 4, platform layer: \u300c\u540c\u4e00\u500b\u8a2d\u8a08\u80fd\u6709\u7a69\u5b9a\u7684\u6a21\u64ec\u7d50\u679c\u6578\u503c\u300d).",
  "summary": {
   "groups": 9,
-  "windows_with_two_or_more": 31,
+  "windows_with_two_or_more": 32,
   "windows_disagreeing_or_mixed_eval_point": 0,
   "tolerance_mm": 0.031,
-  "windows_disagreeing_over_0p005_or_mixed_eval_point": 5,
+  "windows_disagreeing_over_0p005_or_mixed_eval_point": 7,
   "worst_spread_u_h_mm": 0.012415672940065736,
   "criterion": "same evaluation point and |spread| <= 0.031 mm (expanded uncertainty U of the read-out, results/method/fric/precision_budget.json; item 19 applied 2026-12-07, was 0.005); larger spreads are platform [\u6578\u503c] items, not design results"
  }

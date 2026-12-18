@@ -186,7 +186,7 @@ def _small_step_whitelist():
             if x['class_small'] == '算得出': wl[(x['design'], x['window'])] = 'pilot_mu03rdt5'
     else: wl = {}                                                     # registered rule: only after 通過
     return wl
-SMALL_STEP = _small_step_whitelist(); small_step_log = []
+SMALL_STEP = _small_step_whitelist(); small_step_log = []; small_step_rows = []
 for (p_, wn_), s_ in sorted(SMALL_STEP.items()):
     cur = best.get((p_, wn_))
     if cur is not None and cur['set'] in MU03_SETS and (cur.get('rom_reached') or cur.get('fric_reached')):
@@ -202,12 +202,67 @@ for (p_, wn_), s_ in sorted(SMALL_STEP.items()):
                 tied_translation_mm=math.hypot(*t_['cage_translation_tied_mm'][:2]) if t_ else None, tied_source=t_['source'] if t_ else None)
     row_.update(at_intact_rom(cd_, wn_))
     if not (row_.get('rom_reached') or row_.get('fric_reached')): small_step_log.append(dict(design=p_, window=wn_, used=False, why='no evaluation point in this program')); continue
-    best[(p_, wn_)] = row_
+    best[(p_, wn_)] = row_; small_step_rows.append(row_)
     small_step_log.append(dict(design=p_, window=wn_, used=True, set=s_, eval_point='1.5Nm' if row_['fric_reached'] else 'ROM', replaced_set=(cur or {}).get('set')))
 json.dump(small_step_log, open(os.path.join(OUT, 'small_step_slots.json'), 'w'), indent=1)
 # 2026-12-15 (QA D-20261215-11): the used small-step rows go into compare.json too. fric_compression.py takes t_rom from compare.json; without
 # these rows the 9 extension slots judged at intact ROM got no compression read (holds None) although the rule (2026-12-08) reads at that state.
-rows += [best[(x['design'], x['window'])] for x in small_step_log if x['used']]
+rows += small_step_rows
+# G56 switch-over (pre-registration results/method/fric/G56_PREREGISTRATION.md, PI pending item 56; stage 2 通過 45 of 45, audit
+# results/method/fric/G56_CONCLUSION_AUDIT.md 通過 2026-12-18): the step-release designs are recomputed with process G (staged release, all steps
+# dynamic, stick memory in the insertion; parents pilot_g56G, p014 reuses pilot_rel49G). Whole-design switch: a design listed in the stage-2
+# read-out whose flexion AND extension G windows both reach an evaluation point takes both G windows; they override every earlier slot of those two
+# windows (pilot_mu03r, pilot_mu03rN and the small-step slots). Per window: the full-Newton route-E window (pilot_g56Gr, p014 pilot_rel49Gr) when it
+# reaches an evaluation point - also when it stopped with an error after that point (8 flexion windows, monotonic to the evaluation state,
+# results/method/fric/g56_describe.json) - else the small-window-step window (pilot_g56Grdt, window_dt 0.005). A design with one G window not
+# computable keeps its production windows, annotated 製程 G 算不出（第 56 題）/ 放開步驟增量未收斂（REL56）. Other windows (p062 LB / AR at mu 0.35) stay.
+# The class change of a design is the process + release increment + window solver together (G56 audit, cannot-claim list).
+G56_SETS = ('pilot_g56Gr', 'pilot_g56Grdt', 'pilot_rel49Gr')
+for s_ in G56_SETS:
+    MU[s_] = 0.3; WINDOW_LAW[s_] = 'stick memory (patch 6+7)'; WINDOW_DRIVE[s_] = WINDOW_DRIVE['physio_fric5r']; PROCESS[s_] = PROCESS['physio_relG'] + '; staged release (G56, PI pending item 56)'
+def _g56_designs():
+    f_ = os.path.join(OUT, 'g56_readout.json')
+    if not os.path.exists(f_): return []
+    st = json.load(open(f_)).get('stage2') or {}
+    return sorted(st.get('rows', {})) if (st.get('n_computed') or 0) >= 40 else []     # registered stage-2 rule: switch only after >= 40 of 45 computable
+def _g56_row(s_, p_, wn_):
+    cd_ = R + f'{s_}/{p_}/w_{wn_}'
+    if not os.path.exists(cd_ + '/case.xplt'): return None
+    f_ = one(cd_)
+    if not f_: return None
+    r_ = json.load(open(f_))['windows'].get(wn_)
+    if not isinstance(r_, dict): return None
+    u_ = r_['cage_translation_tied_mm']; t_ = tied.get(p_, {}).get(wn_)
+    row_ = dict(set=s_, design=p_, case_dir=p_, window=wn_, insertion_process=PROCESS.get(s_), window_law=WINDOW_LAW.get(s_), window_drive=WINDOW_DRIVE.get(s_),
+                fric_reached=r_['target_reached'], fric_M=r_['M_at_target'], fric_translation_mm=math.hypot(u_[0], u_[1]), fric_posterior_mm=-u_[0], window_check=r_.get('window_check'),
+                fric_mu_from_tractions=r_['mu_squeeze'], tied_mu_squeeze=t_['mu_squeeze'] if t_ else None, tied_slip_bound_mm=t_['one_face_slip_bound_mm'] if t_ else None,
+                tied_translation_mm=math.hypot(*t_['cage_translation_tied_mm'][:2]) if t_ else None, tied_source=t_['source'] if t_ else None)
+    try: row_.update(at_intact_rom(cd_, wn_))
+    except Exception as ex: row_['rom_error'] = str(ex)[:120]
+    return row_
+best_preG56 = dict(best)   # slots before the switch: the mu 0.35 -> 0.3 shift statistic below stays on the same production-process pairs it was measured on
+g56_log, g56_rows = [], []
+for p_ in _g56_designs():
+    new_ = {}
+    for wn_ in REQ:
+        full_set = 'pilot_rel49Gr' if p_ == 'p014' else 'pilot_g56Gr'; rf = _g56_row(full_set, p_, wn_)
+        if rf is not None and (rf.get('fric_reached') or rf.get('rom_reached')):
+            err_ = log_tail(full_set, p_, wn_)[0]; new_[wn_] = rf; rf['g56'] = dict(source=f'{full_set}/{p_}', window_solver='full Newton (max_ups 0)', end='error after the evaluation point' if err_ else 'normal')
+            continue
+        rs = _g56_row('pilot_g56Grdt', p_, wn_)
+        if rs is not None and (rs.get('fric_reached') or rs.get('rom_reached')):
+            new_[wn_] = rs; rs['g56'] = dict(source=f'pilot_g56Grdt/{p_}', window_solver='quasi-Newton (BFGS, max_ups 10), window_dt 0.005', end='error' if log_tail('pilot_g56Grdt', p_, wn_)[0] else 'normal',
+                                             full_newton=dict(source=f'{full_set}/{p_}', why='no evaluation point'))
+    if len(new_) < len(REQ):
+        g56_log.append(dict(design=p_, used=False, why='a G window has no evaluation point', windows=sorted(new_))); continue
+    for wn_, row_ in new_.items():
+        cur = best.get((p_, wn_)) or {}
+        row_['g56']['replaced'] = dict(set=cur.get('set'), case_dir=cur.get('case_dir'), small_step=bool(cur.get('small_step')), fallback=bool(cur.get('fallback')))
+        best[(p_, wn_)] = row_; g56_rows.append(row_)
+    g56_log.append(dict(design=p_, used=True, windows={w: dict(source=r['g56']['source'], eval_point='1.5Nm' if r['fric_reached'] else 'ROM', replaced_set=r['g56']['replaced']['set']) for w, r in new_.items()}))
+json.dump(g56_log, open(os.path.join(OUT, 'g56_slots.json'), 'w'), indent=1)
+G56_NOT_COMPUTABLE = {x['design'] for x in g56_log if not x['used']}
+rows += g56_rows
 json.dump(rows, open(os.path.join(OUT, 'compare.json'), 'w'), indent=1)
 verd = {}
 for (p, wn), r in sorted(best.items()):
@@ -224,9 +279,9 @@ for (p, wn), r in sorted(best.items()):
     uh, post = (r['fric_translation_mm'], r['fric_posterior_mm']) if ev_point == '1.5Nm' else ((r['u_h_at_rom'], r['post_at_rom']) if ev_point == 'ROM' else (None, None))
     if ev_point and (uh > LIM_ANY or post > GREY_HI): bad.append(f'{wn}@{ev_point} u_h {uh:.2f} post {post:.2f}')
     elif ev_point and GREY_LO <= post <= GREY_HI: grey.append(f'{wn}@{ev_point} post {post:.3f} in grey zone [{GREY_LO}, {GREY_HI}]')
-    d['windows'][wn] = dict(set=r['set'], case_dir=r.get('case_dir'), window_drive=r.get('window_drive'), window_solver=SOLVER(r['set']), grey_sub=(None if post is None else ('grey-low' if GREY_LO <= post < 0.50 else 'grey-high' if 0.50 <= post <= GREY_HI else None)), usable=usable, eval_point=ev_point, monotonic=(r.get('window_check') or {}).get('monotonic'),
+    d['windows'][wn] = dict(set=r['set'], case_dir=r.get('case_dir'), window_drive=r.get('window_drive'), window_solver=(r['g56']['window_solver'] if r.get('g56') else SOLVER(r['set'])), grey_sub=(None if post is None else ('grey-low' if GREY_LO <= post < 0.50 else 'grey-high' if 0.50 <= post <= GREY_HI else None)), usable=usable, eval_point=ev_point, monotonic=(r.get('window_check') or {}).get('monotonic'),
                             u_h_at_rom=r.get('u_h_at_rom'), post_at_rom=r.get('post_at_rom'), u_h_at_1p5Nm=r.get('fric_translation_mm'), post_at_1p5Nm=r.get('fric_posterior_mm'),
-                            rot_max_deg=r.get('rot_max_deg'), bad=bad, grey=grey, fallback=r.get('fallback'), insertion_process=r.get('insertion_process'), window_law=r.get('window_law'), small_step=r.get('small_step'))
+                            rot_max_deg=r.get('rot_max_deg'), bad=bad, grey=grey, fallback=r.get('fallback'), insertion_process=r.get('insertion_process'), window_law=r.get('window_law'), small_step=r.get('small_step'), g56=r.get('g56'))
     d['reasons'] += bad; d.setdefault('grey', []).extend(grey)
 for p, d in verd.items():
     d['missing'] = [w for w in REQ if not d['windows'].get(w, {}).get('usable')]
@@ -289,22 +344,25 @@ for _d in verd.values():                          # audit D-20261121-B1/7: every
         if _w.get('set'): _w['mu'] = MU.get(_w['set'], 0.35)
 best35 = {}
 for r in rows:                                   # the winner per (design, window) WITHOUT the mu 0.3 sets = the mu 0.35 result kept on file
-    if 'note' in r or r['set'] in FALLBACK_ONLY or r['set'] in MU03_SETS or r['set'] in SMALL_STEP_SETS: continue   # small-step rows are mu 0.3 (in compare.json since QA D-20261215-11)
+    if 'note' in r or r['set'] in FALLBACK_ONLY or r['set'] in MU03_SETS or r['set'] in SMALL_STEP_SETS or r['set'] in G56_SETS: continue   # small-step and G56 rows are mu 0.3 (in compare.json)
     k = (r['design'], r['window']); _key = (r['set'] in STICK_SETS, bool(r.get('fric_reached') or r.get('rom_reached')) if r['set'] in STICK_SETS else False, RANK[r['set']])
     if k not in best35 or _key > best35[k][0]: best35[k] = (_key, r)
-_shifts = []
+_shifts, _uh = [], []
 for (p, wn), (_, r35) in best35.items():
     w = verd.get(p, {}).get('windows', {}).get(wn)
     if not w: continue
     w['mu'] = MU.get(w['set'], 0.35)
-    if w['set'] in MU03_SETS:
-        e, post35, uh35 = _ev(r35); w['mu035'] = dict(set=r35['set'], case_dir=r35.get('case_dir'), eval_point=e, posterior_mm=post35, u_h_mm=uh35)
-        e3_, post3, _u = _ev(dict(fric_reached=w['eval_point'] == '1.5Nm', fric_posterior_mm=w.get('post_at_1p5Nm'), rom_reached=w['eval_point'] == 'ROM', post_at_rom=w.get('post_at_rom')))
+    e, post35, uh35 = _ev(r35)
+    if w['set'] in MU03_SETS: w['mu035'] = dict(set=r35['set'], case_dir=r35.get('case_dir'), eval_point=e, posterior_mm=post35, u_h_mm=uh35)
+    # the shift statistic uses the mu 0.3 production-process slot of this window (before the G56 switch-over; identical to the window itself
+    # where no switch happened), so the G56 switch does not shrink the sample (58 pairs) it was measured on
+    r3 = best_preG56.get((p, wn))
+    if r3 is not None and r3['set'] in MU03_SETS:
+        e3_, post3, uh3 = _ev(r3)
         if post35 is not None and post3 is not None and e == e3_ and post35 > 0: _shifts.append(post3 - post35)
+        if uh35 is not None and uh3 is not None and e == e3_: _uh.append(uh3 - uh35)
 MU_SHIFT_MAX = max(_shifts) if _shifts else None
 # advisor 2026-11-20: the any-direction limit too - largest observed growth of the in-plane translation u_h from mu 0.35 to 0.3 (same evaluation point)
-_uh = [(w.get('u_h_at_1p5Nm') if w['eval_point'] == '1.5Nm' else w.get('u_h_at_rom')) - w['mu035']['u_h_mm'] for d_ in verd.values() for w in d_.get('windows', {}).values()
-       if w.get('mu035') and w['mu035'].get('u_h_mm') is not None and w['mu035']['eval_point'] == w['eval_point'] and (w.get('u_h_at_1p5Nm') if w['eval_point'] == '1.5Nm' else w.get('u_h_at_rom')) is not None]
 MU_SHIFT_UH_MAX = max(_uh) if _uh else None
 # a mu 0.3 window that exists but lost its slot (did not reach an evaluation point) -> the design stays on mu 0.35 there, flagged (no silent fallback)
 _mu03_rows = {(r['design'], r['window']): r for r in rows if r['set'] in MU03_SETS}
@@ -329,6 +387,7 @@ for p, d in verd.items():
         elif x.get('mu', 0.35) == 0.35 and ((MU_SHIFT_MAX and post > 0 and any(post < L - BOUNDARY <= post + MU_SHIFT_MAX for L in (GREY_LO, GREY_HI))) or
                                            (MU_SHIFT_UH_MAX and uh is not None and uh < LIM_ANY - BOUNDARY <= uh + MU_SHIFT_UH_MAX)):
             d.setdefault('mu03_not_run', []).append(f'{w}@{x["eval_point"]} mu 0.35 post {post:.3f} u_h {uh:.3f} + largest observed 0.35->0.3 shift (post {MU_SHIFT_MAX:.3f}, u_h {MU_SHIFT_UH_MAX:.3f}) reaches a line: rerun at mu 0.3 needed')
+    if p in G56_NOT_COMPUTABLE: d['g56_note'] = '製程 G 算不出（第 56 題）；放開步驟增量未收斂（REL56）：判定仍用一步放開的正式窗口'
     if d.get('boundary'): d['boundary_note'] = f'邊界：距 0.45 / 0.55 毫米線 {BOUNDARY} 毫米以內（讀值的擴展不確定度 U；PI 2026-11-20 decision 9，帶寬依待決第 19 項於 2026-12-07 套用）'
 # 2026-11-11 replicates: designs built from byte-identical decks (same launched_feb.sha256 / case.feb hash of the production build) are one design;
 # their outcomes differ only by run-to-run numerical variability (p050 / p068 / p084 / p127: one passes both windows, three have a window that

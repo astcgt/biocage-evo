@@ -1,69 +1,100 @@
 {
- "case": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/physio_fric5r/p142/w_flexion",
+ "case": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/pilot_g56Grdt/p142/w_flexion",
  "windows": {
   "flexion": {
-   "t": 3.7687333124414844,
+   "t": 3.796837084611722,
    "target_reached": true,
    "M_at_target": -1500.0,
-   "mu_squeeze": 0.015527699637780088,
-   "net_push_N": 4.839822627612024,
-   "net_twist_Nmm": 0.4445215102064179,
-   "N_total": 314.61435614925745,
-   "one_face_slip_bound_mm": 1.2482470376149382,
+   "mu_squeeze": 0.0040135772646723985,
+   "net_push_N": 1.203900931364372,
+   "net_twist_Nmm": 0.8032945219248597,
+   "N_total": 312.9504101027486,
+   "one_face_slip_bound_mm": 1.3532238951568454,
    "cage_translation_tied_mm": [
-    0.8171550906089897,
-    -0.00048676924707161085,
-    -0.01642966869029603
+    0.906044095128577,
+    -0.000338828114505566,
+    -0.02516155809410259
    ],
    "t19_available": true,
    "posterior_rim_n": 3302.0,
    "posterior_rim_translation_mm": [
-    0.8998774061205168,
-    -0.00043655749541840494,
-    0.15900560306634026
+    0.9973284942558134,
+    -0.00040666749406819823,
+    0.1631107133576822
    ],
-   "posterior_rim_posterior_mm": -0.8998774061205168,
-   "posterior_most_node_posterior_mm": -0.6182202416337887,
-   "posterior_rim_minus_mean_mm": 0.08272233082795098,
+   "posterior_rim_posterior_mm": -0.9973284942558134,
+   "posterior_most_node_posterior_mm": -0.671326709470822,
+   "posterior_rim_minus_mean_mm": 0.09128442433554493,
    "hard_fit_n": 20076.0,
    "hard_phi": 1.0,
    "hard_fit_translation_mm": [
-    0.8413152041326988,
-    1.2535016187813884e-05,
-    -0.022143890339102967
+    0.9439559412121098,
+    0.00016218366519696716,
+    -0.03723983936195216
    ],
-   "hard_fit_rotation_deg": 2.9862126018927757,
-   "hard_fit_rotation_z_deg": 0.016005567518831355,
-   "hard_fit_rms_mm": 0.1942577649694635,
-   "hard_fit_minus_mean_mm": 0.024165272480322113,
-   "hard_local_max_inplane_mm": 0.6152267733974929,
+   "hard_fit_rotation_deg": 3.324625283734784,
+   "hard_fit_rotation_z_deg": 0.028408900860682793,
+   "hard_fit_rms_mm": 0.23132555808131336,
+   "hard_fit_minus_mean_mm": 0.03791515644432015,
+   "hard_local_max_inplane_mm": 0.8198550323297812,
    "eval": {
-    "t_a": 3.76655192,
-    "M_a": -1475.59247182,
-    "t_b": 3.76976779,
-    "M_b": -1511.57473533,
-    "frac": 0.6783210893115931,
+    "t_a": 3.79671471,
+    "M_a": -1497.97662189,
+    "t_b": 3.79834836,
+    "M_b": -1524.98787531,
+    "frac": 0.07490870854967036,
     "coarse": false,
-    "invalid": []
+    "invalid": [
+     [
+      3.92063229,
+      9.618999999982947e-05,
+      -2508.66570837,
+      "dt"
+     ],
+     [
+      3.92079453,
+      7.781000000006699e-05,
+      -2508.79862567,
+      "dt"
+     ],
+     [
+      3.92255437,
+      9.01600000000613e-05,
+      -2511.91987819,
+      "dt"
+     ],
+     [
+      3.92272651,
+      8.549000000002138e-05,
+      -2512.15798579,
+      "dt"
+     ],
+     [
+      3.92289142,
+      8.05399999999068e-05,
+      -2512.55347667,
+      "dt"
+     ]
+    ]
    },
    "window_check": {
-    "n_rows": 179,
-    "n_invalid": 0,
+    "n_rows": 600,
+    "n_invalid": 5,
     "n_dyn": 0,
-    "dt_min": 0.0005029300000001236,
-    "monotonic": true,
+    "dt_min": 0.00010843999999998744,
+    "monotonic": false,
     "rb_res_max": 0.0,
-    "rb_fres_max": 3.7755542554315,
+    "rb_fres_max": 16.8020516102268,
     "t_last": 4.0,
     "complete": true
    }
   }
  },
  "provenance": {
-  "git": "7cd24746d01363f48fbe4255f3fd6548eb356799",
+  "git": "1a0cdc64619d0e82ce6d2b14348d5162c29b7ade",
   "script_dirty": false,
   "script_sha256": "6ae52596d92f6c0cb51def6ed9375b33e314b0016541e880ef77e977810c9dab",
-  "case_feb": "f2c42f139ad44341874d5d47368b7a0279454745454db5dee819bdd85b9b253f",
-  "case_xplt": "043e2ad43ca1867b01648928acccd8a13af82181a86a372c87c2c8df387a4c8c"
+  "case_feb": "becfae835f16fbe21d452f4053bb3f56a414fff91357d26f8bf747f238378efe",
+  "case_xplt": "d02af301ca8f4b9ff68effa954a167402a87a9904e5a5a2d93d6714934a2b452"
  }
 }

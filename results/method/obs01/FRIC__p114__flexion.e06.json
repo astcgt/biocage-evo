@@ -6,40 +6,36 @@
  "sig_hard_MPa": 15.0,
  "limit_MPa": 2.6999999999999997,
  "limit_rule": "0.18 x sig_hard (PI 2026-11-03 item 7, secondary; short-term strength proxied by the wet yield parameter - provisional)",
- "sustained": {
-  "p99": 11.779835391472144,
-  "max": 16.504183860486418,
-  "n": 11147
- },
- "t_sustained": 3.5,
- "t_last": 4.0,
+ "sustained": null,
+ "t_sustained": 2.5,
+ "t_last": 3.9963455200195312,
  "windows": {
   "flexion": {
-   "peak_p99": 59.348336899783014,
-   "peak_max": 94.82513612557192,
+   "peak_p99": 58.68030678053396,
+   "peak_max": 99.09345704443037,
    "reached": true,
-   "t_eval": 3.8306321240318666,
+   "t_eval": 3.836768021166568,
    "window_check": {
-    "n_rows": 158,
+    "n_rows": 135,
     "n_invalid": 0,
     "n_dyn": 0,
-    "dt_min": 0.00031930000000013337,
-    "monotonic": true,
+    "dt_min": 0.0005557299999998655,
+    "monotonic": false,
     "rb_res_max": 0.0,
-    "rb_fres_max": 2.2679226897533744,
-    "t_last": 4.0,
-    "complete": true
+    "rb_fres_max": 54.068193951122986,
+    "t_last": 3.99634563,
+    "complete": false
    }
   }
  },
- "peak_p99": 59.348336899783014,
- "within_sustained": false,
+ "peak_p99": 58.68030678053396,
+ "within_sustained": null,
  "within_peak": false,
  "provenance": {
-  "git": "7cd24746d01363f48fbe4255f3fd6548eb356799",
+  "git": "1a0cdc64619d0e82ce6d2b14348d5162c29b7ade",
   "script_dirty": false,
   "script_sha256": "6ae52596d92f6c0cb51def6ed9375b33e314b0016541e880ef77e977810c9dab",
-  "case_feb": "b725056ec752ff52ec7e24cc67b9a13999714fba6f550c7a2b4f990943dc540b",
-  "case_xplt": "2b0e90419a2163e42ecff8e38af5590885634e6a3ed0156ddd7cf602544ec968"
+  "case_feb": "5fd5d82ce3eb6f48f5c7d3ac3d9814c8068d69385a6c78071b31a81530c55b37",
+  "case_xplt": "988a408bfe1b5c60e329bb7827c121416d3cc08d932a67c1911d2c0b48be13e5"
  }
 }

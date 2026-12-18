@@ -14,7 +14,7 @@ groups = collections.defaultdict(set)
 for p, d in verd.items():
     if p.startswith('_') or not d.get('replicates'): continue
     groups[d['replicates']['deck_sha256']].update([p] + list(d['replicates']['designs']))
-MU = lambda s: 0.3 if 'mu03' in s else 0.35      # pilot_mu03r / pilot_mu03Gr = the route-E recipe at mu 0.3 (PI 2026-11-20 decision 9)
+MU = lambda s: 0.3 if ('mu03' in s or 'g56' in s or 'rel49' in s) else 0.35      # pilot_mu03r / pilot_mu03Gr = the route-E recipe at mu 0.3 (PI 2026-11-20 decision 9); G56 sets (pilot_g56Gr / pilot_g56Grdt / pilot_rel49Gr) run at mu 0.3 too (2026-12-18)
 def readout(r):
     if r.get('fric_reached'): return 'fric', r.get('fric_translation_mm'), r.get('fric_posterior_mm')
     if r.get('rom_reached'): return 'rom', r.get('u_h_at_rom'), r.get('post_at_rom')
