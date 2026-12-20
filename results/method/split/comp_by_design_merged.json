@@ -3196,9 +3196,9 @@
    }
   },
   "source": "physio_rot_split4/p036_gpu2/w_AR_left",
-  "verdict": "open",
-  "class": "[\u6578\u503c]/pass-not-reproduced",
-  "reason": "\u540c\u8f38\u5165\u63db\u57f7\u884c\u7dd2\u6578\u91cd\u8dd1\u4e0d\u7a69\u5b9a\uff08NUMSTAB\uff0cU = 0.031 mm\uff09\uff1ap036 8 \u5708\u5cf0\u503c\u5dee 0.0320 mm\uff1bPI 2026-12-14\u300c\u9700\u8981\u89e3\u6c7a\u4e26\u78ba\u5b9a\u6578\u503c\u7a69\u5b9a\u8207\u6b63\u78ba\u300d\uff1a\u8981\u7b49\u53e6\u4e00\u4efd\u9810\u5148\u8a3b\u518a\u7684\u4fee\u6b63\u6b65\u9a5f\u8b49\u660e\u8b80\u503c\u7a69\u5b9a\u624d\u7b97\u901a\u904e",
+  "verdict": "pass",
+  "class": "PASS",
+  "reason": "8 \u5708\uff1ap036 steady\uff1b8-cycle total posterior drift 0.123 mm at the extension peak (the rule reads only the last two changes)\uff1ball 7 cycle-to-cycle changes posterior\uff1bNUMSTAB \u4e0d\u7a69\u5b9a\uff0c\u4fee\u6b63\u6b65\u9a5f CYC8P036 \u901a\u904e\uff1a8 \u5708\u7d00\u9304\u6539\u7528 pilot_cyc8m03rNdt/p036 (run A, window step 0.005, 6 threads)\uff08steady\uff0c\u6700\u5927 0.593 mm\uff09",
   "gates": {
    "tied_screening": {
     "verdict": "pass",
@@ -3297,6 +3297,21 @@
     "all 7 cycle-to-cycle changes posterior"
    ],
    "pooled": null
+  },
+  "cycles_8_fix": {
+   "source": "pilot_cyc8m03rNdt/p036 (run A, window step 0.005, 6 threads)",
+   "state": "steady",
+   "max_inplane_mm": 0.5932964239300996,
+   "peak_posterior_mm": [
+    0.5307467027337366,
+    0.5582379500822183,
+    0.5694120166838526,
+    0.5797773712217393,
+    0.5830287722470879,
+    0.5904472510654627,
+    0.5949049613821599,
+    0.5955183120333777
+   ]
   },
   "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
@@ -6736,9 +6751,9 @@
    }
   },
   "source": "physio_rot/p066_gpu4",
-  "verdict": "open",
-  "class": "[\u6578\u503c]/cycles-not-computable",
-  "reason": "8 \u5708\u7b97\u4e0d\u51fa\uff08CYC8M03\uff1a\u6c42\u89e3\u5668\u5728\u7b2c 8 \u5708\u524d\u505c\u7b97\uff0cp066 t 3.57\u3001\u5f8c\u4f38\u5cf0\u503c 0 \u500b\uff09\uff1b\u6578\u503c\u554f\u984c\uff0c\u4e0d\u662f\u8a2d\u8a08\u5931\u6557",
+  "verdict": "fail",
+  "class": "DESIGN/cyclic-ratcheting",
+  "reason": "8 \u5708\uff08\u88fd\u7a0b G \u6bcd\u6d41\u7a0b\uff0cCYC8G p066\uff09\uff1a\u6301\u7e8c\u7d2f\u7a4d\uff1bPI 2026-12-18 \u7b2c 69 \u984c\u7532",
   "gates": {
    "tied_screening": {
     "verdict": "pass",
@@ -6816,6 +6831,25 @@
    "over_limit_peaks": null,
    "small_step": null,
    "pooled": null
+  },
+  "cycles_8_G": {
+   "source": "pilot_cyc8g56GNdt/p066 (run A, process-G parent, window step 0.005, 6 threads)",
+   "design": "p066",
+   "verdict": "\u6301\u7e8c\u7d2f\u7a4d",
+   "state": "ratcheting",
+   "max_inplane_mm": 0.9231816836533292,
+   "peak_posterior_mm": [
+    0.5880590888761602,
+    0.6419684424002795,
+    0.6824832443774816,
+    0.698779603404885,
+    0.7348572012634476,
+    0.7776202725324908,
+    0.8311427203477019,
+    0.9398593044767914
+   ],
+   "comparison": {},
+   "why": []
   },
   "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
@@ -10490,9 +10524,9 @@
    }
   },
   "source": "physio_rot_split3/p100_gpu3/w_AR_left",
-  "verdict": "open",
-  "class": "[\u89c0\u6e2c]/cycles-not-run",
-  "reason": "8 \u5708\u904b\u7b97\u6c92\u6709\u8dd1\uff08PI 2026-12-08 \u7b2c 20 \u984c\uff1a8 \u5708\u5167\u7a69\u5b9a\u6216\u6536\u6582\u4e2d\u662f\u901a\u904e\u7684\u5fc5\u8981\u689d\u4ef6\uff1b\u4e0d\u4ee5\u7f3a\u5e2d\u5224\u901a\u904e\uff09",
+  "verdict": "fail",
+  "class": "DESIGN/cyclic-displacement-limit-lowerbound",
+  "reason": "8 \u5708\uff08\u88fd\u7a0b G \u6bcd\u6d41\u7a0b\uff0cCYC8G p086\uff09\uff1a\u8d85\u904e\u4f4d\u79fb\u9650\u503c\uff08\u4e0b\u754c\uff09\uff1bPI 2026-12-17 \u7b2c 68 \u984c (b)",
   "duplicates": [
    "p100",
    "p142"
@@ -10556,6 +10590,16 @@
     "p100",
     "p142"
    ]
+  },
+  "cycles_8_G": {
+   "source": "pilot_cyc8g56GNdt/p086 (run A, process-G parent, window step 0.005, 6 threads)",
+   "design": "p086",
+   "verdict": "\u8d85\u904e\u4f4d\u79fb\u9650\u503c\uff08\u4e0b\u754c\uff09",
+   "state": null,
+   "max_inplane_mm": 1.1277717656667092,
+   "peak_posterior_mm": [],
+   "comparison": {},
+   "why": []
   },
   "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
@@ -12279,9 +12323,9 @@
    }
   },
   "source": "physio_rot_split3/p100_gpu3/w_AR_left",
-  "verdict": "open",
-  "class": "[\u89c0\u6e2c]/cycles-not-run",
-  "reason": "8 \u5708\u904b\u7b97\u6c92\u6709\u8dd1\uff08PI 2026-12-08 \u7b2c 20 \u984c\uff1a8 \u5708\u5167\u7a69\u5b9a\u6216\u6536\u6582\u4e2d\u662f\u901a\u904e\u7684\u5fc5\u8981\u689d\u4ef6\uff1b\u4e0d\u4ee5\u7f3a\u5e2d\u5224\u901a\u904e\uff09",
+  "verdict": "fail",
+  "class": "DESIGN/cyclic-displacement-limit-lowerbound",
+  "reason": "8 \u5708\uff08\u88fd\u7a0b G \u6bcd\u6d41\u7a0b\uff0cCYC8G p086\uff09\uff1a\u8d85\u904e\u4f4d\u79fb\u9650\u503c\uff08\u4e0b\u754c\uff09\uff1bPI 2026-12-17 \u7b2c 68 \u984c (b)",
   "duplicates": [
    "p086",
    "p142"
@@ -12345,6 +12389,16 @@
     "p100",
     "p142"
    ]
+  },
+  "cycles_8_G": {
+   "source": "pilot_cyc8g56GNdt/p086 (run A, process-G parent, window step 0.005, 6 threads)",
+   "design": "p086",
+   "verdict": "\u8d85\u904e\u4f4d\u79fb\u9650\u503c\uff08\u4e0b\u754c\uff09",
+   "state": null,
+   "max_inplane_mm": 1.1277717656667092,
+   "peak_posterior_mm": [],
+   "comparison": {},
+   "why": []
   },
   "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
@@ -19557,9 +19611,9 @@
    }
   },
   "source": "physio_rot_split3/p100_gpu3/w_AR_left",
-  "verdict": "open",
-  "class": "[\u89c0\u6e2c]/cycles-not-run",
-  "reason": "8 \u5708\u904b\u7b97\u6c92\u6709\u8dd1\uff08PI 2026-12-08 \u7b2c 20 \u984c\uff1a8 \u5708\u5167\u7a69\u5b9a\u6216\u6536\u6582\u4e2d\u662f\u901a\u904e\u7684\u5fc5\u8981\u689d\u4ef6\uff1b\u4e0d\u4ee5\u7f3a\u5e2d\u5224\u901a\u904e\uff09",
+  "verdict": "fail",
+  "class": "DESIGN/cyclic-displacement-limit-lowerbound",
+  "reason": "8 \u5708\uff08\u88fd\u7a0b G \u6bcd\u6d41\u7a0b\uff0cCYC8G p086\uff09\uff1a\u8d85\u904e\u4f4d\u79fb\u9650\u503c\uff08\u4e0b\u754c\uff09\uff1bPI 2026-12-17 \u7b2c 68 \u984c (b)",
   "duplicates": [
    "p086",
    "p100"
@@ -19623,6 +19677,16 @@
     "p100",
     "p142"
    ]
+  },
+  "cycles_8_G": {
+   "source": "pilot_cyc8g56GNdt/p086 (run A, process-G parent, window step 0.005, 6 threads)",
+   "design": "p086",
+   "verdict": "\u8d85\u904e\u4f4d\u79fb\u9650\u503c\uff08\u4e0b\u754c\uff09",
+   "state": null,
+   "max_inplane_mm": 1.1277717656667092,
+   "peak_posterior_mm": [],
+   "comparison": {},
+   "why": []
   },
   "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
@@ -20279,9 +20343,9 @@
    }
   },
   "source": "physio_rot_split2/p146_gpu2/w_AR_left",
-  "verdict": "open",
-  "class": "[\u6578\u503c]/cycles-not-computable",
-  "reason": "8 \u5708\u7b97\u4e0d\u51fa\uff08CYC8M03\uff1a\u6c42\u89e3\u5668\u5728\u7b2c 8 \u5708\u524d\u505c\u7b97\uff0cp146 t 7.52\u3001\u5f8c\u4f38\u5cf0\u503c 2 \u500b\uff09\uff1b\u6578\u503c\u554f\u984c\uff0c\u4e0d\u662f\u8a2d\u8a08\u5931\u6557",
+  "verdict": "fail",
+  "class": "DESIGN/cyclic-displacement-limit-lowerbound",
+  "reason": "8 \u5708\uff08\u88fd\u7a0b G \u6bcd\u6d41\u7a0b\uff0cCYC8G p146\uff09\uff1a\u8d85\u904e\u4f4d\u79fb\u9650\u503c\uff08\u4e0b\u754c\uff09\uff1bPI 2026-12-18 \u7b2c 69 \u984c\u7532",
   "gates": {
    "tied_screening": {
     "verdict": "pass",
@@ -20364,6 +20428,20 @@
    "over_limit_peaks": null,
    "small_step": null,
    "pooled": null
+  },
+  "cycles_8_G": {
+   "source": "pilot_cyc8g56GNdt/p146 (run A, process-G parent, window step 0.005, 6 threads)",
+   "design": "p146",
+   "verdict": "\u8d85\u904e\u4f4d\u79fb\u9650\u503c\uff08\u4e0b\u754c\uff09",
+   "state": "ratcheting",
+   "max_inplane_mm": 1.210010030405571,
+   "peak_posterior_mm": [
+    0.7557499948418871,
+    0.9715469190801485,
+    1.2398492047704834
+   ],
+   "comparison": {},
+   "why": []
   },
   "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {

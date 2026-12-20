@@ -1,5 +1,5 @@
 {
- "time": "2026-12-18T14:48",
+ "time": "2026-12-21T02:06",
  "rule": "platform DECISIONS 2026-12-08 09:59 (fixed before the read)",
  "limits": {
   "sustained": 0.15,
@@ -9,8 +9,9 @@
  "n_errors": 0,
  "n_designs": 73,
  "pass_list": {
-  "n": 2,
+  "n": 3,
   "holds": [
+   "p036",
    "p094",
    "p110"
   ],
@@ -194,7 +195,7 @@
   },
   "p036": {
    "friction_verdict": "pass",
-   "in_pass_list": false,
+   "in_pass_list": true,
    "sustained_fric": 0.02794162475560295,
    "sustained_fric_by_window": {
     "extension": 0.02794162475560295,
@@ -2155,6 +2156,52 @@
  },
  "windows": [
   {
+   "design": "p036",
+   "window": "extension",
+   "set": "pilot_g56Gr",
+   "case_dir": "p036",
+   "eval_point": "ROM",
+   "mu": 0.3,
+   "sustained": 0.02794162475560295,
+   "t_eval": 3.833750733986263,
+   "peak": 0.032296921969266694,
+   "n_states_peak": 9,
+   "window_check": {
+    "n_rows": 16,
+    "n_invalid": 0,
+    "n_dyn": 0,
+    "dt_min": 0.0059160500000001726,
+    "monotonic": true,
+    "rb_res_max": 0.0,
+    "rb_fres_max": 0.4418425976013873,
+    "t_last": 4.0,
+    "complete": true
+   }
+  },
+  {
+   "design": "p036",
+   "window": "flexion",
+   "set": "pilot_g56Gr",
+   "case_dir": "p036",
+   "eval_point": "1.5Nm",
+   "mu": 0.3,
+   "sustained": 0.02794162475560295,
+   "t_eval": 3.630385237748734,
+   "peak": 0.03256199148667933,
+   "n_states_peak": 33,
+   "window_check": {
+    "n_rows": 474,
+    "n_invalid": 0,
+    "n_dyn": 0,
+    "dt_min": 0.0004999999999997229,
+    "monotonic": false,
+    "rb_res_max": 0.0,
+    "rb_fres_max": 4.8813815187827885,
+    "t_last": 4.0,
+    "complete": true
+   }
+  },
+  {
    "design": "p094",
    "window": "extension",
    "set": "pilot_g56Gr",
@@ -2380,52 +2427,6 @@
     "monotonic": true,
     "rb_res_max": 0.0,
     "rb_fres_max": 2.2974829085273614,
-    "t_last": 4.0,
-    "complete": true
-   }
-  },
-  {
-   "design": "p036",
-   "window": "extension",
-   "set": "pilot_g56Gr",
-   "case_dir": "p036",
-   "eval_point": "ROM",
-   "mu": 0.3,
-   "sustained": 0.02794162475560295,
-   "t_eval": 3.833750733986263,
-   "peak": 0.032296921969266694,
-   "n_states_peak": 9,
-   "window_check": {
-    "n_rows": 16,
-    "n_invalid": 0,
-    "n_dyn": 0,
-    "dt_min": 0.0059160500000001726,
-    "monotonic": true,
-    "rb_res_max": 0.0,
-    "rb_fres_max": 0.4418425976013873,
-    "t_last": 4.0,
-    "complete": true
-   }
-  },
-  {
-   "design": "p036",
-   "window": "flexion",
-   "set": "pilot_g56Gr",
-   "case_dir": "p036",
-   "eval_point": "1.5Nm",
-   "mu": 0.3,
-   "sustained": 0.02794162475560295,
-   "t_eval": 3.630385237748734,
-   "peak": 0.03256199148667933,
-   "n_states_peak": 33,
-   "window_check": {
-    "n_rows": 474,
-    "n_invalid": 0,
-    "n_dyn": 0,
-    "dt_min": 0.0004999999999997229,
-    "monotonic": false,
-    "rb_res_max": 0.0,
-    "rb_fres_max": 4.8813815187827885,
     "t_last": 4.0,
     "complete": true
    }

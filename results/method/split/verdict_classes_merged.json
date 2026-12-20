@@ -120,8 +120,10 @@
    "p023",
    "p053"
   ],
-  "[\u6578\u503c]/pass-not-reproduced": [
-   "p036"
+  "PASS": [
+   "p036",
+   "p094",
+   "p110"
   ],
   "DESIGN/compression-under-friction": [
    "p039"
@@ -139,6 +141,7 @@
   ],
   "DESIGN/cyclic-ratcheting": [
    "p052",
+   "p066",
    "p067",
    "p111",
    "p124"
@@ -160,30 +163,23 @@
    "p065",
    "p077",
    "p083",
+   "p086",
+   "p100",
    "p101",
    "p120",
    "p129",
    "p139",
-   "p140"
+   "p140",
+   "p142",
+   "p146"
   ],
   "[\u6578\u503c]/cycles-not-computable": [
-   "p064",
-   "p066",
-   "p146"
+   "p064"
   ],
   "DESIGN/cyclic-displacement-limit": [
    "p082",
    "p088",
    "p105"
-  ],
-  "[\u89c0\u6e2c]/cycles-not-run": [
-   "p086",
-   "p100",
-   "p142"
-  ],
-  "PASS": [
-   "p094",
-   "p110"
   ]
  },
  "pass_scope_note": "\u901a\u904e\uff1d\u55ae\u6b21\u52d5\u4f5c\u901a\u904e\u3001\u771f\u5be6\u6469\u64e6\u4e0b\u58d3\u7e2e\u4e5f\u5b88\u4f4f\u9650\u503c\uff08\u5f85\u6c7a\u7b2c 33 \u984c (b)\uff0c2026-12-13 \u4f9d\u6388\u6b0a\u5957\u7528\uff09\uff0c\u4e14 8 \u5708\u5167\u7a69\u5b9a\u6216\u6536\u6582\u4e2d\uff08PI 2026-12-08 \u7b2c 20 \u984c\u7532\uff1bPI 2026-12-11 \u7b2c 42 \u984c\u5957\u7528 CYC8M03 \u7684\u7d50\u679c\uff09\u30028 \u5708\u898f\u5247\u770b\u6700\u5f8c\u5169\u500b\u9010\u5708\u8b8a\u5316\uff0c\u53e6\u5916\u6bcf\u5708\u5cf0\u503c\u7684\u4efb\u4f55\u65b9\u5411\u5e73\u79fb\u4e0d\u5f97\u8d85\u904e 1.0 \u6beb\u7c73\uff08PI 2026-12-14 \u7b2c 45 \u984c (a)\uff09\uff1b\u6469\u64e6\u4fc2\u6578 0.3 \u662f\u63a1\u7528\u503c\u30028 \u5708\u904b\u7b97\u5f9e\u4e00\u6b65\u653e\u958b\u7684\u6b63\u5f0f\u6bcd\u6d41\u7a0b\u8d77\u7b97\uff1bG56 \u5207\u63db\u5230\u88fd\u7a0b G \u4e4b\u5f8c\uff0c\u4ecd\u901a\u904e\u7684\u8a2d\u8a08\u6703\u5f9e\u88fd\u7a0b G \u6bcd\u6d41\u7a0b\u91cd\u8dd1 8 \u5708\uff08PI 2026-12-17 \u7b2c 68 \u984c (b)\uff09\u3002\u4f86\u6e90 results/method/e10/cyc8m03_summary.json\u3001CYC8M03_CONCLUSION_AUDIT.md",
@@ -369,8 +365,8 @@
    "complete": true,
    "source": "own",
    "flag": "within",
-   "cls": "[\u89c0\u6e2c]/cycles-not-run",
-   "verdict": "open"
+   "cls": "DESIGN/cyclic-displacement-limit-lowerbound",
+   "verdict": "fail"
   },
   {
    "design": "p142",
@@ -379,8 +375,8 @@
    "complete": true,
    "source": "own",
    "flag": "within",
-   "cls": "[\u89c0\u6e2c]/cycles-not-run",
-   "verdict": "open"
+   "cls": "DESIGN/cyclic-displacement-limit-lowerbound",
+   "verdict": "fail"
   },
   {
    "design": "p100",
@@ -389,8 +385,8 @@
    "complete": true,
    "source": "own",
    "flag": "within",
-   "cls": "[\u89c0\u6e2c]/cycles-not-run",
-   "verdict": "open"
+   "cls": "DESIGN/cyclic-displacement-limit-lowerbound",
+   "verdict": "fail"
   },
   {
    "design": "p061",
@@ -539,8 +535,8 @@
    "complete": true,
    "source": "own",
    "flag": "exceeded",
-   "cls": "[\u6578\u503c]/cycles-not-computable",
-   "verdict": "open"
+   "cls": "DESIGN/cyclic-displacement-limit-lowerbound",
+   "verdict": "fail"
   },
   {
    "design": "p122",
@@ -589,8 +585,8 @@
    "complete": true,
    "source": "own",
    "flag": "exceeded",
-   "cls": "[\u6578\u503c]/pass-not-reproduced",
-   "verdict": "open"
+   "cls": "PASS",
+   "verdict": "pass"
   },
   {
    "design": "p066",
@@ -599,8 +595,8 @@
    "complete": true,
    "source": "own",
    "flag": "exceeded",
-   "cls": "[\u6578\u503c]/cycles-not-computable",
-   "verdict": "open"
+   "cls": "DESIGN/cyclic-ratcheting",
+   "verdict": "fail"
   },
   {
    "design": "p067",

@@ -611,3 +611,7 @@ grep -q "CYC8P036 LANE DONE" $OLD/human_study/al_v2/gap_1208/lane_cyc8p036_B.log
 for pg in p094:3 p110:5 p036:6 p086:3 p066:5 p146:6; do p=${pg%:*}; g=${pg#*:}
   grep -q "CYC8G LANE DONE" $OLD/human_study/al_v2/gap_1208/lane_cyc8g_${p}_A.log 2>/dev/null || tmux has-session -t =biocage_cyc8g_${p}_A 2>/dev/null || tmux new-session -d -s biocage_cyc8g_${p}_A "cd '$EVO' && bash ops/cyc8g_lane.sh $p A $g 6"
 done
+# CYC8G stage 2 (2026-12-21, after the stage-1 read-out): run B only for the designs whose run A met the 8-cycle gate (p094, p110, p036); 4 threads
+for pg in p094:3 p110:5 p036:6; do p=${pg%:*}; g=${pg#*:}
+  grep -q "CYC8G LANE DONE" $OLD/human_study/al_v2/gap_1208/lane_cyc8g_${p}_B.log 2>/dev/null || tmux has-session -t =biocage_cyc8g_${p}_B 2>/dev/null || tmux new-session -d -s biocage_cyc8g_${p}_B "cd '$EVO' && bash ops/cyc8g_lane.sh $p B $g 4"
+done
