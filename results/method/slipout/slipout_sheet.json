@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "generated": "2026-12-21 02:06",
+  "generated": "2026-12-21 02:26",
   "n": 149,
   "limits": {
    "posterior_mm": 0.55,
@@ -13,7 +13,7 @@
    "screening_coverage_run": 43,
    "friction_single_motion": 70,
    "direct_test": 0,
-   "repeated_motion": 9
+   "repeated_motion": 10
   }
  },
  "rows": [
@@ -5129,42 +5129,42 @@
     "per_motion": {}
    },
    "repeated_motion": {
-    "source": "CYC8M03",
+    "source": "CYC8P036 (window step 0.005)",
     "complete": true,
     "state": "steady",
     "cycles_read": 8,
     "peak_posterior_mm": [
-     0.516,
-     0.5465,
-     0.565,
-     0.5739,
-     0.6016,
-     0.6058,
-     0.6246,
-     0.6388
+     0.5307,
+     0.5582,
+     0.5694,
+     0.5798,
+     0.583,
+     0.5904,
+     0.5949,
+     0.5955
     ],
     "changes_mm": [
-     0.0305,
-     0.0185,
-     0.0089,
-     0.0277,
-     0.0042,
-     0.0188,
-     0.0142
+     0.0275,
+     0.0112,
+     0.0104,
+     0.0033,
+     0.0074,
+     0.0045,
+     0.0006
     ],
-    "total_change_mm": 0.1228,
-    "largest_step_mm": 0.0305,
+    "total_change_mm": 0.0648,
+    "largest_step_mm": 0.0275,
     "same_sign": true,
     "direction": "posterior",
-    "first_cycle_over_0p55": 3,
+    "first_cycle_over_0p55": 2,
     "first_cycle_over_1p0": null,
-    "rate_last3_mm_per_cycle": 0.0124,
+    "rate_last3_mm_per_cycle": 0.0042,
     "forecast": {
      "rule": "constant rate = mean of the last three cycle-to-cycle changes",
-     "rate_mm_per_cycle": 0.0124,
-     "resolvable": true,
+     "rate_mm_per_cycle": 0.0042,
+     "resolvable": false,
      "cycles_to_0p55": 0,
-     "cycles_to_1p0": 30,
+     "cycles_to_1p0": null,
      "reliability": "unverified extrapolation beyond 8 cycles; the hold-out check passed only for series with small changes"
     },
     "parent": "one-step-release production parent (PI pending item 68 b: designs still passing after the G56 switch-over are rerun from the process-G parent, CYC8G)"
@@ -5236,16 +5236,12 @@
     }
    },
    "observation_tags": [
-    "screening ranks lateral bending highest (ranking only)",
-    "repeated motion: walks posterior every cycle (total +0.12 mm in 8 cycles)"
+    "screening ranks lateral bending highest (ranking only)"
    ],
    "hypotheses": {
-    "mechanism": [
-     "ratcheting: a small net slip in the same direction every cycle (posterior)"
-    ],
+    "mechanism": [],
     "redesign": [
-     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)",
-     "remove the net slip per cycle: higher distraction or higher face friction; check with the 8-cycle run, not with a single motion"
+     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)"
     ],
     "basis": "hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated"
    }
@@ -9620,19 +9616,49 @@
     "per_motion": {}
    },
    "repeated_motion": {
-    "source": "CYC8M03",
-    "complete": false,
-    "state": null,
-    "cycles_read": 0,
-    "peak_posterior_mm": [],
-    "parent": "one-step-release production parent (PI pending item 68 b: designs still passing after the G56 switch-over are rerun from the process-G parent, CYC8G)"
+    "source": "CYC8G2 p066 run A (window step 0.005)",
+    "complete": true,
+    "state": "ratcheting",
+    "cycles_read": 8,
+    "peak_posterior_mm": [
+     0.5881,
+     0.642,
+     0.6825,
+     0.6988,
+     0.7349,
+     0.7776,
+     0.8311,
+     0.9399
+    ],
+    "changes_mm": [
+     0.0539,
+     0.0405,
+     0.0163,
+     0.0361,
+     0.0428,
+     0.0535,
+     0.1087
+    ],
+    "total_change_mm": 0.3518,
+    "largest_step_mm": 0.1087,
+    "same_sign": true,
+    "direction": "posterior",
+    "first_cycle_over_0p55": 1,
+    "first_cycle_over_1p0": null,
+    "rate_last3_mm_per_cycle": 0.0683,
+    "forecast": {
+     "withheld": "a cycle-to-cycle change above 0.06 mm: the constant-rate rule missed cycle 8 by 0.24 to 2.2 mm on such series (hold-out check)"
+    },
+    "parent": "process-G parent (PI pending items 68 b and 69)",
+    "cycles_verdict": "持續累積",
+    "max_inplane_mm": 0.9232
    },
    "computability": {
     "screening": true,
     "screening_coverage_run": false,
     "friction_single_motion": true,
     "direct_test": false,
-    "repeated_motion": false
+    "repeated_motion": true
    },
    "slip_profile": {
     "flexion": {
@@ -9694,12 +9720,16 @@
     }
    },
    "observation_tags": [
-    "screening ranks lateral bending highest (ranking only)"
+    "screening ranks lateral bending highest (ranking only)",
+    "repeated motion: walks posterior every cycle (total +0.35 mm in 8 cycles)"
    ],
    "hypotheses": {
-    "mechanism": [],
+    "mechanism": [
+     "ratcheting: a small net slip in the same direction every cycle (posterior)"
+    ],
     "redesign": [
-     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)"
+     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)",
+     "remove the net slip per cycle: higher distraction or higher face friction; check with the 8-cycle run, not with a single motion"
     ],
     "basis": "hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated"
    }
@@ -12749,9 +12779,14 @@
     "per_motion": {}
    },
    "repeated_motion": {
-    "source": null,
+    "source": "CYC8G p086 run A (window step 0.005)",
     "complete": false,
-    "reason": "no repeated-motion run (only designs that passed the single motion were run)"
+    "state": null,
+    "cycles_read": 0,
+    "peak_posterior_mm": [],
+    "parent": "process-G parent (PI pending items 68 b and 69)",
+    "cycles_verdict": "超過位移限值（下界）",
+    "max_inplane_mm": 1.1278
    },
    "computability": {
     "screening": true,
@@ -14898,9 +14933,14 @@
     "per_motion": {}
    },
    "repeated_motion": {
-    "source": null,
+    "source": "CYC8G p086 run A (window step 0.005)",
     "complete": false,
-    "reason": "no repeated-motion run (only designs that passed the single motion were run)"
+    "state": null,
+    "cycles_read": 0,
+    "peak_posterior_mm": [],
+    "parent": "process-G parent (PI pending items 68 b and 69)",
+    "cycles_verdict": "超過位移限值（下界）",
+    "max_inplane_mm": 1.1278
    },
    "computability": {
     "screening": true,
@@ -21623,9 +21663,14 @@
     "per_motion": {}
    },
    "repeated_motion": {
-    "source": null,
+    "source": "CYC8G p086 run A (window step 0.005)",
     "complete": false,
-    "reason": "no repeated-motion run (only designs that passed the single motion were run)"
+    "state": null,
+    "cycles_read": 0,
+    "peak_posterior_mm": [],
+    "parent": "process-G parent (PI pending items 68 b and 69)",
+    "cycles_verdict": "超過位移限值（下界）",
+    "max_inplane_mm": 1.1278
    },
    "computability": {
     "screening": true,
@@ -22267,24 +22312,28 @@
     "per_motion": {}
    },
    "repeated_motion": {
-    "source": "CYC8M03",
+    "source": "CYC8G2 p146 run A (window step 0.005)",
     "complete": false,
-    "state": null,
-    "cycles_read": 2,
+    "state": "ratcheting",
+    "cycles_read": 3,
     "peak_posterior_mm": [
-     0.6929,
-     0.8872
+     0.7557,
+     0.9715,
+     1.2398
     ],
     "changes_mm": [
-     0.1943
+     0.2158,
+     0.2683
     ],
-    "total_change_mm": 0.1943,
-    "largest_step_mm": 0.1943,
+    "total_change_mm": 0.4841,
+    "largest_step_mm": 0.2683,
     "same_sign": true,
     "direction": "posterior",
     "first_cycle_over_0p55": 1,
-    "first_cycle_over_1p0": null,
-    "parent": "one-step-release production parent (PI pending item 68 b: designs still passing after the G56 switch-over are rerun from the process-G parent, CYC8G)"
+    "first_cycle_over_1p0": 3,
+    "parent": "process-G parent (PI pending items 68 b and 69)",
+    "cycles_verdict": "超過位移限值（下界）",
+    "max_inplane_mm": 1.21
    },
    "computability": {
     "screening": true,
@@ -22354,7 +22403,7 @@
    },
    "observation_tags": [
     "screening ranks lateral bending highest (ranking only)",
-    "repeated motion: walks posterior every cycle (total +0.19 mm in 2 cycles)"
+    "repeated motion: walks posterior every cycle (total +0.48 mm in 3 cycles)"
    ],
    "hypotheses": {
     "mechanism": [

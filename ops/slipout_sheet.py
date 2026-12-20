@@ -116,6 +116,11 @@ def build():
     V = {k: v for k, v in json.load(open(os.path.join(E, 'results/method/fric/verdicts.json'))).items() if not k.startswith('_')}
     C8 = json.load(open(os.path.join(E, 'results/method/e10/cyc8m03_summary.json')))['designs']
     fdt = os.path.join(E, 'results/method/e10/cyc8dt_summary.json'); CDT = json.load(open(fdt))['designs'] if os.path.exists(fdt) else {}
+    CM = json.load(open(os.path.join(E, 'results/method/split/comp_by_design_merged.json')))   # QA D-20261217-20 (2026-12-21): the 8-cycle record that decided the class
+    G8 = {}   # CYC8G / CYC8G2 run A records (process-G parent); used where collect_split.py wrote cycles_8_G
+    for f8, tag in (('cyc8g.json', 'CYC8G'), ('cyc8g2.json', 'CYC8G2')):
+        f8 = os.path.join(E, 'results/method/e10', f8); d8 = json.load(open(f8)) if os.path.exists(f8) else {}
+        for q, x in (d8.get('designs') or {}).items(): G8[q] = (tag, (x.get('runs') or {}).get('A') or {})
     fmr = os.path.join(E, 'results/method/muramp/summary.json'); MR = {}
     for r in (json.load(open(fmr))['rows'] if os.path.exists(fmr) else []):
         if r['set'] == 'pilot_murampr': MR.setdefault(r['design'], {})[r['window']] = r
@@ -151,10 +156,19 @@ def build():
             on = {w: x['mu_onset'] for w, x in res.items() if x.get('mu_onset') is not None}
             if on: g = max(on, key=on.get); direct.update(all_six_resolved=False, mu_onset_lower_bound=on[g], lower_bound_motion=g, motions_resolved=len(res),
                                                          note='at least this coefficient (largest onset of %d of 6 resolved motions); unresolved motions may need more' % len(res))
-        src, c = (('CYC8DT (window step 0.005)', CDT[p]) if p in CDT and CDT[p].get('complete') else (('CYC8M03', C8[p]) if p in C8 else (None, None)))
+        hsrc, hc = (('CYC8DT (window step 0.005)', CDT[p]) if p in CDT and CDT[p].get('complete') else (('CYC8M03', C8[p]) if p in C8 else (None, None)))   # hold-out keeps its SLIPSHEET input set
+        g8 = (CM.get(p) or {}).get('cycles_8_G'); fx = (CM.get(p) or {}).get('cycles_8_fix'); parent = 'one-step-release production parent'
+        if g8 and g8.get('design') in G8:   # process-G 8-cycle record (CYC8G / CYC8G2 run A; an identical design shares its record)
+            tg, a8 = G8[g8['design']]; src = f"{tg} {g8['design']} run A (window step 0.005)"; c = dict(peak_posterior_mm=a8.get('peak_posterior_mm'), complete=a8.get('complete'), state=a8.get('state'))
+            parent = 'process-G parent (PI pending items 68 b and 69)'
+        elif fx:   # NUMSTAB fix step CYC8P036 confirmed (window step 0.005)
+            src, c = 'CYC8P036 (window step 0.005)', dict(peak_posterior_mm=fx.get('peak_posterior_mm'), complete=True, state=fx.get('state'))
+        else:
+            src, c = (('CYC8DT (window step 0.005)', CDT[p]) if p in CDT and CDT[p].get('complete') else (('CYC8M03', C8[p]) if p in C8 else (None, None)))
         cyc = cycle_block(c.get('peak_posterior_mm') or [], c.get('complete'), c.get('state'), src) if c else dict(source=None, complete=False, reason='no repeated-motion run (only designs that passed the single motion were run)')
-        if c: cyc['parent'] = 'one-step-release production parent (PI pending item 68 b: designs still passing after the G56 switch-over are rerun from the process-G parent, CYC8G)'   # QA D-20261217-20: every report states the 8-cycle parent
-        if c and c.get('complete') and len(c.get('peak_posterior_mm') or []) == 8: ho[p] = dict(source=src, state=c.get('state'), **holdout(c['peak_posterior_mm']))
+        if c: cyc['parent'] = parent + ('' if parent.startswith('process-G') else ' (PI pending item 68 b: designs still passing after the G56 switch-over are rerun from the process-G parent, CYC8G)')   # QA D-20261217-20: every report states the 8-cycle parent
+        if g8 and g8.get('design') in G8: cyc.update(cycles_verdict=g8.get('verdict'), max_inplane_mm=(None if a8.get('max_inplane_mm') is None else round(a8['max_inplane_mm'], 4)))
+        if hc and hc.get('complete') and len(hc.get('peak_posterior_mm') or []) == 8: ho[p] = dict(source=hsrc, state=hc.get('state'), **holdout(hc['peak_posterior_mm']))
         rank = (None if direct.get('all_six_resolved')
                 else (dict(value=scr['mu_req_max'], basis='screening (tied estimate' + (', lower bound' if scr['lower_bound'] else '') + ')', governing_motion=scr['governing_motion'],
                            direct_lower_bound=direct.get('mu_onset_lower_bound'), below_direct_lower_bound=(None if direct.get('mu_onset_lower_bound') is None else bool(scr['mu_req_max'] < direct['mu_onset_lower_bound']))) if scr['available'] and not (t2 and t2.get('has_value') and scr['lower_bound'] and scr.get('coverage_run'))
