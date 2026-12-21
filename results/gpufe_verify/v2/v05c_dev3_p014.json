@@ -1,0 +1,3145 @@
+{
+ "prov": {
+  "time": "2026-12-22 04:25:08",
+  "git": "9b041ce",
+  "dirty_gpufe": true,
+  "inputs": {
+   "biocage_simulation_test_oct2026/human_study/al_v2/pilot_mu03rN/p014/w_extension/case.feb": "d37ebd14a5a5d833c3ce74f888080481631df8e9ce9e048ce8bfaa78b25f5f56"
+  },
+  "opts": {
+   "t_probe": 2.35,
+   "iteration": 3
+  },
+  "gpu": "0",
+  "solver_options": {
+   "verbose": false,
+   "log_every": 0,
+   "compile_contact": false
+  }
+ },
+ "eps": [
+  0.00031622776601683794,
+  0.0001,
+  3.1622776601683795e-05,
+  1e-05,
+  3.162277660168379e-06,
+  1e-06,
+  3.162277660168379e-07,
+  1e-07,
+  3.162277660168379e-08,
+  1e-08,
+  3.1622776601683795e-09,
+  1e-09
+ ],
+ "rule": {
+  "order": [
+   1.9,
+   2.1
+  ],
+  "floor_factor": 100.0,
+  "min_pairs": 3,
+  "pairs_judged": 3,
+  "control_scale": 1.001,
+  "control_size": [
+   0.0005,
+   0.002
+  ]
+ },
+ "tests": {
+  "A nodal, exact": {
+   "pairs": [
+    {
+     "e": [
+      0.00031622776601683794,
+      0.0001
+     ],
+     "counted": true,
+     "nodes_left_out": 829,
+     "slave_nodes_in_test": {
+      "stick": 8,
+      "slip": 1057,
+      "frictionless": 0
+     },
+     "remainder": [
+      0.5338734202493033,
+      0.13610644748876513
+     ],
+     "floor": 2.5322828290856927e-09,
+     "order": 1.1871192014407215,
+     "first_order_rel": 0.001833851284731271
+    },
+    {
+     "e": [
+      0.0001,
+      3.1622776601683795e-05
+     ],
+     "counted": true,
+     "nodes_left_out": 603,
+     "slave_nodes_in_test": {
+      "stick": 41,
+      "slip": 1075,
+      "frictionless": 0
+     },
+     "remainder": [
+      0.1310455570301156,
+      0.024018149273344308
+     ],
+     "floor": 2.533447903187713e-09,
+     "order": 1.4737655231210214,
+     "first_order_rel": 0.0010217463060991643
+    },
+    {
+     "e": [
+      3.1622776601683795e-05,
+      1e-05
+     ],
+     "counted": true,
+     "nodes_left_out": 398,
+     "slave_nodes_in_test": {
+      "stick": 98,
+      "slip": 1086,
+      "frictionless": 0
+     },
+     "remainder": [
+      0.023345576110967284,
+      0.003548550290344868
+     ],
+     "floor": 2.5342472589193864e-09,
+     "order": 1.636307262490508,
+     "first_order_rel": 0.00047679256996239214
+    },
+    {
+     "e": [
+      1e-05,
+      3.162277660168379e-06
+     ],
+     "counted": true,
+     "nodes_left_out": 222,
+     "slave_nodes_in_test": {
+      "stick": 149,
+      "slip": 1094,
+      "frictionless": 0
+     },
+     "remainder": [
+      0.0035804855330058482,
+      0.00047296172735101415
+     ],
+     "floor": 2.5348971723257626e-09,
+     "order": 1.7582318495637903,
+     "first_order_rel": 0.00020061940222941506
+    },
+    {
+     "e": [
+      3.162277660168379e-06,
+      1e-06
+     ],
+     "counted": true,
+     "nodes_left_out": 113,
+     "slave_nodes_in_test": {
+      "stick": 172,
+      "slip": 1098,
+      "frictionless": 0
+     },
+     "remainder": [
+      0.0004766039391792673,
+      6.645805123820708e-05
+     ],
+     "floor": 2.5354667650671924e-09,
+     "order": 1.7112200505621535,
+     "first_order_rel": 8.907431810605377e-05
+    },
+    {
+     "e": [
+      1e-06,
+      3.162277660168379e-07
+     ],
+     "counted": true,
+     "nodes_left_out": 59,
+     "slave_nodes_in_test": {
+      "stick": 185,
+      "slip": 1099,
+      "frictionless": 0
+     },
+     "remainder": [
+      6.73297380704297e-05,
+      1.047431531283708e-05
+     ],
+     "floor": 2.535655237798297e-09,
+     "order": 1.6161625628803395,
+     "first_order_rel": 4.438073424784308e-05
+    },
+    {
+     "e": [
+      3.162277660168379e-07,
+      1e-07
+     ],
+     "counted": true,
+     "nodes_left_out": 46,
+     "slave_nodes_in_test": {
+      "stick": 188,
+      "slip": 1099,
+      "frictionless": 0
+     },
+     "remainder": [
+      1.04982029512263e-05,
+      2.713985515974634e-06
+     ],
+     "floor": 2.535675187461367e-09,
+     "order": 1.175014877420224,
+     "first_order_rel": 3.636186473101526e-05
+    },
+    {
+     "e": [
+      1e-07,
+      3.162277660168379e-08
+     ],
+     "counted": true,
+     "nodes_left_out": 48,
+     "slave_nodes_in_test": {
+      "stick": 188,
+      "slip": 1100,
+      "frictionless": 0
+     },
+     "remainder": [
+      2.7241598346370055e-06,
+      8.386873664222736e-07
+     ],
+     "floor": 2.5357193073794505e-09,
+     "order": 1.023264968566489,
+     "first_order_rel": 3.553277134127794e-05
+    },
+    {
+     "e": [
+      3.162277660168379e-08,
+      1e-08
+     ],
+     "counted": true,
+     "nodes_left_out": 48,
+     "slave_nodes_in_test": {
+      "stick": 188,
+      "slip": 1100,
+      "frictionless": 0
+     },
+     "remainder": [
+      8.386873664222736e-07,
+      2.644240686042127e-07
+     ],
+     "floor": 2.5357193073794505e-09,
+     "order": 1.002598235556439,
+     "first_order_rel": 3.5426639939856514e-05
+    },
+    {
+     "e": [
+      1e-08,
+      3.1622776601683795e-09
+     ],
+     "counted": false,
+     "nodes_left_out": 46,
+     "slave_nodes_in_test": {
+      "stick": 188,
+      "slip": 1100,
+      "frictionless": 0
+     },
+     "remainder": [
+      2.6442406860421403e-07,
+      8.362364358471838e-08
+     ],
+     "floor": 2.5357193068462863e-09
+    },
+    {
+     "e": [
+      3.1622776601683795e-09,
+      1e-09
+     ],
+     "counted": false,
+     "nodes_left_out": 46,
+     "slave_nodes_in_test": {
+      "stick": 189,
+      "slip": 1100,
+      "frictionless": 0
+     },
+     "remainder": [
+      8.362364398273038e-08,
+      2.656103078010588e-08
+     ],
+     "floor": 2.535730942662791e-09
+    }
+   ],
+   "orders": [
+    1.1871192014407215,
+    1.4737655231210214,
+    1.636307262490508,
+    1.7582318495637903,
+    1.7112200505621535,
+    1.6161625628803395,
+    1.175014877420224,
+    1.023264968566489,
+    1.002598235556439
+   ],
+   "n_pairs": 9,
+   "computable": true,
+   "order_min": 1.002598235556439,
+   "order_max": 1.175014877420224,
+   "order_last": 1.002598235556439,
+   "first_order_rel_at_smallest_counted": 3.5426639939856514e-05,
+   "nodes": 88175,
+   "nodes_left_out_max": 48,
+   "in_test_min": {
+    "stick": 188,
+    "slip": 1099,
+    "frictionless": 0
+   }
+  },
+  "A reduced, exact": {
+   "remainder": [
+    2.059580559062086,
+    0.5505661311450254,
+    0.1239431634866219,
+    0.02031433736973227,
+    0.0030377634824361216,
+    0.000580907407861407,
+    0.00010995347209188508,
+    2.8512408331587214e-06,
+    6.941459965679616e-07,
+    2.1679336096043143e-07,
+    6.842938881990802e-08,
+    2.1800499037256516e-08
+   ],
+   "floor": 2.4363758319515147e-09,
+   "counted": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "state_unchanged": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "orders": [],
+   "n_pairs": 0,
+   "computable": false,
+   "order_min": null,
+   "order_max": null,
+   "order_last": null,
+   "first_order_rel": [
+    0.007353535619191879,
+    0.006216227614562504,
+    0.004425272240233463,
+    0.0022936126613281546,
+    0.001084604429406104,
+    0.0006558799145058215,
+    0.00039257836743696105,
+    3.2192249032806474e-05,
+    2.478381963853096e-05,
+    2.4477293477049492e-05,
+    2.4432059521666674e-05,
+    2.4614093831888933e-05
+   ],
+   "first_order_rel_at_smallest_counted": null,
+   "Kv_norm": 885691.7173612441
+  },
+  "A nodal, frozen": {
+   "pairs": [
+    {
+     "e": [
+      0.00031622776601683794,
+      0.0001
+     ],
+     "counted": true,
+     "nodes_left_out": 829,
+     "slave_nodes_in_test": {
+      "stick": 8,
+      "slip": 1057,
+      "frictionless": 0
+     },
+     "remainder": [
+      0.5338622398397679,
+      0.13607138995339071
+     ],
+     "floor": 2.5322730087957284e-09,
+     "order": 1.1873247662992454,
+     "first_order_rel": 0.0018333789316027302
+    },
+    {
+     "e": [
+      0.0001,
+      3.1622776601683795e-05
+     ],
+     "counted": true,
+     "nodes_left_out": 603,
+     "slave_nodes_in_test": {
+      "stick": 41,
+      "slip": 1075,
+      "frictionless": 0
+     },
+     "remainder": [
+      0.13099974291739994,
+      0.024008861475244444
+     ],
+     "floor": 2.5334311811851086e-09,
+     "order": 1.473797755022486,
+     "first_order_rel": 0.0010213511976629424
+    },
+    {
+     "e": [
+      3.1622776601683795e-05,
+      1e-05
+     ],
+     "counted": true,
+     "nodes_left_out": 398,
+     "slave_nodes_in_test": {
+      "stick": 98,
+      "slip": 1086,
+      "frictionless": 0
+     },
+     "remainder": [
+      0.023337588967035524,
+      0.0035492124243422774
+     ],
+     "floor": 2.5342123147301048e-09,
+     "order": 1.635847986861899,
+     "first_order_rel": 0.0004768815360314777
+    },
+    {
+     "e": [
+      1e-05,
+      3.162277660168379e-06
+     ],
+     "counted": true,
+     "nodes_left_out": 222,
+     "slave_nodes_in_test": {
+      "stick": 149,
+      "slip": 1094,
+      "frictionless": 0
+     },
+     "remainder": [
+      0.0035780828958738623,
+      0.000469094515953945
+     ],
+     "floor": 2.534801394180252e-09,
+     "order": 1.7647800843501074,
+     "first_order_rel": 0.00019897902079068822
+    },
+    {
+     "e": [
+      3.162277660168379e-06,
+      1e-06
+     ],
+     "counted": true,
+     "nodes_left_out": 113,
+     "slave_nodes_in_test": {
+      "stick": 172,
+      "slip": 1098,
+      "frictionless": 0
+     },
+     "remainder": [
+      0.00047156773170847413,
+      6.194560687872448e-05
+     ],
+     "floor": 2.53534274219409e-09,
+     "order": 1.7630671352047262,
+     "first_order_rel": 8.302624873261204e-05
+    },
+    {
+     "e": [
+      1e-06,
+      3.162277660168379e-07
+     ],
+     "counted": true,
+     "nodes_left_out": 59,
+     "slave_nodes_in_test": {
+      "stick": 185,
+      "slip": 1099,
+      "frictionless": 0
+     },
+     "remainder": [
+      6.199491620846668e-05,
+      6.359264174054576e-06
+     ],
+     "floor": 2.535500083321546e-09,
+     "order": 1.9778984214035842,
+     "first_order_rel": 2.694484602489027e-05
+    },
+    {
+     "e": [
+      3.162277660168379e-07,
+      1e-07
+     ],
+     "counted": true,
+     "nodes_left_out": 46,
+     "slave_nodes_in_test": {
+      "stick": 188,
+      "slip": 1099,
+      "frictionless": 0
+     },
+     "remainder": [
+      6.359353430966949e-06,
+      6.318251529377905e-07
+     ],
+     "floor": 2.535516828532289e-09,
+     "order": 2.0056321021689687,
+     "first_order_rel": 8.465167042914939e-06
+    },
+    {
+     "e": [
+      1e-07,
+      3.162277660168379e-08
+     ],
+     "counted": false,
+     "nodes_left_out": 48,
+     "slave_nodes_in_test": {
+      "stick": 188,
+      "slip": 1100,
+      "frictionless": 0
+     },
+     "remainder": [
+      6.396880451177396e-07,
+      6.381500601237192e-08
+     ],
+     "floor": 2.535565693604749e-09
+    },
+    {
+     "e": [
+      3.162277660168379e-08,
+      1e-08
+     ],
+     "counted": false,
+     "nodes_left_out": 48,
+     "slave_nodes_in_test": {
+      "stick": 188,
+      "slip": 1100,
+      "frictionless": 0
+     },
+     "remainder": [
+      6.381500601237192e-08,
+      6.852959126941434e-09
+     ],
+     "floor": 2.535565693604749e-09
+    },
+    {
+     "e": [
+      1e-08,
+      3.1622776601683795e-09
+     ],
+     "counted": false,
+     "nodes_left_out": 46,
+     "slave_nodes_in_test": {
+      "stick": 188,
+      "slip": 1100,
+      "frictionless": 0
+     },
+     "remainder": [
+      6.852959126992772e-09,
+      2.612108239536442e-09
+     ],
+     "floor": 2.5355656930715526e-09
+    },
+    {
+     "e": [
+      3.1622776601683795e-09,
+      1e-09
+     ],
+     "counted": false,
+     "nodes_left_out": 46,
+     "slave_nodes_in_test": {
+      "stick": 189,
+      "slip": 1100,
+      "frictionless": 0
+     },
+     "remainder": [
+      2.612115977007345e-09,
+      2.6268322538033934e-09
+     ],
+     "floor": 2.5355773267716753e-09
+    }
+   ],
+   "orders": [
+    1.1873247662992454,
+    1.473797755022486,
+    1.635847986861899,
+    1.7647800843501074,
+    1.7630671352047262,
+    1.9778984214035842,
+    2.0056321021689687
+   ],
+   "n_pairs": 7,
+   "computable": true,
+   "order_min": 1.7630671352047262,
+   "order_max": 2.0056321021689687,
+   "order_last": 2.0056321021689687,
+   "first_order_rel_at_smallest_counted": 8.465167042914939e-06,
+   "nodes": 88175,
+   "nodes_left_out_max": 113,
+   "in_test_min": {
+    "stick": 172,
+    "slip": 1098,
+    "frictionless": 0
+   }
+  },
+  "A reduced, frozen": {
+   "remainder": [
+    2.0595953838799486,
+    0.5505815880388613,
+    0.12394837105356257,
+    0.020311751689734193,
+    0.003036760439595091,
+    0.0005803549520813771,
+    0.00010968745144385571,
+    1.781412387073212e-06,
+    8.834741153767939e-08,
+    9.269459100350724e-09,
+    2.6480668450877554e-09,
+    2.8479531791031947e-09
+   ],
+   "floor": 2.436260889635136e-09,
+   "counted": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "state_unchanged": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "orders": [],
+   "n_pairs": 0,
+   "computable": false,
+   "order_min": null,
+   "order_max": null,
+   "order_last": null,
+   "first_order_rel": [
+    0.007353588549787733,
+    0.006216402132326788,
+    0.0044254581714359064,
+    0.0022933207222767447,
+    0.0010842463025425232,
+    0.0006552561582154546,
+    0.00039162856612808905,
+    2.0113232992407372e-05,
+    3.1543599241467926e-06,
+    1.0465785011479361e-06,
+    9.454669681006088e-07,
+    3.2155129412163278e-06
+   ],
+   "first_order_rel_at_smallest_counted": null,
+   "Kv_norm": 885691.7173612441
+  },
+  "CTL nodal, tangent x 1.001, frozen": {
+   "pairs": [
+    {
+     "e": [
+      0.00031622776601683794,
+      0.0001
+     ],
+     "counted": true,
+     "nodes_left_out": 829,
+     "slave_nodes_in_test": {
+      "stick": 8,
+      "slip": 1057,
+      "frictionless": 0
+     },
+     "remainder": [
+      0.5834249499021882,
+      0.15509121142081128
+     ],
+     "floor": 2.6510582655966236e-09,
+     "order": 1.1507956186289576,
+     "first_order_rel": 0.0020875578818616222
+    },
+    {
+     "e": [
+      0.0001,
+      3.1622776601683795e-05
+     ],
+     "counted": true,
+     "nodes_left_out": 603,
+     "slave_nodes_in_test": {
+      "stick": 41,
+      "slip": 1075,
+      "frictionless": 0
+     },
+     "remainder": [
+      0.15076156754792902,
+      0.03363059087053955
+     ],
+     "floor": 2.6524529348298037e-09,
+     "order": 1.3031122933997343,
+     "first_order_rel": 0.0014292360330866052
+    },
+    {
+     "e": [
+      3.1622776601683795e-05,
+      1e-05
+     ],
+     "counted": true,
+     "nodes_left_out": 398,
+     "slave_nodes_in_test": {
+      "stick": 98,
+      "slip": 1086,
+      "frictionless": 0
+     },
+     "remainder": [
+      0.03317213707522322,
+      0.008251109057156952
+     ],
+     "floor": 2.6533676079544665e-09,
+     "order": 1.2085222479626017,
+     "first_order_rel": 0.0011075332272280788
+    },
+    {
+     "e": [
+      1e-05,
+      3.162277660168379e-06
+     ],
+     "counted": true,
+     "nodes_left_out": 222,
+     "slave_nodes_in_test": {
+      "stick": 149,
+      "slip": 1094,
+      "frictionless": 0
+     },
+     "remainder": [
+      0.00827416191150616,
+      0.002404558712964263
+     ],
+     "floor": 2.6543076536715724e-09,
+     "order": 1.0733772583943217,
+     "first_order_rel": 0.0010189391329974403
+    },
+    {
+     "e": [
+      3.162277660168379e-06,
+      1e-06
+     ],
+     "counted": true,
+     "nodes_left_out": 113,
+     "slave_nodes_in_test": {
+      "stick": 172,
+      "slip": 1098,
+      "frictionless": 0
+     },
+     "remainder": [
+      0.0024069203364599275,
+      0.0007487271197469334
+     ],
+     "floor": 2.654975578604356e-09,
+     "order": 1.0142763046192373,
+     "first_order_rel": 0.0010025231054135578
+    },
+    {
+     "e": [
+      1e-06,
+      3.162277660168379e-07
+     ],
+     "counted": true,
+     "nodes_left_out": 59,
+     "slave_nodes_in_test": {
+      "stick": 185,
+      "slip": 1099,
+      "frictionless": 0
+     },
+     "remainder": [
+      0.0007489582934363024,
+      0.00023610037994090707
+     ],
+     "floor": 2.6551760634349384e-09,
+     "order": 1.0027218964948525,
+     "first_order_rel": 0.000999381827351086
+    },
+    {
+     "e": [
+      3.162277660168379e-07,
+      1e-07
+     ],
+     "counted": true,
+     "nodes_left_out": 46,
+     "slave_nodes_in_test": {
+      "stick": 188,
+      "slip": 1099,
+      "frictionless": 0
+     },
+     "remainder": [
+      0.00023611687029002735,
+      7.464138152597263e-05
+     ],
+     "floor": 2.6551998024866208e-09,
+     "order": 1.0002946978916931,
+     "first_order_rel": 0.000999043072998812
+    },
+    {
+     "e": [
+      1e-07,
+      3.162277660168379e-08
+     ],
+     "counted": true,
+     "nodes_left_out": 48,
+     "slave_nodes_in_test": {
+      "stick": 188,
+      "slip": 1100,
+      "frictionless": 0
+     },
+     "remainder": [
+      7.464295339964383e-05,
+      2.360332765426777e-05
+     ],
+     "floor": 2.6552637691880886e-09,
+     "order": 1.0000311592907967,
+     "first_order_rel": 0.0009990060947452776
+    },
+    {
+     "e": [
+      3.162277660168379e-08,
+      1e-08
+     ],
+     "counted": true,
+     "nodes_left_out": 48,
+     "slave_nodes_in_test": {
+      "stick": 188,
+      "slip": 1100,
+      "frictionless": 0
+     },
+     "remainder": [
+      2.360332765426777e-05,
+      7.464013729065607e-06
+     ],
+     "floor": 2.6552637691880886e-09,
+     "order": 1.0000016112149133,
+     "first_order_rel": 0.00099900424161095
+    },
+    {
+     "e": [
+      1e-08,
+      3.1622776601683795e-09
+     ],
+     "counted": true,
+     "nodes_left_out": 46,
+     "slave_nodes_in_test": {
+      "stick": 188,
+      "slip": 1100,
+      "frictionless": 0
+     },
+     "remainder": [
+      7.464013729427045e-06,
+      2.360347874887025e-06
+     ],
+     "floor": 2.6552637686127385e-09,
+     "order": 0.9999928286499525,
+     "first_order_rel": 0.000999012489745603
+    },
+    {
+     "e": [
+      3.1622776601683795e-09,
+      1e-09
+     ],
+     "counted": true,
+     "nodes_left_out": 46,
+     "slave_nodes_in_test": {
+      "stick": 189,
+      "slip": 1100,
+      "frictionless": 0
+     },
+     "remainder": [
+      2.3604179838422036e-06,
+      7.464354699089089e-07
+     ],
+     "floor": 2.655281543990715e-09,
+     "order": 0.9999932926861133,
+     "first_order_rel": 0.000999020197311807
+    }
+   ],
+   "orders": [
+    1.1507956186289576,
+    1.3031122933997343,
+    1.2085222479626017,
+    1.0733772583943217,
+    1.0142763046192373,
+    1.0027218964948525,
+    1.0002946978916931,
+    1.0000311592907967,
+    1.0000016112149133,
+    0.9999928286499525,
+    0.9999932926861133
+   ],
+   "n_pairs": 11,
+   "computable": true,
+   "order_min": 0.9999928286499525,
+   "order_max": 1.0000016112149133,
+   "order_last": 0.9999932926861133,
+   "first_order_rel_at_smallest_counted": 0.000999020197311807,
+   "nodes": 88175,
+   "nodes_left_out_max": 48,
+   "in_test_min": {
+    "stick": 188,
+    "slip": 1100,
+    "frictionless": 0
+   }
+  },
+  "FR slave nodes move, exact": {
+   "pairs": [
+    {
+     "e": [
+      0.00031622776601683794,
+      0.0001
+     ],
+     "counted": true,
+     "nodes_left_out": 748,
+     "slave_nodes_in_test": {
+      "stick": 13,
+      "slip": 1059,
+      "frictionless": 0
+     },
+     "remainder": [
+      0.4463451420465046,
+      0.11546582537236931
+     ],
+     "floor": 5.85573188007614e-12,
+     "order": 1.1744346960216412,
+     "first_order_rel": 0.3547986528980748
+    },
+    {
+     "e": [
+      0.0001,
+      3.1622776601683795e-05
+     ],
+     "counted": true,
+     "nodes_left_out": 542,
+     "slave_nodes_in_test": {
+      "stick": 52,
+      "slip": 1072,
+      "frictionless": 0
+     },
+     "remainder": [
+      0.11240719149808584,
+      0.020372485038907165
+     ],
+     "floor": 6.958904641443104e-12,
+     "order": 1.4835001790588696,
+     "first_order_rel": 0.1590384072442614
+    },
+    {
+     "e": [
+      3.1622776601683795e-05,
+      1e-05
+     ],
+     "counted": true,
+     "nodes_left_out": 331,
+     "slave_nodes_in_test": {
+      "stick": 109,
+      "slip": 1085,
+      "frictionless": 0
+     },
+     "remainder": [
+      0.020533486935232402,
+      0.002698847202204828
+     ],
+     "floor": 7.510006602555128e-12,
+     "order": 1.7625688179255201,
+     "first_order_rel": 0.051617499158400575
+    },
+    {
+     "e": [
+      1e-05,
+      3.162277660168379e-06
+     ],
+     "counted": true,
+     "nodes_left_out": 176,
+     "slave_nodes_in_test": {
+      "stick": 150,
+      "slip": 1093,
+      "frictionless": 0
+     },
+     "remainder": [
+      0.002728794978106532,
+      0.00028473011028949284
+     ],
+     "floor": 7.818490205005353e-12,
+     "order": 1.9630750216275814,
+     "first_order_rel": 0.015197627857608843
+    },
+    {
+     "e": [
+      3.162277660168379e-06,
+      1e-06
+     ],
+     "counted": true,
+     "nodes_left_out": 60,
+     "slave_nodes_in_test": {
+      "stick": 177,
+      "slip": 1097,
+      "frictionless": 0
+     },
+     "remainder": [
+      0.00028770202569486884,
+      2.8756068452492746e-05
+     ],
+     "floor": 8.085651521884018e-12,
+     "order": 2.0004268219741412,
+     "first_order_rel": 0.004504446332540733
+    },
+    {
+     "e": [
+      1e-06,
+      3.162277660168379e-07
+     ],
+     "counted": true,
+     "nodes_left_out": 28,
+     "slave_nodes_in_test": {
+      "stick": 185,
+      "slip": 1097,
+      "frictionless": 0
+     },
+     "remainder": [
+      2.8888933709833858e-05,
+      2.8894533090231697e-06
+     ],
+     "floor": 8.135787095335414e-12,
+     "order": 1.99983166257401,
+     "first_order_rel": 0.0014072750953909407
+    },
+    {
+     "e": [
+      3.162277660168379e-07,
+      1e-07
+     ],
+     "counted": true,
+     "nodes_left_out": 12,
+     "slave_nodes_in_test": {
+      "stick": 187,
+      "slip": 1099,
+      "frictionless": 0
+     },
+     "remainder": [
+      2.890598061827826e-06,
+      2.8912599694775494e-07
+     ],
+     "floor": 8.171548004876134e-12,
+     "order": 1.999801127707042,
+     "first_order_rel": 0.00043289026328496334
+    },
+    {
+     "e": [
+      1e-07,
+      3.162277660168379e-08
+     ],
+     "counted": true,
+     "nodes_left_out": 8,
+     "slave_nodes_in_test": {
+      "stick": 187,
+      "slip": 1100,
+      "frictionless": 0
+     },
+     "remainder": [
+      3.167935121310395e-07,
+      3.1673435891923045e-08
+     ],
+     "floor": 8.20433728016566e-12,
+     "order": 2.000162202262752,
+     "first_order_rel": 0.0001495630496451519
+    },
+    {
+     "e": [
+      3.162277660168379e-08,
+      1e-08
+     ],
+     "counted": true,
+     "nodes_left_out": 4,
+     "slave_nodes_in_test": {
+      "stick": 188,
+      "slip": 1100,
+      "frictionless": 0
+     },
+     "remainder": [
+      3.167343609881603e-08,
+      3.16703661359248e-09
+     ],
+     "floor": 8.205983817968922e-12,
+     "order": 2.0000841924795996,
+     "first_order_rel": 4.728641863950058e-05
+    },
+    {
+     "e": [
+      1e-08,
+      3.1622776601683795e-09
+     ],
+     "counted": false,
+     "nodes_left_out": 0,
+     "slave_nodes_in_test": {
+      "stick": 189,
+      "slip": 1100,
+      "frictionless": 0
+     },
+     "remainder": [
+      3.1670366138848023e-09,
+      3.1681146498618937e-10
+     ],
+     "floor": 8.205983820587516e-12
+    },
+    {
+     "e": [
+      3.1622776601683795e-09,
+      1e-09
+     ],
+     "counted": false,
+     "nodes_left_out": 0,
+     "slave_nodes_in_test": {
+      "stick": 189,
+      "slip": 1100,
+      "frictionless": 0
+     },
+     "remainder": [
+      3.1681146498618937e-10,
+      3.263598163882578e-11
+     ],
+     "floor": 8.205983820587516e-12
+    }
+   ],
+   "orders": [
+    1.1744346960216412,
+    1.4835001790588696,
+    1.7625688179255201,
+    1.9630750216275814,
+    2.0004268219741412,
+    1.99983166257401,
+    1.999801127707042,
+    2.000162202262752,
+    2.0000841924795996
+   ],
+   "n_pairs": 9,
+   "computable": true,
+   "order_min": 1.999801127707042,
+   "order_max": 2.000162202262752,
+   "order_last": 2.0000841924795996,
+   "first_order_rel_at_smallest_counted": 4.728641863950058e-05,
+   "nodes": 88175,
+   "nodes_left_out_max": 12,
+   "in_test_min": {
+    "stick": 187,
+    "slip": 1099,
+    "frictionless": 0
+   }
+  },
+  "FR slave nodes move, frozen": {
+   "pairs": [
+    {
+     "e": [
+      0.00031622776601683794,
+      0.0001
+     ],
+     "counted": true,
+     "nodes_left_out": 748,
+     "slave_nodes_in_test": {
+      "stick": 13,
+      "slip": 1059,
+      "frictionless": 0
+     },
+     "remainder": [
+      0.4463451420465046,
+      0.11546582537236932
+     ],
+     "floor": 5.855731318449877e-12,
+     "order": 1.174434696021641,
+     "first_order_rel": 0.35479865289807483
+    },
+    {
+     "e": [
+      0.0001,
+      3.1622776601683795e-05
+     ],
+     "counted": true,
+     "nodes_left_out": 542,
+     "slave_nodes_in_test": {
+      "stick": 52,
+      "slip": 1072,
+      "frictionless": 0
+     },
+     "remainder": [
+      0.11240719149808584,
+      0.02037248503890717
+     ],
+     "floor": 6.958910039769251e-12,
+     "order": 1.4835001790588696,
+     "first_order_rel": 0.15903840724426144
+    },
+    {
+     "e": [
+      3.1622776601683795e-05,
+      1e-05
+     ],
+     "counted": true,
+     "nodes_left_out": 331,
+     "slave_nodes_in_test": {
+      "stick": 109,
+      "slip": 1085,
+      "frictionless": 0
+     },
+     "remainder": [
+      0.02053348693523241,
+      0.002698847202204804
+     ],
+     "floor": 7.509997333767497e-12,
+     "order": 1.7625688179255283,
+     "first_order_rel": 0.05161749915840012
+    },
+    {
+     "e": [
+      1e-05,
+      3.162277660168379e-06
+     ],
+     "counted": true,
+     "nodes_left_out": 176,
+     "slave_nodes_in_test": {
+      "stick": 150,
+      "slip": 1093,
+      "frictionless": 0
+     },
+     "remainder": [
+      0.0027287949781065104,
+      0.00028473011028948834
+     ],
+     "floor": 7.818480215100095e-12,
+     "order": 1.9630750216275878,
+     "first_order_rel": 0.015197627857608604
+    },
+    {
+     "e": [
+      3.162277660168379e-06,
+      1e-06
+     ],
+     "counted": true,
+     "nodes_left_out": 60,
+     "slave_nodes_in_test": {
+      "stick": 177,
+      "slip": 1097,
+      "frictionless": 0
+     },
+     "remainder": [
+      0.0002877020256948648,
+      2.875606845253914e-05
+     ],
+     "floor": 8.085644908371445e-12,
+     "order": 2.0004268219727277,
+     "first_order_rel": 0.004504446332548
+    },
+    {
+     "e": [
+      1e-06,
+      3.162277660168379e-07
+     ],
+     "counted": true,
+     "nodes_left_out": 28,
+     "slave_nodes_in_test": {
+      "stick": 185,
+      "slip": 1097,
+      "frictionless": 0
+     },
+     "remainder": [
+      2.8888933709882773e-05,
+      2.8894533090309997e-06
+     ],
+     "floor": 8.13578074925208e-12,
+     "order": 1.9998316625731272,
+     "first_order_rel": 0.0014072750953947543
+    },
+    {
+     "e": [
+      3.162277660168379e-07,
+      1e-07
+     ],
+     "counted": true,
+     "nodes_left_out": 12,
+     "slave_nodes_in_test": {
+      "stick": 187,
+      "slip": 1099,
+      "frictionless": 0
+     },
+     "remainder": [
+      2.8905980618356496e-06,
+      2.89125996945853e-07
+     ],
+     "floor": 8.171541802136138e-12,
+     "order": 1.9998011277151069,
+     "first_order_rel": 0.00043289026328211574
+    },
+    {
+     "e": [
+      1e-07,
+      3.162277660168379e-08
+     ],
+     "counted": true,
+     "nodes_left_out": 8,
+     "slave_nodes_in_test": {
+      "stick": 187,
+      "slip": 1100,
+      "frictionless": 0
+     },
+     "remainder": [
+      3.167935121375814e-07,
+      3.1673435897384223e-08
+     ],
+     "floor": 8.20433104458766e-12,
+     "order": 2.000162202130925,
+     "first_order_rel": 0.0001495630496709398
+    },
+    {
+     "e": [
+      3.162277660168379e-08,
+      1e-08
+     ],
+     "counted": true,
+     "nodes_left_out": 4,
+     "slave_nodes_in_test": {
+      "stick": 188,
+      "slip": 1100,
+      "frictionless": 0
+     },
+     "remainder": [
+      3.167343610427836e-08,
+      3.167036614066283e-09
+     ],
+     "floor": 8.205979146929243e-12,
+     "order": 2.00008419249945,
+     "first_order_rel": 4.728641864657485e-05
+    },
+    {
+     "e": [
+      1e-08,
+      3.1622776601683795e-09
+     ],
+     "counted": false,
+     "nodes_left_out": 0,
+     "slave_nodes_in_test": {
+      "stick": 189,
+      "slip": 1100,
+      "frictionless": 0
+     },
+     "remainder": [
+      3.1670366143585758e-09,
+      3.168114732425612e-10
+     ],
+     "floor": 8.205979149528478e-12
+    },
+    {
+     "e": [
+      3.1622776601683795e-09,
+      1e-09
+     ],
+     "counted": false,
+     "nodes_left_out": 0,
+     "slave_nodes_in_test": {
+      "stick": 189,
+      "slip": 1100,
+      "frictionless": 0
+     },
+     "remainder": [
+      3.168114732425612e-10,
+      3.2636038370474115e-11
+     ],
+     "floor": 8.205979149528478e-12
+    }
+   ],
+   "orders": [
+    1.174434696021641,
+    1.4835001790588696,
+    1.7625688179255283,
+    1.9630750216275878,
+    2.0004268219727277,
+    1.9998316625731272,
+    1.9998011277151069,
+    2.000162202130925,
+    2.00008419249945
+   ],
+   "n_pairs": 9,
+   "computable": true,
+   "order_min": 1.9998011277151069,
+   "order_max": 2.000162202130925,
+   "order_last": 2.00008419249945,
+   "first_order_rel_at_smallest_counted": 4.728641864657485e-05,
+   "nodes": 88175,
+   "nodes_left_out_max": 12,
+   "in_test_min": {
+    "stick": 187,
+    "slip": 1099,
+    "frictionless": 0
+   }
+  },
+  "FR slave + master nodes move, exact": {
+   "pairs": [
+    {
+     "e": [
+      0.00031622776601683794,
+      0.0001
+     ],
+     "counted": true,
+     "nodes_left_out": 799,
+     "slave_nodes_in_test": {
+      "stick": 7,
+      "slip": 1057,
+      "frictionless": 0
+     },
+     "remainder": [
+      0.5967040107035925,
+      0.15500745833358054
+     ],
+     "floor": 4.690507469178275e-10,
+     "order": 1.1708127235237547,
+     "first_order_rel": 0.00551347201131023
+    },
+    {
+     "e": [
+      0.0001,
+      3.1622776601683795e-05
+     ],
+     "counted": true,
+     "nodes_left_out": 577,
+     "slave_nodes_in_test": {
+      "stick": 37,
+      "slip": 1073,
+      "frictionless": 0
+     },
+     "remainder": [
+      0.14989961387952505,
+      0.02799711675549178
+     ],
+     "floor": 4.742811063866379e-10,
+     "order": 1.4573744114835803,
+     "first_order_rel": 0.003110164428357602
+    },
+    {
+     "e": [
+      3.1622776601683795e-05,
+      1e-05
+     ],
+     "counted": true,
+     "nodes_left_out": 368,
+     "slave_nodes_in_test": {
+      "stick": 94,
+      "slip": 1085,
+      "frictionless": 0
+     },
+     "remainder": [
+      0.027589162229472334,
+      0.004359750216166218
+     ],
+     "floor": 4.798119082702392e-10,
+     "order": 1.6025538100856784,
+     "first_order_rel": 0.001516354538308338
+    },
+    {
+     "e": [
+      1e-05,
+      3.162277660168379e-06
+     ],
+     "counted": true,
+     "nodes_left_out": 183,
+     "slave_nodes_in_test": {
+      "stick": 148,
+      "slip": 1094,
+      "frictionless": 0
+     },
+     "remainder": [
+      0.00439909523842141,
+      0.0005666045163701111
+     ],
+     "floor": 4.836126393845701e-10,
+     "order": 1.780166664849141,
+     "first_order_rel": 0.0006150141847663153
+    },
+    {
+     "e": [
+      3.162277660168379e-06,
+      1e-06
+     ],
+     "counted": true,
+     "nodes_left_out": 85,
+     "slave_nodes_in_test": {
+      "stick": 170,
+      "slip": 1097,
+      "frictionless": 0
+     },
+     "remainder": [
+      0.0005711065447629724,
+      8.071093181556181e-05
+     ],
+     "floor": 4.859209928067713e-10,
+     "order": 1.6995695516166833,
+     "first_order_rel": 0.00027559194137253976
+    },
+    {
+     "e": [
+      1e-06,
+      3.162277660168379e-07
+     ],
+     "counted": true,
+     "nodes_left_out": 20,
+     "slave_nodes_in_test": {
+      "stick": 185,
+      "slip": 1099,
+      "frictionless": 0
+     },
+     "remainder": [
+      8.166563173553227e-05,
+      1.2197793009959711e-05
+     ],
+     "floor": 4.868854613075142e-10,
+     "order": 1.6515161332397206,
+     "first_order_rel": 0.00013129833084084275
+    },
+    {
+     "e": [
+      3.162277660168379e-07,
+      1e-07
+     ],
+     "counted": true,
+     "nodes_left_out": 8,
+     "slave_nodes_in_test": {
+      "stick": 188,
+      "slip": 1099,
+      "frictionless": 0
+     },
+     "remainder": [
+      1.22233335064204e-05,
+      3.046899291422213e-06
+     ],
+     "floor": 4.87002310335792e-10,
+     "order": 1.206663123166031,
+     "first_order_rel": 0.0001036546849170057
+    },
+    {
+     "e": [
+      1e-07,
+      3.162277660168379e-08
+     ],
+     "counted": true,
+     "nodes_left_out": 4,
+     "slave_nodes_in_test": {
+      "stick": 188,
+      "slip": 1100,
+      "frictionless": 0
+     },
+     "remainder": [
+      3.0592075075116427e-06,
+      9.360738908755206e-07
+     ],
+     "floor": 4.87058533164882e-10,
+     "order": 1.0285976087738733,
+     "first_order_rel": 0.00010069479968360385
+    },
+    {
+     "e": [
+      3.162277660168379e-08,
+      1e-08
+     ],
+     "counted": true,
+     "nodes_left_out": 4,
+     "slave_nodes_in_test": {
+      "stick": 188,
+      "slip": 1100,
+      "frictionless": 0
+     },
+     "remainder": [
+      9.360738908755206e-07,
+      2.9491655218859706e-07
+     ],
+     "floor": 4.87058533164882e-10,
+     "order": 1.0032219679807688,
+     "first_order_rel": 0.00010032197151933453
+    },
+    {
+     "e": [
+      1e-08,
+      3.1622776601683795e-09
+     ],
+     "counted": true,
+     "nodes_left_out": 4,
+     "slave_nodes_in_test": {
+      "stick": 188,
+      "slip": 1100,
+      "frictionless": 0
+     },
+     "remainder": [
+      2.9491655218859706e-07,
+      9.321752631262879e-08
+     ],
+     "floor": 4.87058533164882e-10,
+     "order": 1.0004031480217002,
+     "first_order_rel": 0.00010027541875216609
+    },
+    {
+     "e": [
+      3.1622776601683795e-09,
+      1e-09
+     ],
+     "counted": false,
+     "nodes_left_out": 0,
+     "slave_nodes_in_test": {
+      "stick": 189,
+      "slip": 1100,
+      "frictionless": 0
+     },
+     "remainder": [
+      9.321752767738033e-08,
+      2.948276068609179e-08
+     ],
+     "floor": 4.870908326177853e-10
+    }
+   ],
+   "orders": [
+    1.1708127235237547,
+    1.4573744114835803,
+    1.6025538100856784,
+    1.780166664849141,
+    1.6995695516166833,
+    1.6515161332397206,
+    1.206663123166031,
+    1.0285976087738733,
+    1.0032219679807688,
+    1.0004031480217002
+   ],
+   "n_pairs": 10,
+   "computable": true,
+   "order_min": 1.0004031480217002,
+   "order_max": 1.0285976087738733,
+   "order_last": 1.0004031480217002,
+   "first_order_rel_at_smallest_counted": 0.00010027541875216609,
+   "nodes": 88175,
+   "nodes_left_out_max": 4,
+   "in_test_min": {
+    "stick": 188,
+    "slip": 1100,
+    "frictionless": 0
+   }
+  },
+  "FR slave + master nodes move, frozen": {
+   "pairs": [
+    {
+     "e": [
+      0.00031622776601683794,
+      0.0001
+     ],
+     "counted": true,
+     "nodes_left_out": 799,
+     "slave_nodes_in_test": {
+      "stick": 7,
+      "slip": 1057,
+      "frictionless": 0
+     },
+     "remainder": [
+      0.5966939891813688,
+      0.15498549041605736
+     ],
+     "floor": 4.69018239974708e-10,
+     "order": 1.1709212422381379,
+     "first_order_rel": 0.005512690632790042
+    },
+    {
+     "e": [
+      0.0001,
+      3.1622776601683795e-05
+     ],
+     "counted": true,
+     "nodes_left_out": 577,
+     "slave_nodes_in_test": {
+      "stick": 37,
+      "slip": 1073,
+      "frictionless": 0
+     },
+     "remainder": [
+      0.1498711636450307,
+      0.027986192145695747
+     ],
+     "floor": 4.743113572700711e-10,
+     "order": 1.4575485355186701,
+     "first_order_rel": 0.0031089508272186686
+    },
+    {
+     "e": [
+      3.1622776601683795e-05,
+      1e-05
+     ],
+     "counted": true,
+     "nodes_left_out": 368,
+     "slave_nodes_in_test": {
+      "stick": 94,
+      "slip": 1085,
+      "frictionless": 0
+     },
+     "remainder": [
+      0.027579589094838642,
+      0.004358552025394431
+     ],
+     "floor": 4.796893078238757e-10,
+     "order": 1.6024911142424962,
+     "first_order_rel": 0.0015159377983749766
+    },
+    {
+     "e": [
+      1e-05,
+      3.162277660168379e-06
+     ],
+     "counted": true,
+     "nodes_left_out": 183,
+     "slave_nodes_in_test": {
+      "stick": 148,
+      "slip": 1094,
+      "frictionless": 0
+     },
+     "remainder": [
+      0.0043952184829987246,
+      0.00056324465693045
+     ],
+     "floor": 4.832387517954277e-10,
+     "order": 1.7845667756013188,
+     "first_order_rel": 0.0006113672649933307
+    },
+    {
+     "e": [
+      3.162277660168379e-06,
+      1e-06
+     ],
+     "counted": true,
+     "nodes_left_out": 85,
+     "slave_nodes_in_test": {
+      "stick": 170,
+      "slip": 1097,
+      "frictionless": 0
+     },
+     "remainder": [
+      0.0005661684776585305,
+      7.616688708754566e-05
+     ],
+     "floor": 4.853415294644441e-10,
+     "order": 1.7423589583124408,
+     "first_order_rel": 0.00026007604928571134
+    },
+    {
+     "e": [
+      1e-06,
+      3.162277660168379e-07
+     ],
+     "counted": true,
+     "nodes_left_out": 20,
+     "slave_nodes_in_test": {
+      "stick": 185,
+      "slip": 1099,
+      "frictionless": 0
+     },
+     "remainder": [
+      7.62523588458491e-05,
+      7.912614764264107e-06
+     ],
+     "floor": 4.860355870458111e-10,
+     "order": 1.9678665218915656,
+     "first_order_rel": 8.517222011278557e-05
+    },
+    {
+     "e": [
+      3.162277660168379e-07,
+      1e-07
+     ],
+     "counted": true,
+     "nodes_left_out": 8,
+     "slave_nodes_in_test": {
+      "stick": 188,
+      "slip": 1099,
+      "frictionless": 0
+     },
+     "remainder": [
+      7.912724022425442e-06,
+      7.861765224278622e-07
+     ],
+     "floor": 4.861494917097783e-10,
+     "order": 2.005611896900022,
+     "first_order_rel": 2.6745511396068988e-05
+    },
+    {
+     "e": [
+      1e-07,
+      3.162277660168379e-08
+     ],
+     "counted": true,
+     "nodes_left_out": 4,
+     "slave_nodes_in_test": {
+      "stick": 188,
+      "slip": 1100,
+      "frictionless": 0
+     },
+     "remainder": [
+      7.959550646974142e-07,
+      7.931637981793189e-08
+     ],
+     "floor": 4.862094648501162e-10,
+     "order": 2.0030513334687012,
+     "first_order_rel": 8.532175777197669e-06
+    },
+    {
+     "e": [
+      3.162277660168379e-08,
+      1e-08
+     ],
+     "counted": false,
+     "nodes_left_out": 4,
+     "slave_nodes_in_test": {
+      "stick": 188,
+      "slip": 1100,
+      "frictionless": 0
+     },
+     "remainder": [
+      7.931637981793189e-08,
+      7.935486816135363e-09
+     ],
+     "floor": 4.862094648501162e-10
+    },
+    {
+     "e": [
+      1e-08,
+      3.1622776601683795e-09
+     ],
+     "counted": false,
+     "nodes_left_out": 4,
+     "slave_nodes_in_test": {
+      "stick": 188,
+      "slip": 1100,
+      "frictionless": 0
+     },
+     "remainder": [
+      7.935486816135363e-09,
+      9.300749123826019e-10
+     ],
+     "floor": 4.862094648501162e-10
+    },
+    {
+     "e": [
+      3.1622776601683795e-09,
+      1e-09
+     ],
+     "counted": false,
+     "nodes_left_out": 0,
+     "slave_nodes_in_test": {
+      "stick": 189,
+      "slip": 1100,
+      "frictionless": 0
+     },
+     "remainder": [
+      9.301310684730855e-10,
+      4.874582652788745e-10
+     ],
+     "floor": 4.86241818500313e-10
+    }
+   ],
+   "orders": [
+    1.1709212422381379,
+    1.4575485355186701,
+    1.6024911142424962,
+    1.7845667756013188,
+    1.7423589583124408,
+    1.9678665218915656,
+    2.005611896900022,
+    2.0030513334687012
+   ],
+   "n_pairs": 8,
+   "computable": true,
+   "order_min": 1.9678665218915656,
+   "order_max": 2.005611896900022,
+   "order_last": 2.0030513334687012,
+   "first_order_rel_at_smallest_counted": 8.532175777197669e-06,
+   "nodes": 88175,
+   "nodes_left_out_max": 20,
+   "in_test_min": {
+    "stick": 185,
+    "slip": 1099,
+    "frictionless": 0
+   }
+  },
+  "FL slave nodes move, exact": {
+   "pairs": [
+    {
+     "e": [
+      0.00031622776601683794,
+      0.0001
+     ],
+     "counted": true,
+     "nodes_left_out": 46,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      3.4180565501847004e-05,
+      3.421256455101687e-06
+     ],
+     "floor": 4.4345451967838783e-13,
+     "order": 1.9991872276362317,
+     "first_order_rel": 0.0002113624026434567
+    },
+    {
+     "e": [
+      0.0001,
+      3.1622776601683795e-05
+     ],
+     "counted": true,
+     "nodes_left_out": 36,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      3.4065472841245866e-06,
+      3.407565592629313e-07
+     ],
+     "floor": 4.467312953707978e-13,
+     "order": 1.9997403942225387,
+     "first_order_rel": 6.634702001978212e-05
+    },
+    {
+     "e": [
+      3.1622776601683795e-05,
+      1e-05
+     ],
+     "counted": true,
+     "nodes_left_out": 44,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      3.3917963671487553e-07,
+      3.3921120900213065e-08
+     ],
+     "floor": 4.432863156187203e-13,
+     "order": 1.999919151797331,
+     "first_order_rel": 2.1098796014285235e-05
+    },
+    {
+     "e": [
+      1e-05,
+      3.162277660168379e-06
+     ],
+     "counted": true,
+     "nodes_left_out": 49,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      3.3915598666056485e-08,
+      3.3917340443649432e-09
+     ],
+     "floor": 4.413496469165712e-13,
+     "order": 1.9999553936829264,
+     "first_order_rel": 6.688065937451127e-06
+    },
+    {
+     "e": [
+      3.162277660168379e-06,
+      1e-06
+     ],
+     "counted": true,
+     "nodes_left_out": 47,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      3.4121095180123127e-09,
+      3.4121142623909065e-10
+     ],
+     "floor": 4.434710822151697e-13,
+     "order": 1.9999987922685363,
+     "first_order_rel": 2.1199746912144935e-06
+    },
+    {
+     "e": [
+      1e-06,
+      3.162277660168379e-07
+     ],
+     "counted": false,
+     "nodes_left_out": 40,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      3.4171620912986706e-10,
+      3.412770155607524e-11
+     ],
+     "floor": 4.4748237865214466e-13
+    },
+    {
+     "e": [
+      3.162277660168379e-07,
+      1e-07
+     ],
+     "counted": false,
+     "nodes_left_out": 42,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      3.417293625781121e-11,
+      3.3753204247586988e-12
+     ],
+     "floor": 4.454667457659684e-13
+    },
+    {
+     "e": [
+      1e-07,
+      3.162277660168379e-08
+     ],
+     "counted": false,
+     "nodes_left_out": 42,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      3.3753204247586988e-12,
+      5.854042498106647e-13
+     ],
+     "floor": 4.454667457659684e-13
+    },
+    {
+     "e": [
+      3.162277660168379e-08,
+      1e-08
+     ],
+     "counted": false,
+     "nodes_left_out": 33,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      5.89103331861618e-13,
+      4.725254199358542e-13
+     ],
+     "floor": 4.4914005797360314e-13
+    },
+    {
+     "e": [
+      1e-08,
+      3.1622776601683795e-09
+     ],
+     "counted": false,
+     "nodes_left_out": 38,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      4.70848505352647e-13,
+      4.2676073058563877e-13
+     ],
+     "floor": 4.4630937492818653e-13
+    },
+    {
+     "e": [
+      3.1622776601683795e-09,
+      1e-09
+     ],
+     "counted": false,
+     "nodes_left_out": 42,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      4.2374334800718704e-13,
+      4.581808154950938e-13
+     ],
+     "floor": 4.4376904280132127e-13
+    }
+   ],
+   "orders": [
+    1.9991872276362317,
+    1.9997403942225387,
+    1.999919151797331,
+    1.9999553936829264,
+    1.9999987922685363
+   ],
+   "n_pairs": 5,
+   "computable": true,
+   "order_min": 1.999919151797331,
+   "order_max": 1.9999987922685363,
+   "order_last": 1.9999987922685363,
+   "first_order_rel_at_smallest_counted": 2.1199746912144935e-06,
+   "nodes": 88175,
+   "nodes_left_out_max": 49,
+   "in_test_min": {
+    "stick": 0,
+    "slip": 0,
+    "frictionless": 0
+   }
+  },
+  "FL slave nodes move, frozen": {
+   "pairs": [
+    {
+     "e": [
+      0.00031622776601683794,
+      0.0001
+     ],
+     "counted": true,
+     "nodes_left_out": 46,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      3.418056550184746e-05,
+      3.4212564551019797e-06
+     ],
+     "floor": 4.434546070935501e-13,
+     "order": 1.9991872276361686,
+     "first_order_rel": 0.00021136240264347473
+    },
+    {
+     "e": [
+      0.0001,
+      3.1622776601683795e-05
+     ],
+     "counted": true,
+     "nodes_left_out": 36,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      3.4065472841248886e-06,
+      3.4075655926294063e-07
+     ],
+     "floor": 4.467313822021225e-13,
+     "order": 1.999740394222592,
+     "first_order_rel": 6.634702001978393e-05
+    },
+    {
+     "e": [
+      3.1622776601683795e-05,
+      1e-05
+     ],
+     "counted": true,
+     "nodes_left_out": 44,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      3.391796367148883e-07,
+      3.3921120900216096e-08
+     ],
+     "floor": 4.432864031231522e-13,
+     "order": 1.9999191517972859,
+     "first_order_rel": 2.109879601428712e-05
+    },
+    {
+     "e": [
+      1e-05,
+      3.162277660168379e-06
+     ],
+     "counted": true,
+     "nodes_left_out": 49,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      3.3915598666059575e-08,
+      3.3917340443701147e-09
+     ],
+     "floor": 4.413497348049778e-13,
+     "order": 1.9999553936816812,
+     "first_order_rel": 6.6880659374613254e-06
+    },
+    {
+     "e": [
+      3.162277660168379e-06,
+      1e-06
+     ],
+     "counted": true,
+     "nodes_left_out": 47,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      3.4121095180170074e-09,
+      3.4121142624124147e-10
+     ],
+     "floor": 4.434711696610056e-13,
+     "order": 1.9999987922642561,
+     "first_order_rel": 2.1199746912278568e-06
+    },
+    {
+     "e": [
+      1e-06,
+      3.162277660168379e-07
+     ],
+     "counted": false,
+     "nodes_left_out": 40,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      3.417162091321324e-10,
+      3.41277015539901e-11
+     ],
+     "floor": 4.4748246531089466e-13
+    },
+    {
+     "e": [
+      3.162277660168379e-07,
+      1e-07
+     ],
+     "counted": false,
+     "nodes_left_out": 42,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      3.4172936255489155e-11,
+      3.3753204416592415e-12
+     ],
+     "floor": 4.45466832786266e-13
+    },
+    {
+     "e": [
+      1e-07,
+      3.162277660168379e-08
+     ],
+     "counted": false,
+     "nodes_left_out": 42,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      3.3753204416592415e-12,
+      5.854048658171183e-13
+     ],
+     "floor": 4.45466832786266e-13
+    },
+    {
+     "e": [
+      3.162277660168379e-08,
+      1e-08
+     ],
+     "counted": false,
+     "nodes_left_out": 33,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      5.891039442296175e-13,
+      4.725255834762101e-13
+     ],
+     "floor": 4.491401442790044e-13
+    },
+    {
+     "e": [
+      1e-08,
+      3.1622776601683795e-09
+     ],
+     "counted": false,
+     "nodes_left_out": 38,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      4.708486696443785e-13,
+      4.2676062074719633e-13
+     ],
+     "floor": 4.463094617841904e-13
+    },
+    {
+     "e": [
+      3.1622776601683795e-09,
+      1e-09
+     ],
+     "counted": false,
+     "nodes_left_out": 42,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      4.23743237391842e-13,
+      4.58180726719028e-13
+     ],
+     "floor": 4.4376913017665125e-13
+    }
+   ],
+   "orders": [
+    1.9991872276361686,
+    1.999740394222592,
+    1.9999191517972859,
+    1.9999553936816812,
+    1.9999987922642561
+   ],
+   "n_pairs": 5,
+   "computable": true,
+   "order_min": 1.9999191517972859,
+   "order_max": 1.9999987922642561,
+   "order_last": 1.9999987922642561,
+   "first_order_rel_at_smallest_counted": 2.1199746912278568e-06,
+   "nodes": 88175,
+   "nodes_left_out_max": 49,
+   "in_test_min": {
+    "stick": 0,
+    "slip": 0,
+    "frictionless": 0
+   }
+  },
+  "FL slave + master nodes move, exact": {
+   "pairs": [
+    {
+     "e": [
+      0.00031622776601683794,
+      0.0001
+     ],
+     "counted": true,
+     "nodes_left_out": 46,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      3.4180565501845514e-05,
+      3.4212564551013906e-06
+     ],
+     "floor": 4.43454998158703e-13,
+     "order": 1.999187227636269,
+     "first_order_rel": 0.00021136240264343838
+    },
+    {
+     "e": [
+      0.0001,
+      3.1622776601683795e-05
+     ],
+     "counted": true,
+     "nodes_left_out": 36,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      3.406547284124313e-06,
+      3.407565592628225e-07
+     ],
+     "floor": 4.4673177057691796e-13,
+     "order": 1.9997403942227463,
+     "first_order_rel": 6.634702001976093e-05
+    },
+    {
+     "e": [
+      3.1622776601683795e-05,
+      1e-05
+     ],
+     "counted": true,
+     "nodes_left_out": 44,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      3.3917963671476955e-07,
+      3.392112090018052e-08
+     ],
+     "floor": 4.4328679438796036e-13,
+     "order": 1.9999191517978931,
+     "first_order_rel": 2.1098796014264995e-05
+    },
+    {
+     "e": [
+      1e-05,
+      3.162277660168379e-06
+     ],
+     "counted": true,
+     "nodes_left_out": 49,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      3.3915598666023914e-08,
+      3.3917340443535442e-09
+     ],
+     "floor": 4.4135012778667713e-13,
+     "order": 1.9999553936850116,
+     "first_order_rel": 6.68806593742865e-06
+    },
+    {
+     "e": [
+      3.162277660168379e-06,
+      1e-06
+     ],
+     "counted": true,
+     "nodes_left_out": 47,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      3.41210951799982e-09,
+      3.4121142623490904e-10
+     ],
+     "floor": 4.4347156074732557e-13,
+     "order": 1.9999987922760007,
+     "first_order_rel": 2.119974691188513e-06
+    },
+    {
+     "e": [
+      1e-06,
+      3.162277660168379e-07
+     ],
+     "counted": false,
+     "nodes_left_out": 40,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      3.4171620912570215e-10,
+      3.4127701552514024e-11
+     ],
+     "floor": 4.4748285303020553e-13
+    },
+    {
+     "e": [
+      3.162277660168379e-07,
+      1e-07
+     ],
+     "counted": false,
+     "nodes_left_out": 42,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      3.417293625412283e-11,
+      3.375320522440822e-12
+     ],
+     "floor": 4.454672221062174e-13
+    },
+    {
+     "e": [
+      1e-07,
+      3.162277660168379e-08
+     ],
+     "counted": false,
+     "nodes_left_out": 42,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      3.375320522440822e-12,
+      5.854048615591054e-13
+     ],
+     "floor": 4.454672221062174e-13
+    },
+    {
+     "e": [
+      3.162277660168379e-08,
+      1e-08
+     ],
+     "counted": false,
+     "nodes_left_out": 33,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      5.89103940011558e-13,
+      4.725258208636195e-13
+     ],
+     "floor": 4.4914053055818206e-13
+    },
+    {
+     "e": [
+      1e-08,
+      3.1622776601683795e-09
+     ],
+     "counted": false,
+     "nodes_left_out": 38,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      4.708489078400784e-13,
+      4.267611896827027e-13
+     ],
+     "floor": 4.463098503716577e-13
+    },
+    {
+     "e": [
+      3.1622776601683795e-09,
+      1e-09
+     ],
+     "counted": false,
+     "nodes_left_out": 42,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      4.2374381046752075e-13,
+      4.581805508587563e-13
+     ],
+     "floor": 4.4376952101091404e-13
+    }
+   ],
+   "orders": [
+    1.999187227636269,
+    1.9997403942227463,
+    1.9999191517978931,
+    1.9999553936850116,
+    1.9999987922760007
+   ],
+   "n_pairs": 5,
+   "computable": true,
+   "order_min": 1.9999191517978931,
+   "order_max": 1.9999987922760007,
+   "order_last": 1.9999987922760007,
+   "first_order_rel_at_smallest_counted": 2.119974691188513e-06,
+   "nodes": 88175,
+   "nodes_left_out_max": 49,
+   "in_test_min": {
+    "stick": 0,
+    "slip": 0,
+    "frictionless": 0
+   }
+  },
+  "FL slave + master nodes move, frozen": {
+   "pairs": [
+    {
+     "e": [
+      0.00031622776601683794,
+      0.0001
+     ],
+     "counted": true,
+     "nodes_left_out": 46,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      3.418056550184758e-05,
+      3.4212564551018145e-06
+     ],
+     "floor": 4.434546432745884e-13,
+     "order": 1.999187227636214,
+     "first_order_rel": 0.00021136240264346456
+    },
+    {
+     "e": [
+      0.0001,
+      3.1622776601683795e-05
+     ],
+     "counted": true,
+     "nodes_left_out": 36,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      3.406547284124726e-06,
+      3.4075655926296736e-07
+     ],
+     "floor": 4.467314185301829e-13,
+     "order": 1.9997403942224823,
+     "first_order_rel": 6.634702001978914e-05
+    },
+    {
+     "e": [
+      3.1622776601683795e-05,
+      1e-05
+     ],
+     "counted": true,
+     "nodes_left_out": 44,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      3.391796367149131e-07,
+      3.392112090020728e-08
+     ],
+     "floor": 4.4328643937962424e-13,
+     "order": 1.9999191517975752,
+     "first_order_rel": 2.1098796014281637e-05
+    },
+    {
+     "e": [
+      1e-05,
+      3.162277660168379e-06
+     ],
+     "counted": true,
+     "nodes_left_out": 49,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      3.3915598666050384e-08,
+      3.3917340443669007e-09
+     ],
+     "floor": 4.4134977122054534e-13,
+     "order": 1.9999553936822692,
+     "first_order_rel": 6.688065937454987e-06
+    },
+    {
+     "e": [
+      3.162277660168379e-06,
+      1e-06
+     ],
+     "counted": true,
+     "nodes_left_out": 47,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      3.412109518013763e-09,
+      3.412114262393425e-10
+     ],
+     "floor": 4.434712058586271e-13,
+     "order": 1.9999987922682643,
+     "first_order_rel": 2.1199746912160584e-06
+    },
+    {
+     "e": [
+      1e-06,
+      3.162277660168379e-07
+     ],
+     "counted": false,
+     "nodes_left_out": 40,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      3.417162091303272e-10,
+      3.412770155778776e-11
+     ],
+     "floor": 4.474825015478403e-13
+    },
+    {
+     "e": [
+      3.162277660168379e-07,
+      1e-07
+     ],
+     "counted": false,
+     "nodes_left_out": 42,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      3.4172936259350414e-11,
+      3.3753204413580908e-12
+     ],
+     "floor": 4.454668687970088e-13
+    },
+    {
+     "e": [
+      1e-07,
+      3.162277660168379e-08
+     ],
+     "counted": false,
+     "nodes_left_out": 42,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      3.3753204413580908e-12,
+      5.854044195829205e-13
+     ],
+     "floor": 4.454668687970088e-13
+    },
+    {
+     "e": [
+      3.162277660168379e-08,
+      1e-08
+     ],
+     "counted": false,
+     "nodes_left_out": 33,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      5.891035007573396e-13,
+      4.725260506066119e-13
+     ],
+     "floor": 4.491401803803919e-13
+    },
+    {
+     "e": [
+      1e-08,
+      3.1622776601683795e-09
+     ],
+     "counted": false,
+     "nodes_left_out": 38,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      4.708491383975288e-13,
+      4.267611210425724e-13
+     ],
+     "floor": 4.463094977383663e-13
+    },
+    {
+     "e": [
+      3.1622776601683795e-09,
+      1e-09
+     ],
+     "counted": false,
+     "nodes_left_out": 42,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      4.2374374131211533e-13,
+      4.581805267090493e-13
+     ],
+     "floor": 4.4376916638724795e-13
+    }
+   ],
+   "orders": [
+    1.999187227636214,
+    1.9997403942224823,
+    1.9999191517975752,
+    1.9999553936822692,
+    1.9999987922682643
+   ],
+   "n_pairs": 5,
+   "computable": true,
+   "order_min": 1.9999191517975752,
+   "order_max": 1.9999987922682643,
+   "order_last": 1.9999987922682643,
+   "first_order_rel_at_smallest_counted": 2.1199746912160584e-06,
+   "nodes": 88175,
+   "nodes_left_out_max": 49,
+   "in_test_min": {
+    "stick": 0,
+    "slip": 0,
+    "frictionless": 0
+   }
+  },
+  "E nodal, no contact": {
+   "pairs": [
+    {
+     "e": [
+      0.00031622776601683794,
+      0.0001
+     ],
+     "counted": true,
+     "nodes_left_out": 0,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      0.15998069858920871,
+      0.015998028465611904
+     ],
+     "floor": 2.5354983438437208e-09,
+     "order": 2.000002247384727,
+     "first_order_rel": 0.0002143642552425864
+    },
+    {
+     "e": [
+      0.0001,
+      3.1622776601683795e-05
+     ],
+     "counted": true,
+     "nodes_left_out": 0,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      0.015998028465611904,
+      0.001599802065716378
+     ],
+     "floor": 2.5354983438437208e-09,
+     "order": 2.0000004239480846,
+     "first_order_rel": 6.778789646274119e-05
+    },
+    {
+     "e": [
+      3.1622776601683795e-05,
+      1e-05
+     ],
+     "counted": true,
+     "nodes_left_out": 0,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      0.001599802065716378,
+      0.00015998017704717856
+     ],
+     "floor": 2.5354983438437208e-09,
+     "order": 2.000000160298717,
+     "first_order_rel": 2.1436411105287934e-05
+    },
+    {
+     "e": [
+      1e-05,
+      3.162277660168379e-06
+     ],
+     "counted": true,
+     "nodes_left_out": 0,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      0.00015998017704717856,
+      1.5998040569307592e-05
+     ],
+     "floor": 2.5354983438437208e-09,
+     "order": 1.9999987586014416,
+     "first_order_rel": 6.778798083582534e-06
+    },
+    {
+     "e": [
+      3.162277660168379e-06,
+      1e-06
+     ],
+     "counted": true,
+     "nodes_left_out": 0,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      1.5998040569307592e-05,
+      1.5998077217194724e-06
+     ],
+     "floor": 2.5354983438437208e-09,
+     "order": 1.9999980102617123,
+     "first_order_rel": 2.1436490848537604e-06
+    },
+    {
+     "e": [
+      1e-06,
+      3.162277660168379e-07
+     ],
+     "counted": false,
+     "nodes_left_out": 0,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      1.5998077217194724e-06,
+      1.6002389046946894e-07
+     ],
+     "floor": 2.5354983438437208e-09
+    },
+    {
+     "e": [
+      3.162277660168379e-07,
+      1e-07
+     ],
+     "counted": false,
+     "nodes_left_out": 0,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      1.6002389046946894e-07,
+      1.619369434109831e-08
+     ],
+     "floor": 2.5354983438437208e-09
+    },
+    {
+     "e": [
+      1e-07,
+      3.162277660168379e-08
+     ],
+     "counted": false,
+     "nodes_left_out": 0,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      1.619369434109831e-08,
+      3.0327633399122793e-09
+     ],
+     "floor": 2.5354983438437208e-09
+    },
+    {
+     "e": [
+      3.162277660168379e-08,
+      1e-08
+     ],
+     "counted": false,
+     "nodes_left_out": 0,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      3.0327633399122793e-09,
+      2.5401485261077976e-09
+     ],
+     "floor": 2.5354983438437208e-09
+    },
+    {
+     "e": [
+      1e-08,
+      3.1622776601683795e-09
+     ],
+     "counted": false,
+     "nodes_left_out": 0,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      2.5401485261077976e-09,
+      2.533556192626425e-09
+     ],
+     "floor": 2.5354983438437208e-09
+    },
+    {
+     "e": [
+      3.1622776601683795e-09,
+      1e-09
+     ],
+     "counted": false,
+     "nodes_left_out": 0,
+     "slave_nodes_in_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 0
+     },
+     "remainder": [
+      2.533556192626425e-09,
+      2.6259929113984335e-09
+     ],
+     "floor": 2.5354983438437208e-09
+    }
+   ],
+   "orders": [
+    2.000002247384727,
+    2.0000004239480846,
+    2.000000160298717,
+    1.9999987586014416,
+    1.9999980102617123
+   ],
+   "n_pairs": 5,
+   "computable": true,
+   "order_min": 1.9999980102617123,
+   "order_max": 2.000000160298717,
+   "order_last": 1.9999980102617123,
+   "first_order_rel_at_smallest_counted": 2.1436490848537604e-06,
+   "nodes": 88175,
+   "nodes_left_out_max": 0,
+   "in_test_min": {
+    "stick": 0,
+    "slip": 0,
+    "frictionless": 0
+   }
+  },
+  "E reduced, no contact": {
+   "remainder": [
+    0.1777465258260205,
+    0.017774976999351086,
+    0.0017775087165829125,
+    0.00017775165883806608,
+    1.7775230899994452e-05,
+    1.7776523761540005e-06,
+    1.7790537432069875e-07,
+    1.845927431865801e-08,
+    3.3490146572196403e-09,
+    2.4858932805813038e-09,
+    2.4995470221355186e-09,
+    2.8465199699768326e-09
+   ],
+   "floor": 2.436206495018433e-09,
+   "counted": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "state_unchanged": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "orders": [
+    1.9999841469623618,
+    1.9999946166405462,
+    1.9999961534132318,
+    1.9999968229697362,
+    1.9999368264502617
+   ],
+   "n_pairs": 5,
+   "computable": true,
+   "order_min": 1.9999368264502617,
+   "order_max": 1.9999968229697362,
+   "order_last": 1.9999368264502617,
+   "first_order_rel": [
+    0.0006347228986938123,
+    0.00020072066771031422,
+    6.347384174176991e-05,
+    2.0072280065338546e-05,
+    6.347435500843228e-06,
+    2.007381342386456e-06,
+    6.352901377806343e-07,
+    2.0844796968368268e-07,
+    1.195914396143619e-07,
+    2.8071493940784213e-07,
+    8.925742564803991e-07,
+    3.2143804689331076e-06
+   ],
+   "first_order_rel_at_smallest_counted": 2.007381342386456e-06,
+   "Kv_norm": 885557.8851005238
+  }
+ },
+ "t": 2.3499999999999925,
+ "dynamic": false,
+ "friction_states": {
+  "cage_C3": {
+   "nodes": 1121,
+   "in_contact": 497,
+   "stick": 79,
+   "slip": 418,
+   "mu": 0.3
+  },
+  "cage_C4": {
+   "nodes": 1121,
+   "in_contact": 792,
+   "stick": 110,
+   "slip": 682,
+   "mu": 0.3
+  }
+ },
+ "ndof": 146925,
+ "reached": true
+}
