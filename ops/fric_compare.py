@@ -184,13 +184,13 @@ def _small_step_whitelist():
     if st.get('verdict') == '通過':
         for x in st['new_windows']:
             if x['class_small'] == '算得出': wl[(x['design'], x['window'])] = 'pilot_mu03rdt5'
+        # F13FRIC (pre-registration results/method/fric/F13FRIC_PREREGISTRATION.md, 2026-12-22): the small-step windows of the four designs that got their
+        # process-G mu 0.3 friction tier late (ops/f13fric_read.py scan). As for every row of this list, the loop below takes a small-step window only
+        # where no production-step mu 0.3 window reached an evaluation point. Same basis as the rows above: MU03_DT_STEP 通過.
+        f13 = os.path.join(OUT, 'f13fric.json')
+        if os.path.exists(f13):
+            for x in json.load(open(f13)).get('small_step_windows', []): wl[(x['design'], x['window'])] = 'pilot_mu03Grdt'
     else: wl = {}                                                     # registered rule: only after 通過
-    # F13FRIC (pre-registration results/method/fric/F13FRIC_PREREGISTRATION.md, 2026-12-22): the small-step windows of the four designs that got their
-    # process-G mu 0.3 friction tier late (ops/f13fric_read.py scan). As for every row of this list, the loop below takes a small-step window only
-    # where no production-step mu 0.3 window reached an evaluation point. Same basis as the rows above: MU03_DT_STEP 通過.
-    f13 = os.path.join(OUT, 'f13fric.json')
-    if wl and os.path.exists(f13):
-        for x in json.load(open(f13)).get('small_step_windows', []): wl[(x['design'], x['window'])] = 'pilot_mu03Grdt'
     return wl
 SMALL_STEP = _small_step_whitelist(); small_step_log = []; small_step_rows = []
 for (p_, wn_), s_ in sorted(SMALL_STEP.items()):
