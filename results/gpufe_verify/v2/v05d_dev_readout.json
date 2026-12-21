@@ -1,0 +1,203 @@
+{
+ "prov": {
+  "time": "2026-12-22 05:38:35",
+  "git": "182a566",
+  "dirty_gpufe": true,
+  "inputs": {},
+  "opts": {},
+  "gpu": "0"
+ },
+ "rule": {
+  "tol": 1e-08,
+  "control": 1e-06,
+  "control_band": 0.1,
+  "min_cover": 10
+ },
+ "states": {
+  "dev_slip": {
+   "verdict": "pass",
+   "all_frozen_max": 3.5985284732278136e-16,
+   "all_exact_max": 0.0010878614822423557,
+   "contact_frozen_max": 1.1512446734820063e-15,
+   "contact_exact_max": 0.0032959726600644483,
+   "control": [
+    9.999999999365057e-07,
+    9.999999999731736e-07
+   ],
+   "control_ok": true,
+   "slave_nodes": {
+    "stick": 0,
+    "slip": 16,
+    "frictionless": 0
+   },
+   "states_covered": [
+    "slip"
+   ],
+   "dynamic": false,
+   "friction_active": true,
+   "nonsym": true,
+   "t": 0.9,
+   "matrix": "spd",
+   "seeds": [
+    0,
+    5
+   ]
+  },
+  "dev_stick": {
+   "verdict": "pass",
+   "all_frozen_max": 3.7293867461297083e-16,
+   "all_exact_max": 5.8955761714730144e-05,
+   "contact_frozen_max": 2.5367227975405795e-14,
+   "contact_exact_max": 0.003755447968337033,
+   "control": [
+    9.999999998962797e-07,
+    9.999999998609326e-07
+   ],
+   "control_ok": true,
+   "slave_nodes": {
+    "stick": 16,
+    "slip": 0,
+    "frictionless": 0
+   },
+   "states_covered": [
+    "stick"
+   ],
+   "dynamic": false,
+   "friction_active": true,
+   "nonsym": true,
+   "t": 0.75,
+   "matrix": "spd",
+   "seeds": [
+    0,
+    5
+   ]
+  },
+  "dev_rot": {
+   "verdict": "pass",
+   "all_frozen_max": 5.054709029320687e-16,
+   "all_exact_max": 5.619410477536124e-05,
+   "contact_frozen_max": 3.0160464683078955e-14,
+   "contact_exact_max": 0.0036753398988272567,
+   "control": [
+    9.999999999715352e-07,
+    9.999999997665846e-07
+   ],
+   "control_ok": true,
+   "slave_nodes": {
+    "stick": 16,
+    "slip": 0,
+    "frictionless": 0
+   },
+   "states_covered": [
+    "stick"
+   ],
+   "dynamic": false,
+   "friction_active": true,
+   "nonsym": true,
+   "t": 0.75,
+   "matrix": "spd",
+   "seeds": [
+    0,
+    5
+   ]
+  },
+  "dev_fl": {
+   "verdict": "pass",
+   "all_frozen_max": 3.433443945218206e-16,
+   "all_exact_max": 0.0007785660528525355,
+   "contact_frozen_max": 1.062710647515191e-15,
+   "contact_exact_max": 0.002126885819521802,
+   "control": [
+    9.99999999912912e-07,
+    9.999999999096522e-07
+   ],
+   "control_ok": true,
+   "slave_nodes": {
+    "stick": 0,
+    "slip": 0,
+    "frictionless": 16
+   },
+   "states_covered": [
+    "frictionless"
+   ],
+   "dynamic": false,
+   "friction_active": false,
+   "nonsym": false,
+   "t": 0.9,
+   "matrix": "general",
+   "seeds": [
+    0,
+    5
+   ]
+  },
+  "dev_p014": {
+   "verdict": "pass",
+   "all_frozen_max": 5.585084423734965e-16,
+   "all_exact_max": 3.488953733763524e-05,
+   "contact_frozen_max": 4.683411473126288e-14,
+   "contact_exact_max": 0.00405668446296176,
+   "control": [
+    9.999999999253954e-07,
+    9.999999999129948e-07
+   ],
+   "control_ok": true,
+   "slave_nodes": {
+    "stick": 182,
+    "slip": 1109,
+    "frictionless": 0
+   },
+   "states_covered": [
+    "stick",
+    "slip"
+   ],
+   "dynamic": false,
+   "friction_active": true,
+   "nonsym": true,
+   "t": 2.3499999999999925,
+   "matrix": "spd",
+   "seeds": [
+    0,
+    5
+   ]
+  },
+  "dev_p121": {
+   "verdict": "pass",
+   "all_frozen_max": 5.650926823907244e-16,
+   "all_exact_max": 5.669057837816048e-16,
+   "contact_frozen_max": 8.424371449509971e-15,
+   "contact_exact_max": 8.424433058672725e-15,
+   "control": [
+    9.99999999924221e-07,
+    9.999999999052924e-07
+   ],
+   "control_ok": true,
+   "slave_nodes": {
+    "stick": 0,
+    "slip": 0,
+    "frictionless": 0
+   },
+   "states_covered": [],
+   "dynamic": true,
+   "friction_active": false,
+   "nonsym": false,
+   "t": 3.749999999999999,
+   "matrix": "spd",
+   "seeds": [
+    0,
+    5
+   ]
+  }
+ },
+ "states_covered": [
+  "frictionless",
+  "slip",
+  "stick"
+ ],
+ "states_not_covered": [],
+ "dynamic_friction_states_passed": [],
+ "verdict": "not covered",
+ "all_frozen_max": 5.650926823907244e-16,
+ "all_exact_max": 0.0010878614822423557,
+ "contact_frozen_max": 4.683411473126288e-14,
+ "contact_exact_max": 0.00405668446296176
+}

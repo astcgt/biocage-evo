@@ -1,0 +1,105 @@
+{
+ "prov": {
+  "time": "2026-12-22 05:37:35",
+  "git": "182a566",
+  "dirty_gpufe": true,
+  "inputs": {
+   "biocage_simulation_test_oct2026/human_study/al_v2/tied_cov_split/p121_gpu6/w_extension/case.feb": "aedf9746d5eb06fdcaa261beb88fda3a6da08c29f41d38d118b0d4cc410a8265"
+  },
+  "opts": {
+   "t_probe": 3.75,
+   "iteration": 2
+  },
+  "gpu": "0",
+  "solver_options": {
+   "verbose": false,
+   "log_every": 0,
+   "compile_contact": false
+  }
+ },
+ "rule": {
+  "tol": 1e-08,
+  "control": 1e-06,
+  "control_band": 0.1
+ },
+ "seeds": [
+  0,
+  5
+ ],
+ "by_seed": {
+  "0": {
+   "Kv_norm": 747929.1600658144,
+   "Kcv_norm": 35180.16367705083,
+   "all, exact": 5.669057837816048e-16,
+   "contact, exact": 7.0512542566420924e-15,
+   "all, frozen": 5.650926823907244e-16,
+   "contact, frozen": 7.051288109944004e-15,
+   "control": 9.99999999924221e-07
+  },
+  "5": {
+   "Kv_norm": 793920.8268657849,
+   "Kcv_norm": 35885.4153396146,
+   "all, exact": 5.494299692573458e-16,
+   "contact, exact": 8.424433058672725e-15,
+   "all, frozen": 5.509304953210575e-16,
+   "contact, frozen": 8.424371449509971e-15,
+   "control": 9.999999999052924e-07
+  }
+ },
+ "t": 3.749999999999999,
+ "dynamic": true,
+ "passes": {
+  "0 C34_L_FC": {
+   "nodes": 89,
+   "in_contact": 0,
+   "mu": 0.0,
+   "points": false
+  },
+  "1 C34_L_FC": {
+   "nodes": 89,
+   "in_contact": 0,
+   "mu": 0.0,
+   "points": false
+  },
+  "2 C34_R_FC": {
+   "nodes": 89,
+   "in_contact": 0,
+   "mu": 0.0,
+   "points": false
+  },
+  "3 C34_R_FC": {
+   "nodes": 89,
+   "in_contact": 0,
+   "mu": 0.0,
+   "points": false
+  },
+  "4 cage_C3": {
+   "nodes": 1121,
+   "in_contact": 0,
+   "mu": 0.0,
+   "points": false
+  },
+  "5 cage_C4": {
+   "nodes": 1121,
+   "in_contact": 0,
+   "mu": 0.0,
+   "points": false
+  },
+  "6 tie_cage_C3": {
+   "kind": "tied",
+   "points": false
+  },
+  "7 tie_cage_C4": {
+   "kind": "tied",
+   "points": false
+  }
+ },
+ "slave_nodes": {
+  "stick": 0,
+  "slip": 0,
+  "frictionless": 0
+ },
+ "ndof": 157022,
+ "nonsym": false,
+ "reached": true
+}
