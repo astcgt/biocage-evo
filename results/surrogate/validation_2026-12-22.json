@@ -1,0 +1,1356 @@
+{
+ "date": "2026-12-22",
+ "nominal_coverage": 0.9,
+ "spec": "Surrogate validation gate (ROUND2_ARCHITECTURE.md A1-A4 rev 2; PI 2026-11-18: nominal coverage 90 %, grouped by design).\n\nRead-only on the verdict chain: reads results/method/mu_req_field.csv and results/method/fric/verdicts.json, writes only\nresults/surrogate/. Surrogate numbers never enter verdicts or labels (h37 R21).\n\nModel specification (fixed BEFORE looking at any result; every variant tried is listed in the output file):\n  Gaussian process, kernel Constant x Matern-5/2 (one length scale per input) + White noise, normalize_y, inputs standardised\n  inside each fold, 2 optimiser restarts, seed 0. 90 % interval = mean +- 1.645 sd (log targets: in log space, then exp).\n  Input sets: G = genes (log E_hard, log E_soft, d, theta) + family one-hot; D = genes + geometric descriptors (no family\n  label); T (friction targets only) = G + the tied-screening mu_req of the same window (second-stage input, C6 b);\n  DT = D + the same tied input (POST-HOC variant, added after the first run to test C6 b under leave-one-family-out).\n  Friction targets also get procG (1 = process-G insertion sets), a configuration choice known before the run.\nTargets (the quantities fric_compare judges at each window's evaluation point, usable windows only): post_ext = SIGNED\n  posterior translation in extension at the intact ROM (limits 0.45 / 0.55 mm; all 72 values are posterior); uh_flex =\n  any-direction translation u_h in flexion at 1.5 N m (limit 1 mm; in flexion the cage moves ANTERIORLY - all 70 signed\n  posterior values are negative - so the posterior limit never acts there). Correction 2026-11-18: the first run used\n  |posterior| for both windows and called the flexion one 'posterior translation'; that label was wrong (a target\n  definition fix, not model tuning). y2 = mu_req_max (log; lower-bound rows excluded and counted);\n  y3 = shear_req_p99_MPa (log); y5 = not in a compression class (verdict class without 'compression'; it still counts radial-mix-excluded and not-computable designs as 1; classifier, grouped Brier\n  score against the base rate); y4 not-computable is only counted (too few positives to validate).\nValidation: leave-one-GROUP-out; a group = rows sharing genes + family, merged with rows sharing a replicate list or a\n  launched deck hash. Leave-one-FAMILY-out for input set D (proxy for a new geometry region). Baseline = family mean of\n  the training fold (global mean for leave-one-family-out). Steering rule: empirical coverage 0.80-0.95 AND skill >= 0.2\n  AND median interval width < 5-95 % spread of the training outputs. Pre-declared fallback: cross-conformal rescaling of\n  the interval (scores |residual| / sd, quantile taken from the OTHER groups only).\n\nChanges after the layer-B audit QA_AUDIT_2026-11-18 (D-20261118-27 / -35 / -36), run 3:\n  - the 12 designs whose mu_req_field row has no genes (no source run) take genes and mesh from al_v2/cases/pNNN_*_params.json;\n    all 12 are design-B (planar) cages, so the family label now carries the design letter ('B_radial_mix' ...) and G has it as one-hot.\n  - friction rows that are inherited copies of another design's run (same set + case_dir) are dropped and counted.\n  - conformal quantile = conservative rank (numpy method 'higher'), not linear interpolation.\n  - coverage is also reported per GROUP (mean of per-group coverage) and per family at group level with its 2 SE; a family\n    is flagged under_covered when its group-level conformal coverage is below 0.90 - 2 SE.\n  - steering rule made explicit: pooled conformal coverage is near 0.90 by construction, so the tests that carry weight are\n    skill >= 0.2, width < training spread and the per-family flag. Leave-one-family-out cells carry NO steer flag (decision:\n    an unseen family is never promoted or rejected by the surrogate).",
+ "rows_with_genes": 149,
+ "rows_excluded_no_genes": {
+  "excluded": [],
+  "genes_from_params": [
+   "p009",
+   "p011",
+   "p021",
+   "p023",
+   "p033",
+   "p035",
+   "p045",
+   "p047",
+   "p053",
+   "p055",
+   "p057",
+   "p058"
+  ]
+ },
+ "n_groups_all": 132,
+ "descriptor_names": [
+  "void_frac",
+  "mean_height_mm",
+  "contact_area_mm2",
+  "hard_frac",
+  "face_hard_frac",
+  "core_hard_frac",
+  "post_hard_frac",
+  "ant_hard_frac",
+  "inner_hard_frac",
+  "outer_hard_frac",
+  "face_soft_thick_mm",
+  "binary_material"
+ ],
+ "targets": {
+  "post_ext": {
+   "unit": "mm",
+   "log_target": false,
+   "n_rows": 72,
+   "G/leave-one-group-out": {
+    "n_rows": 72,
+    "n_groups": 59,
+    "empirical_coverage": 0.694,
+    "coverage_2se": 0.078,
+    "n_folds": 59,
+    "width_median": 0.0318,
+    "width_p90": 0.0744,
+    "train_spread_5_95": 0.3955,
+    "mae": 0.0169,
+    "rmse": 0.0274,
+    "rmse_baseline": 0.1155,
+    "skill": 0.763,
+    "conformal": {
+     "empirical_coverage": 0.903,
+     "width_median": 0.0581,
+     "scale_vs_gaussian": 1.83,
+     "coverage_by_group": 0.938
+    },
+    "coverage_by_group": 0.749,
+    "steer_gaussian": false,
+    "steer_conformal": true,
+    "per_family": {
+     "axial_interleave": {
+      "n": 2,
+      "note": "too few for a number"
+     },
+     "axial_mix": {
+      "n": 18,
+      "coverage": 0.78,
+      "conformal_coverage": 1.0,
+      "mae": 0.0078,
+      "rmse": 0.011,
+      "width_median": 0.0229,
+      "n_groups": 17,
+      "group_coverage": 0.82,
+      "group_conformal_coverage": 1.0,
+      "group_2se": 0.15,
+      "under_covered": false
+     },
+     "radial_interleave": {
+      "n": 26,
+      "coverage": 0.42,
+      "conformal_coverage": 0.73,
+      "mae": 0.0224,
+      "rmse": 0.0295,
+      "width_median": 0.0307,
+      "n_groups": 18,
+      "group_coverage": 0.51,
+      "group_conformal_coverage": 0.8,
+      "group_2se": 0.14,
+      "under_covered": false
+     },
+     "radial_mix": {
+      "n": 26,
+      "coverage": 0.88,
+      "conformal_coverage": 1.0,
+      "mae": 0.0102,
+      "rmse": 0.0121,
+      "width_median": 0.0497,
+      "n_groups": 22,
+      "group_coverage": 0.86,
+      "group_conformal_coverage": 1.0,
+      "group_2se": 0.13,
+      "under_covered": false
+     }
+    },
+    "fitted_noise_sd_all_data": 0.0032
+   },
+   "D/leave-one-group-out": {
+    "n_rows": 72,
+    "n_groups": 59,
+    "empirical_coverage": 0.806,
+    "coverage_2se": 0.078,
+    "n_folds": 59,
+    "width_median": 0.0205,
+    "width_p90": 0.0505,
+    "train_spread_5_95": 0.3955,
+    "mae": 0.0121,
+    "rmse": 0.0194,
+    "rmse_baseline": 0.1155,
+    "skill": 0.832,
+    "conformal": {
+     "empirical_coverage": 0.889,
+     "width_median": 0.0491,
+     "scale_vs_gaussian": 2.26,
+     "coverage_by_group": 0.941
+    },
+    "coverage_by_group": 0.856,
+    "steer_gaussian": true,
+    "steer_conformal": true,
+    "per_family": {
+     "axial_interleave": {
+      "n": 2,
+      "note": "too few for a number"
+     },
+     "axial_mix": {
+      "n": 18,
+      "coverage": 1.0,
+      "conformal_coverage": 1.0,
+      "mae": 0.0027,
+      "rmse": 0.0031,
+      "width_median": 0.0161,
+      "n_groups": 17,
+      "group_coverage": 1.0,
+      "group_conformal_coverage": 1.0,
+      "group_2se": 0.15,
+      "under_covered": false
+     },
+     "radial_interleave": {
+      "n": 26,
+      "coverage": 0.46,
+      "conformal_coverage": 0.69,
+      "mae": 0.0237,
+      "rmse": 0.0307,
+      "width_median": 0.0307,
+      "n_groups": 18,
+      "group_coverage": 0.53,
+      "group_conformal_coverage": 0.81,
+      "group_2se": 0.14,
+      "under_covered": false
+     },
+     "radial_mix": {
+      "n": 26,
+      "coverage": 1.0,
+      "conformal_coverage": 1.0,
+      "mae": 0.0068,
+      "rmse": 0.0083,
+      "width_median": 0.0212,
+      "n_groups": 22,
+      "group_coverage": 1.0,
+      "group_conformal_coverage": 1.0,
+      "group_2se": 0.13,
+      "under_covered": false
+     }
+    },
+    "fitted_noise_sd_all_data": 0.003
+   },
+   "D/leave-one-family-out": {
+    "n_rows": 72,
+    "n_groups": 59,
+    "empirical_coverage": 0.597,
+    "coverage_2se": null,
+    "n_folds": 4,
+    "width_median": 0.132,
+    "width_p90": 0.5014,
+    "train_spread_5_95": 0.3617,
+    "mae": 0.0761,
+    "rmse": 0.0902,
+    "rmse_baseline": 0.124,
+    "skill": 0.272,
+    "conformal": {
+     "empirical_coverage": 0.889,
+     "width_median": 0.3495,
+     "scale_vs_gaussian": 2.65,
+     "coverage_by_group": 0.898
+    },
+    "coverage_by_group": 0.627,
+    "steer_gaussian": null,
+    "steer_conformal": null,
+    "per_family": {
+     "axial_interleave": {
+      "n": 2,
+      "note": "too few for a number"
+     },
+     "axial_mix": {
+      "n": 18,
+      "coverage": 1.0,
+      "conformal_coverage": 1.0,
+      "mae": 0.0725,
+      "rmse": 0.0815,
+      "width_median": 0.5014,
+      "n_groups": 17,
+      "group_coverage": 1.0,
+      "group_conformal_coverage": 1.0,
+      "group_2se": 0.15,
+      "under_covered": null
+     },
+     "radial_interleave": {
+      "n": 26,
+      "coverage": 0.23,
+      "conformal_coverage": 0.81,
+      "mae": 0.1098,
+      "rmse": 0.1198,
+      "width_median": 0.1391,
+      "n_groups": 18,
+      "group_coverage": 0.28,
+      "group_conformal_coverage": 0.83,
+      "group_2se": 0.14,
+      "under_covered": null
+     },
+     "radial_mix": {
+      "n": 26,
+      "coverage": 0.65,
+      "conformal_coverage": 0.88,
+      "mae": 0.0456,
+      "rmse": 0.0569,
+      "width_median": 0.0875,
+      "n_groups": 22,
+      "group_coverage": 0.59,
+      "group_conformal_coverage": 0.86,
+      "group_2se": 0.13,
+      "under_covered": null
+     }
+    }
+   },
+   "T/leave-one-group-out": {
+    "n_rows": 72,
+    "n_groups": 59,
+    "empirical_coverage": 0.722,
+    "coverage_2se": 0.078,
+    "n_folds": 59,
+    "width_median": 0.0278,
+    "width_p90": 0.0681,
+    "train_spread_5_95": 0.3955,
+    "mae": 0.0146,
+    "rmse": 0.0221,
+    "rmse_baseline": 0.1155,
+    "skill": 0.808,
+    "conformal": {
+     "empirical_coverage": 0.903,
+     "width_median": 0.0841,
+     "scale_vs_gaussian": 3.06,
+     "coverage_by_group": 0.932
+    },
+    "coverage_by_group": 0.771,
+    "steer_gaussian": false,
+    "steer_conformal": true,
+    "per_family": {
+     "axial_interleave": {
+      "n": 2,
+      "note": "too few for a number"
+     },
+     "axial_mix": {
+      "n": 18,
+      "coverage": 0.78,
+      "conformal_coverage": 1.0,
+      "mae": 0.0071,
+      "rmse": 0.0105,
+      "width_median": 0.0217,
+      "n_groups": 17,
+      "group_coverage": 0.82,
+      "group_conformal_coverage": 1.0,
+      "group_2se": 0.15,
+      "under_covered": false
+     },
+     "radial_interleave": {
+      "n": 26,
+      "coverage": 0.5,
+      "conformal_coverage": 0.73,
+      "mae": 0.0234,
+      "rmse": 0.0316,
+      "width_median": 0.0261,
+      "n_groups": 18,
+      "group_coverage": 0.58,
+      "group_conformal_coverage": 0.78,
+      "group_2se": 0.14,
+      "under_covered": false
+     },
+     "radial_mix": {
+      "n": 26,
+      "coverage": 0.88,
+      "conformal_coverage": 1.0,
+      "mae": 0.0088,
+      "rmse": 0.0109,
+      "width_median": 0.0451,
+      "n_groups": 22,
+      "group_coverage": 0.86,
+      "group_conformal_coverage": 1.0,
+      "group_2se": 0.13,
+      "under_covered": false
+     }
+    },
+    "fitted_noise_sd_all_data": 0.0032
+   },
+   "DT/leave-one-group-out": {
+    "n_rows": 72,
+    "n_groups": 59,
+    "empirical_coverage": 0.806,
+    "coverage_2se": 0.078,
+    "n_folds": 59,
+    "width_median": 0.0228,
+    "width_p90": 0.0515,
+    "train_spread_5_95": 0.3955,
+    "mae": 0.0134,
+    "rmse": 0.021,
+    "rmse_baseline": 0.1155,
+    "skill": 0.818,
+    "conformal": {
+     "empirical_coverage": 0.903,
+     "width_median": 0.0468,
+     "scale_vs_gaussian": 2.09,
+     "coverage_by_group": 0.941
+    },
+    "coverage_by_group": 0.856,
+    "steer_gaussian": true,
+    "steer_conformal": true,
+    "per_family": {
+     "axial_interleave": {
+      "n": 2,
+      "note": "too few for a number"
+     },
+     "axial_mix": {
+      "n": 18,
+      "coverage": 1.0,
+      "conformal_coverage": 1.0,
+      "mae": 0.0027,
+      "rmse": 0.0031,
+      "width_median": 0.0161,
+      "n_groups": 17,
+      "group_coverage": 1.0,
+      "group_conformal_coverage": 1.0,
+      "group_2se": 0.15,
+      "under_covered": false
+     },
+     "radial_interleave": {
+      "n": 26,
+      "coverage": 0.46,
+      "conformal_coverage": 0.73,
+      "mae": 0.0271,
+      "rmse": 0.0333,
+      "width_median": 0.0306,
+      "n_groups": 18,
+      "group_coverage": 0.53,
+      "group_conformal_coverage": 0.81,
+      "group_2se": 0.14,
+      "under_covered": false
+     },
+     "radial_mix": {
+      "n": 26,
+      "coverage": 1.0,
+      "conformal_coverage": 1.0,
+      "mae": 0.0067,
+      "rmse": 0.008,
+      "width_median": 0.0211,
+      "n_groups": 22,
+      "group_coverage": 1.0,
+      "group_conformal_coverage": 1.0,
+      "group_2se": 0.13,
+      "under_covered": false
+     }
+    },
+    "fitted_noise_sd_all_data": 0.003
+   },
+   "DT/leave-one-family-out": {
+    "n_rows": 72,
+    "n_groups": 59,
+    "empirical_coverage": 0.625,
+    "coverage_2se": null,
+    "n_folds": 4,
+    "width_median": 0.1622,
+    "width_p90": 0.4526,
+    "train_spread_5_95": 0.3617,
+    "mae": 0.0744,
+    "rmse": 0.0877,
+    "rmse_baseline": 0.124,
+    "skill": 0.293,
+    "conformal": {
+     "empirical_coverage": 0.903,
+     "width_median": 0.3743,
+     "scale_vs_gaussian": 2.26,
+     "coverage_by_group": 0.898
+    },
+    "coverage_by_group": 0.661,
+    "steer_gaussian": null,
+    "steer_conformal": null,
+    "per_family": {
+     "axial_interleave": {
+      "n": 2,
+      "note": "too few for a number"
+     },
+     "axial_mix": {
+      "n": 18,
+      "coverage": 1.0,
+      "conformal_coverage": 1.0,
+      "mae": 0.0725,
+      "rmse": 0.0815,
+      "width_median": 0.4526,
+      "n_groups": 17,
+      "group_coverage": 1.0,
+      "group_conformal_coverage": 1.0,
+      "group_2se": 0.15,
+      "under_covered": null
+     },
+     "radial_interleave": {
+      "n": 26,
+      "coverage": 0.42,
+      "conformal_coverage": 0.92,
+      "mae": 0.1062,
+      "rmse": 0.1152,
+      "width_median": 0.1641,
+      "n_groups": 18,
+      "group_coverage": 0.56,
+      "group_conformal_coverage": 0.94,
+      "group_2se": 0.14,
+      "under_covered": null
+     },
+     "radial_mix": {
+      "n": 26,
+      "coverage": 0.54,
+      "conformal_coverage": 0.81,
+      "mae": 0.0453,
+      "rmse": 0.056,
+      "width_median": 0.0766,
+      "n_groups": 22,
+      "group_coverage": 0.45,
+      "group_conformal_coverage": 0.77,
+      "group_2se": 0.13,
+      "under_covered": null
+     }
+    }
+   },
+   "inherited_copies_dropped": [],
+   "rows_not_stick_memory_law": []
+  },
+  "uh_flex": {
+   "unit": "mm",
+   "log_target": false,
+   "n_rows": 71,
+   "G/leave-one-group-out": {
+    "n_rows": 71,
+    "n_groups": 58,
+    "empirical_coverage": 0.789,
+    "coverage_2se": 0.079,
+    "n_folds": 58,
+    "width_median": 0.0993,
+    "width_p90": 0.2065,
+    "train_spread_5_95": 0.765,
+    "mae": 0.0277,
+    "rmse": 0.0449,
+    "rmse_baseline": 0.1679,
+    "skill": 0.733,
+    "conformal": {
+     "empirical_coverage": 0.887,
+     "width_median": 0.1645,
+     "scale_vs_gaussian": 1.88,
+     "coverage_by_group": 0.931
+    },
+    "coverage_by_group": 0.828,
+    "steer_gaussian": false,
+    "steer_conformal": true,
+    "per_family": {
+     "axial_interleave": {
+      "n": 2,
+      "note": "too few for a number"
+     },
+     "axial_mix": {
+      "n": 18,
+      "coverage": 0.94,
+      "conformal_coverage": 1.0,
+      "mae": 0.0091,
+      "rmse": 0.0125,
+      "width_median": 0.0409,
+      "n_groups": 17,
+      "group_coverage": 0.94,
+      "group_conformal_coverage": 1.0,
+      "group_2se": 0.15,
+      "under_covered": false
+     },
+     "radial_interleave": {
+      "n": 26,
+      "coverage": 0.54,
+      "conformal_coverage": 0.69,
+      "mae": 0.0523,
+      "rmse": 0.0646,
+      "width_median": 0.0993,
+      "n_groups": 18,
+      "group_coverage": 0.61,
+      "group_conformal_coverage": 0.78,
+      "group_2se": 0.14,
+      "under_covered": false
+     },
+     "radial_mix": {
+      "n": 25,
+      "coverage": 0.96,
+      "conformal_coverage": 1.0,
+      "mae": 0.0118,
+      "rmse": 0.0215,
+      "width_median": 0.1293,
+      "n_groups": 21,
+      "group_coverage": 0.95,
+      "group_conformal_coverage": 1.0,
+      "group_2se": 0.13,
+      "under_covered": false
+     }
+    },
+    "fitted_noise_sd_all_data": 0.0025
+   },
+   "D/leave-one-group-out": {
+    "n_rows": 71,
+    "n_groups": 58,
+    "empirical_coverage": 0.803,
+    "coverage_2se": 0.079,
+    "n_folds": 58,
+    "width_median": 0.0723,
+    "width_p90": 0.1878,
+    "train_spread_5_95": 0.765,
+    "mae": 0.0337,
+    "rmse": 0.0589,
+    "rmse_baseline": 0.1679,
+    "skill": 0.649,
+    "conformal": {
+     "empirical_coverage": 0.901,
+     "width_median": 0.1253,
+     "scale_vs_gaussian": 1.73,
+     "coverage_by_group": 0.891
+    },
+    "coverage_by_group": 0.833,
+    "steer_gaussian": true,
+    "steer_conformal": true,
+    "per_family": {
+     "axial_interleave": {
+      "n": 2,
+      "note": "too few for a number"
+     },
+     "axial_mix": {
+      "n": 18,
+      "coverage": 1.0,
+      "conformal_coverage": 1.0,
+      "mae": 0.0069,
+      "rmse": 0.0087,
+      "width_median": 0.0287,
+      "n_groups": 17,
+      "group_coverage": 1.0,
+      "group_conformal_coverage": 1.0,
+      "group_2se": 0.15,
+      "under_covered": false
+     },
+     "radial_interleave": {
+      "n": 26,
+      "coverage": 0.46,
+      "conformal_coverage": 0.73,
+      "mae": 0.0702,
+      "rmse": 0.0947,
+      "width_median": 0.0837,
+      "n_groups": 18,
+      "group_coverage": 0.46,
+      "group_conformal_coverage": 0.65,
+      "group_2se": 0.14,
+      "under_covered": true
+     },
+     "radial_mix": {
+      "n": 25,
+      "coverage": 1.0,
+      "conformal_coverage": 1.0,
+      "mae": 0.0155,
+      "rmse": 0.0201,
+      "width_median": 0.0887,
+      "n_groups": 21,
+      "group_coverage": 1.0,
+      "group_conformal_coverage": 1.0,
+      "group_2se": 0.13,
+      "under_covered": false
+     }
+    },
+    "fitted_noise_sd_all_data": 0.0024
+   },
+   "D/leave-one-family-out": {
+    "n_rows": 71,
+    "n_groups": 58,
+    "empirical_coverage": 0.423,
+    "coverage_2se": null,
+    "n_folds": 4,
+    "width_median": 0.3754,
+    "width_p90": 0.8583,
+    "train_spread_5_95": 0.7127,
+    "mae": 0.3233,
+    "rmse": 0.3615,
+    "rmse_baseline": 0.3914,
+    "skill": 0.076,
+    "conformal": {
+     "empirical_coverage": 0.901,
+     "width_median": 2.8542,
+     "scale_vs_gaussian": 7.6,
+     "coverage_by_group": 0.914
+    },
+    "coverage_by_group": 0.431,
+    "steer_gaussian": null,
+    "steer_conformal": null,
+    "per_family": {
+     "axial_interleave": {
+      "n": 2,
+      "note": "too few for a number"
+     },
+     "axial_mix": {
+      "n": 18,
+      "coverage": 1.0,
+      "conformal_coverage": 1.0,
+      "mae": 0.2791,
+      "rmse": 0.2823,
+      "width_median": 0.8579,
+      "n_groups": 17,
+      "group_coverage": 1.0,
+      "group_conformal_coverage": 1.0,
+      "group_2se": 0.15,
+      "under_covered": null
+     },
+     "radial_interleave": {
+      "n": 26,
+      "coverage": 0.19,
+      "conformal_coverage": 0.81,
+      "mae": 0.3834,
+      "rmse": 0.4237,
+      "width_median": 0.4472,
+      "n_groups": 18,
+      "group_coverage": 0.22,
+      "group_conformal_coverage": 0.83,
+      "group_2se": 0.14,
+      "under_covered": null
+     },
+     "radial_mix": {
+      "n": 25,
+      "coverage": 0.2,
+      "conformal_coverage": 0.92,
+      "mae": 0.3014,
+      "rmse": 0.3512,
+      "width_median": 0.1798,
+      "n_groups": 21,
+      "group_coverage": 0.1,
+      "group_conformal_coverage": 0.9,
+      "group_2se": 0.13,
+      "under_covered": null
+     }
+    }
+   },
+   "T/leave-one-group-out": {
+    "n_rows": 71,
+    "n_groups": 58,
+    "empirical_coverage": 0.845,
+    "coverage_2se": 0.079,
+    "n_folds": 58,
+    "width_median": 0.0845,
+    "width_p90": 0.1657,
+    "train_spread_5_95": 0.765,
+    "mae": 0.0258,
+    "rmse": 0.042,
+    "rmse_baseline": 0.1679,
+    "skill": 0.75,
+    "conformal": {
+     "empirical_coverage": 0.887,
+     "width_median": 0.1517,
+     "scale_vs_gaussian": 1.98,
+     "coverage_by_group": 0.931
+    },
+    "coverage_by_group": 0.879,
+    "steer_gaussian": true,
+    "steer_conformal": true,
+    "per_family": {
+     "axial_interleave": {
+      "n": 2,
+      "note": "too few for a number"
+     },
+     "axial_mix": {
+      "n": 18,
+      "coverage": 1.0,
+      "conformal_coverage": 1.0,
+      "mae": 0.0082,
+      "rmse": 0.0129,
+      "width_median": 0.0722,
+      "n_groups": 17,
+      "group_coverage": 1.0,
+      "group_conformal_coverage": 1.0,
+      "group_2se": 0.15,
+      "under_covered": false
+     },
+     "radial_interleave": {
+      "n": 26,
+      "coverage": 0.58,
+      "conformal_coverage": 0.69,
+      "mae": 0.0534,
+      "rmse": 0.0657,
+      "width_median": 0.0935,
+      "n_groups": 18,
+      "group_coverage": 0.61,
+      "group_conformal_coverage": 0.78,
+      "group_2se": 0.14,
+      "under_covered": false
+     },
+     "radial_mix": {
+      "n": 25,
+      "coverage": 1.0,
+      "conformal_coverage": 1.0,
+      "mae": 0.0076,
+      "rmse": 0.0118,
+      "width_median": 0.0952,
+      "n_groups": 21,
+      "group_coverage": 1.0,
+      "group_conformal_coverage": 1.0,
+      "group_2se": 0.13,
+      "under_covered": false
+     }
+    },
+    "fitted_noise_sd_all_data": 0.0024
+   },
+   "DT/leave-one-group-out": {
+    "n_rows": 71,
+    "n_groups": 58,
+    "empirical_coverage": 0.789,
+    "coverage_2se": 0.079,
+    "n_folds": 58,
+    "width_median": 0.0623,
+    "width_p90": 0.1594,
+    "train_spread_5_95": 0.765,
+    "mae": 0.0267,
+    "rmse": 0.0502,
+    "rmse_baseline": 0.1679,
+    "skill": 0.701,
+    "conformal": {
+     "empirical_coverage": 0.915,
+     "width_median": 0.1028,
+     "scale_vs_gaussian": 1.65,
+     "coverage_by_group": 0.897
+    },
+    "coverage_by_group": 0.81,
+    "steer_gaussian": false,
+    "steer_conformal": true,
+    "per_family": {
+     "axial_interleave": {
+      "n": 2,
+      "note": "too few for a number"
+     },
+     "axial_mix": {
+      "n": 18,
+      "coverage": 1.0,
+      "conformal_coverage": 1.0,
+      "mae": 0.0028,
+      "rmse": 0.0043,
+      "width_median": 0.0414,
+      "n_groups": 17,
+      "group_coverage": 1.0,
+      "group_conformal_coverage": 1.0,
+      "group_2se": 0.15,
+      "under_covered": false
+     },
+     "radial_interleave": {
+      "n": 26,
+      "coverage": 0.5,
+      "conformal_coverage": 0.81,
+      "mae": 0.0547,
+      "rmse": 0.0801,
+      "width_median": 0.0656,
+      "n_groups": 18,
+      "group_coverage": 0.5,
+      "group_conformal_coverage": 0.72,
+      "group_2se": 0.14,
+      "under_covered": true
+     },
+     "radial_mix": {
+      "n": 25,
+      "coverage": 0.92,
+      "conformal_coverage": 0.96,
+      "mae": 0.0148,
+      "rmse": 0.0197,
+      "width_median": 0.0563,
+      "n_groups": 21,
+      "group_coverage": 0.9,
+      "group_conformal_coverage": 0.95,
+      "group_2se": 0.13,
+      "under_covered": false
+     }
+    },
+    "fitted_noise_sd_all_data": 0.0024
+   },
+   "DT/leave-one-family-out": {
+    "n_rows": 71,
+    "n_groups": 58,
+    "empirical_coverage": 0.662,
+    "coverage_2se": null,
+    "n_folds": 4,
+    "width_median": 0.5815,
+    "width_p90": 0.6473,
+    "train_spread_5_95": 0.7127,
+    "mae": 0.2486,
+    "rmse": 0.3081,
+    "rmse_baseline": 0.3914,
+    "skill": 0.213,
+    "conformal": {
+     "empirical_coverage": 0.901,
+     "width_median": 1.6154,
+     "scale_vs_gaussian": 2.76,
+     "coverage_by_group": 0.914
+    },
+    "coverage_by_group": 0.707,
+    "steer_gaussian": null,
+    "steer_conformal": null,
+    "per_family": {
+     "axial_interleave": {
+      "n": 2,
+      "note": "too few for a number"
+     },
+     "axial_mix": {
+      "n": 18,
+      "coverage": 1.0,
+      "conformal_coverage": 1.0,
+      "mae": 0.0891,
+      "rmse": 0.1004,
+      "width_median": 0.6092,
+      "n_groups": 17,
+      "group_coverage": 1.0,
+      "group_conformal_coverage": 1.0,
+      "group_2se": 0.15,
+      "under_covered": null
+     },
+     "radial_interleave": {
+      "n": 26,
+      "coverage": 0.19,
+      "conformal_coverage": 0.73,
+      "mae": 0.413,
+      "rmse": 0.45,
+      "width_median": 0.5814,
+      "n_groups": 18,
+      "group_coverage": 0.22,
+      "group_conformal_coverage": 0.72,
+      "group_2se": 0.14,
+      "under_covered": null
+     },
+     "radial_mix": {
+      "n": 25,
+      "coverage": 0.88,
+      "conformal_coverage": 1.0,
+      "mae": 0.1954,
+      "rmse": 0.2191,
+      "width_median": 0.5478,
+      "n_groups": 21,
+      "group_coverage": 0.86,
+      "group_conformal_coverage": 1.0,
+      "group_2se": 0.13,
+      "under_covered": null
+     }
+    }
+   },
+   "inherited_copies_dropped": [],
+   "rows_not_stick_memory_law": []
+  },
+  "y2": {
+   "unit": "friction coefficient",
+   "log_target": true,
+   "n_rows": 70,
+   "G/leave-one-group-out": {
+    "n_rows": 70,
+    "n_groups": 56,
+    "empirical_coverage": 0.8,
+    "coverage_2se": 0.08,
+    "n_folds": 56,
+    "width_median": 0.0024,
+    "width_p90": 0.0051,
+    "train_spread_5_95": 0.0576,
+    "mae": 0.0012,
+    "rmse": 0.0029,
+    "rmse_baseline": 0.0205,
+    "skill": 0.857,
+    "conformal": {
+     "empirical_coverage": 0.914,
+     "width_median": 0.004,
+     "scale_vs_gaussian": 1.63,
+     "coverage_by_group": 0.911
+    },
+    "coverage_by_group": 0.768,
+    "steer_gaussian": true,
+    "steer_conformal": true,
+    "per_family": {
+     "axial_interleave": {
+      "n": 2,
+      "note": "too few for a number"
+     },
+     "axial_mix": {
+      "n": 17,
+      "coverage": 0.18,
+      "conformal_coverage": 0.65,
+      "mae": 0.0016,
+      "rmse": 0.0019,
+      "width_median": 0.0021,
+      "n_groups": 16,
+      "group_coverage": 0.19,
+      "group_conformal_coverage": 0.69,
+      "group_2se": 0.15,
+      "under_covered": true
+     },
+     "radial_interleave": {
+      "n": 25,
+      "coverage": 1.0,
+      "conformal_coverage": 1.0,
+      "mae": 0.0004,
+      "rmse": 0.0005,
+      "width_median": 0.0026,
+      "n_groups": 17,
+      "group_coverage": 1.0,
+      "group_conformal_coverage": 1.0,
+      "group_2se": 0.15,
+      "under_covered": false
+     },
+     "radial_mix": {
+      "n": 26,
+      "coverage": 1.0,
+      "conformal_coverage": 1.0,
+      "mae": 0.0006,
+      "rmse": 0.0008,
+      "width_median": 0.0026,
+      "n_groups": 21,
+      "group_coverage": 1.0,
+      "group_conformal_coverage": 1.0,
+      "group_2se": 0.13,
+      "under_covered": false
+     }
+    },
+    "fitted_noise_sd_all_data": 0.0006
+   },
+   "D/leave-one-group-out": {
+    "n_rows": 70,
+    "n_groups": 56,
+    "empirical_coverage": 0.829,
+    "coverage_2se": 0.08,
+    "n_folds": 56,
+    "width_median": 0.0018,
+    "width_p90": 0.0047,
+    "train_spread_5_95": 0.0576,
+    "mae": 0.001,
+    "rmse": 0.0022,
+    "rmse_baseline": 0.0205,
+    "skill": 0.891,
+    "conformal": {
+     "empirical_coverage": 0.914,
+     "width_median": 0.0028,
+     "scale_vs_gaussian": 1.62,
+     "coverage_by_group": 0.911
+    },
+    "coverage_by_group": 0.804,
+    "steer_gaussian": true,
+    "steer_conformal": true,
+    "per_family": {
+     "axial_interleave": {
+      "n": 2,
+      "note": "too few for a number"
+     },
+     "axial_mix": {
+      "n": 17,
+      "coverage": 0.47,
+      "conformal_coverage": 0.65,
+      "mae": 0.0016,
+      "rmse": 0.002,
+      "width_median": 0.0024,
+      "n_groups": 16,
+      "group_coverage": 0.5,
+      "group_conformal_coverage": 0.69,
+      "group_2se": 0.15,
+      "under_covered": true
+     },
+     "radial_interleave": {
+      "n": 25,
+      "coverage": 1.0,
+      "conformal_coverage": 1.0,
+      "mae": 0.0004,
+      "rmse": 0.0005,
+      "width_median": 0.0017,
+      "n_groups": 17,
+      "group_coverage": 1.0,
+      "group_conformal_coverage": 1.0,
+      "group_2se": 0.15,
+      "under_covered": false
+     },
+     "radial_mix": {
+      "n": 26,
+      "coverage": 0.88,
+      "conformal_coverage": 1.0,
+      "mae": 0.0005,
+      "rmse": 0.0007,
+      "width_median": 0.0017,
+      "n_groups": 21,
+      "group_coverage": 0.86,
+      "group_conformal_coverage": 1.0,
+      "group_2se": 0.13,
+      "under_covered": false
+     }
+    },
+    "fitted_noise_sd_all_data": 0.0006
+   },
+   "D/leave-one-family-out": {
+    "n_rows": 70,
+    "n_groups": 56,
+    "empirical_coverage": 0.714,
+    "coverage_2se": null,
+    "n_folds": 4,
+    "width_median": 0.0112,
+    "width_p90": 0.0647,
+    "train_spread_5_95": 0.0563,
+    "mae": 0.0072,
+    "rmse": 0.0107,
+    "rmse_baseline": 0.021,
+    "skill": 0.493,
+    "conformal": {
+     "empirical_coverage": 0.9,
+     "width_median": 0.0442,
+     "scale_vs_gaussian": 3.93,
+     "coverage_by_group": 0.946
+    },
+    "coverage_by_group": 0.732,
+    "steer_gaussian": null,
+    "steer_conformal": null,
+    "per_family": {
+     "axial_interleave": {
+      "n": 2,
+      "note": "too few for a number"
+     },
+     "axial_mix": {
+      "n": 17,
+      "coverage": 1.0,
+      "conformal_coverage": 1.0,
+      "mae": 0.0168,
+      "rmse": 0.0191,
+      "width_median": 0.0647,
+      "n_groups": 16,
+      "group_coverage": 1.0,
+      "group_conformal_coverage": 1.0,
+      "group_2se": 0.15,
+      "under_covered": null
+     },
+     "radial_interleave": {
+      "n": 25,
+      "coverage": 0.88,
+      "conformal_coverage": 1.0,
+      "mae": 0.003,
+      "rmse": 0.0036,
+      "width_median": 0.018,
+      "n_groups": 17,
+      "group_coverage": 0.82,
+      "group_conformal_coverage": 1.0,
+      "group_2se": 0.15,
+      "under_covered": null
+     },
+     "radial_mix": {
+      "n": 26,
+      "coverage": 0.35,
+      "conformal_coverage": 0.73,
+      "mae": 0.0039,
+      "rmse": 0.0044,
+      "width_median": 0.005,
+      "n_groups": 21,
+      "group_coverage": 0.43,
+      "group_conformal_coverage": 0.86,
+      "group_2se": 0.13,
+      "under_covered": null
+     }
+    }
+   },
+   "lower_bound_rows_excluded": 24
+  },
+  "y3": {
+   "unit": "MPa",
+   "log_target": true,
+   "n_rows": 72,
+   "G/leave-one-group-out": {
+    "n_rows": 72,
+    "n_groups": 59,
+    "empirical_coverage": 0.819,
+    "coverage_2se": 0.078,
+    "n_folds": 59,
+    "width_median": 4.7934,
+    "width_p90": 42.5217,
+    "train_spread_5_95": 19.576,
+    "mae": 2.452,
+    "rmse": 4.4805,
+    "rmse_baseline": 2.8083,
+    "skill": -0.595,
+    "conformal": {
+     "empirical_coverage": 0.903,
+     "width_median": 10.6496,
+     "scale_vs_gaussian": 1.53,
+     "coverage_by_group": 0.915
+    },
+    "coverage_by_group": 0.814,
+    "steer_gaussian": false,
+    "steer_conformal": false,
+    "per_family": {
+     "axial_interleave": {
+      "n": 2,
+      "note": "too few for a number"
+     },
+     "axial_mix": {
+      "n": 18,
+      "coverage": 0.78,
+      "conformal_coverage": 0.94,
+      "mae": 1.7312,
+      "rmse": 2.281,
+      "width_median": 5.7318,
+      "n_groups": 17,
+      "group_coverage": 0.76,
+      "group_conformal_coverage": 0.94,
+      "group_2se": 0.15,
+      "under_covered": false
+     },
+     "radial_interleave": {
+      "n": 26,
+      "coverage": 0.85,
+      "conformal_coverage": 0.88,
+      "mae": 0.8617,
+      "rmse": 1.7318,
+      "width_median": 2.0885,
+      "n_groups": 18,
+      "group_coverage": 0.83,
+      "group_conformal_coverage": 0.89,
+      "group_2se": 0.14,
+      "under_covered": false
+     },
+     "radial_mix": {
+      "n": 26,
+      "coverage": 0.81,
+      "conformal_coverage": 0.88,
+      "mae": 4.4413,
+      "rmse": 6.8873,
+      "width_median": 14.3759,
+      "n_groups": 22,
+      "group_coverage": 0.82,
+      "group_conformal_coverage": 0.91,
+      "group_2se": 0.13,
+      "under_covered": false
+     }
+    },
+    "fitted_noise_sd_all_data": 0.0038
+   },
+   "D/leave-one-group-out": {
+    "n_rows": 72,
+    "n_groups": 59,
+    "empirical_coverage": 0.847,
+    "coverage_2se": 0.078,
+    "n_folds": 59,
+    "width_median": 4.2122,
+    "width_p90": 39.1791,
+    "train_spread_5_95": 19.576,
+    "mae": 2.3927,
+    "rmse": 4.4162,
+    "rmse_baseline": 2.8083,
+    "skill": -0.573,
+    "conformal": {
+     "empirical_coverage": 0.903,
+     "width_median": 9.5807,
+     "scale_vs_gaussian": 1.63,
+     "coverage_by_group": 0.915
+    },
+    "coverage_by_group": 0.847,
+    "steer_gaussian": false,
+    "steer_conformal": false,
+    "per_family": {
+     "axial_interleave": {
+      "n": 2,
+      "note": "too few for a number"
+     },
+     "axial_mix": {
+      "n": 18,
+      "coverage": 0.83,
+      "conformal_coverage": 0.94,
+      "mae": 1.4177,
+      "rmse": 2.1431,
+      "width_median": 4.3458,
+      "n_groups": 17,
+      "group_coverage": 0.82,
+      "group_conformal_coverage": 0.94,
+      "group_2se": 0.15,
+      "under_covered": false
+     },
+     "radial_interleave": {
+      "n": 26,
+      "coverage": 0.81,
+      "conformal_coverage": 0.88,
+      "mae": 0.9509,
+      "rmse": 1.7608,
+      "width_median": 2.0535,
+      "n_groups": 18,
+      "group_coverage": 0.78,
+      "group_conformal_coverage": 0.89,
+      "group_2se": 0.14,
+      "under_covered": false
+     },
+     "radial_mix": {
+      "n": 26,
+      "coverage": 0.88,
+      "conformal_coverage": 0.88,
+      "mae": 4.4079,
+      "rmse": 6.7959,
+      "width_median": 13.7794,
+      "n_groups": 22,
+      "group_coverage": 0.91,
+      "group_conformal_coverage": 0.91,
+      "group_2se": 0.13,
+      "under_covered": false
+     }
+    },
+    "fitted_noise_sd_all_data": 0.0038
+   },
+   "D/leave-one-family-out": {
+    "n_rows": 72,
+    "n_groups": 59,
+    "empirical_coverage": 0.806,
+    "coverage_2se": null,
+    "n_folds": 4,
+    "width_median": 45.3137,
+    "width_p90": 89.3389,
+    "train_spread_5_95": 16.056,
+    "mae": 11.0769,
+    "rmse": 11.8952,
+    "rmse_baseline": 10.3566,
+    "skill": -0.149,
+    "conformal": {
+     "empirical_coverage": 0.889,
+     "width_median": 6598.0182,
+     "scale_vs_gaussian": 3.09,
+     "coverage_by_group": 0.898
+    },
+    "coverage_by_group": 0.814,
+    "steer_gaussian": null,
+    "steer_conformal": null,
+    "per_family": {
+     "axial_interleave": {
+      "n": 2,
+      "note": "too few for a number"
+     },
+     "axial_mix": {
+      "n": 18,
+      "coverage": 1.0,
+      "conformal_coverage": 1.0,
+      "mae": 8.8294,
+      "rmse": 8.9948,
+      "width_median": 73.5998,
+      "n_groups": 17,
+      "group_coverage": 1.0,
+      "group_conformal_coverage": 1.0,
+      "group_2se": 0.15,
+      "under_covered": null
+     },
+     "radial_interleave": {
+      "n": 26,
+      "coverage": 0.46,
+      "conformal_coverage": 0.69,
+      "mae": 11.4849,
+      "rmse": 12.6087,
+      "width_median": 27.2115,
+      "n_groups": 18,
+      "group_coverage": 0.39,
+      "group_conformal_coverage": 0.67,
+      "group_2se": 0.14,
+      "under_covered": null
+     },
+     "radial_mix": {
+      "n": 26,
+      "coverage": 1.0,
+      "conformal_coverage": 1.0,
+      "mae": 12.7758,
+      "rmse": 13.238,
+      "width_median": 45.3137,
+      "n_groups": 22,
+      "group_coverage": 1.0,
+      "group_conformal_coverage": 1.0,
+      "group_2se": 0.13,
+      "under_covered": null
+     }
+    }
+   },
+   "incomplete_readout_rows": 5
+  },
+  "y5": {
+   "n_rows": 149,
+   "positives": 76,
+   "note": "classifier: grouped Brier score against base rates (no interval coverage)",
+   "G/leave-one-group-out": {
+    "brier": 0.0983,
+    "brier_base_rate": 0.2543,
+    "brier_family_rate": 0.0541,
+    "accuracy": 0.966
+   },
+   "D/leave-one-group-out": {
+    "brier": 0.0917,
+    "brier_base_rate": 0.2543,
+    "brier_family_rate": 0.0541,
+    "accuracy": 0.953
+   }
+  },
+  "y4": {
+   "positives": 9,
+   "designs": [
+    "p003",
+    "p023",
+    "p027",
+    "p048",
+    "p053",
+    "p064",
+    "p115",
+    "p121",
+    "p131"
+   ],
+   "note": "too few positives to validate a classifier; counted only"
+  }
+ },
+ "variants_tried": [
+  "post_ext:G/leave-one-group-out",
+  "post_ext:D/leave-one-group-out",
+  "post_ext:D/leave-one-family-out",
+  "post_ext:T/leave-one-group-out",
+  "post_ext:DT/leave-one-group-out",
+  "post_ext:DT/leave-one-family-out",
+  "uh_flex:G/leave-one-group-out",
+  "uh_flex:D/leave-one-group-out",
+  "uh_flex:D/leave-one-family-out",
+  "uh_flex:T/leave-one-group-out",
+  "uh_flex:DT/leave-one-group-out",
+  "uh_flex:DT/leave-one-family-out",
+  "y2:G/leave-one-group-out",
+  "y2:D/leave-one-group-out",
+  "y2:D/leave-one-family-out",
+  "y3:G/leave-one-group-out",
+  "y3:D/leave-one-group-out",
+  "y3:D/leave-one-family-out",
+  "y5:G/leave-one-group-out",
+  "y5:D/leave-one-group-out"
+ ]
+}
