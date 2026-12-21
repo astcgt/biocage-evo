@@ -1,0 +1,90 @@
+{
+ "prov": {
+  "time": "2026-12-22 06:20:28",
+  "git": "02be434",
+  "dirty_gpufe": true,
+  "inputs": {},
+  "opts": {},
+  "gpu": "0"
+ },
+ "rule": {
+  "tol": 1e-08,
+  "control": 1e-06,
+  "control_band": 0.1,
+  "min_cover": 10
+ },
+ "states": {
+  "reg_flsym": {
+   "verdict": "fail",
+   "all_frozen_max": 0.002536298985621115,
+   "all_exact_max": 0.002000868607287493,
+   "contact_frozen_max": 0.010343908474771003,
+   "contact_exact_max": 0.00816023736206153,
+   "control": [
+    0.0015811413140638909,
+    0.00100027481937427,
+    0.0025363722732651473
+   ],
+   "control_ok": true,
+   "slave_nodes": {
+    "stick": 0,
+    "slip": 0,
+    "frictionless": 16
+   },
+   "states_covered": [
+    "frictionless"
+   ],
+   "dynamic": false,
+   "friction_active": false,
+   "nonsym": false,
+   "t": 0.9,
+   "matrix": "spd",
+   "seeds": [
+    21,
+    22,
+    23
+   ]
+  },
+  "reg_p007sym": {
+   "verdict": "fail",
+   "all_frozen_max": 2.958093320888206e-08,
+   "all_exact_max": 3.4366704393409373e-08,
+   "contact_frozen_max": 0.0002428991016727234,
+   "contact_exact_max": 0.00028219669628974496,
+   "control": [
+    1.0002230543164385e-06,
+    1.000371049944529e-06,
+    1.0001039415590413e-06
+   ],
+   "control_ok": true,
+   "slave_nodes": {
+    "stick": 0,
+    "slip": 0,
+    "frictionless": 1
+   },
+   "states_covered": [],
+   "dynamic": true,
+   "friction_active": false,
+   "nonsym": false,
+   "t": 3.799999999999999,
+   "matrix": "spd",
+   "seeds": [
+    21,
+    22,
+    23
+   ]
+  }
+ },
+ "states_covered": [],
+ "states_not_covered": [
+  "stick",
+  "slip",
+  "frictionless"
+ ],
+ "dynamic_friction_states_passed": [],
+ "verdict": "fail",
+ "all_frozen_max": 0.002536298985621115,
+ "all_exact_max": 0.002000868607287493,
+ "contact_frozen_max": 0.010343908474771003,
+ "contact_exact_max": 0.00816023736206153
+}

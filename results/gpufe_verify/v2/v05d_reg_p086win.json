@@ -1,0 +1,111 @@
+{
+ "prov": {
+  "time": "2026-12-22 06:06:21",
+  "git": "02be434",
+  "dirty_gpufe": true,
+  "inputs": {
+   "biocage_simulation_test_oct2026/human_study/al_v2/pilot_mu03rN/p086/w_flexion/case.feb": "ce30f44f74cfe8bfe952f0b10597993f2eab1cdc692f1c86d7c4bc0eedcb88a9"
+  },
+  "opts": {
+   "t_probe": 3.9,
+   "iteration": 2
+  },
+  "gpu": "0",
+  "solver_options": {
+   "verbose": false,
+   "log_every": 0,
+   "compile_contact": false
+  }
+ },
+ "rule": {
+  "tol": 1e-08,
+  "control": 1e-06,
+  "control_band": 0.1
+ },
+ "seeds": [
+  21,
+  22,
+  23
+ ],
+ "by_seed": {
+  "21": {
+   "Kv_norm": 801492.7332788118,
+   "Kcv_norm": 18375.326580229925,
+   "all, exact": 3.0611301585619476e-06,
+   "contact, exact": 0.00013351999851517315,
+   "all, frozen": 5.723003536374266e-16,
+   "contact, frozen": 1.7111498495178278e-14,
+   "control": 9.999999999231616e-07
+  },
+  "22": {
+   "Kv_norm": 851375.7069231132,
+   "Kcv_norm": 18812.881167478157,
+   "all, exact": 3.6369787214027064e-06,
+   "contact, exact": 0.0001645912341885807,
+   "all, frozen": 5.624653230277957e-16,
+   "contact, frozen": 1.772335486820535e-14,
+   "control": 9.999999999138559e-07
+  },
+  "23": {
+   "Kv_norm": 810723.1091018862,
+   "Kcv_norm": 17346.097181843495,
+   "all, exact": 3.469643836634722e-06,
+   "contact, exact": 0.00016216445746986552,
+   "all, frozen": 5.6038312926775e-16,
+   "contact, frozen": 1.811446564152566e-14,
+   "control": 9.999999999204655e-07
+  }
+ },
+ "t": 3.8999999999999986,
+ "dynamic": true,
+ "passes": {
+  "0 C34_L_FC": {
+   "nodes": 89,
+   "in_contact": 30,
+   "mu": 0.0,
+   "points": false
+  },
+  "1 C34_L_FC": {
+   "nodes": 89,
+   "in_contact": 16,
+   "mu": 0.0,
+   "points": false
+  },
+  "2 C34_R_FC": {
+   "nodes": 89,
+   "in_contact": 30,
+   "mu": 0.0,
+   "points": false
+  },
+  "3 C34_R_FC": {
+   "nodes": 89,
+   "in_contact": 18,
+   "mu": 0.0,
+   "points": false
+  },
+  "4 cage_C3": {
+   "nodes": 1121,
+   "in_contact": 631,
+   "stick": 592,
+   "slip": 39,
+   "mu": 0.3,
+   "points": false
+  },
+  "5 cage_C4": {
+   "nodes": 1121,
+   "in_contact": 253,
+   "stick": 227,
+   "slip": 26,
+   "mu": 0.3,
+   "points": false
+  }
+ },
+ "slave_nodes": {
+  "stick": 819,
+  "slip": 65,
+  "frictionless": 94
+ },
+ "ndof": 150294,
+ "nonsym": true,
+ "reached": true
+}
