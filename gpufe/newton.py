@@ -38,7 +38,7 @@ def _to_t(a): return torch.from_dlpack(a)
 
 class NewtonSolver(S.Solver):
     def __init__(self, model, opts=None):
-        o = dict(compile=False, compile_contact=True, dtol=None, etol=None, rtol=None, stop_unconverged=True, max_newton=60, refactor_every=None, ls_conv_min=0.1, max_cuts=6, reg=1e-16, res_abs=0.05, line_search='energy', max_du=0.05, ls_min=0.01, ls_iter=5, contact_band=0.05, ls_max=6,
+        o = dict(compile=False, compile_contact=True, dtol=None, etol=None, rtol=None, stop_unconverged=True, max_newton=60, refactor_every=None, ls_conv_min=0.1, max_cuts=6, reg=1e-16, res_abs=0.05, cycle_accept=None, line_search='energy', max_du=0.05, ls_min=0.01, ls_iter=5, contact_band=0.05, ls_max=6,
                  matrix='spd', solve_tol=1e-8, halo=24, threads=2, profile=False,
                  quasi=True, max_ups=15, qn_rho=0.6, qn_grow=2.0, qn_cmax=1e5, rigid_static_kin=True, friction_tangent='consistent', contact_delta=None, contact_delta_dynamic=1e-5, dyn_inc_factor=1,
                  time_points=None, deterministic=False)
@@ -654,6 +654,7 @@ class NewtonSolver(S.Solver):
         nfac = 0; tot = 0; naug = 0; key = (self.nd, getattr(self, '_step_id', 0)); nonsym = self._nonsym()
         while True:                                                       # augmented Lagrangian passes (FEBio laugon)
             conv = False; it = 0; U = torch.zeros(self.nd, dtype=DT, device=self.dev); why = 'max_newton'
+            xh = [x]; c_prev = False; cyc = False; cyc_amp = None             # option cycle_accept: the last three iterates
             while it < o['max_newton']:
                 it += 1; tot += 1
                 if o.get('probe'): o['probe'](self, x, g, it)              # verification hook (verify/v05_taylor.py)
@@ -695,21 +696,32 @@ class NewtonSolver(S.Solver):
                 if o['log_every']:
                     print(f'  {label} {"newton" if fresh else "qn"} {it} R {normR1:.2e}/{normRi:.2e} E {normE1:.2e}/{normEi:.2e} u {normu:.2e}/{normU:.2e} a {a:.3f}', flush=True)
                 if not (normR1 == normR1 and normu == normu): why = 'NaN'; break
+                if o['cycle_accept'] is not None:
+                    # option cycle_accept (mm; None: off). A contact node that changes state in every iteration (stick / slip, or the
+                    # master facet) makes the iterates alternate between two states: the residual and the step stay the same and the
+                    # ratio tests are never met. Such a period-2 cycle is accepted when its amplitude (largest node move between the
+                    # two states) is at most cycle_accept: the iterate is back at the state of two iterations ago (within 5 % of the
+                    # amplitude), in two iterations in a row. The answer is then known to within the amplitude.
+                    xh = (xh + [x])[-3:]; c_now = False
+                    if len(xh) == 3:
+                        amp = float((xh[2] - xh[1]).norm(dim=1).max()); back = float((xh[2] - xh[0]).norm(dim=1).max())
+                        c_now = amp <= float(o['cycle_accept']) and back <= 0.05 * amp; cyc_amp = amp
+                    cyc = c_now and c_prev; c_prev = c_now
                 ok = ((tol['rtol'] <= 0 or normR1 <= tol['rtol'] * normRi) and (tol['dtol'] <= 0 or normu <= tol['dtol']**2 * normU)
                       and (tol['etol'] <= 0 or normE1 <= tol['etol'] * normEi))
                 # a strongly cut line step makes the displacement / energy norms small without equilibrium (FEBio: s < LSmin)
                 # absolute floor: total out-of-balance force <= res_abs (0.05) N over the whole model (loads: 1.5 N m moments, joint
                 # forces of tens of N); FEBio's relative norms alone stall when an increment starts almost in equilibrium
-                if (ok and a >= o['ls_conv_min']) or normR1 <= 1e-24 * max(normRi, 1e-300) or float(g.norm()) <= res_abs:
+                if (ok and a >= o['ls_conv_min']) or normR1 <= 1e-24 * max(normRi, 1e-300) or float(g.norm()) <= res_abs or cyc:
                     # which rule accepted the iterate (report only, plan item V6): 'rel' = displacement / energy / residual ratios,
                     # 'rel+floor' = both hold, 'floor' = only the absolute residual floor, 'tiny' = residual ratio 1e-12
                     rel = bool(ok and a >= o['ls_conv_min']); fl = float(g.norm()) <= res_abs
-                    conv_by = 'rel+floor' if rel and fl else 'rel' if rel else 'floor' if fl else 'tiny'
+                    conv_by = 'rel+floor' if rel and fl else 'rel' if rel else 'floor' if fl else 'cycle' if cyc else 'tiny'
                     conv = True; break
             if not conv or not self._augment(naug): break
             naug += 1; g, r = self._gres(x)
         self.x = x
-        return dict(iters=tot, augmentations=naug, factorizations=nfac, converged=conv, conv_by=(conv_by if conv else None), seconds=_time.time() - t0, res=float(g.norm()),
+        return dict(iters=tot, augmentations=naug, factorizations=nfac, converged=conv, conv_by=(conv_by if conv else None), seconds=_time.time() - t0, res=float(g.norm()), cycle_amp=(cyc_amp if conv and conv_by == 'cycle' else None),
                     why=None if conv else why)
 
     def _augment(self, naug):

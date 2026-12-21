@@ -18,13 +18,13 @@ def init(self, model, opts=None):
 
 
 def probe(s_, x, g, it):
-    s_._xp = x.clone()
+    s_._v6_xprev = x.clone()
 
 
 def relax(self, label=''):
     info = _relax(self, label)
     incs.append(dict(solver=self._sid, t=float(getattr(self, 't', 0.0)), iters=info['iters'], res=info['res'], conv=info['converged'], by=info['conv_by'],
-                     F_ref=float(self.internal(self.x).norm()), du_last=float((self.x - self._xp).norm(dim=1).max()), dyn=bool(getattr(self, 'dyn', False))))
+                     F_ref=float(self.internal(self.x).norm()), du_last=float((self.x - self._v6_xprev).norm(dim=1).max()), dyn=bool(getattr(self, 'dyn', False))))
     return info
 
 

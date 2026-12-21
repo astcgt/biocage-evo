@@ -10,15 +10,15 @@ import feb, model as mdl, newton
 tag, path, t_stop = sys.argv[1], sys.argv[2], float(sys.argv[3]); O = {a.split('=', 1)[0]: json.loads(a.split('=', 1)[1]) for a in sys.argv[4:]}
 _relax = newton.NewtonSolver.relax; rows = []; t0 = time.time(); trace = []
 def probe(s_, x, g, it):                                             # iterate before the step of this iteration
-    if it > 1 and getattr(s_, '_xp', None) is not None: s_._dus.append(float((x - s_._xp).norm(dim=1).max()))
+    if it > 1 and getattr(s_, '_v6_xprev', None) is not None: s_._dus.append(float((x - s_._v6_xprev).norm(dim=1).max()))
     else: s_._dus = []
-    s_._xp = x.clone(); s_._gs = getattr(s_, '_gs', []) if it > 1 else []; s_._gs.append(float(g.norm()))
+    s_._v6_xprev = x.clone(); s_._gs = getattr(s_, '_gs', []) if it > 1 else []; s_._gs.append(float(g.norm()))
 class Stop(Exception): pass
 def relax(self, label=''):
     info = _relax(self, label)
     if info['converged']:
         fi = self.internal(self.x); free = ~(self.fixed | self.is_rigid[:, None])
-        du_last = float((self.x - self._xp).norm(dim=1).max()); dus = self._dus + [du_last]
+        du_last = float((self.x - self._v6_xprev).norm(dim=1).max()); dus = self._dus + [du_last]
         rows.append(dict(t=float(self.t), iters=info['iters'], res=info['res'], by=info['conv_by'], F_ref=float(fi.norm()), F_free=float((fi * free).norm()), du_last=du_last, du_max=max(dus),
                          du_tail=dus[-4:], g_tail=self._gs[-4:],
                          F_max_node=float(fi.norm(dim=1).max()), dyn=bool(self.dyn), wall=time.time() - t0))
