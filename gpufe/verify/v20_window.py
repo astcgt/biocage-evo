@@ -11,6 +11,10 @@ linearly in time), and at the last time:
   methods/e04_dislocation.py), per component and as a vector.
 Runner options (not solver options): snap=[t1,t2,...] saves the solver state at these times to the run directory;
 resume="file" starts from such a state (the earlier increments are skipped; the wall time is then not a full-run time);
+balance=1 adds to every row the force and moment sums of the converged state (V6, 'independent whole-model balance'): the
+residual forces of the solver (with the inertia terms in a dynamic step) summed over the free nodes (F_free, M_free about the
+origin: what is left out of balance) and over all nodes (F_all, M_all: zero when the assembled forces conserve momentum and no
+nodal load is applied), with the largest rigid-body reaction force and moment as the scales (F_scale, M_scale);
 plot=1 writes the plot file case.xplt of the run (gpufe/xplt_write.py: nodal displacement, element stress and Lagrange
 strain at every increment) to the run directory, the input of the verdict programs (V19).
 plot=2 makes the same plot states but writes them to the null device, and checks at every increment that the call leaves
@@ -32,7 +36,7 @@ path, budget, tag = sys.argv[1], float(sys.argv[2]), sys.argv[3]
 OPT = dict(verbose=False, log_every=0)
 for a in sys.argv[4:]:
     k, v = a.split('=', 1); OPT[k] = json.loads(v)
-SNAP = OPT.pop('snap', []); RESUME = OPT.pop('resume', None); PLOT = OPT.pop('plot', 0)
+SNAP = OPT.pop('snap', []); RESUME = OPT.pop('resume', None); PLOT = OPT.pop('plot', 0); BAL = OPT.pop('balance', 0)
 RETIE = OPT.pop('retie_at', [])                                       # probe: form every tie again at these times (what a FEBio restart does to a tied-elastic contact with init_time)
 if RETIE == 'restart':                                                # the time of the FEBio restart, from the files of the split run: restart.feb beside the deck
     import xml.etree.ElementTree as _ET                               # names the window step, and that step is the last one of the deck; the restart time is
@@ -52,7 +56,7 @@ cage_f = next((f for f in ids if 'cage' in f), None); c4_f = next((f for f in id
 rep = dict(prov=provenance([path], OPT), case=os.path.relpath(os.path.abspath(path), os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(OUT))))), setup_s=setup, rows=[], stop=None, run_dir=os.path.relpath(RUN, os.path.dirname(OUT)),
            resumed_from=os.path.relpath(os.path.abspath(RESUME), os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(OUT))))) if RESUME else None)
 rep['retie_at'] = RETIE
-rep['plot'] = bool(PLOT); t_run = time.time(); n_inc = [0]
+rep['plot'] = bool(PLOT); rep['balance'] = bool(BAL); t_run = time.time(); n_inc = [0]
 
 
 def body(sl, k):
@@ -131,6 +135,11 @@ def on(sl, row):
         f.flush()
     if cage_f and c4_f:
         r['cage_mean'] = u[ids[cage_f]].mean(0).tolist(); r['c4_mean'] = u[ids[c4_f]].mean(0).tolist()
+    if BAL:
+        with torch.no_grad():
+            rr = sl.residual(sl.x); ff = rr * sl.freeN; nrm = lambda v: float(v.norm()); mom = lambda f, xx: torch.cross(xx, f, dim=-1).sum(0)
+            Fs = [nrm(rr[b['nodes']].sum(0)) for b in sl.rb.values()]; Ms = [nrm(mom(rr[b['nodes']], sl.x[b['nodes']])) for b in sl.rb.values()]
+            r['balance'] = dict(F_free=nrm(ff.sum(0)), M_free=nrm(mom(ff, sl.x)), F_all=nrm(rr.sum(0)), M_all=nrm(mom(rr, sl.x)), F_scale=max(Fs, default=0.0), M_scale=max(Ms, default=0.0))
     fr = {}
     for p in sl.passes:
         if p.kind == 'sliding' and p.fric:

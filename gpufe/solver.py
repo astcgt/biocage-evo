@@ -106,18 +106,22 @@ class Solver:
             for e, row in enumerate(conn):
                 for n in row:
                     if n in need: node_el.setdefault(n, []).append((bi, e))
-        eps = []
+        eps = []; miss = 0
         for f in faces:
             fs = set(f.tolist()); cand = node_el.get(f[0], [])
             own = next(((bi, e) for bi, e in cand if fs <= set(self.m['blocks_mech'][bi][0][e].tolist())), None)
             P = X[f]
             nrm = np.cross(P[1] - P[0], P[2] - P[0]) if len(f) == 3 else np.cross(P[2] - P[0], P[3] - P[1])
             A = 0.5 * np.linalg.norm(nrm); n = nrm / (2 * A)
-            if own is None: eps.append(0.0); continue
+            if own is None: eps.append(0.0); miss += 1; continue
             conn, D, V = self.m['blocks_mech'][own[0]]
             Sv = np.linalg.inv(D); v = np.array([n[0]**2, n[1]**2, n[2]**2, sh * n[0] * n[1], sh * n[1] * n[2], sh * n[2] * n[0]])
             En = 1.0 / (v @ Sv @ v)
             eps.append(En * A / V[own[1]])
+        if miss:                                                          # no silent penalty 0 (verification plan V1)
+            raise ValueError(f'auto penalty: {miss} of {len(faces)} facets of a contact surface are not a face of a deformable element; FEBio takes the '
+                             'penalty from the element that owns the facet, gpufe has no value for these facets (a surface on a rigid body, or a facet '
+                             'that is not an element face)')
         return np.array(eps)
 
     def _node_eps(self, faces, eps_f):

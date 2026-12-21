@@ -1,0 +1,44 @@
+{
+ "prov": {
+  "time": "2026-12-22 06:51:20",
+  "git": "9de33ed",
+  "dirty_gpufe": true,
+  "inputs": {
+   "biocage-evo/results/gpufe_verify/v2/runs/v01c_auto_penalty/case.feb": "f9be67daba30872a2d53d5036e0049ca87727fc3c092f81818f5e96f69c537aa"
+  },
+  "opts": {},
+  "gpu": "0"
+ },
+ "rows": {
+  "control": {
+   "raised": false,
+   "expected_raise": false,
+   "ok": true
+  },
+  "slave_broken": {
+   "raised": true,
+   "message": "auto penalty: 1 of 9 facets of a contact surface are not a face of a deformable element; FEBio takes the penalty from the element that owns the facet, gpufe has no value for these facets (a surface on",
+   "names_auto_penalty": true,
+   "expected_raise": true,
+   "ok": true
+  },
+  "slave_broken_fixed_penalty": {
+   "raised": false,
+   "expected_raise": false,
+   "ok": true
+  },
+  "master_broken_one_pass": {
+   "raised": false,
+   "expected_raise": false,
+   "ok": true
+  },
+  "master_broken_two_pass": {
+   "raised": true,
+   "message": "auto penalty: 1 of 16 facets of a contact surface are not a face of a deformable element; FEBio takes the penalty from the element that owns the facet, gpufe has no value for these facets (a surface o",
+   "names_auto_penalty": true,
+   "expected_raise": true,
+   "ok": true
+  }
+ },
+ "pass": true
+}

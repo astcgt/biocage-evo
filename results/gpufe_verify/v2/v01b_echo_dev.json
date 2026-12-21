@@ -1,0 +1,1068 @@
+{
+ "prov": {
+  "time": "2026-12-22 06:53:51",
+  "git": "9de33ed",
+  "dirty_gpufe": true,
+  "inputs": {
+   "biocage_simulation_test_oct2026/human_study/al_v2/pilot_g56G/p002_gpu3/case.feb": "d545a8951c756aec3c6394647739759d741ddaf928412b9907f995c4056166de",
+   "biocage_simulation_test_oct2026/human_study/al_v2/pilot_g56G/p026_gpu5/case.feb": "6a9bec63fc4f633e4b6fa770aa2c22b3ef6d4caf3b1f57e963a3f5ee0fe76aa3",
+   "biocage_simulation_test_oct2026/human_study/al_v2/physio_fix/p062_gpu2/case.feb": "e6dfada165076bd0c41d581401d0ad5edeca20ce54afcf94e6c9c9dd4ae77cd0",
+   "biocage_simulation_test_oct2026/human_study/al_v2/tied_cov_split/p005_gpu5/case.feb": "82482bd98c0727e824be9bdd9489048bb2ea2933b552498c2bf525f799a84039",
+   "biocage_simulation_test_oct2026/human_study/al_v2/pilot_g56G/p002_gpu3/case.log": "2a20f9cae30fbc7f323151097969838b5a79bbb584c8b8dc7a2e92057c853d40",
+   "biocage_simulation_test_oct2026/human_study/al_v2/pilot_g56G/p026_gpu5/case.log": "06b43ee21ab02a884077cc8cb1fd8b5edb987bf5df03012d5a2754624945af70",
+   "biocage_simulation_test_oct2026/human_study/al_v2/physio_fix/p062_gpu2/case.log": "363331b0ebeb755d99b811bcfba6751315d217f74c279abb65e4b2dc87670080",
+   "biocage_simulation_test_oct2026/human_study/al_v2/tied_cov_split/p005_gpu5/case.log": "21623612c43a9640d8e7d3a692ed0c085815bfe895d9cdc0bd17e89ba63d2bd8"
+  },
+  "opts": {},
+  "gpu": ""
+ },
+ "tables": {
+  "assumed": {
+   "step": {
+    "lsmin": [
+     0.01,
+     "newton.py option ls_min 0.01"
+    ],
+    "lsiter": [
+     5,
+     "newton.py option ls_iter 5"
+    ],
+    "alpha": [
+     1,
+     "newton.py _dyn_params: only alpha_f = 1"
+    ],
+    "beta": [
+     0.25,
+     "newton.py _dyn_params: beta 0.25 with rhoi -2 / from rhoi"
+    ],
+    "gamma": [
+     0.5,
+     "newton.py _dyn_params: gamma 0.5 with rhoi -2 / from rhoi"
+    ],
+    "max_residual": [
+     0,
+     "no upper residual limit in gpufe"
+    ],
+    "arc_length": [
+     0,
+     "no arc-length method in gpufe"
+    ],
+    "arc_length_scale": [
+     0,
+     "no arc-length method in gpufe"
+    ],
+    "aggressiveness": [
+     0,
+     "time stepper: FEBio default rule only"
+    ],
+    "dtforce": [
+     0,
+     "time stepper: no forced step size"
+    ],
+    "logSolve": [
+     0,
+     "no log-space solve"
+    ]
+   },
+   "contact": {
+    "update_penalty": [
+     0,
+     "the penalty is computed once"
+    ],
+    "node_reloc": [
+     0,
+     "no node relocation"
+    ],
+    "smooth_aug": [
+     0,
+     "no smoothed augmentation"
+    ],
+    "flip_primary": [
+     0,
+     "surface normals as written"
+    ],
+    "flip_secondary": [
+     0,
+     "surface normals as written"
+    ],
+    "shell_bottom_primary": [
+     0,
+     "no shells"
+    ],
+    "shell_bottom_secondary": [
+     0,
+     "no shells"
+    ],
+    "offset": [
+     0,
+     "no contact offset"
+    ],
+    "init_converged": [
+     0,
+     "tied contact starts at init_time"
+    ],
+    "seg_up": [
+     0,
+     "the projection is updated in every iteration"
+    ]
+   },
+   "material": {
+    "pressure_model": [
+     0,
+     "default pressure model of the uncoupled materials"
+    ],
+    "mu": [
+     0,
+     "fiber-exp-pow without the mu term"
+    ],
+    "lam0": [
+     1,
+     "fiber-exp-pow with reference stretch 1"
+    ],
+    "override_com": [
+     1,
+     "rigid bodies: the centre of mass of the input is used"
+    ]
+   }
+  },
+  "ignored": {
+   "step": {
+    "plot_zero_state": "output only",
+    "plot_range": "output only",
+    "plot_level": "output only",
+    "output_level": "output only",
+    "plot_stride": "output only",
+    "output_stride": "output only",
+    "adaptor_re_solve": "no mesh adaptor",
+    "equation_scheme": "equation numbering of FEBio",
+    "equation_order": "equation numbering of FEBio",
+    "optimize_bw": "equation numbering of FEBio",
+    "ls_check_jacobians": "FEBio line-search safeguard (negative Jacobians end the increment in gpufe as a divergence)",
+    "check_zero_diagonal": "FEBio diagnostic",
+    "zero_diagonal_tol": "FEBio diagnostic",
+    "force_partition": "FEBio linear-solver setting",
+    "reform_augment": "FEBio re-forming rule (cost, not the solution)",
+    "reform_each_time_step": "FEBio re-forming rule (cost, not the solution)",
+    "diverge_reform": "FEBio re-forming rule (cost, not the solution)",
+    "max_refs": "FEBio re-forming limit (cost, not the solution): gpufe limits iterations by max_newton",
+    "max_retries": "gpufe cuts an increment up to max_cuts times (its own rule)",
+    "opt_iter": "gpufe grows the increment by its own rule",
+    "dtmin": "gpufe stops after max_cuts cuts (its own rule)",
+    "cutback": "gpufe halves a failed increment (same value 0.5)",
+    "symmetric_stiffness": "form of the linear system (gpufe chooses by the terms that are active), not the equations"
+   },
+   "contact": {
+    "symmetric_stiffness": "form of the tangent, not the residual (plan item V5)",
+    "knmult": "no friction: multiplier of higher-order terms of the FEBio tangent, not the residual",
+    "tolerance": "augmentation tolerance: read where laugon = 1",
+    "gaptol": "augmentation gap tolerance",
+    "search_tol": "projection tolerance of FEBio (gpufe projects on the closest triangle)"
+   },
+   "material": {
+    "E": "rigid body only: no elastic constants enter (the row is DIFFERS for any other material that holds E)",
+    "v": "rigid body only: no elastic constants enter"
+   },
+   "rigid": {
+    "mass": "reported only: compared in the run-time checks of the dynamic gates",
+    "Ixx Ixy Ixz": "reported only",
+    "Ixy Iyy Iyz": "reported only",
+    "Ixz Iyz Izz": "reported only",
+    "name": "label",
+    "material id": "label"
+   }
+  }
+ },
+ "cases": [
+  {
+   "case": "biocage_simulation_test_oct2026/human_study/al_v2/pilot_g56G/p002_gpu3/case.feb",
+   "log": "biocage_simulation_test_oct2026/human_study/al_v2/pilot_g56G/p002_gpu3/case.log",
+   "counts": {
+    "equal": 651,
+    "ignored": 188,
+    "assumed": 169,
+    "overridden": 2
+   },
+   "defects": [],
+   "reader_only": {
+    "material 29": [
+     [
+      "F0",
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       1.25
+      ]
+     ]
+    ],
+    "material 30": [
+     [
+      "F0",
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       1.25
+      ]
+     ]
+    ],
+    "material 31": [
+     [
+      "F0",
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       1.25
+      ]
+     ]
+    ]
+   },
+   "names": {
+    "equal": {
+     "mesh Number of nodes": 1,
+     "mesh Number of solid elements": 1,
+     "material type": 94,
+     "material density": 94,
+     "material center_of_mass": 2,
+     "material E1": 1,
+     "material E2": 1,
+     "material E3": 1,
+     "material G12": 1,
+     "material G23": 1,
+     "material G31": 1,
+     "material v12": 1,
+     "material v23": 1,
+     "material v31": 1,
+     "material a": 1,
+     "material d": 1,
+     "material E": 25,
+     "material v": 25,
+     "material beta": 60,
+     "material alpha": 40,
+     "material ksi": 40,
+     "material theta": 40,
+     "material phi": 40,
+     "material local": 20,
+     "material k": 3,
+     "material G": 3,
+     "material Jm": 3,
+     "material ramp": 3,
+     "materials number of solid materials": 1,
+     "contact number of interfaces": 1,
+     "contact type": 4,
+     "contact laugon": 4,
+     "contact tolerance": 4,
+     "contact gaptol": 2,
+     "contact penalty": 4,
+     "contact auto_penalty": 4,
+     "contact two_pass": 4,
+     "contact search_tol": 4,
+     "contact search_radius": 4,
+     "contact seg_up": 2,
+     "contact tension": 4,
+     "contact minaug": 4,
+     "contact maxaug": 4,
+     "contact fric_coeff": 4,
+     "contact symmetric_stiffness": 2,
+     "steps number of steps": 1,
+     "step analysis": 4,
+     "step time_steps": 4,
+     "step step_size": 4,
+     "step dtmax": 4,
+     "step lstol": 4,
+     "step min_residual": 4,
+     "step dtol": 4,
+     "step etol": 4,
+     "step rtol": 4,
+     "step rhoi": 4,
+     "curves number of load controllers": 1,
+     "curve interpolate": 23,
+     "curve extend": 23,
+     "rigid center of mass": 2
+    },
+    "ignored": {
+     "material E": 2,
+     "material v": 2,
+     "material type": 64,
+     "material F0": 3,
+     "material (material)": 3,
+     "contact knmult": 2,
+     "contact symmetric_stiffness": 2,
+     "contact gaptol": 2,
+     "step plot_zero_state": 4,
+     "step plot_range": 4,
+     "step plot_level": 4,
+     "step output_level": 4,
+     "step plot_stride": 4,
+     "step output_stride": 4,
+     "step adaptor_re_solve": 4,
+     "step type": 8,
+     "step max_retries": 4,
+     "step opt_iter": 4,
+     "step dtmin": 4,
+     "step cutback": 4,
+     "step symmetric_stiffness": 4,
+     "step equation_scheme": 4,
+     "step equation_order": 4,
+     "step optimize_bw": 4,
+     "step ls_check_jacobians": 4,
+     "step max_refs": 4,
+     "step check_zero_diagonal": 4,
+     "step zero_diagonal_tol": 4,
+     "step force_partition": 4,
+     "step reform_each_time_step": 4,
+     "step reform_augment": 4,
+     "step diverge_reform": 4,
+     "rigid mass": 2,
+     "rigid Ixx Ixy Ixz": 2,
+     "rigid Ixy Iyy Iyz": 2,
+     "rigid Ixz Iyz Izz": 2
+    },
+    "assumed": {
+     "material override_com": 2,
+     "material mu": 40,
+     "material lam0": 40,
+     "material pressure_model": 6,
+     "material k": 3,
+     "contact update_penalty": 4,
+     "contact node_reloc": 4,
+     "contact smooth_aug": 4,
+     "contact flip_primary": 4,
+     "contact flip_secondary": 4,
+     "contact shell_bottom_primary": 4,
+     "contact shell_bottom_secondary": 4,
+     "contact offset": 4,
+     "contact seg_up": 2,
+     "step aggressiveness": 4,
+     "step dtforce": 4,
+     "step lsmin": 4,
+     "step lsiter": 4,
+     "step max_residual": 4,
+     "step alpha": 4,
+     "step beta": 4,
+     "step gamma": 4,
+     "step logSolve": 4,
+     "step arc_length": 4,
+     "step arc_length_scale": 4
+    },
+    "overridden": {
+     "contact knmult": 2
+    }
+   },
+   "overridden": [
+    {
+     "where": "contact 3 cage_C3",
+     "name": "knmult",
+     "group": "",
+     "echo": 1.0,
+     "held": [
+      0.0
+     ],
+     "cls": "overridden",
+     "why": "FEBio sets 1 where the friction coefficient is not zero (FESlidingElasticInterface::Init), whatever the input holds; with 1 its slip increment carries the term c(-g) (change of the surface basis times the gap). gpufe has no such term: its friction law is another formulation, and the difference is measured by the comparisons with FEBio on friction decks, not by this check"
+    },
+    {
+     "where": "contact 4 cage_C4",
+     "name": "knmult",
+     "group": "",
+     "echo": 1.0,
+     "held": [
+      0.0
+     ],
+     "cls": "overridden",
+     "why": "FEBio sets 1 where the friction coefficient is not zero (FESlidingElasticInterface::Init), whatever the input holds; with 1 its slip increment carries the term c(-g) (change of the surface basis times the gap). gpufe has no such term: its friction law is another formulation, and the difference is measured by the comparisons with FEBio on friction decks, not by this check"
+    }
+   ]
+  },
+  {
+   "case": "biocage_simulation_test_oct2026/human_study/al_v2/pilot_g56G/p026_gpu5/case.feb",
+   "log": "biocage_simulation_test_oct2026/human_study/al_v2/pilot_g56G/p026_gpu5/case.log",
+   "counts": {
+    "equal": 651,
+    "ignored": 188,
+    "assumed": 169,
+    "overridden": 2
+   },
+   "defects": [],
+   "reader_only": {
+    "material 29": [
+     [
+      "F0",
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       1.25
+      ]
+     ]
+    ],
+    "material 30": [
+     [
+      "F0",
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       1.25
+      ]
+     ]
+    ],
+    "material 31": [
+     [
+      "F0",
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       1.25
+      ]
+     ]
+    ]
+   },
+   "names": {
+    "equal": {
+     "mesh Number of nodes": 1,
+     "mesh Number of solid elements": 1,
+     "material type": 94,
+     "material density": 94,
+     "material center_of_mass": 2,
+     "material E1": 1,
+     "material E2": 1,
+     "material E3": 1,
+     "material G12": 1,
+     "material G23": 1,
+     "material G31": 1,
+     "material v12": 1,
+     "material v23": 1,
+     "material v31": 1,
+     "material a": 1,
+     "material d": 1,
+     "material E": 25,
+     "material v": 25,
+     "material beta": 60,
+     "material alpha": 40,
+     "material ksi": 40,
+     "material theta": 40,
+     "material phi": 40,
+     "material local": 20,
+     "material k": 3,
+     "material G": 3,
+     "material Jm": 3,
+     "material ramp": 3,
+     "materials number of solid materials": 1,
+     "contact number of interfaces": 1,
+     "contact type": 4,
+     "contact laugon": 4,
+     "contact tolerance": 4,
+     "contact gaptol": 2,
+     "contact penalty": 4,
+     "contact auto_penalty": 4,
+     "contact two_pass": 4,
+     "contact search_tol": 4,
+     "contact search_radius": 4,
+     "contact seg_up": 2,
+     "contact tension": 4,
+     "contact minaug": 4,
+     "contact maxaug": 4,
+     "contact fric_coeff": 4,
+     "contact symmetric_stiffness": 2,
+     "steps number of steps": 1,
+     "step analysis": 4,
+     "step time_steps": 4,
+     "step step_size": 4,
+     "step dtmax": 4,
+     "step lstol": 4,
+     "step min_residual": 4,
+     "step dtol": 4,
+     "step etol": 4,
+     "step rtol": 4,
+     "step rhoi": 4,
+     "curves number of load controllers": 1,
+     "curve interpolate": 23,
+     "curve extend": 23,
+     "rigid center of mass": 2
+    },
+    "ignored": {
+     "material E": 2,
+     "material v": 2,
+     "material type": 64,
+     "material F0": 3,
+     "material (material)": 3,
+     "contact knmult": 2,
+     "contact symmetric_stiffness": 2,
+     "contact gaptol": 2,
+     "step plot_zero_state": 4,
+     "step plot_range": 4,
+     "step plot_level": 4,
+     "step output_level": 4,
+     "step plot_stride": 4,
+     "step output_stride": 4,
+     "step adaptor_re_solve": 4,
+     "step type": 8,
+     "step max_retries": 4,
+     "step opt_iter": 4,
+     "step dtmin": 4,
+     "step cutback": 4,
+     "step symmetric_stiffness": 4,
+     "step equation_scheme": 4,
+     "step equation_order": 4,
+     "step optimize_bw": 4,
+     "step ls_check_jacobians": 4,
+     "step max_refs": 4,
+     "step check_zero_diagonal": 4,
+     "step zero_diagonal_tol": 4,
+     "step force_partition": 4,
+     "step reform_each_time_step": 4,
+     "step reform_augment": 4,
+     "step diverge_reform": 4,
+     "rigid mass": 2,
+     "rigid Ixx Ixy Ixz": 2,
+     "rigid Ixy Iyy Iyz": 2,
+     "rigid Ixz Iyz Izz": 2
+    },
+    "assumed": {
+     "material override_com": 2,
+     "material mu": 40,
+     "material lam0": 40,
+     "material pressure_model": 6,
+     "material k": 3,
+     "contact update_penalty": 4,
+     "contact node_reloc": 4,
+     "contact smooth_aug": 4,
+     "contact flip_primary": 4,
+     "contact flip_secondary": 4,
+     "contact shell_bottom_primary": 4,
+     "contact shell_bottom_secondary": 4,
+     "contact offset": 4,
+     "contact seg_up": 2,
+     "step aggressiveness": 4,
+     "step dtforce": 4,
+     "step lsmin": 4,
+     "step lsiter": 4,
+     "step max_residual": 4,
+     "step alpha": 4,
+     "step beta": 4,
+     "step gamma": 4,
+     "step logSolve": 4,
+     "step arc_length": 4,
+     "step arc_length_scale": 4
+    },
+    "overridden": {
+     "contact knmult": 2
+    }
+   },
+   "overridden": [
+    {
+     "where": "contact 3 cage_C3",
+     "name": "knmult",
+     "group": "",
+     "echo": 1.0,
+     "held": [
+      0.0
+     ],
+     "cls": "overridden",
+     "why": "FEBio sets 1 where the friction coefficient is not zero (FESlidingElasticInterface::Init), whatever the input holds; with 1 its slip increment carries the term c(-g) (change of the surface basis times the gap). gpufe has no such term: its friction law is another formulation, and the difference is measured by the comparisons with FEBio on friction decks, not by this check"
+    },
+    {
+     "where": "contact 4 cage_C4",
+     "name": "knmult",
+     "group": "",
+     "echo": 1.0,
+     "held": [
+      0.0
+     ],
+     "cls": "overridden",
+     "why": "FEBio sets 1 where the friction coefficient is not zero (FESlidingElasticInterface::Init), whatever the input holds; with 1 its slip increment carries the term c(-g) (change of the surface basis times the gap). gpufe has no such term: its friction law is another formulation, and the difference is measured by the comparisons with FEBio on friction decks, not by this check"
+    }
+   ]
+  },
+  {
+   "case": "biocage_simulation_test_oct2026/human_study/al_v2/physio_fix/p062_gpu2/case.feb",
+   "log": "biocage_simulation_test_oct2026/human_study/al_v2/physio_fix/p062_gpu2/case.log",
+   "counts": {
+    "equal": 689,
+    "ignored": 192,
+    "assumed": 178
+   },
+   "defects": [],
+   "reader_only": {
+    "material 29": [
+     [
+      "F0",
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       1.25
+      ]
+     ]
+    ],
+    "material 30": [
+     [
+      "F0",
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       1.25
+      ]
+     ]
+    ],
+    "material 31": [
+     [
+      "F0",
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       1.25
+      ]
+     ]
+    ],
+    "material 32": [
+     [
+      "F0",
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       1.25
+      ]
+     ]
+    ]
+   },
+   "names": {
+    "equal": {
+     "mesh Number of nodes": 1,
+     "mesh Number of solid elements": 1,
+     "material type": 96,
+     "material density": 96,
+     "material center_of_mass": 2,
+     "material E1": 1,
+     "material E2": 1,
+     "material E3": 1,
+     "material G12": 1,
+     "material G23": 1,
+     "material G31": 1,
+     "material v12": 1,
+     "material v23": 1,
+     "material v31": 1,
+     "material a": 1,
+     "material d": 1,
+     "material E": 25,
+     "material v": 25,
+     "material beta": 60,
+     "material alpha": 40,
+     "material ksi": 40,
+     "material theta": 40,
+     "material phi": 40,
+     "material local": 20,
+     "material k": 4,
+     "material G": 4,
+     "material Jm": 4,
+     "material ramp": 4,
+     "materials number of solid materials": 1,
+     "contact number of interfaces": 1,
+     "contact type": 6,
+     "contact laugon": 6,
+     "contact tolerance": 6,
+     "contact gaptol": 2,
+     "contact penalty": 6,
+     "contact auto_penalty": 6,
+     "contact two_pass": 6,
+     "contact search_tol": 6,
+     "contact search_radius": 6,
+     "contact seg_up": 2,
+     "contact tension": 4,
+     "contact minaug": 6,
+     "contact maxaug": 6,
+     "contact fric_coeff": 4,
+     "contact knmult": 4,
+     "contact symmetric_stiffness": 4,
+     "contact init_time": 2,
+     "steps number of steps": 1,
+     "step analysis": 4,
+     "step time_steps": 4,
+     "step step_size": 4,
+     "step dtmax": 4,
+     "step lstol": 4,
+     "step min_residual": 4,
+     "step dtol": 4,
+     "step etol": 4,
+     "step rtol": 4,
+     "step rhoi": 4,
+     "curves number of load controllers": 1,
+     "curve interpolate": 24,
+     "curve extend": 24,
+     "rigid center of mass": 2
+    },
+    "ignored": {
+     "material E": 2,
+     "material v": 2,
+     "material type": 65,
+     "material F0": 4,
+     "material (material)": 3,
+     "contact knmult": 2,
+     "contact symmetric_stiffness": 2,
+     "contact gaptol": 4,
+     "step plot_zero_state": 4,
+     "step plot_range": 4,
+     "step plot_level": 4,
+     "step output_level": 4,
+     "step plot_stride": 4,
+     "step output_stride": 4,
+     "step adaptor_re_solve": 4,
+     "step type": 8,
+     "step max_retries": 4,
+     "step opt_iter": 4,
+     "step dtmin": 4,
+     "step cutback": 4,
+     "step symmetric_stiffness": 4,
+     "step equation_scheme": 4,
+     "step equation_order": 4,
+     "step optimize_bw": 4,
+     "step ls_check_jacobians": 4,
+     "step max_refs": 4,
+     "step check_zero_diagonal": 4,
+     "step zero_diagonal_tol": 4,
+     "step force_partition": 4,
+     "step reform_each_time_step": 4,
+     "step reform_augment": 4,
+     "step diverge_reform": 4,
+     "rigid mass": 2,
+     "rigid Ixx Ixy Ixz": 2,
+     "rigid Ixy Iyy Iyz": 2,
+     "rigid Ixz Iyz Izz": 2
+    },
+    "assumed": {
+     "material override_com": 2,
+     "material mu": 40,
+     "material lam0": 40,
+     "material pressure_model": 8,
+     "material k": 4,
+     "contact update_penalty": 6,
+     "contact node_reloc": 4,
+     "contact smooth_aug": 4,
+     "contact flip_primary": 6,
+     "contact flip_secondary": 6,
+     "contact shell_bottom_primary": 4,
+     "contact shell_bottom_secondary": 4,
+     "contact offset": 4,
+     "contact seg_up": 2,
+     "step aggressiveness": 4,
+     "step dtforce": 4,
+     "step lsmin": 4,
+     "step lsiter": 4,
+     "step max_residual": 4,
+     "step alpha": 4,
+     "step beta": 4,
+     "step gamma": 4,
+     "step logSolve": 4,
+     "step arc_length": 4,
+     "step arc_length_scale": 4
+    }
+   },
+   "overridden": []
+  },
+  {
+   "case": "biocage_simulation_test_oct2026/human_study/al_v2/tied_cov_split/p005_gpu5/case.feb",
+   "log": "biocage_simulation_test_oct2026/human_study/al_v2/tied_cov_split/p005_gpu5/case.log",
+   "counts": {
+    "equal": 679,
+    "ignored": 188,
+    "assumed": 174
+   },
+   "defects": [],
+   "reader_only": {
+    "material 29": [
+     [
+      "F0",
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       1.25
+      ]
+     ]
+    ],
+    "material 30": [
+     [
+      "F0",
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       1.25
+      ]
+     ]
+    ]
+   },
+   "names": {
+    "equal": {
+     "mesh Number of nodes": 1,
+     "mesh Number of solid elements": 1,
+     "material type": 92,
+     "material density": 92,
+     "material center_of_mass": 2,
+     "material E1": 1,
+     "material E2": 1,
+     "material E3": 1,
+     "material G12": 1,
+     "material G23": 1,
+     "material G31": 1,
+     "material v12": 1,
+     "material v23": 1,
+     "material v31": 1,
+     "material a": 1,
+     "material d": 1,
+     "material E": 25,
+     "material v": 25,
+     "material beta": 60,
+     "material alpha": 40,
+     "material ksi": 40,
+     "material theta": 40,
+     "material phi": 40,
+     "material local": 20,
+     "material k": 2,
+     "material G": 2,
+     "material Jm": 2,
+     "material ramp": 2,
+     "materials number of solid materials": 1,
+     "contact number of interfaces": 1,
+     "contact type": 6,
+     "contact laugon": 6,
+     "contact tolerance": 6,
+     "contact gaptol": 2,
+     "contact penalty": 6,
+     "contact auto_penalty": 6,
+     "contact two_pass": 6,
+     "contact search_tol": 6,
+     "contact search_radius": 6,
+     "contact seg_up": 2,
+     "contact tension": 4,
+     "contact minaug": 6,
+     "contact maxaug": 6,
+     "contact fric_coeff": 4,
+     "contact knmult": 4,
+     "contact symmetric_stiffness": 4,
+     "contact init_time": 2,
+     "steps number of steps": 1,
+     "step analysis": 4,
+     "step time_steps": 4,
+     "step step_size": 4,
+     "step dtmax": 4,
+     "step lstol": 4,
+     "step min_residual": 4,
+     "step dtol": 4,
+     "step etol": 4,
+     "step rtol": 4,
+     "step rhoi": 4,
+     "curves number of load controllers": 1,
+     "curve interpolate": 27,
+     "curve extend": 27,
+     "rigid center of mass": 2
+    },
+    "ignored": {
+     "material E": 2,
+     "material v": 2,
+     "material type": 63,
+     "material F0": 2,
+     "material (material)": 3,
+     "contact knmult": 2,
+     "contact symmetric_stiffness": 2,
+     "contact gaptol": 4,
+     "step plot_zero_state": 4,
+     "step plot_range": 4,
+     "step plot_level": 4,
+     "step output_level": 4,
+     "step plot_stride": 4,
+     "step output_stride": 4,
+     "step adaptor_re_solve": 4,
+     "step type": 8,
+     "step max_retries": 4,
+     "step opt_iter": 4,
+     "step dtmin": 4,
+     "step cutback": 4,
+     "step symmetric_stiffness": 4,
+     "step equation_scheme": 4,
+     "step equation_order": 4,
+     "step optimize_bw": 4,
+     "step ls_check_jacobians": 4,
+     "step max_refs": 4,
+     "step check_zero_diagonal": 4,
+     "step zero_diagonal_tol": 4,
+     "step force_partition": 4,
+     "step reform_each_time_step": 4,
+     "step reform_augment": 4,
+     "step diverge_reform": 4,
+     "rigid mass": 2,
+     "rigid Ixx Ixy Ixz": 2,
+     "rigid Ixy Iyy Iyz": 2,
+     "rigid Ixz Iyz Izz": 2
+    },
+    "assumed": {
+     "material override_com": 2,
+     "material mu": 40,
+     "material lam0": 40,
+     "material pressure_model": 4,
+     "material k": 2,
+     "contact update_penalty": 6,
+     "contact node_reloc": 4,
+     "contact smooth_aug": 4,
+     "contact flip_primary": 6,
+     "contact flip_secondary": 6,
+     "contact shell_bottom_primary": 4,
+     "contact shell_bottom_secondary": 4,
+     "contact offset": 4,
+     "contact seg_up": 2,
+     "contact init_converged": 2,
+     "step aggressiveness": 4,
+     "step dtforce": 4,
+     "step lsmin": 4,
+     "step lsiter": 4,
+     "step max_residual": 4,
+     "step alpha": 4,
+     "step beta": 4,
+     "step gamma": 4,
+     "step logSolve": 4,
+     "step arc_length": 4,
+     "step arc_length_scale": 4
+    }
+   },
+   "overridden": []
+  }
+ ],
+ "table_check": {
+  "lsmin": {
+   "option": "ls_min",
+   "default": 0.01,
+   "table": 0.01,
+   "ok": true
+  },
+  "lsiter": {
+   "option": "ls_iter",
+   "default": 5.0,
+   "table": 5,
+   "ok": true
+  }
+ },
+ "defects": 0,
+ "controls": {
+  "case": "biocage_simulation_test_oct2026/human_study/al_v2/pilot_g56G/p002_gpu3/case.feb",
+  "rows": {
+   "material value": {
+    "defects": 1,
+    "fired": true,
+    "first": {
+     "cls": "DIFFERS",
+     "where": "material 1",
+     "name": "density"
+    }
+   },
+   "contact penalty": {
+    "defects": 1,
+    "fired": true,
+    "first": {
+     "cls": "DIFFERS",
+     "where": "contact 1 C34_L_FC",
+     "name": "penalty"
+    }
+   },
+   "step tolerance": {
+    "defects": 1,
+    "fired": true,
+    "first": {
+     "cls": "DIFFERS",
+     "where": "step 4 physio_rot",
+     "name": "dtol"
+    }
+   },
+   "node count": {
+    "defects": 1,
+    "fired": true,
+    "first": {
+     "cls": "DIFFERS",
+     "where": "mesh",
+     "name": "Number of nodes"
+    }
+   }
+  }
+ },
+ "controls_ok": true,
+ "counts": {
+  "equal": 2670,
+  "ignored": 756,
+  "assumed": 690,
+  "overridden": 4
+ },
+ "overridden": [
+  [
+   "contact",
+   "knmult",
+   "1.0",
+   "[0.0]"
+  ]
+ ],
+ "pass": true
+}
