@@ -3,7 +3,8 @@
  "restriction": "R04 stays: gpufe results are not used to rank a design or to give a verdict; label GPUFE suspended",
  "items": {
   "V1": {
-   "status": "DEV"
+   "status": "DEV",
+   "note": "parts done: tag-level reader audit (0 defects on production friction and tied decks, development and hold-out); echo check registered 2026-12-22 (GPUFE_V1B): every value FEBio 4 echoes at the head of its log against what gpufe holds after reading the same input, 110 hold-out run folders (friction 42, tied 57, 8-cycle 9, older format 2), 113584 values, 0 defects, four planted defects found; auto penalty without an owning element now raises an error (it was penalty 0 without a message; deterministic test of five cases, 0 such facets on 7 production decks). Found by the echo check: FEBio sets knmult = 1 on a sliding contact with friction whatever the input holds (102 values in 51 friction folders), and uses it in the slip direction; gpufe has no such term (a candidate cause, not tested, for differences against FEBio with friction). Not in the echo, so not checked: node coordinates, connectivity, load-curve points, the prestrain gradient. Open part: stage-switch tests"
   },
   "V2": {
    "status": "FAILED_PART",
@@ -242,6 +243,12 @@
    "item": "V5",
    "verdict": "無法判定",
    "audit": "results/gpufe_verify/v2/GPUFE_V5D_CONCLUSION_AUDIT.md"
+  },
+  {
+   "name": "V1B",
+   "item": "V1",
+   "verdict": "通過",
+   "audit": "results/gpufe_verify/v2/GPUFE_V1B_CONCLUSION_AUDIT.md"
   }
  ]
 }
