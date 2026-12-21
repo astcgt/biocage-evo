@@ -1,0 +1,623 @@
+{
+ "prov": {
+  "time": "2026-12-22 05:27:58",
+  "git": "536bcd1",
+  "dirty_gpufe": true,
+  "inputs": {},
+  "opts": {},
+  "gpu": "0"
+ },
+ "rule": {
+  "order": [
+   1.9,
+   2.1
+  ],
+  "min_pairs": 3,
+  "floor_factor": 100.0,
+  "pairs_judged": 3,
+  "min_cover": 10
+ },
+ "states": {
+  "reg_flsym": {
+   "verdict": "fail",
+   "by_seed": {
+    "11": {
+     "verdict": "fail",
+     "P1_no_contact": "pass",
+     "P2_frozen_normals": "fail",
+     "control_fired": true,
+     "control_1e4_fired": false,
+     "frozen_first_order": {
+      "A nodal, frozen": 0.0009384345748470926,
+      "A reduced, frozen": 0.001725883487190302,
+      "FL slave nodes move, frozen": 0.0021413954188675504,
+      "FL slave + master nodes move, frozen": 0.0017933173520082028
+     },
+     "P3_exact_reported": {
+      "A nodal, exact": {
+       "computable": true,
+       "order_min": 0.9999780570796332,
+       "order_max": 1.0000214965281886,
+       "order_last": 1.0000214965281886,
+       "size": 0.0009370235712126235
+      },
+      "A reduced, exact": {
+       "computable": true,
+       "order_min": 0.9999206550108973,
+       "order_max": 1.0000170141189115,
+       "order_last": 0.9999206550108973,
+       "size": 0.0013989102446605346
+      },
+      "FL slave nodes move, exact": {
+       "computable": true,
+       "order_min": 0.9999861925706437,
+       "order_max": 1.0000054704983745,
+       "order_last": 0.999997035659168,
+       "size": 0.0021413954905698087
+      },
+      "FL slave + master nodes move, exact": {
+       "computable": true,
+       "order_min": 0.9999689258026999,
+       "order_max": 0.9999982440107346,
+       "order_last": 0.9999982440107346,
+       "size": 0.0017905894014243339
+      }
+     },
+     "frozen_orders": {
+      "A nodal, frozen": [
+       0.9999623829263727,
+       1.0000180972696935
+      ],
+      "A reduced, frozen": [
+       0.9999089566159146,
+       1.0000146638601548
+      ],
+      "FL slave nodes move, frozen": [
+       0.9999861926815522,
+       1.0000054705954977
+      ],
+      "FL slave + master nodes move, frozen": [
+       0.9999633987811604,
+       0.99999632908384
+      ]
+     },
+     "frozen_class": {
+      "A nodal, frozen": "fail",
+      "A reduced, frozen": "fail",
+      "FL slave nodes move, frozen": "fail",
+      "FL slave + master nodes move, frozen": "fail"
+     },
+     "frozen_bound": {
+      "A nodal, frozen": 0.0009384345748470926,
+      "A reduced, frozen": 0.001725883487190302,
+      "FL slave nodes move, frozen": 0.0021413954188675504,
+      "FL slave + master nodes move, frozen": 0.0017933173520082028
+     },
+     "frozen_not_computable": [],
+     "slave_nodes_in_all_terms_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 16
+     },
+     "states_covered": [
+      "frictionless"
+     ]
+    },
+    "12": {
+     "verdict": "fail",
+     "P1_no_contact": "pass",
+     "P2_frozen_normals": "fail",
+     "control_fired": true,
+     "control_1e4_fired": false,
+     "frozen_first_order": {
+      "A nodal, frozen": 0.00131009378604885,
+      "A reduced, frozen": 0.001963854760641048,
+      "FL slave nodes move, frozen": 0.0027155349669415194,
+      "FL slave + master nodes move, frozen": 0.0023563023483616522
+     },
+     "P3_exact_reported": {
+      "A nodal, exact": {
+       "computable": true,
+       "order_min": 0.9999874283102941,
+       "order_max": 1.000040261536909,
+       "order_last": 1.000040261536909,
+       "size": 0.0011918805093972123
+      },
+      "A reduced, exact": {
+       "computable": true,
+       "order_min": 0.999980152767478,
+       "order_max": 1.0000500882504533,
+       "order_last": 1.0000500882504533,
+       "size": 0.0017274424238421689
+      },
+      "FL slave nodes move, exact": {
+       "computable": true,
+       "order_min": 0.9999582321022322,
+       "order_max": 1.0000002781907567,
+       "order_last": 0.9999582321022322,
+       "size": 0.0027155349499523272
+      },
+      "FL slave + master nodes move, exact": {
+       "computable": true,
+       "order_min": 0.9999869378988614,
+       "order_max": 1.0000894147634394,
+       "order_last": 1.0000894147634394,
+       "size": 0.002143666908151174
+      }
+     },
+     "frozen_orders": {
+      "A nodal, frozen": [
+       0.9999992126734607,
+       1.0000619411977698
+      ],
+      "A reduced, frozen": [
+       0.9999764231687078,
+       1.0000619136119502
+      ],
+      "FL slave nodes move, frozen": [
+       0.9999582201237541,
+       1.0000002801631553
+      ],
+      "FL slave + master nodes move, frozen": [
+       0.9999757591571555,
+       1.0001143399447139
+      ]
+     },
+     "frozen_class": {
+      "A nodal, frozen": "fail",
+      "A reduced, frozen": "fail",
+      "FL slave nodes move, frozen": "fail",
+      "FL slave + master nodes move, frozen": "fail"
+     },
+     "frozen_bound": {
+      "A nodal, frozen": 0.00131009378604885,
+      "A reduced, frozen": 0.001963854760641048,
+      "FL slave nodes move, frozen": 0.0027155349669415194,
+      "FL slave + master nodes move, frozen": 0.0023563023483616522
+     },
+     "frozen_not_computable": [],
+     "slave_nodes_in_all_terms_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 16
+     },
+     "states_covered": [
+      "frictionless"
+     ]
+    },
+    "13": {
+     "verdict": "fail",
+     "P1_no_contact": "pass",
+     "P2_frozen_normals": "fail",
+     "control_fired": true,
+     "control_1e4_fired": false,
+     "frozen_first_order": {
+      "A nodal, frozen": 0.0015051676664445443,
+      "A reduced, frozen": 0.001390554166505676,
+      "FL slave nodes move, frozen": 0.0033279972380056005,
+      "FL slave + master nodes move, frozen": 0.003048182705914854
+     },
+     "P3_exact_reported": {
+      "A nodal, exact": {
+       "computable": true,
+       "order_min": 0.9999281414817734,
+       "order_max": 1.0000226977202047,
+       "order_last": 0.9999281414817734,
+       "size": 0.0014015424796659443
+      },
+      "A reduced, exact": {
+       "computable": true,
+       "order_min": 0.999988645748592,
+       "order_max": 1.0000602093100466,
+       "order_last": 1.0000602093100466,
+       "size": 0.0014124661734223958
+      },
+      "FL slave nodes move, exact": {
+       "computable": true,
+       "order_min": 0.9999956860341987,
+       "order_max": 1.0000077371645397,
+       "order_last": 0.9999956860341987,
+       "size": 0.00332799752403791
+      },
+      "FL slave + master nodes move, exact": {
+       "computable": true,
+       "order_min": 0.9999629590006005,
+       "order_max": 1.0000266457822213,
+       "order_last": 0.9999629590006005,
+       "size": 0.002838315396125155
+      }
+     },
+     "frozen_orders": {
+      "A nodal, frozen": [
+       0.999927127770424,
+       1.0000308986341724
+      ],
+      "A reduced, frozen": [
+       0.9999876290625689,
+       1.0000538000914199
+      ],
+      "FL slave nodes move, frozen": [
+       0.9999958100209346,
+       1.0000077154112275
+      ],
+      "FL slave + master nodes move, frozen": [
+       0.9999598804130755,
+       1.0000267214286231
+      ]
+     },
+     "frozen_class": {
+      "A nodal, frozen": "fail",
+      "A reduced, frozen": "fail",
+      "FL slave nodes move, frozen": "fail",
+      "FL slave + master nodes move, frozen": "fail"
+     },
+     "frozen_bound": {
+      "A nodal, frozen": 0.0015051676664445443,
+      "A reduced, frozen": 0.001390554166505676,
+      "FL slave nodes move, frozen": 0.0033279972380056005,
+      "FL slave + master nodes move, frozen": 0.003048182705914854
+     },
+     "frozen_not_computable": [],
+     "slave_nodes_in_all_terms_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 16
+     },
+     "states_covered": [
+      "frictionless"
+     ]
+    }
+   },
+   "friction_states": {},
+   "other_passes": {
+    "0 c": {
+     "nodes": 16,
+     "in_contact": 16,
+     "gap_below_zero": 0,
+     "points": false,
+     "in_this_test": true
+    }
+   },
+   "nonsym": false,
+   "matrix": "spd",
+   "P1_no_contact": "pass",
+   "P2_frozen_normals": "fail",
+   "control_fired": true,
+   "control_1e4_fired": false,
+   "slave_nodes_in_all_terms_test": {
+    "stick": 0,
+    "slip": 0,
+    "frictionless": 16
+   },
+   "states_covered": [
+    "frictionless"
+   ],
+   "frozen_bound_max": 0.0033279972380056005,
+   "exact_first_order_size_max": 0.00332799752403791,
+   "frozen_first_order_size_max": 0.0033279972380056005
+  },
+  "reg_p005sym": {
+   "verdict": "fail",
+   "by_seed": {
+    "11": {
+     "verdict": "fail",
+     "P1_no_contact": "pass",
+     "P2_frozen_normals": "fail",
+     "control_fired": true,
+     "control_1e4_fired": true,
+     "frozen_first_order": {
+      "A nodal, frozen": 1.8376029102690439e-06,
+      "FL slave nodes move, frozen": 0.0014333634371651977,
+      "FL slave + master nodes move, frozen": 4.892578685070898e-06
+     },
+     "P3_exact_reported": {
+      "A nodal, exact": {
+       "computable": true,
+       "order_min": 1.2496962856537868,
+       "order_max": 1.7601477619618806,
+       "order_last": 1.2496962856537868,
+       "size": 1.727036608089907e-06
+      },
+      "A reduced, exact": {
+       "computable": true,
+       "order_min": 1.9002480200029315,
+       "order_max": 2.0022734161882147,
+       "order_last": 1.9002480200029315,
+       "size": 8.359992548746567e-08
+      },
+      "FL slave nodes move, exact": {
+       "computable": true,
+       "order_min": 0.999988347677131,
+       "order_max": 1.0000017852932725,
+       "order_last": 0.999988347677131,
+       "size": 0.0014333639028043096
+      },
+      "FL slave + master nodes move, exact": {
+       "computable": true,
+       "order_min": 1.0104598750053926,
+       "order_max": 1.0970052945404294,
+       "order_last": 1.0104598750053926,
+       "size": 4.560061567287669e-06
+      }
+     },
+     "frozen_orders": {
+      "A nodal, frozen": [
+       1.2241403027651965,
+       1.7331587029482227
+      ],
+      "A reduced, frozen": [
+       1.8757791693593604,
+       2.0022453981517105
+      ],
+      "FL slave nodes move, frozen": [
+       0.9999890261172257,
+       1.0000016230722388
+      ],
+      "FL slave + master nodes move, frozen": [
+       1.0026965953766906,
+       1.0285653513118687
+      ]
+     },
+     "frozen_class": {
+      "A nodal, frozen": "fail",
+      "A reduced, frozen": "not resolved",
+      "FL slave nodes move, frozen": "fail",
+      "FL slave + master nodes move, frozen": "fail"
+     },
+     "frozen_bound": {
+      "A nodal, frozen": 1.8376029102690439e-06,
+      "A reduced, frozen": 8.54564438301983e-08,
+      "FL slave nodes move, frozen": 0.0014333634371651977,
+      "FL slave + master nodes move, frozen": 4.892578685070898e-06
+     },
+     "frozen_not_computable": [],
+     "slave_nodes_in_all_terms_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 296
+     },
+     "states_covered": [
+      "frictionless"
+     ]
+    },
+    "12": {
+     "verdict": "fail",
+     "P1_no_contact": "pass",
+     "P2_frozen_normals": "fail",
+     "control_fired": true,
+     "control_1e4_fired": true,
+     "frozen_first_order": {
+      "A nodal, frozen": 1.634903768721403e-06,
+      "FL slave nodes move, frozen": 0.0011771013960976881,
+      "FL slave + master nodes move, frozen": 4.2710611014964256e-06
+     },
+     "P3_exact_reported": {
+      "A nodal, exact": {
+       "computable": true,
+       "order_min": 1.3286237622202515,
+       "order_max": 1.820673559031293,
+       "order_last": 1.3286237622202515,
+       "size": 1.5427296039556651e-06
+      },
+      "A reduced, exact": {
+       "computable": false,
+       "order_min": null,
+       "order_max": null,
+       "order_last": null,
+       "size": null
+      },
+      "FL slave nodes move, exact": {
+       "computable": true,
+       "order_min": 0.9999915366637077,
+       "order_max": 1.0000063859405657,
+       "order_last": 0.9999915366637077,
+       "size": 0.0011771013798239725
+      },
+      "FL slave + master nodes move, exact": {
+       "computable": true,
+       "order_min": 1.0115585790569404,
+       "order_max": 1.10000404442476,
+       "order_last": 1.0115585790569404,
+       "size": 3.9725275372471455e-06
+      }
+     },
+     "frozen_orders": {
+      "A nodal, frozen": [
+       1.2980309923820896,
+       1.7988577131848753
+      ],
+      "A reduced, frozen": null,
+      "FL slave nodes move, frozen": [
+       0.9999917058560356,
+       1.0000065462966716
+      ],
+      "FL slave + master nodes move, frozen": [
+       1.0100885328585332,
+       1.0877295230987103
+      ]
+     },
+     "frozen_class": {
+      "A nodal, frozen": "fail",
+      "A reduced, frozen": "not computable",
+      "FL slave nodes move, frozen": "fail",
+      "FL slave + master nodes move, frozen": "fail"
+     },
+     "frozen_bound": {
+      "A nodal, frozen": 1.634903768721403e-06,
+      "FL slave nodes move, frozen": 0.0011771013960976881,
+      "FL slave + master nodes move, frozen": 4.2710611014964256e-06
+     },
+     "frozen_not_computable": [
+      "A reduced, frozen"
+     ],
+     "slave_nodes_in_all_terms_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 296
+     },
+     "states_covered": [
+      "frictionless"
+     ]
+    },
+    "13": {
+     "verdict": "fail",
+     "P1_no_contact": "pass",
+     "P2_frozen_normals": "fail",
+     "control_fired": true,
+     "control_1e4_fired": true,
+     "frozen_first_order": {
+      "A nodal, frozen": 1.6831962659453611e-06,
+      "FL slave nodes move, frozen": 0.0014027478035050108,
+      "FL slave + master nodes move, frozen": 4.587686485164127e-06
+     },
+     "P3_exact_reported": {
+      "A nodal, exact": {
+       "computable": true,
+       "order_min": 1.2385715256120882,
+       "order_max": 1.747869497875592,
+       "order_last": 1.2385715256120882,
+       "size": 1.5880540673743784e-06
+      },
+      "A reduced, exact": {
+       "computable": false,
+       "order_min": null,
+       "order_max": null,
+       "order_last": null,
+       "size": null
+      },
+      "FL slave nodes move, exact": {
+       "computable": true,
+       "order_min": 0.9999991991397371,
+       "order_max": 1.0000083030590994,
+       "order_last": 1.0000083030590994,
+       "size": 0.0014027489780604752
+      },
+      "FL slave + master nodes move, exact": {
+       "computable": true,
+       "order_min": 1.0120650763044807,
+       "order_max": 1.1070281284434365,
+       "order_last": 1.0120650763044807,
+       "size": 4.287887138035358e-06
+      }
+     },
+     "frozen_orders": {
+      "A nodal, frozen": [
+       1.2146996085796669,
+       1.7222000960996195
+      ],
+      "A reduced, frozen": null,
+      "FL slave nodes move, frozen": [
+       0.9999991908315145,
+       1.000009456134943
+      ],
+      "FL slave + master nodes move, frozen": [
+       1.0104111100534556,
+       1.0943050601955973
+      ]
+     },
+     "frozen_class": {
+      "A nodal, frozen": "fail",
+      "A reduced, frozen": "not computable",
+      "FL slave nodes move, frozen": "fail",
+      "FL slave + master nodes move, frozen": "fail"
+     },
+     "frozen_bound": {
+      "A nodal, frozen": 1.6831962659453611e-06,
+      "FL slave nodes move, frozen": 0.0014027478035050108,
+      "FL slave + master nodes move, frozen": 4.587686485164127e-06
+     },
+     "frozen_not_computable": [
+      "A reduced, frozen"
+     ],
+     "slave_nodes_in_all_terms_test": {
+      "stick": 0,
+      "slip": 0,
+      "frictionless": 296
+     },
+     "states_covered": [
+      "frictionless"
+     ]
+    }
+   },
+   "friction_states": {},
+   "other_passes": {
+    "0 C34_L_FC": {
+     "nodes": 89,
+     "in_contact": 0,
+     "gap_below_zero": 89,
+     "points": false,
+     "in_this_test": true
+    },
+    "1 C34_L_FC": {
+     "nodes": 89,
+     "in_contact": 0,
+     "gap_below_zero": 89,
+     "points": false,
+     "in_this_test": true
+    },
+    "2 C34_R_FC": {
+     "nodes": 89,
+     "in_contact": 0,
+     "gap_below_zero": 89,
+     "points": false,
+     "in_this_test": true
+    },
+    "3 C34_R_FC": {
+     "nodes": 89,
+     "in_contact": 0,
+     "gap_below_zero": 89,
+     "points": false,
+     "in_this_test": true
+    },
+    "4 cage_C3": {
+     "nodes": 1121,
+     "in_contact": 296,
+     "gap_below_zero": 826,
+     "points": false,
+     "in_this_test": true
+    },
+    "5 cage_C4": {
+     "nodes": 1121,
+     "in_contact": 0,
+     "gap_below_zero": 1121,
+     "points": false,
+     "in_this_test": true
+    },
+    "6 tie_cage_C3": {
+     "kind": "tied",
+     "points": false
+    },
+    "7 tie_cage_C4": {
+     "kind": "tied",
+     "points": false
+    }
+   },
+   "nonsym": false,
+   "matrix": "spd",
+   "P1_no_contact": "pass",
+   "P2_frozen_normals": "fail",
+   "control_fired": true,
+   "control_1e4_fired": true,
+   "slave_nodes_in_all_terms_test": {
+    "stick": 0,
+    "slip": 0,
+    "frictionless": 296
+   },
+   "states_covered": [
+    "frictionless"
+   ],
+   "frozen_bound_max": 0.0014333634371651977,
+   "exact_first_order_size_max": 0.0014333639028043096,
+   "frozen_first_order_size_max": 0.0014333634371651977
+  }
+ },
+ "states_covered": [],
+ "states_not_covered": [
+  "stick",
+  "slip",
+  "frictionless"
+ ],
+ "verdict": "fail",
+ "frozen_bound_max": null,
+ "approximation_size_max": 0.00332799752403791
+}
