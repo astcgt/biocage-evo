@@ -19,7 +19,8 @@
    "audit": "results/gpufe_verify/v2/GPUFE_STAGE1A_CONCLUSION_AUDIT.md"
   },
   "V5": {
-   "status": "DEV"
+   "status": "DEV",
+   "note": "registered twice 2026-12-22, no verdict that moves the status. First (GPUFE_V5, Taylor remainder with the vertex normals held, switching pairs left out, seeds 11-13): undetermined; 7 of 8 states pass (judged orders 1.996-2.004), the dynamic load-window state of a production friction model (p079) is not resolved on 2 of 3 seeds (orders 1.81-1.94 and still rising at the round-off floor). Second (GPUFE_V5D, step-free: K v against the forward-mode derivative of the residual, seeds 21-23): VOID by its own method gate (the reading of the symmetrised small deck was to fall in 1e-3..1e-2 and reads 1.03e-2 on the worst seed). Observed in the void registration, not a registered pass: with the vertex normals held, |K v + J v| / |K v| <= 5.8e-16 on 9 states (whole-model denominator) and the contact part <= 5.8e-14 on friction models, 3.7e-12 on the tied model (contact denominator). Two deliberate approximations of the tangent, both measured: (1) master vertex normals constant: as shipped the Taylor order is 1; size 1.3e-6..1.5e-3 of |K v| on models with friction contact (whole-model denominator; 3e-9..2e-8 on the tied model, where 2 frictionless nodes touch), 2.8e-5..5.5e-3 of the contact part; (2) where no friction is active and matrix is not 'general', the frictionless contact tangent is symmetrised: order 1, size 1.4e-3 on the frictionless-only sub-test of the tied production model p005 (1.8e-6 with the whole-model denominator). The tied production decks run with (2) by default. Whether stated approximations satisfy the item, whether the step-free criterion may replace the Taylor order, and what to do with the void registration: platform pending item 73"
   },
   "V6": {
    "status": "OPEN"
@@ -229,6 +230,18 @@
    "item": "V16",
    "verdict": "不通過",
    "audit": "results/gpufe_verify/v2/GPUFE_V16_CONCLUSION_AUDIT.md"
+  },
+  {
+   "name": "V5",
+   "item": "V5",
+   "verdict": "無法判定",
+   "audit": "results/gpufe_verify/v2/GPUFE_V5_CONCLUSION_AUDIT.md"
+  },
+  {
+   "name": "V5D",
+   "item": "V5",
+   "verdict": "算不出",
+   "audit": "results/gpufe_verify/v2/GPUFE_V5D_CONCLUSION_AUDIT.md"
   }
  ]
 }
