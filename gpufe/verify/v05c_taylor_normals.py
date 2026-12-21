@@ -150,15 +150,15 @@ def run(tag, path, t_probe, IT, opts):
     def probe(s, x, g, it):
         if s.t < t_probe - 1e-9 or it != IT: return
         s.o['probe'] = None; x = x.clone(); states = {}; other = {}
-        for p in s.passes:
+        for i, p in enumerate(s.passes):                              # key = pass number and name (a surface pair can have two passes)
             if p.kind == 'sliding' and p.fric and p.mu > 0:
                 p.forces(x, torch.zeros_like(x), 1.0 if p.plc is None else s.lc(p.plc)); act = p.force_n > 0
-                states[p.name] = dict(nodes=int(len(p.s)), in_contact=int(act.sum()), stick=int((p.stick & act).sum()), slip=int((~p.stick & act).sum()), mu=float(p.mu))
+                states[f'{i} {p.name}'] = dict(nodes=int(len(p.s)), in_contact=int(act.sum()), stick=int((p.stick & act).sum()), slip=int((~p.stick & act).sum()), mu=float(p.mu))
             elif p.kind == 'sliding':                                 # frictionless: nodes with a contact force, counted from the force itself
                 p.forces(x, torch.zeros_like(x), 1.0 if p.plc is None else s.lc(p.plc))
-                other[p.name] = dict(nodes=int(len(p.force_n)), in_contact=int((p.force_n > 0).sum()), gap_below_zero=int((p.gap < 0).sum()), points=bool(p.pt),
+                other[f'{i} {p.name}'] = dict(nodes=int(len(p.force_n)), in_contact=int((p.force_n > 0).sum()), gap_below_zero=int((p.gap < 0).sum()), points=bool(p.pt),
                                      in_this_test=not p.pt)
-            else: other[p.name] = dict(kind=p.kind, points=bool(p.pt))
+            else: other[f'{i} {p.name}'] = dict(kind=p.kind, points=bool(p.pt))
         rep.update(t=s.t, dynamic=bool(s.dyn), friction_states=states, other_passes=other, ndof=int(s.nd), nonsym=bool(s._nonsym())); print('state', s.t, states, other, flush=True)
         keep = list(s.passes); ns = bool(s._nonsym()); s._nonsym = lambda: ns   # the pass-only tests use the tangent form of the full model
         for sd in SEEDS:
