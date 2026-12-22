@@ -1,0 +1,60 @@
+{
+ "name": "I-03",
+ "spec_sha256": "69e02b5b14e4a7ceb764663aba6b01a56c28c86251835e70e438d0530f495e4c",
+ "built": true,
+ "checks": {
+  "S3_one_part": {
+   "ok": true,
+   "islands_removed": 0,
+   "changed_fraction": 0.0
+  },
+  "S4_void": {
+   "ok": true,
+   "void_fraction_through_both_endplates": 0.5455,
+   "void_face_fraction_top": 0.8646,
+   "void_face_fraction_bottom": 0.8213,
+   "min_face_fraction_provisional": 0.25,
+   "void_fraction_volume": 0.5455,
+   "void_fraction_projected": 0.3938,
+   "void_regions_touching_both_endplates": 1
+  },
+  "S5_min_feature": {
+   "ok": true,
+   "thin_elements": 74,
+   "fraction": 0.0028,
+   "tolerance": 0.02
+  },
+  "S5_overhang": {
+   "ok": true,
+   "unsupported_elements": 106,
+   "bridged_elements": 264,
+   "max_bridge_mm": 2.0,
+   "fraction": 0.004,
+   "tolerance": 0.005
+  },
+  "C1_touches_both_endplates": {
+   "ok": true,
+   "top_columns": 313,
+   "bottom_columns": 413
+  },
+  "C2_no_contact_over_void": {
+   "ok": true,
+   "quads": 0
+  },
+  "C3_recessed_columns": {
+   "ok": true,
+   "warning": true,
+   "columns": 1088
+  },
+  "repair_limit": {
+   "ok": true,
+   "limit": 0.02
+  }
+ },
+ "log": [],
+ "n_solid": 26466,
+ "mean_phi": 0.9331,
+ "hard_fraction": 0.9331,
+ "mechanism": "上下各有向後斜的短撐腳頂住骨面，支架一往後移撐腳就被帶得更直、等效高度變大而楔緊上下骨頭（自鎖，但只在撐腳斜角小於摩擦角、且每往後一步長高的量大於椎間隙張開的量時成立）。",
+ "source": "arm B, idea I-03"
+}

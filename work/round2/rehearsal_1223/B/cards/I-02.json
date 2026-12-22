@@ -1,0 +1,28 @@
+{
+ "idea_id": "I-02",
+ "hypothesis": "If backward drag turns the cam lobes higher and so adds clamping force, then mu_req of the design (axle in front of each lobe's contact patch) is lower than that of its ablation twin (axle directly under or over the patch, no height gain on turning) by more than 0.006.",
+ "ablation_twin": "Same frame, same lobes in number, width and material, same contact patches at the same place on the same endplate, same soft web around the axle (same thickness and material). One change: the front-to-back offset between axle and contact patch is set to zero, by moving the axle and its web under the patch (upper lobe) or over it (lower lobe), with the lobe outline a circular arc about the axle. The lobe can still turn equally easily, but turning no longer raises it. Do not make the twin by replacing the soft web with hard material: that would change stiffness as well.",
+ "primary_readout": "mu_req",
+ "predicted_direction": "lower",
+ "refutation": "Refuted if mu_req(design) - mu_req(twin) > +0.006. Confirmed if the difference is < -0.006. Inside +-0.006, or a run of the pair not computable: inconclusive (prereg.json experiment_cards). A refutation means the cam offset raises the friction needed.",
+ "learnt_if_confirmed": "Turning drag into height works in a bonded two-material part, without a sliding joint; the offset is worth varying.",
+ "learnt_if_refuted": "The cam offset does not help at the small movements of a bonded part; the soft web costs more than the wedging gives.",
+ "noise_floor": 0.006,
+ "run_conditions": "Both runs: loosened height 0.5 mm, same tied screening pass, same material genes, mu_req = largest of the six directions, and the same directions must have reached their evaluation moment in both.",
+ "secondary_readouts_not_deciding": [
+  "mu_req_extension and mu_req_flexion of the pair (same tied runs)",
+  "posterior translation in extension (design only)",
+  "translation in flexion (design only)",
+  "required interface shear (design only)"
+ ],
+ "limits": [
+  "At 0.5 mm lateral bending set mu_req in all 15 archive designs with a value (median 0.138; extension 0.014, flexion 0.022), so the score mainly tests resistance to sideways load and twist, not backward slip. The axles run left-right, so the lobes act front to back; the likely outcome is a difference inside the floor.",
+  "The design must keep the contact patch behind its axle (toward the spinal cord). With the patch in front, backward drag lowers the lobe and the mechanism is reversed.",
+  "The compiler makes one connected part, so the axle is not a free joint: only elastic turning of the soft web is tested. Whether the hard stops touch in the model is unverified; keep them identical in both.",
+  "Tied contact cannot slip, so the card tests the added clamping force, not a cam that re-grips while sliding."
+ ],
+ "evidence": [
+  "work/agents/senior/geom_slope.out",
+  "docs/DESIGN_GRAMMAR.md (S3 one part; two base materials)"
+ ]
+}

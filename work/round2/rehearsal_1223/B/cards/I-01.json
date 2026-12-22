@@ -1,0 +1,29 @@
+{
+ "idea_id": "I-01",
+ "hypothesis": "If seating the soft pads in the endplate hollow holds the cage by shape, then mu_req of the design (pads on the rear bar and the rear half of the two side arms) is lower than that of its ablation twin (same pads outside the hollow) by more than 0.006.",
+ "ablation_twin": "Same ring, same recessed hard frame, same pads (number, size, air cells, hard cones, material). One change: the pad pattern is mirrored front to back about the mid-length of the ring. Rear-bar pads go to the front bar; each side pad goes to the mirrored x on the same arm, at the same distance from the midline. The rear bar becomes recessed as the front bar was. Total contact area within 5 % of the design on each endplate.",
+ "primary_readout": "mu_req",
+ "predicted_direction": "lower",
+ "refutation": "Refuted if mu_req(design) - mu_req(twin) > +0.006. Confirmed if the difference is < -0.006. Inside +-0.006, or a run of the pair not computable: inconclusive (prereg.json experiment_cards). A refutation means pads in the hollow need more friction than the same pads outside it.",
+ "learnt_if_confirmed": "Where the pads touch matters: contact in the rear hollow lowers the friction needed, so contact site becomes a design variable.",
+ "learnt_if_refuted": "Seating pads in the hollow does not lower the friction needed on this anatomy; pad position should be chosen for other reasons.",
+ "noise_floor": 0.006,
+ "run_conditions": "Both runs: loosened height 0.5 mm, same tied screening pass, same material genes, mu_req = largest of the six directions, and the same directions must have reached their evaluation moment in both.",
+ "secondary_readouts_not_deciding": [
+  "mu_req_extension and mu_req_flexion of the pair (same tied runs)",
+  "posterior translation in extension (design only)",
+  "translation in flexion (design only)",
+  "required interface shear (design only)"
+ ],
+ "limits": [
+  "At 0.5 mm lateral bending set mu_req in all 15 archive designs with a value (median 0.138; extension 0.014, flexion 0.022), so the score mainly tests resistance to sideways load and twist, not backward slip.",
+  "The upper endplate has a slope that resists backward slip only behind x about -2.5 mm; the lower endplate has one only on the front half of the side arms (x > 0.5 mm, +0.02 to +0.08), where the twin's pads sit. Averaged over both endplates, the bone still pushes the cage backward at the rear bar (-0.039), less than at the front bar (-0.146). The idea's claim that the hollow cancels the wedge is therefore not met by geometry alone.",
+  "The rear side arms also have a stronger sideways slope toward the midline (+0.20 to +0.24) than the front ones (-0.10 to +0.12). A confirmed card can come from this sideways seat; it would not prove the backward block.",
+  "The mirror also moves the centre of contact forward, which changes load sharing. This cannot be separated with one twin."
+ ],
+ "evidence": [
+  "work/agents/senior/pad_sites.out",
+  "work/agents/senior/geom_slope.out",
+  "methods/e03_mu_req.py:11-19 (each face element keeps its own normal)"
+ ]
+}

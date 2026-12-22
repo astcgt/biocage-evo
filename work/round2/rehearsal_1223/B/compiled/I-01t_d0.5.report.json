@@ -1,0 +1,60 @@
+{
+ "name": "I-01t",
+ "spec_sha256": "4278bd32a34da846e1a7b5fb0724303e0b52513d56786a21c268a2c4b957c29b",
+ "built": true,
+ "checks": {
+  "S3_one_part": {
+   "ok": true,
+   "islands_removed": 0,
+   "changed_fraction": 0.0
+  },
+  "S4_void": {
+   "ok": true,
+   "void_fraction_through_both_endplates": 0.5363,
+   "void_face_fraction_top": 0.8035,
+   "void_face_fraction_bottom": 0.781,
+   "min_face_fraction_provisional": 0.25,
+   "void_fraction_volume": 0.5439,
+   "void_fraction_projected": 0.3799,
+   "void_regions_touching_both_endplates": 1
+  },
+  "S5_min_feature": {
+   "ok": true,
+   "thin_elements": 124,
+   "fraction": 0.0049,
+   "tolerance": 0.02
+  },
+  "S5_overhang": {
+   "ok": true,
+   "unsupported_elements": 103,
+   "bridged_elements": 252,
+   "max_bridge_mm": 2.0,
+   "fraction": 0.0041,
+   "tolerance": 0.005
+  },
+  "C1_touches_both_endplates": {
+   "ok": true,
+   "top_columns": 454,
+   "bottom_columns": 506
+  },
+  "C2_no_contact_over_void": {
+   "ok": true,
+   "quads": 0
+  },
+  "C3_recessed_columns": {
+   "ok": true,
+   "warning": true,
+   "columns": 979
+  },
+  "repair_limit": {
+   "ok": true,
+   "limit": 0.02
+  }
+ },
+ "log": [],
+ "n_solid": 25353,
+ "mean_phi": 0.8341,
+ "hard_fraction": 0.8341,
+ "mechanism": "Ablation twin of I-01: same ring, recessed hard frame and soft pads; the pad pattern is mirrored front to back, outside the rear hollow.",
+ "source": "arm B, idea I-01"
+}

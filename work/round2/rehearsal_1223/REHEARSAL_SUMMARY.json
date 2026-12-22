@@ -1,0 +1,52 @@
+{
+ "written": "2026-12-23 07:49:12",
+ "what": "rehearsal of arm B with the real role programs before round 1 (test batch: no case id, no deck, no run); not a round, not a result; no idea of this batch enters round 1",
+ "processes": {
+  "naive": 4,
+  "tagger": 8,
+  "senior": 1,
+  "mentor": 1,
+  "max_alive": 3
+ },
+ "seconds": {
+  "naive": "27 to 42 each",
+  "tagger": "7 to 14 each",
+  "senior": 195.6,
+  "mentor": 2263.8
+ },
+ "cost_usd": {
+  "total": 6.91,
+  "naive": "0.13 to 0.16 each",
+  "tagger": "0.006 to 0.014 each",
+  "senior": 1.53,
+  "mentor": 4.73,
+  "source": "result lines of the session logs (not tracked)"
+ },
+ "outcome": {
+  "ideas_written": 4,
+  "tags": [
+   "posterior lip or hook",
+   "wedge self-locking",
+   "wedge self-locking",
+   "conforming seat"
+  ],
+  "cards_stamped": 4,
+  "cards_not_refutable": 0,
+  "specifications": 4,
+  "mentor_rejections": 0,
+  "isolation": "12 of 12 naive and tagger processes clean",
+  "audit_lane": "nothing rejected, so no draw"
+ },
+ "defect_found": {
+  "what": "the first compile of a new batch failed with FileNotFoundError: the folder B/compiled did not exist and the compiler does not make it; the report of the failed compile then made the folder, so every later compile worked",
+  "effect": "the first idea of every batch was dropped from the draw as \"not built at both heights\" (here I-01); the self-test did not look at it",
+  "fix": "ops/r2_ideation.py compile_both makes the folder; self-test check no_compile_ended_with_a_program_error (fails without the fix, passes with it)",
+  "rerun_after_fix": "program steps compile, lot, audit, isolation, proposals run again (no role process run again): 4 candidates in place of 3; lot kept I-01 and I-04 in place of I-03 and I-04; the files of the first run are kept as *.first_run_before_fix.json"
+ },
+ "not_tested": [
+  "the audit-lane draw with a real rejection (the mentor rejected nothing)",
+  "a naive process that writes no idea, with real programs",
+  "14 naive processes in one batch"
+ ],
+ "extrapolation_for_round_1": "14 ideas: about 25 USD and 2 to 3 hours for the chain if the mentor time grows with the number of ideas (not measured)"
+}

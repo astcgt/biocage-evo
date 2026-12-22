@@ -1,0 +1,60 @@
+{
+ "name": "I-04",
+ "spec_sha256": "cb4738b2c285f844a06598f1efb6afc6437f54d57817b1ed8a69af949c2415e3",
+ "built": true,
+ "checks": {
+  "S3_one_part": {
+   "ok": true,
+   "islands_removed": 0,
+   "changed_fraction": 0.0
+  },
+  "S4_void": {
+   "ok": true,
+   "void_fraction_through_both_endplates": 0.5984,
+   "void_face_fraction_top": 0.8892,
+   "void_face_fraction_bottom": 0.8615,
+   "min_face_fraction_provisional": 0.25,
+   "void_fraction_volume": 0.5984,
+   "void_fraction_projected": 0.4518,
+   "void_regions_touching_both_endplates": 1
+  },
+  "S5_min_feature": {
+   "ok": true,
+   "thin_elements": 17,
+   "fraction": 0.0007,
+   "tolerance": 0.02
+  },
+  "S5_overhang": {
+   "ok": true,
+   "unsupported_elements": 75,
+   "bridged_elements": 374,
+   "max_bridge_mm": 2.0,
+   "fraction": 0.0032,
+   "tolerance": 0.005
+  },
+  "C1_touches_both_endplates": {
+   "ok": true,
+   "top_columns": 256,
+   "bottom_columns": 320
+  },
+  "C2_no_contact_over_void": {
+   "ok": true,
+   "quads": 0
+  },
+  "C3_recessed_columns": {
+   "ok": true,
+   "warning": true,
+   "columns": 1011
+  },
+  "repair_limit": {
+   "ok": true,
+   "limit": 0.02
+  }
+ },
+ "log": [],
+ "n_solid": 23142,
+ "mean_phi": 0.7424,
+ "hard_fraction": 0.7424,
+ "mechanism": "像反向的曬衣夾，前方的軟彈簧把上下硬夾臂撐開，夾臂繞兩側中段的圓弧支點自行翹到貼合骨面，讓夾臂上的寬圓隆起坐進骨面的淺凹處；支架要往後滑，就得先爬上凹處的斜坡、把上下骨頭撐得更開，而頸部壓力正在阻止這件事。",
+ "source": "arm B, idea I-04"
+}

@@ -1,0 +1,60 @@
+{
+ "name": "I-02",
+ "spec_sha256": "84f73768a1c230487e5401ff88dd7a700991e66a28bb37ad0a8c28ac18629bcc",
+ "built": true,
+ "checks": {
+  "S3_one_part": {
+   "ok": true,
+   "islands_removed": 0,
+   "changed_fraction": 0.0
+  },
+  "S4_void": {
+   "ok": true,
+   "void_fraction_through_both_endplates": 0.6155,
+   "void_face_fraction_top": 0.9117,
+   "void_face_fraction_bottom": 0.8754,
+   "min_face_fraction_provisional": 0.25,
+   "void_fraction_volume": 0.6155,
+   "void_fraction_projected": 0.405,
+   "void_regions_touching_both_endplates": 1
+  },
+  "S5_min_feature": {
+   "ok": true,
+   "thin_elements": 130,
+   "fraction": 0.0061,
+   "tolerance": 0.02
+  },
+  "S5_overhang": {
+   "ok": true,
+   "unsupported_elements": 83,
+   "bridged_elements": 305,
+   "max_bridge_mm": 2.0,
+   "fraction": 0.0039,
+   "tolerance": 0.005
+  },
+  "C1_touches_both_endplates": {
+   "ok": true,
+   "top_columns": 204,
+   "bottom_columns": 288
+  },
+  "C2_no_contact_over_void": {
+   "ok": true,
+   "quads": 0
+  },
+  "C3_recessed_columns": {
+   "ok": true,
+   "warning": true,
+   "columns": 1361
+  },
+  "repair_limit": {
+   "ok": true,
+   "limit": 0.02
+  }
+ },
+ "log": [],
+ "n_solid": 21252,
+ "mean_phi": 0.9131,
+ "hard_fraction": 0.9131,
+ "mechanism": "支架一往後滑，骨面摩擦就拖著上下兩組反向的螺線凸輪瓣轉高，接觸點留在固定的小壓力角上並頂進終板凹面的後段上坡，使接觸反力帶有向前分量，把支架擋住。",
+ "source": "arm B, idea I-02"
+}

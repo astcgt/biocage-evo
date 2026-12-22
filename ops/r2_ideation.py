@@ -201,7 +201,7 @@ def mentor(batch):
 def compile_both(spec_file, name, outd, C):
     """the specification at both heights (the platform runner does the same at build time with the family mesh of each height)"""
     import geom_compile as G
-    spec = rd(spec_file); res = {}
+    spec = rd(spec_file); res = {}; os.makedirs(outd, exist_ok=True)      # the compiler does not make the folder: without this line the first compile of a new batch failed (found by the rehearsal of 2026-12-23)
     for h in (C['heights']['reference'], C['heights']['loosened']):
         s = dict(spec, base_mesh=f"human_study/al/meshes/cage_A_{C['base_family']}_d{h:.3f}.npz", name=name); out = os.path.join(outd, f'{name}_d{h:g}.npz')
         try: rep, _ = G.compile_spec(s, out)
@@ -360,6 +360,7 @@ def selftest():
             try: model_name(R, label); return False
             except SystemExit: return True
         c['tier_label_gives_the_local_model_name_or_stops'] = model_name(dict(tiers=dict(small='s1', medium='m1', large='l1')), 'medium') == 'm1' and refused(dict(tiers=dict(small='s1')), 'large') and refused({}, 'medium') and set(ROLE_TIER) == {'naive', 'tagger', 'senior', 'mentor'}
+        c['no_compile_ended_with_a_program_error'] = not [1 for r in rd(os.path.join(B, 'compiled.json'))['rows'] for k in ('spec', 'twin') if r.get(k) for v in r[k].values() if isinstance(v.get('failed'), str)]      # a string = an exception, not a refusal by the compiler's checks
         c['cap_rule'] = cap_rule([('a', 'x'), ('b', 'x'), ('c', 'x'), ('d', 'y'), ('e', '')], 2) == (['a', 'b', 'd'], ['c'], ['e'])
     finally:
         shutil.rmtree(tmp, ignore_errors=True); os.environ.pop('R2_AGENT_STUB', None)

@@ -1,0 +1,28 @@
+{
+ "idea_id": "I-03",
+ "hypothesis": "If feet that lean backward straighten and wedge when the cage is pushed back, then mu_req of the design (tips behind their roots) is lower than that of its ablation twin (upright feet) by more than 0.006.",
+ "ablation_twin": "Same horseshoe frame, same number of feet, same foot thickness, tip shape and material, same contact patches at the same places, same soft surround and same stops. One change: the lean angle is zero, by moving each root directly under (upper foot) or over (lower foot) its own tip. The tips do not move.",
+ "primary_readout": "mu_req",
+ "predicted_direction": "lower",
+ "refutation": "Refuted if mu_req(design) - mu_req(twin) > +0.006. Confirmed if the difference is < -0.006. Inside +-0.006, or a run of the pair not computable: inconclusive (prereg.json experiment_cards). A refutation means leaning feet need more friction than upright ones.",
+ "learnt_if_confirmed": "Leaning supports add useful clamping under drag; the lean angle is worth varying against the wedge of the disc space.",
+ "learnt_if_refuted": "Lean does not help: the feet bend or unload instead of wedging, and upright supports are at least as good.",
+ "noise_floor": 0.006,
+ "run_conditions": "Both runs: loosened height 0.5 mm, same tied screening pass, same material genes, mu_req = largest of the six directions, and the same directions must have reached their evaluation moment in both.",
+ "secondary_readouts_not_deciding": [
+  "mu_req_extension and mu_req_flexion of the pair (same tied runs)",
+  "posterior translation in extension (design only)",
+  "translation in flexion (design only)",
+  "required interface shear (design only)"
+ ],
+ "limits": [
+  "At 0.5 mm lateral bending set mu_req in all 15 archive designs with a value (median 0.138; extension 0.014, flexion 0.022), so the score mainly tests resistance to sideways load and twist, not backward slip. In twist one arm moves back and the other forward, so gain on one arm may be lost on the other; a difference inside the floor is a real possibility.",
+  "Resolution: 8 to 12 degrees over a foot about 2.1 mm tall is a root-to-tip offset of 0.3 to 0.45 mm, only 1.5 to 2 columns of the 0.2 mm lattice. Use at least 2 whole columns (0.4 mm) in the design; with less, design and twin are nearly the same part.",
+  "Geometry allows the idea: height gain per mm of backward travel is tan(8 to 12 deg) = 0.14 to 0.21 per face, against an opening of 0.083 per face (mean over the footprint).",
+  "The round root seats become a bonded soft hinge in the model; sliding of the seat and creeping of the feet over cycles are not tested."
+ ],
+ "evidence": [
+  "work/agents/senior/geom_slope.out",
+  "docs/DESIGN_GRAMMAR.md (0.2 mm lattice)"
+ ]
+}

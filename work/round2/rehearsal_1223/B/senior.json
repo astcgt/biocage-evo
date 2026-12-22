@@ -1,0 +1,145 @@
+{
+ "role": "senior",
+ "round": 0,
+ "batch": "rehearsal_1223",
+ "cards": [
+  {
+   "idea_id": "I-01",
+   "hypothesis": "If seating the soft pads in the endplate hollow holds the cage by shape, then mu_req of the design (pads on the rear bar and the rear half of the two side arms) is lower than that of its ablation twin (same pads outside the hollow) by more than 0.006.",
+   "ablation_twin": "Same ring, same recessed hard frame, same pads (number, size, air cells, hard cones, material). One change: the pad pattern is mirrored front to back about the mid-length of the ring. Rear-bar pads go to the front bar; each side pad goes to the mirrored x on the same arm, at the same distance from the midline. The rear bar becomes recessed as the front bar was. Total contact area within 5 % of the design on each endplate.",
+   "primary_readout": "mu_req",
+   "predicted_direction": "lower",
+   "refutation": "Refuted if mu_req(design) - mu_req(twin) > +0.006. Confirmed if the difference is < -0.006. Inside +-0.006, or a run of the pair not computable: inconclusive (prereg.json experiment_cards). A refutation means pads in the hollow need more friction than the same pads outside it.",
+   "learnt_if_confirmed": "Where the pads touch matters: contact in the rear hollow lowers the friction needed, so contact site becomes a design variable.",
+   "learnt_if_refuted": "Seating pads in the hollow does not lower the friction needed on this anatomy; pad position should be chosen for other reasons.",
+   "noise_floor": 0.006,
+   "run_conditions": "Both runs: loosened height 0.5 mm, same tied screening pass, same material genes, mu_req = largest of the six directions, and the same directions must have reached their evaluation moment in both.",
+   "secondary_readouts_not_deciding": [
+    "mu_req_extension and mu_req_flexion of the pair (same tied runs)",
+    "posterior translation in extension (design only)",
+    "translation in flexion (design only)",
+    "required interface shear (design only)"
+   ],
+   "limits": [
+    "At 0.5 mm lateral bending set mu_req in all 15 archive designs with a value (median 0.138; extension 0.014, flexion 0.022), so the score mainly tests resistance to sideways load and twist, not backward slip.",
+    "The upper endplate has a slope that resists backward slip only behind x about -2.5 mm; the lower endplate has one only on the front half of the side arms (x > 0.5 mm, +0.02 to +0.08), where the twin's pads sit. Averaged over both endplates, the bone still pushes the cage backward at the rear bar (-0.039), less than at the front bar (-0.146). The idea's claim that the hollow cancels the wedge is therefore not met by geometry alone.",
+    "The rear side arms also have a stronger sideways slope toward the midline (+0.20 to +0.24) than the front ones (-0.10 to +0.12). A confirmed card can come from this sideways seat; it would not prove the backward block.",
+    "The mirror also moves the centre of contact forward, which changes load sharing. This cannot be separated with one twin."
+   ],
+   "evidence": [
+    "work/agents/senior/pad_sites.out",
+    "work/agents/senior/geom_slope.out",
+    "methods/e03_mu_req.py:11-19 (each face element keeps its own normal)"
+   ]
+  },
+  {
+   "idea_id": "I-02",
+   "hypothesis": "If backward drag turns the cam lobes higher and so adds clamping force, then mu_req of the design (axle in front of each lobe's contact patch) is lower than that of its ablation twin (axle directly under or over the patch, no height gain on turning) by more than 0.006.",
+   "ablation_twin": "Same frame, same lobes in number, width and material, same contact patches at the same place on the same endplate, same soft web around the axle (same thickness and material). One change: the front-to-back offset between axle and contact patch is set to zero, by moving the axle and its web under the patch (upper lobe) or over it (lower lobe), with the lobe outline a circular arc about the axle. The lobe can still turn equally easily, but turning no longer raises it. Do not make the twin by replacing the soft web with hard material: that would change stiffness as well.",
+   "primary_readout": "mu_req",
+   "predicted_direction": "lower",
+   "refutation": "Refuted if mu_req(design) - mu_req(twin) > +0.006. Confirmed if the difference is < -0.006. Inside +-0.006, or a run of the pair not computable: inconclusive (prereg.json experiment_cards). A refutation means the cam offset raises the friction needed.",
+   "learnt_if_confirmed": "Turning drag into height works in a bonded two-material part, without a sliding joint; the offset is worth varying.",
+   "learnt_if_refuted": "The cam offset does not help at the small movements of a bonded part; the soft web costs more than the wedging gives.",
+   "noise_floor": 0.006,
+   "run_conditions": "Both runs: loosened height 0.5 mm, same tied screening pass, same material genes, mu_req = largest of the six directions, and the same directions must have reached their evaluation moment in both.",
+   "secondary_readouts_not_deciding": [
+    "mu_req_extension and mu_req_flexion of the pair (same tied runs)",
+    "posterior translation in extension (design only)",
+    "translation in flexion (design only)",
+    "required interface shear (design only)"
+   ],
+   "limits": [
+    "At 0.5 mm lateral bending set mu_req in all 15 archive designs with a value (median 0.138; extension 0.014, flexion 0.022), so the score mainly tests resistance to sideways load and twist, not backward slip. The axles run left-right, so the lobes act front to back; the likely outcome is a difference inside the floor.",
+    "The design must keep the contact patch behind its axle (toward the spinal cord). With the patch in front, backward drag lowers the lobe and the mechanism is reversed.",
+    "The compiler makes one connected part, so the axle is not a free joint: only elastic turning of the soft web is tested. Whether the hard stops touch in the model is unverified; keep them identical in both.",
+    "Tied contact cannot slip, so the card tests the added clamping force, not a cam that re-grips while sliding."
+   ],
+   "evidence": [
+    "work/agents/senior/geom_slope.out",
+    "docs/DESIGN_GRAMMAR.md (S3 one part; two base materials)"
+   ]
+  },
+  {
+   "idea_id": "I-03",
+   "hypothesis": "If feet that lean backward straighten and wedge when the cage is pushed back, then mu_req of the design (tips behind their roots) is lower than that of its ablation twin (upright feet) by more than 0.006.",
+   "ablation_twin": "Same horseshoe frame, same number of feet, same foot thickness, tip shape and material, same contact patches at the same places, same soft surround and same stops. One change: the lean angle is zero, by moving each root directly under (upper foot) or over (lower foot) its own tip. The tips do not move.",
+   "primary_readout": "mu_req",
+   "predicted_direction": "lower",
+   "refutation": "Refuted if mu_req(design) - mu_req(twin) > +0.006. Confirmed if the difference is < -0.006. Inside +-0.006, or a run of the pair not computable: inconclusive (prereg.json experiment_cards). A refutation means leaning feet need more friction than upright ones.",
+   "learnt_if_confirmed": "Leaning supports add useful clamping under drag; the lean angle is worth varying against the wedge of the disc space.",
+   "learnt_if_refuted": "Lean does not help: the feet bend or unload instead of wedging, and upright supports are at least as good.",
+   "noise_floor": 0.006,
+   "run_conditions": "Both runs: loosened height 0.5 mm, same tied screening pass, same material genes, mu_req = largest of the six directions, and the same directions must have reached their evaluation moment in both.",
+   "secondary_readouts_not_deciding": [
+    "mu_req_extension and mu_req_flexion of the pair (same tied runs)",
+    "posterior translation in extension (design only)",
+    "translation in flexion (design only)",
+    "required interface shear (design only)"
+   ],
+   "limits": [
+    "At 0.5 mm lateral bending set mu_req in all 15 archive designs with a value (median 0.138; extension 0.014, flexion 0.022), so the score mainly tests resistance to sideways load and twist, not backward slip. In twist one arm moves back and the other forward, so gain on one arm may be lost on the other; a difference inside the floor is a real possibility.",
+    "Resolution: 8 to 12 degrees over a foot about 2.1 mm tall is a root-to-tip offset of 0.3 to 0.45 mm, only 1.5 to 2 columns of the 0.2 mm lattice. Use at least 2 whole columns (0.4 mm) in the design; with less, design and twin are nearly the same part.",
+    "Geometry allows the idea: height gain per mm of backward travel is tan(8 to 12 deg) = 0.14 to 0.21 per face, against an opening of 0.083 per face (mean over the footprint).",
+    "The round root seats become a bonded soft hinge in the model; sliding of the seat and creeping of the feet over cycles are not tested."
+   ],
+   "evidence": [
+    "work/agents/senior/geom_slope.out",
+    "docs/DESIGN_GRAMMAR.md (0.2 mm lattice)"
+   ]
+  },
+  {
+   "idea_id": "I-04",
+   "hypothesis": "If the rounded ridges sitting in the endplate hollow hold the cage by shape, then mu_req of the design (ridges behind the pivot, in the hollow) is lower than that of its ablation twin (same ridges the same distance in front of the pivot) by more than 0.006.",
+   "ablation_twin": "Same two arms, same side pivots, same front spring, same soft covers, same ridge width, height above the arm and material. One change: the ridge pair is mirrored front to back about the pivot line. Example: pivot at x = 0, design ridges centred at x = -2 mm, twin ridges at x = +2 mm (x from the footprint centre, front positive). The lever arm to the pivot stays equal. Contact area within 5 % of the design on each endplate.",
+   "primary_readout": "mu_req",
+   "predicted_direction": "lower",
+   "refutation": "Refuted if mu_req(design) - mu_req(twin) > +0.006. Confirmed if the difference is < -0.006. Inside +-0.006, or a run of the pair not computable: inconclusive (prereg.json experiment_cards). A refutation means ridges in the hollow need more friction than the same ridges outside it.",
+   "learnt_if_confirmed": "A ridge in the hollow lowers the friction needed even with a flexible two-arm body, so ridge position is worth varying.",
+   "learnt_if_refuted": "Ridge position in the hollow gives no benefit in a two-arm body; the ridge only concentrates pressure.",
+   "noise_floor": 0.006,
+   "run_conditions": "Both runs: loosened height 0.5 mm, same tied screening pass, same material genes, mu_req = largest of the six directions, and the same directions must have reached their evaluation moment in both.",
+   "secondary_readouts_not_deciding": [
+    "mu_req_extension and mu_req_flexion of the pair (same tied runs)",
+    "posterior translation in extension (design only)",
+    "translation in flexion (design only)",
+    "required interface shear (design only)"
+   ],
+   "limits": [
+    "At 0.5 mm lateral bending set mu_req in all 15 archive designs with a value (median 0.138; extension 0.014, flexion 0.022), so the score mainly tests resistance to sideways load and twist, not backward slip.",
+    "The design ridge must lie behind the pivot, at the deepest line of the upper endplate (x about -2 to -3 mm). The idea's sketch draws it over the pivot; there the mirrored twin would be the same part and the card would be void.",
+    "On the side arms the front-to-back slope averaged over both endplates is almost equal at x = -2 (-0.037) and x = +2 (-0.022); the sideways slope differs (+0.235 against +0.067). A confirmed card would mainly show a sideways seat, not the backward block the idea describes.",
+    "The rocking that lets the arms find the bone is not tested: the lattice follows the endplates, so both parts fit from the start.",
+    "The front spring is nearer to the twin's ridge than to the design's; one twin cannot separate this."
+   ],
+   "evidence": [
+    "work/agents/senior/pad_sites.out",
+    "work/agents/senior/geom_slope.out",
+    "docs/DESIGN_GRAMMAR.md (faces follow the endplates)"
+   ]
+  }
+ ],
+ "change_requests": [
+  {
+   "owner": "integrator",
+   "severity": "major",
+   "request": "Report mu_req_extension and mu_req_flexion of design and twin next to every card outcome; if one of them is to decide cards on backward slip, the PI must approve a dated pre-registration amendment before the first run.",
+   "reason": "All four ideas claim to stop backward slip, but the card score is the largest of six directions, which lateral bending sets at 0.5 mm. A true backward effect can be hidden.",
+   "evidence": [
+    "ops/r2_score.py:106",
+    "results/method/mu_req_field.csv at commit 104597a (the frozen baseline): 15 of 15 designs at d 0.5 mm governed by LB_left or LB_right; table in work/agents/senior/geom_slope.out"
+   ]
+  },
+  {
+   "owner": "integrator",
+   "severity": "major",
+   "request": "Score a card inconclusive when design or twin has lower_bound = True, or when they did not reach the same directions.",
+   "reason": "The card score reads mu_req_max only. A missing or unfinished lateral-bending window lowers that maximum and could give a false confirmed or refuted.",
+   "evidence": [
+    "ops/r2_score.py:97-110 (lower_bound is not read)",
+    "ops/mu_req_field.py (row['lower_bound'], row['mu_req_max'])"
+   ]
+  }
+ ],
+ "summary_zh": "四個點子各寫了一張實驗卡，都還沒有跑模擬。每張卡把設計和「拿掉關鍵機制的對照組」放在撐高 0.5 毫米的條件下比較所需摩擦係數（支架不滑動至少需要的摩擦係數，越低越好）。設計比對照組低超過 0.006 算證實，高超過 0.006 算推翻，差距在 0.006 以內算沒有結論。點子一（軟木塞）：對照組把軟墩前後對調，離開骨頭凹窩。點子二（凸輪）：對照組把轉軸移到接觸點的正上方或正下方，凸輪轉動時不再變高。點子三（斜地釘）：對照組把斜的撐腳改成直立。點子四（曬衣夾）：對照組把圓隆起移到支點前方同樣距離的位置。有兩個問題要先知道。第一，四個點子都說能擋住支架往後滑，但所需摩擦係數取六個動作方向中最大的一個；既有 15 個同高度的設計，最大值全部出現在脖子側彎，不在後仰或前彎。所以點子二和點子三很可能得到「沒有結論」；點子一和點子四即使證實，也可能是因為擋住側向滑動，不能直接說擋住了往後滑。建議同時列出後仰和前彎的數值；若要改用這兩個數值判定，需要計畫主持人在開跑前核准。第二，計分程式沒有檢查模擬是否每個方向都跑完，沒跑完的模擬可能造成錯誤的判定，建議把這種情況算成沒有結論。另外，這個頸椎模型的上方骨面只有後段有能擋住後滑的反向斜坡，下方骨面的反向斜坡則在兩側的前半段，上下沒有對齊；上下合計後，後段的骨面仍然把支架往後推，所以點子一和點子四依靠的形狀條件只成立一部分。"
+}

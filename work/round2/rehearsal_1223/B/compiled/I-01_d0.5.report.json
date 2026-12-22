@@ -1,0 +1,60 @@
+{
+ "name": "I-01",
+ "spec_sha256": "07112e8940024286bb715c51c571e104190112832a6414ce405cb572ebcc56b9",
+ "built": true,
+ "checks": {
+  "S3_one_part": {
+   "ok": true,
+   "islands_removed": 0,
+   "changed_fraction": 0.0
+  },
+  "S4_void": {
+   "ok": true,
+   "void_fraction_through_both_endplates": 0.5354,
+   "void_face_fraction_top": 0.794,
+   "void_face_fraction_bottom": 0.7698,
+   "min_face_fraction_provisional": 0.25,
+   "void_fraction_volume": 0.5405,
+   "void_fraction_projected": 0.3799,
+   "void_regions_touching_both_endplates": 1
+  },
+  "S5_min_feature": {
+   "ok": true,
+   "thin_elements": 63,
+   "fraction": 0.0025,
+   "tolerance": 0.02
+  },
+  "S5_overhang": {
+   "ok": true,
+   "unsupported_elements": 88,
+   "bridged_elements": 174,
+   "max_bridge_mm": 2.0,
+   "fraction": 0.0035,
+   "tolerance": 0.005
+  },
+  "C1_touches_both_endplates": {
+   "ok": true,
+   "top_columns": 476,
+   "bottom_columns": 532
+  },
+  "C2_no_contact_over_void": {
+   "ok": true,
+   "quads": 0
+  },
+  "C3_recessed_columns": {
+   "ok": true,
+   "warning": true,
+   "columns": 957
+  },
+  "repair_limit": {
+   "ok": true,
+   "limit": 0.02
+  }
+ },
+ "log": [],
+ "n_solid": 24936,
+ "mean_phi": 0.8428,
+ "hard_fraction": 0.8428,
+ "mechanism": "上下的軟木塞式軟墩壓扁通過前方窄口後，彈進骨頭終板的淺凹窩，支架要往後滑就得爬上凹窩後緣的反向斜坡（局部斜度抵銷並超過前窄後寬的楔角），靠形狀卡住而不只靠摩擦。",
+ "source": "arm B, idea I-01"
+}

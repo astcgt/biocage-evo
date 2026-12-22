@@ -1,0 +1,94 @@
+{
+ "batch": "rehearsal_1223",
+ "round": 0,
+ "created": "2026-12-23T07:02:18",
+ "test": true,
+ "heights": {
+  "reference": 0.8,
+  "loosened": 0.5
+ },
+ "sets": {
+  "insertion": "pilot_mu03_r2G",
+  "tied_prerun": "r2_tied_prerun",
+  "tied_split": "r2_tied_split",
+  "window": "pilot_mu03_r2GrN"
+ },
+ "windows": "extension flexion",
+ "base_family": "axial_mix",
+ "grammar_genes": {
+  "E_hard": 625.0,
+  "E_soft": 5.15,
+  "theta": 0.34,
+  "rule": "medians of the baseline archive (149 designs); the same for every grammar design",
+  "decided_by": "implementer; signed by the PI 2026-12-23 (platform pending item 85 (b))"
+ },
+ "arm_A": {
+  "n_candidates": 4000,
+  "seed": 0
+ },
+ "arm_R": {
+  "n": 7,
+  "seed": 2000
+ },
+ "arm_B": {
+  "n_naive": 4,
+  "lot_n": 2,
+  "min_new": 1,
+  "per_tag_cap": 2,
+  "replacements_max": 1,
+  "seed": 2000,
+  "cues": [
+   "a bottle cork",
+   "a climbing cam",
+   "a tent peg",
+   "a clothes peg",
+   "a sandbag",
+   "a snow shoe",
+   "a suction cup",
+   "a stone in a rock crevice",
+   "a wall plug (expansion anchor)",
+   "a shoe insole",
+   "a toggle bolt",
+   "a finger trap toy",
+   "a zip tie",
+   "a keystone in an arch",
+   "an egg carton",
+   "a rubber door stop",
+   "a jar lid",
+   "a bookend",
+   "a dovetail drawer joint",
+   "a snap button",
+   "a door wedge",
+   "an umbrella"
+  ],
+  "iso_root": "/raid/jupyter-alz.ee09/projects/claude-work/r2_isolation",
+  "models": {
+   "naive": "medium",
+   "tagger": "small",
+   "senior": "large",
+   "mentor": "large"
+  }
+ },
+ "lanes": {
+  "max_alive": 5,
+  "gpu_order": [
+   3,
+   5,
+   4,
+   1,
+   6
+  ],
+  "gpu_never": [
+   0,
+   2
+  ]
+ },
+ "not_fixed_by_the_preregistration": [
+  "models of the roles",
+  "analogy cues and their order",
+  "seeds (2000 + round number)",
+  "material genes of grammar designs",
+  "base family of the lattice (axial_mix)"
+ ],
+ "note": "rehearsal of arm B with the real role programs before round 1 (test batch: takes no case id, builds no deck, starts no run); not a round, not a result"
+}

@@ -1,0 +1,60 @@
+{
+ "name": "I-02t",
+ "spec_sha256": "b8991a45cb87ec245ca1aea60b68d79753619440c387c5f30be0f5e299e9cf7d",
+ "built": true,
+ "checks": {
+  "S3_one_part": {
+   "ok": true,
+   "islands_removed": 0,
+   "changed_fraction": 0.0
+  },
+  "S4_void": {
+   "ok": true,
+   "void_fraction_through_both_endplates": 0.6147,
+   "void_face_fraction_top": 0.9117,
+   "void_face_fraction_bottom": 0.8754,
+   "min_face_fraction_provisional": 0.25,
+   "void_fraction_volume": 0.6147,
+   "void_fraction_projected": 0.405,
+   "void_regions_touching_both_endplates": 1
+  },
+  "S5_min_feature": {
+   "ok": true,
+   "thin_elements": 128,
+   "fraction": 0.006,
+   "tolerance": 0.02
+  },
+  "S5_overhang": {
+   "ok": true,
+   "unsupported_elements": 91,
+   "bridged_elements": 309,
+   "max_bridge_mm": 2.0,
+   "fraction": 0.0043,
+   "tolerance": 0.005
+  },
+  "C1_touches_both_endplates": {
+   "ok": true,
+   "top_columns": 204,
+   "bottom_columns": 288
+  },
+  "C2_no_contact_over_void": {
+   "ok": true,
+   "quads": 0
+  },
+  "C3_recessed_columns": {
+   "ok": true,
+   "warning": true,
+   "columns": 1361
+  },
+  "repair_limit": {
+   "ok": true,
+   "limit": 0.02
+  }
+ },
+ "log": [],
+ "n_solid": 21251,
+ "mean_phi": 0.9135,
+ "hard_fraction": 0.9135,
+ "mechanism": "Ablation twin of I-02: same frame, lobes, contact patches and soft sleeves; each axle lies directly under or over its contact patch, so turning a lobe does not raise it.",
+ "source": "arm B, idea I-02"
+}

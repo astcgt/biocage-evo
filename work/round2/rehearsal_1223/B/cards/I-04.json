@@ -1,0 +1,30 @@
+{
+ "idea_id": "I-04",
+ "hypothesis": "If the rounded ridges sitting in the endplate hollow hold the cage by shape, then mu_req of the design (ridges behind the pivot, in the hollow) is lower than that of its ablation twin (same ridges the same distance in front of the pivot) by more than 0.006.",
+ "ablation_twin": "Same two arms, same side pivots, same front spring, same soft covers, same ridge width, height above the arm and material. One change: the ridge pair is mirrored front to back about the pivot line. Example: pivot at x = 0, design ridges centred at x = -2 mm, twin ridges at x = +2 mm (x from the footprint centre, front positive). The lever arm to the pivot stays equal. Contact area within 5 % of the design on each endplate.",
+ "primary_readout": "mu_req",
+ "predicted_direction": "lower",
+ "refutation": "Refuted if mu_req(design) - mu_req(twin) > +0.006. Confirmed if the difference is < -0.006. Inside +-0.006, or a run of the pair not computable: inconclusive (prereg.json experiment_cards). A refutation means ridges in the hollow need more friction than the same ridges outside it.",
+ "learnt_if_confirmed": "A ridge in the hollow lowers the friction needed even with a flexible two-arm body, so ridge position is worth varying.",
+ "learnt_if_refuted": "Ridge position in the hollow gives no benefit in a two-arm body; the ridge only concentrates pressure.",
+ "noise_floor": 0.006,
+ "run_conditions": "Both runs: loosened height 0.5 mm, same tied screening pass, same material genes, mu_req = largest of the six directions, and the same directions must have reached their evaluation moment in both.",
+ "secondary_readouts_not_deciding": [
+  "mu_req_extension and mu_req_flexion of the pair (same tied runs)",
+  "posterior translation in extension (design only)",
+  "translation in flexion (design only)",
+  "required interface shear (design only)"
+ ],
+ "limits": [
+  "At 0.5 mm lateral bending set mu_req in all 15 archive designs with a value (median 0.138; extension 0.014, flexion 0.022), so the score mainly tests resistance to sideways load and twist, not backward slip.",
+  "The design ridge must lie behind the pivot, at the deepest line of the upper endplate (x about -2 to -3 mm). The idea's sketch draws it over the pivot; there the mirrored twin would be the same part and the card would be void.",
+  "On the side arms the front-to-back slope averaged over both endplates is almost equal at x = -2 (-0.037) and x = +2 (-0.022); the sideways slope differs (+0.235 against +0.067). A confirmed card would mainly show a sideways seat, not the backward block the idea describes.",
+  "The rocking that lets the arms find the bone is not tested: the lattice follows the endplates, so both parts fit from the start.",
+  "The front spring is nearer to the twin's ridge than to the design's; one twin cannot separate this."
+ ],
+ "evidence": [
+  "work/agents/senior/pad_sites.out",
+  "work/agents/senior/geom_slope.out",
+  "docs/DESIGN_GRAMMAR.md (faces follow the endplates)"
+ ]
+}
