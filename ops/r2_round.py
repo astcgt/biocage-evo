@@ -308,7 +308,8 @@ def read(b):
         for w in C['windows'].split():
             res = os.path.join(W, 'resources.json' if w == 'extension' else f'resources_{w}.json'); out = os.path.join(EVO, 'results/round2/eval', b, f'{p}_{w}_febio_cudss.json')
             if not os.path.exists(res): rows.append(dict(design=d['design'], case=p, height=h, window=w, status='not finished')); continue
-            if not os.path.exists(out): E.read(W, 'febio_cudss', p, w, b, design=d['design'], height=float(h), solver_record=res)
+            if not os.path.exists(out) or rd(out).get('status') in ('read_error', 'not_finished'):      # the window run lives in <case>/w_<window>; the case folder itself holds the insertion run
+                E.read(os.path.join(W, f'w_{w}'), 'febio_cudss', p, w, b, design=d['design'], height=float(h), solver_record=res)
             r = rd(out); rows.append(dict(design=d['design'], arm=d['arm'], case=p, height=h, window=w, status=r['status'], screen=(r.get('screen') or {}).get('label'), record=rel(out)))
     dump(dict(time=now(), rows=rows, note='evaluation records are read-outs for the round table; the class of a design comes from the verdict chain'), os.path.join(bdir(b), 'readout.json'))
     print(f"read: {sum(r['status'] != 'not finished' for r in rows)} of {len(rows)} windows read")
@@ -392,6 +393,14 @@ def selftest():
         r1 = check(b, table); c['check_catches_a_specification_changed_after_the_merge'] = not r1['checks']['proposal_provenance']['passed']
         cf = os.path.join(bdir(b), 'B/cards', rd(os.path.join(bdir(b), 'B/lot.json'))['kept'][0]['idea_id'] + '.json'); k = rd(cf); k['predicted_direction'] = 'higher'; dump(k, cf)
         r2 = check(b, table); c['check_catches_a_card_changed_after_its_stamp'] = r1['checks']['cards_before_start']['passed'] and not r2['checks']['cards_before_start']['passed']
+        # read step: the folder given to the read-out program is <case>/w_<window> (a made-up case folder with a resources file and no result file: the record says not_finished and names that folder)
+        global window_dirs
+        keep = window_dirs; fake = os.path.join(tmp, 'p999'); os.makedirs(os.path.join(fake, 'w_extension')); dump(dict(normal=True, wall_s=1.0), os.path.join(fake, 'resources.json')); ev = os.path.join(EVO, 'results/round2/eval', b)
+        try:
+            window_dirs = lambda C, T: iter([(dict(design='R-01', arm='R'), '0.8', 'p999', fake)]); C0 = rd(os.path.join(bdir(b), 'config.json')); wins = C0['windows']; C0['windows'] = 'extension'; dump(C0, os.path.join(bdir(b), 'config.json'))
+            read(b); r0 = rd(os.path.join(ev, 'p999_extension_febio_cudss.json')); c['read_step_gives_the_window_folder'] = r0['status'] == 'not_finished' and r0['provenance']['window_dir'] == os.path.join(fake, 'w_extension')
+            C0['windows'] = wins; dump(C0, os.path.join(bdir(b), 'config.json'))
+        finally: window_dirs = keep; shutil.rmtree(ev, ignore_errors=True)
         g = gpus(); k = gpu_pick(); c['gpu_pick_obeys_the_rule'] = (k is None or (k in GPU_ORDER and k not in cards_owned() and next(x for x in g if x[0] == k)[1] == 0)) and gpu_pick(taken=GPU_ORDER, share=True) is None
     finally:
         os.environ.pop('R2_AGENT_STUB', None); shutil.rmtree(tmp, ignore_errors=True); shutil.rmtree(bdir(b), ignore_errors=True)

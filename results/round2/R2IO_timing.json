@@ -1,0 +1,141 @@
+{
+ "schema": "r2io-timing-1",
+ "written": "2026-12-23 05:53:54",
+ "preregistration": "results/round2/R2IO_PREREGISTRATION.md",
+ "amendment": "results/round2/R2IO_PREREGISTRATION_AMENDMENT_1.md",
+ "note": "input and output steps only are judged against the targets; solver times and waits are listed, not judged; no speed ratio (the FEBio window starts from the insertion checkpoint, gpufe solves the whole deck from t 0)",
+ "io_steps": [
+  {
+   "step": "design -> deck ready to start (h63 build: compile, h14, R17, h24), per case",
+   "target_s": 60,
+   "values_s": {
+    "p911 (io_R01, 0.8 mm)": 31.5,
+    "p912 (io_R01, 0.5 mm)": 29.5,
+    "p913 (io_C02, 0.8 mm)": 32.2
+   },
+   "met": true,
+   "source": "platform human_study/al_v2/pilot_smokeG/io_R01_runner_report.json, io_C02_runner_report.json"
+  },
+  {
+   "step": "insertion checkpoint -> window decks (h47 build + window preflight)",
+   "target_s": 120,
+   "values_s": {
+    "p913": 30.6
+   },
+   "met": true,
+   "source": "file times: end record of the insertion run pilot_smokeG/p913_gpu4 to pilot_smokeGrN/p913/preflight.json",
+   "limit": "one case; both decks on /raid, not on the archive disk"
+  },
+  {
+   "step": "solver output -> read-out record (r2_eval.py read), FEBio + cuDSS",
+   "target_s": 30,
+   "values_s": {
+    "p901 extension (development read, 03:2x)": 4.3,
+    "p913 extension (second read, see operator_error)": 4.0,
+    "p913 extension (read step of the round driver after its correction)": 3.7
+   },
+   "met": true
+  },
+  {
+   "step": "solver output -> read-out record (r2_eval.py read), gpufe",
+   "target_s": 30,
+   "values_s": {
+    "p901 extension": 11.1,
+    "p913 extension": 13.1
+   },
+   "met": true
+  },
+  {
+   "step": "gpufe output -> case folder (r2_eval.py gpufe-case)",
+   "target_s": 10,
+   "values_s": {
+    "p901 extension": "<= 1 (case layout + read took 11 s by the lane log, the read alone 11.1 s)",
+    "p913 extension": "<= 1 (case layout + read took 14 s by the lane log, the read alone 13.1 s)"
+   },
+   "met": true,
+   "limit": "not timed alone; bounded by the difference of two logged times (resolution 1 s)",
+   "source": "work/round2/io_check_1223/gpufe_lane_log.txt"
+  }
+ ],
+ "solver_times_listed_not_judged": [
+  {
+   "case": "p901 extension",
+   "design": "smoke_A (family design-A)",
+   "febio_cudss": {
+    "window_s": 128.9,
+    "note": "run of 2026-12-11, window only, from the checkpoint"
+   },
+   "gpufe": {
+    "wall_s": 327,
+    "solve_s": 323.2,
+    "setup_s": 4.5,
+    "card": 1,
+    "threads": 2,
+    "note": "whole deck from t 0"
+   }
+  },
+  {
+   "case": "p911",
+   "design": "io_R01 (random grammar sample, one-line ring)",
+   "febio_cudss": {
+    "insertion": "not finished: started 04:05, stopped by the lane owner at 04:31 at t about 2.406 of 3.5 (increments 1e-4 to 6e-4)",
+    "card": 4,
+    "threads": 4
+   },
+   "gpufe": "no window deck, not started"
+  },
+  {
+   "case": "p913 extension",
+   "design": "io_C02 (hand-written grammar specification, four-line all-hard ring)",
+   "febio_cudss": {
+    "insertion_s": 3188.8,
+    "insertion_threads": 6,
+    "insertion_card": 4,
+    "window_s": 261.3,
+    "window_threads": 4,
+    "window_card": 6,
+    "note": "card 4 was shared with a run of another lane and the account stood at its 32-thread limit: the insertion time is not a clean wall time"
+   },
+   "gpufe": {
+    "wall_s": 544,
+    "solve_s": 540.6,
+    "setup_s": 4.4,
+    "card": 3,
+    "threads": 2,
+    "note": "whole deck from t 0"
+   }
+  }
+ ],
+ "waits_listed_not_judged": {
+  "gpufe_p901": "lane start 03:46:53, solver start 03:52:45 (352 s wait for cores)",
+  "gpufe_p913": "lane start 05:38:19, solver start 05:38:49",
+  "febio_p911": "lane start 04:00, insertion start 04:05",
+  "febio_p913": "lane start 04:32, insertion start 04:33; lane stopped by its owner at 05:27 between the window build and the window start to let a lane of the main line take cores first; same lane program started again 05:29, window start 05:33"
+ },
+ "readouts_listed_not_judged": {
+  "p901 extension": {
+   "febio_post_mm": 0.4712,
+   "gpufe_post_mm": 0.4971
+  },
+  "p913 extension": {
+   "febio_post_mm": 0.3461,
+   "gpufe_post_mm": 0.3536
+  }
+ },
+ "format_check": {
+  "p901_extension": {
+   "top_level_keys_equal": true,
+   "readout_keys_equal": true
+  },
+  "p913_extension": {
+   "top_level_keys_equal": true,
+   "readout_keys_equal": true
+  }
+ },
+ "operator_error": {
+  "what": "the first read of the p913 FEBio window (05:4x) was given the case folder pilot_smokeGrN/p913 in place of the window folder pilot_smokeGrN/p913/w_extension and ended with status read_error (file kept: results/round2/eval/io_check_1223/p913_extension_febio_cudss.first_attempt_wrong_folder.json)",
+  "second_read": "05:50, same program file (sha256 of ops/r2_eval.py in both records is equal), correct folder, status read",
+  "same_error_in_the_driver": "the read step of ops/r2_round.py gave the case folder too; corrected after this finding (the step now gives <case>/w_<window> and reads again a record with status read_error or not_finished); self-test check read_step_gives_the_window_folder added; the corrected step run on the real p913 window gave a read-out equal to the hand-typed read (results/round2/eval/io_check_1223/p913_extension_febio_cudss.driver_read_after_fix.json)",
+  "r2_eval_sha_equal": true
+ }
+}

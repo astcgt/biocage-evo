@@ -1,0 +1,106 @@
+{
+ "schema": "r2-eval-1",
+ "written": "2026-12-23 05:47:54",
+ "batch": "io_check_1223",
+ "case": "p913",
+ "design": null,
+ "height_mm": null,
+ "window": "extension",
+ "backend": "gpufe",
+ "use": "I/O check and screening study only: restriction R04, not for ranking, not for a verdict",
+ "status": "read",
+ "readout": {
+  "target_reached": false,
+  "M_at_target": 605.791124693,
+  "t": 4.0,
+  "mu_squeeze_from_tractions": 0.06517022236837444,
+  "window_check": {
+   "n_rows": 20,
+   "n_invalid": 0,
+   "n_dyn": 0,
+   "dt_min": 0.02499999999999991,
+   "monotonic": true,
+   "rb_res_max": 0.0,
+   "rb_fres_max": 0.786504880860078,
+   "t_last": 4.0,
+   "complete": true
+  },
+  "u_h_at_1p5Nm": 0.569311880863681,
+  "post_at_1p5Nm": 0.5693116635430626,
+  "rom_reached": true,
+  "rot_max_deg": 9.495257226827269,
+  "t_rom": 3.8847096127233542,
+  "u_h_at_rom": 0.35364429652637147,
+  "post_at_rom": 0.35364415224726137,
+  "eval_point": "ROM",
+  "post_mm": 0.35364415224726137,
+  "u_h_mm": 0.35364429652637147
+ },
+ "screen": {
+  "limits": {
+   "any_direction_mm": 1.0,
+   "posterior_mm": 0.5,
+   "grey_mm": [
+    0.45,
+    0.55
+   ],
+   "boundary_mm": 0.031,
+   "source": "ops/fric_compare.py"
+  },
+  "label": "within_limits",
+  "note": "one window, standalone: the class of a design needs both windows, the tied screening and the verdict chain"
+ },
+ "timing": {
+  "solve_wall_s": 540.6,
+  "solver_setup_s": 4.4,
+  "solve_source": "gpufe run report: whole deck from t 0",
+  "read_s": 13.1
+ },
+ "provenance": {
+  "window_dir": "/raid/jupyter-alz.ee09/projects/claude-work/biocage-evo/work/round2/io_check_1223/gpufe_cases/p913/w_extension",
+  "code": {
+   "methods/e04_dislocation.py": "e1b3c4270e7379de1a7980a174966bb5d1c6455acb76429213c9919c7cccb7dc",
+   "ops/fric_compare.py": "fe6d94ca11eea51eb1e05953111a3554a5f20cb6d28b010311f427ad9909e3a8",
+   "ops/r2_eval.py": "51efb3726c108af279508336044709c3c66573b5eab2e64392424b0c940f7cff"
+  },
+  "gpufe_case": {
+   "backend": "gpufe",
+   "tag": "r2_io_check_1223_p913_extension",
+   "source_window_dir": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/pilot_smokeGrN/p913/w_extension",
+   "gpufe_run_dir": "/raid/jupyter-alz.ee09/projects/claude-work/biocage-evo/results/gpufe_verify/v2/runs/r2_io_check_1223_p913_extension",
+   "gpufe_files": [
+    "case.xplt",
+    "C3pot.txt",
+    "cage_nodes.txt",
+    "C4_endplate_nodes.txt",
+    "drive.txt"
+   ],
+   "use": "I/O check and screening study only: restriction R04, not for ranking, not for a verdict",
+   "made": "2026-12-23 05:47:53"
+  },
+  "deck_sha256": "e69d7b85c553dffaccef7b7bb6ef8a837f18798c56dd09796c280835cbdf126b",
+  "solver_record": "/raid/jupyter-alz.ee09/projects/claude-work/biocage-evo/results/gpufe_verify/v2/v20_window_r2_io_check_1223_p913_extension.json",
+  "gpufe_stop": "finished",
+  "gpufe_t_end": 3.9999999999999982,
+  "gpufe_git": "7485d1d",
+  "gpufe_tree_dirty": true,
+  "gpufe_opts": {
+   "verbose": false,
+   "log_every": 0
+  },
+  "gpu": "3",
+  "counts": {
+   "increments": 253,
+   "iterations": 988,
+   "factorizations": 661,
+   "cuts": 6,
+   "plans": 121,
+   "patterns": 118,
+   "fallbacks": 0,
+   "rejected_steps": 21,
+   "alloc_retries": 0,
+   "ndof": 170106
+  },
+  "e04_file": "results/round2/eval/io_check_1223/p913_extension_gpufe.json.e04.json"
+ }
+}
