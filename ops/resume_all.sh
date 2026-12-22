@@ -617,6 +617,6 @@ for pg in p094:3 p110:5 p036:6; do p=${pg%:*}; g=${pg#*:}
 done
 # CYC8G stage-2 follow-up (2026-12-22): waits for the three run B lanes, then runs the read program once (ops/cyc8g_stage2_finish.sh, done markers)
 [ -f $OLD/human_study/al_v2/gap_1208/cyc8g_stage2/read.done ] || tmux has-session -t =biocage_cyc8g_finish 2>/dev/null || tmux new-session -d -s biocage_cyc8g_finish "cd '$EVO' && bash ops/cyc8g_stage2_finish.sh read"
-# F13FRIC (2026-12-22, pre-registration results/method/fric/F13FRIC_PREREGISTRATION.md): the starter waits for the CYC8G run B lanes, then starts the two
-# lanes (ops/f13fric_start.sh; a finished or live lane is not started again, a started step is never rerun)
-{ ls $OLD/human_study/al_v2/pilot_f13fric_lane_gpu*_p003_p048.done > /dev/null 2>&1 && ls $OLD/human_study/al_v2/pilot_f13fric_lane_gpu*_p027_p115.done > /dev/null 2>&1; } || tmux has-session -t =biocage_f13fric_start 2>/dev/null || tmux new-session -d -s biocage_f13fric_start "cd '$EVO' && bash ops/f13fric_start.sh"
+# F13FRIC (2026-12-22, pre-registration results/method/fric/F13FRIC_PREREGISTRATION.md): the starter starts four lanes, one design each (amendment of 2026-12-23: no wait for the last CYC8G run B lane, the quota check stays)
+# (ops/f13fric_start.sh; a finished or live lane is not started again, a started step is never rerun)
+[ $(ls $OLD/human_study/al_v2/pilot_f13fric_lane_gpu*_p003.done $OLD/human_study/al_v2/pilot_f13fric_lane_gpu*_p048.done $OLD/human_study/al_v2/pilot_f13fric_lane_gpu*_p027.done $OLD/human_study/al_v2/pilot_f13fric_lane_gpu*_p115.done 2>/dev/null | wc -l) -ge 4 ] || tmux has-session -t =biocage_f13fric_start 2>/dev/null || tmux new-session -d -s biocage_f13fric_start "cd '$EVO' && bash ops/f13fric_start.sh"

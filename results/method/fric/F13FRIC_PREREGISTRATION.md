@@ -70,3 +70,11 @@ results/method/fric/NUMSTAB_CONCLUSION_AUDIT.md：待定：單次動作窗口的
 - 運算：平台 human_study/al_v2/pilot_mu03G/<p>_gpu*（置入）、pilot_mu03GrN/<p>、pilot_mu03Grdt/<p>（窗口）；跑道紀錄 human_study/al_v2/pilot_f13fric_lanes.log。
 - 讀數：results/method/fric/f13fric.json；更新後的 results/method/fric/verdicts.json、compression_under_friction.json、results/method/split/ 的合併檔。
 - 稽核：results/method/fric/F13FRIC_CONCLUSION_AUDIT.md（postflight 通過之後才報結論）。
+
+## 修訂（2026-12-23 01:51，任何一次 F13FRIC 運算啟動之前寫下）
+只改排程，不改設計清單、設定、每次運算的執行緒數（6）、每步只啟動一次的規則、6 小時上限、讀數與判定規則。
+- 原因：負責人 2026-12-23 指示確認運算資源用到最大、盡量使用沒人用的 GPU。當時帳號 32 核只用了 4 核（只剩 p036 的 run B 在跑），GPU 1、3、4、5 沒有工作。
+- 發射時機（取代上面「三條 B 跑道都寫出 CYC8G LANE DONE 之後才發射」）：p094、p110 的 run B 已結束（12-22 22:18、12-23 01:22），只剩 p036 的 run B（4 執行緒，模擬時間 18.44／19.5，72 小時上限在 12-24 02:05）。現在就發射。原規則的理由是「不能被搶核心」：4 條跑道 24 執行緒 + p036 的 4 執行緒 = 28，不超過 32 核，wait_quota.sh 照舊把關，p036 的 run B 不會少核心。
+- 跑道數（取代發射程式裡的兩條跑道、每條兩個設計）：四條跑道，每條一個設計（p003、p048、p027、p115）。四個設計互相獨立，分組不影響任何一次運算的輸入。
+- GPU（取代「3、5、6 之中當時能用的」）：先用當時沒有任何運算程式的卡，順序 3、5、4、1、6；都沒有時才用使用率不超過 25 %、已用顯存低於 20 GB 的卡。不用 GPU 0（gpufe 工作線）與 GPU 2（別的使用者的模型常駐）。GPU 1、4 過去 72 小時的取樣使用率都是 0（平台 human_study/gpu_samples.csv）。七張卡型號相同。
+- 本修訂寫下時已經看過的資料與原文所列相同，沒有新增；run B 的結果一個數字都還沒讀。
