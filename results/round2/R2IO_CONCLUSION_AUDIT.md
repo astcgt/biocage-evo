@@ -85,3 +85,12 @@ R2IO 依事先寫死的規則，第一次嘗試判「未接通」：五格裡有
 - 不能說角色鏈（naive、tagger、senior、mentor）的品質已驗證：自我測試用替身程式；真實的角色程式只跑過 naive 與 tagger 各一次。
 - 黏死篩選這條線只測到「建檔 + 過關卡」，沒有跑；不能說它的輸入輸出已走完。
 - 本次的 gpufe 結果不對應任何一個 commit（`gpufe/solver.py`、`gpufe/contact.py` 有別的工作線未 commit 的修改；啟動紀錄裡有每個檔的 sha256）。
+
+## 補記（2026-12-23 06:1x，判定不變）
+
+- 修正後的驅動程式讀數步驟又多跑了兩個真的窗口：2026-12-11 煙霧測試案例 p901 的伸展與屈曲窗口（開發性質的讀出，不是保留資料）。兩個都讀得出來；伸展的讀數與 03:2x 的紀錄相同。所以「只在一個真的窗口上跑過」改成「三個窗口（p913 伸展、p901 伸展與屈曲）」。紀錄：results/round2/eval/io_check_1223/p901_extension_febio_cudss.driver_read_dev.json、results/round2/eval/io_check_1223/p901_flexion_febio_cudss.driver_read_dev.json。
+- FEBio 跑道的紀錄（p911 的停止、讓 C 跑道先跑、各個啟動時間）原本只在平台的一個不進版控的紀錄檔。現在複製一份在 work/round2/io_check_1223/febio_lane_log.txt，另一份放在歸檔的集合資料夾裡。
+- 全專案盤點把修訂 1 當成一份獨立的預先註冊，所以另寫了 results/round2/R2IO_CONCLUSION_AUDIT_AMENDMENT_1.md（只管 L2b 那一段，內容以本檔為準）。
+- 第五段「參照已驗證」那一行是我自己的宣告；檢查工具把它標成「人工覆核」，沒有替我確認。
+- 本檔開頭的稽核時間 05:52 是建立範本的時刻；內容是在 05:5x 讀完紀錄之後填的。
+

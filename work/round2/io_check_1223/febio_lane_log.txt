@@ -1,0 +1,23 @@
+12-23 03:55 R2 LANE START fric gpu 4 set pilot_smokeG window set pilot_smokeGrN cases p911 windows [extension] window keys restart_env={"BIOCAGE_STICK_MEMORY": "1"} window_drive_mode="rigid_relative" window_min_residual=0.0001 window_max_ups=0 insertion env BIOCAGE_STICK_MEMORY=1
+12-23 03:59 lane stopped by its owner while it waited for cores (no FEBio start yet): restart with 4 threads, which fit beside the 28 threads of the other lanes
+12-23 04:00 R2 LANE START fric gpu 4 set pilot_smokeG window set pilot_smokeGrN cases p911 windows [extension] window keys restart_env={"BIOCAGE_STICK_MEMORY": "1"} window_drive_mode="rigid_relative" window_min_residual=0.0001 window_max_ups=0 insertion env BIOCAGE_STICK_MEMORY=1
+12-23 04:05 p911 insertion start on GPU 4
+started human_study/al_v2/pilot_smokeG/p911_gpu4 on GPU 4, cores 1..7
+12-23 04:30 note of the lane owner: the p911 insertion advances in increments of about 5e-4 (the smoke design p901 took about 0.07 per increment at this stage). Bound fixed now, before any further look: if the run has not passed t 3.5 by 05:35 (90 min after its start, 2.4 x the insertion time of p901), I stop it and report the leg as 'solver did not finish'.
+12-23 04:31 lane owner: bound changed and applied now, with the reason. Measured 04:20-04:34: time 2.3746 -> 2.4063 (0.032 in 14 min, increments 1e-4 to 6e-4); at this rate t 3.5 is about 8 hours away, so the 05:35 bound cannot be met and another hour of 4 threads on shared cores buys nothing. The design is a one-line ring (wall 0.4 mm) with a soft bottom layer: a mechanically extreme random draw. Stopped at Time = 2.40794229. Leg L2 FEBio = solver did not finish (insertion). p911 is not started again.
+12-23 04:32 correction of the note above: the two readings were at 04:20 and 04:31 (11 min, not 14); the rate and the conclusion do not change.
+12-23 04:32 R2 LANE START fric gpu 4 set pilot_smokeG window set pilot_smokeGrN cases p913 windows [extension] window keys restart_env={"BIOCAGE_STICK_MEMORY": "1"} window_drive_mode="rigid_relative" window_min_residual=0.0001 window_max_ups=0 insertion env BIOCAGE_STICK_MEMORY=1
+12-23 04:33 p913 insertion start on GPU 4
+started human_study/al_v2/pilot_smokeG/p913_gpu4 on GPU 4, cores 7..13
+12-23 05:03 lane owner: lane shell paused (SIGSTOP) while the insertion runs on, so that it does not take cores for the window step ahead of the F13FRIC lane C, which has waited since 04:18; the window step is started after lane C has its cores
+{'exit': 0, 'normal': True, 'wall_s': 3188.8, 'gpu': 4, 'cores': 6, 'core_h': 5.315, 'gpu_h': 0.886}
+12-23 05:26 p913 insertion ended: {"exit":0,"normal":true,"wall_s":3188.8,"gpu":4,"cores":6,"core_h":5.315,"gpu_h":0.886}
+human_study/al_v2/pilot_smokeGrN/p913 preflight OK [] []
+12-23 05:27 lane owner: lane stopped between two steps (insertion ended, window case built, window NOT started) to let the F13FRIC lane C take its cores first; the window step is started again later with the same lane program
+12-23 05:29 R2 LANE START fric gpu 6 set pilot_smokeG window set pilot_smokeGrN cases p913 windows [extension] window keys restart_env={"BIOCAGE_STICK_MEMORY": "1"} window_drive_mode="rigid_relative" window_min_residual=0.0001 window_max_ups=0 insertion env BIOCAGE_STICK_MEMORY=1
+12-23 05:33 human_study/al_v2/pilot_smokeGrN/p913 extension start on GPU 6
+started human_study/al_v2/pilot_smokeGrN/p913 on GPU 6, cores 0..5, env {'BIOCAGE_STICK_MEMORY': '1'}
+human_study/al_v2/pilot_smokeGrN/p913 extension {'exit': 0, 'normal': True, 'wall_s': 261.3, 'gpu': 6, 'cores': 4, 'core_h': 0.29, 'gpu_h': 0.073, 'profile_drops': 0, 'valid': True, 'env_lines': ["BIOCAGE patch 7: interface 'cage_C3': stick_memory = 1, laugon = 0, atol = 0.1 (env settings in effect, logged at the first update)", "BIOCAGE patch 7: interface 'cage_C4': stick_memory = 1, laugon = 0, atol = 0.1 (env settings in effect, logged at the first update)"], 'stick_memory_logged': True}
+12-23 05:37 human_study/al_v2/pilot_smokeGrN/p913 extension ended (h47 exit 0): {"exit":0,"normal":true,"wall_s":261.3,"gpu":6,"cores":4,"core_h":0.29,"gpu_h":0.073,"profile_drops":0,"valid":true,"env_lines":["BIOCAGEpat
+12-23 05:37 p913 extension window status 0
+12-23 05:37 R2 LANE DONE fric gpu 6 set pilot_smokeG: p913

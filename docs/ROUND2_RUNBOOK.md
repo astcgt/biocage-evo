@@ -89,7 +89,7 @@ sets to the verdict chain's set lists (`results/round2/chain_set_lines_prepared.
 - An "empty" role process still loads the account's global instruction file, connectors and skills. The isolation check sees every tool call, not what the model was shown at start.
 - The material genes of grammar designs (arms B, R, audit lane) are the archive medians. This is an implementer's choice that waits for the PI.
 - An insertion has no time limit in `ops/r2_lane.sh`. The random grammar sample io_R01 (a ring one line wide with a soft bottom layer) reached t 2.406 of 3.5 in 26 minutes and was stopped by hand. A limit and the class of such a design wait for the PI (platform pending item 85).
-- The read step of the driver was run on one real window only (p913, after its correction). `pump --go`, `gpufe --go` and `score` have run on stand-in data only.
+- The read step of the driver was run on three real windows after its correction (p913 extension; p901 extension and flexion as development reads). `pump --go`, `gpufe --go` and `score` have run on stand-in data only.
 
 ---
 
@@ -183,4 +183,4 @@ python ops/r2_round.py read r1 && python ops/r2_round.py score r1 && python ops/
 - 「空」的角色程序仍會載入帳號的全域指示檔、連接器與技能。隔離檢查看得到每一次工具呼叫，看不到模型啟動時被給了什麼。
 - 文法設計（B 臂、R 臂、稽核道）的材料基因用檔案庫的中位數。這是實作時自選，等 PI 確認。
 - `ops/r2_lane.sh` 的置入沒有時間上限。隨機抽樣的文法設計 io_R01（一條線寬的環，底層是軟料）26 分鐘只算到 t 2.406（目標 3.5），由人工停掉。上限怎麼訂、這種設計歸哪一類，等 PI 決定（平台待決第 85 題）。
-- 驅動程式的讀數步驟只在一個真的窗口上跑過（p913，修正之後）。`pump --go`、`gpufe --go`、`score` 只在替身資料上跑過。
+- 驅動程式的讀數步驟在修正之後跑過三個真的窗口（p913 伸展；p901 伸展與屈曲，屬開發性質的讀出）。`pump --go`、`gpufe --go`、`score` 只在替身資料上跑過。
