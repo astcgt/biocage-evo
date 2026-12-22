@@ -122,6 +122,7 @@ class Pass:
         self.anchor_tri = torch.zeros(n, 3, dtype=torch.long, device=dev); self.anchor_L = torch.zeros(n, 3, dtype=DT, device=dev)
         self.anchor_ok = torch.zeros(n, dtype=torch.bool, device=dev)
         self.rmap = False; self.psf_last = 1.0                        # anchor rule of a node that slipped (set_anchor); penalty scale of the last force call
+        self.rmap_law = False                                         # option friction_anchor='return_map_law' (set_anchor)
         self.tie_off = None
         self.lam = torch.zeros(n, dtype=DT, device=dev)                # augmented Lagrangian multiplier per slave node (N)
         self.force_n = torch.zeros(n, dtype=DT, device=dev); self.force_t = torch.zeros(n, 3, dtype=DT, device=dev)
@@ -180,6 +181,33 @@ class Pass:
             d00, d01, d11, d20, d21 = (v0 * v0).sum(-1), (v0 * v1).sum(-1), (v1 * v1).sum(-1), (v2 * v0).sum(-1), (v2 * v1).sum(-1)
             den = (d00 * d11 - d01 * d01).clamp_min(1e-300); v = (d11 * d20 - d01 * d21) / den; w = (d00 * d21 - d01 * d20) / den
             L = torch.where(slipped[:, None], torch.stack([1 - v - w, v, w], 1), L)
+        if self.rmap_law and not self.pt:
+            # option friction_anchor='return_map_law' (plan item V6, found 2026-12-23): the return mapping with the normal of
+            # the FORCE LAW. sliding_fn splits the contact force with the interpolated vertex normal n at the closest point;
+            # the two rules above use the facet normal nrm. On a curved master surface the two differ (production cage:
+            # median 1.4 deg, largest 9 deg on nodes in contact), and an anchor placed with the facet normal gives a stick
+            # trial of k x (part of the closest-point vector tangential to n) instead of the stored force: in a static
+            # step (rounding 0.005 mm, gaps about 2e-3 mm) that is several times the friction limit, so every re-anchored
+            # node slips at once in a direction set by geometry, each increment starts with a residual that does not
+            # shrink with the increment size, and Newton can run into a repeating pattern that no cut removes.
+            # Here a node that slipped keeps the stretch ft / k with ft = the part of its stored force tangential to n,
+            # and every re-anchored node is put on the plane of its closest facet ALONG n: a node without a stored
+            # stretch starts with a zero tangential trial, a node that slipped starts exactly on its stored force.
+            # On a flat master (n = nrm) the anchor of a node that slipped is the one of 'return_map'; other re-anchored
+            # nodes get the point of the facet PLANE and not the clamped closest point (they differ at the edge of the
+            # master). Development check on the V12 and V16 decks (v12b_law_flat.py, v16b_law_flat.py): the answers
+            # differ from 'return_map' by at most 4.2e-4 mm and 0.4 % of mu.
+            vn = vertex_normals(x, self.tri); ps = self.pos(x)
+            g, n, W = gap_normal(ps, q, L, vn[tri[:, 0]], vn[tri[:, 1]], vn[tri[:, 2]], self.l0)
+            fs = self.force_t; ft = fs - (fs * n).sum(-1, keepdim=True) * n
+            slipped = self.anchor_ok & ~self.stick & (self.force_n > 0) & (d < self.R)
+            tau = torch.where(slipped[:, None], ft / (self.k * self.psf_last).clamp_min(1e-300)[:, None], torch.zeros_like(ft))
+            a, b, c = x[tri[:, 0]], x[tri[:, 1]], x[tri[:, 2]]
+            y = ps + tau; al = -((y - a) * nrm).sum(-1) / (n * nrm).sum(-1).clamp_min(1e-12)
+            v0, v1, v2 = b - a, c - a, y + al[:, None] * n - a
+            d00, d01, d11, d20, d21 = (v0 * v0).sum(-1), (v0 * v1).sum(-1), (v1 * v1).sum(-1), (v2 * v0).sum(-1), (v2 * v1).sum(-1)
+            den = (d00 * d11 - d01 * d01).clamp_min(1e-300); v = (d11 * d20 - d01 * d21) / den; w = (d00 * d21 - d01 * d20) / den
+            L = torch.stack([1 - v - w, v, w], 1)
         self.anchor_tri = torch.where(keep[:, None], self.anchor_tri, tri)
         self.anchor_L = torch.where(keep[:, None], self.anchor_L, L)
         self.anchor_ok = keep | (d < self.R)

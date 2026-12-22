@@ -1,0 +1,76 @@
+{
+ "t_hi": 3.0,
+ "tags": {
+  "fine": "dev_v6h_fine_p014",
+  "coarse": "dev_v6h_p014_a",
+  "coarse2": "dev_v6h_p014_b",
+  "tight": "dev_v6h_tight_fine_p014"
+ },
+ "bound": "0.1 % of max(|slip|, 0.031 mm)",
+ "runs": {
+  "fine": {
+   "stop": "finished",
+   "t_end": 3.9999999999999982,
+   "release_increments": 199,
+   "iterations": 764,
+   "cuts": 0,
+   "max_residual_N": 0.00116,
+   "options": null,
+   "cycle_acceptances": 3
+  },
+  "coarse": {
+   "stop": "finished",
+   "t_end": 3.9999999999999982,
+   "release_increments": 100,
+   "iterations": 397,
+   "cuts": 0,
+   "max_residual_N": 0.000904,
+   "options": null,
+   "cycle_acceptances": 0
+  },
+  "coarse2": {
+   "stop": "finished",
+   "t_end": 3.9999999999999982,
+   "release_increments": 100,
+   "iterations": 396,
+   "cuts": 0,
+   "max_residual_N": 0.00116,
+   "options": null,
+   "cycle_acceptances": 0
+  },
+  "tight": {
+   "stop": "finished",
+   "t_end": 3.9999999999999982,
+   "release_increments": 199,
+   "iterations": 919,
+   "cuts": 0,
+   "max_residual_N": 0.000506,
+   "options": null,
+   "cycle_acceptances": 0
+  }
+ },
+ "noise_same_tolerance_same_increments": {
+  "shared_times": 101,
+  "worst_ratio": 0.03,
+  "worst_mm": 1.05e-06,
+  "t_worst": 2.14
+ },
+ "I_increment_effect_same_tolerance": {
+  "shared_times": 101,
+  "worst_ratio": 0.03,
+  "worst_mm": 1.06e-06,
+  "t_worst": 2.14
+ },
+ "T_tolerance_effect_same_increments": {
+  "shared_times": 200,
+  "worst_ratio": 0.01,
+  "worst_mm": 3.85e-07,
+  "t_worst": 2.0
+ },
+ "mixed_coarse_against_tight": {
+  "shared_times": 101,
+  "worst_ratio": 0.03,
+  "worst_mm": 8.11e-07,
+  "t_worst": 2.14
+ }
+}

@@ -161,7 +161,8 @@ class Solver:
                                      slave_normal=self.o['contact_normal'] == 'slave')   # 'slave': FEBio's contact direction (normal of the slave facet at the point)
                 else: p = contact.Pass(slave, master, X, self._node_eps(slave, eps_f), self.dev, kind, mu=mu, search_radius=sr)
                 p.name = c['name']; p.plc = plc; p.init_time = init; p.tied_done = False
-                if self.o['friction_anchor'] not in ('projection', 'return_map'): raise ValueError('friction_anchor: %r' % (self.o['friction_anchor'],))
+                if self.o['friction_anchor'] not in ('projection', 'return_map', 'return_map_law'): raise ValueError('friction_anchor: %r' % (self.o['friction_anchor'],))
+                p.rmap_law = self.o['friction_anchor'] == 'return_map_law'   # return mapping with the normal of the force law (contact.Pass.set_anchor)
                 p.rmap = self.o['friction_anchor'] == 'return_map'   # anchor of a node that slipped: its projection (default) or the friction limit (contact.Pass.set_anchor)
                 p.mu0 = mu; p.mu_lc = c.get('fric_lc') if kind == 'sliding' else None      # friction coefficient = mu0 * load curve
                 p.laugon = kind == 'sliding' and bool(c.get('laugon', 0)); p.atol = c.get('tolerance', 0.1)   # FEBio augmented Lagrangian
