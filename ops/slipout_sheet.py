@@ -165,9 +165,14 @@ def build():
             src, c = 'CYC8P036 (window step 0.005)', dict(peak_posterior_mm=fx.get('peak_posterior_mm'), complete=True, state=fx.get('state'))
         else:
             src, c = (('CYC8DT (window step 0.005)', CDT[p]) if p in CDT and CDT[p].get('complete') else (('CYC8M03', C8[p]) if p in C8 else (None, None)))
+            if c and 'process G' in str(c.get('route') or ''): parent = 'process-G parent (the process-G insertion of this run itself; route in its record: %s)' % c['route']   # QA D-20261217-20 (2026-12-23): the parent comes from the record's own route, 11 rows said production before
         cyc = cycle_block(c.get('peak_posterior_mm') or [], c.get('complete'), c.get('state'), src) if c else dict(source=None, complete=False, reason='no repeated-motion run (only designs that passed the single motion were run)')
         if c: cyc['parent'] = parent + ('' if parent.startswith('process-G') else ' (PI pending item 68 b: designs still passing after the G56 switch-over are rerun from the process-G parent, CYC8G)')   # QA D-20261217-20: every report states the 8-cycle parent
         if g8 and g8.get('design') in G8: cyc.update(cycles_verdict=g8.get('verdict'), max_inplane_mm=(None if a8.get('max_inplane_mm') is None else round(a8['max_inplane_mm'], 4)))
+        elif c and not fx:   # QA D-20261217-20 (2026-12-23): the any-direction numbers of the record that decided the class (collect_split.py stores them in cycles_8), e.g. p121 cycle 1 flexion 1.17 mm
+            k8 = (CM.get(p) or {}).get('cycles_8') or {}; ov = k8.get('over_limit_peaks') or []
+            if k8.get('max_inplane_mm') is not None: cyc['max_inplane_mm'] = round(k8['max_inplane_mm'], 4)
+            if ov: cyc['over_limit_peaks'] = dict(n=len(ov), limit_mm=ANY_LIM, first=dict(cycle=ov[0].get('cycle'), window=ov[0].get('window'), inplane_mm=ov[0].get('inplane_mm'), source=ov[0].get('source')))
         if hc and hc.get('complete') and len(hc.get('peak_posterior_mm') or []) == 8: ho[p] = dict(source=hsrc, state=hc.get('state'), **holdout(hc['peak_posterior_mm']))
         rank = (None if direct.get('all_six_resolved')
                 else (dict(value=scr['mu_req_max'], basis='screening (tied estimate' + (', lower bound' if scr['lower_bound'] else '') + ')', governing_motion=scr['governing_motion'],
