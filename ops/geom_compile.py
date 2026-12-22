@@ -109,8 +109,22 @@ def grid(F, mask):
     g = np.zeros((F['gi'].max() + 1, F['gj'].max() + 1, F['K']), bool); g[F['gi'], F['gj'], F['layer']] = mask; return g
 
 
+def base_path(spec): return spec['base_mesh'] if os.path.isabs(spec['base_mesh']) else os.path.join(PLAT, spec['base_mesh'])
+
+
+def file_sha(path):
+    with open(path, 'rb') as f: return hashlib.sha256(f.read()).hexdigest()
+
+
+def custom_files(e):
+    """every file named by a 'custom' region anywhere in a specification (the escape hatch): the launch gate needs their content too"""
+    if isinstance(e, dict): return ([e['file']] if e.get('op') == 'custom' else []) + [f for v in e.values() for f in custom_files(v)]
+    if isinstance(e, list): return [f for v in e for f in custom_files(v)]
+    return []
+
+
 def compile_spec(spec, out=None):
-    base = np.load(spec['base_mesh'] if os.path.isabs(spec['base_mesh']) else os.path.join(PLAT, spec['base_mesh']), allow_pickle=True)
+    base = np.load(base_path(spec), allow_pickle=True)
     F = fields(base); log = []; K = F['K']; H = base['hexes']
     solid = region(spec['solid'], F, log)
     # S3 connectivity: keep the largest solid component
@@ -174,7 +188,8 @@ def compile_spec(spec, out=None):
         info.update(gradient='grammar', fabrication=fab, n_cage=int(solid.sum()), n_biodisc=int((~solid).sum()), window_frac=chk['S4_void']['void_fraction_projected'],
                     window_area_mm2=round(info['footprint_area_mm2'] * chk['S4_void']['void_fraction_projected'], 2), void_fraction_volume=chk['S4_void']['void_fraction_volume'],
                     cage_volume_mm3=round(float(vol[solid].sum() * F['h'] ** 2), 1), phi_hist={str(v): int((ph[solid] == v).sum()) for v in (0.0, 0.25, 0.5, 0.75, 1.0)},
-                    interleave_hard_frac=round(float(hard[solid].mean()), 3), grammar_spec_sha256=sha, grammar_name=spec.get('name'))
+                    interleave_hard_frac=round(float(hard[solid].mean()), 3), grammar_spec_sha256=sha, grammar_name=spec.get('name'),
+                    grammar_spec=spec, grammar_base_sha256=file_sha(base_path(spec)), grammar_custom_sha256={f: file_sha(f) for f in custom_files(spec)})   # 2026-12-23: the launch gate (platform h24_preflight.py) compiles this specification again and compares the arrays
         np.savez_compressed(out, Q=base['Q'], G=base['G'], hexes=H, region=np.where(solid, 0, 1), phi=ph, hard=hard & solid if fab == 'interleave' else hard,
                             layer=base['layer'], top=base['top'], bot=base['bot'], post=post, ant=ant, info=json.dumps(info))
     return rep, dict(solid=solid, phi=phi, hard=hard)
