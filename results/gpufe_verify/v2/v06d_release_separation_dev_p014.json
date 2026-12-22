@@ -1,0 +1,76 @@
+{
+ "t_hi": 2.935,
+ "tags": {
+  "fine": "dev_v6c_fine_p014",
+  "coarse": "dev_v6c_p014_b",
+  "coarse2": "dev_v6c_p014_a",
+  "tight": "dev_v6c_tight3_p014"
+ },
+ "bound": "0.1 % of max(|slip|, 0.031 mm)",
+ "runs": {
+  "fine": {
+   "stop": "RuntimeError(\"Newton not converged at t=2.93508 after 6 cuts: {'iters': 60, 'augmentations': 0, 'factorizations': 60, 'converged': False, 'conv_by': None, 'seconds': 28.75832962989807, 'res': 0.0334233917829999, 'cycle_amp': None, 'why': 'max_newton'}\")",
+   "t_end": 2.935,
+   "release_increments": 186,
+   "iterations": 3545,
+   "cuts": 0,
+   "max_residual_N": 0.00801,
+   "options": null,
+   "cycle_acceptances": 1
+  },
+  "coarse": {
+   "stop": "finished",
+   "t_end": 3.9999999999999982,
+   "release_increments": 100,
+   "iterations": 2016,
+   "cuts": 0,
+   "max_residual_N": 0.00802,
+   "options": null,
+   "cycle_acceptances": 0
+  },
+  "coarse2": {
+   "stop": "finished",
+   "t_end": 3.9999999999999982,
+   "release_increments": 100,
+   "iterations": 2082,
+   "cuts": 0,
+   "max_residual_N": 0.00802,
+   "options": null,
+   "cycle_acceptances": 0
+  },
+  "tight": {
+   "stop": "RuntimeError(\"Newton not converged at t=2.94508 after 6 cuts: {'iters': 60, 'augmentations': 0, 'factorizations': 60, 'converged': False, 'conv_by': None, 'seconds': 18.577570915222168, 'res': 0.026583529690574478, 'cycle_amp': None, 'why': 'max_newton'}\")",
+   "t_end": 2.94499999999998,
+   "release_increments": 188,
+   "iterations": 3763,
+   "cuts": 1,
+   "max_residual_N": 0.00158,
+   "options": null,
+   "cycle_acceptances": 1
+  }
+ },
+ "noise_same_tolerance_same_increments": {
+  "shared_times": 94,
+  "worst_ratio": 0.2,
+  "worst_mm": 6.23e-06,
+  "t_worst": 2.7
+ },
+ "I_increment_effect_same_tolerance": {
+  "shared_times": 94,
+  "worst_ratio": 11.19,
+  "worst_mm": 0.000347,
+  "t_worst": 2.93
+ },
+ "T_tolerance_effect_same_increments": {
+  "shared_times": 187,
+  "worst_ratio": 1.4,
+  "worst_mm": 4.34e-05,
+  "t_worst": 2.935
+ },
+ "mixed_coarse_against_tight": {
+  "shared_times": 94,
+  "worst_ratio": 11.93,
+  "worst_mm": 0.00037,
+  "t_worst": 2.93
+ }
+}
