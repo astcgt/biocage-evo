@@ -1,0 +1,290 @@
+{
+ "prov": {
+  "time": "2026-12-23 00:21:20",
+  "git": "ac3ddea",
+  "dirty_gpufe": true,
+  "inputs": {},
+  "opts": {},
+  "gpu": "0"
+ },
+ "gate": "reg",
+ "rule": {
+  "tol": 1e-08,
+  "control": 1e-06,
+  "control_band": 0.1,
+  "min_cover": 10
+ },
+ "states": {
+  "reg_slip02": {
+   "verdict": "pass",
+   "all_frozen_max": 4.0330881060876096e-16,
+   "all_exact_max": 0.0002926929001853888,
+   "contact_frozen_max": 2.8406079468658976e-15,
+   "contact_exact_max": 0.001985522671770781,
+   "control": [
+    1.000000000000361e-06,
+    9.999999998540634e-07,
+    9.99999999883585e-07
+   ],
+   "control_ok": true,
+   "slave_nodes": {
+    "stick": 0,
+    "slip": 16,
+    "frictionless": 0
+   },
+   "states_covered": [
+    "slip"
+   ],
+   "dynamic": false,
+   "friction_active": true,
+   "nonsym": true,
+   "t": 0.9,
+   "matrix": "spd",
+   "seeds": [
+    31,
+    32,
+    33
+   ]
+  },
+  "reg_stick10": {
+   "verdict": "pass",
+   "all_frozen_max": 3.628630818009804e-16,
+   "all_exact_max": 7.316639849010814e-05,
+   "contact_frozen_max": 4.4341533886249544e-14,
+   "contact_exact_max": 0.00789973510384568,
+   "control": [
+    9.999999998579366e-07,
+    9.999999999358827e-07,
+    9.999999999002398e-07
+   ],
+   "control_ok": true,
+   "slave_nodes": {
+    "stick": 16,
+    "slip": 0,
+    "frictionless": 0
+   },
+   "states_covered": [
+    "stick"
+   ],
+   "dynamic": false,
+   "friction_active": true,
+   "nonsym": true,
+   "t": 0.7499999999999982,
+   "matrix": "spd",
+   "seeds": [
+    31,
+    32,
+    33
+   ]
+  },
+  "reg_rot10": {
+   "verdict": "pass",
+   "all_frozen_max": 4.453734612870388e-16,
+   "all_exact_max": 8.136229859533137e-05,
+   "contact_frozen_max": 5.842511725838621e-14,
+   "contact_exact_max": 0.008026855119200937,
+   "control": [
+    9.99999999948602e-07,
+    9.99999999865739e-07,
+    9.99999999924519e-07
+   ],
+   "control_ok": true,
+   "slave_nodes": {
+    "stick": 16,
+    "slip": 0,
+    "frictionless": 0
+   },
+   "states_covered": [
+    "stick"
+   ],
+   "dynamic": false,
+   "friction_active": true,
+   "nonsym": true,
+   "t": 0.7499999999999982,
+   "matrix": "spd",
+   "seeds": [
+    31,
+    32,
+    33
+   ]
+  },
+  "reg_fl": {
+   "verdict": "pass",
+   "all_frozen_max": 4.594514189135383e-16,
+   "all_exact_max": 0.0009794950049064586,
+   "contact_frozen_max": 2.938618394195806e-15,
+   "contact_exact_max": 0.006622846927698625,
+   "control": [
+    9.999999999750879e-07,
+    9.999999998879468e-07,
+    9.999999997736207e-07
+   ],
+   "control_ok": true,
+   "slave_nodes": {
+    "stick": 0,
+    "slip": 0,
+    "frictionless": 16
+   },
+   "states_covered": [
+    "frictionless"
+   ],
+   "dynamic": false,
+   "friction_active": false,
+   "nonsym": false,
+   "t": 0.9,
+   "matrix": "general",
+   "seeds": [
+    31,
+    32,
+    33
+   ]
+  },
+  "reg_p117rel": {
+   "verdict": "pass",
+   "all_frozen_max": 5.710799086876235e-16,
+   "all_exact_max": 3.7997052082345864e-05,
+   "contact_frozen_max": 4.9430801932908464e-14,
+   "contact_exact_max": 0.004472228049197331,
+   "control": [
+    9.999999999116563e-07,
+    9.99999999934442e-07,
+    9.999999999201379e-07
+   ],
+   "control_ok": true,
+   "slave_nodes": {
+    "stick": 242,
+    "slip": 1116,
+    "frictionless": 0
+   },
+   "states_covered": [
+    "stick",
+    "slip"
+   ],
+   "dynamic": false,
+   "friction_active": true,
+   "nonsym": true,
+   "t": 2.599999999999987,
+   "matrix": "spd",
+   "seeds": [
+    31,
+    32,
+    33
+   ]
+  },
+  "reg_p105win": {
+   "verdict": "pass",
+   "all_frozen_max": 5.63959958249228e-16,
+   "all_exact_max": 3.615572874339749e-06,
+   "contact_frozen_max": 2.7503251722583224e-14,
+   "contact_exact_max": 0.00021237612076295293,
+   "control": [
+    9.999999999129123e-07,
+    9.999999999347877e-07,
+    9.999999999184855e-07
+   ],
+   "control_ok": true,
+   "slave_nodes": {
+    "stick": 562,
+    "slip": 44,
+    "frictionless": 0
+   },
+   "states_covered": [
+    "stick",
+    "slip"
+   ],
+   "dynamic": true,
+   "friction_active": true,
+   "nonsym": true,
+   "t": 3.799999999999999,
+   "matrix": "spd",
+   "seeds": [
+    31,
+    32,
+    33
+   ]
+  },
+  "reg_p125win": {
+   "verdict": "pass",
+   "all_frozen_max": 5.733859295548766e-16,
+   "all_exact_max": 1.981970940289696e-06,
+   "contact_frozen_max": 2.3062128549729785e-14,
+   "contact_exact_max": 0.00010950569121938509,
+   "control": [
+    9.999999999226038e-07,
+    9.9999999992512e-07,
+    9.999999999154089e-07
+   ],
+   "control_ok": true,
+   "slave_nodes": {
+    "stick": 778,
+    "slip": 8,
+    "frictionless": 8
+   },
+   "states_covered": [
+    "stick"
+   ],
+   "dynamic": true,
+   "friction_active": true,
+   "nonsym": true,
+   "t": 3.799999999999999,
+   "matrix": "spd",
+   "seeds": [
+    31,
+    32,
+    33
+   ]
+  },
+  "reg_p110win": {
+   "verdict": "pass",
+   "all_frozen_max": 5.672145907599374e-16,
+   "all_exact_max": 4.991554717551077e-06,
+   "contact_frozen_max": 2.9095433493495484e-14,
+   "contact_exact_max": 0.00034915590262143146,
+   "control": [
+    9.999999999206622e-07,
+    9.999999999075897e-07,
+    9.999999999089786e-07
+   ],
+   "control_ok": true,
+   "slave_nodes": {
+    "stick": 620,
+    "slip": 6,
+    "frictionless": 15
+   },
+   "states_covered": [
+    "stick",
+    "frictionless"
+   ],
+   "dynamic": true,
+   "friction_active": true,
+   "nonsym": true,
+   "t": 3.8999999999999986,
+   "matrix": "spd",
+   "seeds": [
+    31,
+    32,
+    33
+   ]
+  },
+  "reg_p011tied": {
+   "verdict": "not computable",
+   "why": "no report"
+  }
+ },
+ "states_covered": [
+  "frictionless",
+  "slip",
+  "stick"
+ ],
+ "states_not_covered": [],
+ "dynamic_friction_states_passed": [
+  "reg_p105win",
+  "reg_p125win",
+  "reg_p110win"
+ ],
+ "verdict": "not computable",
+ "all_frozen_max": 5.733859295548766e-16,
+ "all_exact_max": 0.0009794950049064586,
+ "contact_frozen_max": 5.842511725838621e-14,
+ "contact_exact_max": 0.008026855119200937
+}

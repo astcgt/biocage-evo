@@ -1,0 +1,79 @@
+{
+ "prov": {
+  "time": "2026-12-22 23:28:04",
+  "git": "ac3ddea",
+  "dirty_gpufe": true,
+  "inputs": {
+   "biocage-evo/results/gpufe_verify/v2/runs/v15_reg_s02/case.feb": "f05a7362b4dd3ef65c5cf2842675f4fdb179921e917a4eece09257356022f797"
+  },
+  "opts": {
+   "t_probe": 0.9,
+   "iteration": 2
+  },
+  "gpu": "0",
+  "solver_options": {
+   "verbose": false,
+   "log_every": 0,
+   "compile_contact": false
+  }
+ },
+ "rule": {
+  "tol": 1e-08,
+  "control": 1e-06,
+  "control_band": 0.1
+ },
+ "seeds": [
+  31,
+  32,
+  33
+ ],
+ "by_seed": {
+  "31": {
+   "Kv_norm": 1474.9730037102222,
+   "Kcv_norm": 216.88625481908952,
+   "all, exact": 0.0002184924088751496,
+   "contact, exact": 0.0014858959359841612,
+   "all, frozen": 4.0330881060876096e-16,
+   "contact, frozen": 2.8406079468658976e-15,
+   "control": 1.000000000000361e-06
+  },
+  "32": {
+   "Kv_norm": 1959.6045393815068,
+   "Kcv_norm": 288.8722168740256,
+   "all, exact": 0.0002926929001853888,
+   "contact, exact": 0.001985522671770781,
+   "all, frozen": 3.353930603274692e-16,
+   "contact, frozen": 2.655747455030981e-15,
+   "control": 9.999999998540634e-07
+  },
+  "33": {
+   "Kv_norm": 2115.0469855524802,
+   "Kcv_norm": 293.4099829403551,
+   "all, exact": 0.0002574329794554732,
+   "contact, exact": 0.0018557066181684697,
+   "all, frozen": 3.6561252823410713e-16,
+   "contact, frozen": 2.5959893176161345e-15,
+   "control": 9.99999999883585e-07
+  }
+ },
+ "t": 0.9,
+ "dynamic": false,
+ "passes": {
+  "0 c": {
+   "nodes": 16,
+   "in_contact": 16,
+   "stick": 0,
+   "slip": 16,
+   "mu": 0.2,
+   "points": false
+  }
+ },
+ "slave_nodes": {
+  "stick": 0,
+  "slip": 16,
+  "frictionless": 0
+ },
+ "ndof": 246,
+ "nonsym": true,
+ "reached": true
+}
