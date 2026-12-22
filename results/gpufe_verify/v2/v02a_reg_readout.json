@@ -1,0 +1,714 @@
+{
+ "prov": {
+  "time": "2026-12-23 05:12:02",
+  "git": "607c363",
+  "dirty_gpufe": true,
+  "inputs": {},
+  "opts": {},
+  "gpu": "0"
+ },
+ "rules": {
+  "TOL": 0.0001,
+  "NOISE_MAX": 3e-05,
+  "TARGETS": [
+   1.0,
+   1.5,
+   2.0
+  ],
+  "STATE_WIN": 0.06,
+  "gate": "every material that owns an element block"
+ },
+ "designs": {
+  "reg_p066": {
+   "why": [],
+   "states": [
+    1.0,
+    1.5,
+    1.99545887
+   ],
+   "rigid_reported_only": [
+    {
+     "t": 1.0,
+     "F_rel": 4.9237082533347205e-08,
+     "M_rel": 1.4439067255082837e-07,
+     "noise_F_rel": 2.6464797322040617e-08,
+     "note": "reported only"
+    },
+    {
+     "t": 1.5,
+     "F_rel": 1.0342356714914373e-07,
+     "M_rel": 1.7155482993396772e-07,
+     "noise_F_rel": 2.6464521669439862e-08,
+     "note": "reported only"
+    },
+    {
+     "t": 1.99545887,
+     "F_rel": 5.934544523263451e-07,
+     "M_rel": 4.924952184536363e-07,
+     "noise_F_rel": 2.835334362184842e-08,
+     "note": "reported only"
+    }
+   ],
+   "rows": [
+    {
+     "t": 1.0,
+     "block": "C3_cortical",
+     "material": 3,
+     "rel": 5.874092967079872e-06,
+     "noise_rel": 6.053967098572661e-07,
+     "stress_scale": 4.09126731648,
+     "judged": true,
+     "required": true,
+     "control": "gate"
+    },
+    {
+     "t": 1.0,
+     "block": "C4_cortical",
+     "material": 3,
+     "rel": 8.152474110611366e-07,
+     "noise_rel": 4.431980075721102e-07,
+     "stress_scale": 2.93831366375,
+     "judged": true,
+     "required": true,
+     "control": "gate"
+    },
+    {
+     "t": 1.0,
+     "block": "C3_trabecular",
+     "material": 4,
+     "rel": 1.0512209320734095e-06,
+     "noise_rel": 9.512429119670692e-08,
+     "stress_scale": 0.0881144890367,
+     "judged": true,
+     "required": true,
+     "control": "gate"
+    },
+    {
+     "t": 1.0,
+     "block": "C4_trabecular",
+     "material": 4,
+     "rel": 7.292083152802684e-07,
+     "noise_rel": 1.1989214543467192e-07,
+     "stress_scale": 0.0432438453217,
+     "judged": true,
+     "required": true,
+     "control": "gate"
+    },
+    {
+     "t": 1.0,
+     "block": "disc_or_facet_mat5",
+     "material": 5,
+     "rel": 1.890086285729126e-06,
+     "noise_rel": 2.624958537058024e-07,
+     "stress_scale": 0.00341921120272,
+     "judged": true,
+     "required": false,
+     "control": "gate"
+    },
+    {
+     "t": 1.0,
+     "block": "cage_mix_0.25",
+     "material": 29,
+     "rel": 1.410666793509276e-05,
+     "noise_rel": 8.92625118073238e-06,
+     "stress_scale": 0.00380719074083,
+     "judged": true,
+     "required": false,
+     "control": "gate"
+    },
+    {
+     "t": 1.0,
+     "block": "cage_mix_0.5",
+     "material": 30,
+     "rel": 1.1748129957621755e-05,
+     "noise_rel": 8.302775707219378e-06,
+     "stress_scale": 0.0071073051458,
+     "judged": true,
+     "required": false,
+     "control": "gate"
+    },
+    {
+     "t": 1.0,
+     "block": "cage_mix_0.75",
+     "material": 31,
+     "rel": 8.801915168038605e-06,
+     "noise_rel": 7.56013081363214e-06,
+     "stress_scale": 0.00659605672288,
+     "judged": true,
+     "required": false,
+     "control": "gate"
+    },
+    {
+     "t": 1.0,
+     "block": "cage_mix_1.0",
+     "material": 32,
+     "rel": 1.2484742861253284e-06,
+     "noise_rel": 8.823657374521327e-07,
+     "stress_scale": 0.0545471980706,
+     "judged": true,
+     "required": false,
+     "control": "gate"
+    },
+    {
+     "t": 1.5,
+     "block": "C3_cortical",
+     "material": 3,
+     "rel": 4.979712842542368e-06,
+     "noise_rel": 6.054089004407901e-07,
+     "stress_scale": 4.09125896053,
+     "judged": true,
+     "required": true,
+     "control": "gate"
+    },
+    {
+     "t": 1.5,
+     "block": "C4_cortical",
+     "material": 3,
+     "rel": 1.0759242066025389e-06,
+     "noise_rel": 4.4316560240534857e-07,
+     "stress_scale": 2.93830211215,
+     "judged": true,
+     "required": true,
+     "control": "gate"
+    },
+    {
+     "t": 1.5,
+     "block": "C3_trabecular",
+     "material": 4,
+     "rel": 7.185100389909695e-07,
+     "noise_rel": 9.512418229579507e-08,
+     "stress_scale": 0.0881141410218,
+     "judged": true,
+     "required": true,
+     "control": "gate"
+    },
+    {
+     "t": 1.5,
+     "block": "C4_trabecular",
+     "material": 4,
+     "rel": 5.059178253985412e-07,
+     "noise_rel": 1.1989845577662062e-07,
+     "stress_scale": 0.0432436888676,
+     "judged": true,
+     "required": true,
+     "control": "gate"
+    },
+    {
+     "t": 1.5,
+     "block": "disc_or_facet_mat5",
+     "material": 5,
+     "rel": 1.2949983913907622e-06,
+     "noise_rel": 2.625217216056426e-07,
+     "stress_scale": 0.00341920520331,
+     "judged": true,
+     "required": false,
+     "control": "gate"
+    },
+    {
+     "t": 1.5,
+     "block": "cage_mix_0.25",
+     "material": 29,
+     "rel": 6.859599642028954e-06,
+     "noise_rel": 4.433992520158128e-06,
+     "stress_scale": 0.00711834772406,
+     "judged": true,
+     "required": false,
+     "control": "gate"
+    },
+    {
+     "t": 1.5,
+     "block": "cage_mix_0.5",
+     "material": 30,
+     "rel": 5.689443305066895e-06,
+     "noise_rel": 3.963591872338479e-06,
+     "stress_scale": 0.0138732312505,
+     "judged": true,
+     "required": false,
+     "control": "gate"
+    },
+    {
+     "t": 1.5,
+     "block": "cage_mix_0.75",
+     "material": 31,
+     "rel": 4.975399876513265e-06,
+     "noise_rel": 3.603099144511465e-06,
+     "stress_scale": 0.0125738725174,
+     "judged": true,
+     "required": false,
+     "control": "gate"
+    },
+    {
+     "t": 1.5,
+     "block": "cage_mix_1.0",
+     "material": 32,
+     "rel": 8.825457355731453e-07,
+     "noise_rel": 6.663418186952314e-07,
+     "stress_scale": 0.0668106684767,
+     "judged": true,
+     "required": false,
+     "control": "gate"
+    },
+    {
+     "t": 1.99545887,
+     "block": "C3_cortical",
+     "material": 3,
+     "rel": 3.7249905933925756e-06,
+     "noise_rel": 6.052390236898928e-07,
+     "stress_scale": 4.0921011605,
+     "judged": true,
+     "required": true,
+     "control": "gate",
+     "control_rel": 0.0007400110758411928
+    },
+    {
+     "t": 1.99545887,
+     "block": "C4_cortical",
+     "material": 3,
+     "rel": 8.761710884155122e-07,
+     "noise_rel": 3.631083640836695e-07,
+     "stress_scale": 3.58629552053,
+     "judged": true,
+     "required": true,
+     "control": "gate",
+     "control_rel": 0.0005400958383894913
+    },
+    {
+     "t": 1.99545887,
+     "block": "C3_trabecular",
+     "material": 4,
+     "rel": 8.844656206332788e-07,
+     "noise_rel": 9.515496795430851e-08,
+     "stress_scale": 0.0881053281446,
+     "judged": true,
+     "required": true,
+     "control": "gate",
+     "control_rel": 0.0010001050201235199
+    },
+    {
+     "t": 1.99545887,
+     "block": "C4_trabecular",
+     "material": 4,
+     "rel": 4.3491935477385774e-07,
+     "noise_rel": 1.2071640188294768e-07,
+     "stress_scale": 0.0429500175003,
+     "judged": true,
+     "required": true,
+     "control": "gate",
+     "control_rel": 0.0010000587061103881
+    },
+    {
+     "t": 1.99545887,
+     "block": "disc_or_facet_mat5",
+     "material": 5,
+     "rel": 1.3339236412686396e-06,
+     "noise_rel": 2.623881705992463e-07,
+     "stress_scale": 0.00342073758821,
+     "judged": true,
+     "required": true,
+     "control": "gate",
+     "control_rel": 0.0009995912076698088
+    },
+    {
+     "t": 1.99545887,
+     "block": "cage_mix_0.25",
+     "material": 29,
+     "rel": 6.927643949862333e-08,
+     "noise_rel": 9.555296538119658e-09,
+     "stress_scale": 3.0536967678,
+     "judged": true,
+     "required": true,
+     "control": "gate",
+     "control_rel": 0.00047617030392024573
+    },
+    {
+     "t": 1.99545887,
+     "block": "cage_mix_0.5",
+     "material": 30,
+     "rel": 1.1148654652046431e-07,
+     "noise_rel": 2.4852908673171125e-08,
+     "stress_scale": 2.05197438541,
+     "judged": true,
+     "required": true,
+     "control": "gate",
+     "control_rel": 0.0008118416334823615
+    },
+    {
+     "t": 1.99545887,
+     "block": "cage_mix_0.75",
+     "material": 31,
+     "rel": 4.56814122513916e-08,
+     "noise_rel": 2.4761062691163558e-08,
+     "stress_scale": 1.64806819647,
+     "judged": true,
+     "required": true,
+     "control": "gate",
+     "control_rel": 0.0006457929308538971
+    },
+    {
+     "t": 1.99545887,
+     "block": "cage_mix_1.0",
+     "material": 32,
+     "rel": 2.9889248964087736e-08,
+     "noise_rel": 1.6362826025613644e-08,
+     "stress_scale": 2.50188188326,
+     "judged": true,
+     "required": true,
+     "control": "gate",
+     "control_rel": 0.0005275468059329433
+    }
+   ],
+   "worst_rel_judged": 1.410666793509276e-05,
+   "not_judged": [],
+   "no_control": [],
+   "verdict": "pass"
+  },
+  "reg_p146": {
+   "why": [],
+   "states": [
+    1.0,
+    1.5,
+    1.99545528
+   ],
+   "rigid_reported_only": [
+    {
+     "t": 1.0,
+     "F_rel": 4.4663029093750394e-08,
+     "M_rel": 2.698778673932311e-07,
+     "noise_F_rel": 3.438740564926392e-08,
+     "note": "reported only"
+    },
+    {
+     "t": 1.5,
+     "F_rel": 6.457047415601373e-08,
+     "M_rel": 1.8939771329089126e-07,
+     "noise_F_rel": 3.438892799472281e-08,
+     "note": "reported only"
+    },
+    {
+     "t": 1.99545528,
+     "F_rel": 2.871634824708569e-07,
+     "M_rel": 2.2058931263460144e-07,
+     "noise_F_rel": 3.59349000745603e-08,
+     "note": "reported only"
+    }
+   ],
+   "rows": [
+    {
+     "t": 1.0,
+     "block": "C3_cortical",
+     "material": 3,
+     "rel": 5.9087298943678945e-06,
+     "noise_rel": 7.45898538976711e-07,
+     "stress_scale": 3.27238109842,
+     "judged": true,
+     "required": true,
+     "control": "gate"
+    },
+    {
+     "t": 1.0,
+     "block": "C4_cortical",
+     "material": 3,
+     "rel": 1.2893960242638657e-06,
+     "noise_rel": 5.876668299812502e-07,
+     "stress_scale": 2.21598548621,
+     "judged": true,
+     "required": true,
+     "control": "gate"
+    },
+    {
+     "t": 1.0,
+     "block": "C3_trabecular",
+     "material": 4,
+     "rel": 1.064768521954361e-06,
+     "noise_rel": 1.2690838633761654e-07,
+     "stress_scale": 0.065166749826,
+     "judged": true,
+     "required": true,
+     "control": "gate"
+    },
+    {
+     "t": 1.0,
+     "block": "C4_trabecular",
+     "material": 4,
+     "rel": 5.993889833207502e-07,
+     "noise_rel": 1.5913532230887637e-07,
+     "stress_scale": 0.032580980139,
+     "judged": true,
+     "required": true,
+     "control": "gate"
+    },
+    {
+     "t": 1.0,
+     "block": "disc_or_facet_mat5",
+     "material": 5,
+     "rel": 1.6749258904660212e-06,
+     "noise_rel": 3.1781056275167455e-07,
+     "stress_scale": 0.0028235420746,
+     "judged": true,
+     "required": false,
+     "control": "gate"
+    },
+    {
+     "t": 1.0,
+     "block": "cage_mix_0.25",
+     "material": 29,
+     "rel": 4.8082552330537204e-06,
+     "noise_rel": 3.5903957310971642e-06,
+     "stress_scale": 0.00176733543594,
+     "judged": true,
+     "required": false,
+     "control": "gate"
+    },
+    {
+     "t": 1.0,
+     "block": "cage_mix_0.5",
+     "material": 30,
+     "rel": 3.8199070850850385e-06,
+     "noise_rel": 2.898190998502853e-06,
+     "stress_scale": 0.0254314651381,
+     "judged": true,
+     "required": false,
+     "control": "gate"
+    },
+    {
+     "t": 1.0,
+     "block": "cage_mix_0.75",
+     "material": 31,
+     "rel": 3.967656243460897e-06,
+     "noise_rel": 3.01598811534407e-06,
+     "stress_scale": 0.0236486031022,
+     "judged": true,
+     "required": false,
+     "control": "gate"
+    },
+    {
+     "t": 1.0,
+     "block": "cage_mix_1.0",
+     "material": 32,
+     "rel": 5.489407100740944e-07,
+     "noise_rel": 4.104304962199129e-07,
+     "stress_scale": 0.150842940327,
+     "judged": true,
+     "required": false,
+     "control": "gate"
+    },
+    {
+     "t": 1.5,
+     "block": "C3_cortical",
+     "material": 3,
+     "rel": 5.306412444621976e-06,
+     "noise_rel": 7.459004380974621e-07,
+     "stress_scale": 3.27237545673,
+     "judged": true,
+     "required": true,
+     "control": "gate"
+    },
+    {
+     "t": 1.5,
+     "block": "C4_cortical",
+     "material": 3,
+     "rel": 1.3234734743144803e-06,
+     "noise_rel": 5.876593154577779e-07,
+     "stress_scale": 2.21598277224,
+     "judged": true,
+     "required": true,
+     "control": "gate"
+    },
+    {
+     "t": 1.5,
+     "block": "C3_trabecular",
+     "material": 4,
+     "rel": 1.0853227885939853e-06,
+     "noise_rel": 1.2690853692062894e-07,
+     "stress_scale": 0.0651666388655,
+     "judged": true,
+     "required": true,
+     "control": "gate"
+    },
+    {
+     "t": 1.5,
+     "block": "C4_trabecular",
+     "material": 4,
+     "rel": 6.977974009314491e-07,
+     "noise_rel": 1.5913606109950084e-07,
+     "stress_scale": 0.0325809360508,
+     "judged": true,
+     "required": true,
+     "control": "gate"
+    },
+    {
+     "t": 1.5,
+     "block": "disc_or_facet_mat5",
+     "material": 5,
+     "rel": 1.4338722871753408e-06,
+     "noise_rel": 3.1780205894379175e-07,
+     "stress_scale": 0.00282353053092,
+     "judged": true,
+     "required": false,
+     "control": "gate"
+    },
+    {
+     "t": 1.5,
+     "block": "cage_mix_0.25",
+     "material": 29,
+     "rel": 5.8438315780266605e-05,
+     "noise_rel": 4.273340090399869e-05,
+     "stress_scale": 0.000138448805394,
+     "judged": false,
+     "required": false,
+     "control": "gate"
+    },
+    {
+     "t": 1.5,
+     "block": "cage_mix_0.5",
+     "material": 30,
+     "rel": 4.852704638774155e-05,
+     "noise_rel": 3.152371381936838e-05,
+     "stress_scale": 0.00216516458853,
+     "judged": false,
+     "required": false,
+     "control": "gate"
+    },
+    {
+     "t": 1.5,
+     "block": "cage_mix_0.75",
+     "material": 31,
+     "rel": 3.879938646467735e-05,
+     "noise_rel": 3.1585611518056025e-05,
+     "stress_scale": 0.00208827850312,
+     "judged": false,
+     "required": false,
+     "control": "gate"
+    },
+    {
+     "t": 1.5,
+     "block": "cage_mix_1.0",
+     "material": 32,
+     "rel": 1.2538935585839615e-05,
+     "noise_rel": 8.287006122911149e-06,
+     "stress_scale": 0.00688641219448,
+     "judged": true,
+     "required": false,
+     "control": "gate"
+    },
+    {
+     "t": 1.99545528,
+     "block": "C3_cortical",
+     "material": 3,
+     "rel": 6.0061662067522e-06,
+     "noise_rel": 7.456275791149348e-07,
+     "stress_scale": 3.27281935339,
+     "judged": true,
+     "required": true,
+     "control": "gate",
+     "control_rel": 0.0007658068860712117
+    },
+    {
+     "t": 1.99545528,
+     "block": "C4_cortical",
+     "material": 3,
+     "rel": 1.5656693709979047e-06,
+     "noise_rel": 5.882163391549949e-07,
+     "stress_scale": 2.21378421585,
+     "judged": true,
+     "required": true,
+     "control": "gate",
+     "control_rel": 0.0003527886790514205
+    },
+    {
+     "t": 1.99545528,
+     "block": "C3_trabecular",
+     "material": 4,
+     "rel": 9.86619643033721e-07,
+     "noise_rel": 1.2692215293238973e-07,
+     "stress_scale": 0.0651620340288,
+     "judged": true,
+     "required": true,
+     "control": "gate",
+     "control_rel": 0.0010000281197682218
+    },
+    {
+     "t": 1.99545528,
+     "block": "C4_trabecular",
+     "material": 4,
+     "rel": 8.042496247145934e-07,
+     "noise_rel": 1.5984378505510722e-07,
+     "stress_scale": 0.0324354002267,
+     "judged": true,
+     "required": true,
+     "control": "gate",
+     "control_rel": 0.0009999972216706721
+    },
+    {
+     "t": 1.99545528,
+     "block": "disc_or_facet_mat5",
+     "material": 5,
+     "rel": 1.6939644347197035e-06,
+     "noise_rel": 3.1772262324743024e-07,
+     "stress_scale": 0.00282437885016,
+     "judged": true,
+     "required": true,
+     "control": "gate",
+     "control_rel": 0.0010003644134580008
+    },
+    {
+     "t": 1.99545528,
+     "block": "cage_mix_0.25",
+     "material": 29,
+     "rel": 5.416130389280668e-08,
+     "noise_rel": 4.206541424938576e-09,
+     "stress_scale": 1.30542967983,
+     "judged": true,
+     "required": true,
+     "control": "gate",
+     "control_rel": 0.00042363999784549554
+    },
+    {
+     "t": 1.99545528,
+     "block": "cage_mix_0.5",
+     "material": 30,
+     "rel": 6.806381942209666e-07,
+     "noise_rel": 6.077289144006466e-08,
+     "stress_scale": 1.03495550281,
+     "judged": true,
+     "required": true,
+     "control": "gate",
+     "control_rel": 0.0008366139791599392
+    },
+    {
+     "t": 1.99545528,
+     "block": "cage_mix_0.75",
+     "material": 31,
+     "rel": 5.951523547032933e-07,
+     "noise_rel": 6.1904979458273e-08,
+     "stress_scale": 0.979812072619,
+     "judged": true,
+     "required": true,
+     "control": "gate",
+     "control_rel": 0.0006404100210258706
+    },
+    {
+     "t": 1.99545528,
+     "block": "cage_mix_1.0",
+     "material": 32,
+     "rel": 2.3548529130003338e-07,
+     "noise_rel": 2.323017893273584e-08,
+     "stress_scale": 2.25078412204,
+     "judged": true,
+     "required": true,
+     "control": "gate",
+     "control_rel": 0.0005231902320868981
+    }
+   ],
+   "worst_rel_judged": 1.2538935585839615e-05,
+   "not_judged": [
+    "cage_mix_0.25 t 1.5",
+    "cage_mix_0.5 t 1.5",
+    "cage_mix_0.75 t 1.5"
+   ],
+   "no_control": [],
+   "verdict": "pass"
+  }
+ },
+ "verdict": "pass"
+}

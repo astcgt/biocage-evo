@@ -184,11 +184,11 @@ class Pass:
         if self.rmap_law and not self.pt:
             # option friction_anchor='return_map_law' (plan item V6, found 2026-12-23): the return mapping with the normal of
             # the FORCE LAW. sliding_fn splits the contact force with the interpolated vertex normal n at the closest point;
-            # the two rules above use the facet normal nrm. On a curved master surface the two differ (production cage:
-            # median 1.4 deg, largest 9 deg on nodes in contact), and an anchor placed with the facet normal gives a stick
+            # the two rules above use the facet normal nrm. On a curved master surface the two differ (design p014, two
+            # contact surfaces: median 1.3 to 1.5 deg, largest 7.3 to 9.0 deg on nodes in contact), and an anchor placed with the facet normal gives a stick
             # trial of k x (part of the closest-point vector tangential to n) instead of the stored force: in a static
-            # step (rounding 0.005 mm, gaps about 2e-3 mm) that is several times the friction limit, so every re-anchored
-            # node slips at once in a direction set by geometry, each increment starts with a residual that does not
+            # step (rounding 0.005 mm, gaps about 2e-3 mm) that is above the friction limit for 90 to 94 % of the nodes in
+            # contact (7 to 8 times for the median node), which slip at once in a direction set by geometry, each increment starts with a residual that does not
             # shrink with the increment size, and Newton can run into a repeating pattern that no cut removes.
             # Here a node that slipped keeps the stretch ft / k with ft = the part of its stored force tangential to n,
             # and every re-anchored node is put on the plane of its closest facet ALONG n: a node without a stored

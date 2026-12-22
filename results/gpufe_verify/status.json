@@ -14,8 +14,8 @@
   "V2": {
    "status": "FAILED_PART",
    "audit": "results/gpufe_verify/v2/GPUFE_V2B2_CONCLUSION_AUDIT.md",
-   "note": "V2a not started. V2b registered twice 2026-12-14: first not computable (16 of 48 units judged; designs chosen by file existence, most FEBio windows stopped early); second on 4 designs chosen from FEBio-only facts (12 fixed units, 131 states, sliding force 5.6-92.7 N): the node rule (contact_points=\"nodes\", the default point rule; run with the FEBio penalty rule and rounding 1e-5 mm, both non-default) not passed (max e_F 0.87, 11 of 12 units above 0.05); the integration-point laws (options, off by default, frictionless only) within 0.05 (master normal max 0.019, slave normal max 0.011). Tied interfaces and facet joints not tested (no force in the FEBio plot file). PI pending item 61",
-   "accepted": "V2b only (the node algorithm differs from FEBio in the contact resultant; the default stays the node algorithm): the general answer of the PI of 2026-12-22 (\"all as recommended\"), platform pending item 61, option A. V2a is not covered and is still to do"
+   "note": "V2a registered 2026-12-23 (GPUFE_V2A): passed with a proviso, see sub-item V2a. V2b registered twice 2026-12-14: first not computable (16 of 48 units judged; designs chosen by file existence, most FEBio windows stopped early); second on 4 designs chosen from FEBio-only facts (12 fixed units, 131 states, sliding force 5.6-92.7 N): the node rule (contact_points=\"nodes\", the default point rule; run with the FEBio penalty rule and rounding 1e-5 mm, both non-default) not passed (max e_F 0.87, 11 of 12 units above 0.05); the integration-point laws (options, off by default, frictionless only) within 0.05 (master normal max 0.019, slave normal max 0.011). Tied interfaces and facet joints not tested (no force in the FEBio plot file). PI pending item 61",
+   "accepted": "V2b only (the node algorithm differs from FEBio in the contact resultant; the default stays the node algorithm): the general answer of the PI of 2026-12-22 (\"all as recommended\"), platform pending item 61, option A. V2a is not part of this acceptance (registered 2026-12-23, sub-item V2a)"
   },
   "V3": {
    "status": "PASSED",
@@ -124,6 +124,13 @@
    "sub_item_of": "V5",
    "status": "PASSED",
    "audit": "results/gpufe_verify/v2/GPUFE_STAGE1A_CONCLUSION_AUDIT.md"
+  },
+  "V2a": {
+   "sub_item_of": "V2",
+   "status": "PASSED",
+   "audit": "results/gpufe_verify/v2/GPUFE_V2A_CONCLUSION_AUDIT.md",
+   "caveat": "passed by the rule of its registration with this proviso: only the element stress was compared (FEBio node positions of the same state put into gpufe; 2 designs not used in development, 3 states each up to t 2, 51 judged block-states, largest relative difference 1.41e-5 against the threshold 1e-4, 0.1 % material controls read 3.5e-4 to 1.0e-3); the assembly of the nodal internal forces was not compared independently; the resultant on the driven rigid bodies is reported and not judged; the cage blocks carry load only in the last state; 3 cage blocks of p146 at t 1.5 were not judged (noise floor above the rule)",
+   "caveat_zh": "照註冊寫死的規則通過，帶但書：只比元素應力（把 FEBio 同一狀態的節點座標放進 gpufe；2 個沒有用來開發的設計，各 3 個狀態，只到 t 2；有判的 51 個「元素塊 × 狀態」最大相對差 1.41e-5，門檻 1e-4；0.1 % 材料差的對照讀到 3.5e-4 到 1.0e-3）；節點內力的組裝沒有獨立比對；受驅動剛體的合力只列出、不進判定；籠子的塊只有最後一個狀態受力；p146 在 t 1.5 的 3 個籠子塊因噪音底超過規則沒有判"
   }
  },
  "registered": [
@@ -276,6 +283,12 @@
    "item": "V5",
    "verdict": "算不出",
    "audit": "results/gpufe_verify/v2/GPUFE_V5F_CONCLUSION_AUDIT.md"
+  },
+  {
+   "name": "V2A",
+   "item": "V2",
+   "verdict": "通過",
+   "audit": "results/gpufe_verify/v2/GPUFE_V2A_CONCLUSION_AUDIT.md"
   }
  ]
 }

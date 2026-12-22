@@ -11,10 +11,12 @@ S = json.load(open(os.path.join(V, 'status.json'))); it = S['items']; sub = S['s
 key = lambda k: int(re.sub(r'\D', '', k))
 passed = sorted((k for k, v in it.items() if v['status'] == 'PASSED'), key=key); subp = sorted(k for k, v in sub.items() if v['status'] == 'PASSED')
 failed = sorted((k for k, v in it.items() if v['status'].startswith('FAILED')), key=key)
-en = (f"Of the {len(it)} numbered items {len(passed)} passed in full ({', '.join(passed)})" + (f" and {len(subp)} sub-item passed ({', '.join(subp)})" if subp else ''))
+en = (f"Of the {len(it)} numbered items {len(passed)} passed in full ({', '.join(passed)})" + (f" and {len(subp)} sub-item{'s' if len(subp) > 1 else ''} passed ({', '.join(subp)})" if subp else ''))
 zh = f"{len(it)} 個編號裡 {len(passed)} 個全過（{'、'.join(passed)}）" + (f"，另有子項 {'、'.join(subp)} 通過" if subp else '') + (f"；{'、'.join(failed)} 有不通過的部分" if failed else '')
 cav = [k for k in passed if it[k].get('caveat')]                      # a passed item with a history that every record must state
 if cav: en += '; ' + '; '.join(f"{k}: {it[k]['caveat']}" for k in cav); zh += '；' + '；'.join(f"{k}：{it[k]['caveat_zh']}" for k in cav)
+cavs = [k for k in subp if sub[k].get('caveat')]                      # a passed sub-item with a proviso written in its registration
+if cavs: en += '; ' + '; '.join(f"{k}: {sub[k]['caveat']}" for k in cavs); zh += '；' + '；'.join(f"{k}：{sub[k]['caveat_zh']}" for k in cavs)
 print(en); print(zh); print('not passed or open:', ', '.join(f"{k} {v['status']}" for k, v in sorted(it.items(), key=lambda kv: key(kv[0])) if v['status'] != 'PASSED'))
 acc = [k for k, v in sorted(it.items(), key=lambda kv: key(kv[0])) if v.get('accepted')]          # a failure the PI accepted in writing (plan section 8)
 if acc: print('failure accepted in writing by the PI:', '; '.join(f"{k}: {it[k]['accepted']}" for k in acc))
