@@ -22,7 +22,7 @@ class_ok() { python -c "import json,sys; S=json.load(open('human_study/current_s
 [ "$MODE" = fric ] || [ "$MODE" = tied ] || { echo "usage: r2_lane.sh fric <gpu> <insertion set> <id>... | tied <gpu> <prerun set> <split set> <design.json> <id>..."; exit 2; }
 
 if [ "$MODE" = fric ]; then
-  S=$1; shift; WS=${S}rN; C=6; CAP=${R2_CAP_S:-21600}; WINDOWS=${R2_WINDOWS:-extension flexion}
+  S=$1; shift; WS=${S}rN; C=${R2_THREADS:-6}; CAP=${R2_CAP_S:-21600}; WINDOWS=${R2_WINDOWS:-extension flexion}     # 6 threads = the process-G lanes; R2_THREADS only for a test run that must fit a smaller gap in the quota
   exec >> $A/${S}_r2_lanes.log 2>&1
   class_ok $S && class_ok $WS || { echo "$(stamp) REFUSED: settings class of $S or $WS is not registered"; exit 3; }
   # window keys = the four keys of the platform runner (H51_KEY_ORDER) with the values of the registered WINDOW class; insertion environment = restart_env of the INSERTION class
