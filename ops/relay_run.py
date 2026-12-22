@@ -29,6 +29,10 @@ def run(cd, gpu, ncores, leg, plot=None):
     plot = plot or os.path.join(cd, 'case.xplt')
     if not os.path.isfile(plot): sys.exit(f'{cd} leg {leg}: plot file {plot} does not exist')
     if glob.glob(os.path.join(wd, '*.dmp')) or os.path.exists(os.path.join(wd, 'case.log')): sys.exit(f'{cd} leg {leg}: the leg folder already holds outputs')
+    legs = os.path.join(cd, 'relay_legs.json')                 # h24 covers the case and w_flexion, not the leg folders: the leg input must be the one the build gated
+    if os.path.isfile(legs):
+        want = (json.load(open(legs)).get('legs') or {}).get(leg, {}).get('restart_sha256')
+        if want != h24_preflight.sha(os.path.join(wd, 'restart.feb')): sys.exit(f'{cd} leg {leg}: restart.feb is not the input recorded by the build (relay_legs.json)')
     sha0 = h24_preflight.sha(arch)
     lock = open(os.path.join(P, 'human_study', '.cpu_launch.lock'), 'w'); fcntl.flock(lock, fcntl.LOCK_EX)
     busy = cpu_busy(); usable = [c for c in sorted(busy, key=busy.get) if busy[c] < 0.10 and c not in claimed_cores()]

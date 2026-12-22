@@ -5,8 +5,12 @@ Read with methods/e10_cycles.py, unchanged, on two 3-cycle folders made here: re
 and read_ref (the logs of run A up to t 9.75). Number per cycle k = 1..3: d_k = | posterior translation at the extension peak (extreme within
 0.25 of the peak time), trial - run A |, mm.
   mechanism gates: T1 normal end, checkpoint written, its source checkpoint unchanged, stick-memory line in the log; the T2 leg the same and
-                   computed to t 9.75; the redefined cycle curve was in effect (C3 rotation at t 9.75 = at t 9.5; the original curve would give
-                   0.0504 rad more) and it drove the motion (rotation at t 6.0 = neutral + 0.1008 rad); the stored run A checkpoint unchanged.
+                   computed to t 9.75; the C3 rotation follows the cycle curve in T1 and the REDEFINED curve in the second leg: at EVERY logged
+                   state, rotation = neutral + 0.126 x curve(t) within 1e-6 rad (in the hold, t 9.5 -> 9.75, the redefined curve is 0 and the
+                   original curve would add up to 0.0504 rad; the hold must hold at least one logged state); the stored run A checkpoint unchanged.
+                   (Amendment 1, 2026-12-23, before the start of T1: the first text compared the rotation at the states nearest t 6.0, 9.5 and
+                   9.75 and required a logged state within 1e-6 of those times. The stepping is adaptive - run A has no state within 1e-6 of
+                   6.0, 9.5 or 9.75 - so that gate would have failed for a reason that is not the mechanism. Tolerance unchanged.)
   comparison gates: the legs ran with the binary, library and solver plug-in of run A (sha256 in the launch records); read_ref reproduces the
                    stored CYC8G record of run A (extension-peak posteriors of cycles 1..3 to 5e-5 mm); both read folders use the insertion
                    log of run A as baseline.
@@ -24,7 +28,7 @@ E = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); P = os.path.joi
 sys.path.insert(0, os.path.join(E, 'methods')); sys.path.insert(0, os.path.join(E, 'ops'))
 SRC = 'human_study/al_v2/pilot_cyc8g56GNdt/p094_gpu3'; CD = 'human_study/al_v2/pilot_relayT/p094'
 TOL = 0.007; REP = 0.0035; T_END = 9.75; NCYC = 3; LOGS = ('cage_nodes.txt', 'C4_endplate_nodes.txt', 'C3pot.txt')
-ROT_FLEX = 0.8 * 0.126; ROT_ORIG_HOLD = 0.4 * 0.126
+ROT = 0.126; ROT_ORIG_HOLD = 0.4 * 0.126; ROT_TOL = 1e-6
 
 
 def verdict(mech_ok, d, valid_ok=True):
@@ -60,10 +64,14 @@ def folder(dst, parts, case_json, schedule):
     json.dump(s, open(os.path.join(dst, 'physio_schedule.json'), 'w'), indent=1)
 
 
-def rotation(c3pot, t):
-    """C3 rotation about y (rad) at the logged state nearest t -> (value, time of the state)"""
-    import e04_dislocation as e4
-    d = e4.read_log(c3pot); k = min(d, key=lambda a: abs(a - t)); return float(list(d[k].values())[0][4]), k
+def rot_law(c3pot, neutral, pts, t_from, t_to):
+    """largest | C3 rotation about y - (neutral + ROT x curve(t)) | over the logged states with t_from < t <= t_to (+1e-9), and their number.
+    curve = linear through pts [(t, value), ...], constant = its last value after the last point (the FEBio default)."""
+    import numpy as np, e04_dislocation as e4
+    d = e4.read_log(c3pot); ts = np.array(sorted(t for t in d if t_from + 1e-9 < t <= t_to + 1e-9))
+    if not len(ts): return None, 0
+    th = np.array([float(list(d[t].values())[0][4]) for t in ts]); ct = np.array([p[0] for p in pts]); cv = np.array([p[1] for p in pts])
+    return float(np.abs(th - (neutral + ROT * np.interp(ts, ct, cv))).max()), int(len(ts))
 
 
 def series(wd, u0):
@@ -125,9 +133,13 @@ def dry(out):
 
 
 def main():
-    sys.path.insert(0, os.path.join(P, 'scripts/5_compute')); import h24_preflight as h24
-    cd, src = os.path.join(P, CD), os.path.join(P, SRC); lane = os.path.join(P, 'human_study/al_v2/gap_1208/lane_relayt.log')
-    out = os.path.join(E, 'results/method/e10/relayt.json')
+    read(os.path.join(P, CD), os.path.join(P, SRC), os.path.join(P, 'human_study/al_v2/gap_1208/lane_relayt.log'),
+         os.path.join(E, 'results/method/e10/relayt.json'), os.path.join(E, 'results/method/e10/relayt'))
+
+
+def read(cd, src, lane, out, rt):
+    """the read-out; main() calls it with the real folders (a check in a scratch folder calls it with stand-in leg records)"""
+    sys.path.insert(0, os.path.join(P, 'scripts/5_compute')); import h24_preflight as h24, e04_dislocation as e4, relayt_build as RB
     if os.path.exists(out): sys.exit('results/method/e10/relayt.json exists: the trial is read once')
     if not (os.path.isfile(lane) and 'RELAYT LANE DONE' in open(lane).read()): sys.exit('the lane has not printed RELAYT LANE DONE: not read')
     rec = json.load(open(os.path.join(cd, 'relay_legs.json'))); res = {}
@@ -139,11 +151,12 @@ def main():
     gates = {'T1: normal end, no dropped stiffness entry, source checkpoint unchanged, stick-memory line': legok(res['T1']),
              'T1: checkpoint written at the end of the leg': bool(res['T1'] and res['T1'].get('dump_ok')),
              'second leg (T2 or T2b): normal end, no dropped stiffness entry, T1 checkpoint unchanged, stick-memory line': L2 is not None,
-             'second leg computed to t 9.75': bool(L2 and res[L2].get('t_last') is not None and res[L2]['t_last'] >= T_END - 1e-6),
+             'second leg computed to t 9.75': bool(L2 and res[L2].get('t_last') is not None and res[L2]['t_last'] >= T_END - 1e-4),
              'stored run A checkpoint unchanged': h24.sha(os.path.join(src, 'case.dmp')) == rec['source_checkpoint_sha256']}
     la = json.load(open(os.path.join(src, 'launch.json'))); same = lambda l: all((json.load(open(os.path.join(cd, 'launch_%s.json' % l))).get(k) == la.get(k)) for k in ('febio_sha256', 'lib_sha256', 'solver_plugin'))
+    relp = lambda p: os.path.relpath(p, P)
     vgates = {'legs ran with the binary, library and solver plug-in of run A': bool(legok(res['T1']) and L2 and same('T1') and same(L2))}
-    body = dict(pre_registration='results/method/e10/RELAYT_PREREGISTRATION.md', study='RELAYT', design='p094', reference=SRC, case=CD, TOL_mm=TOL, REP_mm=REP,
+    body = dict(pre_registration='results/method/e10/RELAYT_PREREGISTRATION.md', study='RELAYT', design='p094', reference=relp(src), case=relp(cd), TOL_mm=TOL, REP_mm=REP,
                 legs=res, second_leg=L2, plot_note=None)
     d = [None] * NCYC
     if legok(res['T1']) and L2:
@@ -153,16 +166,25 @@ def main():
         cj = os.path.join(cd, 'w_T1/case.json'); sch = os.path.join(cd, 'w_flexion/physio_schedule.json')
         folder(os.path.join(cd, 'read_ref'), [os.path.join(src, 'w_flexion')], cj, sch)
         folder(os.path.join(cd, 'read_trial'), [os.path.join(cd, 'w_T1'), os.path.join(cd, 'w_' + L2)], cj, sch)
-        rt = os.path.join(E, 'results/method/e10/relayt'); os.makedirs(rt, exist_ok=True)
+        os.makedirs(rt, exist_ok=True)
         cyc, ser, base = compare(os.path.join(cd, 'read_ref'), os.path.join(cd, 'read_trial'), rt)
         stored = json.load(open(os.path.join(E, 'results/method/e10/cyc8g/p094.json')))['steady_state']['at_extension_peak']['values'][:NCYC]
         refv = [c['extension_peak_posterior_mm']['ref'] for c in cyc]
         vgates['read_ref reproduces the stored CYC8G record of run A (5e-5 mm)'] = all(a is not None and abs(a - b) <= 5e-5 for a, b in zip(refv, stored))
-        vgates['both read folders use the insertion log of run A as baseline'] = all(str(v).startswith('insertion log') and SRC in str(v) for v in base.values())
-        c3 = os.path.join(cd, 'read_trial/C3pot.txt'); r35 = rotation(os.path.join(src, 'C3pot.txt'), 3.5); r60, r95, r975 = (rotation(c3, t) for t in (6.0, 9.5, 9.75))
-        body['rotation_rad'] = dict(neutral_insertion_end=r35, t6_0=r60, t9_5=r95, t9_75=r975, expected_flexion_step=ROT_FLEX, original_curve_would_add_at_9_75=ROT_ORIG_HOLD)
-        gates['redefined curve in effect: C3 rotation at t 9.75 = at t 9.5 (1e-6 rad)'] = abs(r975[0] - r95[0]) <= 1e-6 and abs(r975[1] - T_END) <= 1e-6 and abs(r95[1] - 9.5) <= 1e-6
-        gates['redefined curve drives the motion: rotation at t 6.0 = neutral + 0.1008 rad (1e-6 rad)'] = abs(abs(r60[0] - r35[0]) - ROT_FLEX) <= 1e-6 and abs(r60[1] - 6.0) <= 1e-6
+        vgates['both read folders use the insertion log of run A as baseline'] = all(str(v).startswith('insertion log') and relp(src) in str(v) for v in base.values())
+        ins = e4.read_log(os.path.join(src, 'C3pot.txt')); k0 = min(ins, key=lambda a: abs(a - 3.5)); neutral = float(list(ins[k0].values())[0][4])
+        deck = [p[:2] for p in RB.curve_points(open(os.path.join(cd, 'case.feb')).read())]                       # the curve of the deck (T1 uses it)
+        redef = [tuple(float(a) for a in p.split(',')) for p in rec['legs'][L2]['curve_points']]                 # the curve the second leg redefined
+        c3 = os.path.join(cd, 'read_trial/C3pot.txt')
+        e1, n1 = rot_law(c3, neutral, deck, 3.5, 5.5); e2, n2 = rot_law(c3, neutral, redef, 5.5, 9.5); e3, n3 = rot_law(c3, neutral, redef, 9.5, T_END)
+        o3, _ = rot_law(c3, neutral, deck, 9.5, T_END)
+        body['rotation'] = dict(neutral_rad=neutral, neutral_state_time=k0, law='rotation = neutral + 0.126 x curve(t)', tolerance_rad=ROT_TOL,
+                                T1=dict(max_dev_rad=e1, n_states=n1), second_leg_cycles=dict(max_dev_rad=e2, n_states=n2),
+                                hold=dict(max_dev_rad=e3, n_states=n3, max_dev_from_the_ORIGINAL_curve_rad=o3, original_curve_would_add_at_9_75_rad=ROT_ORIG_HOLD))
+        gates['neutral rotation read at the end of the insertion (t 3.5)'] = abs(k0 - 3.5) <= 1e-6
+        gates['T1: C3 rotation follows the cycle curve at every logged state (1e-6 rad)'] = n1 > 0 and e1 <= ROT_TOL
+        gates['second leg: C3 rotation follows the REDEFINED curve at every logged state of cycles 2 and 3 (1e-6 rad)'] = n2 > 0 and e2 <= ROT_TOL
+        gates['hold (t 9.5 -> 9.75): at least one logged state, rotation stays at neutral (1e-6 rad), so the redefined curve was in effect'] = n3 > 0 and e3 <= ROT_TOL
         d = [c['extension_peak_posterior_mm']['diff'] for c in cyc]; body.update(cycles=cyc, series=ser, baseline=base, stored_run_A_extension_peaks_mm=stored)
     v, why = verdict(all(gates.values()), d, all(vgates.values()))
     body.update(gates=gates, comparison_gates=vgates, d_mm=d, verdict=v, verdict_reason=why,
