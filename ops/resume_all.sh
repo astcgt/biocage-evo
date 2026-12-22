@@ -625,3 +625,6 @@ done
 # MURAMPG (2026-12-23, pre-registration results/method/fric/MURAMPG_PREREGISTRATION.md): friction ramp test of the pass list from the process-G insertion,
 # three lanes, one design each (ops/murampg_start.sh waits for p131 run A and keeps the chosen GPU; a finished or live lane is not started again, a started step is never rerun)
 { grep -q "MURAMPG LANE DONE p036" $OLD/human_study/al_v2/pilot_murampGr_lane_p036.log 2>/dev/null && grep -q "MURAMPG LANE DONE p094" $OLD/human_study/al_v2/pilot_murampGr_lane_p094.log 2>/dev/null && grep -q "MURAMPG LANE DONE p110" $OLD/human_study/al_v2/pilot_murampGr_lane_p110.log 2>/dev/null; } || tmux has-session -t =biocage_murampg_start 2>/dev/null || tmux new-session -d -s biocage_murampg_start "cd '$EVO' && bash ops/murampg_start.sh"
+# RELAYT (2026-12-23, pre-registration results/method/e10/RELAYT_PREREGISTRATION.md; PI pending item 82, option A): relay trial on p094, one lane
+# (ops/relayt_lane.sh waits for the MURAMPG lanes and keeps its GPU; ONE start per leg: a leg that was started and has no end record is marked interrupted, not rerun)
+grep -q "RELAYT LANE DONE" $OLD/human_study/al_v2/gap_1208/lane_relayt.log 2>/dev/null || tmux has-session -t =biocage_relayt 2>/dev/null || tmux new-session -d -s biocage_relayt "cd '$EVO' && bash ops/relayt_lane.sh"

@@ -53,10 +53,9 @@ leg() {   # leg <name> <cap seconds> [plot file] -> 0 normal end with a checkpoi
 until grep -q "MURAMPG START DONE" $G/murampg_start.log 2>/dev/null; do sleep 300; done
 GPU=$(cat $G/relayt_gpu 2>/dev/null)
 while [ -z "$GPU" ]; do GPU=$(pick); [ -n "$GPU" ] || sleep 300; done
-if [ ! -f $G/relayt_gpu ]; then
-  echo $GPU > $G/relayt_gpu; echo "$(stamp) card $GPU taken"
-  gpusched add --res cpu --threads $C --ram 64 --project biocage --name hold_$S --cmd "bash scripts/5_compute/gpusched_hold.sh $S" > /dev/null 2>&1
-fi
+[ -f $G/relayt_gpu ] || { echo $GPU > $G/relayt_gpu; echo "$(stamp) card $GPU taken"; }
+# placeholder at every start of the lane (a placeholder ends with its tmux session, so a lane started again after a server restart has none)
+gpusched add --res cpu --threads $C --ram 64 --project biocage --name hold_$S --cmd "bash scripts/5_compute/gpusched_hold.sh $S" > /dev/null 2>&1
 leg T1 43200 || { echo "$(stamp) leg T1 has no normal end with a checkpoint: the relay mechanism is not shown; T2 not run"; done_lane; }
 grep -q '"archive_unchanged": true' $CD/resources_T1.json || { echo "$(stamp) the checkpoint T1 started from was changed by the run: T2 not run"; done_lane; }
 leg T2 86400; r2=$?
