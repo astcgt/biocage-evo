@@ -118,7 +118,7 @@ def build():
     fdt = os.path.join(E, 'results/method/e10/cyc8dt_summary.json'); CDT = json.load(open(fdt))['designs'] if os.path.exists(fdt) else {}
     CM = json.load(open(os.path.join(E, 'results/method/split/comp_by_design_merged.json')))   # QA D-20261217-20 (2026-12-21): the 8-cycle record that decided the class
     G8 = {}   # CYC8G / CYC8G2 run A records (process-G parent); used where collect_split.py wrote cycles_8_G
-    for f8, tag in (('cyc8g.json', 'CYC8G'), ('cyc8g2.json', 'CYC8G2')):
+    for f8, tag in (('cyc8g.json', 'CYC8G'), ('cyc8g2.json', 'CYC8G2'), ('cyc8g3.json', 'CYC8G3')):
         f8 = os.path.join(E, 'results/method/e10', f8); d8 = json.load(open(f8)) if os.path.exists(f8) else {}
         for q, x in (d8.get('designs') or {}).items(): G8[q] = (tag, (x.get('runs') or {}).get('A') or {})
     fmr = os.path.join(E, 'results/method/muramp/summary.json'); MR = {}

@@ -232,9 +232,9 @@ fix8 = {q: dict(x, runs=_f8.get('runs') or {}) for q, x in (_f8.get('designs') o
 # 通過 -> stays PASS (record run A); 算不出 -> [數值]/cycles-not-computable; 持續累積 -> DESIGN/cyclic-ratcheting; 超過位移限值 -> DESIGN/cyclic-displacement-limit;
 # 超過位移限值（下界）-> DESIGN/cyclic-displacement-limit-lowerbound; 不重現 -> [數值]/pass-not-reproduced. Used only when gate 2 of the read-out passed.
 cyc8g = {}
-for _f8 in ('cyc8g.json', 'cyc8g2.json'):   # CYC8G and CYC8G2 (PI pending item 69 甲: p066, p146, same method); each file needs its own gate 2
+for _f8 in ('cyc8g.json', 'cyc8g2.json', 'cyc8g3.json'):   # CYC8G, CYC8G2 (PI pending item 69 甲: p066, p146) and CYC8G3 (PI pending item 72 甲: p131), same method; each file needs its own gate 2
     CYC8G = os.path.join(E, 'results/method/e10', _f8); _c8g = json.load(open(CYC8G)) if os.path.exists(CYC8G) else {}
-    if (_c8g.get('gate2') or {}).get('ok'): cyc8g.update({q: dict(x, _pi=('PI 2026-12-18 第 69 題甲' if _f8 == 'cyc8g2.json' else 'PI 2026-12-17 第 68 題 (b)')) for q, x in (_c8g.get('designs') or {}).items() if x.get('verdict') not in ('無法判定', '作廢')})
+    if (_c8g.get('gate2') or {}).get('ok'): cyc8g.update({q: dict(x, _pi={'cyc8g2.json': 'PI 2026-12-18 第 69 題甲', 'cyc8g3.json': 'PI 2026-12-22 第 72 題甲'}.get(_f8, 'PI 2026-12-17 第 68 題 (b)')) for q, x in (_c8g.get('designs') or {}).items() if x.get('verdict') not in ('無法判定', '作廢')})
 CYC8G_CLASS = {'算不出': ('open', '[數值]/cycles-not-computable'), '持續累積': ('fail', 'DESIGN/cyclic-ratcheting'), '超過位移限值': ('fail', 'DESIGN/cyclic-displacement-limit'),
                '超過位移限值（下界）': ('fail', 'DESIGN/cyclic-displacement-limit-lowerbound'), '不重現': ('open', '[數值]/pass-not-reproduced'),
                '位移未讀': ('open', '[觀測]/cycles-displacement-not-read')}   # 2026-12-18 pre-read correction (QA D-20261218-19 b); a void read-out (作廢, gate 2 failed) changes nothing (D-20261218-16)
