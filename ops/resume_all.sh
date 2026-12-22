@@ -615,6 +615,8 @@ done
 for pg in p094:3 p110:5 p036:6; do p=${pg%:*}; g=${pg#*:}
   grep -q "CYC8G LANE DONE" $OLD/human_study/al_v2/gap_1208/lane_cyc8g_${p}_B.log 2>/dev/null || tmux has-session -t =biocage_cyc8g_${p}_B 2>/dev/null || tmux new-session -d -s biocage_cyc8g_${p}_B "cd '$EVO' && bash ops/cyc8g_lane.sh $p B $g 4"
 done
+# CYC8G3 (2026-12-23, results/method/e10/CYC8G3_PREREGISTRATION.md): p131 run A and run B (ops/cyc8g3_start.sh keeps the chosen GPU; one start per run)
+{ grep -q "CYC8G LANE DONE" $OLD/human_study/al_v2/gap_1208/lane_cyc8g_p131_A.log 2>/dev/null && grep -q "CYC8G LANE DONE" $OLD/human_study/al_v2/gap_1208/lane_cyc8g_p131_B.log 2>/dev/null; } || tmux has-session -t =biocage_cyc8g3_start 2>/dev/null || tmux new-session -d -s biocage_cyc8g3_start "cd '$EVO' && bash ops/cyc8g3_start.sh"
 # CYC8G stage-2 follow-up (2026-12-22): waits for the three run B lanes, then runs the read program once (ops/cyc8g_stage2_finish.sh, done markers)
 [ -f $OLD/human_study/al_v2/gap_1208/cyc8g_stage2/read.done ] || tmux has-session -t =biocage_cyc8g_finish 2>/dev/null || tmux new-session -d -s biocage_cyc8g_finish "cd '$EVO' && bash ops/cyc8g_stage2_finish.sh read"
 # F13FRIC (2026-12-22, pre-registration results/method/fric/F13FRIC_PREREGISTRATION.md): the starter starts four lanes, one design each (amendment of 2026-12-23: no wait for the last CYC8G run B lane, the quota check stays)
