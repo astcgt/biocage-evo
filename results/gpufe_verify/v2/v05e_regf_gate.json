@@ -1,0 +1,63 @@
+{
+ "prov": {
+  "time": "2026-12-23 00:25:53",
+  "git": "541024c",
+  "dirty_gpufe": true,
+  "inputs": {
+   "biocage-evo/results/gpufe_verify/v2/runs/v15_reg_s035/case.feb": "c2c1c39f3e62963132860852c7a826f6d665855fd0981f627fdadc0355873584",
+   "biocage-evo/results/gpufe_verify/v2/runs/v05c_reg_fl/case.feb": "2a9b981c0f752b44ef1ca45dad8ced28d37d9d5e50dd9b44d06819789bdc5b2a"
+  },
+  "opts": {
+   "seeds": [
+    41,
+    42,
+    43
+   ]
+  },
+  "gpu": "0"
+ },
+ "rule": {
+  "check1_below": 1e-12,
+  "check2_control": 1e-06,
+  "check2_band": 0.1,
+  "check3_within": 1e-08,
+  "check3_min_term": 1e-06
+ },
+ "check1": {
+  "ok": true,
+  "all_frozen": [
+   3.681240531012915e-16,
+   3.7734475968828754e-16,
+   3.9998852654827796e-16
+  ]
+ },
+ "check2": {
+  "ok": true,
+  "control": [
+   9.999999999030981e-07,
+   1.0000000000035562e-06,
+   9.99999999914142e-07
+  ]
+ },
+ "check3": {
+  "ok": true,
+  "by_seed": {
+   "41": {
+    "d_s": 0.001202236184824217,
+    "p": 0.0012022361848242245,
+    "d_g": 3.781887714567406e-16
+   },
+   "42": {
+    "d_s": 0.001231632969290849,
+    "p": 0.0012316329692908501,
+    "d_g": 3.8393072064227076e-16
+   },
+   "43": {
+    "d_s": 0.0019279779826479142,
+    "p": 0.0019279779826479276,
+    "d_g": 3.672057889347657e-16
+   }
+  }
+ },
+ "pass": true
+}
