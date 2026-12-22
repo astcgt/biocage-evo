@@ -16,6 +16,8 @@ zh = f"{len(it)} 個編號裡 {len(passed)} 個全過（{'、'.join(passed)}）"
 cav = [k for k in passed if it[k].get('caveat')]                      # a passed item with a history that every record must state
 if cav: en += '; ' + '; '.join(f"{k}: {it[k]['caveat']}" for k in cav); zh += '；' + '；'.join(f"{k}：{it[k]['caveat_zh']}" for k in cav)
 print(en); print(zh); print('not passed or open:', ', '.join(f"{k} {v['status']}" for k, v in sorted(it.items(), key=lambda kv: key(kv[0])) if v['status'] != 'PASSED'))
+acc = [k for k, v in sorted(it.items(), key=lambda kv: key(kv[0])) if v.get('accepted')]          # a failure the PI accepted in writing (plan section 8)
+if acc: print('failure accepted in writing by the PI:', '; '.join(f"{k}: {it[k]['accepted']}" for k in acc))
 if '--check' not in sys.argv: raise SystemExit(0)
 bad = []
 def verdict_of(p):
