@@ -94,3 +94,11 @@ R2IO 依事先寫死的規則，第一次嘗試判「未接通」：五格裡有
 - 第五段「參照已驗證」那一行是我自己的宣告；檢查工具把它標成「人工覆核」，沒有替我確認。
 - 本檔開頭的稽核時間 05:52 是建立範本的時刻；內容是在 05:5x 讀完紀錄之後填的。
 
+## 補記二（2026-12-23 07:2x，判定不變；更正第六段最後一條）
+
+- 第六段寫「本次的 gpufe 結果不對應任何一個 commit」。這句只對 p901 那一次成立。我把兩份啟動紀錄裡的檔案 sha256 逐一和 commit 比過：
+  - p901（03:52 啟動）：`gpufe/contact.py` 與 commit 4295325（04:01）不同，`gpufe/solver.py`、`gpufe/contact.py` 與更早的 859ad6d 不同 → 不對應任何一個 commit。
+  - p913（05:38 啟動）：16 個 gpufe 檔全部與 commit add0f3c（05:20）相同 → **對應 add0f3c**。05:41 的 commit 9b2a8bc 改了 `gpufe/newton.py` 與 `gpufe/verify/v20_window.py`，那時 p913 的行程已經載入完畢（啟動紀錄的雜湊是載入前算的）。
+- 證據：work/round2/io_check_1223/markers/gpufe_p901_extension.started、work/round2/io_check_1223/markers/gpufe_p913_extension.started。
+- 這一項不影響任何一格的判定；它只改「gpufe 用的是哪一版程式」的說法。
+
