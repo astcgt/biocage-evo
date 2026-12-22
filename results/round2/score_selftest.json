@@ -1,0 +1,84 @@
+{
+ "written": "2026-12-23 03:39",
+ "checks": {
+  "archive_counts_match_the_frozen_baseline": true,
+  "descriptor_scale_reproduced": true,
+  "novelty_floor_reproduced": true,
+  "an_archive_mesh_is_never_new": true,
+  "card_rule": true,
+  "fisher_reproduces_the_detectable_gaps": true
+ },
+ "archive": {
+  "designs": 149,
+  "meshes": 101,
+  "frozen_designs": 149,
+  "frozen_meshes": 101,
+  "mean_max_abs_diff": 4.756127374050401e-06,
+  "sd_max_abs_diff": 4.961705047712428e-06,
+  "floor_recomputed": 0.9074,
+  "floor_frozen": 0.9074
+ },
+ "fisher": {
+  "7": [
+   {
+    "b": 4,
+    "r": 0,
+    "p": 0.035,
+    "p_one_less": 0.0962
+   },
+   {
+    "b": 6,
+    "r": 1,
+    "p": 0.0146,
+    "p_one_less": 0.0513
+   },
+   {
+    "b": 7,
+    "r": 2,
+    "p": 0.0105,
+    "p_one_less": 0.0513
+   }
+  ],
+  "14": [
+   {
+    "b": 4,
+    "r": 0,
+    "p": 0.0489,
+    "p_one_less": 0.1111
+   },
+   {
+    "b": 6,
+    "r": 1,
+    "p": 0.0384,
+    "p_one_less": 0.0824
+   },
+   {
+    "b": 8,
+    "r": 2,
+    "p": 0.023,
+    "p_one_less": 0.0516
+   }
+  ],
+  "21": [
+   {
+    "b": 5,
+    "r": 0,
+    "p": 0.0239,
+    "p_one_less": 0.0535
+   },
+   {
+    "b": 6,
+    "r": 1,
+    "p": 0.0465,
+    "p_one_less": 0.0918
+   },
+   {
+    "b": 8,
+    "r": 2,
+    "p": 0.0335,
+    "p_one_less": 0.065
+   }
+  ]
+ },
+ "pass": true
+}

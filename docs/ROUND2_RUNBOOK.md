@@ -1,0 +1,182 @@
+# Round 2 runbook: from a design idea to a read-out, on two solvers
+
+Written 2026-12-23. Design of the round: `docs/ROUND2_ARCHITECTURE.md`. Frozen rules: `results/round2/prereg.json` and its amendments.
+This file says which command does which step, what each step writes, and what is not built yet.
+
+Picture: a round is a production line with stations. A design enters as a description. Station by station it becomes
+a mesh, an input deck, a solver run and a read-out record. Every station is a program. No station is a language model, except the
+four roles that write ideas, cards and specifications. Program judges score what the roles write.
+
+## 1. The line at a glance
+
+| Station | Program | Input | Output |
+|---|---|---|---|
+| Configure the round | `ops/r2_round.py init <batch> --round N` | - | `work/round2/<batch>/config.json` (sets, heights, seeds, cues, models, material genes of grammar designs) |
+| Arm A (estimator search) | `ops/r2_round.py arm-a <batch>` -> `ops/propose_round.py` | archive tables | `A/proposals.json` (4 designs x 2 heights + 2 replicates) |
+| Arm R (random control) | `ops/r2_round.py arm-r <batch>` -> `ops/grammar_random.py`, `ops/geom_compile.py` | seed | `R/proposals.json`, 7 specifications that compile at both heights |
+| Arm B (ideation chain) + audit lane | `ops/r2_round.py arm-b <batch>` -> `ops/r2_ideation.py` | role prompts | `B/ideas`, `B/tags`, `B/cap.json`, `B/cards` (hashed), `B/mentor`, `B/lot.json`, `B/audit.json`, `B/isolation.json`, `B/proposals.json` |
+| One proposal file | `ops/r2_round.py merge <batch>` | the three files | `proposals_all.json` with the SHA-256 of every source |
+| Case ids | `ops/r2_round.py ids <batch>` -> `ops/alloc_case_ids.py` | proposals | rows in `results/round2/case_ids.json` (p150 and up) |
+| Design files | `ops/r2_round.py designs <batch>` -> `ops/r2_eval.py designs` | proposals + ids | `designs/<label>.design.json`, `designs.json` |
+| Decks | `ops/r2_round.py build <batch>` -> platform `h63_new_design_runner.py build` / `build-tied` | design files | case folders with `case.feb`, checks R17 and h24 passed |
+| Lanes (FEBio + cuDSS) | `ops/r2_round.py pump <batch> --go` -> platform `h63 launch` (prints) -> `ops/r2_start.sh` -> `ops/r2_lane.sh` | built cases | run folders; tied screening first, friction after it |
+| The same decks on gpufe | `ops/r2_round.py gpufe <batch> --go` -> `ops/r2_gpufe_lane.sh` | window decks | gpufe run folders + case folders in `work/round2/<batch>/gpufe_cases/` |
+| Read-out | `ops/r2_round.py read <batch>` -> `ops/r2_eval.py read` | finished windows | `results/round2/eval/<batch>/<case>_<window>_<backend>.json` |
+| Program judges | `ops/r2_round.py score <batch>` -> `ops/r2_score.py` | designs, chain tables | `novelty.json`, `cards_scored.json`, `arms.json` |
+| Process checks | `ops/r2_round.py check <batch>` | everything above | `checks.json` (proposal provenance, cards before start, isolation) |
+
+`ops/r2_round.py status <batch>` prints where the round is. Every step has a marker file. A finished step is not run again.
+After a stop (usage limit, restart) give the same command again.
+
+## 2. The two solvers and the one contract
+
+`python ops/r2_eval.py contract` prints the contract. Short form:
+
+- The unit of exchange is a **window case folder**: `w_<window>/case.feb` (the whole deck) and the solver's output files
+  `case.xplt`, `C3pot.txt`, `cage_nodes.txt`, `C4_endplate_nodes.txt`, `drive.txt`.
+- **FEBio + cuDSS** (`ops/r2_lane.sh`): insertion run, checkpoint at t 3.5, window case built from the checkpoint, window run.
+  It is the solver of record. Only its results go to the verdict chain.
+- **gpufe** (`ops/r2_gpufe_lane.sh`): reads the same `case.feb`, solves from t 0 to the end, writes the same output files.
+  `ops/r2_eval.py gpufe-case` lays its output out as a case folder. Restriction R04 holds: a gpufe result ranks nothing and gives no verdict.
+- **One read-out program for both**: `ops/r2_eval.py read --backend febio_cudss | gpufe`. The two records have the same fields.
+  A record says which solver made it and what it may be used for.
+
+## 3. Rules the programs enforce
+
+- A lane starts FEBio only after `wait_quota.sh` (32-core account quota). `ops/r2_start.sh` registers a placeholder in the shared scheduler.
+- A lane takes a card that has no process and no owner, in the order 3, 5, 4, 1, 6. Cards 0 and 2 are never taken.
+- One start per step. A step that was started and has no end record is marked interrupted and is not run again.
+- The platform runner's `launch` only prints (PI 2026-12-11, item 43 U3). The round driver starts the printed lane command.
+- A compiled mesh passes the launch gate by rebuild: family mesh by the current h12, then the stored specification by the current compiler, then array comparison.
+- The naive and tagger processes run in empty folders outside both repositories. The isolation check reads their session logs. A process that used the web, a connector, a skill or a path outside its folder is dropped before the tag cap.
+- A card is hashed and time-stamped when the senior writes it. `check` compares the stamp with the first start of the design and its twin.
+- `score arms` reads the verdict chain's tables only. Nothing is claimed before 14 designs per arm.
+
+## 4. Start of round 1 (not done yet)
+
+```
+python ops/r2_round.py init r1 --round 1
+python ops/r2_round.py arm-a r1 && python ops/r2_round.py arm-r r1 && python ops/r2_round.py arm-b r1
+python ops/r2_round.py merge r1 && python ops/r2_round.py ids r1 && python ops/r2_round.py designs r1
+python ops/r2_round.py build r1
+python ops/r2_round.py pump r1 --go          # repeat until every lane has ended
+python ops/r2_round.py read r1 && python ops/r2_round.py score r1 && python ops/r2_round.py check r1
+```
+
+Before the first `pump --go`: commit the batch folder (cards and proposals must be on record before any run), and add the round's
+sets to the verdict chain's set lists (`results/round2/chain_set_lines_prepared.txt`, 11 lines, prepared and not applied).
+
+## 5. What is tested and how
+
+| Part | Test | Result 2026-12-23 |
+|---|---|---|
+| Scorer | `python ops/r2_score.py selftest` | archive 149 designs / 101 meshes, frozen scale and novelty floor 0.9074 reproduced, card rule, Fisher numbers of amendment c |
+| Ideation chain (program steps) | `python ops/r2_ideation.py selftest` (stand-in role program) | cap, replacements, card stamps, compile at two heights, lot, audit lane, isolation check with negative cases |
+| Round driver | `python ops/r2_round.py selftest` (stand-in roles, private id table) | merge, ids, design files, lane order, novelty order, checks with negative cases |
+| Real role command line | batch `sample_1223`: one naive process, one tagger process | both ran, session logs parsed, isolation clean |
+| Launch gate for compiled meshes | platform `tests/property/test_x10_compiled_mesh_gate.py` | 6 tests with deliberately broken twins |
+| Both solvers, one design | pre-registered I/O check `results/round2/R2IO_PREREGISTRATION.md` | see `results/round2/R2IO_CONCLUSION_AUDIT.md` |
+
+## 6. Not built, or open
+
+- Round 1 has not started. No round-2 case id is handed out.
+- Tied screening of a compiled design: deck built and gated, never run. Retarget passes (split_b, split_c) are built by hand after the read-out.
+- gpufe: tied decks of new designs diverge (verification items V5 / V6), so the gpufe lane takes friction windows only. It has no checkpoint reader, so each run starts at t 0.
+- No small-step replacement class for the round-2 window set (open point U6). No 8-cycle stage for new designs.
+- Replicate decks of arm A get their own case id. How a replicate is named in the read-out is open (U8).
+- When the mentor's specification changes the mechanism tag, the idea leaves the draw. The return loop to the mentor is not automatic.
+- The shared scheduler has no command to withdraw a queued placeholder. A lane that is stopped and started again leaves a second placeholder until it ends.
+- An "empty" role process still loads the account's global instruction file, connectors and skills. The isolation check sees every tool call, not what the model was shown at start.
+- The material genes of grammar designs (arms B, R, audit lane) are the archive medians. This is an implementer's choice that waits for the PI.
+
+---
+
+# 第二輪操作手冊：一個設計點子怎麼走到讀數，兩種求解器都走得通
+
+寫於 2026-12-23。這一輪的設計在 `docs/ROUND2_ARCHITECTURE.md`。凍結的規則在 `results/round2/prereg.json` 與它的修訂。
+本檔說明每一步由哪個指令做、每一步寫出什麼、哪些還沒做。
+
+比喻：一輪就像一條有工作站的生產線。設計以一段描述進來，一站一站變成網格、輸入檔、求解器運算、讀數紀錄。
+每一站都是程式。只有寫點子、實驗卡、規格的四個角色是語言模型。角色寫的東西由程式裁判計分。
+
+## 1. 整條線一覽
+
+| 工作站 | 程式 | 輸入 | 輸出 |
+|---|---|---|---|
+| 設定這一輪 | `ops/r2_round.py init <批次> --round N` | - | `work/round2/<批次>/config.json`（集合、高度、亂數種子、聯想提示、模型、文法設計的材料基因） |
+| A 臂（估計器搜尋） | `ops/r2_round.py arm-a <批次>` -> `ops/propose_round.py` | 檔案庫的表 | `A/proposals.json`（4 個設計 x 2 個高度 + 2 個重複） |
+| R 臂（隨機對照） | `ops/r2_round.py arm-r <批次>` -> `ops/grammar_random.py`、`ops/geom_compile.py` | 種子 | `R/proposals.json`，7 份在兩個高度都編譯得過的規格 |
+| B 臂（點子鏈）與稽核道 | `ops/r2_round.py arm-b <批次>` -> `ops/r2_ideation.py` | 角色提示 | `B/ideas`、`B/tags`、`B/cap.json`、`B/cards`（有雜湊）、`B/mentor`、`B/lot.json`、`B/audit.json`、`B/isolation.json`、`B/proposals.json` |
+| 合成一份提案檔 | `ops/r2_round.py merge <批次>` | 三份提案檔 | `proposals_all.json`，記下每個來源檔的 SHA-256 |
+| 案例編號 | `ops/r2_round.py ids <批次>` -> `ops/alloc_case_ids.py` | 提案 | `results/round2/case_ids.json` 的列（p150 起） |
+| 設計檔 | `ops/r2_round.py designs <批次>` -> `ops/r2_eval.py designs` | 提案 + 編號 | `designs/<標籤>.design.json`、`designs.json` |
+| 輸入檔 | `ops/r2_round.py build <批次>` -> 平台 `h63_new_design_runner.py build`／`build-tied` | 設計檔 | 案例資料夾與 `case.feb`，R17 與 h24 兩個檢查通過 |
+| 跑道（FEBio + cuDSS） | `ops/r2_round.py pump <批次> --go` -> 平台 `h63 launch`（只印）-> `ops/r2_start.sh` -> `ops/r2_lane.sh` | 建好的案例 | 運算資料夾；先黏死篩選，再摩擦 |
+| 同一批輸入檔交給 gpufe | `ops/r2_round.py gpufe <批次> --go` -> `ops/r2_gpufe_lane.sh` | 窗口輸入檔 | gpufe 運算資料夾，以及 `work/round2/<批次>/gpufe_cases/` 的案例資料夾 |
+| 讀數 | `ops/r2_round.py read <批次>` -> `ops/r2_eval.py read` | 跑完的窗口 | `results/round2/eval/<批次>/<案例>_<窗口>_<求解器>.json` |
+| 程式裁判 | `ops/r2_round.py score <批次>` -> `ops/r2_score.py` | 設計、判定鏈的表 | `novelty.json`、`cards_scored.json`、`arms.json` |
+| 流程檢查 | `ops/r2_round.py check <批次>` | 以上全部 | `checks.json`（提案來源、實驗卡先於起跑、隔離） |
+
+`ops/r2_round.py status <批次>` 印出這一輪走到哪裡。每一步都有標記檔。做完的步驟不會再做一次。
+中斷之後（用量上限、重開機）再下同一個指令即可。
+
+## 2. 兩種求解器，一份合約
+
+`python ops/r2_eval.py contract` 會印出合約。簡短版：
+
+- 交換的單位是一個**窗口案例資料夾**：`w_<窗口>/case.feb`（完整輸入檔）加上求解器的輸出檔
+  `case.xplt`、`C3pot.txt`、`cage_nodes.txt`、`C4_endplate_nodes.txt`、`drive.txt`。
+- **FEBio + cuDSS**（`ops/r2_lane.sh`）：置入運算，在 t 3.5 存檔，由存檔建窗口案例，再跑窗口。
+  它是正式的求解器。只有它的結果進判定鏈。
+- **gpufe**（`ops/r2_gpufe_lane.sh`）：讀同一份 `case.feb`，從 t 0 算到結束，寫出同樣的輸出檔。
+  `ops/r2_eval.py gpufe-case` 把它的輸出排成案例資料夾。限制 R04 維持：gpufe 的結果不排名、不判定。
+- **兩邊用同一支讀數程式**：`ops/r2_eval.py read --backend febio_cudss | gpufe`。兩份紀錄的欄位相同。
+  紀錄裡寫明是哪個求解器算的、可以拿來做什麼。
+
+## 3. 程式會執行的規則
+
+- 跑道要先過 `wait_quota.sh`（帳號 32 核上限）才啟動 FEBio。`ops/r2_start.sh` 會在共用排程器登記一筆佔位。
+- 跑道只拿沒有程式、也沒有主人的卡，順序 3、5、4、1、6。卡 0 與卡 2 不用。
+- 每一步只啟動一次。啟動過而沒有結束紀錄的步驟會標成中斷，不再重跑。
+- 平台執行器的 `launch` 只印指令（PI 2026-12-11，第 43 題 U3）。由這一輪的驅動程式去啟動印出來的那一行跑道指令。
+- 編譯網格用重建來過發射關卡：先用現在的 h12 建家族網格，再用現在的編譯器重編存下來的規格，最後比對陣列。
+- naive 與 tagger 的程序在兩個 repo 之外的空資料夾裡跑。隔離檢查讀它們的對話紀錄。用了網路、連接器、技能，或碰了自己資料夾以外路徑的程序，在標籤上限之前就被剔除。
+- 實驗卡在 senior 寫完時就算雜湊、蓋時間。`check` 會拿這個時間和設計與對照組的第一次啟動時間相比。
+- `score arms` 只讀判定鏈的表。每臂累積到 14 個設計之前不做任何宣稱。
+
+## 4. 啟動第一輪（還沒做）
+
+```
+python ops/r2_round.py init r1 --round 1
+python ops/r2_round.py arm-a r1 && python ops/r2_round.py arm-r r1 && python ops/r2_round.py arm-b r1
+python ops/r2_round.py merge r1 && python ops/r2_round.py ids r1 && python ops/r2_round.py designs r1
+python ops/r2_round.py build r1
+python ops/r2_round.py pump r1 --go          # 重複下，直到每條跑道都結束
+python ops/r2_round.py read r1 && python ops/r2_round.py score r1 && python ops/r2_round.py check r1
+```
+
+第一次 `pump --go` 之前：先把批次資料夾 commit（實驗卡與提案必須在任何運算之前留下紀錄），並把這一輪的集合加進判定鏈的
+集合清單（`results/round2/chain_set_lines_prepared.txt`，11 行，已備妥、尚未套用）。
+
+## 5. 測了什麼、怎麼測
+
+| 部分 | 測試 | 2026-12-23 的結果 |
+|---|---|---|
+| 計分程式 | `python ops/r2_score.py selftest` | 檔案庫 149 個設計／101 個網格，凍結的尺度與新穎門檻 0.9074 重現，實驗卡規則，修訂 c 的 Fisher 數字 |
+| 點子鏈（程式步驟） | `python ops/r2_ideation.py selftest`（替身角色程式） | 上限、補件、實驗卡蓋章、兩個高度編譯、抽籤、稽核道、隔離檢查與反例 |
+| 驅動程式 | `python ops/r2_round.py selftest`（替身角色、私用編號表） | 合併、編號、設計檔、跑道順序、新穎順序、流程檢查與反例 |
+| 真實的角色指令列 | 批次 `sample_1223`：一個 naive 程序、一個 tagger 程序 | 都跑完，對話紀錄讀得懂，隔離乾淨 |
+| 編譯網格的發射關卡 | 平台 `tests/property/test_x10_compiled_mesh_gate.py` | 6 個測試，含故意改壞的對照 |
+| 兩種求解器、同一個設計 | 預先註冊的輸入輸出測試 `results/round2/R2IO_PREREGISTRATION.md` | 見 `results/round2/R2IO_CONCLUSION_AUDIT.md` |
+
+## 6. 還沒做，或還沒定
+
+- 第一輪還沒開始。還沒發出任何第二輪的案例編號。
+- 編譯設計的黏死篩選：輸入檔建好、過了關卡，沒有跑過。重定目標的補跑（split_b、split_c）在讀數之後手動建。
+- gpufe：新設計的黏死輸入檔會發散（驗證項目 V5／V6），所以 gpufe 跑道只接摩擦窗口。它不會讀存檔，所以每次都從 t 0 算起。
+- 第二輪的窗口集合沒有小步長替換類別（未決事項 U6）。新設計沒有 8 次循環這一段。
+- A 臂的重複輸入檔有自己的案例編號。重複在讀數裡怎麼命名還沒定（U8）。
+- mentor 的規格如果改掉了機制標籤，這個點子就不進抽籤。退回 mentor 重寫的迴路還不是自動的。
+- 共用排程器沒有撤回排隊中佔位的指令。跑道停掉再啟動，會多留一筆佔位，直到跑道結束。
+- 「空」的角色程序仍會載入帳號的全域指示檔、連接器與技能。隔離檢查看得到每一次工具呼叫，看不到模型啟動時被給了什麼。
+- 文法設計（B 臂、R 臂、稽核道）的材料基因用檔案庫的中位數。這是實作時自選，等 PI 確認。

@@ -1,0 +1,178 @@
+"""Program judge of the round-2 comparison (docs/ROUND2_ARCHITECTURE.md sections B' and E; results/round2/prereg.json and its amendments).
+
+No language model scores anything in round 2. This program computes, from files only:
+  novelty   distance of a compiled design to the frozen baseline archive and to the earlier designs of its round, in the descriptor space
+            of the pre-registration (12 descriptors of ops/descriptors.py, each divided by its standard deviation over the baseline
+            meshes; scale and floor are the FROZEN numbers of prereg.json, not recomputed). Order inside a round: R-.., then B-.., then
+            the audit-lane design (amendment a). The mesh of the REFERENCE height (0.8 mm) is used: the pre-registration does not say
+            which of the two meshes of a design is compared, so this is an implementer's choice (recorded in every output).
+  cards     outcome of every experiment card: mu_req of the design against mu_req of its ablation twin, both from the tied screening at
+            the loosened height (results/method/mu_req_field.csv), floor and words from prereg.json: confirmed / refuted / inconclusive.
+            The card must be older than the first start of the two runs it judges (hash file time against started_at).
+  arms      the table of the pre-registered metrics per arm and the one-sided Fisher test B against R. Classes come from
+            results/method/mu_req_field.csv (verdict_class) and windows from results/method/fric/verdicts.json, so a design counts only
+            after the verdict chain has read its sets. Nothing is claimed here: the claim rule (14 designs per arm) is printed with the table.
+  selftest  the descriptor scale and the novelty floor recomputed from today's archive tables against the frozen numbers, the card rule
+            and the Fisher numbers of amendment c on made-up inputs. Writes results/round2/score_selftest.json.
+
+usage: python ops/r2_score.py selftest
+       python ops/r2_score.py novelty <batch>          reads work/round2/<batch>/designs.json, writes work/round2/<batch>/novelty.json
+       python ops/r2_score.py cards <batch>            reads work/round2/<batch>/B/lot.json + B/cards/<idea>.json, writes work/round2/<batch>/cards_scored.json
+       python ops/r2_score.py arms <batch> [...]       several batches = several rounds pooled; writes work/round2/<first batch>/arms.json
+"""
+import os, sys, json, glob, time
+import numpy as np
+
+EVO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(EVO, 'ops'))
+PLAT = os.path.join(os.path.dirname(EVO), 'biocage_simulation_test_oct2026')
+PREREG = os.path.join(EVO, 'results/round2/prereg.json')
+H_REF, H_LOOSE = 0.8, 0.5                         # amendment b (PI 2026-11-18, delegated)
+ARM_ORDER = ('R', 'B', 'audit')                   # amendment a: novelty order inside a round
+
+
+def prereg(): return json.load(open(PREREG))
+
+
+def scale(P=None):
+    import descriptors as D
+    P = P or prereg(); sd = np.array([P['distance']['descriptor_sd'][k] for k in D.NAMES], float)
+    return np.where(sd > 0, sd, 1.0)                # 'constant ones left unscaled'
+
+
+def vec(npz):
+    import descriptors as D
+    d = D.descriptors(npz); return np.array([d[k] for k in D.NAMES], float)
+
+
+def archive_vectors():
+    """descriptor vectors of the baseline meshes: every mesh that a design of the archive table uses (ops/surrogate_fit.load)"""
+    import surrogate_fit as S, descriptors as D
+    rows, _, _ = S.load(); meshes = sorted({r['mesh'] for r in rows})
+    return meshes, np.array([[r['_desc'][k] for k in D.NAMES] for m in meshes for r in [next(q for q in rows if q['mesh'] == m)]], float), len(rows)
+
+
+def nearest(x, Y, sd):
+    if not len(Y): return float('inf'), None
+    d = np.sqrt((((Y - x) / sd) ** 2).sum(1)); k = int(np.argmin(d)); return float(d[k]), k
+
+
+def novelty(batch):
+    P = prereg(); sd = scale(P); floor = P['distance']['novelty_floor']; meshes, A, _ = archive_vectors()
+    bd = os.path.join(EVO, 'work/round2', batch); designs = json.load(open(os.path.join(bd, 'designs.json')))['designs']
+    order = [d for arm in ARM_ORDER for d in sorted((x for x in designs if x['arm'] == arm and x.get('kind', 'design') == 'design'), key=lambda x: x['design'])]      # twins and replicates are not part of the order
+    seen = []; names = []; out = []
+    for d in order:
+        npz = d.get('mesh', {}).get(f'{H_REF:g}')
+        if not npz or not os.path.exists(npz): out.append(dict(design=d['design'], arm=d['arm'], new=None, why='no compiled mesh at the reference height')); continue
+        x = vec(npz); da, ka = nearest(x, A, sd); dr, kr = nearest(x, np.array(seen), sd) if seen else (float('inf'), None)
+        out.append(dict(design=d['design'], arm=d['arm'], distance_to_archive=round(da, 4), nearest_archive_mesh=meshes[ka], distance_to_earlier_design=None if kr is None else round(dr, 4),
+                        nearest_earlier_design=None if kr is None else names[kr], new=bool(min(da, dr) > floor)))
+        seen.append(x); names.append(d['design'])
+    res = dict(written=time.strftime('%Y-%m-%d %H:%M'), batch=batch, novelty_floor=floor, order='R, then B, then audit (amendment a)', mesh_used=f'reference height {H_REF} mm (implementer choice: not fixed by the pre-registration)',
+               not_in_order='arm A designs, twins, replicates', designs=out)
+    json.dump(res, open(os.path.join(bd, 'novelty.json'), 'w'), indent=1); return res
+
+
+def card_outcome(direction, mu_design, mu_twin, floor):
+    """prereg.json experiment_cards.outcomes: confirmed = difference in the predicted direction beyond the floor; refuted = beyond the floor in
+    the other direction; inconclusive = inside the floor or a run not computable"""
+    if mu_design is None or mu_twin is None: return 'inconclusive', None
+    diff = mu_design - mu_twin; want = -1 if direction == 'lower' else 1
+    if abs(diff) <= floor + 1e-12: return 'inconclusive', diff          # a difference equal to the floor is not beyond it (binary rounding of the csv numbers)
+    return ('confirmed' if diff * want > 0 else 'refuted'), diff
+
+
+def mu_req_table():
+    import csv
+    f = os.path.join(EVO, 'results/method/mu_req_field.csv')
+    return {r['design']: r for r in csv.DictReader(open(f))}
+
+
+def first_start(pid):
+    ts = [os.path.getmtime(f) for f in glob.glob(os.path.join(PLAT, 'human_study/al_v2/r2_tied_*', pid + '_gpu*', 'started_at*'))]
+    return min(ts) if ts else None
+
+
+def cards(batch):
+    P = prereg(); floor = P['experiment_cards']['noise_floor_mu_req']; bd = os.path.join(EVO, 'work/round2', batch); T = mu_req_table()
+    designs = {d['design']: d for d in json.load(open(os.path.join(bd, 'designs.json')))['designs']}; out = []
+    lot = json.load(open(os.path.join(bd, 'B/lot.json')))['kept']          # cards are files per IDEA, stamped before the draw; the draw names the designs
+    for k in lot:
+        f = os.path.join(bd, 'B/cards', k['idea_id'] + '.json')
+        if not os.path.exists(f): out.append(dict(design=k['design'], idea_id=k['idea_id'], outcome='inconclusive', why='no card')); continue
+        c = dict(json.load(open(f)), design=k['design']); d = designs.get(c['design']); tw = designs.get(c['design'] + 't')
+        pid = (d or {}).get('case_ids', {}).get(f'{H_LOOSE:g}'); tid = (tw or {}).get('case_ids', {}).get(f'{H_LOOSE:g}')
+        mu = lambda p: float(T[p]['mu_req_max']) if p in T and T[p].get('mu_req_max') not in (None, '') else None
+        oc, diff = card_outcome(c['predicted_direction'], mu(pid) if pid else None, mu(tid) if tid else None, floor)
+        hf = f[:-5] + '.sha256'; t_card = os.path.getmtime(hf) if os.path.exists(hf) else None; starts = [t for t in (first_start(pid) if pid else None, first_start(tid) if tid else None) if t]
+        out.append(dict(design=c['design'], idea_id=c.get('idea_id'), predicted_direction=c['predicted_direction'], case=pid, twin_case=tid, mu_req=mu(pid) if pid else None, mu_req_twin=mu(tid) if tid else None,
+                        difference=diff, floor=floor, outcome=oc, card_sha256_file=os.path.exists(hf), card_before_first_start=(None if not starts or t_card is None else bool(t_card < min(starts)))))
+    res = dict(written=time.strftime('%Y-%m-%d %H:%M'), batch=batch, readout='mu_req from tied screening at the loosened height, design against twin (amendment a)', cards=out,
+               counts={k: sum(1 for c in out if c['outcome'] == k) for k in ('confirmed', 'refuted', 'inconclusive')})
+    json.dump(res, open(os.path.join(bd, 'cards_scored.json'), 'w'), indent=1); return res
+
+
+def fisher_one_sided(a, n1, b, n2):
+    """P(first arm has >= a successes) under no difference; one-sided Fisher exact test (prereg.json comparisons.test)"""
+    from scipy.stats import fisher_exact
+    return float(fisher_exact([[a, n1 - a], [b, n2 - b]], alternative='greater')[1])
+
+
+def arms(batches):
+    T = mu_req_table(); vf = os.path.join(EVO, 'results/method/fric/verdicts.json'); V = json.load(open(vf)) if os.path.exists(vf) else {}
+    rows = []
+    for b in batches:
+        bd = os.path.join(EVO, 'work/round2', b); nov = {d['design']: d for d in json.load(open(os.path.join(bd, 'novelty.json')))['designs']} if os.path.exists(os.path.join(bd, 'novelty.json')) else {}
+        for d in json.load(open(os.path.join(bd, 'designs.json')))['designs']:
+            if d['arm'] not in ('A', 'B', 'R') or d.get('kind') in ('twin', 'replicate'): continue      # excluded_from_comparison of prereg.json
+            ref = d['case_ids'].get(f'{H_REF:g}'); loo = d['case_ids'].get(f'{H_LOOSE:g}'); w = lambda p: (V.get(p) or {}).get('windows') or {}
+            usable = lambda p: all((w(p).get(k) or {}).get('usable') for k in ('flexion', 'extension'))
+            ext = (w(loo).get('extension') or {}) if loo else {}; post = ext.get('post_at_1p5Nm') if ext.get('eval_point') == '1.5Nm' else ext.get('post_at_rom')
+            cls = (T.get(ref) or {}).get('verdict_class')
+            rows.append(dict(batch=b, arm=d['arm'], design=d['design'], built=bool(d.get('built')), valid=bool(d.get('built') and ref and loo and usable(ref) and usable(loo)),
+                             new=(nov.get(d['design']) or {}).get('new'), final_class=cls, passing=cls == 'PASS', holds_when_loosened=bool(loo and usable(loo) and post is not None and post < 0.45)))
+    tab = {}
+    for arm in ('A', 'B', 'R'):
+        r = [x for x in rows if x['arm'] == arm]; n = len(r)
+        tab[arm] = dict(proposed=n, built=sum(x['built'] for x in r), valid=sum(x['valid'] for x in r), valid_novel=sum(bool(x['valid'] and x['new']) for x in r), passing=sum(x['passing'] for x in r),
+                        passing_novel=sum(bool(x['passing'] and x['new']) for x in r), holds_when_loosened=sum(x['holds_when_loosened'] for x in r), pass_and_holds=sum(bool(x['passing'] and x['holds_when_loosened']) for x in r))
+    nb, nr = tab['B']['proposed'], tab['R']['proposed']
+    res = dict(written=time.strftime('%Y-%m-%d %H:%M'), batches=list(batches), per_arm=tab, designs=rows,
+               primary=dict(metric='passing-novel designs per design proposed, B against R', B=f"{tab['B']['passing_novel']} of {nb}", R=f"{tab['R']['passing_novel']} of {nr}",
+                            p_one_sided_fisher=fisher_one_sided(tab['B']['passing_novel'], nb, tab['R']['passing_novel'], nr) if nb and nr else None),
+               claim_rule='no claim of an advantage before 14 designs per arm (2 rounds); round 1 is reported descriptively (amendment c)',
+               claim_allowed=bool(min(nb, nr) >= 14), not_computed_here=['per GPU-hour values (need the resource files of the runs)', 'archive cells', 'hypervolume gain', 'mechanism tags with a passing design (work/round2/<batch>/B/tags.json x passing)'])
+    json.dump(res, open(os.path.join(EVO, 'work/round2', batches[0], 'arms.json'), 'w'), indent=1); return res
+
+
+def selftest():
+    import descriptors as D
+    P = prereg(); out = dict(written=time.strftime('%Y-%m-%d %H:%M'), checks={})
+    meshes, A, n_designs = archive_vectors(); sd_frozen = np.array([P['distance']['descriptor_sd'][k] for k in D.NAMES]); mean_frozen = np.array([P['distance']['descriptor_mean'][k] for k in D.NAMES])
+    sd = scale(P); nn = [nearest(A[i], np.delete(A, i, 0), sd)[0] for i in range(len(A))]
+    out['archive'] = dict(designs=n_designs, meshes=len(meshes), frozen_designs=P['baseline_archive']['designs'], frozen_meshes=P['baseline_archive']['meshes'],
+                          mean_max_abs_diff=float(np.abs(A.mean(0) - mean_frozen).max()), sd_max_abs_diff=float(np.abs(A.std(0) - sd_frozen).max()),
+                          floor_recomputed=round(float(max(nn)), 4), floor_frozen=P['distance']['novelty_floor'])
+    c = out['checks']
+    c['archive_counts_match_the_frozen_baseline'] = out['archive']['designs'] == out['archive']['frozen_designs'] and out['archive']['meshes'] == out['archive']['frozen_meshes']
+    c['descriptor_scale_reproduced'] = out['archive']['mean_max_abs_diff'] < 5e-5 and out['archive']['sd_max_abs_diff'] < 5e-5
+    c['novelty_floor_reproduced'] = abs(out['archive']['floor_recomputed'] - out['archive']['floor_frozen']) < 5e-4
+    c['an_archive_mesh_is_never_new'] = all(nearest(a, A, sd)[0] == 0.0 for a in A[:5])
+    f = P['experiment_cards']['noise_floor_mu_req']
+    cases = [(('lower', 0.10, 0.12, f), 'confirmed'), (('lower', 0.12, 0.10, f), 'refuted'), (('lower', 0.100, 0.104, f), 'inconclusive'), (('higher', 0.12, 0.10, f), 'confirmed'),
+             (('lower', None, 0.10, f), 'inconclusive'), (('lower', 0.10, 0.10 + f, f), 'inconclusive')]
+    c['card_rule'] = all(card_outcome(*a)[0] == w for a, w in cases)
+    gaps = {7: [(4, 0), (6, 1), (7, 2)], 14: [(4, 0), (6, 1), (8, 2)], 21: [(5, 0), (6, 1), (8, 2)]}          # amendment c, detectable gaps at 5 %
+    out['fisher'] = {str(n): [dict(b=a, r=b, p=round(fisher_one_sided(a, n, b, n), 4), p_one_less=round(fisher_one_sided(a - 1, n, b, n), 4)) for a, b in g] for n, g in gaps.items()}
+    c['fisher_reproduces_the_detectable_gaps'] = all(x['p'] <= 0.05 < x['p_one_less'] for g in out['fisher'].values() for x in g)
+    out['pass'] = all(c.values()); json.dump(out, open(os.path.join(EVO, 'results/round2/score_selftest.json'), 'w'), indent=1); return out
+
+
+if __name__ == '__main__':
+    cmd = sys.argv[1] if len(sys.argv) > 1 else ''
+    if cmd == 'selftest': r = selftest(); print(json.dumps(r, indent=1)); sys.exit(0 if r['pass'] else 1)
+    elif cmd == 'novelty': r = novelty(sys.argv[2]); print(json.dumps(r['designs'], indent=1))
+    elif cmd == 'cards': r = cards(sys.argv[2]); print(json.dumps(r['counts']))
+    elif cmd == 'arms': r = arms(sys.argv[2:]); print(json.dumps({k: r[k] for k in ('per_arm', 'primary', 'claim_rule', 'claim_allowed')}, indent=1))
+    else: print(__doc__); sys.exit(2)

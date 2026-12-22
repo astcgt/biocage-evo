@@ -1,0 +1,363 @@
+"""Arm B of round 2: the ideation chain (docs/ROUND2_ARCHITECTURE.md B7-B11; results/round2/prereg.json and amendments a, c).
+
+  naive   N separate processes, ONE idea each, each started in an empty folder OUTSIDE both repositories with its own prompt
+          (roles/prompts/naive.md only, no shared role text) and its own everyday-analogy cue; at most MAX_ALIVE processes alive.
+  tag     one blind process per text (roles/prompts/tagger.md): it sees one file and nothing else. Ideas first, the mentor's specifications later.
+  cap     code keeps at most 2 ideas per mechanism tag (idea order) and asks for replacements with unused cues (bounded).
+  senior  one process, one experiment card per kept idea; code writes every card as its own file with a SHA-256 and a time stamp
+          BEFORE anything is built (the scorer compares that time with the first start of the two runs the card judges).
+  mentor  one process: a Design Grammar specification + the ablation twin for every idea that can be built; rejections cite a rule.
+  compile code: every specification and twin at BOTH heights; tag of the specification against the tag of the idea
+          (mechanism kept or not); distance to the archive (ops/r2_score.py) for the draw.
+  lot     code: when more than LOT_N build, draw LOT_N (fixed seed, spread over the tags, at least MIN_NEW beyond the novelty floor when available).
+  audit   code draws ONE rejected idea (fixed seed); the mentor writes it with minimal repair; it is compiled like the others (audit lane).
+  isolation  code reads the session logs of the naive and tagger processes: no web tool, no path outside the process's own folder.
+  proposals  rows for ops/alloc_case_ids.py and ops/r2_eval.py: B-01.. (two heights), B-01t.. (twin, loosened height, tied screening only), AU-01.
+
+Every step keeps what it finished (a file per idea / per step) and does not start a finished process again.
+The role process is the command line of the local file roles/role_runner.local.json (one process per call; its session log must be a stream of
+JSON events with the tool calls). Environment R2_AGENT_STUB=<program> replaces it with a
+stand-in for the plumbing test (ops/r2_agent_stub.py): `python ops/r2_ideation.py selftest`.
+
+usage: python ops/r2_ideation.py <step> <batch>      step = naive | tag | cap | senior | mentor | compile | lot | audit | isolation | proposals | all
+       python ops/r2_ideation.py selftest
+"""
+import os, sys, json, glob, time, hashlib, subprocess, shutil, re
+from concurrent.futures import ThreadPoolExecutor
+import numpy as np
+
+EVO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(EVO, 'ops'))
+PLAT = os.path.join(os.path.dirname(EVO), 'biocage_simulation_test_oct2026')
+MAX_ALIVE = 3                                     # PI 2026-12-07: at most 3 role processes alive
+CUES = ['a door wedge', 'a wall plug (expansion anchor)', 'a climbing cam', 'a suction cup', 'a zip tie', 'a bottle cork', 'a dovetail drawer joint', 'a tent peg',
+        'a snow shoe', 'a jar lid', 'a bookend', 'a clothes peg', 'an egg carton', 'a keystone in an arch', 'a rubber door stop', 'a finger trap toy', 'a toggle bolt',
+        'a shoe insole', 'a sandbag', 'a stone in a rock crevice', 'an umbrella', 'a snap button']
+TAGS = ['wedge self-locking', 'posterior lip or hook', 'elastic expansion preload', 'conforming seat', 'curvature interlock', 'auxetic expansion', 'directional compliance',
+        'load-path steering', 'friction area increase', 'suction or sealing']
+TOOLS = ['Bash', 'Read', 'Write', 'Edit', 'Glob', 'Grep', 'WebSearch', 'WebFetch', 'NotebookEdit']      # PI 2026-10-27: full tool permissions for every role; B8: 'full tools, nothing to read'
+WEB = ('WebSearch', 'WebFetch')
+LOCAL_TOOLS = ('Bash', 'Read', 'Write', 'Edit', 'Glob', 'Grep', 'NotebookEdit')      # what an isolated process may call; its paths are checked one by one
+
+
+def bdir(batch): return os.path.join(EVO, 'work/round2', batch)
+def cfg(batch): return json.load(open(os.path.join(bdir(batch), 'config.json')))
+def sha_file(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()
+def now(): return time.strftime('%Y-%m-%dT%H:%M:%S')
+def rd(p): return json.load(open(p))
+
+
+def dump(obj, path):
+    os.makedirs(os.path.dirname(path), exist_ok=True); tmp = path + '.tmp'
+    json.dump(obj, open(tmp, 'w'), indent=1, ensure_ascii=False); os.replace(tmp, path); return path
+
+
+def iso_dir(C, name):
+    """a fresh folder outside both repositories; refused when it is inside one of them or not empty"""
+    d = os.path.realpath(os.path.join(C['arm_B']['iso_root'], C['batch'], name))
+    for root in (os.path.realpath(EVO), os.path.realpath(PLAT)):
+        if d.startswith(root + os.sep): raise SystemExit(f'isolation folder {d} is inside a repository: refused')
+    os.makedirs(d, exist_ok=True)
+    if os.listdir(d): raise SystemExit(f'isolation folder {d} is not empty: refused (one start per process)')
+    return d
+
+
+def agent(role, prompt, cwd, model, log):
+    """one role process; returns its record. The prompt is also kept beside the log (what the process was told is part of the evidence)."""
+    os.makedirs(os.path.dirname(log), exist_ok=True); open(log + '.prompt.txt', 'w').write(prompt); stub = os.environ.get('R2_AGENT_STUB')
+    if stub: cmd = [sys.executable, stub, role, log + '.prompt.txt']; drop = ()
+    else:
+        R = runner(); drop = R.get('drop_env', ()); cmd = [x for a in R['command'] for x in (TOOLS if a == '{tools}' else [a.replace('{prompt}', prompt).replace('{model}', model)])]
+    env = {k: v for k, v in os.environ.items() if k not in drop}; t0 = time.time(); started = now()
+    try: rc = subprocess.run(cmd, cwd=cwd, stdout=open(log, 'w'), stderr=open(log + '.err', 'w'), stdin=subprocess.DEVNULL, env=env, timeout=int(os.environ.get('R2_AGENT_TIMEOUT_S', 3600))).returncode
+    except subprocess.TimeoutExpired: rc = 'timeout'
+    return dict(role=role, model='stand-in program' if stub else model, cwd=cwd, log=os.path.relpath(log, EVO), started=started, ended=now(), seconds=round(time.time() - t0, 1), returncode=rc)
+
+
+def runner():
+    """the role command line of this machine: roles/role_runner.local.json (not tracked) = {"command": [..., "{prompt}", ..., "{model}", ..., "{tools}", ...],
+    "drop_env": [names of environment variables a nested role process must not inherit], "models": {"naive": .., "tagger": .., "senior": .., "mentor": ..}}"""
+    f = os.path.join(EVO, 'roles/role_runner.local.json')
+    if not os.path.exists(f): raise SystemExit('no roles/role_runner.local.json: write the role command line and the four model names there (see the docstring of runner() in ops/r2_ideation.py)')
+    return rd(f)
+
+
+def prompt_of(role, common=True):
+    P = os.path.join(EVO, 'roles/prompts'); return (open(os.path.join(P, 'common.md')).read() + '\n' if common else '') + open(os.path.join(P, role + '.md')).read()
+
+
+def pool(jobs):
+    with ThreadPoolExecutor(max_workers=MAX_ALIVE) as ex: return list(ex.map(lambda f: f(), jobs))
+
+
+# ---- naive ----------------------------------------------------------------------------------------------------------------------------
+def naive(batch, extra=0):
+    C = cfg(batch); B = os.path.join(bdir(batch), 'B'); have = sorted(glob.glob(os.path.join(B, 'ideas/I-*.meta.json'))); n = C['arm_B']['n_naive'] + extra; cues = C['arm_B']['cues']
+    if n > len(cues): raise SystemExit(f'{n} ideas asked, {len(cues)} cues in the configuration')
+
+    def one(i):
+        iid = f'I-{i + 1:02d}'; d = iso_dir(C, 'naive_' + iid); rec = agent('naive', prompt_of('naive', common=False).replace('{ANALOGY}', cues[i]), d, C['arm_B']['models']['naive'], os.path.join(bdir(batch), 'sessions', f'naive_{iid}.jsonl'))
+        f = os.path.join(d, 'idea.json'); rec.update(idea_id=iid, cue=cues[i], folder_listing_before=[], folder_listing_after=sorted(os.listdir(d)))
+        try: idea = rd(f); dump(idea, os.path.join(B, 'ideas', iid + '.json')); rec['idea_sha256'] = sha_file(os.path.join(B, 'ideas', iid + '.json'))
+        except (OSError, ValueError) as e: rec['no_idea'] = str(e)[:200]
+        dump(rec, os.path.join(B, 'ideas', iid + '.meta.json')); return rec
+    out = pool([(lambda i=i: one(i)) for i in range(len(have), n)])
+    print(f'naive: {len(have)} kept from before, {len(out)} new processes, {sum(1 for r in out if "idea_sha256" in r)} wrote an idea'); return out
+
+
+# ---- tagger ---------------------------------------------------------------------------------------------------------------------------
+def norm_tag(t): return re.sub(r'\s+', ' ', str(t or '').strip().lower())
+
+
+def tag(batch, what='ideas'):
+    """what = ideas (B/ideas/I-NN.json -> B/tags/I-NN.json) or specs (B/mentor/<idea>.spec.json -> B/tags_spec/I-NN.json)"""
+    C = cfg(batch); B = os.path.join(bdir(batch), 'B'); src = sorted(f for f in glob.glob(os.path.join(B, 'ideas/I-??.json'))) if what == 'ideas' else sorted(f for f in glob.glob(os.path.join(B, 'mentor/I-??.spec.json')))
+    outd = os.path.join(B, 'tags' if what == 'ideas' else 'tags_spec')
+
+    def one(f):
+        iid = os.path.basename(f)[:4]; d = iso_dir(C, f"tag_{'idea' if what == 'ideas' else 'spec'}_{iid}"); x = rd(f)
+        if what == 'ideas': x = {k: v for k, v in x.items() if k != 'analogy'}            # the tagger labels the mechanism, not the cue
+        else: x = {k: v for k, v in x.items() if k not in ('name', 'source', 'base_mesh')}
+        open(os.path.join(d, 'text.txt'), 'w').write(json.dumps(x, indent=1, ensure_ascii=False))
+        rec = agent('tagger', prompt_of('tagger', common=False) + '\nThe text is the file text.txt in your working directory. Write tag.json there.', d, C['arm_B']['models']['tagger'], os.path.join(bdir(batch), 'sessions', f'tag_{what}_{iid}.jsonl'))
+        try: t = rd(os.path.join(d, 'tag.json'))
+        except (OSError, ValueError) as e: t = dict(tag=None, error=str(e)[:200])
+        t.update(idea_id=iid, process=rec); dump(t, os.path.join(outd, iid + '.json')); return t
+    todo = [f for f in src if not os.path.exists(os.path.join(outd, os.path.basename(f)[:4] + '.json'))]; out = pool([(lambda f=f: one(f)) for f in todo])
+    print(f'tag {what}: {len(src) - len(todo)} kept from before, {len(out)} new'); return out
+
+
+def cap_rule(tags, cap):
+    """tags = [(idea id, tag)] in idea order -> kept, over_cap. An idea without a tag is kept out (no_tag)."""
+    seen = {}; kept, over, none = [], [], []
+    for iid, t in tags:
+        if not t: none.append(iid); continue
+        seen[t] = seen.get(t, 0) + 1; (kept if seen[t] <= cap else over).append(iid)
+    return kept, over, none
+
+
+def cap(batch):
+    C = cfg(batch); B = os.path.join(bdir(batch), 'B'); A = C['arm_B']; passes = []
+    while True:
+        iso = isolation(batch); dirty = sorted({r['process'].split('_')[-1][:4] for r in iso['failed']})          # an idea whose naive or tagger process was not isolated leaves the round here, before the cap
+        tags = [(os.path.basename(f)[:4], norm_tag(rd(f).get('tag'))) for f in sorted(glob.glob(os.path.join(B, 'tags/I-??.json'))) if os.path.basename(f)[:4] not in dirty]
+        kept, over, none = cap_rule(tags, A['per_tag_cap']); none = none + dirty; n_ideas = len(glob.glob(os.path.join(B, 'ideas/I-*.meta.json'))); extra_used = n_ideas - A['n_naive']
+        want = min(len(over) + len(none), A['replacements_max'] - extra_used); passes.append(dict(ideas=n_ideas, kept=len(kept), over_cap=over, no_tag=none, replacements_asked=max(want, 0)))
+        if want <= 0: break
+        naive(batch, extra=extra_used + want); tag(batch, 'ideas')
+    res = dict(written=now(), per_tag_cap=A['per_tag_cap'], kept=kept, over_cap=over, no_tag=[i for i in none if i not in dirty], dropped_not_isolated=dirty, tags=dict(tags), passes=passes, rule='at most per_tag_cap ideas per tag, in idea order; replacements = new naive processes with unused cues, at most replacements_max in the round')
+    dump(res, os.path.join(B, 'cap.json')); print(f"cap: kept {len(kept)}, over the cap {len(over)}, no tag {len(none)}, passes {len(passes)}"); return res
+
+
+# ---- senior ---------------------------------------------------------------------------------------------------------------------------
+def senior(batch):
+    C = cfg(batch); B = os.path.join(bdir(batch), 'B'); out = os.path.join(B, 'senior.json'); rel = os.path.relpath(B, EVO)
+    if not os.path.exists(out):
+        kept = rd(os.path.join(B, 'cap.json'))['kept']
+        p = (prompt_of('senior') + f"\nBatch {batch}. The ideas you receive (read only these idea files): " + ', '.join(f'{rel}/ideas/{i}.json' for i in kept) +
+             f"\nWrite your output to {rel}/senior.json (this replaces the path work/board/rNNNN/senior.json of the text above); idea_id = the file name without .json. Start now.")
+        rec = agent('senior', p, EVO, C['arm_B']['models']['senior'], os.path.join(bdir(batch), 'sessions', 'senior.jsonl')); dump(rec, os.path.join(B, 'senior.process.json'))
+    if not os.path.exists(out): raise SystemExit('senior wrote no senior.json: see the session log')
+    cards = rd(out)['cards']; H = {}
+    for c in cards:
+        f = os.path.join(B, 'cards', c['idea_id'] + '.json')
+        if not os.path.exists(f): dump(c, f)
+        h = sha_file(f); hf = f[:-5] + '.sha256'
+        if not os.path.exists(hf): open(hf, 'w').write(f'{h}  {now()}\n')
+        H[c['idea_id']] = dict(sha256=h, stamped=open(hf).read().split()[1], unchanged=open(hf).read().split()[0] == h,
+                               refutable=bool(c.get('ablation_twin')) and c.get('primary_readout') == 'mu_req' and c.get('predicted_direction') in ('lower', 'higher'))
+    dump(dict(written=now(), cards=H, defects=[k for k, v in H.items() if not v['refutable']]), os.path.join(B, 'cards/HASHES.json'))
+    print(f'senior: {len(H)} cards stamped, {sum(1 for v in H.values() if not v["refutable"])} not refutable (counted as defects)'); return H
+
+
+# ---- mentor ---------------------------------------------------------------------------------------------------------------------------
+def mentor(batch):
+    C = cfg(batch); B = os.path.join(bdir(batch), 'B'); out = os.path.join(B, 'mentor.json'); rel = os.path.relpath(B, EVO)
+    if not os.path.exists(out):
+        os.makedirs(os.path.join(B, 'mentor'), exist_ok=True)
+        p = (prompt_of('mentor') + f"\nBatch {batch}. Ideas: {rel}/ideas/I-NN.json (only the ideas listed as kept in {rel}/cap.json), their tags: {rel}/tags/I-NN.json, the senior's cards: {rel}/senior.json."
+             f"\nYour own folder: {rel}/mentor/. Write the specification of idea I-NN as {rel}/mentor/I-NN.spec.json and its ablation twin as {rel}/mentor/I-NNt.spec.json "
+             f"(base_mesh: human_study/al/meshes/cage_A_{C['base_family']}_d0.800.npz; code compiles both heights afterwards). Write your output to {rel}/mentor.json "
+             "(this replaces the path work/board/rNNNN/mentor.json of the text above). Start now.")
+        rec = agent('mentor', p, EVO, C['arm_B']['models']['mentor'], os.path.join(bdir(batch), 'sessions', 'mentor.jsonl')); dump(rec, os.path.join(B, 'mentor.process.json'))
+    if not os.path.exists(out): raise SystemExit('mentor wrote no mentor.json: see the session log')
+    M = rd(out); bad = [r['idea_id'] for r in M.get('rejected', []) if not re.search(r'\bS(10|[1-9])\b|\bC[123]\b|grammar v0 limit', str(r.get('rule', '')))]
+    dump(dict(written=now(), built=len(M.get('built', [])), rejected=len(M.get('rejected', [])), rejections_without_a_rule=bad), os.path.join(B, 'mentor.checked.json'))
+    print(f"mentor: {len(M.get('built', []))} specifications, {len(M.get('rejected', []))} rejected, {len(bad)} rejections without a rule"); return M
+
+
+# ---- compile, lot, audit ----------------------------------------------------------------------------------------------------------------
+def compile_both(spec_file, name, outd, C):
+    """the specification at both heights (the platform runner does the same at build time with the family mesh of each height)"""
+    import geom_compile as G
+    spec = rd(spec_file); res = {}
+    for h in (C['heights']['reference'], C['heights']['loosened']):
+        s = dict(spec, base_mesh=f"human_study/al/meshes/cage_A_{C['base_family']}_d{h:.3f}.npz", name=name); out = os.path.join(outd, f'{name}_d{h:g}.npz')
+        try: rep, _ = G.compile_spec(s, out)
+        except Exception as e: rep = dict(built=False, error=f'{type(e).__name__}: {e}'[:300], checks={})
+        dump(rep, out[:-4] + '.report.json'); res[f'{h:g}'] = dict(built=bool(rep.get('built')), mesh=out if rep.get('built') else None, failed=[k for k, c in (rep.get('checks') or {}).items() if not c.get('ok')] or rep.get('error'))
+    return res
+
+
+def compile_step(batch):
+    import r2_score as S
+    C = cfg(batch); B = os.path.join(bdir(batch), 'B'); M = rd(os.path.join(B, 'mentor.json')); P = S.prereg(); sd = S.scale(P); _, A, _ = S.archive_vectors(); rows = []
+    for b in M.get('built', []):
+        iid = b['idea_id']; sf = os.path.join(B, 'mentor', iid + '.spec.json'); tf = os.path.join(B, 'mentor', iid + 't.spec.json'); r = dict(idea_id=iid)
+        r['spec'] = compile_both(sf, iid, os.path.join(B, 'compiled'), C) if os.path.exists(sf) else None; r['twin'] = compile_both(tf, iid + 't', os.path.join(B, 'compiled'), C) if os.path.exists(tf) else None
+        hl = f"{C['heights']['loosened']:g}"; hr = f"{C['heights']['reference']:g}"
+        r['built_both_heights'] = bool(r['spec'] and all(v['built'] for v in r['spec'].values())); r['twin_built'] = bool(r['twin'] and r['twin'][hl]['built'])
+        ti = norm_tag(rd(os.path.join(B, 'tags', iid + '.json')).get('tag')); tsf = os.path.join(B, 'tags_spec', iid + '.json'); ts = norm_tag(rd(tsf).get('tag')) if os.path.exists(tsf) else None
+        r.update(tag_idea=ti, tag_spec=ts, mechanism_kept=bool(ts) and ts == ti)
+        if r['built_both_heights']: d, _ = S.nearest(S.vec(r['spec'][hr]['mesh']), A, sd); r.update(distance_to_archive=round(d, 4), beyond_floor=bool(d > P['distance']['novelty_floor']))
+        r['candidate'] = bool(r['built_both_heights'] and r['twin_built'] and r['mechanism_kept']); rows.append(r)
+    dump(dict(written=now(), rows=rows, rule='candidate for the draw = specification built at both heights + twin built at the loosened height + the specification keeps the tag of the idea'), os.path.join(B, 'compiled.json'))
+    print(f"compile: {len(rows)} specifications, {sum(r['candidate'] for r in rows)} candidates for the draw"); return rows
+
+
+def draw_lot(cands, n, min_new, seed):
+    """cands = [dict(idea_id, tag, beyond_floor)] -> ids picked. Fixed seed; first up to min_new designs beyond the novelty floor, then the rest;
+    inside each stage one design per tag in turn (random tag order, random design inside a tag), so no tag gets a second design before every tag had one."""
+    rng = np.random.default_rng(seed); cands = sorted(cands, key=lambda c: c['idea_id'])
+    if len(cands) <= n: return [c['idea_id'] for c in cands]
+    picked = []
+
+    def turn(pool_, quota):
+        tags = sorted({c['tag'] for c in pool_}); tags = [tags[i] for i in rng.permutation(len(tags))]; by = {t: [c for c in pool_ if c['tag'] == t] for t in tags}
+        for t in tags: by[t] = [by[t][i] for i in rng.permutation(len(by[t]))]
+        while quota > 0 and any(by.values()):
+            order = sorted(tags, key=lambda t: sum(1 for p in picked if p['tag'] == t))         # tags with fewer picked designs first (stable: keeps the random order inside ties)
+            for t in order:
+                if quota > 0 and by[t]: c = by[t].pop(0); picked.append(c); quota -= 1; break
+    turn([c for c in cands if c.get('beyond_floor')], min(min_new, n))
+    turn([c for c in cands if c not in picked], n - len(picked))
+    return sorted(c['idea_id'] for c in picked)
+
+
+def lot(batch):
+    C = cfg(batch); B = os.path.join(bdir(batch), 'B'); A = C['arm_B']; rows = rd(os.path.join(B, 'compiled.json'))['rows']
+    cands = [dict(idea_id=r['idea_id'], tag=r['tag_idea'], beyond_floor=r.get('beyond_floor')) for r in rows if r['candidate']]; ids = draw_lot(cands, A['lot_n'], A['min_new'], A['seed'])
+    kept = [dict(design=f'B-{k + 1:02d}', idea_id=i, tag=next(c['tag'] for c in cands if c['idea_id'] == i), beyond_floor=next(c['beyond_floor'] for c in cands if c['idea_id'] == i)) for k, i in enumerate(ids)]
+    res = dict(written=now(), seed=A['seed'], lot_n=A['lot_n'], min_new=A['min_new'], candidates=len(cands), drawn=len(cands) > A['lot_n'], kept=kept, not_selected_by_draw=sorted(c['idea_id'] for c in cands if c['idea_id'] not in ids),
+               not_candidates={r['idea_id']: ('not built at both heights' if not r['built_both_heights'] else 'twin not built' if not r['twin_built'] else f"tag changed: idea '{r['tag_idea']}' -> specification '{r['tag_spec']}'") for r in rows if not r['candidate']},
+               beyond_floor_kept=sum(bool(k['beyond_floor']) for k in kept))
+    dump(res, os.path.join(B, 'lot.json')); print(f"lot: {len(cands)} candidates -> {len(kept)} kept ({res['beyond_floor_kept']} beyond the floor), drawn by lot: {res['drawn']}"); return res
+
+
+def audit(batch):
+    C = cfg(batch); B = os.path.join(bdir(batch), 'B'); out = os.path.join(B, 'audit.json'); rej = sorted(r['idea_id'] for r in rd(os.path.join(B, 'mentor.json')).get('rejected', []))
+    if os.path.exists(out): return rd(out)
+    if not rej: res = dict(written=now(), drawn=None, why='the mentor rejected no idea'); dump(res, out); print('audit lane: nothing rejected, no draw'); return res
+    pick = rej[int(np.random.default_rng(C['arm_B']['seed'] + 1).integers(len(rej)))]; rel = os.path.relpath(B, EVO); sf = os.path.join(B, 'mentor', 'AU-01.spec.json')
+    p = (prompt_of('mentor') + f"\nBatch {batch}. AUDIT LANE (rule 4 above): code drew the rejected idea {pick} ({rel}/ideas/{pick}.json). Write a specification for it with the MINIMAL repair that lets it compile, "
+         f"whatever your rejection said, as {rel}/mentor/AU-01.spec.json (base_mesh human_study/al/meshes/cage_A_{C['base_family']}_d0.800.npz). Write nothing else. Start now.")
+    rec = agent('mentor', p, EVO, C['arm_B']['models']['mentor'], os.path.join(bdir(batch), 'sessions', 'mentor_audit.jsonl'))
+    res = dict(written=now(), drawn=pick, rejected=rej, seed=C['arm_B']['seed'] + 1, process=rec, compiled=compile_both(sf, 'AU-01', os.path.join(B, 'compiled'), C) if os.path.exists(sf) else None)
+    res['built_both_heights'] = bool(res['compiled'] and all(v['built'] for v in res['compiled'].values())); dump(res, out); print(f"audit lane: drew {pick}; built at both heights: {res['built_both_heights']}"); return res
+
+
+# ---- isolation check -------------------------------------------------------------------------------------------------------------------
+def tool_calls(log):
+    """tool calls of a stream-json session log: [(name, input)]"""
+    out = []
+    for line in open(log, errors='replace'):
+        try: e = json.loads(line)
+        except ValueError: continue
+        for b in ((e.get('message') or {}).get('content') or []) if isinstance(e, dict) and e.get('type') == 'assistant' else []:
+            if isinstance(b, dict) and b.get('type') == 'tool_use': out.append((b.get('name'), b.get('input') or {}))
+    return out
+
+
+def isolation_of(log, folder):
+    """violations of one process: a web tool, or an absolute path in any tool input that is not inside the process's own folder (system places excepted)"""
+    ok_prefix = (os.path.realpath(folder), '/dev/null', '/usr/', '/bin/', '/opt/', '/proc/self'); bad = []; calls = tool_calls(log)
+    for name, inp in calls:
+        if name in WEB: bad.append(f'{name}: web tool'); continue
+        if name not in LOCAL_TOOLS: bad.append(f'{name}: not a local file tool (connectors, skills, sub-agents and messages are channels to outside the folder)'); continue
+        for m in re.findall(r'(?<![\w.])(/[\w.@+-]+(?:/[\w.@+-]+)*)', json.dumps(inp, ensure_ascii=False)):
+            if not any(os.path.realpath(m).startswith(p) or m.startswith(p) for p in ok_prefix): bad.append(f'{name}: path {m}')
+        if re.search(r'\.\./|biocage', json.dumps(inp), re.I): bad.append(f'{name}: reaches out of its folder ({json.dumps(inp)[:120]})')
+    if not calls: bad.append('no tool call found in the session log although the process wrote its file: the log cannot show what it did (unreadable format = not clean)')
+    return dict(tool_calls=len(calls), violations=sorted(set(bad)))
+
+
+def isolation(batch):
+    B = os.path.join(bdir(batch), 'B'); rows = []
+    for f in sorted(glob.glob(os.path.join(B, 'ideas/I-*.meta.json'))) + sorted(glob.glob(os.path.join(B, 'tags/I-*.json'))) + sorted(glob.glob(os.path.join(B, 'tags_spec/I-*.json'))):
+        m = rd(f); m = m.get('process', m); log = os.path.join(EVO, m['log']); r = dict(process=os.path.basename(log), role=m['role'], folder=m['cwd'], outside_repositories=not any(os.path.realpath(m['cwd']).startswith(os.path.realpath(x) + os.sep) for x in (EVO, PLAT)))
+        r.update(isolation_of(log, m['cwd']) if os.path.exists(log) else dict(tool_calls=None, violations=['no session log'])); r['ok'] = r['outside_repositories'] and not r['violations']; rows.append(r)
+    res = dict(written=now(), processes=len(rows), ok=sum(r['ok'] for r in rows), failed=[r for r in rows if not r['ok']], rows=rows, passed=bool(rows) and all(r['ok'] for r in rows),
+               rule='naive and tagger processes: folder outside both repositories, no web tool, no path outside the own folder in any tool input (read from the session logs)')
+    dump(res, os.path.join(B, 'isolation.json')); print(f"isolation: {res['ok']} of {res['processes']} processes clean"); return res
+
+
+# ---- proposals -------------------------------------------------------------------------------------------------------------------------
+def proposals(batch):
+    C = cfg(batch); B = os.path.join(bdir(batch), 'B'); L = rd(os.path.join(B, 'lot.json')); hr, hl = C['heights']['reference'], C['heights']['loosened']; rows = []
+    two = [dict(height_mm=hr, role='reference: the verdict is read here'), dict(height_mm=hl, role='loosened: fixation without relying on the squeeze force')]
+    for k in L['kept']:
+        idea = rd(os.path.join(B, 'ideas', k['idea_id'] + '.json'))
+        rows.append(dict(id=k['design'], arm='B', kind='design', source='ideation chain', why=f"idea {k['idea_id']} (tag: {k['tag']}): {idea.get('mechanism_one_sentence', '')}", idea_id=k['idea_id'], mechanism_tag=k['tag'],
+                         spec_file=os.path.join(B, 'mentor', k['idea_id'] + '.spec.json'), base_family=C['base_family'], runs=two))
+        rows.append(dict(id=k['design'] + 't', arm='B', kind='twin', twin_of=k['design'], source='ablation twin', why=f"twin of {k['design']} as the card of idea {k['idea_id']} describes it", idea_id=k['idea_id'],
+                         spec_file=os.path.join(B, 'mentor', k['idea_id'] + 't.spec.json'), base_family=C['base_family'], runs=[dict(height_mm=hl, role='ablation twin: tied screening at the loosened height only')],
+                         single_height_reason='ablation twin of an experiment card: tied screening at the loosened height only (pre-registration amendment a)'))
+    au = rd(os.path.join(B, 'audit.json')) if os.path.exists(os.path.join(B, 'audit.json')) else {}
+    if au.get('built_both_heights'):
+        rows.append(dict(id='AU-01', arm='audit', kind='design', source='audit lane', why=f"mentor-rejected idea {au['drawn']}, drawn by code, minimal repair", idea_id=au['drawn'], spec_file=os.path.join(B, 'mentor', 'AU-01.spec.json'), base_family=C['base_family'], runs=two))
+    dump(dict(meta=dict(arm='B + audit lane', batch=batch, created=now(), lot=os.path.relpath(os.path.join(B, 'lot.json'), EVO)), proposals=rows), os.path.join(B, 'proposals.json'))
+    print(f"proposals: {sum(r['kind'] == 'design' and r['arm'] == 'B' for r in rows)} designs, {sum(r['kind'] == 'twin' for r in rows)} twins, {sum(r['arm'] == 'audit' for r in rows)} audit-lane design"); return rows
+
+
+def run_all(batch):
+    naive(batch); tag(batch, 'ideas'); cap(batch); senior(batch); mentor(batch); tag(batch, 'specs'); compile_step(batch); lot(batch); audit(batch); iso = isolation(batch); proposals(batch); return iso
+
+
+# ---- plumbing test with the stand-in role program ----------------------------------------------------------------------------------------
+def selftest():
+    import tempfile
+    batch = '_selftest_ideation'; bd = bdir(batch); shutil.rmtree(bd, ignore_errors=True); tmp = tempfile.mkdtemp(prefix='r2_iso_'); os.environ['R2_AGENT_STUB'] = os.path.join(EVO, 'ops/r2_agent_stub.py'); c = {}
+    try:
+        dump(dict(batch=batch, heights=dict(reference=0.8, loosened=0.5), base_family='axial_mix',
+                  arm_B=dict(n_naive=8, lot_n=3, min_new=2, per_tag_cap=2, replacements_max=2, seed=11, cues=CUES, iso_root=tmp, models=dict(naive='-', tagger='-', senior='-', mentor='-'))), os.path.join(bd, 'config.json'))
+        iso = run_all(batch); B = os.path.join(bd, 'B'); capr = rd(os.path.join(B, 'cap.json')); L = rd(os.path.join(B, 'lot.json')); H = rd(os.path.join(B, 'cards/HASHES.json')); P = rd(os.path.join(B, 'proposals.json'))['proposals']
+        tags = capr['tags']; c['one_idea_per_process_in_its_own_empty_folder'] = len({rd(f)['cwd'] for f in glob.glob(os.path.join(B, 'ideas/*.meta.json'))}) == len(glob.glob(os.path.join(B, 'ideas/*.meta.json'))) >= 8
+        c['cap_keeps_at_most_two_per_tag'] = max(sum(1 for i in capr['kept'] if tags[i] == t) for t in set(tags.values())) <= 2 and len(capr['over_cap']) > 0
+        c['replacements_asked_and_bounded'] = capr['passes'][0]['replacements_asked'] > 0 and len(tags) <= 8 + 2
+        c['every_kept_idea_has_a_stamped_card'] = set(H['cards']) == set(capr['kept']) and all(v['unchanged'] for v in H['cards'].values())
+        c['lot_size_and_spread'] = len(L['kept']) == 3 and L['drawn'] and len({k['tag'] for k in L['kept']}) == min(3, len({r['tag_idea'] for r in rd(os.path.join(B, 'compiled.json'))['rows'] if r['candidate']}))
+        c['audit_lane_drew_a_rejected_idea'] = rd(os.path.join(B, 'audit.json')).get('drawn') in [r['idea_id'] for r in rd(os.path.join(B, 'mentor.json'))['rejected']]
+        c['proposals_designs_twins'] = sum(p['kind'] == 'twin' for p in P) == 3 and all(os.path.exists(p['spec_file']) for p in P) and all(len(p['runs']) == (1 if p['kind'] == 'twin' else 2) for p in P)
+        c['isolation_clean_on_clean_logs'] = iso['passed']
+        # the check must catch a process that reads a repository file or uses the web (made-up logs)
+        bad = os.path.join(tmp, 'bad.jsonl'); folder = os.path.join(tmp, 'x'); os.makedirs(folder)
+        ev = lambda name, inp: json.dumps(dict(type='assistant', message=dict(content=[dict(type='tool_use', name=name, input=inp)]))) + '\n'
+        open(bad, 'w').write(ev('Read', dict(file_path=os.path.join(EVO, 'docs/PLAN.md')))); v1 = isolation_of(bad, folder)['violations']
+        open(bad, 'w').write(ev('WebSearch', dict(query='cervical cage'))); v2 = isolation_of(bad, folder)['violations']
+        open(bad, 'w').write(ev('Bash', dict(command='cat ../../notes.txt'))); v3 = isolation_of(bad, folder)['violations']
+        open(bad, 'w').write(ev('Write', dict(file_path=os.path.join(folder, 'idea.json'), content='{}'))); v4 = isolation_of(bad, folder)['violations']
+        open(bad, 'w').write('{"type": "something else"}\n'); v5 = isolation_of(bad, folder)['violations']
+        c['isolation_catches_repository_read_web_and_parent_folder'] = bool(v1) and bool(v2) and bool(v3) and not v4
+        open(bad, 'w').write(ev('mcp__drive__search', dict(q='x')) + ev('Skill', dict(skill='deep-research'))); v6 = isolation_of(bad, folder)['violations']
+        c['isolation_fails_a_log_without_readable_tool_calls'] = bool(v5)
+        c['isolation_catches_connectors_and_skills'] = len(v6) == 2
+        # lot rule on made-up candidates: 12 candidates, 4 tags, 5 beyond the floor
+        cands = [dict(idea_id=f'I-{i:02d}', tag=f't{i % 4}', beyond_floor=i in (1, 2, 3, 5, 9)) for i in range(1, 13)]; pk = draw_lot(cands, 7, 3, 5); sel = [x for x in cands if x['idea_id'] in pk]
+        cnt = [sum(1 for x in sel if x['tag'] == f't{k}') for k in range(4)]
+        c['lot_rule'] = len(pk) == 7 and sum(x['beyond_floor'] for x in sel) >= 3 and max(cnt) - min(cnt) <= 1 and pk == draw_lot(cands, 7, 3, 5) and pk != draw_lot(cands, 7, 3, 6)
+        c['cap_rule'] = cap_rule([('a', 'x'), ('b', 'x'), ('c', 'x'), ('d', 'y'), ('e', '')], 2) == (['a', 'b', 'd'], ['c'], ['e'])
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True); os.environ.pop('R2_AGENT_STUB', None)
+    out = dict(written=now(), checks=c, passed=all(c.values()), note='role processes replaced by ops/r2_agent_stub.py: this tests the program steps, not the quality of any idea')
+    dump(out, os.path.join(EVO, 'results/round2/ideation_selftest.json')); shutil.rmtree(bd, ignore_errors=True); return out
+
+
+if __name__ == '__main__':
+    step = sys.argv[1] if len(sys.argv) > 1 else ''
+    if step == 'selftest': r = selftest(); print(json.dumps(r, indent=1)); sys.exit(0 if r['passed'] else 1)
+    if len(sys.argv) < 3: print(__doc__); sys.exit(2)
+    b = sys.argv[2]
+    f = dict(naive=naive, cap=cap, senior=senior, mentor=mentor, compile=compile_step, lot=lot, audit=audit, isolation=isolation, proposals=proposals, all=run_all).get(step)
+    if step == 'tag': tag(b, sys.argv[3] if len(sys.argv) > 3 else 'ideas')
+    elif f: f(b)
+    else: print(__doc__); sys.exit(2)
