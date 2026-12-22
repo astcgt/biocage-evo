@@ -92,9 +92,7 @@
   ],
   "[\u6578\u503c]/unstable-window": [
    "p003",
-   "p027",
-   "p121",
-   "p131"
+   "p027"
   ],
   "DESIGN/compression-sustained-lowerbound": [
    "p009",
@@ -167,6 +165,7 @@
    "p100",
    "p101",
    "p120",
+   "p121",
    "p129",
    "p139",
    "p140",
@@ -174,7 +173,8 @@
    "p146"
   ],
   "[\u6578\u503c]/cycles-not-computable": [
-   "p064"
+   "p064",
+   "p131"
   ],
   "DESIGN/cyclic-displacement-limit": [
    "p082",
@@ -835,7 +835,7 @@
    "complete": true,
    "source": "own",
    "flag": "exceeded",
-   "cls": "[\u6578\u503c]/unstable-window",
+   "cls": "[\u6578\u503c]/cycles-not-computable",
    "verdict": "open"
   },
   {
@@ -945,8 +945,8 @@
    "complete": false,
    "source": "own",
    "flag": "not evaluated",
-   "cls": "[\u6578\u503c]/unstable-window",
-   "verdict": "open"
+   "cls": "DESIGN/cyclic-displacement-limit-lowerbound",
+   "verdict": "fail"
   },
   {
    "design": "p115",

@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "generated": "2026-12-21 02:06",
+  "generated": "2026-12-23 03:06",
   "n_designs": 149,
   "mu_max": 0.6,
   "mu_real": 0.3,
@@ -32,7 +32,7 @@
   "rule": "mu_req per window = tied-screening mu_squeeze (e03) at the evaluation moment; mu_req_max over the six windows governs; over_max: mu_req_max > mu_max (value kept, point labelled); lower_bound: a window did not reach its evaluation moment; computable: at least one window gave a value; friction_check: real-friction run verdict (fric_compare, check role)",
   "counts": {
    "over_max": 0,
-   "lower_bound": 24,
+   "lower_bound": 23,
    "not_computable": 55,
    "with_friction_check": 73
   }
@@ -4874,7 +4874,7 @@
    "d_mm": 1.25,
    "mesh": "cage_A_radial_interleave_d1.250.npz",
    "source": "physio_rot_dyn/p121_gpu4",
-   "verdict_class": "[\u6578\u503c]/unstable-window",
+   "verdict_class": "DESIGN/cyclic-displacement-limit-lowerbound",
    "mu_req_flexion": 0.0385,
    "reached_flexion": true,
    "mu_req_extension": 0.0121,
@@ -5318,11 +5318,11 @@
    "d_mm": 0.9,
    "mesh": "cage_A_axial_mix_d0.900.npz",
    "source": "physio_rot/p131_gpu3",
-   "verdict_class": "[\u6578\u503c]/unstable-window",
+   "verdict_class": "[\u6578\u503c]/cycles-not-computable",
    "mu_req_flexion": 0.0232,
    "reached_flexion": true,
-   "mu_req_extension": 0.0156,
-   "reached_extension": false,
+   "mu_req_extension": 0.0141,
+   "reached_extension": true,
    "mu_req_LB_right": 0.1209,
    "reached_LB_right": true,
    "mu_req_LB_left": 0.1208,
@@ -5334,7 +5334,7 @@
    "mu_req_max": 0.1209,
    "governing_window": "LB_right",
    "over_max": false,
-   "lower_bound": true,
+   "lower_bound": false,
    "computable": true,
    "no_mu_req_reason": null,
    "ratio_to_mu_real": 0.403,

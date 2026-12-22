@@ -3198,7 +3198,7 @@
   "source": "physio_rot_split4/p036_gpu2/w_AR_left",
   "verdict": "pass",
   "class": "PASS",
-  "reason": "8 \u5708\uff1ap036 steady\uff1b8-cycle total posterior drift 0.123 mm at the extension peak (the rule reads only the last two changes)\uff1ball 7 cycle-to-cycle changes posterior\uff1bNUMSTAB \u4e0d\u7a69\u5b9a\uff0c\u4fee\u6b63\u6b65\u9a5f CYC8P036 \u901a\u904e\uff1a8 \u5708\u7d00\u9304\u6539\u7528 pilot_cyc8m03rNdt/p036 (run A, window step 0.005, 6 threads)\uff08steady\uff0c\u6700\u5927 0.593 mm\uff09",
+  "reason": "\uff1b8 \u5708\uff08\u88fd\u7a0b G \u6bcd\u6d41\u7a0b\uff0cCYC8G p036\uff09\uff1asteady\uff0c\u6700\u5927 0.524 mm\uff0c\u540c\u8f38\u5165\u91cd\u8dd1\u4e00\u81f4",
   "gates": {
    "tied_screening": {
     "verdict": "pass",
@@ -3298,20 +3298,29 @@
    ],
    "pooled": null
   },
-  "cycles_8_fix": {
-   "source": "pilot_cyc8m03rNdt/p036 (run A, window step 0.005, 6 threads)",
+  "cycles_8_G": {
+   "source": "pilot_cyc8g56GNdt/p036 (run A, process-G parent, window step 0.005, 6 threads)",
+   "design": "p036",
+   "verdict": "\u901a\u904e",
    "state": "steady",
-   "max_inplane_mm": 0.5932964239300996,
+   "max_inplane_mm": 0.5235004534625389,
    "peak_posterior_mm": [
-    0.5307467027337366,
-    0.5582379500822183,
-    0.5694120166838526,
-    0.5797773712217393,
-    0.5830287722470879,
-    0.5904472510654627,
-    0.5949049613821599,
-    0.5955183120333777
-   ]
+    0.510733736759648,
+    0.5182206108079116,
+    0.5224967991622596,
+    0.5231339988200201,
+    0.5247606014389778,
+    0.5249890353828063,
+    0.5251296541306498,
+    0.5219969639361445
+   ],
+   "comparison": {
+    "common_posterior_peaks": 8,
+    "max_abs_diff_posterior_mm": 0.0094,
+    "common_inplane_peaks": 16,
+    "max_abs_diff_inplane_mm": 0.0113
+   },
+   "why": []
   },
   "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
@@ -11568,7 +11577,7 @@
   "source": "physio_rot_dyn/p094_gpu2",
   "verdict": "pass",
   "class": "PASS",
-  "reason": "8 \u5708\uff1ap094 steady\uff1b8-cycle total posterior drift 0.152 mm at the extension peak (the rule reads only the last two changes)\uff1ball 7 cycle-to-cycle changes posterior",
+  "reason": "\uff1b8 \u5708\uff08\u88fd\u7a0b G \u6bcd\u6d41\u7a0b\uff0cCYC8G p094\uff09\uff1asteady\uff0c\u6700\u5927 0.659 mm\uff0c\u540c\u8f38\u5165\u91cd\u8dd1\u4e00\u81f4",
   "gates": {
    "tied_screening": {
     "verdict": "pass",
@@ -11676,6 +11685,30 @@
     "all 7 cycle-to-cycle changes posterior"
    ],
    "pooled": null
+  },
+  "cycles_8_G": {
+   "source": "pilot_cyc8g56GNdt/p094 (run A, process-G parent, window step 0.005, 6 threads)",
+   "design": "p094",
+   "verdict": "\u901a\u904e",
+   "state": "steady",
+   "max_inplane_mm": 0.6587836891382096,
+   "peak_posterior_mm": [
+    0.5144899575053938,
+    0.5566120612498031,
+    0.5799301187127119,
+    0.6010679663514478,
+    0.6202052272622907,
+    0.6351694037183608,
+    0.6555712428123512,
+    0.6759239776879834
+   ],
+   "comparison": {
+    "common_posterior_peaks": 8,
+    "max_abs_diff_posterior_mm": 0.0178,
+    "common_inplane_peaks": 16,
+    "max_abs_diff_inplane_mm": 0.0208
+   },
+   "why": []
   },
   "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
@@ -13928,7 +13961,7 @@
   "source": "physio_rot/p110_gpu3",
   "verdict": "pass",
   "class": "PASS",
-  "reason": "8 \u5708\uff1ap110 steady\uff1b8-cycle total posterior drift 0.118 mm at the extension peak (the rule reads only the last two changes)\uff1ball 7 cycle-to-cycle changes posterior",
+  "reason": "\uff1b8 \u5708\uff08\u88fd\u7a0b G \u6bcd\u6d41\u7a0b\uff0cCYC8G p110\uff09\uff1asteady\uff0c\u6700\u5927 0.612 mm\uff0c\u540c\u8f38\u5165\u91cd\u8dd1\u4e00\u81f4",
   "gates": {
    "tied_screening": {
     "verdict": "pass",
@@ -14027,6 +14060,30 @@
     "all 7 cycle-to-cycle changes posterior"
    ],
    "pooled": null
+  },
+  "cycles_8_G": {
+   "source": "pilot_cyc8g56GNdt/p110 (run A, process-G parent, window step 0.005, 6 threads)",
+   "design": "p110",
+   "verdict": "\u901a\u904e",
+   "state": "steady",
+   "max_inplane_mm": 0.6120767237580488,
+   "peak_posterior_mm": [
+    0.5168989990667993,
+    0.5408189440869384,
+    0.5572996409045757,
+    0.5708690445711865,
+    0.5879356287275924,
+    0.599774324413796,
+    0.6068940650967811,
+    0.6156776145523979
+   ],
+   "comparison": {
+    "common_posterior_peaks": 8,
+    "max_abs_diff_posterior_mm": 0.0077,
+    "common_inplane_peaks": 16,
+    "max_abs_diff_inplane_mm": 0.0073
+   },
+   "why": []
   },
   "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
@@ -15949,12 +16006,12 @@
    }
   },
   "source": "physio_rot_dyn/p121_gpu4",
-  "verdict": "open",
+  "verdict": "fail",
   "unstable_windows": [
    "AR_right"
   ],
-  "class": "[\u6578\u503c]/unstable-window",
-  "reason": "window(s) ['AR_right']: spurious states dropped and the moment is not monotonic or the ramp did not end in a valid state (contact / element instability); recompute before any verdict",
+  "class": "DESIGN/cyclic-displacement-limit-lowerbound",
+  "reason": "\u9ecf\u6b7b\u7a97\u53e3\u4e0d\u7a69\u5b9a\uff08window(s) ['AR_right']: spurious states dropped and the mome\u2026\uff09\uff0c\u4f46\u771f\u5be6\u6469\u64e6\u7684 8 \u5708\u904b\u7b97\u5df2\u7b97\u51fa\u7684\u5cf0\u503c\u4e2d\u4efb\u4f55\u65b9\u5411\u5e73\u79fb\u8d85\u904e 1.0 \u6beb\u7c73\uff08PI 2026-12-14 \u7b2c 45 \u984c (a)\uff1bPI 2026-12-14\u300c\u6703\u78b0\u5230\u9019\u7a2e\u6536\u6582\u554f\u984c\u7684\u8a2d\u8a08\u90fd\u662f\u4e0d\u5408\u683c\u7684\u8a2d\u8a08\uff0c\u90a3\u5c31\u4e0d\u9700\u8981\u89e3\u6c7a\uff0c\u76f4\u63a5\u8cbc\u4e0d\u5408\u683c\u6a19\u7c64\u300d\uff09\uff1ap121 CYC8M03 \u7b2c 1 \u5708\u5c48\u66f2\u5cf0\u503c 1.17 mm\uff088 \u5708\u6bcd\u6d41\u7a0b\uff1aprocess G (GN)\uff09",
   "gates": {
    "tied_screening": {
     "verdict": "open",
@@ -17742,21 +17799,21 @@
     "source": "physio_rot/p131_gpu3"
    },
    "extension": {
-    "peak": 0.05724066338771666,
-    "reached": false,
-    "t_eval": 4.9,
+    "peak": 0.061322624754704326,
+    "reached": true,
+    "t_eval": 3.9360270967360416,
     "window_check": {
      "n_rows": 10,
-     "n_invalid": 2,
-     "n_dyn": 2,
+     "n_invalid": 0,
+     "n_dyn": 0,
      "dt_min": 0.04999999999999982,
      "monotonic": true,
-     "rb_res_max": 1.3125014751186905,
-     "rb_fres_max": 0.30151357122387834,
-     "t_last": 4.9,
-     "complete": false
+     "rb_res_max": 9.701299076044974,
+     "rb_fres_max": 2.538519520199373,
+     "t_last": 4.0,
+     "complete": true
     },
-    "source": "physio_rot/p131_gpu3"
+    "source": "tied_cov_split/p131_gpu6/w_extension"
    },
    "LB_right": {
     "peak": 0.055982575004687576,
@@ -17829,15 +17886,18 @@
   },
   "source": "physio_rot/p131_gpu3",
   "verdict": "open",
-  "unstable_windows": [
-   "extension"
-  ],
-  "class": "[\u6578\u503c]/unstable-window",
-  "reason": "window(s) ['extension']: spurious states dropped and the moment is not monotonic or the ramp did not end in a valid state (contact / element instability); recompute before any verdict",
+  "window_replacements": {
+   "extension": {
+    "source": "tied_cov_split/p131_gpu6/w_extension",
+    "decision": "PI pending item 72, 2026-12-22 (option \u7532); read-outs of 2026-12-14 (TIEDCOV, registered read)"
+   }
+  },
+  "class": "[\u6578\u503c]/cycles-not-computable",
+  "reason": "8 \u5708\u7b97\u4e0d\u51fa\uff08CYC8M03\uff1a\u6c42\u89e3\u5668\u5728\u7b2c 8 \u5708\u524d\u505c\u7b97\uff0cp131 t 9.52\u3001\u5f8c\u4f38\u5cf0\u503c 3 \u500b\uff09\uff1b\u6578\u503c\u554f\u984c\uff0c\u4e0d\u662f\u8a2d\u8a08\u5931\u6557",
   "gates": {
    "tied_screening": {
-    "verdict": "open",
-    "cls": "[\u6578\u503c]/unstable-window"
+    "verdict": "pass",
+    "cls": "PASS"
    },
    "dislocation_friction": {
     "verdict": "pass",

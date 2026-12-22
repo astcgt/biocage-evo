@@ -124,6 +124,23 @@ for q, g in dup.items():
         if o in e05c:
             e05c.setdefault(q, {'sus': [], 'win': {}})['sus'].extend(e05c[o]['sus'])
             for wn, cands in e05c[o]['win'].items(): e05c[q]['win'].setdefault(wn, []).extend(cands)
+# ---- window replacements with provenance (results/method/split/window_replacements.json; PI pending item 72, 2026-12-22 「72 照建議」): a tied window
+# slot of ONE design takes the stored read-out of a named independent window in place of every other candidate. p131 extension: the whole-run window is
+# unstable by the current read rule; the coverage run TIEDCOV computed the same window as an independent restart of the same model, to the target
+# (pending item 34 (b)). Only the listed slot is read from that set. The read-outs must be fresh like every other read-out (item 34 (c)); a design that
+# shares its evidence with other ids is refused (the rule is per design).
+replaced_windows = {}
+_fwr = os.path.join(OUT, 'window_replacements.json')
+for _p, _ws in (json.load(open(_fwr)) if os.path.exists(_fwr) else {}).items():
+    if _p.startswith('_'): continue
+    if _p in dup: sys.exit(f'WINDOW REPLACEMENT REFUSED: {_p} shares its evidence with {dup[_p]}. Nothing was written.')
+    for _wn, _x in _ws.items():
+        _f4, _f5 = os.path.join(E, _x['e04']), os.path.join(E, _x['e05']); _case = R + _x['case']
+        if _wn not in WIN or pid(_case) != _p or not valid(_case): sys.exit(f'WINDOW REPLACEMENT REFUSED: {_p} {_wn} -> {_x["case"]} is not a valid window of this design. Nothing was written.')
+        if not (fresh(_f4, 'e04') and fresh(_f5, 'e05')): sys.exit(f'STALE REPLACEMENT READ-OUT: {_x["e04"]} or {_x["e05"]} is older than its read program. Nothing was written.')
+        _r4 = json.load(open(_f4))['windows'][_wn]; _r5 = json.load(open(_f5))['windows'][_wn]
+        e04c.setdefault(_p, {})[_wn] = [(_r4, _case, -1)]; e05c.setdefault(_p, {'sus': [], 'win': {}})['win'][_wn] = [(_r5, _case, -1)]
+        replaced_windows.setdefault(_p, {})[_wn] = dict(source=_x['case'], decision=_x.get('decision'))
 best, comp = {}, {}
 for p, ws in e04c.items():
     for wn, cands in ws.items():
@@ -270,6 +287,7 @@ for p in sorted(set(best) | set(comp) | set(lastj)):
     reached = all(b.get(w, {}).get('target_reached') for w in WIN)
     c['verdict'] = 'fail' if fail else ('pass' if sus is not None and all(c['windows'].get(w, {}).get('reached') for w in WIN) else 'open')
     if unstable: c['unstable_windows'] = unstable
+    if p in replaced_windows: c['window_replacements'] = replaced_windows[p]   # provenance of a replaced slot (item 72)
     if fail:
         lists['fail'].append(p)
         bad = [w for w, v in c['windows'].items() if (v.get('peak') or 0) > PEAK and w not in unstable]
@@ -396,6 +414,13 @@ for p in sorted(set(best) | set(comp) | set(lastj)):
     grp8 = [q for q in dup.get(p, [p]) if q in cyc8]; recs = {q: cycle_record(q) for q in grp8}
     if recs: c['cycles_8'] = dict(recs[p] if p in recs else recs[grp8[0]], pooled=grp8 if len(grp8) > 1 else None)
     gq8 = [q for q in dup.get(p, [p]) if q in cyc8g] if g56_switched(p) else []; use_g8 = bool(gq8)   # CYC8G (see above)
+    # F13 step 1 (2026-12-22; PI 2026-12-14 convergence rule, same reasoning as the compression-under-friction branch above): a design held open only
+    # by an unstable TIED window fails when its real-friction 8-cycle record already has a computed peak over 1.0 mm in any direction (item 45 (a)).
+    # The friction runs do not use the unstable tied window, and that window cannot turn the fail into a pass, so it needs no fix. Only for a record
+    # whose parent is the design's own insertion process (not for a G56-switched design: its production-parent record is superseded, item 68 (b)).
+    if c['class'] == '[數值]/unstable-window' and not g56_switched(p) and any(x.get('over_limit_peaks') for x in recs.values()):
+        move('fail', 'DESIGN/cyclic-displacement-limit-lowerbound', '黏死窗口不穩定（' + c['reason'][:60] + '…），但真實摩擦的 8 圈運算已算出的峰值中任何方向平移超過 1.0 毫米（PI 2026-12-14 第 45 題 (a)；PI 2026-12-14「會碰到這種收斂問題的設計都是不合格的設計，那就不需要解決，直接貼不合格標籤」）：' +
+             '; '.join(f"{q} {pk['source']} 第 {pk['cycle']} 圈{'屈曲' if pk['window'] == 'flexion' else '後伸'}峰值 {pk['inplane_mm']:.2f} mm（8 圈母流程：{x.get('route')}）" for q, x in recs.items() for pk in (x.get('over_limit_peaks') or [])[:1]))
     if c['verdict'] == 'pass' and p in lists['both'] and not use_g8:
         rat = [q for q, x in recs.items() if x['complete'] and x['state'] == 'ratcheting']
         ok8 = [q for q, x in recs.items() if x['complete'] and x['state'] in ('steady', 'settling')]
