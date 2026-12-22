@@ -20,11 +20,15 @@ show = lambda p: git('show', f'{REV}:{p}')
 
 # ---------------------------------------------------------------- what goes out
 # Withheld in version 1: findings about FEBio that wait for the PI (pending items 53 and 57: restart re-tie, auto-penalty
-# modulus), the V20 tied-cage item that rests on them, and a file another work line is changing.
+# modulus), the V20 tied-cage item that rests on them, the two records of the V1 echo check (pending item 78), and a file
+# another work line is changing.
 WITHHELD = {
     'gpufe/verify/v20_febio_restart_tie.py': 'FEBio finding not yet released (restart of tied contact)',
     'gpufe/verify/v20_autopen_check.py': 'FEBio finding not yet released (auto-penalty modulus)',
     'gpufe/verify/v17g_hold_restart.py': 'being changed by another work line',
+    # platform pending item 78 (PI, 2026-12-22): the two records of the echo check carry a sentence about the same finding
+    'results/gpufe_verify/v2/GPUFE_V1B_PREREGISTRATION.md': 'record holds a FEBio finding not yet released (auto-penalty modulus)',
+    'results/gpufe_verify/v2/GPUFE_V1B_CONCLUSION_AUDIT.md': 'record holds a FEBio finding not yet released (auto-penalty modulus)',
 }
 WITHHELD_PREFIX = ('gpufe/verify/v20', 'results/gpufe_verify/v2/GPUFE_V20')     # all V20 programs and records
 STUDY_BOUND = []                                                                   # filled below: need the private study model
