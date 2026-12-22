@@ -225,7 +225,7 @@ if PLOT == 2 and rep['stop'] == 'finished': state_check(s, controls=True)       
 if rep['stop'] == 'finished': torch.save(s._snap(), os.path.join(RUN, 'final.pt'))            # state for later read-outs (V3 strain samples)
 rep['wall_s'] = time.time() - t_run; rep['total_wall_s'] = time.time() - t_all; rep['t_end'] = float(s.t)
 rep['counts'] = dict(increments=len(rep['rows']), iterations=sum(r['iters'] for r in rep['rows']), factorizations=sum(r['fac'] for r in rep['rows']), cuts=sum(r['cuts'] for r in rep['rows']),
-                     plans=getattr(s, 'n_plans', 0), patterns=getattr(s, 'n_patterns', 0), fallbacks=getattr(s, 'n_fallback', 0), rejected_steps=getattr(s, 'n_rejected', 0), alloc_retries=getattr(s, 'n_alloc_retries', 0), ndof=int(s.nd))
+                     plans=getattr(s, 'n_plans', 0), patterns=getattr(s, 'n_patterns', 0), fallbacks=getattr(s, 'n_fallback', 0), guard_blocks=getattr(s, 'n_guard', 0), rejected_steps=getattr(s, 'n_rejected', 0), alloc_retries=getattr(s, 'n_alloc_retries', 0), ndof=int(s.nd))
 rep['solver_timers'] = dict(s.tm); rep['compare'] = compare()
 print('saved', save('v20_window_' + tag, rep), rep['stop'], 't_end', rep['t_end'], 'total wall', round(rep['total_wall_s'], 1), 'counts', rep['counts'])
 if rep['compare']:

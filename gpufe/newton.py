@@ -66,7 +66,7 @@ class NewtonSolver(S.Solver):
         o = dict(compile=False, compile_contact=True, dtol=None, etol=None, rtol=None, stop_unconverged=True, max_newton=60, refactor_every=None, ls_conv_min=0.1, max_cuts=6, reg=1e-16, res_abs=0.05, cycle_accept=None, line_search='energy', max_du=0.05, ls_min=0.01, ls_iter=5, contact_band=0.05, ls_max=6,
                  matrix='spd', solve_tol=1e-8, halo=24, threads=2, profile=False,
                  quasi=True, max_ups=15, qn_rho=0.6, qn_grow=2.0, qn_cmax=1e5, rigid_static_kin=True, friction_tangent='consistent', contact_delta=None, contact_delta_dynamic=1e-5, dyn_inc_factor=1,
-                 time_points=None, deterministic=False)
+                 time_points=None, deterministic=False, diverge_guard=None)
         o.update(opts or {}); super().__init__(model, o)
         self._pattern = None; self._ds = None; self._dsP = None; self.tm = {}; self.tn = {}; self._mode = None; self._spd_off = False; self._solvers = {}; self._qn = []; self._fkey = None; self._need_fac = False
         self._mt = _mt_lib(); contact.COMPILE = bool(self.o['compile_contact'])
@@ -734,6 +734,14 @@ class NewtonSolver(S.Solver):
                     if cyc: cyc_amp = amp; self.cycle_log[-1]['accepted'] = True
                 ok = ((tol['rtol'] <= 0 or normR1 <= tol['rtol'] * normRi) and (tol['dtol'] <= 0 or normu <= tol['dtol']**2 * normU)
                       and (tol['etol'] <= 0 or normE1 <= tol['etol'] * normEi))
+                # option diverge_guard=G (None: off; plan items V5 / V20, tied decks): the ratio tests and the cycle rule do not accept
+                # an iterate whose residual norm is larger than G times the residual norm at the first iterate of the increment.
+                # A deck with rtol = 0 has no residual test, and the displacement and energy ratios can hold on a diverged
+                # state (tied design p011: an increment accepted with a residual of 8.5e6 N, the next one failed after 6 cuts).
+                # The absolute floor and the 1e-12 residual ratio below accept as before.
+                if o['diverge_guard'] is not None and (ok or cyc) and float(g.norm()) > float(o['diverge_guard']) * normRi ** 0.5:
+                    if cyc: self.cycle_log[-1]['accepted'] = False
+                    ok = False; cyc = False; cyc_amp = None; self.n_guard = getattr(self, 'n_guard', 0) + 1
                 # a strongly cut line step makes the displacement / energy norms small without equilibrium (FEBio: s < LSmin)
                 # absolute floor: total out-of-balance force <= res_abs (0.05) N over the whole model (loads: 1.5 N m moments, joint
                 # forces of tens of N); FEBio's relative norms alone stall when an increment starts almost in equilibrium
