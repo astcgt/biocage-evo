@@ -265,7 +265,11 @@ class Solver:
             elif b['kind'] == 'fix':
                 ids = torch.tensor(self.feb['nodesets'][b['node_set']], device=self.dev)
                 for d in b['bc']: fixed[ids, TRA[d]] = True
-            elif b['kind'] == 'rigid_fixed': rmode[b['mat']][b['bc']] = 'fixed'
+            elif b['kind'] == 'rigid_fixed':
+                rb = self.rb[b['mat']]; d = b['bc']                   # FEBio removes the equation: the dof keeps the value it has. Here a fixed dof is
+                moved = (abs(float((rb['c'] - rb['com0'])[TRA[d]])) if d in TRA else float((rb['R'] - torch.eye(3, dtype=DT, device=self.dev)).abs().max())) > 1e-12
+                if moved: raise NotImplementedError(f"rigid body {rb['name']}: {d} is fixed in step {step['name']} after it moved (it would be put back to zero)")   # set to zero
+                rmode[b['mat']][b['bc']] = 'fixed'
             elif b['kind'] == 'rigid_prescribed':
                 rmode[b['mat']][b['bc']] = 'presc'; bb = dict(b)
                 if b.get('relative'):                                 # FEBio FERigidPrescribedBC::Activate: offset = the value at activation

@@ -1,7 +1,7 @@
 {
  "prov": {
-  "time": "2026-12-22 07:50:59",
-  "git": "1abd034",
+  "time": "2026-12-22 09:49:09",
+  "git": "88ad146",
   "dirty_gpufe": true,
   "inputs": {
    "biocage-evo/results/gpufe_verify/gate1e/neo_hex_cap_computed_centre/case.feb": "f025dae5e821fe66b331a3f36e2ec2299b4aabca31d464c1761aac6d9ce7730e"
@@ -33,6 +33,30 @@
    "raised": false,
    "loads_on": 1,
    "expected_raise": false,
+   "ok": true
+  },
+  "fixed_unmoved": {
+   "raised": false,
+   "expected_raise": false,
+   "ok": true
+  },
+  "fixed_after_move": {
+   "raised": true,
+   "message": "rigid body cap: x is fixed in step dynamic after it moved (it would be put back to zero)",
+   "names_loads": true,
+   "expected_raise": true,
+   "ok": true
+  },
+  "fixed_other_dof": {
+   "raised": false,
+   "expected_raise": false,
+   "ok": true
+  },
+  "fixed_after_turn": {
+   "raised": true,
+   "message": "rigid body cap: Rz is fixed in step dynamic after it moved (it would be put back to zero)",
+   "names_loads": true,
+   "expected_raise": true,
    "ok": true
   }
  },

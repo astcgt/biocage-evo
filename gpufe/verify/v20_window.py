@@ -16,7 +16,8 @@ residual forces of the solver (with the inertia terms in a dynamic step) summed 
 origin: what is left out of balance; a signed sum, so a residual that cancels locally does not show: res_nodes is its norm) and
 over all nodes (F_all, M_all: in a static step zero when the assembled forces conserve momentum and no nodal load is applied; in
 a dynamic step the summed inertia force of the deformable nodes, not a measure of convergence), with the largest rigid-body
-reaction force and moment as the scales (F_scale, M_scale). The sums are taken right after the Newton loop of the increment;
+reaction force and moment as the scales (F_scale, M_scale); rigid_F, rigid_M: the largest residual of a free rigid-body
+degree of freedom (reaction + applied load + inertia). The sums are taken right after the Newton loop of the increment;
 plot=1 writes the plot file case.xplt of the run (gpufe/xplt_write.py: nodal displacement, element stress and Lagrange
 strain at every increment) to the run directory, the input of the verdict programs (V19).
 plot=2 makes the same plot states but writes them to the null device, and checks at every increment that the call leaves
@@ -126,7 +127,15 @@ def _balance(sl):
     with torch.no_grad():
         rr = sl.residual(sl.x); ff = rr * sl.freeN; nrm = lambda v: float(v.norm()); mom = lambda f, xx: torch.cross(xx, f, dim=-1).sum(0)
         Fs = [nrm(rr[b['nodes']].sum(0)) for b in sl.rb.values()]; Ms = [nrm(mom(rr[b['nodes']], sl.x[b['nodes']])) for b in sl.rb.values()]
-        return dict(F_free=nrm(ff.sum(0)), M_free=nrm(mom(ff, sl.x)), F_all=nrm(rr.sum(0)), M_all=nrm(mom(rr, sl.x)), F_scale=max(Fs, default=0.0), M_scale=max(Ms, default=0.0), res_nodes=nrm(ff))
+        rF = []; rM = []                                               # residual of the free rigid dofs: reaction + applied load (+ inertia), the solver's own formula at this state
+        for k, b in sl.rb.items():
+            cols = sl.rcols.get(k, {})
+            if not cols or k in sl.joint: continue
+            fn = rr[b['nodes']]; Fa, Ma = sl._rigid_targets(k); Rf = fn.sum(0) + Fa; Rm = torch.cross(sl.x[b['nodes']] - b['c'], fn, dim=-1).sum(0) + Ma
+            if getattr(sl, 'dyn', None): Fi, Mi = sl._rigid_inertia(b); Rf = Rf + Fi; Rm = Rm + Mi
+            rF += [abs(float(Rf[i])) for i in cols if i < 3]; rM += [abs(float(Rm[i - 3])) for i in cols if i >= 3]
+        return dict(F_free=nrm(ff.sum(0)), M_free=nrm(mom(ff, sl.x)), F_all=nrm(rr.sum(0)), M_all=nrm(mom(rr, sl.x)), F_scale=max(Fs, default=0.0), M_scale=max(Ms, default=0.0), res_nodes=nrm(ff),
+                    rigid_F=max(rF, default=0.0), rigid_M=max(rM, default=0.0))
 
 
 if BAL:
