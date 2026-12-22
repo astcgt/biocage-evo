@@ -1,3 +1,4 @@
+<!-- translation of results/gpufe_verify/v2/GPUFE_V1D_CONCLUSION_AUDIT.md; source sha256 3caf2d2fdb63049ce16f4fd98f1cf11091b3c1538d47b1aa4d14b08aaeee05c6 -->
 # GPUFE_V1D conclusion audit
 
 **Audit time**: 2026-12-22 09:46 (+0800)

@@ -1,3 +1,4 @@
+<!-- translation of results/gpufe_verify/v2/GPUFE_V1D_PREREGISTRATION.md; source sha256 cdb96f9bfed10451e30ebd82c040d4524be2c96c1cf133b4e9f2afb94030e9f2 -->
 # Pre-registration of GPUFE_V1D
 
 Written: 2026-12-22 09:13 (+0800). **This file was written and committed before any computation that produces a conclusion was run.**
