@@ -62,7 +62,8 @@ for k, v in (S.get('restart_env') or {}).items(): print(f'{k}={v}')")
     if ! ls $I/${p}_gpu*/resources.json > /dev/null 2>&1; then
       if ls -d $I/${p}_gpu* > /dev/null 2>&1; then echo "$(stamp) $p insertion was started and has no end record: interrupted, NOT rerun"; continue; fi
       bash scripts/5_compute/wait_quota.sh $C; echo "$(stamp) $p insertion start on GPU $G"
-      until env "${IENV[@]}" BIOCAGE_FEBIO=$PWD/third_party/FEBio/cbuild_fric/bin/febio4 python scripts/5_compute/h18_run_gpu_case.py $G $I/$p $C; [ $? -ne 3 ]; do sleep 600; bash scripts/5_compute/wait_quota.sh $C; done
+      n=0; until env "${IENV[@]}" BIOCAGE_FEBIO=$PWD/third_party/FEBio/cbuild_fric/bin/febio4 python scripts/5_compute/h18_run_gpu_case.py $G $I/$p $C; [ $? -ne 3 ]; do   # 3 = no idle cores; 4 = h24 gate failed (h18 renews a stale preflight itself)
+        n=$((n+1)); [ $n -ge 36 ] && { echo "$(stamp) $p insertion gave up: no idle cores after 36 tries"; break; }; sleep 600; bash scripts/5_compute/wait_quota.sh $C; done
       echo "$(stamp) $p insertion ended: $(tr -d '\n ' < $(ls $I/${p}_gpu*/resources.json | head -1) | cut -c1-160)"
     fi
     src=$(ls -d $I/${p}_gpu* | head -1)
@@ -81,7 +82,7 @@ else
     if ls $A/$1/${2}_gpu*/resources.json > /dev/null 2>&1; then return 0; fi
     if ls -d $A/$1/${2}_gpu* > /dev/null 2>&1; then echo "$(stamp) $1 $2 was started and has no end record: interrupted, NOT rerun"; return 3; fi
     bash scripts/5_compute/wait_quota.sh $C; echo "$(stamp) $1 $2 start on GPU $G"
-    until python scripts/5_compute/h18_run_gpu_case.py $G $A/$1/$2 $C; [ $? -ne 3 ]; do sleep 600; bash scripts/5_compute/wait_quota.sh $C; done
+    local n=0; until python scripts/5_compute/h18_run_gpu_case.py $G $A/$1/$2 $C; [ $? -ne 3 ]; do n=$((n+1)); [ $n -ge 36 ] && { echo "$(stamp) $1 $2 gave up: no idle cores after 36 tries"; return 2; }; sleep 600; bash scripts/5_compute/wait_quota.sh $C; done
     echo "$(stamp) $1 $2 ended: $(tr -d '\n ' < $(ls $A/$1/${2}_gpu*/resources.json 2>/dev/null | head -1) 2>/dev/null | cut -c1-160)"
   }
   for p in "$@"; do run $PS $p; done
