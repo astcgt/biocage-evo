@@ -82,3 +82,8 @@ results/method/slipout/TIEDCOV_CONCLUSION_AUDIT.md：相容：p131 的後伸黏�
 - results/method/e10/cyc8g3.json，results/method/e10/cyc8g/（每個運算的讀數檔；建構紀錄併入 cyc8g/build.json）。
 - 結論稽核 results/method/e10/CYC8G3_CONCLUSION_AUDIT.md（postflight --check）。
 - 平台 human_study/al_v2/gap_1208/lane_cyc8g_p131_<A|B>.log。
+
+## 執行紀錄：與上文不同的地方（2026-12-23 03:05，兩次運算都還沒有任何讀值）
+- 上文寫「A 先啟動，B 同時排入」。實際：**B 先啟動**（12-23 03:03，GPU 6，4 執行緒），A 還沒啟動。原因是發射程式的錯：A 還在配額檢查的 30 秒確認期內，B 的檢查先看到空位就進去了，之後 A（6 執行緒）放不進 32 核。
+- A 當時被綁在同一張卡（GPU 6）。兩個 8 圈運算共用一張卡可能拖過 72 小時上限，所以在 A 的 FEBio 啟動之前停掉它的跑道（沒有 attempts 檔、沒有運算資料夾，「一次啟動」沒有用掉）。A 改成：第一條 F13FRIC 跑道結束後，用它空出來的那張卡與 6 個執行緒啟動（ops/cyc8g3_start.sh）。
+- 不影響判定：A、B 輸入逐位元相同（閘門 1 已過），只差執行緒數；讀數程式只在 A「8 圈合格」時才用 B，與啟動先後無關。A 結束之前判定是「無法判定」。

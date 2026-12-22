@@ -1,7 +1,6 @@
 #!/bin/bash
 # CYC8G3 (pre-registration results/method/e10/CYC8G3_PREREGISTRATION.md): start run A and run B of p131 with ops/cyc8g_lane.sh (one start per run).
-# Run A (6 threads) starts at once. Run B (4 threads) starts when the quota count leaves room for it (the four F13FRIC lanes hold 24 threads), so that
-# its GPU is picked at that moment. GPU choice: a card with no compute process first (order 3 5 4 1 6), otherwise utilisation <= 25 % and < 20 GB in use;
+# Run B (4 threads) was started first (see the correction below); run A (6 threads) starts on the card of the first F13FRIC lane that ends. GPU choice: a card with no compute process first (order 3 5 4 1 6), otherwise utilisation <= 25 % and < 20 GB in use;
 # never GPU 0 or GPU 2. The chosen card is kept in <platform>/human_study/al_v2/gap_1208/cyc8g3_gpu_<A|B> so that a restart uses the same one.
 # Each lane gets a placeholder in the shared scheduler (scripts/5_compute/gpusched_hold.sh). Safe to run again.
 # usage: bash ops/cyc8g3_start.sh
@@ -26,9 +25,23 @@ start() {   # start <A|B> <threads>
   ( cd $PLAT && gpusched add --res cpu --threads $C --ram 64 --project biocage --name hold_$s --cmd "bash scripts/5_compute/gpusched_hold.sh $s" ) > /dev/null 2>&1
   echo "$(date '+%m-%d %H:%M') CYC8G3 run $R lane started on GPU $g" >> $G/cyc8g3_start.log
 }
-start A 6
-if [ ! -f $G/cyc8g3_gpu_B ]; then
-  until [ $(( $(bash $PLAT/scripts/5_compute/wait_quota.sh --count) + 4 )) -le 32 ]; do sleep 120; done
-fi
+# 2026-12-23 03:05 correction. The first version started lane A at once and lane B when "count + 4 <= 32": lane A was still inside its quota check,
+# so run B was admitted first (03:03, GPU 6) and lane A, bound to the same card, was left waiting; lane A was stopped before any FEBio start.
+# Two 8-cycle runs on one card risk the 72-hour cap. Now: run B first if not started; run A starts when an F13FRIC lane has ENDED (its done file
+# exists) and that lane's card has no compute process: the card and 6 threads are then free for the whole run.
 start B 4
+if [ ! -f $G/cyc8g3_gpu_A ] && ! grep -q "CYC8G LANE DONE" $G/lane_cyc8g_${p}_A.log 2>/dev/null; then
+  while true; do
+    g=""
+    for f in $PLAT/human_study/al_v2/pilot_f13fric_lane_gpu*_p???.done; do
+      [ -f "$f" ] || continue
+      c=$(basename $f | sed 's/^pilot_f13fric_lane_gpu\([0-9]\)_.*/\1/')
+      [ -z "$(nvidia-smi -i $c --query-compute-apps=pid --format=csv,noheader 2>/dev/null)" ] && { g=$c; break; }
+    done
+    [ -n "$g" ] && break
+    sleep 60
+  done
+  echo $g > $G/cyc8g3_gpu_A
+fi
+start A 6
 echo "$(date '+%m-%d %H:%M') CYC8G3 START DONE" >> $G/cyc8g3_start.log
