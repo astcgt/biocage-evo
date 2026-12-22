@@ -90,7 +90,7 @@ sets to the verdict chain's set lists (`results/round2/chain_set_lines_prepared.
 - The material genes of grammar designs (arms B, R, audit lane) are the archive medians (signed by the PI 2026-12-23).
 - A batch configuration and every record of a role process carry the tier label of the role's model (small, medium, large), not a model name. The model name of a tier is in the local file `roles/role_runner.local.json`, which is not tracked.
 - An insertion has a time limit of 120 minutes (`R2_INS_CAP_S`, `ops/r2_cap_run.sh`; PI 2026-12-23, amendment `results/round2/prereg_amendment_2026-12-23a.json`). At the limit the run is stopped, the case is "not computable (insertion, time limit)", no window is built from it, and the design stays in the denominator of its arm. Reason: the random grammar sample io_R01 (a ring one line wide with a soft bottom layer) reached t 2.406 of 3.5 in 26 minutes. Tied screening runs have no time limit.
-- The four sets of a round (`pilot_mu03_r2G`, `pilot_mu03_r2GrN`, `r2_tied_prerun`, `r2_tied_split`) have no settings class in the platform's `human_study/current_settings.json` yet. Without the classes `build` and the lanes refuse. The platform main line owns that file.
+- The four sets of a round (`pilot_mu03_r2G`, `pilot_mu03_r2GrN`, `r2_tied_prerun`, `r2_tied_split`) have their settings classes in the platform's `human_study/current_settings.json` (registered 2026-12-11; the two friction classes are exact copies of `pilot_mu03G` and `pilot_mu03GrN`, checked 2026-12-23). The set-list lines of the read-out programs are prepared and not applied (`results/round2/chain_set_lines_prepared.txt`): they are needed before `read` and `score`, not before a run.
 - The read step of the driver was run on three real windows after its correction (p913 extension; p901 extension and flexion as development reads). `pump --go`, `gpufe --go` and `score` have run on stand-in data only.
 
 ---
@@ -186,5 +186,5 @@ python ops/r2_round.py read r1 && python ops/r2_round.py score r1 && python ops/
 - 文法設計（B 臂、R 臂、稽核道）的材料基因用檔案庫的中位數（PI 2026-12-23 簽核）。
 - 批次設定檔與每一筆角色程序的紀錄只寫角色模型的等級代稱（small、medium、large），不寫模型名稱。等級對應的模型名稱在本機檔 `roles/role_runner.local.json`，不進版控。
 - 置入有 120 分鐘的時間上限（`R2_INS_CAP_S`、`ops/r2_cap_run.sh`；PI 2026-12-23，修訂 `results/round2/prereg_amendment_2026-12-23a.json`）。到上限就停，案例記「算不出（置入，時間上限）」，不從它建窗口，這個設計仍留在所屬那一臂的分母。原因：隨機抽樣的文法設計 io_R01（一條線寬的環，底層是軟料）26 分鐘只算到 t 2.406（目標 3.5）。黏死篩選沒有時間上限。
-- 一輪要用的四個集合（`pilot_mu03_r2G`、`pilot_mu03_r2GrN`、`r2_tied_prerun`、`r2_tied_split`）在平台的 `human_study/current_settings.json` 還沒有設定類別。沒有類別，`build` 與跑道都會拒絕。那個檔由平台主線管。
+- 一輪要用的四個集合（`pilot_mu03_r2G`、`pilot_mu03_r2GrN`、`r2_tied_prerun`、`r2_tied_split`）在平台的 `human_study/current_settings.json` 已有設定類別（2026-12-11 登記；兩個摩擦類別與 `pilot_mu03G`、`pilot_mu03GrN` 完全相同，2026-12-23 查過）。讀數程式的集合清單那幾行已備好、還沒套用（`results/round2/chain_set_lines_prepared.txt`）：它們在 `read` 與 `score` 之前要套用，跑運算之前不需要。
 - 驅動程式的讀數步驟在修正之後跑過三個真的窗口（p913 伸展；p901 伸展與屈曲，屬開發性質的讀出）。`pump --go`、`gpufe --go`、`score` 只在替身資料上跑過。

@@ -7,7 +7,7 @@ Apply together with the first real batch and its layer-B audit (PI 2026-12-11 it
  2. scripts/8_audit/h37_qa_check.py
     :48 PRODUCTION_OPTIONS for pilot_mu03_r2G and pilot_mu03_r2GrN if their names do not contain "pilot" (R7); :415-423 ROUTE_E row for pilot_mu03_r2GrN (R19: base class, src_set pilot_mu03_r2G, extra keys, plus mu / window_max_ups)
  3. ../biocage-evo/ops/fric_compare.py
-    :18 SETS += pilot_mu03_r2GrN (position = rank); :37 MU03_SETS += pilot_mu03_r2GrN (else the window is labelled mu 0.35, :45); :41 NEWTON_SETS += pilot_mu03_r2GrN (else window_solver says quasi-Newton); :47 STICK_SETS += pilot_mu03_r2GrN; :42-44 PROCESS[pilot_mu03_r2GrN], pilot_mu03_r2GrNDOW_LAW[pilot_mu03_r2GrN], pilot_mu03_r2GrNDOW_DRIVE[pilot_mu03_r2GrN] (else None / the joint-drive text of :31)
+    :18 SETS += pilot_mu03_r2GrN (position = rank); :37 MU03_SETS += pilot_mu03_r2GrN (else the window is labelled mu 0.35, :45); :41 NEWTON_SETS += pilot_mu03_r2GrN (else window_solver says quasi-Newton); :47 STICK_SETS += pilot_mu03_r2GrN; :42-44 PROCESS[pilot_mu03_r2GrN], WINDOW_LAW[pilot_mu03_r2GrN], pilot_mu03_r2GrNDOW_DRIVE[pilot_mu03_r2GrN] (else None / the joint-drive text of :31)
  4. ../biocage-evo/ops/e07_batch.py
     :21 SETS += pilot_mu03_r2GrN; :85 the route-E tuple += pilot_mu03_r2GrN (else window_drive says "absolute rigid joint")
  5. ../biocage-evo/ops/replicate_agreement.py
@@ -23,4 +23,4 @@ Apply together with the first real batch and its layer-B audit (PI 2026-12-11 it
 10. scripts/8_audit/h62_weak_spots.py
     :23-24 SETS friction += pilot_mu03_r2G, pilot_mu03_r2GrN (weak-spot register of stopped runs, usage limit R18)
 11. scripts/8_audit/h57_rebuild_sweep.py
-    :22-23 pilot_mu03_r2GERTION_OF[pilot_mu03_r2GrN] = pilot_mu03_r2G (rebuild sweep of the verdict-source decks)
+    :22-23 INSERTION_OF[pilot_mu03_r2GrN] = pilot_mu03_r2G (rebuild sweep of the verdict-source decks)
