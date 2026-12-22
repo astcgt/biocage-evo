@@ -66,7 +66,7 @@ def grammar_genes():
     design of the round, so that the arms B and R differ in shape and map only. (授權自行決定 2026-12-23; listed for the PI in PI_PENDING_DECISIONS.)"""
     import surrogate_fit as S
     rows, _, _ = S.load(); med = lambda k: float(np.median([float(r[k]) for r in rows]))
-    return dict(E_hard=round(med('hp_E_hard'), 1), E_soft=round(med('hp_E_soft'), 2), theta=round(med('hp_theta'), 3), rule='medians of the baseline archive (149 designs); the same for every grammar design', decided_by='implementer, authorised to decide; PI confirmation pending')
+    return dict(E_hard=round(med('hp_E_hard'), 1), E_soft=round(med('hp_E_soft'), 2), theta=round(med('hp_theta'), 3), rule='medians of the baseline archive (149 designs); the same for every grammar design', decided_by='implementer; signed by the PI 2026-12-23 (platform pending item 85 (b))')
 
 
 def init(b, rnd, test=False, over=None):
@@ -80,7 +80,7 @@ def init(b, rnd, test=False, over=None):
              base_family='axial_mix', grammar_genes=grammar_genes(),
              arm_A=dict(n_candidates=4000, seed=int(rnd)), arm_R=dict(n=7, seed=seed),
              arm_B=dict(n_naive=14, lot_n=7, min_new=3, per_tag_cap=2, replacements_max=4, seed=seed, cues=cues, iso_root=os.path.join(os.path.dirname(EVO), 'r2_isolation'),
-                        models=(I.runner()['models'] if os.path.exists(os.path.join(EVO, 'roles/role_runner.local.json')) else dict(naive='-', tagger='-', senior='-', mentor='-'))),      # model names of the roles: local file roles/role_runner.local.json
+                        models=dict(I.ROLE_TIER)),      # tier label of each role's model; the model name of a tier is in the local file roles/role_runner.local.json (not tracked)
              lanes=dict(max_alive=5, gpu_order=GPU_ORDER, gpu_never=GPU_NEVER),
              not_fixed_by_the_preregistration=['models of the roles', 'analogy cues and their order', 'seeds (2000 + round number)', 'material genes of grammar designs', 'base family of the lattice (axial_mix)'])
     C['sets']['window'] = C['sets']['insertion'] + 'rN'; C.update(over or {}); dump(C, f); mark(b, 'init', config_sha256=sha_file(f)); print(f'configured {rel(f)}'); return C

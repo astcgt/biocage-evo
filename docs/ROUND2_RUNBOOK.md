@@ -87,8 +87,10 @@ sets to the verdict chain's set lists (`results/round2/chain_set_lines_prepared.
 - When the mentor's specification changes the mechanism tag, the idea leaves the draw. The return loop to the mentor is not automatic.
 - The shared scheduler has no command to withdraw a queued placeholder. A lane that is stopped and started again leaves a second placeholder until it ends.
 - An "empty" role process still loads the account's global instruction file, connectors and skills. The isolation check sees every tool call, not what the model was shown at start.
-- The material genes of grammar designs (arms B, R, audit lane) are the archive medians. This is an implementer's choice that waits for the PI.
-- An insertion has no time limit in `ops/r2_lane.sh`. The random grammar sample io_R01 (a ring one line wide with a soft bottom layer) reached t 2.406 of 3.5 in 26 minutes and was stopped by hand. A limit and the class of such a design wait for the PI (platform pending item 85).
+- The material genes of grammar designs (arms B, R, audit lane) are the archive medians (signed by the PI 2026-12-23).
+- A batch configuration and every record of a role process carry the tier label of the role's model (small, medium, large), not a model name. The model name of a tier is in the local file `roles/role_runner.local.json`, which is not tracked.
+- An insertion has a time limit of 120 minutes (`R2_INS_CAP_S`, `ops/r2_cap_run.sh`; PI 2026-12-23, amendment `results/round2/prereg_amendment_2026-12-23a.json`). At the limit the run is stopped, the case is "not computable (insertion, time limit)", no window is built from it, and the design stays in the denominator of its arm. Reason: the random grammar sample io_R01 (a ring one line wide with a soft bottom layer) reached t 2.406 of 3.5 in 26 minutes. Tied screening runs have no time limit.
+- The four sets of a round (`pilot_mu03_r2G`, `pilot_mu03_r2GrN`, `r2_tied_prerun`, `r2_tied_split`) have no settings class in the platform's `human_study/current_settings.json` yet. Without the classes `build` and the lanes refuse. The platform main line owns that file.
 - The read step of the driver was run on three real windows after its correction (p913 extension; p901 extension and flexion as development reads). `pump --go`, `gpufe --go` and `score` have run on stand-in data only.
 
 ---
@@ -181,6 +183,8 @@ python ops/r2_round.py read r1 && python ops/r2_round.py score r1 && python ops/
 - mentor 的規格如果改掉了機制標籤，這個點子就不進抽籤。退回 mentor 重寫的迴路還不是自動的。
 - 共用排程器沒有撤回排隊中佔位的指令。跑道停掉再啟動，會多留一筆佔位，直到跑道結束。
 - 「空」的角色程序仍會載入帳號的全域指示檔、連接器與技能。隔離檢查看得到每一次工具呼叫，看不到模型啟動時被給了什麼。
-- 文法設計（B 臂、R 臂、稽核道）的材料基因用檔案庫的中位數。這是實作時自選，等 PI 確認。
-- `ops/r2_lane.sh` 的置入沒有時間上限。隨機抽樣的文法設計 io_R01（一條線寬的環，底層是軟料）26 分鐘只算到 t 2.406（目標 3.5），由人工停掉。上限怎麼訂、這種設計歸哪一類，等 PI 決定（平台待決第 85 題）。
+- 文法設計（B 臂、R 臂、稽核道）的材料基因用檔案庫的中位數（PI 2026-12-23 簽核）。
+- 批次設定檔與每一筆角色程序的紀錄只寫角色模型的等級代稱（small、medium、large），不寫模型名稱。等級對應的模型名稱在本機檔 `roles/role_runner.local.json`，不進版控。
+- 置入有 120 分鐘的時間上限（`R2_INS_CAP_S`、`ops/r2_cap_run.sh`；PI 2026-12-23，修訂 `results/round2/prereg_amendment_2026-12-23a.json`）。到上限就停，案例記「算不出（置入，時間上限）」，不從它建窗口，這個設計仍留在所屬那一臂的分母。原因：隨機抽樣的文法設計 io_R01（一條線寬的環，底層是軟料）26 分鐘只算到 t 2.406（目標 3.5）。黏死篩選沒有時間上限。
+- 一輪要用的四個集合（`pilot_mu03_r2G`、`pilot_mu03_r2GrN`、`r2_tied_prerun`、`r2_tied_split`）在平台的 `human_study/current_settings.json` 還沒有設定類別。沒有類別，`build` 與跑道都會拒絕。那個檔由平台主線管。
 - 驅動程式的讀數步驟在修正之後跑過三個真的窗口（p913 伸展；p901 伸展與屈曲，屬開發性質的讀出）。`pump --go`、`gpufe --go`、`score` 只在替身資料上跑過。

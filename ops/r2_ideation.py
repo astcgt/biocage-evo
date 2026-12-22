@@ -29,6 +29,7 @@ import numpy as np
 EVO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(EVO, 'ops'))
 PLAT = os.path.join(os.path.dirname(EVO), 'biocage_simulation_test_oct2026')
+ROLE_TIER = dict(naive='medium', tagger='small', senior='large', mentor='large')      # PI 2026-12-23 item 85 (g): tracked files name the tier of a role's model; roles/role_runner.local.json maps a tier to a model name
 MAX_ALIVE = 3                                     # PI 2026-12-07: at most 3 role processes alive
 CUES = ['a door wedge', 'a wall plug (expansion anchor)', 'a climbing cam', 'a suction cup', 'a zip tie', 'a bottle cork', 'a dovetail drawer joint', 'a tent peg',
         'a snow shoe', 'a jar lid', 'a bookend', 'a clothes peg', 'an egg carton', 'a keystone in an arch', 'a rubber door stop', 'a finger trap toy', 'a toggle bolt',
@@ -67,18 +68,28 @@ def agent(role, prompt, cwd, model, log):
     os.makedirs(os.path.dirname(log), exist_ok=True); open(log + '.prompt.txt', 'w').write(prompt); stub = os.environ.get('R2_AGENT_STUB')
     if stub: cmd = [sys.executable, stub, role, log + '.prompt.txt']; drop = ()
     else:
-        R = runner(); drop = R.get('drop_env', ()); cmd = [x for a in R['command'] for x in (TOOLS if a == '{tools}' else [a.replace('{prompt}', prompt).replace('{model}', model)])]
+        R = runner(); drop = R.get('drop_env', ()); name = model_name(R, model)      # the configuration and the records carry the tier label; the model name of this machine stays in the local file
+        cmd = [x for a in R['command'] for x in (TOOLS if a == '{tools}' else [a.replace('{prompt}', prompt).replace('{model}', name)])]
     env = {k: v for k, v in os.environ.items() if k not in drop}; t0 = time.time(); started = now()
     try: rc = subprocess.run(cmd, cwd=cwd, stdout=open(log, 'w'), stderr=open(log + '.err', 'w'), stdin=subprocess.DEVNULL, env=env, timeout=int(os.environ.get('R2_AGENT_TIMEOUT_S', 3600))).returncode
     except subprocess.TimeoutExpired: rc = 'timeout'
     return dict(role=role, model='stand-in program' if stub else model, cwd=cwd, log=os.path.relpath(log, EVO), started=started, ended=now(), seconds=round(time.time() - t0, 1), returncode=rc)
 
 
+def model_name(R, label):
+    """tier label -> model name of the local file; a tier label without an entry is an error, never passed on as a model name"""
+    t = R.get('tiers') or {}
+    if label in t: return t[label]
+    if label in set(ROLE_TIER.values()): raise SystemExit(f'roles/role_runner.local.json has no model name for the tier "{label}" (key "tiers")')
+    return label
+
+
 def runner():
     """the role command line of this machine: roles/role_runner.local.json (not tracked) = {"command": [..., "{prompt}", ..., "{model}", ..., "{tools}", ...],
-    "drop_env": [names of environment variables a nested role process must not inherit], "models": {"naive": .., "tagger": .., "senior": .., "mentor": ..}}"""
+    "drop_env": [names of environment variables a nested role process must not inherit], "tiers": {"small": .., "medium": .., "large": ..}}
+    A role's tier is ROLE_TIER; a batch configuration stores the tier label, and a record of a role process stores the tier label too."""
     f = os.path.join(EVO, 'roles/role_runner.local.json')
-    if not os.path.exists(f): raise SystemExit('no roles/role_runner.local.json: write the role command line and the four model names there (see the docstring of runner() in ops/r2_ideation.py)')
+    if not os.path.exists(f): raise SystemExit('no roles/role_runner.local.json: write the role command line and the model name of each tier there (see the docstring of runner() in ops/r2_ideation.py)')
     return rd(f)
 
 
@@ -345,6 +356,10 @@ def selftest():
         cands = [dict(idea_id=f'I-{i:02d}', tag=f't{i % 4}', beyond_floor=i in (1, 2, 3, 5, 9)) for i in range(1, 13)]; pk = draw_lot(cands, 7, 3, 5); sel = [x for x in cands if x['idea_id'] in pk]
         cnt = [sum(1 for x in sel if x['tag'] == f't{k}') for k in range(4)]
         c['lot_rule'] = len(pk) == 7 and sum(x['beyond_floor'] for x in sel) >= 3 and max(cnt) - min(cnt) <= 1 and pk == draw_lot(cands, 7, 3, 5) and pk != draw_lot(cands, 7, 3, 6)
+        def refused(R, label):
+            try: model_name(R, label); return False
+            except SystemExit: return True
+        c['tier_label_gives_the_local_model_name_or_stops'] = model_name(dict(tiers=dict(small='s1', medium='m1', large='l1')), 'medium') == 'm1' and refused(dict(tiers=dict(small='s1')), 'large') and refused({}, 'medium') and set(ROLE_TIER) == {'naive', 'tagger', 'senior', 'mentor'}
         c['cap_rule'] = cap_rule([('a', 'x'), ('b', 'x'), ('c', 'x'), ('d', 'y'), ('e', '')], 2) == (['a', 'b', 'd'], ['c'], ['e'])
     finally:
         shutil.rmtree(tmp, ignore_errors=True); os.environ.pop('R2_AGENT_STUB', None)

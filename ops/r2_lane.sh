@@ -5,6 +5,8 @@
 #
 #   r2_lane.sh fric <gpu> <insertion set> <case id> [...]
 #       per case: (1) insertion of <insertion set>/<id> (h18, friction binary, environment of the insertion class);
+#                     limit R2_INS_CAP_S seconds (default 7200 = 120 min; PI 2026-12-23 item 85 (f)): at the limit the run is stopped by ops/r2_cap_run.sh,
+#                     the case is "not computable (insertion, time limit)" and no window is built from it;
 #                 (2) h47 build of the window case <insertion set>rN/<id> from the t 3.5 checkpoint (keys of the window class);
 #                 (3) the windows of R2_WINDOWS (default "extension flexion"), cap R2_CAP_S seconds each (default 21600).
 #       No small-step replacement window here: no small-step class is registered for the round-2 sets (open point U6 of the platform runner).
@@ -15,14 +17,14 @@
 # One start per step: a step that was started and has no end record is marked interrupted and is NOT run again (the rule of the registered lanes).
 # Every FEBio start waits in scripts/5_compute/wait_quota.sh (32-core account quota). The placeholder in the shared scheduler is registered by the
 # starter (ops/r2_start.sh), not here. Log: platform human_study/al_v2/<first set>_r2_lanes.log   last line: R2 LANE DONE ...
-cd "$(dirname "$(readlink -f "$0")")/../../biocage_simulation_test_oct2026" || exit 1     # the platform repository beside this one
+OPS="$(dirname "$(readlink -f "$0")")"; cd "$OPS/../../biocage_simulation_test_oct2026" || exit 1     # the platform repository beside this one
 MODE=$1; G=$2; shift 2; A=human_study/al_v2
 stamp() { date '+%m-%d %H:%M'; }
 class_ok() { python -c "import json,sys; S=json.load(open('human_study/current_settings.json'))['classes']; sys.exit(0 if '$A/$1/' in S else 1)"; }
 [ "$MODE" = fric ] || [ "$MODE" = tied ] || { echo "usage: r2_lane.sh fric <gpu> <insertion set> <id>... | tied <gpu> <prerun set> <split set> <design.json> <id>..."; exit 2; }
 
 if [ "$MODE" = fric ]; then
-  S=$1; shift; WS=${S}rN; C=${R2_THREADS:-6}; CAP=${R2_CAP_S:-21600}; WINDOWS=${R2_WINDOWS:-extension flexion}     # 6 threads = the process-G lanes; R2_THREADS only for a test run that must fit a smaller gap in the quota
+  S=$1; shift; WS=${S}rN; C=${R2_THREADS:-6}; CAP=${R2_CAP_S:-21600}; ICAP=${R2_INS_CAP_S:-7200}; WINDOWS=${R2_WINDOWS:-extension flexion}     # 6 threads = the process-G lanes; R2_THREADS only for a test run that must fit a smaller gap in the quota
   exec >> $A/${S}_r2_lanes.log 2>&1
   class_ok $S && class_ok $WS || { echo "$(stamp) REFUSED: settings class of $S or $WS is not registered"; exit 3; }
   # window keys = the four keys of the platform runner (H51_KEY_ORDER) with the values of the registered WINDOW class; insertion environment = restart_env of the INSERTION class
@@ -62,10 +64,13 @@ for k, v in (S.get('restart_env') or {}).items(): print(f'{k}={v}')")
     if ! ls $I/${p}_gpu*/resources.json > /dev/null 2>&1; then
       if ls -d $I/${p}_gpu* > /dev/null 2>&1; then echo "$(stamp) $p insertion was started and has no end record: interrupted, NOT rerun"; continue; fi
       bash scripts/5_compute/wait_quota.sh $C; echo "$(stamp) $p insertion start on GPU $G"
-      n=0; until env "${IENV[@]}" BIOCAGE_FEBIO=$PWD/third_party/FEBio/cbuild_fric/bin/febio4 python scripts/5_compute/h18_run_gpu_case.py $G $I/$p $C; [ $? -ne 3 ]; do   # 3 = no idle cores; 4 = h24 gate failed (h18 renews a stale preflight itself)
+      n=0; until env "${IENV[@]}" BIOCAGE_FEBIO=$PWD/third_party/FEBio/cbuild_fric/bin/febio4 bash "$OPS/r2_cap_run.sh" $ICAP "$I/${p}_gpu*" TIME_CAP_insertion -- python scripts/5_compute/h18_run_gpu_case.py $G $I/$p $C; [ $? -ne 3 ]; do   # 3 = no idle cores; 4 = h24 gate failed (h18 renews a stale preflight itself)
         n=$((n+1)); [ $n -ge 36 ] && { echo "$(stamp) $p insertion gave up: no idle cores after 36 tries"; break; }; sleep 600; bash scripts/5_compute/wait_quota.sh $C; done
-      echo "$(stamp) $p insertion ended: $(tr -d '\n ' < $(ls $I/${p}_gpu*/resources.json | head -1) | cut -c1-160)"
+      echo "$(stamp) $p insertion ended: $(tr -d '\n ' < $(ls $I/${p}_gpu*/resources.json 2>/dev/null | head -1) 2>/dev/null | cut -c1-160)"
     fi
+    # time limit of the insertion (R2_INS_CAP_S, default 7200 s = 120 min; round-2 amendment 2026-12-23a): a stopped insertion is not computable. No window is built from it:
+    # a stopped run can leave a checkpoint of an earlier time, so this test comes before the checkpoint test.
+    if ls $I/${p}_gpu*/TIME_CAP_insertion > /dev/null 2>&1 || ls $I/TIME_CAP_insertion_${p}_gpu > /dev/null 2>&1; then echo "$(stamp) $p insertion stopped at the limit of $ICAP s: not computable (insertion, time limit); no window is built"; continue; fi
     src=$(ls -d $I/${p}_gpu* | head -1)
     if [ ! -f $src/case.dmp ]; then echo "$(stamp) $p no checkpoint after the insertion: not computable (insertion)"; continue; fi
     if [ ! -f $W/preflight.json ]; then

@@ -1,0 +1,62 @@
+{
+ "amends": [
+  "results/round2/prereg.json",
+  "results/round2/prereg_amendment_2026-11-18a.json",
+  "results/round2/prereg_amendment_2026-11-18b.json",
+  "results/round2/prereg_amendment_2026-11-18c.json",
+  "results/round2/prereg_amendment_2026-11-22a.json"
+ ],
+ "amends_sha256": [
+  "4359a4f751d394aab7cb00af0f38aae3d000cabfc32f598e4a12a4bd3a7ae432",
+  "b4bf9957138a685a38f295c4acb95eeda318aaa84d40ae6a12a8ca3e2e4dbeda",
+  "075ab977ecf418abbb270aea8bff4060fbaa7be1fa78c560eff4191be01c6da0",
+  "e8be3881274a0f7d5fed5af064350936882d44afb90748d6fbc82868faddbacc",
+  "15bacb6eafe937e095304bfc959839e210b5645bfdec3c2263d8bed6e7463f44"
+ ],
+ "dated": "2026-12-23 06:59",
+ "status": "added before any round-2 simulation; earlier files unchanged",
+ "reason": "PI 2026-12-23 「85 照建議」 (platform human_study/PI_PENDING_DECISIONS.md item 85): (f) a time limit for an insertion; (b), (c) sign-off of the choices the registration left open",
+ "insertion_time_limit": {
+  "seconds": 7200,
+  "applies_to": "every design of every arm (A, B, R, audit lane), every height, the same value",
+  "measured": "from the start of the insertion run by the lane to its end; the wait for cores before the start does not count",
+  "at_the_limit": "the run is stopped, the run folder gets the file TIME_CAP_insertion, no window is built from it, and the case is never started again",
+  "programs": [
+   "ops/r2_lane.sh (R2_INS_CAP_S, default 7200)",
+   "ops/r2_cap_run.sh"
+  ],
+  "class_of_the_case": "not computable (insertion, time limit)",
+  "scoring": "unchanged, as frozen: definitions.valid needs both friction windows with a usable read-out, so such a design is not valid and not passing; it stays in the denominator (comparisons.primary: per design proposed); an experiment card with a run that is not computable is inconclusive (experiment_cards.outcomes)",
+  "basis": "not blind: the value was chosen on 2026-12-23 after the I/O check R2IO with three test cases outside round 2 (results/round2/R2IO_CONCLUSION_AUDIT.md): the smoke design p901 inserted in about 37 min; the hand-written grammar design p913 in 53 min on shared cores; the random grammar sample p911 had reached t 2.406 of 3.5 after 26 min with increments of 1e-4 to 6e-4 (about 8 h to the end at that rate). 120 min is about 2.3 times the longest finished insertion of the three. No round-2 design had run when the value was fixed.",
+  "known_limits": [
+   "a design that would finish between 2 and 8 hours counts as not computable; it is not started again with a longer limit",
+   "when the account runs at its core limit an insertion is slower, so the limit binds earlier; the lane records the threads and the card of every run",
+   "tied screening runs have no time limit in this amendment"
+  ]
+ },
+ "signed_choices": {
+  "note": "the registration did not fix these; the round driver records them in the configuration of every batch (key not_fixed_by_the_preregistration); the PI signed them on 2026-12-23",
+  "material_genes_of_grammar_designs": {
+   "rule": "medians of the baseline archive, the same for every grammar design of arms B, R and the audit lane",
+   "values": {
+    "E_hard": 625.0,
+    "E_soft": 5.15,
+    "theta": 0.34,
+    "rule": "medians of the baseline archive (149 designs); the same for every grammar design",
+    "decided_by": "implementer; signed by the PI 2026-12-23 (platform pending item 85 (b))"
+   }
+  },
+  "role_model_tiers": {
+   "naive": "medium",
+   "tagger": "small",
+   "senior": "large",
+   "mentor": "large",
+   "note": "tracked files carry the tier label; the model name of a tier is in a local file that is not tracked (item 85 (g))"
+  },
+  "analogy_cues": "22 cues in ops/r2_ideation.py, order drawn by code with the seed of the round; one cue per naive process",
+  "seeds": "2000 + round number (arm R, arm B); arm A: round number",
+  "base_family_of_the_lattice": "axial_mix",
+  "process_checks": "proposal provenance, cards before start and isolation are run by ops/r2_round.py check (item 85 (h))",
+  "start_of_lanes": "ops/r2_round.py pump --go runs the lane command that the platform runner prints (item 85 (d))"
+ }
+}
