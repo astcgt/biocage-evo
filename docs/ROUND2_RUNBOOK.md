@@ -75,7 +75,7 @@ sets to the verdict chain's set lists (`results/round2/chain_set_lines_prepared.
 | Round driver | `python ops/r2_round.py selftest` (stand-in roles, private id table) | merge, ids, design files, lane order, novelty order, checks with negative cases |
 | Real role command line | batch `sample_1223`: one naive process, one tagger process | both ran, session logs parsed, isolation clean |
 | Launch gate for compiled meshes | platform `tests/property/test_x10_compiled_mesh_gate.py` | 6 tests with deliberately broken twins |
-| Both solvers, one design | pre-registered I/O check `results/round2/R2IO_PREREGISTRATION.md` | see `results/round2/R2IO_CONCLUSION_AUDIT.md` |
+| Both solvers, one design | pre-registered I/O check `results/round2/R2IO_PREREGISTRATION.md` | first attempt: not joined (the read step was given the case folder, not the window folder; corrected, check added to the driver self-test). After the correction: partly joined. A family design (p901) and a compiled design (p913) reached the read-out records of both solvers with equal fields; each I/O step took 3.7 to 32.2 s (`results/round2/R2IO_timing.json`). A random grammar sample (p911) did not finish its insertion in FEBio. Audit: `results/round2/R2IO_CONCLUSION_AUDIT.md` |
 
 ## 6. Not built, or open
 
@@ -88,6 +88,8 @@ sets to the verdict chain's set lists (`results/round2/chain_set_lines_prepared.
 - The shared scheduler has no command to withdraw a queued placeholder. A lane that is stopped and started again leaves a second placeholder until it ends.
 - An "empty" role process still loads the account's global instruction file, connectors and skills. The isolation check sees every tool call, not what the model was shown at start.
 - The material genes of grammar designs (arms B, R, audit lane) are the archive medians. This is an implementer's choice that waits for the PI.
+- An insertion has no time limit in `ops/r2_lane.sh`. The random grammar sample io_R01 (a ring one line wide with a soft bottom layer) reached t 2.406 of 3.5 in 26 minutes and was stopped by hand. A limit and the class of such a design wait for the PI (platform pending item 85).
+- The read step of the driver was run on one real window only (p913, after its correction). `pump --go`, `gpufe --go` and `score` have run on stand-in data only.
 
 ---
 
@@ -167,7 +169,7 @@ python ops/r2_round.py read r1 && python ops/r2_round.py score r1 && python ops/
 | 驅動程式 | `python ops/r2_round.py selftest`（替身角色、私用編號表） | 合併、編號、設計檔、跑道順序、新穎順序、流程檢查與反例 |
 | 真實的角色指令列 | 批次 `sample_1223`：一個 naive 程序、一個 tagger 程序 | 都跑完，對話紀錄讀得懂，隔離乾淨 |
 | 編譯網格的發射關卡 | 平台 `tests/property/test_x10_compiled_mesh_gate.py` | 6 個測試，含故意改壞的對照 |
-| 兩種求解器、同一個設計 | 預先註冊的輸入輸出測試 `results/round2/R2IO_PREREGISTRATION.md` | 見 `results/round2/R2IO_CONCLUSION_AUDIT.md` |
+| 兩種求解器、同一個設計 | 預先註冊的輸入輸出測試 `results/round2/R2IO_PREREGISTRATION.md` | 第一次嘗試：未接通（讀數步驟拿到案例資料夾，不是窗口資料夾；已修正，驅動程式的自我測試加了這項檢查）。修正後：部分接通。一個家族設計（p901）與一個編譯設計（p913）都走到兩種求解器的讀數紀錄，欄位相同；輸入輸出每一步 3.7 到 32.2 秒（`results/round2/R2IO_timing.json`）。一個隨機抽樣的文法設計（p911）在 FEBio 的置入沒有算完。稽核：`results/round2/R2IO_CONCLUSION_AUDIT.md` |
 
 ## 6. 還沒做，或還沒定
 
@@ -180,3 +182,5 @@ python ops/r2_round.py read r1 && python ops/r2_round.py score r1 && python ops/
 - 共用排程器沒有撤回排隊中佔位的指令。跑道停掉再啟動，會多留一筆佔位，直到跑道結束。
 - 「空」的角色程序仍會載入帳號的全域指示檔、連接器與技能。隔離檢查看得到每一次工具呼叫，看不到模型啟動時被給了什麼。
 - 文法設計（B 臂、R 臂、稽核道）的材料基因用檔案庫的中位數。這是實作時自選，等 PI 確認。
+- `ops/r2_lane.sh` 的置入沒有時間上限。隨機抽樣的文法設計 io_R01（一條線寬的環，底層是軟料）26 分鐘只算到 t 2.406（目標 3.5），由人工停掉。上限怎麼訂、這種設計歸哪一類，等 PI 決定（平台待決第 85 題）。
+- 驅動程式的讀數步驟只在一個真的窗口上跑過（p913，修正之後）。`pump --go`、`gpufe --go`、`score` 只在替身資料上跑過。
