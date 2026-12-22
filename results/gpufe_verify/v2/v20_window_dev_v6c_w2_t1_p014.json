@@ -1,0 +1,51 @@
+{
+ "prov": {
+  "time": "2026-12-22 08:46:34",
+  "git": "1abd034",
+  "dirty_gpufe": true,
+  "inputs": {
+   "biocage_simulation_test_oct2026/human_study/al_v2/pilot_mu03rN/p014/w_extension/case.feb": "d37ebd14a5a5d833c3ce74f888080481631df8e9ce9e048ce8bfaa78b25f5f56"
+  },
+  "opts": {
+   "verbose": false,
+   "log_every": 0,
+   "res_abs": 0,
+   "cycle_accept": 3.1e-05,
+   "deterministic": true
+  },
+  "gpu": "0"
+ },
+ "case": "biocage_simulation_test_oct2026/human_study/al_v2/pilot_mu03rN/p014/w_extension/case.feb",
+ "setup_s": 4.212639331817627,
+ "rows": [],
+ "stop": "OutOfMemoryError('CUDA out of memory. Tried to allocate 208.00 MiB. GPU 0 has a total capacity of 39.39 GiB of which 14.12 MiB is free. Process 408160 has 2.18 GiB memory in use. Process 523764 has 2.60 GiB memory in use. Process 2154524 has 14.83 GiB memory in use. Including non-PyTorch memory, this process has 19.76 GiB memory in use. Of the allocated memory 2.14 GiB is allocated by PyTorch, and",
+ "run_dir": "v2/runs/dev_v6c_w2_t1_p014",
+ "resumed_from": "biocage-evo/results/gpufe_verify/v2/runs/dev_p014_full1/snap_t3.pt",
+ "retie_at": [],
+ "plot": false,
+ "balance": true,
+ "wall_s": 23.157076835632324,
+ "total_wall_s": 27.392428874969482,
+ "t_end": 3.0499999999999785,
+ "counts": {
+  "increments": 0,
+  "iterations": 0,
+  "factorizations": 0,
+  "cuts": 0,
+  "plans": 3,
+  "patterns": 3,
+  "fallbacks": 0,
+  "rejected_steps": 0,
+  "alloc_retries": 0,
+  "ndof": 146934
+ },
+ "solver_timers": {
+  "residual": 17.374203205108643,
+  "tangent entries": 0.6605885028839111,
+  "tangent reduce": 0.24285244941711426,
+  "cuDSS plan": 2.744595527648926,
+  "cuDSS factorize": 0.4867246150970459,
+  "cuDSS solve": 0.7687795162200928
+ },
+ "compare": null
+}

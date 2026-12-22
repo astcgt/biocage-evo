@@ -13,8 +13,10 @@ Runner options (not solver options): snap=[t1,t2,...] saves the solver state at 
 resume="file" starts from such a state (the earlier increments are skipped; the wall time is then not a full-run time);
 balance=1 adds to every row the force and moment sums of the converged state (V6, 'independent whole-model balance'): the
 residual forces of the solver (with the inertia terms in a dynamic step) summed over the free nodes (F_free, M_free about the
-origin: what is left out of balance) and over all nodes (F_all, M_all: zero when the assembled forces conserve momentum and no
-nodal load is applied), with the largest rigid-body reaction force and moment as the scales (F_scale, M_scale);
+origin: what is left out of balance; a signed sum, so a residual that cancels locally does not show: res_nodes is its norm) and
+over all nodes (F_all, M_all: in a static step zero when the assembled forces conserve momentum and no nodal load is applied; in
+a dynamic step the summed inertia force of the deformable nodes, not a measure of convergence), with the largest rigid-body
+reaction force and moment as the scales (F_scale, M_scale). The sums are taken right after the Newton loop of the increment;
 plot=1 writes the plot file case.xplt of the run (gpufe/xplt_write.py: nodal displacement, element stress and Lagrange
 strain at every increment) to the run directory, the input of the verdict programs (V19).
 plot=2 makes the same plot states but writes them to the null device, and checks at every increment that the call leaves
@@ -118,6 +120,24 @@ def state_check(sl, controls=False):
     ps['seconds'] += time.time() - t0
 
 
+def _balance(sl):
+    """force and moment sums of the state that an increment accepted, taken right after the Newton loop: before the solver makes
+    the new velocities and accelerations the 'previous' ones (after that the inertia terms of the residual belong to the next step)"""
+    with torch.no_grad():
+        rr = sl.residual(sl.x); ff = rr * sl.freeN; nrm = lambda v: float(v.norm()); mom = lambda f, xx: torch.cross(xx, f, dim=-1).sum(0)
+        Fs = [nrm(rr[b['nodes']].sum(0)) for b in sl.rb.values()]; Ms = [nrm(mom(rr[b['nodes']], sl.x[b['nodes']])) for b in sl.rb.values()]
+        return dict(F_free=nrm(ff.sum(0)), M_free=nrm(mom(ff, sl.x)), F_all=nrm(rr.sum(0)), M_all=nrm(mom(rr, sl.x)), F_scale=max(Fs, default=0.0), M_scale=max(Ms, default=0.0), res_nodes=nrm(ff))
+
+
+if BAL:
+    _relax0 = newton.NewtonSolver.relax
+    def _relax_bal(self, label=''):
+        info = _relax0(self, label)
+        if info['converged']: self._v6_balance = _balance(self)
+        return info
+    newton.NewtonSolver.relax = _relax_bal
+
+
 def on(sl, row):
     n_inc[0] += 1; u = sl.x - sl.X0; r = dict(t=sl.t, step=row['step'], iters=row['iters'], cuts=row['cuts'], fac=row['factorizations'], res=row['res'], conv_by=row.get('conv_by'), cycle_amp=row.get('cycle_amp'), wall=time.time() - t_run)
     for l in logs:
@@ -135,11 +155,7 @@ def on(sl, row):
         f.flush()
     if cage_f and c4_f:
         r['cage_mean'] = u[ids[cage_f]].mean(0).tolist(); r['c4_mean'] = u[ids[c4_f]].mean(0).tolist()
-    if BAL:
-        with torch.no_grad():
-            rr = sl.residual(sl.x); ff = rr * sl.freeN; nrm = lambda v: float(v.norm()); mom = lambda f, xx: torch.cross(xx, f, dim=-1).sum(0)
-            Fs = [nrm(rr[b['nodes']].sum(0)) for b in sl.rb.values()]; Ms = [nrm(mom(rr[b['nodes']], sl.x[b['nodes']])) for b in sl.rb.values()]
-            r['balance'] = dict(F_free=nrm(ff.sum(0)), M_free=nrm(mom(ff, sl.x)), F_all=nrm(rr.sum(0)), M_all=nrm(mom(rr, sl.x)), F_scale=max(Fs, default=0.0), M_scale=max(Ms, default=0.0))
+    if BAL: r['balance'] = getattr(sl, '_v6_balance', None)
     fr = {}
     for p in sl.passes:
         if p.kind == 'sliding' and p.fric:
@@ -147,6 +163,7 @@ def on(sl, row):
             d['in_contact'] += int(act.sum()); d['stick'] += int((p.stick & act).sum()); d['normal_N'] += float(p.force_n.sum())
             d['tangential_N'] += float((p.force_t - p.force_n[:, None] * 0).norm(dim=-1).sum()) if p.force_t is not None else 0.0
     r['friction'] = fr; rep['rows'].append(r); rep['t_end'] = sl.t; rep['wall_s'] = time.time() - t_run
+    if getattr(sl, 'cycle_log', None) is not None: rep['cycle_log'] = sl.cycle_log     # option cycle_accept: every detected two-state pattern
     save('v20_window_' + tag, rep); print(f"t {sl.t:.4f} iters {row['iters']} cuts {row['cuts']} wall {rep['wall_s']:.0f}s", flush=True)
     if PLOT == 2: state_check(sl)
     elif PLOT: plot.add(sl)

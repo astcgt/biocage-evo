@@ -1,0 +1,198 @@
+{
+ "prov": {
+  "time": "2026-12-22 07:46:39",
+  "git": "1abd034",
+  "dirty_gpufe": true,
+  "inputs": {
+   "biocage-evo/results/gpufe_verify/v2/runs/v01c_auto_penalty/case.feb": "f9be67daba30872a2d53d5036e0049ca87727fc3c092f81818f5e96f69c537aa",
+   "biocage_simulation_test_oct2026/human_study/al_v2/pilot_mu03rN/p014/w_extension/case.feb": "d37ebd14a5a5d833c3ce74f888080481631df8e9ce9e048ce8bfaa78b25f5f56"
+  },
+  "opts": {},
+  "gpu": "0"
+ },
+ "cases": [
+  {
+   "compared": {
+    "time": 40,
+    "analysis": 40,
+    "tols": 40,
+    "node_fix": 40,
+    "node_presc": 80,
+    "joint": 40,
+    "contact_scale": 40,
+    "friction": 40
+   },
+   "differences": {},
+   "first": {},
+   "both_on": 0,
+   "case": "biocage-evo/results/gpufe_verify/v2/runs/v01c_auto_penalty/case.feb",
+   "increments": 40,
+   "steps": [
+    {
+     "name": "step",
+     "t0": 0.0,
+     "t1": 1.0,
+     "dynamic": false
+    }
+   ],
+   "ramp_curves": {
+    "deck": [],
+    "solver": [],
+    "ok": true
+   },
+   "controls": {
+    "penalty": {
+     "applies": true,
+     "own_class": "contact_scale",
+     "differences": {
+      "contact_scale": 40
+     },
+     "fired": true
+    },
+    "friction_late": {
+     "applies": false
+    },
+    "hold_late": {
+     "applies": false
+    },
+    "ramp_zero": {
+     "applies": false
+    },
+    "tie_late": {
+     "applies": false
+    },
+    "mode": {
+     "applies": false
+    }
+   },
+   "ok": true,
+   "wall_s": 9.0
+  },
+  {
+   "compared": {
+    "time": 230,
+    "analysis": 230,
+    "tols": 230,
+    "rigid_mode": 2760,
+    "rigid_presc": 1670,
+    "rigid_force": 2760,
+    "node_fix": 230,
+    "joint": 230,
+    "contact_scale": 1380,
+    "friction": 1380,
+    "prestrain": 230
+   },
+   "differences": {},
+   "first": {},
+   "both_on": 0,
+   "case": "biocage_simulation_test_oct2026/human_study/al_v2/pilot_mu03rN/p014/w_extension/case.feb",
+   "increments": 230,
+   "steps": [
+    {
+     "name": "distract",
+     "t0": 0.0,
+     "t1": 1.0,
+     "dynamic": false
+    },
+    {
+     "name": "insert_seat",
+     "t0": 1.0,
+     "t1": 2.0,
+     "dynamic": false
+    },
+    {
+     "name": "release",
+     "t0": 2.0,
+     "t1": 3.0,
+     "dynamic": false
+    },
+    {
+     "name": "physio_rot",
+     "t0": 3.0,
+     "t1": 3.5,
+     "dynamic": true
+    },
+    {
+     "name": "physio_extension",
+     "t0": 3.5,
+     "t1": 4.0,
+     "dynamic": true
+    }
+   ],
+   "ramp_curves": {
+    "deck": [
+     18
+    ],
+    "solver": [
+     18
+    ],
+    "ok": true
+   },
+   "controls": {
+    "penalty": {
+     "applies": true,
+     "own_class": "contact_scale",
+     "differences": {
+      "contact_scale": 1360
+     },
+     "fired": true
+    },
+    "friction_late": {
+     "applies": true,
+     "own_class": "friction",
+     "differences": {
+      "friction": 60
+     },
+     "fired": true
+    },
+    "hold_late": {
+     "applies": true,
+     "own_class": "node_fix",
+     "differences": {
+      "node_fix": 120
+     },
+     "fired": true
+    },
+    "ramp_zero": {
+     "applies": true,
+     "own_class": "rigid_force",
+     "differences": {
+      "rigid_force": 99
+     },
+     "fired": true
+    },
+    "tie_late": {
+     "applies": false
+    },
+    "mode": {
+     "applies": true,
+     "own_class": "rigid_mode",
+     "differences": {
+      "rigid_mode": 120
+     },
+     "fired": true
+    }
+   },
+   "ok": true,
+   "wall_s": 53.3
+  }
+ ],
+ "compared": {
+  "time": 270,
+  "analysis": 270,
+  "tols": 270,
+  "node_fix": 270,
+  "node_presc": 80,
+  "joint": 270,
+  "contact_scale": 1420,
+  "friction": 1420,
+  "rigid_mode": 2760,
+  "rigid_presc": 1670,
+  "rigid_force": 2760,
+  "prestrain": 230
+ },
+ "differences": {},
+ "tied_and_sliding_both_on": false,
+ "n_cases": 2,
+ "pass": false
+}

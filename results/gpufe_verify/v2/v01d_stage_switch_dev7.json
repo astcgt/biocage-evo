@@ -1,0 +1,426 @@
+{
+ "prov": {
+  "time": "2026-12-22 08:46:15",
+  "git": "1abd034",
+  "dirty_gpufe": true,
+  "inputs": {
+   "biocage_simulation_test_oct2026/human_study/al_v2/pilot_cyc8g56GNdt/p036/w_flexion/case.feb": "6dad258900c3b6f72c27e3e71a4ea14b7c322270d788a99b2c7858876aea785e",
+   "biocage_simulation_test_oct2026/human_study/al_v2/pilot_g56G/p002/case.feb": "d545a8951c756aec3c6394647739759d741ddaf928412b9907f995c4056166de",
+   "biocage_simulation_test_oct2026/human_study/al_v2/pilot_cyc8g56GNdt/p036/case.feb": "d57192f77b39294385c27152c3ce5d28fc6de8cf02cb1a49fb81b22501b46145",
+   "biocage-evo/results/gpufe_verify/v2/runs/v01c_auto_penalty/case.feb": "f9be67daba30872a2d53d5036e0049ca87727fc3c092f81818f5e96f69c537aa"
+  },
+  "opts": {},
+  "gpu": "0"
+ },
+ "cases": [
+  {
+   "compared": {
+    "time": 3420,
+    "analysis": 3420,
+    "tols": 3420,
+    "rigid_mode": 41040,
+    "rigid_presc": 17320,
+    "rigid_force": 41040,
+    "node_fix": 3420,
+    "joint": 3420,
+    "contact_scale": 20520,
+    "friction": 20520,
+    "prestrain": 3420
+   },
+   "differences": {},
+   "first": {},
+   "both_on": 0,
+   "joint_increments": 0,
+   "case": "biocage_simulation_test_oct2026/human_study/al_v2/pilot_cyc8g56GNdt/p036/w_flexion/case.feb",
+   "increments": 3420,
+   "steps": [
+    {
+     "name": "distract",
+     "t0": 0.0,
+     "t1": 1.0,
+     "dynamic": true
+    },
+    {
+     "name": "insert_seat",
+     "t0": 1.0,
+     "t1": 2.0,
+     "dynamic": true
+    },
+    {
+     "name": "release",
+     "t0": 2.0,
+     "t1": 3.0,
+     "dynamic": true
+    },
+    {
+     "name": "physio_rot",
+     "t0": 3.0,
+     "t1": 3.5,
+     "dynamic": true
+    },
+    {
+     "name": "physio_flexion",
+     "t0": 3.5,
+     "t1": 19.5,
+     "dynamic": true
+    }
+   ],
+   "ramp_curves": {
+    "deck": [
+     18
+    ],
+    "solver": [
+     18
+    ],
+    "ok": true
+   },
+   "controls": {
+    "penalty": {
+     "applies": true,
+     "own_class": "contact_scale",
+     "differences": {
+      "contact_scale": 20500
+     },
+     "fired": true
+    },
+    "friction_late": {
+     "applies": true,
+     "own_class": "friction",
+     "differences": {
+      "friction": 60
+     },
+     "fired": true
+    },
+    "hold_late": {
+     "applies": true,
+     "own_class": "node_fix",
+     "differences": {
+      "node_fix": 120
+     },
+     "fired": true
+    },
+    "ramp_zero": {
+     "applies": true,
+     "own_class": "rigid_force",
+     "differences": {
+      "rigid_force": 495
+     },
+     "fired": true
+    },
+    "tie_late": {
+     "applies": false
+    },
+    "mode": {
+     "applies": true,
+     "own_class": "rigid_mode",
+     "differences": {
+      "rigid_mode": 3310
+     },
+     "fired": true
+    },
+    "rel_abs": {
+     "applies": true,
+     "own_class": "rigid_presc",
+     "differences": {
+      "rigid_presc": 3200
+     },
+     "fired": true
+    }
+   },
+   "ok": true,
+   "wall_s": 174.8
+  },
+  {
+   "compared": {
+    "time": 220,
+    "analysis": 220,
+    "tols": 220,
+    "rigid_mode": 2640,
+    "rigid_presc": 1320,
+    "rigid_force": 2640,
+    "node_fix": 220,
+    "joint": 220,
+    "contact_scale": 1320,
+    "friction": 1320,
+    "prestrain": 220
+   },
+   "differences": {},
+   "first": {},
+   "both_on": 0,
+   "joint_increments": 0,
+   "case": "biocage_simulation_test_oct2026/human_study/al_v2/pilot_g56G/p002/case.feb",
+   "increments": 220,
+   "steps": [
+    {
+     "name": "distract",
+     "t0": 0.0,
+     "t1": 1.0,
+     "dynamic": true
+    },
+    {
+     "name": "insert_seat",
+     "t0": 1.0,
+     "t1": 2.0,
+     "dynamic": true
+    },
+    {
+     "name": "release",
+     "t0": 2.0,
+     "t1": 3.0,
+     "dynamic": true
+    },
+    {
+     "name": "physio_rot",
+     "t0": 3.0,
+     "t1": 3.5,
+     "dynamic": true
+    }
+   ],
+   "ramp_curves": {
+    "deck": [
+     18
+    ],
+    "solver": [
+     18
+    ],
+    "ok": true
+   },
+   "controls": {
+    "penalty": {
+     "applies": true,
+     "own_class": "contact_scale",
+     "differences": {
+      "contact_scale": 1300
+     },
+     "fired": true
+    },
+    "friction_late": {
+     "applies": true,
+     "own_class": "friction",
+     "differences": {
+      "friction": 60
+     },
+     "fired": true
+    },
+    "hold_late": {
+     "applies": true,
+     "own_class": "node_fix",
+     "differences": {
+      "node_fix": 120
+     },
+     "fired": true
+    },
+    "ramp_zero": {
+     "applies": true,
+     "own_class": "rigid_force",
+     "differences": {
+      "rigid_force": 495
+     },
+     "fired": true
+    },
+    "tie_late": {
+     "applies": false
+    },
+    "mode": {
+     "applies": true,
+     "own_class": "rigid_mode",
+     "differences": {
+      "rigid_mode": 110
+     },
+     "fired": true
+    },
+    "rel_abs": {
+     "applies": false
+    }
+   },
+   "ok": true,
+   "wall_s": 24.2
+  },
+  {
+   "compared": {
+    "time": 220,
+    "analysis": 220,
+    "tols": 220,
+    "rigid_mode": 2640,
+    "rigid_presc": 1320,
+    "rigid_force": 2640,
+    "node_fix": 220,
+    "joint": 220,
+    "contact_scale": 1320,
+    "friction": 1320,
+    "prestrain": 220
+   },
+   "differences": {},
+   "first": {},
+   "both_on": 0,
+   "joint_increments": 0,
+   "case": "biocage_simulation_test_oct2026/human_study/al_v2/pilot_cyc8g56GNdt/p036/case.feb",
+   "increments": 220,
+   "steps": [
+    {
+     "name": "distract",
+     "t0": 0.0,
+     "t1": 1.0,
+     "dynamic": true
+    },
+    {
+     "name": "insert_seat",
+     "t0": 1.0,
+     "t1": 2.0,
+     "dynamic": true
+    },
+    {
+     "name": "release",
+     "t0": 2.0,
+     "t1": 3.0,
+     "dynamic": true
+    },
+    {
+     "name": "physio_rot",
+     "t0": 3.0,
+     "t1": 3.5,
+     "dynamic": true
+    }
+   ],
+   "ramp_curves": {
+    "deck": [
+     18
+    ],
+    "solver": [
+     18
+    ],
+    "ok": true
+   },
+   "controls": {
+    "penalty": {
+     "applies": true,
+     "own_class": "contact_scale",
+     "differences": {
+      "contact_scale": 1300
+     },
+     "fired": true
+    },
+    "friction_late": {
+     "applies": true,
+     "own_class": "friction",
+     "differences": {
+      "friction": 60
+     },
+     "fired": true
+    },
+    "hold_late": {
+     "applies": true,
+     "own_class": "node_fix",
+     "differences": {
+      "node_fix": 120
+     },
+     "fired": true
+    },
+    "ramp_zero": {
+     "applies": true,
+     "own_class": "rigid_force",
+     "differences": {
+      "rigid_force": 495
+     },
+     "fired": true
+    },
+    "tie_late": {
+     "applies": false
+    },
+    "mode": {
+     "applies": true,
+     "own_class": "rigid_mode",
+     "differences": {
+      "rigid_mode": 110
+     },
+     "fired": true
+    },
+    "rel_abs": {
+     "applies": false
+    }
+   },
+   "ok": true,
+   "wall_s": 19.5
+  },
+  {
+   "compared": {
+    "time": 40,
+    "analysis": 40,
+    "tols": 40,
+    "node_fix": 40,
+    "node_presc": 80,
+    "joint": 40,
+    "contact_scale": 40,
+    "friction": 40
+   },
+   "differences": {},
+   "first": {},
+   "both_on": 0,
+   "joint_increments": 0,
+   "case": "biocage-evo/results/gpufe_verify/v2/runs/v01c_auto_penalty/case.feb",
+   "increments": 40,
+   "steps": [
+    {
+     "name": "step",
+     "t0": 0.0,
+     "t1": 1.0,
+     "dynamic": false
+    }
+   ],
+   "ramp_curves": {
+    "deck": [],
+    "solver": [],
+    "ok": true
+   },
+   "controls": {
+    "penalty": {
+     "applies": true,
+     "own_class": "contact_scale",
+     "differences": {
+      "contact_scale": 40
+     },
+     "fired": true
+    },
+    "friction_late": {
+     "applies": false
+    },
+    "hold_late": {
+     "applies": false
+    },
+    "ramp_zero": {
+     "applies": false
+    },
+    "tie_late": {
+     "applies": false
+    },
+    "mode": {
+     "applies": false
+    },
+    "rel_abs": {
+     "applies": false
+    }
+   },
+   "ok": true,
+   "wall_s": 3.5
+  }
+ ],
+ "compared": {
+  "time": 3900,
+  "analysis": 3900,
+  "tols": 3900,
+  "rigid_mode": 46320,
+  "rigid_presc": 19960,
+  "rigid_force": 46320,
+  "node_fix": 3900,
+  "joint": 3900,
+  "contact_scale": 23200,
+  "friction": 23200,
+  "prestrain": 3860,
+  "node_presc": 80
+ },
+ "differences": {},
+ "tied_and_sliding_both_on": false,
+ "n_cases": 4,
+ "joint_increments": 0,
+ "pass": false
+}

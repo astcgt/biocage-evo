@@ -36,6 +36,31 @@ def _mt_lib():
 def _to_t(a): return torch.from_dlpack(a)
 
 
+class CycleWatch:
+    """Detection of a period-2 cycle of the Newton iterates (option cycle_accept of NewtonSolver, mm; None: off).
+    A contact node that changes state in every iteration (stick / slip, or the master facet) makes the iterates alternate between
+    two states: the residual and the step stay the same and the ratio tests of the stop rule are never met.
+    push(x, a) takes the iterate after a step and the line-search factor a of that step and returns (accept, pattern, amplitude):
+      amplitude  largest node move between the last two iterates (mm)
+      pattern    the iterate is back at the one of two steps ago (within 5 % of the amplitude), the step was not a strongly cut
+                 line step (a >= ls_conv_min) and the amplitude is not zero: seen in two steps in a row
+      accept     pattern, and both amplitudes are at most `limit`
+    Inferred, not proved: at acceptance the state lies between the two alternating states, so its distance from a solution
+    of the node that switches is of the order of the amplitude (measured against a run that converged by the ratio tests:
+    verification plan item V6)."""
+    def __init__(self, limit, ls_conv_min=0.1):
+        self.limit = limit; self.lsmin = ls_conv_min; self.xh = []; self.prev = (False, None)
+
+    def push(self, x, a):
+        self.xh = (self.xh + [x])[-3:]; two = False; amp = None
+        if len(self.xh) == 3:
+            amp = float((self.xh[2] - self.xh[1]).norm(dim=1).max()); back = float((self.xh[2] - self.xh[0]).norm(dim=1).max())
+            two = amp > 0 and back <= 0.05 * amp and a >= self.lsmin
+        p_two, p_amp = self.prev; self.prev = (two, amp)
+        pattern = two and p_two
+        return (pattern and amp <= self.limit and p_amp <= self.limit), pattern, amp
+
+
 class NewtonSolver(S.Solver):
     def __init__(self, model, opts=None):
         o = dict(compile=False, compile_contact=True, dtol=None, etol=None, rtol=None, stop_unconverged=True, max_newton=60, refactor_every=None, ls_conv_min=0.1, max_cuts=6, reg=1e-16, res_abs=0.05, cycle_accept=None, line_search='energy', max_du=0.05, ls_min=0.01, ls_iter=5, contact_band=0.05, ls_max=6,
@@ -654,7 +679,11 @@ class NewtonSolver(S.Solver):
         nfac = 0; tot = 0; naug = 0; key = (self.nd, getattr(self, '_step_id', 0)); nonsym = self._nonsym()
         while True:                                                       # augmented Lagrangian passes (FEBio laugon)
             conv = False; it = 0; U = torch.zeros(self.nd, dtype=DT, device=self.dev); why = 'max_newton'
-            xh = [x]; c_prev = False; cyc = False; cyc_amp = None             # option cycle_accept: the last three iterates
+            cyc = False; cyc_amp = None; cw = None
+            if o['cycle_accept'] is not None:
+                cw = CycleWatch(float(o['cycle_accept']), o['ls_conv_min']); cw.push(x, 1.0)
+                if not hasattr(self, 'cycle_log'): self.cycle_log = []
+                for e in self.cycle_log: e['open'] = False                    # one log entry per attempt of an increment
             while it < o['max_newton']:
                 it += 1; tot += 1
                 if o.get('probe'): o['probe'](self, x, g, it)              # verification hook (verify/v05_taylor.py)
@@ -696,17 +725,13 @@ class NewtonSolver(S.Solver):
                 if o['log_every']:
                     print(f'  {label} {"newton" if fresh else "qn"} {it} R {normR1:.2e}/{normRi:.2e} E {normE1:.2e}/{normEi:.2e} u {normu:.2e}/{normU:.2e} a {a:.3f}', flush=True)
                 if not (normR1 == normR1 and normu == normu): why = 'NaN'; break
-                if o['cycle_accept'] is not None:
-                    # option cycle_accept (mm; None: off). A contact node that changes state in every iteration (stick / slip, or the
-                    # master facet) makes the iterates alternate between two states: the residual and the step stay the same and the
-                    # ratio tests are never met. Such a period-2 cycle is accepted when its amplitude (largest node move between the
-                    # two states) is at most cycle_accept: the iterate is back at the state of two iterations ago (within 5 % of the
-                    # amplitude), in two iterations in a row. The answer is then known to within the amplitude.
-                    xh = (xh + [x])[-3:]; c_now = False
-                    if len(xh) == 3:
-                        amp = float((xh[2] - xh[1]).norm(dim=1).max()); back = float((xh[2] - xh[0]).norm(dim=1).max())
-                        c_now = amp <= float(o['cycle_accept']) and back <= 0.05 * amp; cyc_amp = amp
-                    cyc = c_now and c_prev; c_prev = c_now
+                if cw is not None:                                            # option cycle_accept (class CycleWatch)
+                    cyc, two, amp = cw.push(x, a)
+                    if two:                                                   # every detected two-state pattern is logged, accepted or not
+                        if self.cycle_log and self.cycle_log[-1]['t'] == self.t and self.cycle_log[-1]['open']:
+                            e = self.cycle_log[-1]; e['n'] += 1; e['amp_max'] = max(e['amp_max'], amp); e['res_last'] = float(g.norm())
+                        else: self.cycle_log.append(dict(t=float(self.t), it_first=it, n=1, amp_first=amp, amp_max=amp, res_first=float(g.norm()), res_last=float(g.norm()), accepted=False, open=True))
+                    if cyc: cyc_amp = amp; self.cycle_log[-1]['accepted'] = True
                 ok = ((tol['rtol'] <= 0 or normR1 <= tol['rtol'] * normRi) and (tol['dtol'] <= 0 or normu <= tol['dtol']**2 * normU)
                       and (tol['etol'] <= 0 or normE1 <= tol['etol'] * normEi))
                 # a strongly cut line step makes the displacement / energy norms small without equilibrium (FEBio: s < LSmin)

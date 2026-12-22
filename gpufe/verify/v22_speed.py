@@ -2,14 +2,15 @@
 profile, and the agreement of the C3 rigid-body history with FEBio's C3pot.txt (position of the reference point and the
 rotation vector = axis x angle, FEBio's thx / thy / thz, at FEBio's output times; difference / largest absolute value of that component over the run).
 No FEBio run. Writes results/gpufe_verify/v2/v22_speed_<tag>.json at every increment, so a stopped run still reports.
-usage: CUDA_VISIBLE_DEVICES=n python v22_speed.py <case.feb> <budget_s> [tag] [increments_per_step]"""
+usage: CUDA_VISIBLE_DEVICES=n python v22_speed.py <case.feb> <budget_s> [tag] [increments_per_step] [key=value solver options ...]"""
 # preflight-env: /opt/tljh/user/bin/python3
 import os, sys, time, json, numpy as np
-from prov import AL, provenance, save
+from prov import AL, ROOT, provenance, save
 import torch, feb, model as mdl, newton
 if __name__ != '__main__': raise SystemExit(0)                        # imported (load check): no run
-path, budget = sys.argv[1], float(sys.argv[2]); tag = sys.argv[3] if len(sys.argv) > 3 else 'p062_tied'; inc = int(sys.argv[4]) if len(sys.argv) > 4 else None
-OPT = dict(verbose=False, log_every=0); OPT.update(dict(increments_per_step=inc) if inc else {})
+KV = [a for a in sys.argv[1:] if '=' in a]; ARG = [a for a in sys.argv[1:] if '=' not in a]
+path, budget = ARG[0], float(ARG[1]); tag = ARG[2] if len(ARG) > 2 else 'p062_tied'; inc = int(ARG[3]) if len(ARG) > 3 else None
+OPT = dict(verbose=False, log_every=0); OPT.update(dict(increments_per_step=inc) if inc else {}); OPT.update({a.split('=', 1)[0]: json.loads(a.split('=', 1)[1]) for a in KV})
 T = dict(factor=0.0, solve=0.0, gres=0.0, line_search=0.0, assemble=0.0); N = dict(factor=0, solve=0, gres=0, line_search=0, assemble=0)
 def wrap(name, key):
     f = getattr(newton.NewtonSolver, name)
@@ -38,7 +39,7 @@ def agreement(rows):
         out[nm] = dict(febio_max_abs=sc, max_diff=dmax, rel=dmax / sc if sc > 0 else None, t_worst=float(R[int(np.abs(gi - R[:, 1 + j]).argmax()), 0]))
     out['max_rel'] = max(v['rel'] for v in out.values() if isinstance(v, dict) and v['rel'] is not None)
     out['n_times'] = int(len(R)); return out
-rep = dict(prov=provenance([path], OPT), case=path, setup_s=setup, rows=[], stop=None); t_run = time.time()
+rep = dict(prov=provenance([path], OPT), case=os.path.relpath(os.path.abspath(path), os.path.dirname(ROOT)), setup_s=setup, rows=[], stop=None); t_run = time.time()
 class Stop(Exception): pass
 def on(sl, row):
     rep['rows'].append(dict(t=sl.t, step=row['step'], iters=row['iters'], cuts=row['cuts'], fac=row['factorizations'], wall=time.time() - t_run, res=row['res'], c3=body(sl)))

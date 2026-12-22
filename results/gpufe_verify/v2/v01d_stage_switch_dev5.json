@@ -1,0 +1,141 @@
+{
+ "prov": {
+  "time": "2026-12-22 08:02:20",
+  "git": "1abd034",
+  "dirty_gpufe": true,
+  "inputs": {
+   "biocage_simulation_test_oct2026/human_study/al_v2/pilot_cyc8g56GNdt/p036/w_flexion/case.feb": "6dad258900c3b6f72c27e3e71a4ea14b7c322270d788a99b2c7858876aea785e"
+  },
+  "opts": {},
+  "gpu": "0"
+ },
+ "cases": [
+  {
+   "compared": {
+    "time": 3420,
+    "analysis": 3420,
+    "tols": 3420,
+    "rigid_mode": 41040,
+    "rigid_presc": 17320,
+    "rigid_force": 41040,
+    "node_fix": 3420,
+    "joint": 3420,
+    "contact_scale": 20520,
+    "friction": 20520,
+    "prestrain": 3420
+   },
+   "differences": {},
+   "first": {},
+   "both_on": 0,
+   "joint_increments": 0,
+   "case": "biocage_simulation_test_oct2026/human_study/al_v2/pilot_cyc8g56GNdt/p036/w_flexion/case.feb",
+   "increments": 3420,
+   "steps": [
+    {
+     "name": "distract",
+     "t0": 0.0,
+     "t1": 1.0,
+     "dynamic": true
+    },
+    {
+     "name": "insert_seat",
+     "t0": 1.0,
+     "t1": 2.0,
+     "dynamic": true
+    },
+    {
+     "name": "release",
+     "t0": 2.0,
+     "t1": 3.0,
+     "dynamic": true
+    },
+    {
+     "name": "physio_rot",
+     "t0": 3.0,
+     "t1": 3.5,
+     "dynamic": true
+    },
+    {
+     "name": "physio_flexion",
+     "t0": 3.5,
+     "t1": 19.5,
+     "dynamic": true
+    }
+   ],
+   "ramp_curves": {
+    "deck": [
+     18
+    ],
+    "solver": [
+     18
+    ],
+    "ok": true
+   },
+   "controls": {
+    "penalty": {
+     "applies": true,
+     "own_class": "contact_scale",
+     "differences": {
+      "contact_scale": 20500
+     },
+     "fired": true
+    },
+    "friction_late": {
+     "applies": true,
+     "own_class": "friction",
+     "differences": {
+      "friction": 60
+     },
+     "fired": true
+    },
+    "hold_late": {
+     "applies": true,
+     "own_class": "node_fix",
+     "differences": {
+      "node_fix": 120
+     },
+     "fired": true
+    },
+    "ramp_zero": {
+     "applies": true,
+     "own_class": "rigid_force",
+     "differences": {
+      "rigid_force": 495
+     },
+     "fired": true
+    },
+    "tie_late": {
+     "applies": false
+    },
+    "mode": {
+     "applies": true,
+     "own_class": "rigid_mode",
+     "differences": {
+      "rigid_mode": 3310
+     },
+     "fired": true
+    }
+   },
+   "ok": true,
+   "wall_s": 374.1
+  }
+ ],
+ "compared": {
+  "time": 3420,
+  "analysis": 3420,
+  "tols": 3420,
+  "rigid_mode": 41040,
+  "rigid_presc": 17320,
+  "rigid_force": 41040,
+  "node_fix": 3420,
+  "joint": 3420,
+  "contact_scale": 20520,
+  "friction": 20520,
+  "prestrain": 3420
+ },
+ "differences": {},
+ "tied_and_sliding_both_on": false,
+ "n_cases": 1,
+ "joint_increments": 0,
+ "pass": false
+}

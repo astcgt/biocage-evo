@@ -293,6 +293,8 @@ class Solver:
         # nodes of a rigid body with all 6 dofs fixed are simply fixed
         self.presc = presc_lc                                        # fixes are zero displacement (FEBio 'fix')
         self._update_fixed_val()
+        if step['loads'] and len(self.feb['steps']) > 1:              # FEBio switches the loads of a step off at its end; here they would stay on
+            raise NotImplementedError(f"surface loads inside step {step['name']} of a deck with {len(self.feb['steps'])} steps (only global loads, or one step)")
         for L in step['loads']: self._add_pressure(L)
 
     def _update_friction(self):

@@ -1,0 +1,78 @@
+{
+ "prov": {
+  "time": "2026-12-22 07:30:06",
+  "git": "ed7c539",
+  "dirty_gpufe": true,
+  "inputs": {},
+  "opts": {},
+  "gpu": ""
+ },
+ "limit_mm": 3.1e-05,
+ "rows": {
+  "cycle_below_limit": {
+   "accepted": true,
+   "first_accept_step": 3,
+   "pattern_seen": true,
+   "last_amplitude": 1.0000000000010001e-05,
+   "expected_accept": true,
+   "ok": true
+  },
+  "cycle_above_limit": {
+   "accepted": false,
+   "first_accept_step": null,
+   "pattern_seen": true,
+   "last_amplitude": 9.999999999998899e-05,
+   "expected_accept": false,
+   "ok": true
+  },
+  "zero_step": {
+   "accepted": false,
+   "first_accept_step": null,
+   "pattern_seen": false,
+   "last_amplitude": 0.0,
+   "expected_accept": false,
+   "ok": true
+  },
+  "monotone_creep": {
+   "accepted": false,
+   "first_accept_step": null,
+   "pattern_seen": false,
+   "last_amplitude": 1.000000000001e-06,
+   "expected_accept": false,
+   "ok": true
+  },
+  "converging": {
+   "accepted": false,
+   "first_accept_step": null,
+   "pattern_seen": false,
+   "last_amplitude": 4.8828124876720835e-09,
+   "expected_accept": false,
+   "ok": true
+  },
+  "cycle_of_cut_line_steps": {
+   "accepted": false,
+   "first_accept_step": null,
+   "pattern_seen": false,
+   "last_amplitude": 1.0000000000010001e-05,
+   "expected_accept": false,
+   "ok": true
+  },
+  "three_state_cycle": {
+   "accepted": false,
+   "first_accept_step": null,
+   "pattern_seen": false,
+   "last_amplitude": 9.999999999982245e-06,
+   "expected_accept": false,
+   "ok": true
+  },
+  "growing_cycle": {
+   "accepted": false,
+   "first_accept_step": null,
+   "pattern_seen": false,
+   "last_amplitude": 4.096000000000655e-05,
+   "expected_accept": false,
+   "ok": true
+  }
+ },
+ "pass": true
+}

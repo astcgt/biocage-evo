@@ -1,0 +1,372 @@
+{
+ "prov": {
+  "time": "2026-12-22 08:42:19",
+  "git": "1abd034",
+  "dirty_gpufe": true,
+  "inputs": {
+   "biocage_simulation_test_oct2026/human_study/al_v2/pilot_mu03rN/p014/w_extension/case.feb": "d37ebd14a5a5d833c3ce74f888080481631df8e9ce9e048ce8bfaa78b25f5f56",
+   "biocage_simulation_test_oct2026/human_study/al_v2/tied_cov_split/p005/case.feb": "82482bd98c0727e824be9bdd9489048bb2ea2933b552498c2bf525f799a84039",
+   "biocage_simulation_test_oct2026/human_study/al_v2/pilot_rel49Gd/p014/w_extension/case.feb": "b83dad871d7edd92699c56afea8cff462ef06df52802a25fe7be3b609a452c01"
+  },
+  "opts": {},
+  "gpu": "0"
+ },
+ "cases": [
+  {
+   "compared": {
+    "time": 230,
+    "analysis": 230,
+    "tols": 230,
+    "rigid_mode": 2760,
+    "rigid_presc": 1670,
+    "rigid_force": 2760,
+    "node_fix": 230,
+    "joint": 230,
+    "contact_scale": 1380,
+    "friction": 1380,
+    "prestrain": 230
+   },
+   "differences": {},
+   "first": {},
+   "both_on": 0,
+   "joint_increments": 0,
+   "case": "biocage_simulation_test_oct2026/human_study/al_v2/pilot_mu03rN/p014/w_extension/case.feb",
+   "increments": 230,
+   "steps": [
+    {
+     "name": "distract",
+     "t0": 0.0,
+     "t1": 1.0,
+     "dynamic": false
+    },
+    {
+     "name": "insert_seat",
+     "t0": 1.0,
+     "t1": 2.0,
+     "dynamic": false
+    },
+    {
+     "name": "release",
+     "t0": 2.0,
+     "t1": 3.0,
+     "dynamic": false
+    },
+    {
+     "name": "physio_rot",
+     "t0": 3.0,
+     "t1": 3.5,
+     "dynamic": true
+    },
+    {
+     "name": "physio_extension",
+     "t0": 3.5,
+     "t1": 4.0,
+     "dynamic": true
+    }
+   ],
+   "ramp_curves": {
+    "deck": [
+     18
+    ],
+    "solver": [
+     18
+    ],
+    "ok": true
+   },
+   "controls": {
+    "penalty": {
+     "applies": true,
+     "own_class": "contact_scale",
+     "differences": {
+      "contact_scale": 1360
+     },
+     "fired": true
+    },
+    "friction_late": {
+     "applies": true,
+     "own_class": "friction",
+     "differences": {
+      "friction": 60
+     },
+     "fired": true
+    },
+    "hold_late": {
+     "applies": true,
+     "own_class": "node_fix",
+     "differences": {
+      "node_fix": 120
+     },
+     "fired": true
+    },
+    "ramp_zero": {
+     "applies": true,
+     "own_class": "rigid_force",
+     "differences": {
+      "rigid_force": 99
+     },
+     "fired": true
+    },
+    "tie_late": {
+     "applies": false
+    },
+    "mode": {
+     "applies": true,
+     "own_class": "rigid_mode",
+     "differences": {
+      "rigid_mode": 120
+     },
+     "fired": true
+    },
+    "rel_abs": {
+     "applies": true,
+     "own_class": "rigid_presc",
+     "differences": {
+      "rigid_presc": 10
+     },
+     "fired": true
+    }
+   },
+   "ok": true,
+   "wall_s": 46.2
+  },
+  {
+   "compared": {
+    "time": 220,
+    "analysis": 220,
+    "tols": 220,
+    "rigid_mode": 2640,
+    "rigid_presc": 1620,
+    "rigid_force": 2640,
+    "node_fix": 220,
+    "joint": 220,
+    "contact_scale": 1760,
+    "friction": 1320,
+    "tie": 440,
+    "prestrain": 220
+   },
+   "differences": {},
+   "first": {},
+   "both_on": 111,
+   "joint_increments": 0,
+   "case": "biocage_simulation_test_oct2026/human_study/al_v2/tied_cov_split/p005/case.feb",
+   "increments": 220,
+   "steps": [
+    {
+     "name": "distract",
+     "t0": 0.0,
+     "t1": 1.0,
+     "dynamic": false
+    },
+    {
+     "name": "insert_seat",
+     "t0": 1.0,
+     "t1": 2.0,
+     "dynamic": false
+    },
+    {
+     "name": "release",
+     "t0": 2.0,
+     "t1": 3.0,
+     "dynamic": false
+    },
+    {
+     "name": "physio_rot",
+     "t0": 3.0,
+     "t1": 3.5,
+     "dynamic": true
+    }
+   ],
+   "ramp_curves": {
+    "deck": [
+     18
+    ],
+    "solver": [
+     18
+    ],
+    "ok": true
+   },
+   "controls": {
+    "penalty": {
+     "applies": true,
+     "own_class": "contact_scale",
+     "differences": {
+      "contact_scale": 1300
+     },
+     "fired": true
+    },
+    "friction_late": {
+     "applies": false
+    },
+    "hold_late": {
+     "applies": true,
+     "own_class": "node_fix",
+     "differences": {
+      "node_fix": 120
+     },
+     "fired": true
+    },
+    "ramp_zero": {
+     "applies": true,
+     "own_class": "rigid_force",
+     "differences": {
+      "rigid_force": 99
+     },
+     "fired": true
+    },
+    "tie_late": {
+     "applies": true,
+     "own_class": "tie",
+     "differences": {
+      "contact_scale": 2,
+      "tie": 2
+     },
+     "fired": true
+    },
+    "mode": {
+     "applies": true,
+     "own_class": "rigid_mode",
+     "differences": {
+      "rigid_mode": 110
+     },
+     "fired": true
+    },
+    "rel_abs": {
+     "applies": false
+    }
+   },
+   "ok": true,
+   "wall_s": 12.9
+  },
+  {
+   "compared": {
+    "time": 290,
+    "analysis": 290,
+    "tols": 290,
+    "rigid_mode": 3480,
+    "rigid_presc": 1600,
+    "rigid_force": 3480,
+    "node_fix": 290,
+    "joint": 290,
+    "contact_scale": 1740,
+    "friction": 1740,
+    "prestrain": 290
+   },
+   "differences": {},
+   "first": {},
+   "both_on": 0,
+   "joint_increments": 40,
+   "case": "biocage_simulation_test_oct2026/human_study/al_v2/pilot_rel49Gd/p014/w_extension/case.feb",
+   "increments": 290,
+   "steps": [
+    {
+     "name": "distract",
+     "t0": 0.0,
+     "t1": 1.0,
+     "dynamic": true
+    },
+    {
+     "name": "insert_seat",
+     "t0": 1.0,
+     "t1": 2.0,
+     "dynamic": true
+    },
+    {
+     "name": "release",
+     "t0": 2.0,
+     "t1": 3.0,
+     "dynamic": true
+    },
+    {
+     "name": "physio_rot",
+     "t0": 3.0,
+     "t1": 3.5,
+     "dynamic": true
+    },
+    {
+     "name": "physio_extension",
+     "t0": 3.5,
+     "t1": 4.0,
+     "dynamic": true
+    }
+   ],
+   "ramp_curves": {
+    "deck": [
+     18
+    ],
+    "solver": [
+     18
+    ],
+    "ok": true
+   },
+   "controls": {
+    "penalty": {
+     "applies": true,
+     "own_class": "contact_scale",
+     "differences": {
+      "contact_scale": 1720
+     },
+     "fired": true
+    },
+    "friction_late": {
+     "applies": true,
+     "own_class": "friction",
+     "differences": {
+      "friction": 60
+     },
+     "fired": true
+    },
+    "hold_late": {
+     "applies": true,
+     "own_class": "node_fix",
+     "differences": {
+      "node_fix": 150
+     },
+     "fired": true
+    },
+    "ramp_zero": {
+     "applies": true,
+     "own_class": "rigid_force",
+     "differences": {
+      "rigid_force": 495
+     },
+     "fired": true
+    },
+    "tie_late": {
+     "applies": false
+    },
+    "mode": {
+     "applies": true,
+     "own_class": "rigid_mode",
+     "differences": {
+      "rigid_mode": 180
+     },
+     "fired": true
+    },
+    "rel_abs": {
+     "applies": false
+    }
+   },
+   "ok": true,
+   "wall_s": 16.5
+  }
+ ],
+ "compared": {
+  "time": 740,
+  "analysis": 740,
+  "tols": 740,
+  "rigid_mode": 8880,
+  "rigid_presc": 4890,
+  "rigid_force": 8880,
+  "node_fix": 740,
+  "joint": 740,
+  "contact_scale": 4880,
+  "friction": 4440,
+  "prestrain": 740,
+  "tie": 440
+ },
+ "differences": {},
+ "tied_and_sliding_both_on": true,
+ "n_cases": 3,
+ "joint_increments": 40,
+ "pass": true
+}
