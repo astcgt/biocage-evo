@@ -4,6 +4,7 @@ One row per design, compiled from read-outs that already exist (nothing is recom
   screening tier   tied required friction coefficient per motion (results/method/mu_req_field.csv; e03 mu_squeeze) and the governing motion
   fine tier        real-friction run at mu 0.3 (results/method/fric/verdicts.json): posterior translation, direction, verdict, and the change against mu 0.35
   direct test      friction ramp test MURAMP (results/method/muramp/summary.json, when present): onset coefficient per motion, direction
+                   and, for the process-G pass-list designs, the study MURAMPG (murampg.json + its window files; 2026-12-24)
   repeated motion  8-cycle runs CYC8M03 / CYC8DT (results/method/e10/cyc8m03_summary.json, cyc8dt_summary.json): extension-peak posterior translation per cycle,
                    rate at the end, first cycle over each limit, constant-rate forecast (pre-registration results/method/slipout/SLIPSHEET_PREREGISTRATION.md)
   observation tags rule-based descriptions of the numbers (not verified mechanisms)
@@ -111,6 +112,25 @@ def hypotheses(row):
         mech.append('sudden step in one cycle: stick-slip (the contact holds, then lets go at once)')
     return dict(mechanism=mech, redesign=red, basis='hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated')
 
+def ramp_g_rows(folder, taken=()):
+    """Ramp windows of the process-G pass-list study MURAMPG (results/method/fric/MURAMPG_CONCLUSION_AUDIT.md), in the form of the MURAMP rows:
+    {design: {window: row}}. Read from the study file murampg.json and the per-window files that ops/murampg_read.py wrote (set pilot_murampGr).
+    A design is taken only when the study file lists it with gate 2 passed (the new insertion reproduces the stored one) and it has no MURAMP
+    row already (taken); a window that gate 4 excluded is not resolved; a window with no file is left out. No study file -> {}."""
+    f = os.path.join(folder, 'murampg.json')
+    if not os.path.exists(f): return {}
+    out = {}
+    for q, d in (json.load(open(f)).get('designs') or {}).items():
+        if not (d.get('gate2') or {}).get('passed') or q in taken: continue
+        for w in (d.get('windows') or {}):
+            fw = os.path.join(folder, f'pilot_murampGr__{q}__{w}.json')
+            if not os.path.exists(fw): continue
+            x = {k: v for k, v in json.load(open(fw)).items() if k != 'curve'}; x['set'] = 'pilot_murampGr'
+            if w in (d.get('excluded_gate4') or []): x['resolved'] = False
+            out.setdefault(q, {})[w] = x
+    return out
+
+
 def build():
     R = {r['design']: r for r in csv.DictReader(open(os.path.join(E, 'results/method/mu_req_field.csv')))}
     V = {k: v for k, v in json.load(open(os.path.join(E, 'results/method/fric/verdicts.json'))).items() if not k.startswith('_')}
@@ -124,6 +144,7 @@ def build():
     fmr = os.path.join(E, 'results/method/muramp/summary.json'); MR = {}
     for r in (json.load(open(fmr))['rows'] if os.path.exists(fmr) else []):
         if r['set'] == 'pilot_murampr': MR.setdefault(r['design'], {})[r['window']] = r
+    MR.update(ramp_g_rows(os.path.join(E, 'results/method/muramp'), set(MR)))
     ftc = os.path.join(E, 'results/method/slipout/tiedcov_summary.json'); TC = json.load(open(ftc))['designs'] if os.path.exists(ftc) else {}   # coverage run TIEDCOV (outside the verdict chain)
     ft2 = os.path.join(E, 'results/method/slipout/tiedcov2_summary.json'); TC2 = json.load(open(ft2))['designs'] if os.path.exists(ft2) else {}   # retarget round TIEDCOV2: both rounds merged per motion (its pre-registration, output list)
     fsv = os.path.join(E, 'results/method/fric/slipvec2.json'); SV = (json.load(open(fsv)).get('fill') or {}) if os.path.exists(fsv) else {}   # SLIPVEC2 (2026-12-14): contact utilisation at mu 0.3, NOT validated
@@ -149,7 +170,7 @@ def build():
             fr['windows'][w] = dict(usable=bool(x.get('usable')), eval_point=ev, posterior_mm=post, direction=(None if post is None else ('posterior' if post > 0 else 'anterior')),
                                     u_h_at_rom_mm=x.get('u_h_at_rom'), mu=x.get('mu'), change_vs_mu035_mm=(round(post - m35['posterior_mm'], 4) if same else None), fallback=x.get('fallback'))
         mr = MR.get(p, {}); res = {w: x for w, x in mr.items() if x.get('resolved')}
-        direct = dict(available=bool(mr), per_motion={w: dict(status=x['status'], mu_onset=x.get('mu_onset'), onset_axis=x.get('onset_axis'), mu_limit=x.get('mu_limit'), mu_end=x.get('mu_end')) for w, x in mr.items()})
+        direct = dict(available=bool(mr), source_set=(sorted({x.get('set') for x in mr.values() if x.get('set')}) or None), per_motion={w: dict(status=x['status'], mu_onset=x.get('mu_onset'), onset_axis=x.get('onset_axis'), mu_limit=x.get('mu_limit'), mu_end=x.get('mu_end')) for w, x in mr.items()})
         if mr and len(res) == len(WIN):
             on = {w: (x.get('mu_onset') or 0.0) for w, x in res.items()}; g = max(on, key=on.get); direct.update(mu_onset_max=on[g], governing_motion=g, all_six_resolved=True)
         elif mr:   # MURAMP audit 2026-12-14 (results/method/fric/MURAMP_CONCLUSION_AUDIT.md): fewer than six motions resolved -> only a lower bound, never the design value
