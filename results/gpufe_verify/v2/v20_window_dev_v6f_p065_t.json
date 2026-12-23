@@ -1,0 +1,169 @@
+{
+ "prov": {
+  "time": "2026-12-24 00:42:48",
+  "git": "f69fc0a",
+  "dirty_gpufe": true,
+  "inputs": {
+   "biocage_simulation_test_oct2026/human_study/al_v2/pilot_mu03r/p065/w_extension/case.feb": "39670aa4b683eff164cee80bd581c15f78799efe5db63fae6a0a55b26c9e894a"
+  },
+  "opts": {
+   "verbose": false,
+   "log_every": 0,
+   "res_abs": 0,
+   "cycle_accept": 3.1e-05,
+   "friction_anchor": "return_map_law",
+   "deterministic": true,
+   "time_points": [
+    2.01,
+    2.02
+   ],
+   "dtol": 0.0001,
+   "etol": 0.001
+  },
+  "gpu": "2"
+ },
+ "case": "biocage_simulation_test_oct2026/human_study/al_v2/pilot_mu03r/p065/w_extension/case.feb",
+ "setup_s": 4.33904242515564,
+ "rows": [
+  {
+   "t": 2.01,
+   "step": "release",
+   "iters": 16,
+   "cuts": 0,
+   "fac": 16,
+   "res": 0.00016465682674303273,
+   "conv_by": "rel",
+   "cycle_amp": null,
+   "wall": 29.99396538734436,
+   "c3": [
+    0.0,
+    0.0,
+    0.7996911500185889,
+    0.0,
+    0.0,
+    0.0,
+    -11.563257515652529,
+    -0.002846733273827784,
+    14.441523501137802,
+    -0.3831348553203533,
+    259.28889879165723,
+    0.14563273012133493
+   ],
+   "drive": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cage_mean": [
+    -0.002972852413733297,
+    -3.0488473093630755e-06,
+    -0.0014043438423224823
+   ],
+   "c4_mean": [
+    -0.00038684522867397773,
+    2.0814026655257397e-06,
+    -0.0006852273773860376
+   ],
+   "friction": {
+    "cage_C3": {
+     "in_contact": 756,
+     "stick": 0,
+     "normal_N": 8.884256281099503,
+     "tangential_N": 8.884700482808794
+    },
+    "cage_C4": {
+     "in_contact": 994,
+     "stick": 7,
+     "normal_N": 9.349267140700052,
+     "tangential_N": 9.349731770376941
+    }
+   }
+  },
+  {
+   "t": 2.02,
+   "step": "release",
+   "iters": 5,
+   "cuts": 0,
+   "fac": 5,
+   "res": 1.0055910239664453e-05,
+   "conv_by": "rel",
+   "cycle_amp": null,
+   "wall": 32.685611724853516,
+   "c3": [
+    0.0,
+    0.0,
+    0.7996129897763283,
+    0.0,
+    0.0,
+    0.0,
+    -11.558232926479072,
+    -0.002493075968793612,
+    14.295649526319313,
+    -0.36734551266513904,
+    259.18432524128565,
+    0.14508461711457699
+   ],
+   "drive": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cage_mean": [
+    -0.002973480900855496,
+    -2.9162717607156136e-06,
+    -0.00143808024691434
+   ],
+   "c4_mean": [
+    -0.0003908078470659085,
+    2.0913728719648963e-06,
+    -0.0006958037278801307
+   ],
+   "friction": {
+    "cage_C3": {
+     "in_contact": 763,
+     "stick": 500,
+     "normal_N": 9.023122741870859,
+     "tangential_N": 9.023738188463453
+    },
+    "cage_C4": {
+     "in_contact": 994,
+     "stick": 690,
+     "normal_N": 9.489998547077692,
+     "tangential_N": 9.490689872578116
+    }
+   }
+  }
+ ],
+ "stop": "stop_at 2.02",
+ "run_dir": "v2/runs/dev_v6f_p065_t",
+ "resumed_from": "biocage-evo/results/gpufe_verify/v2/runs/v6r_reg_p065_base/snap_t2.pt",
+ "retie_at": [],
+ "plot": false,
+ "balance": false,
+ "t_end": 2.02,
+ "wall_s": 32.689703941345215,
+ "cycle_log": [],
+ "total_wall_s": 37.0527458190918,
+ "counts": {
+  "increments": 2,
+  "iterations": 21,
+  "factorizations": 21,
+  "cuts": 0,
+  "plans": 3,
+  "patterns": 3,
+  "fallbacks": 0,
+  "guard_blocks": 0,
+  "rejected_steps": 0,
+  "alloc_retries": 0,
+  "ndof": 150288
+ },
+ "solver_timers": {
+  "residual": 18.053285598754883,
+  "tangent entries": 1.3670074939727783,
+  "tangent reduce": 0.5715630054473877,
+  "cuDSS plan": 2.8937129974365234,
+  "cuDSS factorize": 3.722121477127075,
+  "cuDSS solve": 4.90970253944397
+ },
+ "compare": null
+}

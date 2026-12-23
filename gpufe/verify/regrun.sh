@@ -4,6 +4,8 @@
 # line), runs the preflight load check on the script, records the code state before and after, and leaves a log and a .done marker.
 # A name that already has a start record is refused: one run per registered name.
 # usage: regrun.sh <registration.md> <run name> <script.py> [arguments ...]      (GPU: export CUDA_VISIBLE_DEVICES before the call)
+# REGRUN_MIN_FREE_MIB=<n> (optional): refuse, WITHOUT using up the name, while the card has less than n MiB of free memory (a process that
+# was stopped a moment ago still holds its memory; a registered design was lost this way on 2026-12-23).
 # files: results/gpufe_verify/v2/logs/<run name>.{before,after}.txt, .log, .done (exit code inside)
 set -u
 ROOT=$(cd "$(dirname "$0")/../.." && pwd); cd "$ROOT/gpufe/verify" || exit 2
@@ -15,6 +17,10 @@ state() { date '+%F %T'; git -C "$ROOT" rev-parse --short HEAD; git -C "$ROOT" s
 DIRTY=$(git -C "$ROOT" status --short gpufe | awk '{print $2}' | grep -vxF "$FOREIGN")
 [ -z "$DIRTY" ] || { echo "REFUSED: gpufe/ differs from HEAD: $DIRTY"; exit 3; }
 [ -e "$LOG/$NAME.before.txt" ] && { echo "REFUSED: $NAME was started before (one run per registered name)"; exit 3; }
+if [ -n "${REGRUN_MIN_FREE_MIB:-}" ]; then
+  FREE=$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits -i "${CUDA_VISIBLE_DEVICES:-0}" 2>/dev/null | head -n 1 | tr -d ' ')
+  [ "${FREE:-0}" -ge "$REGRUN_MIN_FREE_MIB" ] 2>/dev/null || { echo "REFUSED: card ${CUDA_VISIBLE_DEVICES:-0} has ${FREE:-unknown} MiB free, $REGRUN_MIN_FREE_MIB needed (the name is not used up)"; exit 3; }
+fi
 preflight "$SCRIPT" > "$LOG/$NAME.preflight.txt" 2>&1; grep -q "不通過 0 支" "$LOG/$NAME.preflight.txt" || { echo "REFUSED: preflight of $SCRIPT did not pass, see $LOG/$NAME.preflight.txt"; exit 3; }
 { state; echo "registration $REG"; echo "command: $SCRIPT $*"; echo "CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-unset} OMP_NUM_THREADS=${OMP_NUM_THREADS:-unset}"; } > "$LOG/$NAME.before.txt"
 /opt/tljh/user/bin/python3 "$SCRIPT" "$@" > "$LOG/$NAME.log" 2>&1; RC=$?

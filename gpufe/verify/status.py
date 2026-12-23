@@ -3,7 +3,9 @@ records against it. Prints the count sentence that every record must use (Englis
 --check: (1) every PASSED item and every registered run has a conclusion audit that exists and whose verdict line equals
 the registered verdict; a PASSED item with a registered verdict that is not 通過 must carry a caveat (it becomes part of the
 count sentence), (2) the status cell of each item's row in results/gpufe_verify/VERIFICATION.md starts with the
-status word of the file, (3) VERIFICATION.md contains the count sentence. Exit code 1 when a check fails.
+status word of the file, (3) VERIFICATION.md contains the count sentence, (4) when the file carries 'closed': every item that
+is not PASSED and is a gpufe item carries 'accepted' (the words of the written decision), and VERIFICATION.md contains
+the closing sentence. Closing by acceptance ends the work; it does not lift the restriction. Exit code 1 when a check fails.
 usage: python gpufe/verify/status.py [--check]"""
 import os, re, sys, json
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); V = os.path.join(ROOT, 'results/gpufe_verify')
@@ -20,6 +22,13 @@ if cavs: en += '; ' + '; '.join(f"{k}: {sub[k]['caveat']}" for k in cavs); zh +=
 print(en); print(zh); print('not passed or open:', ', '.join(f"{k} {v['status']}" for k, v in sorted(it.items(), key=lambda kv: key(kv[0])) if v['status'] != 'PASSED'))
 acc = [k for k, v in sorted(it.items(), key=lambda kv: key(kv[0])) if v.get('accepted')]          # a failure the PI accepted in writing (plan section 8)
 if acc: print('failure accepted in writing by the PI:', '; '.join(f"{k}: {it[k]['accepted']}" for k in acc))
+CL = S.get('closed'); rest = [k for k, v in sorted(it.items(), key=lambda kv: key(kv[0])) if v['status'] not in ('PASSED', 'NOT_GPUFE')]
+if CL:                                                                # closed: the two sentences every record uses
+    en_c = (f"closed: {CL['date']}; {len(passed)} of the {len(it)} numbered items passed in full; {len(rest)} gpufe items ({', '.join(rest)}) ended as "
+            f"accepted in writing by the PI, unfinished or not passed; the solver is not verified; {CL['restriction_kept']}")
+    zh_c = (f"結案：{CL['date']}；{len(it)} 個編號裡 {len(passed)} 個全過；{len(rest)} 個 gpufe 項目（{'、'.join(rest)}）以「PI 書面接受為未完成或未通過」結束；"
+            f"求解器沒有通過驗證；{CL['restriction_kept_zh']}")
+    print(en_c); print(zh_c)
 if '--check' not in sys.argv: raise SystemExit(0)
 bad = []
 def verdict_of(p):
@@ -46,4 +55,8 @@ for k, v in list(it.items()) + list(sub.items()):
     if cell is None: bad.append(f'{k}: no row in VERIFICATION.md'); continue
     if not cell.startswith(WORD[v['status']]): bad.append(f"{k}: status {v['status']} but the row starts with '{cell[:30]}'")
 if re.sub(r'\s+', ' ', en) not in re.sub(r'\s+', ' ', txt): bad.append('VERIFICATION.md does not contain the count sentence: ' + en)
+if CL:
+    for k in rest:
+        if not it[k].get('accepted'): bad.append(f'{k}: closed, but neither PASSED nor accepted in writing')
+    if re.sub(r'\s+', ' ', en_c) not in re.sub(r'\s+', ' ', txt): bad.append('VERIFICATION.md does not contain the closing sentence: ' + en_c)
 print('CHECK', 'FAIL' if bad else 'ok', *bad, sep='\n  ' if bad else ' '); raise SystemExit(1 if bad else 0)
