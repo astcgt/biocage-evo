@@ -185,8 +185,9 @@ shearv, shear_meta = _sh.get('designs', {}), _sh.get('meta', {})
 CYC8 = os.path.join(E, 'results/method/e10/cyc8m03_summary.json'); cyc8 = json.load(open(CYC8))['designs'] if os.path.exists(CYC8) else {}
 # PI pending item 33 (b), applied 2026-12-13 under the standing authorisation (revocable): the compression limits must also hold under REAL friction.
 # Source: results/method/fric/compression_under_friction.json (ops/fric_compression.py; rule fixed before the read, platform DECISIONS 2026-12-08 09:59:
-# sustained <= 15 % at t 3.5 and both peaks <= 25 % up to the friction evaluation point). holds False -> DESIGN/compression-under-friction (fail);
-# holds None (a read-out is missing) or no record -> [觀測]/friction-compression-not-read (open: no pass by absence). ops/fric_compression.py runs BEFORE this
+# sustained <= 15 % at t 3.5 and both peaks <= 25 % up to the friction evaluation point). holds False (one value over its limit; since 2026-12-23,
+# pending item 90, also when the other window has no read-out) -> DESIGN/compression-under-friction (fail);
+# holds None (nothing over a limit AND a read-out is missing) or no record -> [觀測]/friction-compression-not-read (open: no pass by absence). ops/fric_compression.py runs BEFORE this
 # program in the chain (ops/verdict_chain.sh); it needs only the friction verdicts and the window files.
 CUF = os.path.join(E, 'results/method/fric/compression_under_friction.json'); cuf = json.load(open(CUF))['designs'] if os.path.exists(CUF) else {}
 # 2026-12-13 08:0x (audit L4): a record older than the friction verdicts it was read for is not used (fric_compression.py must run first; ops/verdict_chain.sh does)
@@ -399,7 +400,8 @@ for p in sorted(set(best) | set(comp) | set(lastj)):
     if c['verdict'] == 'pass' and p in lists['both']:
         nh = [q for q in grpc if cuf[q].get('holds') is False]
         if nh: move('fail', 'DESIGN/compression-under-friction', '真實摩擦下壓縮超過限值（持續 15 % 或峰值 25 %）：' + '; '.join(
-            f"{q} 持續 {100 * (cuf[q].get('sustained_fric') or 0):.1f} %、峰值 " + '、'.join(f"{w} {100 * v:.1f} %" for w, v in (cuf[q].get('peak_fric') or {}).items() if v is not None) for q in nh))
+            f"{q} 持續 {100 * (cuf[q].get('sustained_fric') or 0):.1f} %、峰值 " + '、'.join(f"{w} {100 * v:.1f} %" for w, v in (cuf[q].get('peak_fric') or {}).items() if v is not None)
+            + ''.join(f"；{w} 窗口沒有峰值讀值（一項超過限值即判定，2026-12-23 待決第 90 題）" for w in ('extension', 'flexion') if (cuf[q].get('peak_fric') or {}).get(w) is None) for q in nh))
         elif not any(cuf[q].get('holds') is True for q in grpc):
             move('open', '[觀測]/friction-compression-not-read', '真實摩擦下的壓縮讀值' + ('不完整（' + ', '.join(grpc) + '）' if grpc else '沒有讀（ops/fric_compression.py 沒有這個設計的紀錄）') + '；不以缺席判通過')
     # PI 2026-12-14 (convergence rule, see CYC8DT above): a design held open only by an unstable TIED window fails when its real-friction windows
@@ -407,7 +409,8 @@ for p in sorted(set(best) | set(comp) | set(lastj)):
     elif c['class'] == '[數值]/unstable-window' and any(cuf[q].get('holds') is False and not cuf[q].get('errors') for q in grpc):
         nh = [q for q in grpc if cuf[q].get('holds') is False and not cuf[q].get('errors')]
         move('fail', 'DESIGN/compression-under-friction', '黏死窗口不穩定（' + c['reason'][:60] + '…），但真實摩擦窗口可用且壓縮已超過限值（持續 15 % 或峰值 25 %；PI 2026-12-14「會碰到這種收斂問題的設計都是不合格的設計，那就不需要解決，直接貼不合格標籤」）：' + '; '.join(
-            f"{q} 持續 {100 * (cuf[q].get('sustained_fric') or 0):.1f} %、峰值 " + '、'.join(f"{w} {100 * v:.1f} %" for w, v in (cuf[q].get('peak_fric') or {}).items() if v is not None) for q in nh))
+            f"{q} 持續 {100 * (cuf[q].get('sustained_fric') or 0):.1f} %、峰值 " + '、'.join(f"{w} {100 * v:.1f} %" for w, v in (cuf[q].get('peak_fric') or {}).items() if v is not None)
+            + ''.join(f"；{w} 窗口沒有峰值讀值（一項超過限值即判定，2026-12-23 待決第 90 題）" for w in ('extension', 'flexion') if (cuf[q].get('peak_fric') or {}).get(w) is None) for q in nh))
     # ---- 8-cycle necessary condition (PI 2026-12-11, see CYC8 above). Identical designs are pooled as for the other gates (PI 2026-11-03, T26):
     # ratcheting if any id ratchets, else meets if any id meets, else not computable. 2026-12-11: no pooled group has a complete member
     # (p077 / p139 and p082 / p088 are all incomplete), so pooling changes no class today.

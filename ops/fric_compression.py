@@ -3,7 +3,8 @@
 The compression rule (e05: sustained <= 15 %, peak <= 25 %) is read on the TIED runs only. It removes 72 designs and admits the pass
 list. This script reads the same quantity on the friction runs that are verdict sources today and compares.
 
-Rule fixed BEFORE the read (platform human_study/DECISIONS.md 2026-12-08 09:59, heading "gap rows: first results"):
+Rule fixed BEFORE the read (platform human_study/DECISIONS.md 2026-12-08 09:59, heading "gap rows: first results"), with ONE part added
+AFTER numbers were seen: the one-window rule of item 2 (2026-12-23, results/method/fric/CUFONE_PREREGISTRATION.md, pending item 90):
   1. quantity: e05 unchanged (99th percentile of 1 - minimum principal stretch over the cage elements that contain soft phase).
      sustained = the state at t 3.5 of the friction run; peak = maximum over the valid states of the window up to the FRICTION
      evaluation point (the 1.5 N m state if reached, else the intact-ROM state), with the value interpolated to that point.
@@ -97,7 +98,7 @@ if __name__ == '__main__':
         if 'sustained' in k and s is not None and s + min(m_sus, 0) <= SUS: cand.append(dict(design=p, cls=k, tied_sustained=s))
         if 'peak' in k and pk is not None and pk + min(m_pk, 0) <= PEAK: cand.append(dict(design=p, cls=k, tied_peak=pk))
     pl = {p: d for p, d in designs.items() if d['in_pass_list']}
-    out = dict(time=time.strftime('%Y-%m-%dT%H:%M'), rule='platform DECISIONS 2026-12-08 09:59 (fixed before the read)', limits=dict(sustained=SUS, peak=PEAK),
+    out = dict(time=time.strftime('%Y-%m-%dT%H:%M'), rule='platform DECISIONS 2026-12-08 09:59 (limits and quantity fixed before the read); one value over its limit decides also when the other window has no read-out: added 2026-12-23 after numbers were seen (CUFONE_PREREGISTRATION.md, pending item 90)', limits=dict(sustained=SUS, peak=PEAK),
                n_windows=len(rows), n_errors=sum(1 for r in rows if 'error' in r), n_designs=len(designs),
                pass_list=dict(n=len(pl), holds=sorted(p for p, d in pl.items() if d['holds'] is True), not_holding=sorted(p for p, d in pl.items() if d['holds'] is False),
                               incomplete=sorted(p for p, d in pl.items() if d['holds'] is None), missing=sorted(passl - set(pl))),
