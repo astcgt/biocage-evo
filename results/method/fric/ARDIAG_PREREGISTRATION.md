@@ -74,3 +74,11 @@ results/method/fric/verdicts.json：相容：三個通過設計的判定只用�
 ## 輸出
 - results/method/muramp/pilot_ardiag<T>r__p094__AR_left.json、results/method/fric/ardiag.json（ops/ardiag_read.py）。
 - results/method/fric/ARDIAG_CONCLUSION_AUDIT.md（postflight，通過檢查才說結論）。
+
+## 發射前修訂（2026-12-24，任何運算之前；時間見本次提交）
+提交本檔第一版（evo 4abbc4b）之後、發射之前，我對照兩個還沒結案的稽核項目重讀跑道程式，發現第一版照抄了舊跑道的兩個弱點。規則（狀態與判定）沒有改；改的是「怎麼知道置入有沒有開始、有沒有算到存檔點」：
+- 「置入有沒有開始」改看 h18 在啟動求解器前寫的 started_at，不看資料夾在不在（h18 在兩種拒絕之前就建了資料夾；稽核 D-20261223-70）。第一版會把「被拒絕、根本沒跑」讀成 insertion_failed，那會算進「不通過」。現在這種情況是 not_run。
+- h18 拒絕（核心不夠、或 h24 因設定檔變動而失效）時，跑道重新檢查、等 10 分鐘再試，最多 12 次；求解器一旦啟動就不再啟動第二次。
+- 「置入算到存檔點」改用稽核過的檢查（ops/f13fric_read.py 的 reached：正常結束那一行、最後收斂時間 3.5、存檔點檔案三項都要有；稽核 D-20261223-71）。跑道與讀數程式用同一個檢查。
+這段修訂寫的時候沒有任何 ARDIAG 的資料夾、類別或運算存在。
+

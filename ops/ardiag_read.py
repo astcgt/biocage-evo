@@ -7,7 +7,7 @@ The window read-out is read() of ops/muramp_read.py, unchanged. Per trial (A, B,
          'stalled_before_hold'      the window ran and did not reach the hold (the MURAMPG result for this window)
          'insertion_failed'         the insertion with the change did not end normally with a checkpoint
          'insertion_capped'         the insertion was stopped at its registered time cap (marker TIME_CAP_insertion): no answer about the change
-         'not_run'                  no window folder (trial C when A or B ended normally; a refused start)
+         'not_run'                  no window folder (trial C when A or B ended normally; a refused start: a run folder without started_at is not a start)
   insertion gate (not a verdict gate; it says what the result may be used for): end state of the new insertion against the stored MURAMPG insertion of
          p094, every component within 0.031 mm (gate2 of ops/murampg_read.py). Not passed -> the facet change moved the insertion end state, so a value of
          this window cannot be combined with the four motions measured in MURAMPG.
@@ -19,7 +19,7 @@ usage: python3 ops/ardiag_read.py            -> results/method/muramp/pilot_ardi
 """
 import os, sys, json, glob
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import muramp_read as M, murampg_read as MG
+import muramp_read as M, murampg_read as MG, f13fric_read as F13
 TRIALS = ('A', 'B', 'C'); DESIGN = 'p094'; WINDOW = 'AR_left'; STORED = 'pilot_murampG'
 
 
@@ -68,9 +68,10 @@ def read_study(root, out_w, out_f):
     old = sorted(glob.glob(R + f'{STORED}/{DESIGN}_gpu*')); res = dict(design=DESIGN, window=WINDOW, trials={})
     for T in TRIALS:
         new = sorted(glob.glob(R + f'pilot_ardiag{T}/{DESIGN}_gpu*')); ins_ok = None; g2 = None
-        if new:
-            lg = open(new[0] + '/case.log', errors='ignore').read()[-4000:] if os.path.exists(new[0] + '/case.log') else ''
-            ins_ok = bool(len(new) == 1 and os.path.exists(new[0] + '/case.dmp') and 'N O R M A L   T E R M I N A T I O N' in lg)
+        # started = h18 wrote started_at; a run folder without it is a refused start (QA D-20261223-70): no insertion, state not_run, never 'failed'.
+        # ended at its checkpoint = the audited test of ops/f13fric_read.py (QA D-20261223-71: normal end line, last converged time 3.5, checkpoint file).
+        if new and os.path.exists(new[0] + '/started_at'):
+            ins_ok = bool(len(new) == 1 and F13.insertion_end(new[0])['reached'])
             if ins_ok and len(old) == 1 and os.path.exists(new[0] + '/cage_nodes.txt'): g2 = MG.gate2(*MG.end_state(new[0]), *MG.end_state(old[0]))
         wd = R + f'pilot_ardiag{T}r/{DESIGN}/w_{WINDOW}'; row = None
         if os.path.exists(wd + '/cage_nodes.txt'):
