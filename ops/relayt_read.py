@@ -137,6 +137,21 @@ def main():
          os.path.join(E, 'results/method/e10/relayt.json'), os.path.join(E, 'results/method/e10/relayt'))
 
 
+def legok(r): return bool(r and r.get('normal') and r.get('valid') and r.get('archive_unchanged') and r.get('stick_memory_logged') and not r.get('time_cap'))
+
+
+def leg_gates(res):
+    """Mechanism gates read from the leg records. res: {'T1': record or None, 'T2': ..., 'T2b': ...} (resources_<leg>.json plus 'time_cap').
+    Returns (gates, name of the second leg or None). The second leg must meet the same conditions as T1, its own checkpoint included
+    (added 2026-12-23 08:35, before the start of leg T1; layer-B audit D-20261223-37: the registered gate says so and this line was missing)."""
+    L2 = 'T2' if legok(res.get('T2')) else ('T2b' if legok(res.get('T2b')) else None)
+    return {'T1: normal end, no dropped stiffness entry, source checkpoint unchanged, stick-memory line': legok(res.get('T1')),
+            'T1: checkpoint written at the end of the leg': bool(res.get('T1') and res['T1'].get('dump_ok')),
+            'second leg (T2 or T2b): normal end, no dropped stiffness entry, T1 checkpoint unchanged, stick-memory line': L2 is not None,
+            'second leg: checkpoint written at the end of the leg': bool(L2 and res[L2].get('dump_ok')),
+            'second leg computed to t 9.75': bool(L2 and res[L2].get('t_last') is not None and res[L2]['t_last'] >= T_END - 1e-4)}, L2
+
+
 def read(cd, src, lane, out, rt):
     """the read-out; main() calls it with the real folders (a check in a scratch folder calls it with stand-in leg records)"""
     sys.path.insert(0, os.path.join(P, 'scripts/5_compute')); import h24_preflight as h24, e04_dislocation as e4, relayt_build as RB
@@ -146,13 +161,8 @@ def read(cd, src, lane, out, rt):
     for l in ('T1', 'T2', 'T2b'):
         f = os.path.join(cd, 'resources_%s.json' % l); res[l] = json.load(open(f)) if os.path.isfile(f) else None
         if res[l] is not None: res[l]['time_cap'] = os.path.exists(os.path.join(cd, 'TIME_CAP_' + l))
-    legok = lambda r: bool(r and r.get('normal') and r.get('valid') and r.get('archive_unchanged') and r.get('stick_memory_logged') and not r.get('time_cap'))
-    L2 = 'T2' if legok(res['T2']) else ('T2b' if legok(res['T2b']) else None)
-    gates = {'T1: normal end, no dropped stiffness entry, source checkpoint unchanged, stick-memory line': legok(res['T1']),
-             'T1: checkpoint written at the end of the leg': bool(res['T1'] and res['T1'].get('dump_ok')),
-             'second leg (T2 or T2b): normal end, no dropped stiffness entry, T1 checkpoint unchanged, stick-memory line': L2 is not None,
-             'second leg computed to t 9.75': bool(L2 and res[L2].get('t_last') is not None and res[L2]['t_last'] >= T_END - 1e-4),
-             'stored run A checkpoint unchanged': h24.sha(os.path.join(src, 'case.dmp')) == rec['source_checkpoint_sha256']}
+    gates, L2 = leg_gates(res)
+    gates['stored run A checkpoint unchanged'] = h24.sha(os.path.join(src, 'case.dmp')) == rec['source_checkpoint_sha256']
     la = json.load(open(os.path.join(src, 'launch.json'))); same = lambda l: all((json.load(open(os.path.join(cd, 'launch_%s.json' % l))).get(k) == la.get(k)) for k in ('febio_sha256', 'lib_sha256', 'solver_plugin'))
     relp = lambda p: os.path.relpath(p, P)
     vgates = {'legs ran with the binary, library and solver plug-in of run A': bool(legok(res['T1']) and L2 and same('T1') and same(L2))}

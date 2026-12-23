@@ -9,7 +9,14 @@ The window read-out is read() of ops/muramp_read.py, unchanged (same quantities 
           the last coefficient counts as below that coefficient); governing motion and onset axis from that window.
           Fewer than six -> a lower bound from the counted windows (or none) and the list of the windows without a value.
   study verdict (does the ramp test give a direct value for the pass-list designs?): designs with a value 2 or 3 of 3 -> 維持; 0 -> 撤回; 1 -> 無法判定.
-The read is refused until every lane log ends with MURAMPG LANE DONE (one read, no partial read).
+  gate 3 (the curve acts): all 18 windows 'no onset down to the last coefficient' -> the curve had no effect or the read-out is wrong: the study is
+          void (作廢) and the count above is not a verdict.
+  side report (not a verdict): margin to the adopted coefficient (0.3 - value; 0.3 - lower bound is 'at most'); posterior translation at the start of
+          the hold minus the stored mu 0.3 read at the full range of motion (results/method/fric/verdicts.json, post_at_rom; only motions stored there);
+          end kind and run time of every window; number of rotation windows with a value.
+The read is refused until every lane log ends with MURAMPG LANE DONE, and when results/method/muramp/murampg.json exists (one read, no partial read).
+Completed 2026-12-23 08:36 (layer-B audit D-20261223-30, -31), after the start of the first lane (07:40) and before any window had ended and before any
+read: gate 3, the one-read guard and the side report are in the pre-registration of 04:34 and were missing here. No rule was changed.
 usage: python3 ops/murampg_read.py            -> results/method/muramp/pilot_murampGr__<design>__<window>.json, results/method/muramp/murampg.json
        python3 ops/murampg_read.py --test
 """
@@ -17,7 +24,7 @@ import os, sys, json, glob
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import muramp_read as M
-DESIGNS = ('p036', 'p094', 'p110'); WINDOWS = ('flexion', 'extension', 'LB_left', 'LB_right', 'AR_left', 'AR_right'); DRIFT = 0.01
+DESIGNS = ('p036', 'p094', 'p110'); WINDOWS = ('flexion', 'extension', 'LB_left', 'LB_right', 'AR_left', 'AR_right'); DRIFT = 0.01; MU_ADOPTED = 0.3
 ISET, WSET, SSET = 'pilot_murampG', 'pilot_murampGr', 'pilot_g56G'
 
 
@@ -58,6 +65,33 @@ def design_value(rows, gate2_passed, mu_end_nominal):
 def verdict(n_with_value): return '維持' if n_with_value >= 2 else ('撤回' if n_with_value == 0 else '無法判定')
 
 
+def gate3_void(designs):
+    """designs: {design: result of design_value}. True when every one of the 18 windows has the status 'no onset down to the last coefficient'."""
+    st = [((designs.get(p) or {}).get('windows') or {}).get(w, {}).get('status') for p in DESIGNS for w in WINDOWS]
+    return len(st) == len(DESIGNS) * len(WINDOWS) and all(x == 'no_onset_to_end' for x in st)
+
+
+def study_verdict(designs):
+    """(verdict, number of designs with a value, gate 3 void). Gate 3 comes first: a void study gets no count verdict."""
+    n = sum(1 for d in designs.values() if d['all_six']); void = gate3_void(designs)
+    return ('作廢' if void else verdict(n)), n, void
+
+
+def side_report(d, stored, wall):
+    """Not a verdict. d: result of design_value; stored: {window: stored posterior translation at the full range of motion, mu 0.3} (may lack windows);
+    wall: {window: run time in s or None}."""
+    if d['all_six'] and d.get('mu_min_ramp') is not None: m = dict(margin=MU_ADOPTED - d['mu_min_ramp'], kind='0.3 - design value')
+    elif d['all_six']: m = dict(margin=MU_ADOPTED - d['below'], kind='at least (no onset down to the last coefficient in all six windows)')
+    elif d.get('lower_bound') is not None: m = dict(margin=MU_ADOPTED - d['lower_bound'], kind='at most (0.3 - lower bound)')
+    else: m = dict(margin=None, kind='no counted window with an onset')
+    win = {}
+    for w in WINDOWS:
+        x = d['windows'][w]; a, b = x.get('posterior_mm_at_hold'), stored.get(w)
+        win[w] = dict(ended=x.get('ended'), status=x.get('status'), wall_s=wall.get(w), posterior_mm_at_hold=a, stored_posterior_mm_full_motion=b,
+                      hold_minus_stored_mm=(a - b) if (a is not None and b is not None) else None)
+    return dict(margin_to_adopted=m, windows=win)
+
+
 def selftest():
     r = lambda s, mu=None, drift=0.0: dict(status=s, resolved=s in ('onset', 'no_onset_to_end'), mu_onset=mu, theta_drift_rad=drift, theta_target_rad=0.1, onset_axis='posterior')
     six = {w: r('onset', 0.10 + 0.02 * i) for i, w in enumerate(WINDOWS)}
@@ -70,6 +104,13 @@ def selftest():
     g = gate2([0.1, 0.0, 0.0], 3.5, True, [0.12, 0.0, 0.0], 3.5, True); ok &= g['passed'] and not gate2([0.1, 0, 0], 3.5, True, [0.14, 0, 0], 3.5, True)['passed']
     ok &= not gate2([0.1, 0, 0], 3.5, False, [0.1, 0, 0], 3.5, True)['passed'] and not gate2([0.1, 0, 0], 3.4, True, [0.1, 0, 0], 3.5, True)['passed']
     ok &= [verdict(n) for n in (0, 1, 2, 3)] == ['撤回', '無法判定', '維持', '維持']
+    three = lambda x: {p: x for p in DESIGNS}
+    ok &= study_verdict(three(d)) == ('作廢', 3, True)                                               # gate 3: 18 windows without an onset -> void, not 維持
+    ok &= study_verdict(dict(three(d), p036=a)) == ('維持', 3, False) and study_verdict(three(a)) == ('維持', 3, False)
+    d1 = design_value(dict({w: r('no_onset_to_end') for w in WINDOWS}, AR_left=r('onset', 0.05)), True, 0.03); ok &= study_verdict(dict(three(d), p110=d1))[2] is False
+    ok &= study_verdict(dict(three(d), p110=b)) == ('維持', 2, False) and study_verdict(three(b)) == ('撤回', 0, False) and study_verdict(dict(three(b), p094=a)) == ('無法判定', 1, False)
+    s1 = side_report(a, dict(extension=0.30, flexion=0.05), dict(extension=1200.0)); ok &= abs(s1['margin_to_adopted']['margin'] - 0.10) < 1e-12 and s1['windows']['LB_left']['hold_minus_stored_mm'] is None
+    ok &= side_report(b, {}, {})['margin_to_adopted']['kind'].startswith('at most') and abs(side_report(d, {}, {})['margin_to_adopted']['margin'] - 0.27) < 1e-12
     print('murampg_read selftest', 'OK' if ok else 'FAIL'); return bool(ok)
 
 
@@ -78,6 +119,9 @@ if __name__ == '__main__':
     R = M.R; logs = {p: R + f'{WSET}_lane_{p}.log' for p in DESIGNS}
     open_ = [p for p, f in logs.items() if not (os.path.exists(f) and f'MURAMPG LANE DONE {p}' in open(f).read())]
     if open_: sys.exit(f'read refused: lanes not finished for {open_}')
+    if os.path.exists(os.path.join(M.OUT, 'murampg.json')): sys.exit('read refused: results/method/muramp/murampg.json exists (the study is read once)')
+    try: VD = json.load(open(os.path.join(M.E, 'results/method/fric/verdicts.json')))
+    except (OSError, ValueError): VD = {}
     os.makedirs(M.OUT, exist_ok=True); res = dict(designs={})
     for p in DESIGNS:
         new = sorted(glob.glob(R + f'{ISET}/{p}_gpu*')); old = sorted(glob.glob(R + f'{SSET}/{p}_gpu*')); g2 = dict(passed=False, reason='no finished insertion')
@@ -89,8 +133,14 @@ if __name__ == '__main__':
             r = M.read(wd); json.dump(r, open(os.path.join(M.OUT, f'{WSET}__{p}__{w}.json'), 'w'), indent=1); rows[w] = {k: v for k, v in r.items() if k != 'curve'}
             mu_end = r['mu0'] * r['mu_tail'][-1][1]
         d = design_value(rows, g2['passed'], mu_end); d['gate2'] = g2
+        stored = {w: x.get('post_at_rom') for w, x in ((VD.get(p) or {}).get('windows') or {}).items() if x.get('eval_point') == 'ROM' and x.get('post_at_rom') is not None}
+        wall = {}
+        for w in WINDOWS:
+            try: wall[w] = json.load(open(R + f'{WSET}/{p}/resources' + ('' if w == 'extension' else '_' + w) + '.json')).get('wall_s')
+            except (OSError, ValueError): wall[w] = None
+        d['side_report'] = side_report(d, stored, wall); d['side_report']['stored_read_source'] = 'results/method/fric/verdicts.json (post_at_rom, eval_point ROM)'
         d['time_cap'] = [w for w in WINDOWS if os.path.exists(R + f'{WSET}/{p}/TIME_CAP_{w}')]; d['never_started'] = [w for w in WINDOWS if os.path.exists(R + f'{WSET}/{p}/NOT_STARTED_{w}')]
         res['designs'][p] = d
         print(p, 'gate 2', g2['passed'], '| all six', d['all_six'], '| value', d.get('mu_min_ramp'), d.get('governing_motion'), '| lower bound', d.get('lower_bound'), d.get('lower_bound_motion'), '| without value', d['without_value'])
-    n = sum(1 for d in res['designs'].values() if d['all_six']); res.update(n_designs_with_value=n, verdict=verdict(n), ar_resolved=sum(1 for d in res['designs'].values() for w in ('AR_left', 'AR_right') if w not in d['without_value']))
-    json.dump(res, open(os.path.join(M.OUT, 'murampg.json'), 'w'), indent=1, ensure_ascii=False); print('designs with a value', n, 'of', len(DESIGNS), '->', res['verdict'])
+    v, n, void = study_verdict(res['designs']); res.update(n_designs_with_value=n, verdict=v, gate3_void=void, count_verdict_if_not_void=verdict(n), ar_resolved=sum(1 for d in res['designs'].values() for w in ('AR_left', 'AR_right') if w not in d['without_value']))
+    json.dump(res, open(os.path.join(M.OUT, 'murampg.json'), 'w'), indent=1, ensure_ascii=False); print('gate 3 (all 18 windows without an onset -> void):', 'VOID' if void else 'not void', '| designs with a value', n, 'of', len(DESIGNS), '->', res['verdict'])

@@ -79,3 +79,10 @@ results/method/slipout/slipout_sheet.json：待定：直接量值欄目前 0 個
 ## 輸出
 - results/method/muramp/pilot_murampGr__<設計>__<窗口>.json、results/method/muramp/murampg.json（ops/murampg_read.py）。
 - results/method/fric/MURAMPG_CONCLUSION_AUDIT.md（postflight，通過檢查才說結論）。
+
+## 補記 1（2026-12-23 08:36，p094 跑道起跑之後、任何窗口結束之前、讀數之前）
+- 起因：獨立稽核（層 B，平台 human_study/qa/audits/QA_AUDIT_2026-12-23b.md，D-20261223-30、-31）指出 `ops/murampg_read.py` 少了本檔已經寫的三件事：閘門 3（18 個窗口全部到 0.03 都不動 → 整個研究作廢）、「只讀一次」的保護、附帶報告。
+- 做法：把程式補齊（`gate3_void`、`study_verdict`、`side_report`；`murampg.json` 已存在就拒絕再讀）。規則、門檻、判定都沒有改。
+- 補齊前後的差別：18 個窗口都不動時，補齊前的程式會印「維持」、有設計值的設計 3 個；補齊後印「作廢」。補齊時 p094 的後伸窗口在跑（07:54 起），p110、p036 還沒起跑，沒有任何窗口結束，讀數程式沒有執行過。
+- 附帶報告的「既有 0.3 讀值」來源寫死：results/method/fric/verdicts.json 的 post_at_rom（評估點是完整活動度的窗口）。那個檔沒有的動作不算差值，輸出寫明沒有。
+- 文字更正：「資料與構築」的試建一行寫新增的曲線是（24、25）；實際新增的是 24 到 27（建構閘門 (b) 檢查的是全部新增曲線，檢查本身沒有錯）。
