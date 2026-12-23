@@ -1,0 +1,500 @@
+{
+ "designs": {
+  "p036": {
+   "windows": {
+    "flexion": {
+     "status": "onset",
+     "mu_onset": 0.15304195244734675,
+     "onset_axis": "posterior",
+     "mu_limit": null,
+     "limit_kind": null,
+     "mu_end": 0.14845850129999996,
+     "t_end": 4.46126481,
+     "ended": "STOPPED",
+     "posterior_mm_at_hold": -0.4176192392082337,
+     "inplane_mm_at_hold": 0.4176203994862804,
+     "d_max_mm": 0.12976241155170573
+    },
+    "extension": {
+     "status": "onset",
+     "mu_onset": 0.13991339568451058,
+     "onset_axis": "anterior",
+     "mu_limit": null,
+     "limit_kind": null,
+     "mu_end": 0.029999999999999992,
+     "t_end": 4.9,
+     "ended": "NORMAL",
+     "posterior_mm_at_hold": 0.3249034891795538,
+     "inplane_mm_at_hold": 0.32490349520694545,
+     "d_max_mm": 0.31861032078761253
+    },
+    "LB_left": {
+     "status": "onset",
+     "mu_onset": 0.167163475365894,
+     "onset_axis": "-y",
+     "mu_limit": null,
+     "limit_kind": null,
+     "mu_end": 0.029999999999999992,
+     "t_end": 4.9,
+     "ended": "NORMAL",
+     "posterior_mm_at_hold": -0.12226134171207231,
+     "inplane_mm_at_hold": 0.14597788404583623,
+     "d_max_mm": 0.2489267082254132
+    },
+    "LB_right": {
+     "status": "onset",
+     "mu_onset": 0.1667182695747321,
+     "onset_axis": "+y",
+     "mu_limit": null,
+     "limit_kind": null,
+     "mu_end": 0.029999999999999992,
+     "t_end": 4.9,
+     "ended": "NORMAL",
+     "posterior_mm_at_hold": -0.12209300153086448,
+     "inplane_mm_at_hold": 0.14720247339849266,
+     "d_max_mm": 0.25699650247470507
+    },
+    "AR_left": {
+     "status": "not_computable_ramp",
+     "mu_onset": null,
+     "onset_axis": null,
+     "mu_limit": null,
+     "limit_kind": null,
+     "mu_end": null,
+     "t_end": 3.82446546,
+     "ended": "ERROR",
+     "posterior_mm_at_hold": null,
+     "inplane_mm_at_hold": null,
+     "d_max_mm": null
+    },
+    "AR_right": {
+     "status": "not_computable_ramp",
+     "mu_onset": null,
+     "onset_axis": null,
+     "mu_limit": null,
+     "limit_kind": null,
+     "mu_end": null,
+     "t_end": 3.82421829,
+     "ended": "ERROR",
+     "posterior_mm_at_hold": null,
+     "inplane_mm_at_hold": null,
+     "d_max_mm": null
+    }
+   },
+   "excluded_gate4": [],
+   "without_value": [
+    "AR_left",
+    "AR_right"
+   ],
+   "all_six": false,
+   "lower_bound": 0.167163475365894,
+   "lower_bound_motion": "LB_left",
+   "motions_counted": 4,
+   "gate2": {
+    "passed": true,
+    "diff_mm": [
+     2.760231098436483e-06,
+     1.6365765221823254e-06,
+     -3.104080690055633e-08
+    ],
+    "t_new": 3.5,
+    "t_stored": 3.5,
+    "normal_new": true,
+    "normal_stored": true,
+    "tol_mm": 0.031
+   },
+   "side_report": {
+    "margin_to_adopted": {
+     "margin": 0.132836524634106,
+     "kind": "at most (0.3 - lower bound)"
+    },
+    "windows": {
+     "flexion": {
+      "ended": "STOPPED",
+      "status": "onset",
+      "wall_s": null,
+      "posterior_mm_at_hold": -0.4176192392082337,
+      "stored_posterior_mm_full_motion": null,
+      "hold_minus_stored_mm": null
+     },
+     "extension": {
+      "ended": "NORMAL",
+      "status": "onset",
+      "wall_s": 3665.5,
+      "posterior_mm_at_hold": 0.3249034891795538,
+      "stored_posterior_mm_full_motion": 0.21273820997190165,
+      "hold_minus_stored_mm": 0.11216527920765215
+     },
+     "LB_left": {
+      "ended": "NORMAL",
+      "status": "onset",
+      "wall_s": 6370.3,
+      "posterior_mm_at_hold": -0.12226134171207231,
+      "stored_posterior_mm_full_motion": null,
+      "hold_minus_stored_mm": null
+     },
+     "LB_right": {
+      "ended": "NORMAL",
+      "status": "onset",
+      "wall_s": 6259.4,
+      "posterior_mm_at_hold": -0.12209300153086448,
+      "stored_posterior_mm_full_motion": null,
+      "hold_minus_stored_mm": null
+     },
+     "AR_left": {
+      "ended": "ERROR",
+      "status": "not_computable_ramp",
+      "wall_s": 6037.7,
+      "posterior_mm_at_hold": null,
+      "stored_posterior_mm_full_motion": null,
+      "hold_minus_stored_mm": null
+     },
+     "AR_right": {
+      "ended": "ERROR",
+      "status": "not_computable_ramp",
+      "wall_s": 4400.4,
+      "posterior_mm_at_hold": null,
+      "stored_posterior_mm_full_motion": null,
+      "hold_minus_stored_mm": null
+     }
+    },
+    "stored_read_source": "results/method/fric/verdicts.json (post_at_rom, eval_point ROM)"
+   },
+   "time_cap": [
+    "flexion"
+   ],
+   "never_started": []
+  },
+  "p094": {
+   "windows": {
+    "flexion": {
+     "status": "onset",
+     "mu_onset": 0.20553506540597632,
+     "onset_axis": "posterior",
+     "mu_limit": 0.05102395858056707,
+     "limit_kind": "posterior",
+     "mu_end": 0.030811298700000045,
+     "t_end": 4.89699519,
+     "ended": "ERROR",
+     "posterior_mm_at_hold": -0.30474610868079205,
+     "inplane_mm_at_hold": 0.30474617044493785,
+     "d_max_mm": 6.33953998594389
+    },
+    "extension": {
+     "status": "onset",
+     "mu_onset": 0.1124341928948507,
+     "onset_axis": "anterior",
+     "mu_limit": null,
+     "limit_kind": null,
+     "mu_end": 0.029999999999999992,
+     "t_end": 4.9,
+     "ended": "NORMAL",
+     "posterior_mm_at_hold": 0.36327117452740826,
+     "inplane_mm_at_hold": 0.36327117601913345,
+     "d_max_mm": 0.12614364324577046
+    },
+    "LB_left": {
+     "status": "onset",
+     "mu_onset": 0.178245150252068,
+     "onset_axis": "-y",
+     "mu_limit": null,
+     "limit_kind": null,
+     "mu_end": 0.029999999999999992,
+     "t_end": 4.9,
+     "ended": "NORMAL",
+     "posterior_mm_at_hold": -0.06605380879657964,
+     "inplane_mm_at_hold": 0.11610666080277943,
+     "d_max_mm": 0.29086508625711094
+    },
+    "LB_right": {
+     "status": "onset",
+     "mu_onset": 0.18290900802219473,
+     "onset_axis": "+y",
+     "mu_limit": null,
+     "limit_kind": null,
+     "mu_end": 0.029999999999999992,
+     "t_end": 4.9,
+     "ended": "NORMAL",
+     "posterior_mm_at_hold": -0.06686422538404568,
+     "inplane_mm_at_hold": 0.118114156059928,
+     "d_max_mm": 0.30785934152502303
+    },
+    "AR_left": {
+     "status": "not_computable_ramp",
+     "mu_onset": null,
+     "onset_axis": null,
+     "mu_limit": null,
+     "limit_kind": null,
+     "mu_end": null,
+     "t_end": 3.82579319,
+     "ended": "ERROR",
+     "posterior_mm_at_hold": null,
+     "inplane_mm_at_hold": null,
+     "d_max_mm": null
+    },
+    "AR_right": {
+     "status": "not_computable_ramp",
+     "mu_onset": null,
+     "onset_axis": null,
+     "mu_limit": null,
+     "limit_kind": null,
+     "mu_end": null,
+     "t_end": 3.8248268,
+     "ended": "ERROR",
+     "posterior_mm_at_hold": null,
+     "inplane_mm_at_hold": null,
+     "d_max_mm": null
+    }
+   },
+   "excluded_gate4": [],
+   "without_value": [
+    "AR_left",
+    "AR_right"
+   ],
+   "all_six": false,
+   "lower_bound": 0.20553506540597632,
+   "lower_bound_motion": "flexion",
+   "motions_counted": 4,
+   "gate2": {
+    "passed": true,
+    "diff_mm": [
+     4.252124439683958e-05,
+     2.9777871261434346e-07,
+     9.817772107454867e-06
+    ],
+    "t_new": 3.5,
+    "t_stored": 3.5,
+    "normal_new": true,
+    "normal_stored": true,
+    "tol_mm": 0.031
+   },
+   "side_report": {
+    "margin_to_adopted": {
+     "margin": 0.09446493459402366,
+     "kind": "at most (0.3 - lower bound)"
+    },
+    "windows": {
+     "flexion": {
+      "ended": "ERROR",
+      "status": "onset",
+      "wall_s": 20807.4,
+      "posterior_mm_at_hold": -0.30474610868079205,
+      "stored_posterior_mm_full_motion": null,
+      "hold_minus_stored_mm": null
+     },
+     "extension": {
+      "ended": "NORMAL",
+      "status": "onset",
+      "wall_s": 2888.8,
+      "posterior_mm_at_hold": 0.36327117452740826,
+      "stored_posterior_mm_full_motion": 0.31166151431163497,
+      "hold_minus_stored_mm": 0.05160966021577329
+     },
+     "LB_left": {
+      "ended": "NORMAL",
+      "status": "onset",
+      "wall_s": 6229.6,
+      "posterior_mm_at_hold": -0.06605380879657964,
+      "stored_posterior_mm_full_motion": null,
+      "hold_minus_stored_mm": null
+     },
+     "LB_right": {
+      "ended": "NORMAL",
+      "status": "onset",
+      "wall_s": 6403.2,
+      "posterior_mm_at_hold": -0.06686422538404568,
+      "stored_posterior_mm_full_motion": null,
+      "hold_minus_stored_mm": null
+     },
+     "AR_left": {
+      "ended": "ERROR",
+      "status": "not_computable_ramp",
+      "wall_s": 4308.0,
+      "posterior_mm_at_hold": null,
+      "stored_posterior_mm_full_motion": null,
+      "hold_minus_stored_mm": null
+     },
+     "AR_right": {
+      "ended": "ERROR",
+      "status": "not_computable_ramp",
+      "wall_s": 4184.4,
+      "posterior_mm_at_hold": null,
+      "stored_posterior_mm_full_motion": null,
+      "hold_minus_stored_mm": null
+     }
+    },
+    "stored_read_source": "results/method/fric/verdicts.json (post_at_rom, eval_point ROM)"
+   },
+   "time_cap": [],
+   "never_started": []
+  },
+  "p110": {
+   "windows": {
+    "flexion": {
+     "status": "onset",
+     "mu_onset": 0.20815066331819826,
+     "onset_axis": "posterior",
+     "mu_limit": 0.04771620323805189,
+     "limit_kind": "posterior",
+     "mu_end": 0.029999999999999992,
+     "t_end": 4.9,
+     "ended": "NORMAL",
+     "posterior_mm_at_hold": -0.3103591117949058,
+     "inplane_mm_at_hold": 0.3103591654804644,
+     "d_max_mm": 7.136871667656463
+    },
+    "extension": {
+     "status": "onset",
+     "mu_onset": 0.12759912376475527,
+     "onset_axis": "anterior",
+     "mu_limit": null,
+     "limit_kind": null,
+     "mu_end": 0.029999999999999992,
+     "t_end": 4.9,
+     "ended": "NORMAL",
+     "posterior_mm_at_hold": 0.3538882230154786,
+     "inplane_mm_at_hold": 0.35388822646571133,
+     "d_max_mm": 0.17253115008130265
+    },
+    "LB_left": {
+     "status": "onset",
+     "mu_onset": 0.17729546365628626,
+     "onset_axis": "-y",
+     "mu_limit": null,
+     "limit_kind": null,
+     "mu_end": 0.029999999999999992,
+     "t_end": 4.9,
+     "ended": "NORMAL",
+     "posterior_mm_at_hold": -0.07677893772328462,
+     "inplane_mm_at_hold": 0.12250089772271584,
+     "d_max_mm": 0.2759604443003784
+    },
+    "LB_right": {
+     "status": "onset",
+     "mu_onset": 0.17983278741853678,
+     "onset_axis": "+y",
+     "mu_limit": null,
+     "limit_kind": null,
+     "mu_end": 0.029999999999999992,
+     "t_end": 4.9,
+     "ended": "NORMAL",
+     "posterior_mm_at_hold": -0.07609986113256298,
+     "inplane_mm_at_hold": 0.12398303523487443,
+     "d_max_mm": 0.2921385585485022
+    },
+    "AR_left": {
+     "status": "not_computable_ramp",
+     "mu_onset": null,
+     "onset_axis": null,
+     "mu_limit": null,
+     "limit_kind": null,
+     "mu_end": null,
+     "t_end": 3.83350529,
+     "ended": "ERROR",
+     "posterior_mm_at_hold": null,
+     "inplane_mm_at_hold": null,
+     "d_max_mm": null
+    },
+    "AR_right": {
+     "status": "not_computable_ramp",
+     "mu_onset": null,
+     "onset_axis": null,
+     "mu_limit": null,
+     "limit_kind": null,
+     "mu_end": null,
+     "t_end": 3.83344024,
+     "ended": "ERROR",
+     "posterior_mm_at_hold": null,
+     "inplane_mm_at_hold": null,
+     "d_max_mm": null
+    }
+   },
+   "excluded_gate4": [],
+   "without_value": [
+    "AR_left",
+    "AR_right"
+   ],
+   "all_six": false,
+   "lower_bound": 0.20815066331819826,
+   "lower_bound_motion": "flexion",
+   "motions_counted": 4,
+   "gate2": {
+    "passed": true,
+    "diff_mm": [
+     1.7720744873344144e-05,
+     -2.5841877825706356e-08,
+     2.829872724832705e-07
+    ],
+    "t_new": 3.5,
+    "t_stored": 3.5,
+    "normal_new": true,
+    "normal_stored": true,
+    "tol_mm": 0.031
+   },
+   "side_report": {
+    "margin_to_adopted": {
+     "margin": 0.09184933668180173,
+     "kind": "at most (0.3 - lower bound)"
+    },
+    "windows": {
+     "flexion": {
+      "ended": "NORMAL",
+      "status": "onset",
+      "wall_s": 21022.6,
+      "posterior_mm_at_hold": -0.3103591117949058,
+      "stored_posterior_mm_full_motion": null,
+      "hold_minus_stored_mm": null
+     },
+     "extension": {
+      "ended": "NORMAL",
+      "status": "onset",
+      "wall_s": 3181.0,
+      "posterior_mm_at_hold": 0.3538882230154786,
+      "stored_posterior_mm_full_motion": 0.3024285624344609,
+      "hold_minus_stored_mm": 0.0514596605810177
+     },
+     "LB_left": {
+      "ended": "NORMAL",
+      "status": "onset",
+      "wall_s": 5613.2,
+      "posterior_mm_at_hold": -0.07677893772328462,
+      "stored_posterior_mm_full_motion": null,
+      "hold_minus_stored_mm": null
+     },
+     "LB_right": {
+      "ended": "NORMAL",
+      "status": "onset",
+      "wall_s": 6094.6,
+      "posterior_mm_at_hold": -0.07609986113256298,
+      "stored_posterior_mm_full_motion": null,
+      "hold_minus_stored_mm": null
+     },
+     "AR_left": {
+      "ended": "ERROR",
+      "status": "not_computable_ramp",
+      "wall_s": 4555.3,
+      "posterior_mm_at_hold": null,
+      "stored_posterior_mm_full_motion": null,
+      "hold_minus_stored_mm": null
+     },
+     "AR_right": {
+      "ended": "ERROR",
+      "status": "not_computable_ramp",
+      "wall_s": 4589.6,
+      "posterior_mm_at_hold": null,
+      "stored_posterior_mm_full_motion": null,
+      "hold_minus_stored_mm": null
+     }
+    },
+    "stored_read_source": "results/method/fric/verdicts.json (post_at_rom, eval_point ROM)"
+   },
+   "time_cap": [],
+   "never_started": []
+  }
+ },
+ "n_designs_with_value": 0,
+ "verdict": "撤回",
+ "gate3_void": false,
+ "count_verdict_if_not_void": "撤回",
+ "ar_resolved": 0
+}
