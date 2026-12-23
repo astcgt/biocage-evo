@@ -1,6 +1,6 @@
 # gpufe (in-house GPU implicit solver) - verification record
 
-Status of 2026-12-24: **closed** (section "Closing" below; independent audits, both in the platform repository: 2026-12-13, `human_study/qa/audits/QA_AUDIT_2026-12-13_gpufe.md`; the closing records, 2026-12-24, `human_study/qa/audits/QA_AUDIT_2026-12-24_gpufe_closing.md`, see the last paragraph of that section). Plan: `docs/GPUFE_VERIFICATION_PLAN.md` (23 items, V1-V23; "done" = section 8 of the plan; section 11 of the plan says how section 8 is read at the closing).
+Status of 2026-12-24: **closed** (section "Closing" below; independent audits, both in the platform repository: 2026-12-13, `human_study/qa/audits/QA_AUDIT_2026-12-13_gpufe.md`; the closing records, 2026-12-24, `human_study/qa/audits/QA_AUDIT_2026-12-24_gpufe_closing.md`, see the paragraph "Independent audit of the closing records" of that section). Plan: `docs/GPUFE_VERIFICATION_PLAN.md` (23 items, V1-V23; "done" = section 8 of the plan; section 11 of the plan says how section 8 is read at the closing).
 
 **Closed, not verified.** The verification plan was closed on 2026-12-24 with items that are unfinished or not passed, under a general answer of the PI as this line read it (section "Closing"). Closing ends the work; it is not a pass. The closing sentence, as `gpufe/verify/status.py` prints it:
 
@@ -121,7 +121,7 @@ Overall class by the rule written before the runs: **mixed** (the three designs 
   increment; it rests on one ratio per design. p067 does not show it on its first halving, so the statement does not hold for the deck increment
   of that design.
 - Tolerances / 10 on the deck increment changes the slip by 0.03 to 0.1 % of the first difference. So the first deck increment was not simply
-  accepted too early at that depth. Limit: that leg was accepted at 1.6e-4 to 4.9e-4 N, only 2.3 to 6.5 times below the deck tolerances; the
+  accepted too early at that depth. Limit: that leg was accepted at 1.6e-4 to 4.9e-4 N, only 2.3 to 6.5 times below the residual at which the run with the deck tolerances was accepted; the
   runs on the finer lists reached 2.6e-9 to 1.0e-5 N in their first increment. A much tighter stop rule on the deck increment was not run.
 - How fine the first increment would have to be is known only as an order of magnitude: roughly 100 to 250 sub-steps of the first deck
   increment (inferred by extrapolation, not run). With a ratio of exactly 0.5 the pair of levels 64 and 128 reads 0.98, 0.81 and 1.05 of the bound;
@@ -149,7 +149,11 @@ before the runs" stated without proof; a pointer to an audit that the section di
 empty `closed` block and a one-character acceptance; the check is tighter now and still cannot tell whether an acceptance text is true. Not
 verifiable, stated by the audit: the reports that the PI answered were not stored as files, so "what the PI was shown" is read from the pending
 file and the decision log; for item 80 the pending file marked option A as recommended and this line read option C from its own report table.
-A second reader outside this line read the same records before the push and asked for the same kind of corrections.
+A second reader outside this line read excerpts of the records before these corrections and asked for corrections of the same kind.
+"Corrected" is this line's own statement: the corrected text was not read again by the auditor or by an outside reader before the public push
+f9c8f6b. An outside reading of the corrected text after that push found three more points, corrected in the next public commit: a pointer of the
+plan to this section, which the public record does not have; the plan's note on which rows of its status column are old (now compared row by
+row with the earliest committed version of the plan); the wording "below the deck tolerances" for the tolerance leg.
 
 **Later work (not started; only a new decision of the PI starts it).** Items V5, V6, V10, V12, V13, V14, V16, V18, V20, V21, V23 were not finished and stay as possible later work that only a new decision of the PI starts. The nearest step would be a registered check of a sub-stepped first increment of the release step, with FEBio's own dependence on that increment measured beside it.
 
