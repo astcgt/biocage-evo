@@ -40,7 +40,7 @@ class Solver:
     def __init__(self, model, opts=None):
         o = dict(compile=True, coarse_every=200, clusters=(('C3', 'C3_'), ('C4', 'C4_'), ('cage', 'cage')), tol_r=1e-4, tol_dx=1e-6, max_iter=200000, min_iter=50, search_every=50, contact_penalty_mult=1.0,
                  friction_override=None, disable_contacts=(), log_every=0, increments_per_step=None, verbose=True,
-                 auto_penalty_modulus='exact', contact_points='nodes', contact_normal='master', friction_anchor='projection')
+                 auto_penalty_modulus='exact', contact_points='nodes', contact_normal='master', friction_anchor='projection', rigid_force_sum=False)
         o.update(opts or {}); self.o = o
         self.m = model; self.dev = model['dev']; self.feb = model['feb']; N = model['N']
         self.X0 = model['X0']; self.x = self.X0.clone()
@@ -284,6 +284,12 @@ class Solver:
                     rb = self.rb[b['mat']]; d = b['bc']
                     bb['f0'] = float((rb['F'] if d in TRA else rb['M'])[TRA.get(d, ROT.get(d))])     # reaction at activation
                     bb['t0'], bb['t1'] = t_start, t_end
+                # two loads on the same dof of one body in one step (the release step of the production decks: the ramp of the
+                # reaction to zero and the follower preload on z). FEBio adds them. Default (rigid_force_sum=False, the behaviour
+                # of every run before 2026-12-24): the later one replaces the earlier one, so the ramp on z is lost and the
+                # reaction drops to zero in the first increment. Option rigid_force_sum=True: both act (found 2026-12-24).
+                prev = rval[b['mat']].get(b['bc'])
+                if self.o['rigid_force_sum'] and prev is not None and prev.get('kind') == 'rigid_force': bb['also'] = prev
                 rval[b['mat']][b['bc']] = bb
         self.fixed = fixed; self.rmode = rmode; self.rval = rval
         # rigid joint with one prescribed rotation (FEBio FEGenericRigidJoint, constraint 4 = Ry: K 1, I 2, J 0):
@@ -317,11 +323,12 @@ class Solver:
         F = torch.zeros(3, dtype=DT, device=self.dev); M = torch.zeros(3, dtype=DT, device=self.dev)
         for d, b in self.rval[k].items():
             if self.rmode[k][d] != 'force': continue
-            if b.get('ramp'):
-                w = (self.t - b['t0']) / max(b['t1'] - b['t0'], 1e-30); val = b['f0'] + (b['scale'] - b['f0']) * w
-            else:
-                val = b['scale'] * (self.lc(b['lc']) if b['lc'] else 1.0)
-            (F if d in TRA else M)[TRA.get(d, ROT.get(d))] += val
+            while b is not None:                                      # the chain holds more than one load only with rigid_force_sum=True
+                if b.get('ramp'):
+                    w = (self.t - b['t0']) / max(b['t1'] - b['t0'], 1e-30); val = b['f0'] + (b['scale'] - b['f0']) * w
+                else:
+                    val = b['scale'] * (self.lc(b['lc']) if b['lc'] else 1.0)
+                (F if d in TRA else M)[TRA.get(d, ROT.get(d))] += val; b = b.get('also')
         return F, M
 
     def _apply_rigid(self, x):
