@@ -1,0 +1,1476 @@
+{
+ "note": "FEBio side only, from FEBio logs; every FEBio run here used the GPU direct solver as well as its threads; no solve, no verdict",
+ "summary": {
+  "designs": 75,
+  "with_all_three_parts": 74,
+  "two_parents": 0,
+  "no_parent_found": [],
+  "parent_wall_s": {
+   "n": 75,
+   "min": 609.311,
+   "q25": 795.096,
+   "median": 1341.43,
+   "q75": 2375.67,
+   "max": 4053.98
+  },
+  "ext_wall_s": {
+   "n": 74,
+   "min": 104.152,
+   "q25": 222.89875,
+   "median": 456.26099999999997,
+   "q75": 1332.625,
+   "max": 5614.24
+  },
+  "fle_wall_s": {
+   "n": 75,
+   "min": 62.0285,
+   "q25": 1167.62,
+   "median": 2061.92,
+   "q75": 3686.6949999999997,
+   "max": 8193.83
+  },
+  "design_wall_s": {
+   "n": 74,
+   "min": 1796.516,
+   "q25": 3737.9797500000004,
+   "median": 5039.194,
+   "q75": 6145.258,
+   "max": 11844.59
+  },
+  "design_core_h": {
+   "n": 74,
+   "min": 2.994193333333334,
+   "q25": 6.109580416666667,
+   "median": 8.2721875,
+   "q75": 9.992750833333334,
+   "max": 16.620366666666666
+  }
+ },
+ "rows": [
+  {
+   "design": "p002",
+   "verdict": "pass",
+   "touched": 2,
+   "ext_wall_s": 955.253,
+   "fle_wall_s": 1180.17,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p002_gpu3",
+     "wall_s": 888.858,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 3024.281,
+   "febio_design_core_h": 5.040468333333334,
+   "ext_set": "pilot_g56Grdt",
+   "fle_set": "pilot_g56Gr"
+  },
+  {
+   "design": "p003",
+   "verdict": "fail",
+   "touched": 0,
+   "ext_wall_s": 5292.08,
+   "fle_wall_s": 1174.56,
+   "parents": [
+    {
+     "dir": "pilot_mu03G/p003_gpu3",
+     "wall_s": 2998.52,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 9465.16,
+   "febio_design_core_h": 15.775266666666667,
+   "ext_set": "pilot_mu03Grdt",
+   "fle_set": "pilot_mu03GrN"
+  },
+  {
+   "design": "p014",
+   "verdict": "pass",
+   "touched": 260,
+   "ext_wall_s": 1096.94,
+   "fle_wall_s": 729.476,
+   "parents": [
+    {
+     "dir": "pilot_rel49G/p014_gpu2",
+     "wall_s": 992.682,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 2819.0980000000004,
+   "febio_design_core_h": 4.698496666666666,
+   "ext_set": "pilot_g56Grdt",
+   "fle_set": "pilot_rel49Gr"
+  },
+  {
+   "design": "p026",
+   "verdict": "grey",
+   "touched": 20,
+   "ext_wall_s": 268.416,
+   "fle_wall_s": 767.543,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p026_gpu5",
+     "wall_s": 779.261,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 1815.2199999999998,
+   "febio_design_core_h": 3.0253666666666668,
+   "ext_set": "pilot_g56Gr",
+   "fle_set": "pilot_g56Gr"
+  },
+  {
+   "design": "p027",
+   "verdict": "open",
+   "touched": 0,
+   "ext_wall_s": null,
+   "fle_wall_s": 1471.75,
+   "parents": [
+    {
+     "dir": "pilot_mu03G/p027_gpu4",
+     "wall_s": 4053.98,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": null,
+   "febio_design_core_h": null,
+   "ext_set": null,
+   "fle_set": "pilot_mu03GrN"
+  },
+  {
+   "design": "p036",
+   "verdict": "pass",
+   "touched": 1,
+   "ext_wall_s": 124.715,
+   "fle_wall_s": 4792.47,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p036_gpu3",
+     "wall_s": 1450.2,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 6367.385,
+   "febio_design_core_h": 10.612308333333333,
+   "ext_set": "pilot_g56Gr",
+   "fle_set": "pilot_g56Gr"
+  },
+  {
+   "design": "p038",
+   "verdict": "pass",
+   "touched": 33,
+   "ext_wall_s": 1058.24,
+   "fle_wall_s": 2249.06,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p038_gpu3",
+     "wall_s": 1404.26,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 4711.5599999999995,
+   "febio_design_core_h": 7.8526,
+   "ext_set": "pilot_g56Grdt",
+   "fle_set": "pilot_g56Grdt"
+  },
+  {
+   "design": "p039",
+   "verdict": "pass",
+   "touched": 71,
+   "ext_wall_s": 1082.14,
+   "fle_wall_s": 1102.94,
+   "parents": [
+    {
+     "dir": "pilot_mu03G/p039_gpu1",
+     "wall_s": 2149.16,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 4334.24,
+   "febio_design_core_h": 7.223733333333333,
+   "ext_set": "pilot_mu03Gr",
+   "fle_set": "pilot_mu03Gr"
+  },
+  {
+   "design": "p048",
+   "verdict": "pass",
+   "touched": 0,
+   "ext_wall_s": 3495.97,
+   "fle_wall_s": 2621.47,
+   "parents": [
+    {
+     "dir": "pilot_mu03G/p048_gpu5",
+     "wall_s": 3854.78,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 9972.22,
+   "febio_design_core_h": 16.620366666666666,
+   "ext_set": "pilot_mu03Grdt",
+   "fle_set": "pilot_mu03GrN"
+  },
+  {
+   "design": "p050",
+   "verdict": "pass",
+   "touched": 0,
+   "ext_wall_s": 378.412,
+   "fle_wall_s": 2110.47,
+   "parents": [
+    {
+     "dir": "pilot_mu03G/p050_gpu1",
+     "wall_s": 3642.33,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 6131.2119999999995,
+   "febio_design_core_h": 10.218686666666667,
+   "ext_set": "pilot_mu03GrN",
+   "fle_set": "pilot_mu03Gr"
+  },
+  {
+   "design": "p051",
+   "verdict": "fail",
+   "touched": 9,
+   "ext_wall_s": 1450.8,
+   "fle_wall_s": 1051.39,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p051_gpu5",
+     "wall_s": 1288.43,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 3790.62,
+   "febio_design_core_h": 6.317699999999999,
+   "ext_set": "pilot_g56Gr",
+   "fle_set": "pilot_g56Gr"
+  },
+  {
+   "design": "p052",
+   "verdict": "pass",
+   "touched": 0,
+   "ext_wall_s": 934.564,
+   "fle_wall_s": 1961.23,
+   "parents": [
+    {
+     "dir": "pilot_mu03G/p052_gpu2",
+     "wall_s": 3102.4,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 5998.1939999999995,
+   "febio_design_core_h": 9.996990000000002,
+   "ext_set": "pilot_mu03Gr",
+   "fle_set": "pilot_mu03Gr"
+  },
+  {
+   "design": "p060",
+   "verdict": "grey",
+   "touched": 9,
+   "ext_wall_s": 1275.19,
+   "fle_wall_s": 865.395,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p060_gpu5",
+     "wall_s": 1342.05,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 3482.6349999999998,
+   "febio_design_core_h": 5.804391666666666,
+   "ext_set": "pilot_g56Gr",
+   "fle_set": "pilot_g56Gr"
+  },
+  {
+   "design": "p061",
+   "verdict": "grey",
+   "touched": 0,
+   "ext_wall_s": 758.175,
+   "fle_wall_s": 1296.82,
+   "parents": [
+    {
+     "dir": "pilot_mu03G/p061_gpu4",
+     "wall_s": 3815.9,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 5870.8949999999995,
+   "febio_design_core_h": 9.784825000000001,
+   "ext_set": "pilot_mu03Gr",
+   "fle_set": "pilot_mu03Gr"
+  },
+  {
+   "design": "p062",
+   "verdict": "grey",
+   "touched": 90,
+   "ext_wall_s": 176.203,
+   "fle_wall_s": 4594.81,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p062_gpu6",
+     "wall_s": 717.763,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 5488.776000000001,
+   "febio_design_core_h": 9.147960000000001,
+   "ext_set": "pilot_g56Gr",
+   "fle_set": "pilot_g56Gr"
+  },
+  {
+   "design": "p063",
+   "verdict": "pass",
+   "touched": 13,
+   "ext_wall_s": 179.071,
+   "fle_wall_s": 3050.06,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p063_gpu3",
+     "wall_s": 708.289,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 3937.42,
+   "febio_design_core_h": 6.562366666666667,
+   "ext_set": "pilot_g56Gr",
+   "fle_set": "pilot_g56Gr"
+  },
+  {
+   "design": "p064",
+   "verdict": "pass",
+   "touched": 0,
+   "ext_wall_s": 5614.24,
+   "fle_wall_s": 2339.03,
+   "parents": [
+    {
+     "dir": "pilot_mu03G/p064_gpu1",
+     "wall_s": 2646.74,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 10600.01,
+   "febio_design_core_h": 11.428638888888889,
+   "ext_set": "pilot_mu03Grdt",
+   "fle_set": "pilot_mu03Gr"
+  },
+  {
+   "design": "p065",
+   "verdict": "pass",
+   "touched": 45,
+   "ext_wall_s": 112.495,
+   "fle_wall_s": 3664.81,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p065_gpu3",
+     "wall_s": 646.013,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 4423.318,
+   "febio_design_core_h": 7.372196666666667,
+   "ext_set": "pilot_g56Gr",
+   "fle_set": "pilot_g56Gr"
+  },
+  {
+   "design": "p066",
+   "verdict": "pass",
+   "touched": 13,
+   "ext_wall_s": 128.345,
+   "fle_wall_s": 4346.79,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p066_gpu6",
+     "wall_s": 983.701,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 5458.836,
+   "febio_design_core_h": 9.098059999999998,
+   "ext_set": "pilot_g56Gr",
+   "fle_set": "pilot_g56Gr"
+  },
+  {
+   "design": "p067",
+   "verdict": "pass",
+   "touched": 43,
+   "ext_wall_s": 135.23,
+   "fle_wall_s": 3826.1,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p067_gpu5",
+     "wall_s": 794.824,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 4756.1539999999995,
+   "febio_design_core_h": 7.926923333333333,
+   "ext_set": "pilot_g56Gr",
+   "fle_set": "pilot_g56Gr"
+  },
+  {
+   "design": "p068",
+   "verdict": "pass",
+   "touched": 0,
+   "ext_wall_s": 303.325,
+   "fle_wall_s": 2041.37,
+   "parents": [
+    {
+     "dir": "pilot_mu03G/p068_gpu1",
+     "wall_s": 3032.03,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 5376.725,
+   "febio_design_core_h": 8.961208333333333,
+   "ext_set": "pilot_mu03Gr",
+   "fle_set": "pilot_mu03Gr"
+  },
+  {
+   "design": "p071",
+   "verdict": "pass",
+   "touched": 0,
+   "ext_wall_s": 2042.26,
+   "fle_wall_s": 1264.89,
+   "parents": [
+    {
+     "dir": "pilot_mu03G/p071_gpu1",
+     "wall_s": 1647.69,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 4954.84,
+   "febio_design_core_h": 5.988888888888889,
+   "ext_set": "pilot_mu03Grdt",
+   "fle_set": "pilot_mu03Gr"
+  },
+  {
+   "design": "p072",
+   "verdict": "grey",
+   "touched": 1,
+   "ext_wall_s": 1479.22,
+   "fle_wall_s": 809.503,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p072_gpu3",
+     "wall_s": 1431.71,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 3720.4330000000004,
+   "febio_design_core_h": 6.200721666666667,
+   "ext_set": "pilot_g56Gr",
+   "fle_set": "pilot_g56Gr"
+  },
+  {
+   "design": "p074",
+   "verdict": "open",
+   "touched": 0,
+   "ext_wall_s": 562.341,
+   "fle_wall_s": 62.0285,
+   "parents": [
+    {
+     "dir": "physio_relG/p074_gpu4",
+     "wall_s": 1757.63,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 2381.9995,
+   "febio_design_core_h": 3.969999166666667,
+   "ext_set": "physio_relG",
+   "fle_set": "physio_relGr"
+  },
+  {
+   "design": "p075",
+   "verdict": "fail",
+   "touched": 1,
+   "ext_wall_s": 1626.63,
+   "fle_wall_s": 1301.71,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p075_gpu6",
+     "wall_s": 1244.92,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 4173.26,
+   "febio_design_core_h": 6.9554333333333345,
+   "ext_set": "pilot_g56Gr",
+   "fle_set": "pilot_g56Gr"
+  },
+  {
+   "design": "p076",
+   "verdict": "grey",
+   "touched": 43,
+   "ext_wall_s": 104.956,
+   "fle_wall_s": 1931.41,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p076_gpu5",
+     "wall_s": 609.311,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 2645.677,
+   "febio_design_core_h": 4.409461666666667,
+   "ext_set": "pilot_g56Gr",
+   "fle_set": "pilot_g56Gr"
+  },
+  {
+   "design": "p077",
+   "verdict": "pass",
+   "touched": 0,
+   "ext_wall_s": 112.604,
+   "fle_wall_s": 5503.41,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p077_gpu6",
+     "wall_s": 667.654,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 6283.668,
+   "febio_design_core_h": 10.47278,
+   "ext_set": "pilot_g56Gr",
+   "fle_set": "pilot_g56Grdt"
+  },
+  {
+   "design": "p078",
+   "verdict": "pass",
+   "touched": 0,
+   "ext_wall_s": 314.394,
+   "fle_wall_s": 706.8,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p078_gpu5",
+     "wall_s": 1224.77,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 2245.964,
+   "febio_design_core_h": 3.7432733333333332,
+   "ext_set": "pilot_g56Gr",
+   "fle_set": "pilot_g56Gr"
+  },
+  {
+   "design": "p079",
+   "verdict": "pass",
+   "touched": 21,
+   "ext_wall_s": 229.405,
+   "fle_wall_s": 940.452,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p079_gpu5",
+     "wall_s": 795.368,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 1965.2250000000001,
+   "febio_design_core_h": 3.275375,
+   "ext_set": "pilot_g56Gr",
+   "fle_set": "pilot_g56Gr"
+  },
+  {
+   "design": "p081",
+   "verdict": "grey",
+   "touched": 0,
+   "ext_wall_s": 313.904,
+   "fle_wall_s": 845.545,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p081_gpu5",
+     "wall_s": 787.393,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 1946.842,
+   "febio_design_core_h": 3.2447366666666664,
+   "ext_set": "pilot_g56Gr",
+   "fle_set": "pilot_g56Gr"
+  },
+  {
+   "design": "p082",
+   "verdict": "pass",
+   "touched": 0,
+   "ext_wall_s": 3490.46,
+   "fle_wall_s": 5978.19,
+   "parents": [
+    {
+     "dir": "pilot_mu03G/p082_gpu1",
+     "wall_s": 2375.94,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 11844.59,
+   "febio_design_core_h": 15.862694444444443,
+   "ext_set": "pilot_mu03Grdt",
+   "fle_set": "pilot_mu03Gr"
+  },
+  {
+   "design": "p083",
+   "verdict": "pass",
+   "touched": 0,
+   "ext_wall_s": 529.214,
+   "fle_wall_s": 2736.74,
+   "parents": [
+    {
+     "dir": "pilot_mu03G/p083_gpu3",
+     "wall_s": 2967.87,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 6233.824,
+   "febio_design_core_h": 10.389706666666667,
+   "ext_set": "pilot_mu03Gr",
+   "fle_set": "pilot_mu03Gr"
+  },
+  {
+   "design": "p084",
+   "verdict": "pass",
+   "touched": 0,
+   "ext_wall_s": 351.228,
+   "fle_wall_s": 2195.81,
+   "parents": [
+    {
+     "dir": "pilot_mu03G/p084_gpu1",
+     "wall_s": 3006.42,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 5553.4580000000005,
+   "febio_design_core_h": 9.255763333333332,
+   "ext_set": "pilot_mu03Gr",
+   "fle_set": "pilot_mu03Gr"
+  },
+  {
+   "design": "p086",
+   "verdict": "pass",
+   "touched": 10,
+   "ext_wall_s": 2384.79,
+   "fle_wall_s": 2009.1,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p086_gpu3",
+     "wall_s": 1886.96,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 6280.85,
+   "febio_design_core_h": 10.468083333333333,
+   "ext_set": "pilot_g56Grdt",
+   "fle_set": "pilot_g56Gr"
+  },
+  {
+   "design": "p088",
+   "verdict": "pass",
+   "touched": 0,
+   "ext_wall_s": 433.474,
+   "fle_wall_s": 4230.99,
+   "parents": [
+    {
+     "dir": "pilot_mu03G/p088_gpu3",
+     "wall_s": 2316.19,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 6980.654,
+   "febio_design_core_h": 11.634423333333332,
+   "ext_set": "pilot_mu03Gr",
+   "fle_set": "pilot_mu03Gr"
+  },
+  {
+   "design": "p092",
+   "verdict": "grey",
+   "touched": 0,
+   "ext_wall_s": 2895.19,
+   "fle_wall_s": 1928.83,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p092_gpu3",
+     "wall_s": 1325.92,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 6149.9400000000005,
+   "febio_design_core_h": 10.2499,
+   "ext_set": "pilot_g56Grdt",
+   "fle_set": "pilot_g56Gr"
+  },
+  {
+   "design": "p093",
+   "verdict": "fail",
+   "touched": 26,
+   "ext_wall_s": 1400.91,
+   "fle_wall_s": 1355.71,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p093_gpu3",
+     "wall_s": 1210.35,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 3966.9700000000003,
+   "febio_design_core_h": 6.6116166666666665,
+   "ext_set": "pilot_g56Gr",
+   "fle_set": "pilot_g56Gr"
+  },
+  {
+   "design": "p094",
+   "verdict": "pass",
+   "touched": 0,
+   "ext_wall_s": 138.583,
+   "fle_wall_s": 4224.75,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p094_gpu5",
+     "wall_s": 768.299,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 5131.632,
+   "febio_design_core_h": 8.55272,
+   "ext_set": "pilot_g56Gr",
+   "fle_set": "pilot_g56Gr"
+  },
+  {
+   "design": "p095",
+   "verdict": "pass",
+   "touched": 0,
+   "ext_wall_s": 2114.18,
+   "fle_wall_s": 1627.09,
+   "parents": [
+    {
+     "dir": "pilot_mu03G/p095_gpu2",
+     "wall_s": 3102.92,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 6844.1900000000005,
+   "febio_design_core_h": 9.057894444444443,
+   "ext_set": "pilot_mu03Grdt",
+   "fle_set": "pilot_mu03Gr"
+  },
+  {
+   "design": "p097",
+   "verdict": "pass",
+   "touched": 0,
+   "ext_wall_s": 752.992,
+   "fle_wall_s": 1941.19,
+   "parents": [
+    {
+     "dir": "pilot_mu03G/p097_gpu0",
+     "wall_s": 2489.7,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 5183.882,
+   "febio_design_core_h": 8.639803333333333,
+   "ext_set": "pilot_mu03Gr",
+   "fle_set": "pilot_mu03Gr"
+  },
+  {
+   "design": "p100",
+   "verdict": "pass",
+   "touched": 0,
+   "ext_wall_s": 744.51,
+   "fle_wall_s": 2749.43,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p100_gpu6",
+     "wall_s": 1482.11,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 4976.049999999999,
+   "febio_design_core_h": 8.293416666666666,
+   "ext_set": "pilot_g56Gr",
+   "fle_set": "pilot_g56Gr"
+  },
+  {
+   "design": "p101",
+   "verdict": "pass",
+   "touched": 0,
+   "ext_wall_s": 408.004,
+   "fle_wall_s": 3036.18,
+   "parents": [
+    {
+     "dir": "pilot_mu03G/p101_gpu3",
+     "wall_s": 2097.6,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 5541.784,
+   "febio_design_core_h": 9.236306666666666,
+   "ext_set": "pilot_mu03Gr",
+   "fle_set": "pilot_mu03Gr"
+  },
+  {
+   "design": "p102",
+   "verdict": "grey",
+   "touched": 0,
+   "ext_wall_s": 444.776,
+   "fle_wall_s": 2136.17,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p102_gpu5",
+     "wall_s": 862.625,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 3443.571,
+   "febio_design_core_h": 5.739285,
+   "ext_set": "pilot_g56Gr",
+   "fle_set": "pilot_g56Gr"
+  },
+  {
+   "design": "p104",
+   "verdict": "pass",
+   "touched": 0,
+   "ext_wall_s": 2375.79,
+   "fle_wall_s": 1136.73,
+   "parents": [
+    {
+     "dir": "pilot_mu03G/p104_gpu3",
+     "wall_s": 2375.4,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 5887.92,
+   "febio_design_core_h": 7.173433333333334,
+   "ext_set": "pilot_mu03Grdt",
+   "fle_set": "pilot_mu03Gr"
+  },
+  {
+   "design": "p105",
+   "verdict": "pass",
+   "touched": 24,
+   "ext_wall_s": 176.532,
+   "fle_wall_s": 4046.89,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p105_gpu6",
+     "wall_s": 727.153,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 4950.575,
+   "febio_design_core_h": 8.250958333333333,
+   "ext_set": "pilot_g56Gr",
+   "fle_set": "pilot_g56Gr"
+  },
+  {
+   "design": "p109",
+   "verdict": "pass",
+   "touched": 0,
+   "ext_wall_s": 220.73,
+   "fle_wall_s": 2225.09,
+   "parents": [
+    {
+     "dir": "pilot_mu03G/p109_gpu3",
+     "wall_s": 3441.96,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 5887.780000000001,
+   "febio_design_core_h": 9.812966666666668,
+   "ext_set": "pilot_mu03Gr",
+   "fle_set": "pilot_mu03Gr"
+  },
+  {
+   "design": "p110",
+   "verdict": "pass",
+   "touched": 15,
+   "ext_wall_s": 138.477,
+   "fle_wall_s": 3606.7,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p110_gpu3",
+     "wall_s": 767.895,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 4513.072,
+   "febio_design_core_h": 7.5217866666666655,
+   "ext_set": "pilot_g56Gr",
+   "fle_set": "pilot_g56Gr"
+  },
+  {
+   "design": "p111",
+   "verdict": "pass",
+   "touched": 0,
+   "ext_wall_s": 127.01,
+   "fle_wall_s": 3122.38,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p111_gpu6",
+     "wall_s": 660.149,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 3909.539,
+   "febio_design_core_h": 6.515898333333333,
+   "ext_set": "pilot_g56Gr",
+   "fle_set": "pilot_g56Gr"
+  },
+  {
+   "design": "p112",
+   "verdict": "pass",
+   "touched": 0,
+   "ext_wall_s": 252.109,
+   "fle_wall_s": 602.132,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p112_gpu6",
+     "wall_s": 1023.45,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 1877.6909999999998,
+   "febio_design_core_h": 3.1294850000000003,
+   "ext_set": "pilot_g56Gr",
+   "fle_set": "pilot_g56Gr"
+  },
+  {
+   "design": "p113",
+   "verdict": "grey",
+   "touched": 0,
+   "ext_wall_s": 1167.71,
+   "fle_wall_s": 452.056,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p113_gpu6",
+     "wall_s": 843.394,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 2463.16,
+   "febio_design_core_h": 4.105266666666666,
+   "ext_set": "pilot_g56Grdt",
+   "fle_set": "pilot_g56Gr"
+  },
+  {
+   "design": "p114",
+   "verdict": "fail",
+   "touched": 0,
+   "ext_wall_s": 1467.26,
+   "fle_wall_s": 1238.91,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p114_gpu5",
+     "wall_s": 1281.88,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 3988.05,
+   "febio_design_core_h": 6.646750000000001,
+   "ext_set": "pilot_g56Gr",
+   "fle_set": "pilot_g56Gr"
+  },
+  {
+   "design": "p115",
+   "verdict": "pass",
+   "touched": 0,
+   "ext_wall_s": 737.042,
+   "fle_wall_s": 4296.35,
+   "parents": [
+    {
+     "dir": "pilot_mu03G/p115_gpu1",
+     "wall_s": 3637.3,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 8670.692000000001,
+   "febio_design_core_h": 14.451153333333334,
+   "ext_set": "pilot_mu03GrN",
+   "fle_set": "pilot_mu03GrN"
+  },
+  {
+   "design": "p116",
+   "verdict": "pass",
+   "touched": 0,
+   "ext_wall_s": 2005.68,
+   "fle_wall_s": 2002.24,
+   "parents": [
+    {
+     "dir": "pilot_mu03G/p116_gpu3",
+     "wall_s": 2999.59,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 7007.51,
+   "febio_design_core_h": 9.450650000000001,
+   "ext_set": "pilot_mu03Grdt",
+   "fle_set": "pilot_mu03Gr"
+  },
+  {
+   "design": "p117",
+   "verdict": "grey",
+   "touched": 9,
+   "ext_wall_s": 1316.26,
+   "fle_wall_s": 1656.21,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p117_gpu6",
+     "wall_s": 1341.43,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 4313.9,
+   "febio_design_core_h": 7.1898333333333335,
+   "ext_set": "pilot_g56Gr",
+   "fle_set": "pilot_g56Gr"
+  },
+  {
+   "design": "p120",
+   "verdict": "pass",
+   "touched": 0,
+   "ext_wall_s": 414.977,
+   "fle_wall_s": 6285.8,
+   "parents": [
+    {
+     "dir": "pilot_mu03G/p120_gpu2",
+     "wall_s": 2134.28,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 8835.057,
+   "febio_design_core_h": 14.725095000000001,
+   "ext_set": "pilot_mu03Gr",
+   "fle_set": "pilot_mu03Gr"
+  },
+  {
+   "design": "p121",
+   "verdict": "pass",
+   "touched": 100,
+   "ext_wall_s": 3456.15,
+   "fle_wall_s": 3580.28,
+   "parents": [
+    {
+     "dir": "pilot_mu03G/p121_gpu3",
+     "wall_s": 2599.4,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 9635.83,
+   "febio_design_core_h": 12.219550000000002,
+   "ext_set": "pilot_mu03Grdt",
+   "fle_set": "pilot_mu03Gr"
+  },
+  {
+   "design": "p122",
+   "verdict": "grey",
+   "touched": 0,
+   "ext_wall_s": 166.924,
+   "fle_wall_s": 8193.83,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p122_gpu5",
+     "wall_s": 676.947,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 9037.701,
+   "febio_design_core_h": 15.062835,
+   "ext_set": "pilot_g56Gr",
+   "fle_set": "pilot_g56Grdt"
+  },
+  {
+   "design": "p124",
+   "verdict": "pass",
+   "touched": 0,
+   "ext_wall_s": 126.621,
+   "fle_wall_s": 4554.88,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p124_gpu6",
+     "wall_s": 702.756,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 5384.257,
+   "febio_design_core_h": 8.973761666666666,
+   "ext_set": "pilot_g56Gr",
+   "fle_set": "pilot_g56Gr"
+  },
+  {
+   "design": "p125",
+   "verdict": "pass",
+   "touched": 10,
+   "ext_wall_s": 237.939,
+   "fle_wall_s": 675.113,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p125_gpu5",
+     "wall_s": 883.464,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 1796.516,
+   "febio_design_core_h": 2.994193333333334,
+   "ext_set": "pilot_g56Gr",
+   "fle_set": "pilot_g56Gr"
+  },
+  {
+   "design": "p127",
+   "verdict": "pass",
+   "touched": 0,
+   "ext_wall_s": 2100.54,
+   "fle_wall_s": 2061.92,
+   "parents": [
+    {
+     "dir": "pilot_mu03G/p127_gpu3",
+     "wall_s": 3225.92,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 7388.38,
+   "febio_design_core_h": 9.980033333333331,
+   "ext_set": "pilot_mu03Grdt",
+   "fle_set": "pilot_mu03Gr"
+  },
+  {
+   "design": "p128",
+   "verdict": "pass",
+   "touched": 0,
+   "ext_wall_s": 2089.22,
+   "fle_wall_s": 1655.88,
+   "parents": [
+    {
+     "dir": "pilot_mu03G/p128_gpu2",
+     "wall_s": 2367.84,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 6112.94,
+   "febio_design_core_h": 7.866877777777779,
+   "ext_set": "pilot_mu03Grdt",
+   "fle_set": "pilot_mu03Gr"
+  },
+  {
+   "design": "p129",
+   "verdict": "pass",
+   "touched": 0,
+   "ext_wall_s": 467.746,
+   "fle_wall_s": 2115.37,
+   "parents": [
+    {
+     "dir": "pilot_mu03G/p129_gpu3",
+     "wall_s": 2393.77,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 4976.886,
+   "febio_design_core_h": 8.29481,
+   "ext_set": "pilot_mu03Gr",
+   "fle_set": "pilot_mu03Gr"
+  },
+  {
+   "design": "p130",
+   "verdict": "pass",
+   "touched": 0,
+   "ext_wall_s": 413.224,
+   "fle_wall_s": 1024.59,
+   "parents": [
+    {
+     "dir": "pilot_mu03G/p130_gpu3",
+     "wall_s": 1574.56,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 3012.374,
+   "febio_design_core_h": 5.020623333333333,
+   "ext_set": "pilot_mu03Gr",
+   "fle_set": "pilot_mu03Gr"
+  },
+  {
+   "design": "p131",
+   "verdict": "pass",
+   "touched": 109,
+   "ext_wall_s": 124.835,
+   "fle_wall_s": 4337.1,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p131_gpu6",
+     "wall_s": 639.567,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 5101.502,
+   "febio_design_core_h": 8.502503333333333,
+   "ext_set": "pilot_g56Gr",
+   "fle_set": "pilot_g56Gr"
+  },
+  {
+   "design": "p132",
+   "verdict": "pass",
+   "touched": 0,
+   "ext_wall_s": 980.366,
+   "fle_wall_s": 705.81,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p132_gpu6",
+     "wall_s": 1261.38,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 2947.556,
+   "febio_design_core_h": 4.912593333333334,
+   "ext_set": "pilot_g56Grdt",
+   "fle_set": "pilot_g56Gr"
+  },
+  {
+   "design": "p133",
+   "verdict": "grey",
+   "touched": 0,
+   "ext_wall_s": 322.05,
+   "fle_wall_s": 852.837,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p133_gpu6",
+     "wall_s": 779.162,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 1954.049,
+   "febio_design_core_h": 3.2567483333333334,
+   "ext_set": "pilot_g56Gr",
+   "fle_set": "pilot_g56Gr"
+  },
+  {
+   "design": "p135",
+   "verdict": "grey",
+   "touched": 0,
+   "ext_wall_s": 104.152,
+   "fle_wall_s": 4596.55,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p135_gpu6",
+     "wall_s": 617.982,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 5318.684,
+   "febio_design_core_h": 8.864473333333335,
+   "ext_set": "pilot_g56Gr",
+   "fle_set": "pilot_g56Grdt"
+  },
+  {
+   "design": "p139",
+   "verdict": "pass",
+   "touched": 1,
+   "ext_wall_s": 104.954,
+   "fle_wall_s": 5290.19,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p139_gpu3",
+     "wall_s": 642.098,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 6037.241999999999,
+   "febio_design_core_h": 10.062069999999999,
+   "ext_set": "pilot_g56Gr",
+   "fle_set": "pilot_g56Grdt"
+  },
+  {
+   "design": "p140",
+   "verdict": "pass",
+   "touched": 0,
+   "ext_wall_s": 347.079,
+   "fle_wall_s": 3708.58,
+   "parents": [
+    {
+     "dir": "pilot_mu03G/p140_gpu3",
+     "wall_s": 1715.17,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 5770.829,
+   "febio_design_core_h": 9.618048333333334,
+   "ext_set": "pilot_mu03Gr",
+   "fle_set": "pilot_mu03Gr"
+  },
+  {
+   "design": "p142",
+   "verdict": "pass",
+   "touched": 0,
+   "ext_wall_s": 746.491,
+   "fle_wall_s": 5083.2,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p142_gpu3",
+     "wall_s": 1578.94,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 7408.630999999999,
+   "febio_design_core_h": 12.347718333333331,
+   "ext_set": "pilot_g56Gr",
+   "fle_set": "pilot_g56Grdt"
+  },
+  {
+   "design": "p143",
+   "verdict": "grey",
+   "touched": 0,
+   "ext_wall_s": 1338.08,
+   "fle_wall_s": 2218.24,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p143_gpu6",
+     "wall_s": 1380.24,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 4936.5599999999995,
+   "febio_design_core_h": 8.2276,
+   "ext_set": "pilot_g56Gr",
+   "fle_set": "pilot_g56Gr"
+  },
+  {
+   "design": "p145",
+   "verdict": "fail",
+   "touched": 0,
+   "ext_wall_s": 1311.3,
+   "fle_wall_s": 1160.68,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p145_gpu6",
+     "wall_s": 1175.54,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 3647.5200000000004,
+   "febio_design_core_h": 6.0792,
+   "ext_set": "pilot_g56Gr",
+   "fle_set": "pilot_g56Gr"
+  },
+  {
+   "design": "p146",
+   "verdict": "pass",
+   "touched": 12,
+   "ext_wall_s": 112.779,
+   "fle_wall_s": 3648.95,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p146_gpu3",
+     "wall_s": 613.585,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 4375.314,
+   "febio_design_core_h": 7.29219,
+   "ext_set": "pilot_g56Gr",
+   "fle_set": "pilot_g56Gr"
+  },
+  {
+   "design": "p148",
+   "verdict": "pass",
+   "touched": 0,
+   "ext_wall_s": 297.174,
+   "fle_wall_s": 944.678,
+   "parents": [
+    {
+     "dir": "pilot_g56G/p148_gpu5",
+     "wall_s": 833.69,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 2075.542,
+   "febio_design_core_h": 3.459236666666667,
+   "ext_set": "pilot_g56Gr",
+   "fle_set": "pilot_g56Gr"
+  },
+  {
+   "design": "p149",
+   "verdict": "pass",
+   "touched": 0,
+   "ext_wall_s": 332.533,
+   "fle_wall_s": 6826.1,
+   "parents": [
+    {
+     "dir": "pilot_mu03G/p149_gpu3",
+     "wall_s": 1019.3,
+     "threads": 6
+    }
+   ],
+   "n_parents": 1,
+   "febio_design_wall_s": 8177.933000000001,
+   "febio_design_core_h": 13.629888333333335,
+   "ext_set": "pilot_mu03Gr",
+   "fle_set": "pilot_mu03Gr"
+  }
+ ]
+}

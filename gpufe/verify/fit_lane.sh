@@ -9,7 +9,7 @@
 # Before each start the lane waits (at most 2 h) until the card has FIT_MIN_FREE_MIB (default 16000) of free memory.
 set -u
 S=$1; LIST=$2; HERE=$(cd "$(dirname "$0")" && pwd); V2=$HERE/../../results/gpufe_verify/v2
-export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+export OMP_NUM_THREADS=${FIT_THREADS:-2} MKL_NUM_THREADS=${FIT_THREADS:-2}     # FIT_THREADS=1 for a second lane on the same card
 mkdir -p "$S"; L=$S/lane.log; echo "lane start $(date '+%F %T') card ${CUDA_VISIBLE_DEVICES:-unset} list $LIST" >> "$L"
 cd "$HERE" || exit 2
 while read -r n c lim rest; do
