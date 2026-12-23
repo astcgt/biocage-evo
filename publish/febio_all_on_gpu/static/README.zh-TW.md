@@ -19,7 +19,7 @@
 
 {{COUNT_ZH}}。
 
-{{NOT_PASSED_ZH}}。（FAILED_PART：有註冊的部分沒通過。OPEN：還沒開始。DEV：開發中。NOT_GPUFE：這一項是關於 FEBio，不是關於 gpufe。）
+{{NOT_PASSED_ZH}}。（FAILED_PART：有註冊的部分沒通過。OPEN：沒有任何註冊檢查通過：還沒開始，或（標 * 的）有一次註冊檢查不通過。DEV：只有開發結果；做過的註冊都沒有能動狀態的判定。NOT_GPUFE：這一項是關於 FEBio，不是關於 gpufe。）
 
 在我們自己研究裡的限制：{{RESTRICTION_ZH}}。白話說：gpufe 的結果只用於開發與交叉檢查，結案沒有改變這件事。
 每一項的表格與每份結論稽核的連結在 [results/gpufe_verify/VERIFICATION.md](results/gpufe_verify/VERIFICATION.md)；
@@ -89,9 +89,10 @@ s.run()
    且每份紀錄都用自動產生的計數句。
 5. **每次推送前掃描**（`harness/scan_gate.sh`）：掃到任何東西（伺服器路徑、電子郵件地址、不可出現的名稱）就停止推送。
 
-有兩項是從我們自己的錯誤加進來的。`gpufe/verify/refine_check.py`：加密比較裡第一個增量沒有加密，它就拒絕
+有兩項是從我們自己的錯誤加進來的。`gpufe/verify/refine_check.py`：對一對報告執行，加密比較裡第一個增量沒有加密時以非零碼結束
 （我們有一次開發比較漏掉了只出現在第一個增量的效應）。一份計畫只有在每個未完成項目都有書面接受時才能**結案**：這時 `status.json` 帶有
-`closed`，`status.py --check` 要求每個未完成項目都有接受的文字，而且結案不解除任何限制。
+`closed`，`status.py --check` 要求每個未完成項目都有附日期的接受文字（它分不出文字是不是真的），而且結案不解除任何限制。
+我們自己這次結案的接受，是專案負責人的總括回答，由我們讀成建議選項；沒有一個回答是逐題指名的。
 
 ## Repo 結構
 

@@ -114,6 +114,8 @@ PATCH = {
     'docs/GPUFE_VERIFICATION_PLAN.md': [
         ("qa-auditor 獨立核對", "獨立核對", 'internal tool name removed'),
         ("一個未看過我結論的 agent，只讀程式與計畫", "審查者未看過結論，只讀程式與計畫", 'internal tool name removed')],
+    'gpufe/verify/v02b_contact_resultant.py': [(
+        "# FEBio forms the tie again at the restart", "# first state of the restart", 'comment that names a FEBio finding not yet released')],
     'gpufe/verify/status.py': [(
         "for r in S['registered']:\n    if not os.path.exists(os.path.join(ROOT, r['audit'])): bad.append(f\"{r['name']}: audit file missing\")",
         "WH = S.get('withheld_records', [])                                   # public copy: records listed here are held back on purpose\n"
@@ -180,6 +182,8 @@ for p in SRC:
         d = json.loads(txt); d['withheld_records'] = sorted(set(r['audit'] for r in d['registered'] if r['audit'] in withheld))
         for v in list(d['items'].values()) + list(d['sub_items'].values()):
             if 'caveat_public' in v: v['caveat'], v['caveat_zh'] = v.pop('caveat_public'), v.pop('caveat_public_zh')
+        c = d.get('closed')                                              # the closing sentence in its public wording, like the caveats
+        if isinstance(c, dict) and 'accepted_by_public' in c: c['accepted_by'], c['accepted_by_zh'] = c.pop('accepted_by_public'), c.pop('accepted_by_public_zh')
         for v in d['items'].values():
             if v.get('audit') in d['withheld_records']: v['note'] = 'details withheld in this public copy (they rest on FEBio findings not yet released)'
         d['note'] = ('Status of the gpufe verification items (plan docs/GPUFE_VERIFICATION_PLAN.md); gpufe/verify/status.py prints '
@@ -233,7 +237,8 @@ VER = ('# gpufe verification: status\n\nEnglish first; the complete Chinese vers
        'The plan, the pre-registrations and the audits in v2/ were written in Traditional Chinese; each carries a complete English '
        'translation first and the Chinese original below it.\n\n'
        f'**Closed, not verified.** Closing ends the work on the plan; it is not a pass. The closing sentence: {CLOSED_EN}.\n\n'
-       f'{EN}.\n\n{NOTP[0].upper() + NOTP[1:]}. (FAILED_PART: some registered parts failed; part = the same in the table.)\n\n'
+       f'{EN}.\n\n{NOTP[0].upper() + NOTP[1:]}. (FAILED_PART: some registered parts failed; part = the same in the table. OPEN: no registered check '
+       'has passed: not started, or, marked *, a registered check was not passed. DEV: development results only.)\n\n'
        f"Restriction: {STATUS['restriction']}.\n\n"
        '| Item | Plan title | Conclusion audit | Status |\n|---|---|---|---|\n' + '\n'.join(rows) + '\n\n---\n\n'
        '# gpufe 驗證：狀態（中文版，與上面英文版內容相同）\n\n'
@@ -241,7 +246,8 @@ VER = ('# gpufe verification: status\n\nEnglish first; the complete Chinese vers
        '[docs/GPUFE_VERIFICATION_PLAN.md](../../docs/GPUFE_VERIFICATION_PLAN.md)。計畫、v2/ 裡的預先註冊與稽核原本用繁體中文寫；'
        '每份前面是完整的英文翻譯，後面是中文原文。\n\n'
        f'**已結案，沒有通過驗證。** 結案是這份計畫的工作到此為止，不是通過。結案句：{CLOSED_ZH}。\n\n'
-       f'{ZH}。\n\n{NOTP_ZH}。（FAILED_PART：有註冊的部分沒通過；表中的 part 意思相同。）\n\n'
+       f'{ZH}。\n\n{NOTP_ZH}。（FAILED_PART：有註冊的部分沒通過；表中的 part 意思相同。OPEN：沒有任何註冊檢查通過：還沒開始，'
+       '或（標 * 的）有一次註冊檢查不通過。DEV：只有開發結果。）\n\n'
        f'限制：{RESTRICTION_ZH}。\n\n'
        '| 項目 | 計畫標題 | 結論稽核 | 狀態 |\n|---|---|---|---|\n' + '\n'.join(rows_zh) + '\n')
 open(os.path.join(DEST, 'results/gpufe_verify/VERIFICATION.md'), 'w', encoding='utf-8').write(VER)
@@ -313,7 +319,7 @@ for dp, _, fs in os.walk(os.path.join(HERE, 'static')):
 
 # ---------------------------------------------------------------- trace scan of everything written
 PAT = re.compile('|'.join([r'/raid/', 'jupyter-al[z]', 'cl[a]ude', 'anthr[o]pic', 'co-auth[o]red', 't[o]nsil', r'/tmp/', r'[\w.+-]+@[\w-]+\.[\w.]+',
-                            r'tens4ds', r're-?tie', '重黏', r'0\.33 times']), re.I)      # last four: FEBio findings not yet released
+                            r'tens4ds', r're-?tie', '重黏', r'0\.33 times', r'forms the tie again']), re.I)      # last five: FEBio findings not yet released
 ALLOW = re.compile(r'git@github\.com|git@hf\.co')
 hits = []
 for dp, dn, fs in os.walk(DEST):

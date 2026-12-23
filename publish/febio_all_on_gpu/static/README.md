@@ -19,7 +19,7 @@ plan; it is not a pass.** The closing sentence: {{CLOSED_EN}}.
 
 {{COUNT_EN}}.
 
-{{NOT_PASSED}}. (FAILED_PART: some registered parts failed. OPEN: not started. DEV: in development. NOT_GPUFE: an item about FEBio, not about gpufe.)
+{{NOT_PASSED}}. (FAILED_PART: some registered parts failed. OPEN: no registered check has passed: the item was not started, or, marked *, a registered check of it was not passed. DEV: development results only; the registrations made gave no verdict that moves the status. NOT_GPUFE: an item about FEBio, not about gpufe.)
 
 Restriction in our own study: {{RESTRICTION}}. In plain words: gpufe results are for development and
 cross-checks only, and closing the plan did not change that. The item table with links to every conclusion audit is in
@@ -92,10 +92,12 @@ How a check becomes a claim, in five steps, and how a plan ends. See [harness/WO
 5. **Scan before every push** (`harness/scan_gate.sh`): the push stops on any hit (server paths, e-mail addresses,
    names that must not appear).
 
-Two additions that came from our own mistakes. `gpufe/verify/refine_check.py` refuses a refinement comparison in which the
-first increment is not refined (one of our development comparisons had missed an effect that sat only in the first
-increment). A plan can be **closed** with open items only by a written acceptance of each one: `status.json` then carries
-`closed`, `status.py --check` requires an acceptance text on every open item, and closing lifts no restriction.
+Two additions that came from our own mistakes. `gpufe/verify/refine_check.py`, run on a pair of reports, exits non-zero when the
+first increment of a refinement comparison is not refined (one of our development comparisons had missed an effect that sat only in the first
+increment). A plan can be **closed** with open items only when every open item carries a written acceptance: `status.json` then carries
+`closed`, `status.py --check` requires a dated acceptance text on every open item (it cannot tell whether the text is true),
+and closing lifts no restriction. In our own closing the acceptances are general answers of the project lead that we read as
+the recommended options; none of them names an item by its number.
 
 ## Repository layout
 

@@ -83,7 +83,10 @@ are generated from the result files by script, never typed.
 
 Closing. An item ends in one of two ways: passed with a passing audit, or accepted in writing by the project lead as
 unfinished or not passed (`accepted` in the status file, with the words of the decision). When the file carries `closed`,
-`status.py --check` also fails unless every item ended in one of these two ways, and it prints the closing sentence.
+`status.py --check` also fails unless every item that did not pass carries a dated acceptance text, the `closed` block has all
+its fields, and both restriction texts still say that the restriction stays; it prints the closing sentence. The check
+cannot tell whether an acceptance text is true, and it does not read the rows of the record: a reader does that. An item
+that keeps the word OPEN or DEV after a registered check that was not passed is marked * in the status line.
 Closing by acceptance ends the work; it does not lift a restriction on the use of the solver.
 
 ## 6. Changes to the solver
@@ -173,8 +176,9 @@ Cheap deterministic checks (scripts) run first and on every change. Reviews by a
 或某份紀錄的狀態格或計數句和狀態檔不同。摘要裡的數字由程式從結果檔產生，從不手打。
 
 結案。一個項目只有兩種結束方式：通過（有通過的稽核），或由專案負責人書面接受為未完成／未通過
-（狀態檔的 `accepted`，附上決定的原話）。狀態檔帶有 `closed` 時，`status.py --check` 還會檢查每個項目都以這兩種方式之一結束，
-並印出結案句。靠接受來結案只是結束工作，不會解除對求解器用途的限制。
+（狀態檔的 `accepted`，附上決定的原話）。狀態檔帶有 `closed` 時，`status.py --check` 還會檢查：每個沒通過的項目都有附日期的接受文字、
+`closed` 區塊欄位齊全、兩段限制文字都還寫著限制保留；並印出結案句。這個檢查分不出接受文字是不是真的，也不讀紀錄表的各列：那要由人來讀。
+註冊檢查不通過之後仍維持 OPEN 或 DEV 的項目，在狀態行裡標 *。靠接受來結案只是結束工作，不會解除對求解器用途的限制。
 
 ## 6. 修改求解器
 
