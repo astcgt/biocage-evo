@@ -1,0 +1,64 @@
+{
+ "amends": [
+  "results/round2/prereg.json",
+  "results/round2/prereg_amendment_2026-11-18a.json",
+  "results/round2/prereg_amendment_2026-11-18b.json",
+  "results/round2/prereg_amendment_2026-11-18c.json",
+  "results/round2/prereg_amendment_2026-11-22a.json",
+  "results/round2/prereg_amendment_2026-12-23a.json",
+  "results/round2/prereg_amendment_2026-12-23b.json",
+  "results/round2/prereg_amendment_2026-12-23c.json",
+  "results/round2/prereg_amendment_2026-12-23d.json",
+  "results/round2/prereg_amendment_2026-12-23e.json"
+ ],
+ "amends_sha256": [
+  "4359a4f751d394aab7cb00af0f38aae3d000cabfc32f598e4a12a4bd3a7ae432",
+  "b4bf9957138a685a38f295c4acb95eeda318aaa84d40ae6a12a8ca3e2e4dbeda",
+  "075ab977ecf418abbb270aea8bff4060fbaa7be1fa78c560eff4191be01c6da0",
+  "e8be3881274a0f7d5fed5af064350936882d44afb90748d6fbc82868faddbacc",
+  "15bacb6eafe937e095304bfc959839e210b5645bfdec3c2263d8bed6e7463f44",
+  "0049ffaed7b04c727022fc3bc753822547c0be8f2a74a518dd4e1a89b8927887",
+  "f965014701cf5efd48c68c00c619ebc41c793d4d628525d69f09253f24a72ba7",
+  "7393614dd5a60f43ab1e577cea21c675c9e2d87a6400226b26bef10ad62cc13b",
+  "5bb87ef81db48ff0bd7b105be38ec3644af9e66b95f053c862f8e4c0614cddef",
+  "6ebd5cc9fc4d55ae15b0e8f0350d63ad758c29f1e563f8182550adc36e557e09"
+ ],
+ "dated": "2026-12-23 13:29",
+ "status": "added before any round-2 simulation; earlier files unchanged",
+ "reason": "audit of 13:10 (platform human_study/qa/audits/QA_AUDIT_2026-12-23e.md): finding D-20261223-84 (a record statement in amendment 2026-12-23d is wrong) and finding D-20261223-88 (a refused start of the second stage is handled by nobody while a message says it is)",
+ "correction_of_amendment_2026_12_23d": {
+  "field": "what_the_PI_was_shown",
+  "wrong": "that field says one report of about 11:40 held item 89 (a) to (d) with the options AND the figures (insertions of about 10 and 11 min in the two tests, 50 to 68 min under a full account, 120 min = 10.9 times and 1.8 times those, the 1.8 measured on four archive designs only). That puts two reports into one.",
+  "as_the_session_record_has_it": [
+   "10:57:49 a report with these five figures and the options of item 89 (a), (b), (c)",
+   "11:39:55 a report with the options of item 89 (a) to (d), one line each, with the values 120 and 180 min and none of the five figures",
+   "11:40:27 a short message with the item numbers only",
+   "11:41:47 the answer of the PI; no PI input between the reports"
+  ],
+  "effect_on_the_field_decided_by": "the field insertion_time_limit.decided_by of amendment 2026-12-23d says \"on the corrected basis of amendment 2026-12-23b\". Read it as: the corrected figures stood in the report of 10:57:49 (same window, 44 minutes before the answer) and in pending item 89; the report next to the answer did not repeat them. The words of the PI and the reading \"item 89 (a) to (d) = option 甲\" are not changed by this correction (audit 23e, section C4).",
+  "what_changes": "no number, no program, no decision. The value stays 7200 s, insertion only. The pending file tells the PI how to reopen 89 (a).",
+  "statement_on_item_87": "unchanged and confirmed by the audit: both reports only said that item 87 waited; \"87 甲\" is a reading of this line, listed for the sign-off of the PI (D-20261223-86, -48), with these facts: three ideator kinds from round 2 on, 15 naive processes per batch where 14 was signed, and the task text of the third kind was written after the ideas of round 1 were read."
+ },
+ "who_closes_a_case_with_no_run_to_an_end": {
+  "rule": "every state that ops/r2_round.py run_gaps can give has one who closes it (table GAP_STATES); the score step and the scorer refuse on each of them, as before.",
+  "lane": "never started; tied split deck not built; window case not built; window never started = the next start of the lane of that design. `pump` starts that lane itself only when no case of the design has started. In every other case it prints the lane command for a start by hand and starts nothing (the platform runner refuses a design with a started case; that runner is not changed for this).",
+  "build": "first-stage deck missing (new state) = a case id of a design has no deck in the tied first-stage set, or, for a design that is not a twin, in the insertion set. Before this amendment such a case was not a gap and the design would have been read as \"no pass\" (not in the refused direction). Closed by the build step of that design again.",
+  "decision": "no end record = running or interrupted. An interrupted case is not rerun and needs a recorded decision before the score (amendment 2026-12-23c, unchanged).",
+  "second_stage": "the lane states todo / running / ended / partly read the first stage only and keep their meaning. What a lane has left after its first stage (a tied second-stage case, a window case, a window) comes from run_gaps (function lane_rest), so `pump`, `status` and the score guard read one list.",
+  "a_design_with_a_second_stage_left": "the driver may start the friction lane of a design whose tied lane has a second-stage case left for a start by hand; the two lanes use different sets.",
+  "scorer": "ops/r2_score.py cards and arms refuse a batch that is not a test batch and has no designs.json (it was skipped by the guard and stopped later with a file error). A test batch is still not checked: the build step refuses a test batch, so it has no deck.",
+  "not_closed": "a refusal that repeats at every lane start (for example a window build that is refused each time) leaves the design in the list for a start by hand and the score refused; that needs a recorded decision."
+ },
+ "programs": [
+  "ops/r2_round.py (GAP_STATES, run_gaps, lane_rest, lane_plan, lanes_left, pump, score message, status, selftest; lane_state and check not changed)",
+  "ops/r2_score.py (refuse_on_gaps)"
+ ],
+ "tests": {
+  "driver": "ops/r2_round.py selftest, 22 checks pass (results/round2/round_selftest.json). New: a_refused_start_of_the_second_stage_and_a_missing_deck_are_gaps; the_first_stage_states_are_unchanged_and_the_second_stage_is_for_a_start_by_hand; every_gap_state_has_one_who_closes_it (all seven states made on stand-in folders); the_scorer_refuses_a_batch_that_is_no_test_batch_and_has_no_designs_file.",
+  "old_driver_on_the_same_folders": "the driver of commit 1a751ff on the stand-in folders of the new checks: tied second-stage start refused -> pump starts nothing and prints nothing; windows never started -> pump prints nothing for the friction lane; a design without decks -> no gap.",
+  "not_tested": [
+   "pump on a real design with a case left for a start by hand (the platform runner must print its lane command for such a design; read in its code, not run)",
+   "a real refusal by the platform case starter"
+  ]
+ }
+}

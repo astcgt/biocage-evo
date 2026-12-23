@@ -240,7 +240,9 @@ def sessions(): return [l.split(':')[0] for l in subprocess.run(['tmux', 'ls'], 
 def lane_state(C, d, root=None):
     """tied / friction state of one design from the run folders and the tmux sessions: todo | running | ended | partly
     partly = no lane session, and of the design's cases with a deck one has started and another never started (a refused start). The platform runner answers
-    NOT READY for such a design (one start per case), so the driver cannot start its lane again: `pump` prints the lane command for a start by hand."""
+    NOT READY for such a design (one start per case), so the driver cannot start its lane again: `pump` prints the lane command for a start by hand.
+    These states read the FIRST stage only (`ended` = every first-stage case with a deck has started and no lane session is alive); what a lane has left in its
+    second stage is given by lane_rest."""
     ids_ = list(d['case_ids'].values()); S = sessions(); out = {}; R = root or os.path.join(PLAT, AL)
     for kind, st in (('tied', C['sets']['tied_prerun']), ('friction', C['sets']['insertion'])):
         if kind == 'friction' and d['kind'] == 'twin': out[kind] = 'none'; continue
@@ -248,6 +250,27 @@ def lane_state(C, d, root=None):
         n = sum(1 for p in deck if glob.glob(os.path.join(R, st, p + '_gpu*', 'started_at*')))      # a folder without started_at was made by a refused start
         out[kind] = 'running' if sess in S else 'todo' if n == 0 else 'ended' if n == len(deck) else 'partly'
     return out
+
+
+def lane_rest(C, d, st=None, root=None):
+    """Per lane kind, the cases of one design that the NEXT start of its lane would still run although the first stage has begun: the gaps of run_gaps
+    that a lane closes by itself (GAP_STATES 'lane'), taken only when no lane session is alive and the first stage is not `todo`. This covers a refused
+    start in the first stage (lane_state `partly`) and in the second stage (tied split case, window case not built, window; audit finding D-20261223-88:
+    lane_state reads the first stage only and answers `ended` there). The list comes from run_gaps, so pump and the score guard cannot disagree."""
+    st = st or lane_state(C, d, root); out = dict(tied=[], friction=[])
+    for x in run_gaps(C, dict(designs=[d]), root):
+        k = 'tied' if x['kind'].startswith('tied') else 'friction'
+        if GAP_STATES[x['state']] == 'lane' and st[k] in ('ended', 'partly'): out[k].append(x)
+    return out
+
+
+def lane_plan(st, rest):
+    """(the lane kind the driver starts itself or None, the lane kinds that need a start by hand) for one design"""
+    return ('tied' if st['tied'] == 'todo' else 'friction' if st['tied'] == 'ended' and st['friction'] == 'todo' else None), [k for k in ('tied', 'friction') if rest[k]]
+
+
+def lanes_left(C, d, root=None):
+    st = lane_state(C, d, root); rest = lane_rest(C, d, st, root); return sum(1 for k in ('tied', 'friction') if st[k] == 'todo' or rest[k])
 
 
 def lane_order(T):
@@ -261,12 +284,11 @@ def lane_order(T):
 def pump(b, go=False, max_alive=None):
     C = cfg(b); no_test(C, 'pump'); need(b, 'build'); T = rd(os.path.join(bdir(b), 'designs.json')); alive = [s for s in sessions() if s.startswith(('r2t_', 'r2f_'))]; cap = max_alive or C['lanes']['max_alive']; taken, plan = [], []; used = cores_used()
     for d in lane_order(T):
-        st = lane_state(C, d); kind = 'tied' if st['tied'] == 'todo' else 'friction' if st['tied'] == 'ended' and st['friction'] == 'todo' else None
-        part = 'tied' if st['tied'] == 'partly' else 'friction' if st['tied'] == 'ended' and st['friction'] == 'partly' else None
-        if part:      # a case of this design never started while another has run: the platform runner refuses the design, so the lane is started by hand (the lane skips ended cases and runs the others)
+        st = lane_state(C, d); kind, parts = lane_plan(st, lane_rest(C, d, st))
+        for part in parts:      # a case of this design is left for the next start of its lane, and the driver cannot start that lane (the platform runner refuses a design with a started case): the lane is started by hand; it skips ended cases and runs the others
             q = subprocess.run([sys.executable, H63, 'launch', d['design_file'], '--set', C['sets']['tied_prerun' if part == 'tied' else 'insertion']] + (['--stage', 'tied_prerun', '--split', C['sets']['tied_split']] if part == 'tied' else []), cwd=PLAT, capture_output=True, text=True)
             lane = next((l.split(':', 1)[1].strip() for l in q.stdout.splitlines() if l.startswith('lane command:')), '(the platform runner printed no lane command)')
-            plan.append(dict(design=d['design'], arm=d['arm'], lane=part, threads=4 if part == 'tied' else 6, waits='a case of this design never started and another has run: start the lane by hand, with a card number in place of <GPU>: ' + lane)); continue
+            plan.append(dict(design=d['design'], arm=d['arm'], lane=part, threads=4 if part == 'tied' else 6, waits='a case of this design never started, or a second-stage case was not built, while another case has run: start the lane by hand, with a card number in place of <GPU>: ' + lane))
         if not kind: continue
         th = 4 if kind == 'tied' else 6; row = dict(design=d['design'], arm=d['arm'], lane=kind, threads=th)
         cmd = [sys.executable, H63, 'launch', d['design_file'], '--set', C['sets']['tied_prerun' if kind == 'tied' else 'insertion']] + (['--stage', 'tied_prerun', '--split', C['sets']['tied_split']] if kind == 'tied' else [])
@@ -288,7 +310,7 @@ def pump(b, go=False, max_alive=None):
                     dump(dict(gpu=g, design=d['design'], lane=kind, started=now()), os.path.join(bdir(b), 'lanes', f"r2{'t' if kind == 'tied' else 'f'}_{st_}_{ids_[0]}.json"))
                 taken.append(g); used += th
         row['command'] = ' '.join(cmd[1:]); plan.append(row)
-    left = sum(1 for d in T['designs'] for k, v in lane_state(C, d).items() if v in ('todo', 'partly'))
+    left = sum(lanes_left(C, d) for d in T['designs'])
     dump(dict(time=now(), go=go, alive=alive, cores_in_use=used, plan=plan, lanes_not_started_yet=left), os.path.join(bdir(b), 'pump_last.json'))
     for r in plan: print(f"{r['design']:7s} {r['lane']:8s} " + (f"GPU {r['gpu']} " + ('STARTED' if r.get('started') else 'start FAILED' if go else 'would start') if 'gpu' in r else 'waits: ' + r['waits']))
     print(f"pump: {len(alive)} lanes alive, {sum('gpu' in r for r in plan)} {'started' if go else 'startable'} now, {left} lane steps not started yet"); return plan
@@ -324,18 +346,30 @@ def read(b):
     print(f"read: {sum(r['status'] != 'not finished' for r in rows)} of {len(rows)} windows read")
 
 
+# every state run_gaps can give, and who closes it. The score step refuses on each of them.
+#   lane      the next start of the design's lane runs or builds the case (pump starts the lane, or prints its command for a start by hand: lane_rest)
+#   build     the first-stage deck is missing: the build step of that design again (its marker markers/build_<design>.json removed by hand)
+#   decision  started and no end record: running, or interrupted; an interrupted case is not rerun and needs a recorded decision before the score
+GAP_STATES = {'never started': 'lane', 'tied split deck not built': 'lane', 'window case not built': 'lane', 'window never started': 'lane',
+              'first-stage deck missing': 'build', 'no end record (running or interrupted)': 'decision', 'window without end record (running or interrupted)': 'decision'}
+
+
 def run_gaps(C, T, root=None):
-    """Cases of the batch that have a deck and no run to an end. None of these states is a property of the design, so the score step refuses while one exists
+    """Cases of the batch with no run to an end (and cases whose first-stage deck is missing). None of these states is a property of the design, so the score step refuses while one exists
     (round-2 amendment 2026-12-23c; audit finding D-20261223-66: a case that never started is not a case that cannot be solved).
       never started          no started_at in any run folder (the case starter refused the start, no idle cores, or no lane has taken the case yet)
       no end record          started; neither a resources file nor a marker of the time limit (still running, or interrupted)
       window case not built  the insertion ended normally and its window case does not exist
       tied split deck not built  the tied first stage ended normally and the second-stage deck does not exist
       window never started / window without end record
+      first-stage deck missing   a case id of the design has no deck in the tied first-stage set, or (not a twin) in the insertion set: without this state
+                                 such a case would be read as "no pass" of its design (audit finding D-20261223-88, third point)
     A stopped or failed insertion with an end record is NOT a gap: it is the design's outcome 'not computable'."""
     R = root or os.path.join(PLAT, AL); out = []
     def one(st, p, kind):
-        if not os.path.exists(os.path.join(R, st, p, 'case.feb')): return None
+        if not os.path.exists(os.path.join(R, st, p, 'case.feb')):
+            if kind in ('tied prerun', 'insertion'): out.append(dict(case=p, set=st, kind=kind, state='first-stage deck missing'))
+            return None
         runs = sorted(glob.glob(os.path.join(R, st, p + '_gpu*')))
         if not any(glob.glob(os.path.join(r, 'started_at*')) for r in runs): out.append(dict(case=p, set=st, kind=kind, state='never started')); return None
         ended = [r for r in runs if any(os.path.exists(os.path.join(r, f)) for f in ('resources.json', 'TIME_CAP_insertion', 'LIMIT_after_insertion_end'))]
@@ -362,9 +396,11 @@ def score(b):
     import r2_score as S
     g = run_gaps(cfg(b), rd(os.path.join(bdir(b), 'designs.json')))
     if g:
-        dump(dict(time=now(), gaps=g, note='the score step was refused: these cases have a deck and no run to an end; that is not an outcome of the design'), os.path.join(bdir(b), 'run_gaps.json'))
-        sys.exit(f"score refused: {len(g)} case(s) of batch {b} have a deck and no run to an end ({', '.join(sorted({x['state'] for x in g}))}); list in {rel(os.path.join(bdir(b), 'run_gaps.json'))}. "
-                 'A case that never started is run by the next start of its lane: pump starts the lane of a design with no started case; when another case of the design has run, pump prints the lane command for a start by hand. A deck that was not built is built again by its lane. An interrupted case needs a recorded decision before it is scored.')
+        dump(dict(time=now(), gaps=g, note='the score step was refused: these cases have no run to an end (or no first-stage deck); that is not an outcome of the design', who_closes_which_state=GAP_STATES), os.path.join(bdir(b), 'run_gaps.json'))
+        sys.exit(f"score refused: {len(g)} case(s) of batch {b} have no run to an end ({', '.join(sorted({x['state'] for x in g}))}); list in {rel(os.path.join(bdir(b), 'run_gaps.json'))}. "
+                 'Who closes which state (GAP_STATES): a case that never started, a second-stage deck or window case that was not built, a window that never started = the next start of the lane of that design; `pump` starts '
+                 'that lane itself only for a design with no started case, for every other design it PRINTS the lane command for a start by hand and starts nothing. A missing first-stage deck = the build step of that design again. '
+                 'A case with no end record is running or was interrupted: an interrupted case is not rerun and needs a recorded decision before it is scored.')
     n = S.novelty(b); c = S.cards(b); a = S.arms([b]); mark(b, 'score', novelty=sum(bool(d.get('new')) for d in n['designs']), cards=c['counts'], primary=a['primary'])
     print(json.dumps(dict(new_designs=sum(bool(d.get('new')) for d in n['designs']), cards=c['counts'], primary=a['primary'], claim_allowed=a['claim_allowed']), indent=1))
 
@@ -411,7 +447,8 @@ def status(b):
     if os.path.exists(f):
         T = rd(f); st = [lane_state(C, d) for d in T['designs']]
         for k in ('tied', 'friction'): print(f"  lanes {k:8s} " + ', '.join(f"{v} {sum(1 for s in st if s[k] == v)}" for v in ('todo', 'running', 'ended', 'partly')))
-        g = run_gaps(C, T); print(f"  cases with a deck and no run to an end: {len(g)}" + (' (' + ', '.join(f"{k} {sum(1 for x in g if x['state'] == k)}" for k in sorted({x['state'] for x in g})) + ')' if g else ''))
+        print(f"  lanes for a start by hand (pump prints the command): {sum(len(lane_plan(s, lane_rest(C, d, s))[1]) for d, s in zip(T['designs'], st))}")
+        g = run_gaps(C, T); print(f"  cases with no run to an end: {len(g)}" + (' (' + ', '.join(f"{k} {sum(1 for x in g if x['state'] == k)}" for k in sorted({x['state'] for x in g})) + ')' if g else ''))
     nxt = next((s for s in steps if not done(b, s)), None); print('  next step: ' + (nxt if nxt and nxt != 'score' else 'pump --go (until every lane has ended), then read, score, check'))
 
 
@@ -460,15 +497,36 @@ def selftest():
         mk('ins/p902_gpu3/resources.json'); mk('ins/p902_gpu3/case.log', ok); mk('win/p902/preflight.json'); mk('win/p902/started_at'); mk('win/p902/resources.json'); mk('win/p902/started_at_flexion'); mk('win/p902/TIME_CAP_flexion')
         mk('ins/p903_gpu3/LIMIT_after_insertion_end'); mk('ins/p903_gpu3/case.log', ok)                                           # limit after the insertion's end, window case missing
         mk('ins/p904_gpu3/TIME_CAP_insertion'); mk('ins/p904_gpu3/case.log', ' converged at time : 2.4\n')                        # not computable: an outcome, no gap
-        Tg = dict(designs=[dict(kind='design', case_ids={'0.8': 'p901'}), dict(kind='design', case_ids={'0.8': 'p902', '0.5': 'p903'}), dict(kind='design', case_ids={'0.8': 'p904', '0.5': 'p905'})])
+        er = ' E R R O R   T E R M I N A T I O N\n'
+        for q in ('p902', 'p903', 'p904', 'p905', 'p911'): mk(f'tp/{q}/case.feb'); mk(f'tp/{q}_gpu3/started_at'); mk(f'tp/{q}_gpu3/resources.json'); mk(f'tp/{q}_gpu3/case.log', er)   # their tied first stage failed: an outcome, no gap, no second stage
+        Tg = dict(designs=[dict(kind='twin', case_ids={'0.8': 'p901'}), dict(kind='design', case_ids={'0.8': 'p902', '0.5': 'p903'}), dict(kind='design', case_ids={'0.8': 'p904', '0.5': 'p905'})])
         mk('tp/p907/case.feb'); mk('tp/p907_gpu3/started_at'); mk('tp/p907_gpu3/resources.json'); mk('tp/p907_gpu3/case.log', ok)                                 # tied first stage ended normally, no second-stage deck
         mk('tp/p908/case.feb'); mk('tp/p908_gpu3/started_at'); mk('tp/p908_gpu3/resources.json'); mk('tp/p908_gpu3/case.log', ' E R R O R   T E R M I N A T I O N\n')  # failed first stage: an outcome, no gap
         Tg['designs'].append(dict(kind='twin', case_ids={'0.5': 'p907'})); Tg['designs'].append(dict(kind='twin', case_ids={'0.5': 'p908'}))
         gg = sorted((x['case'], x['state']) for x in run_gaps(Cg, Tg, R))
         c['a_case_that_never_started_is_a_gap_and_a_stopped_insertion_is_not'] = gg == [('p901', 'never started'), ('p903', 'window case not built'), ('p905', 'no end record (running or interrupted)'), ('p907', 'tied split deck not built')]
+        # audit finding D-20261223-88: a refused start in the SECOND stage. p910: tied first stage ended normally, the split deck exists, its start was refused.
+        # p911: insertion ended normally, the window case is built, no window started. p912: one window ended, the other started and has no end record. p913: no deck at all.
+        mk('tp/p910/case.feb'); mk('tp/p910_gpu3/started_at'); mk('tp/p910_gpu3/resources.json'); mk('tp/p910_gpu3/case.log', ok); mk('ts/p910/case.feb'); mk('ts/p910_gpu3/case.feb')
+        mk('ins/p911/case.feb'); mk('ins/p911_gpu3/started_at'); mk('ins/p911_gpu3/resources.json'); mk('ins/p911_gpu3/case.log', ok); mk('win/p911/preflight.json')
+        mk('tp/p912/case.feb'); mk('tp/p912_gpu3/started_at'); mk('tp/p912_gpu3/resources.json'); mk('tp/p912_gpu3/case.log', er)
+        mk('ins/p912/case.feb'); mk('ins/p912_gpu3/started_at'); mk('ins/p912_gpu3/resources.json'); mk('ins/p912_gpu3/case.log', ok); mk('win/p912/preflight.json'); mk('win/p912/started_at'); mk('win/p912/resources.json'); mk('win/p912/started_at_flexion')
+        D2 = [dict(kind='twin', case_ids={'0.5': 'p910'}), dict(kind='design', case_ids={'0.8': 'p911'}), dict(kind='design', case_ids={'0.8': 'p912'}), dict(kind='design', case_ids={'0.8': 'p913'})]
+        g2 = sorted((x['case'], x['set'], x['state']) for x in run_gaps(Cg, dict(designs=D2), R))
+        c['a_refused_start_of_the_second_stage_and_a_missing_deck_are_gaps'] = g2 == [('p910', 'ts', 'never started'), ('p911', 'win', 'window never started'), ('p911', 'win', 'window never started'), ('p912', 'win', 'window without end record (running or interrupted)'), ('p913', 'ins', 'first-stage deck missing'), ('p913', 'tp', 'first-stage deck missing')]
+        st2 = [lane_state(Cg, d, R) for d in D2]; pl2 = [lane_plan(s_, lane_rest(Cg, d, s_, R)) for d, s_ in zip(D2, st2)]
+        c['the_first_stage_states_are_unchanged_and_the_second_stage_is_for_a_start_by_hand'] = (st2[0]['tied'], st2[1]['friction'], st2[2]['friction']) == ('ended', 'ended', 'ended') and pl2[:3] == [(None, ['tied']), (None, ['friction']), (None, [])] \
+            and [lanes_left(Cg, d, R) for d in D2[:3]] == [1, 1, 0]
+        # the invariant: every state run_gaps gives is in the table, and every 'lane' gap of a design without a live lane is either started by the driver (todo) or listed for a start by hand
+        allg = run_gaps(Cg, dict(designs=Tg['designs'] + D2), R); seen = {x['state'] for x in allg}
+        def handled(d):
+            s_ = lane_state(Cg, d, R); kind, parts = lane_plan(s_, lane_rest(Cg, d, s_, R))
+            return all(s_[k] == 'todo' or k in parts for k in {'tied' if x['kind'].startswith('tied') else 'friction' for x in run_gaps(Cg, dict(designs=[d]), R) if GAP_STATES[x['state']] == 'lane'})
+        c['every_gap_state_has_one_who_closes_it'] = seen == set(GAP_STATES) and all(handled(d) for d in Tg['designs'] + D2)
         mk('ins/p906/case.feb'); mk('ins/p906_gpu3/case.feb')                                                                    # one height started (p904), the other refused (p906)
         lsd = lambda ids: lane_state(Cg, dict(kind='design', case_ids=dict(enumerate(ids))), R)
-        c['lane_state_tells_a_refused_start_from_a_start'] = lsd(['p901'])['tied'] == 'todo' and lsd(['p902', 'p903'])['friction'] == 'ended' and lsd(['p904', 'p906'])['friction'] == 'partly' and lsd(['p907'])['tied'] == 'ended'
+        c['lane_state_tells_a_refused_start_from_a_start'] = lsd(['p901'])['tied'] == 'todo' and lsd(['p902', 'p903'])['friction'] == 'ended' and lsd(['p904', 'p906'])['friction'] == 'partly' and lsd(['p907'])['tied'] == 'ended' \
+            and lane_plan(lsd(['p904', 'p906']), lane_rest(Cg, dict(kind='design', case_ids={0: 'p904', 1: 'p906'}), None, R))[1] == ['friction']
         c['a_batch_of_round_2_gets_the_three_ideator_kinds'] = 'ideator_kinds' not in C['arm_B'] and (lambda C2: [k['name'] for k in C2['arm_B']['ideator_kinds']] == [k['name'] for k in I.IDEATOR_KINDS] and C2['arm_B']['n_naive'] == 15)(init(b + '_k', 2, test=True))
         shutil.rmtree(bdir(b + '_k'), ignore_errors=True)
         keepg = run_gaps
@@ -485,6 +543,9 @@ def selftest():
         try:
             RR2.run_gaps = lambda C, T, root=None: [dict(case='p901', set='tp', kind='tied prerun', state='never started')]; Cq['test'] = False; dump(Cq, os.path.join(bdir(b), 'config.json'))
             c['the_scorer_refuses_cards_and_arms_on_a_gap'] = refuses(lambda: S.cards(b)) and refuses(lambda: S.arms([b]))
+            fd = os.path.join(bdir(b), 'designs.json'); os.rename(fd, fd + '.away'); RR2.run_gaps = lambda C, T, root=None: []
+            try: c['the_scorer_refuses_a_batch_that_is_no_test_batch_and_has_no_designs_file'] = refuses(lambda: S.cards(b)) and refuses(lambda: S.arms([b]))
+            finally: os.rename(fd + '.away', fd)
         finally: RR2.run_gaps = keep2; Cq['test'] = True; dump(Cq, os.path.join(bdir(b), 'config.json'))
         g = gpus(); k = gpu_pick(); c['gpu_pick_obeys_the_rule'] = (k is None or (k in GPU_ORDER and k not in cards_owned() and next(x for x in g if x[0] == k)[1] == 0)) and gpu_pick(taken=GPU_ORDER, share=True) is None
     finally:
