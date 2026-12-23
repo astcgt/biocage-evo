@@ -25,8 +25,8 @@ if acc: print('failure accepted in writing by the PI:', '; '.join(f"{k}: {it[k][
 CL = S.get('closed'); rest = [k for k, v in sorted(it.items(), key=lambda kv: key(kv[0])) if v['status'] not in ('PASSED', 'NOT_GPUFE')]
 if CL:                                                                # closed: the two sentences every record uses
     en_c = (f"closed: {CL['date']}; {len(passed)} of the {len(it)} numbered items passed in full; {len(rest)} gpufe items ({', '.join(rest)}) ended as "
-            f"accepted in writing by the PI, unfinished or not passed; the solver is not verified; {CL['restriction_kept']}")
-    zh_c = (f"結案：{CL['date']}；{len(it)} 個編號裡 {len(passed)} 個全過；{len(rest)} 個 gpufe 項目（{'、'.join(rest)}）以「PI 書面接受為未完成或未通過」結束；"
+            f"unfinished or not passed, each accepted by the PI in writing ({CL['basis']}); the solver is not verified; {CL['restriction_kept']}")
+    zh_c = (f"結案：{CL['date']}；{len(it)} 個編號裡 {len(passed)} 個全過；{len(rest)} 個 gpufe 項目（{'、'.join(rest)}）以「未完成或未通過、PI 書面接受」結束（{CL['basis_zh']}）；"
             f"求解器沒有通過驗證；{CL['restriction_kept_zh']}")
     print(en_c); print(zh_c)
 if '--check' not in sys.argv: raise SystemExit(0)

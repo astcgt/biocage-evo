@@ -12,13 +12,16 @@
 > 要在 GPU 上跑 FEBio 本身的正式計算，請看姊妹 repo
 > [GPU-FEBio-Converger](https://github.com/astcgt/GPU-FEBio-Converger)（FEBio 4.13 加上 cuDSS 線性求解器外掛）。
 
-## 狀態：研究用程式，驗證進行中
+## 狀態：研究用程式；驗證已結案但有未完成項目；求解器沒有通過驗證
+
+**驗證計畫在 2026-12-24 結案，結案時有未完成或未通過的項目。結案是這份計畫的工作到此為止，不是通過。**
+結案句：{{CLOSED_ZH}}。
 
 {{COUNT_ZH}}。
 
 {{NOT_PASSED_ZH}}。（FAILED_PART：有註冊的部分沒通過。OPEN：還沒開始。DEV：開發中。NOT_GPUFE：這一項是關於 FEBio，不是關於 gpufe。）
 
-在我們自己研究裡的限制：{{RESTRICTION_ZH}}。白話說：驗證計畫通過之前，gpufe 的結果只用於開發與交叉檢查。
+在我們自己研究裡的限制：{{RESTRICTION_ZH}}。白話說：gpufe 的結果只用於開發與交叉檢查，結案沒有改變這件事。
 每一項的表格與每份結論稽核的連結在 [results/gpufe_verify/VERIFICATION.md](results/gpufe_verify/VERIFICATION.md)；
 驗證計畫（含每一項的通過規則）在 [docs/GPUFE_VERIFICATION_PLAN.md](docs/GPUFE_VERIFICATION_PLAN.md)。
 這些紀錄原本用繁體中文寫；每份 Markdown 紀錄前面是完整的英文翻譯，後面是中文原文。
@@ -76,15 +79,19 @@ s.run()
 
 ## 驗證流程工具（harness）
 
-一個檢查怎麼變成一句結論，分五步。詳見 [harness/WORKFLOW.md](harness/WORKFLOW.md)。
+一個檢查怎麼變成一句結論，分五步；以及一份計畫怎麼結束。詳見 [harness/WORKFLOW.md](harness/WORKFLOW.md)。
 
 1. **預先註冊**這個檢查：量什麼、通過規則、預測結果，在執行前 commit。
 2. **透過 `gpufe/verify/regrun.sh` 執行**：註冊沒 commit、求解器程式碼和 commit 不同、或執行名稱用過，它都拒絕執行；
-   它會記錄執行前後的程式碼狀態。
+   它會記錄執行前後的程式碼狀態。設了 `REGRUN_MIN_FREE_MIB` 時，顯示卡可用記憶體不夠它也拒絕，而且這種拒絕不會用掉執行名稱。
 3. **稽核結論**，用固定的七段格式（結論句、方法、資料、背景、邏輯、尺度、不能宣稱的事），稽核完才能在任何地方說出結果。
 4. **一個狀態檔**（`results/gpufe_verify/status.json`）：`gpufe/verify/status.py --check` 確認每個通過的項目都有通過的稽核，
    且每份紀錄都用自動產生的計數句。
 5. **每次推送前掃描**（`harness/scan_gate.sh`）：掃到任何東西（伺服器路徑、電子郵件地址、不可出現的名稱）就停止推送。
+
+有兩項是從我們自己的錯誤加進來的。`gpufe/verify/refine_check.py`：加密比較裡第一個增量沒有加密，它就拒絕
+（我們有一次開發比較漏掉了只出現在第一個增量的效應）。一份計畫只有在每個未完成項目都有書面接受時才能**結案**：這時 `status.json` 帶有
+`closed`，`status.py --check` 要求每個未完成項目都有接受的文字，而且結案不解除任何限制。
 
 ## Repo 結構
 

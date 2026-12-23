@@ -199,6 +199,9 @@ for p in SRC:
 sys.path.insert(0, os.path.join(DEST, 'gpufe/verify'))
 cnt = subprocess.run([sys.executable, os.path.join(DEST, 'gpufe/verify/status.py')], capture_output=True, text=True)
 EN, ZH, NOTP = cnt.stdout.split('\n')[:3]
+CLOSED_EN = next((l for l in cnt.stdout.split('\n') if l.startswith('closed: ')), '')   # the closing sentence, when status.json carries 'closed'
+CLOSED_ZH = next((l for l in cnt.stdout.split('\n') if l.startswith('結案：')), '')
+if not (CLOSED_EN and CLOSED_ZH): bad.append('status.json has no closed block, but the static README texts say that the plan is closed')
 WORD = dict(PASSED='PASSED', OPEN='OPEN', DEV='DEV', NOT_GPUFE='not a gpufe item', FAILED_PART='part', FAILED='FAILED')
 def titles(text):
     t = {}
@@ -229,6 +232,7 @@ VER = ('# gpufe verification: status\n\nEnglish first; the complete Chinese vers
        f'{COMMIT}). The plan with every pass rule is [docs/GPUFE_VERIFICATION_PLAN.md](../../docs/GPUFE_VERIFICATION_PLAN.md). '
        'The plan, the pre-registrations and the audits in v2/ were written in Traditional Chinese; each carries a complete English '
        'translation first and the Chinese original below it.\n\n'
+       f'**Closed, not verified.** Closing ends the work on the plan; it is not a pass. The closing sentence: {CLOSED_EN}.\n\n'
        f'{EN}.\n\n{NOTP[0].upper() + NOTP[1:]}. (FAILED_PART: some registered parts failed; part = the same in the table.)\n\n'
        f"Restriction: {STATUS['restriction']}.\n\n"
        '| Item | Plan title | Conclusion audit | Status |\n|---|---|---|---|\n' + '\n'.join(rows) + '\n\n---\n\n'
@@ -236,6 +240,7 @@ VER = ('# gpufe verification: status\n\nEnglish first; the complete Chinese vers
        f'由 publish/febio_all_on_gpu/export.py 從 `status.json` 自動產生（來源 commit {COMMIT}）。每一項的通過規則在驗證計畫 '
        '[docs/GPUFE_VERIFICATION_PLAN.md](../../docs/GPUFE_VERIFICATION_PLAN.md)。計畫、v2/ 裡的預先註冊與稽核原本用繁體中文寫；'
        '每份前面是完整的英文翻譯，後面是中文原文。\n\n'
+       f'**已結案，沒有通過驗證。** 結案是這份計畫的工作到此為止，不是通過。結案句：{CLOSED_ZH}。\n\n'
        f'{ZH}。\n\n{NOTP_ZH}。（FAILED_PART：有註冊的部分沒通過；表中的 part 意思相同。）\n\n'
        f'限制：{RESTRICTION_ZH}。\n\n'
        '| 項目 | 計畫標題 | 結論稽核 | 狀態 |\n|---|---|---|---|\n' + '\n'.join(rows_zh) + '\n')
@@ -299,6 +304,7 @@ for dp, _, fs in os.walk(os.path.join(HERE, 'static')):
         s = os.path.join(dp, fn); rel = os.path.relpath(s, os.path.join(HERE, 'static'))
         os.makedirs(os.path.dirname(os.path.join(DEST, rel)) or DEST, exist_ok=True)
         txt = open(s, encoding='utf-8').read().replace('{{COUNT_EN}}', EN).replace('{{COUNT_ZH}}', ZH).replace('{{COMMIT}}', COMMIT).replace('{{REPRO}}', REPRO).replace('{{CHECKS}}', CHECKS).replace('{{NOT_PASSED}}', NOTP[0].upper() + NOTP[1:])
+        txt = txt.replace('{{CLOSED_EN}}', CLOSED_EN).replace('{{CLOSED_ZH}}', CLOSED_ZH)
         txt = txt.replace('{{RESTRICTION}}', STATUS['restriction']).replace('{{RESTRICTION_ZH}}', RESTRICTION_ZH or '')
         txt = txt.replace('{{NOT_PASSED_ZH}}', NOTP_ZH).replace('{{REPRO_ZH}}', REPRO_ZH).replace('{{CHECKS_ZH}}', CHECKS_ZH)
         if '{{' in txt: bad.append(f'{rel}: placeholder left')

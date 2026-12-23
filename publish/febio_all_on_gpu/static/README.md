@@ -12,14 +12,17 @@ unregistered or modified-code runs, conclusion audits, and one status file from 
 > endorsed by the FEBio project. For production runs of FEBio itself on the GPU, see the companion repository
 > [GPU-FEBio-Converger](https://github.com/astcgt/GPU-FEBio-Converger) (FEBio 4.13 with a cuDSS linear-solver plugin).
 
-## Status: research code, verification in progress
+## Status: research code; verification closed with open items; the solver is not verified
+
+**The verification plan was closed on 2026-12-24 with items that are unfinished or not passed. Closing ends the work on the
+plan; it is not a pass.** The closing sentence: {{CLOSED_EN}}.
 
 {{COUNT_EN}}.
 
 {{NOT_PASSED}}. (FAILED_PART: some registered parts failed. OPEN: not started. DEV: in development. NOT_GPUFE: an item about FEBio, not about gpufe.)
 
-Restriction in our own study: {{RESTRICTION}}. In plain words: until the verification plan passes, gpufe results are
-for development and cross-checks only. The item table with links to every conclusion audit is in
+Restriction in our own study: {{RESTRICTION}}. In plain words: gpufe results are for development and
+cross-checks only, and closing the plan did not change that. The item table with links to every conclusion audit is in
 [results/gpufe_verify/VERIFICATION.md](results/gpufe_verify/VERIFICATION.md); the plan with every pass rule is
 [docs/GPUFE_VERIFICATION_PLAN.md](docs/GPUFE_VERIFICATION_PLAN.md). The records were written in Traditional Chinese; each
 Markdown record carries a complete English translation first and the Chinese original below it. The status lines above are generated from
@@ -76,17 +79,23 @@ The checks were written for a cervical-spine implant study. The study models are
 
 ## The verification harness
 
-How a check becomes a claim, in five steps. See [harness/WORKFLOW.md](harness/WORKFLOW.md).
+How a check becomes a claim, in five steps, and how a plan ends. See [harness/WORKFLOW.md](harness/WORKFLOW.md).
 
 1. **Pre-register** the check: what is measured, the pass rule, and the predicted result, committed before the run.
 2. **Run through `gpufe/verify/regrun.sh`**: it refuses a run when the registration is not committed, when the solver
    code differs from the commit, or when the run name was used before; it records the code state before and after.
+   With `REGRUN_MIN_FREE_MIB` set, it also refuses while the card lacks free memory, and that refusal does not use up the name.
 3. **Audit the conclusion** in a fixed seven-part form (claim, method, data, background, logic, scale, what cannot be
    claimed) before the result is stated anywhere.
 4. **One status file** (`results/gpufe_verify/status.json`): `gpufe/verify/status.py --check` verifies that every passed
    item has a passing audit and that every record uses the generated count sentence.
 5. **Scan before every push** (`harness/scan_gate.sh`): the push stops on any hit (server paths, e-mail addresses,
    names that must not appear).
+
+Two additions that came from our own mistakes. `gpufe/verify/refine_check.py` refuses a refinement comparison in which the
+first increment is not refined (one of our development comparisons had missed an effect that sat only in the first
+increment). A plan can be **closed** with open items only by a written acceptance of each one: `status.json` then carries
+`closed`, `status.py --check` requires an acceptance text on every open item, and closing lifts no restriction.
 
 ## Repository layout
 
