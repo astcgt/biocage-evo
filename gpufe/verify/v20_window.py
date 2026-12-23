@@ -18,6 +18,7 @@ over all nodes (F_all, M_all: in a static step zero when the assembled forces co
 a dynamic step the summed inertia force of the deformable nodes, not a measure of convergence), with the largest rigid-body
 reaction force and moment as the scales (F_scale, M_scale); rigid_F, rigid_M: the largest residual of a free rigid-body
 degree of freedom (reaction + applied load + inertia). The sums are taken right after the Newton loop of the increment;
+stop_at=t ends the run after the increment that reaches time t (report key stop = 'stop_at t'; the states asked for with snap at that time are saved first);
 plot=1 writes the plot file case.xplt of the run (gpufe/xplt_write.py: nodal displacement, element stress and Lagrange
 strain at every increment) to the run directory, the input of the verdict programs (V19).
 plot=2 makes the same plot states but writes them to the null device, and checks at every increment that the call leaves
@@ -39,7 +40,7 @@ path, budget, tag = sys.argv[1], float(sys.argv[2]), sys.argv[3]
 OPT = dict(verbose=False, log_every=0)
 for a in sys.argv[4:]:
     k, v = a.split('=', 1); OPT[k] = json.loads(v)
-SNAP = OPT.pop('snap', []); RESUME = OPT.pop('resume', None); PLOT = OPT.pop('plot', 0); BAL = OPT.pop('balance', 0)
+SNAP = OPT.pop('snap', []); RESUME = OPT.pop('resume', None); PLOT = OPT.pop('plot', 0); BAL = OPT.pop('balance', 0); STOP_AT = OPT.pop('stop_at', None)
 RETIE = OPT.pop('retie_at', [])                                       # probe: form every tie again at these times (what a FEBio restart does to a tied-elastic contact with init_time)
 if RETIE == 'restart':                                                # the time of the FEBio restart, from the files of the split run: restart.feb beside the deck
     import xml.etree.ElementTree as _ET                               # names the window step, and that step is the last one of the deck; the restart time is
@@ -183,6 +184,7 @@ def on(sl, row):
             for p in sl.passes:
                 if p.kind == 'tied' and p.tied_done:
                     off = p.tie_off.clone(); p.tie(sl.x); rep.setdefault('retie', []).append(dict(t=sl.t, name=p.name, mean_abs_change_mm=(p.tie_off - off).abs().mean(0).tolist(), mean_change_mm=(p.tie_off - off).mean(0).tolist()))
+    if STOP_AT is not None and sl.t >= STOP_AT - 1e-9: raise Stop()
     if time.time() - t_run > budget: raise Stop()
 
 
@@ -218,7 +220,7 @@ def compare():
 
 
 try: s.run(on_increment=on, resume=torch.load(RESUME, map_location=s.dev) if RESUME else None); rep['stop'] = 'finished'
-except Stop: rep['stop'] = f'budget {budget} s'
+except Stop: rep['stop'] = f'stop_at {STOP_AT}' if (STOP_AT is not None and s.t >= STOP_AT - 1e-9) else f'budget {budget} s'
 except Exception as ex: rep['stop'] = repr(ex)[:400]
 for f in fh.values(): f.close()
 if PLOT == 2 and rep['stop'] == 'finished': state_check(s, controls=True)                      # controls again on the final state
