@@ -1,0 +1,312 @@
+{
+ "prereg": "results/method/fric/F13FRIC_PREREGISTRATION.md",
+ "scanned": "2026-12-23 10:08",
+ "designs": {
+  "p048": {
+   "insertion": {
+    "run_dir": "pilot_mu03G/p048_gpu5",
+    "normal": false,
+    "checkpoint": true
+   },
+   "windows": {
+    "extension": {
+     "full_newton": {
+      "state": "error",
+      "xplt": true
+     },
+     "small_step": {
+      "state": "normal",
+      "xplt": true
+     }
+    },
+    "flexion": {
+     "full_newton": {
+      "state": "error",
+      "xplt": true
+     },
+     "small_step": {
+      "state": "error",
+      "xplt": true
+     }
+    }
+   },
+   "result": {
+    "class_before": "[數值]/not-computable-both-laws",
+    "verdict": "open",
+    "cls": "[觀測]/cycles-not-run",
+    "reason": "8 圈運算沒有跑（PI 2026-12-08 第 20 題：8 圈內穩定或收斂中是通過的必要條件；不以缺席判通過）",
+    "friction": {
+     "verdict": "pass",
+     "open_reason": null,
+     "reasons": [],
+     "windows": {
+      "extension": {
+       "set": "pilot_mu03Grdt",
+       "eval_point": "ROM",
+       "post": 0.2095690052190044,
+       "u_h": 0.20956909551511615,
+       "small_step": true
+      },
+      "flexion": {
+       "set": "pilot_mu03GrN",
+       "eval_point": "1.5Nm",
+       "post": -0.24369213703162249,
+       "u_h": 0.243692988749314,
+       "small_step": false
+      }
+     }
+    },
+    "compression_under_friction": {
+     "holds": true,
+     "sustained_fric": 0.08849423131004812,
+     "peak_fric": {
+      "extension": 0.1416806997273529,
+      "flexion": 0.11168332784661557
+     },
+     "errors": {}
+    },
+    "left_open_list": false
+   }
+  },
+  "p115": {
+   "insertion": {
+    "run_dir": "pilot_mu03G/p115_gpu1",
+    "normal": false,
+    "checkpoint": true
+   },
+   "windows": {
+    "extension": {
+     "full_newton": {
+      "state": "normal",
+      "xplt": true
+     },
+     "small_step": {
+      "state": "never started",
+      "xplt": false
+     }
+    },
+    "flexion": {
+     "full_newton": {
+      "state": "error",
+      "xplt": true
+     },
+     "small_step": {
+      "state": "error",
+      "xplt": true
+     }
+    }
+   },
+   "result": {
+    "class_before": "[數值]/not-computable-both-laws",
+    "verdict": "open",
+    "cls": "[觀測]/cycles-not-run",
+    "reason": "8 圈運算沒有跑（PI 2026-12-08 第 20 題：8 圈內穩定或收斂中是通過的必要條件；不以缺席判通過）",
+    "friction": {
+     "verdict": "pass",
+     "open_reason": null,
+     "reasons": [],
+     "windows": {
+      "extension": {
+       "set": "pilot_mu03GrN",
+       "eval_point": "ROM",
+       "post": 0.2106526606904507,
+       "u_h": 0.2106527721343638,
+       "small_step": false
+      },
+      "flexion": {
+       "set": "pilot_mu03GrN",
+       "eval_point": "1.5Nm",
+       "post": -0.22120883947903905,
+       "u_h": 0.22120979762439646,
+       "small_step": false
+      }
+     }
+    },
+    "compression_under_friction": {
+     "holds": true,
+     "sustained_fric": 0.06480547161880727,
+     "peak_fric": {
+      "extension": 0.07366868753050866,
+      "flexion": 0.09174403672688486
+     },
+     "errors": {}
+    },
+    "left_open_list": false
+   }
+  },
+  "p003": {
+   "insertion": {
+    "run_dir": "pilot_mu03G/p003_gpu3",
+    "normal": false,
+    "checkpoint": true
+   },
+   "windows": {
+    "extension": {
+     "full_newton": {
+      "state": "error",
+      "xplt": true
+     },
+     "small_step": {
+      "state": "error",
+      "xplt": true
+     }
+    },
+    "flexion": {
+     "full_newton": {
+      "state": "error",
+      "xplt": true
+     },
+     "small_step": {
+      "state": "error",
+      "xplt": true
+     }
+    }
+   },
+   "result": {
+    "class_before": "[數值]/unstable-window",
+    "verdict": "fail",
+    "cls": "DESIGN/compression-under-friction",
+    "reason": "黏死窗口不穩定（window(s) ['extension']: spurious states dropped and the mom…），但真實摩擦窗口可用且壓縮已超過限值（持續 15 % 或峰值 25 %；PI 2026-12-14「會碰到這種收斂問題的設計都是不合格的設計，那就不需要解決，直接貼不合格標籤」）：p003 持續 12.1 %、峰值 extension 26.0 %、flexion 28.1 %",
+    "friction": {
+     "verdict": "fail",
+     "open_reason": null,
+     "reasons": [
+      "extension@ROM u_h 0.81 post 0.81"
+     ],
+     "windows": {
+      "extension": {
+       "set": "pilot_mu03Grdt",
+       "eval_point": "ROM",
+       "post": 0.8125009372805814,
+       "u_h": 0.8125080986875932,
+       "small_step": true
+      },
+      "flexion": {
+       "set": "pilot_mu03GrN",
+       "eval_point": "1.5Nm",
+       "post": -0.6799638381201788,
+       "u_h": 0.6799640091804827,
+       "small_step": false
+      }
+     }
+    },
+    "compression_under_friction": {
+     "holds": false,
+     "sustained_fric": 0.12114688629643508,
+     "peak_fric": {
+      "extension": 0.2604826848684294,
+      "flexion": 0.2810666023460283
+     },
+     "errors": {}
+    },
+    "left_open_list": true
+   }
+  },
+  "p027": {
+   "insertion": {
+    "run_dir": "pilot_mu03G/p027_gpu4",
+    "normal": false,
+    "checkpoint": true
+   },
+   "windows": {
+    "extension": {
+     "full_newton": {
+      "state": "error",
+      "xplt": true
+     },
+     "small_step": {
+      "state": "error",
+      "xplt": true
+     }
+    },
+    "flexion": {
+     "full_newton": {
+      "state": "error",
+      "xplt": true
+     },
+     "small_step": {
+      "state": "error",
+      "xplt": true
+     }
+    }
+   },
+   "result": {
+    "class_before": "[數值]/unstable-window",
+    "verdict": "open",
+    "cls": "[數值]/unstable-window",
+    "reason": "window(s) ['extension', 'AR_right']: spurious states dropped and the moment is not monotonic or the ramp did not end in a valid state (contact / element instability); recompute before any verdict",
+    "friction": {
+     "verdict": "open",
+     "open_reason": "extension stopped at 0.0 deg (negative jacobians); window(s) extension did not reach the intact ROM or 1.5 N m (or missing)",
+     "reasons": [],
+     "windows": {
+      "flexion": {
+       "set": "pilot_mu03GrN",
+       "eval_point": "1.5Nm",
+       "post": -0.7405190464155635,
+       "u_h": 0.7405194731296888,
+       "small_step": false
+      }
+     }
+    },
+    "compression_under_friction": {
+     "holds": null,
+     "sustained_fric": 0.1743819635102108,
+     "peak_fric": {
+      "flexion": 0.3599898487769399
+     },
+     "errors": {}
+    },
+    "left_open_list": false
+   }
+  }
+ },
+ "small_step_windows": [
+  {
+   "design": "p048",
+   "window": "extension"
+  },
+  {
+   "design": "p048",
+   "window": "flexion"
+  },
+  {
+   "design": "p115",
+   "window": "flexion"
+  },
+  {
+   "design": "p003",
+   "window": "extension"
+  },
+  {
+   "design": "p003",
+   "window": "flexion"
+  },
+  {
+   "design": "p027",
+   "window": "extension"
+  },
+  {
+   "design": "p027",
+   "window": "flexion"
+  }
+ ],
+ "gate2": {
+  "ok": false,
+  "rows_other_designs": 705,
+  "rows_that_differ": [
+   "physio_fric3 p131 p131_gpu1 extension",
+   "physio_fric5 p131 p131 extension",
+   "physio_fric5r p131 p131 extension",
+   "pilot_g56Gr p131 p131 extension",
+   "pilot_mu03r p131 p131 extension",
+   "pilot_mu03rN p131 p131 extension"
+  ],
+  "verdicts_that_differ": []
+ },
+ "n_left_open_list": 1,
+ "n_insertion_checkpoint": 4,
+ "verdict": "作廢",
+ "read": "2026-12-23 10:24",
+ "rule": "通過 = at least 2 of 4 designs left the open list; 算不出 = no insertion checkpoint; 作廢 = gate 2 failed"
+}
