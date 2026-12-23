@@ -1,0 +1,29 @@
+{
+ "base_mesh": "human_study/al/meshes/cage_A_axial_mix_d0.800.npz",
+ "fabrication": "interleave",
+ "solid": {
+  "op": "union",
+  "of": [
+   {
+    "op": "ring",
+    "outer": 0.0,
+    "inner": 0.8
+   }
+  ]
+ },
+ "phi": [
+  {
+   "where": {
+    "op": "face",
+    "side": "both",
+    "lo": 0.0,
+    "hi": 0.2
+   },
+   "value": 0.75,
+   "mode": "set"
+  }
+ ],
+ "source": "control arm R: random draw from the grammar",
+ "mechanism": null,
+ "name": "R-03"
+}

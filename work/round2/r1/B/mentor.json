@@ -1,0 +1,105 @@
+{
+ "role": "mentor",
+ "round": 1,
+ "batch": "r1",
+ "built": [
+  {
+   "idea_id": "I-01",
+   "spec_file": "work/round2/r1/B/mentor/I-01.spec.json",
+   "twin_spec_file": "work/round2/r1/B/mentor/I-01t.spec.json",
+   "repairs": [
+    "Realised lean: 0.2 mm (one lattice column) over 2.08 / 2.34 mm at the 0.5 mm height = 5.5 deg (front slots) and 4.8 deg (rear slots); 5.1 and 4.6 deg at 0.8 mm; twin 0 deg (verify.out). The card is therefore not void",
+    "S3 (one part): each slot is open only towards the window; a hard outer web keeps the frame in one piece",
+    "S5: struts 0.6 mm thick, 1.0 mm wide; foot pads 1.0 x 1.0 mm; neck 0.4 mm long, 2 layers high (3 layers in the rear slots at the 0.8 mm height)",
+    "Twin: the root and strut body move back 0.2 mm; a 0.2 mm hard boss on the front slot wall moves with them so that the neck keeps its length. Foot pads and contact area are identical",
+    "The rear slot wall is the idea's hard stop, 0.4 mm behind the foot pad. In the model it cannot act: the case builder defines no contact between parts of the cage",
+    "Grammar v0 limit: faces always follow the endplates and nothing can stick out, so the frame and the feet are level with the bone; the feet have no spring preload. The hard height therefore equals the local gap (minus soft layers) and can exceed the front entrance; insertion (S2) is not checked by the compiler and is unverified"
+   ],
+   "mechanism_kept": "Hard struts on thin necks stand in slots of a hard U frame with their feet 0.2 mm behind their roots, so moving the frame backward straightens them; a soft block between the two legs acts as the spring."
+  },
+  {
+   "idea_id": "I-03",
+   "spec_file": "work/round2/r1/B/mentor/I-03.spec.json",
+   "twin_spec_file": "work/round2/r1/B/mentor/I-03t.spec.json",
+   "repairs": [
+    "S4: ring 1.4 mm wide, rear beam about 2.4 mm deep, front open over 4.4 mm; void 0.52",
+    "Front section (x > 1.0 mm from the centroid): soft layer 0.8 mm on both faces, against the idea's 'thin soft pad on a lower front'; it must reach the bone, because a recessed face has no contact surface (C3)",
+    "Side pads: the undercut groove is kept as opening 0.6 mm, bottom 1.0 mm; the top 0.3 mm of soft material covers the full width, so no hard edge touches the bone there",
+    "Grammar v0 limit: faces always follow the endplates and nothing can stick out, so the rear beam takes the slope of the bone, not a slope of its own; the narrowing the idea relies on is absent in this gap (senior card). The hard height therefore equals the local gap (minus soft layers) and can exceed the front entrance; insertion (S2) is not checked by the compiler and is unverified"
+   ],
+   "mechanism_kept": "Hard material reaches both bones only on the rear beam; the front section touches through a thick soft layer and carries little load."
+  },
+  {
+   "idea_id": "I-08",
+   "spec_file": "work/round2/r1/B/mentor/I-08.spec.json",
+   "twin_spec_file": "work/round2/r1/B/mentor/I-08t.spec.json",
+   "repairs": [
+    "S4: the first draft was refused (compiler: S4_void, void 0.476 < 0.5; rear wall front edge at x = -1.8). Rear wall made 0.4 mm thinner and the ridge moved back 0.2 mm; void now 0.518",
+    "Ridge: crest 1.0 mm wide at x = -3.6 to -2.6 mm, about 0.8 mm in front of the rear edge at the midline, flanks 0.2 mm down per 0.4 mm = 27 deg, inside the 20-30 deg of the idea",
+    "Gasket: 0.3 mm soft over the full width, then a 0.4 mm groove with hard walls down to 0.6 mm",
+    "The pointed arch for printing on the front wall is left out: the compiler builds along Z (S5) and the part passes without it",
+    "Grammar v0 limit: faces always follow the endplates and nothing can stick out, so the ridge is a hard band level with the soft gasket, not a protruding crest. The hard height therefore equals the local gap (minus soft layers) and can exceed the front entrance; insertion (S2) is not checked by the compiler and is unverified"
+   ],
+   "mechanism_kept": "A hard cross ridge with sloped flanks bears on both bones in front of the rear edge, between soft gasket bands seated in a hard groove."
+  },
+  {
+   "idea_id": "I-10",
+   "spec_file": "work/round2/r1/B/mentor/I-10.spec.json",
+   "twin_spec_file": "work/round2/r1/B/mentor/I-10t.spec.json",
+   "repairs": [
+    "S4: a ring 2.0 mm wide (five bands of 0.4 mm) over the full height leaves too little void, so the hard ring narrows from 2.0 mm at the faces to 1.2 mm at mid-height in steps that pass S5; void 0.52-0.53 without counting the grooves",
+    "C2: the first draft was refused (compiler: C2_no_contact_over_void, 4 quads): the inner groove closed to one column at x = 2.1, |y| = 3.9 mm. One column per side and face of the inner lip was removed; the lip is still continuous",
+    "Grooves are rectangular, 0.4 mm wide and 0.4 mm deep, instead of 45 degree V grooves; soft lips are 0.6 mm deep; the undercut lip root is left out (0.4 mm bands leave no room, S5)",
+    "Twin: one 0.4 mm slot through the outer and the inner lip at x = 0 on the left and right, both faces; it removes 0.64 mm2 of 34.2 mm2 per face (1.9 %)",
+    "Grammar v0 limit: faces always follow the endplates and nothing can stick out, so the lips are level with the hard ridge and get no extra squeeze. The hard height therefore equals the local gap (minus soft layers) and can exceed the front entrance; insertion (S2) is not checked by the compiler and is unverified",
+    "Suction itself is not computed by the platform (senior card I-10); this is no reason for a rejection, but no outcome speaks for or against suction"
+   ],
+   "mechanism_kept": "Two continuous soft lips and a hard ridge enclose closed ring grooves on both faces; in the twin the same grooves are vented."
+  },
+  {
+   "idea_id": "I-11",
+   "spec_file": "work/round2/r1/B/mentor/I-11.spec.json",
+   "twin_spec_file": "work/round2/r1/B/mentor/I-11t.spec.json",
+   "repairs": [
+    "S3 (one part): the pivot ridge in its groove is a bonded hard neck, 0.6 mm long front to back, with a soft sleeve of 0.4 mm on each side; rocking is elastic, not a free joint",
+    "S5 (bridge of at most 2 mm): the soft spring pads reach inward to x = 1.8 and -2.0 mm so that the upper arm can be printed over the open slot; they end at the ring edge, not 1 mm inside it (an inset would leave an unsupported rim)",
+    "The slot is 0.6 mm high and follows the mid-height in six steps, because the grammar has no mid-height primitive; the pads have no free height above the slot, so there is no spring preload",
+    "Outside the pivot section the two hard arms touch nowhere, also not at edges or corners, at both heights (verify.out)",
+    "Twin: material change only, no voxel of the shape differs (verify.out)",
+    "Grammar v0 limit: faces always follow the endplates and nothing can stick out, so the 0.5 mm convexity of the outer faces is not built. The hard height therefore equals the local gap (minus soft layers) and can exceed the front entrance; insertion (S2) is not checked by the compiler and is unverified"
+   ],
+   "mechanism_kept": "Two hard ring-shaped arms rock on a hard pivot on each side and are held apart by soft pads at the front and rear, with their hard outer faces seated on the curved bone faces."
+  },
+  {
+   "idea_id": "I-16",
+   "spec_file": "work/round2/r1/B/mentor/I-16.spec.json",
+   "twin_spec_file": "work/round2/r1/B/mentor/I-16t.spec.json",
+   "repairs": [
+    "Gap slope under the peaks at the 0.5 mm height (verify.out; minus = gap widens towards the rear): rear peaks -3.6 deg, design front peaks -8.7 deg, twin front peaks -17.6 deg. To get this contrast the front peaks stand at 2.0-3.4 mm from the midline (at 4-5 mm the front slope is only about 3 deg), so the side arms run at 2.0-3.8 mm, further inward than in the sketch",
+    "Peaks: rear pair 1.4 x 2.6 mm, front pair 1.4 x 1.4 mm, soft cap 0.25 mm, flanks about 45 deg; the frame between them stays 0.6 mm clear of the bone. That is a C3 warning, wanted here: the frame has no contact surface",
+    "S5: one pair of soft printing feet (0.4 x 0.4 mm, 0.32 mm2 together, x = -1.2 mm) carries the frame on the lower face, identical in design and twin. They touch the lower bone and are not part of the idea",
+    "Soft lip only on the front 1.5 mm, 1.0 mm thick, to keep its share of the load low",
+    "Twin: front peaks moved 2.0 mm forward at the same lateral position; contact area identical; they stay clear of the lip, so nothing is displaced",
+    "Grammar v0 limit: faces always follow the endplates and nothing can stick out, so the peaks end at the bone surface. The hard height therefore equals the local gap (minus soft layers) and can exceed the front entrance; insertion (S2) is not checked by the compiler and is unverified"
+   ],
+   "mechanism_kept": "Only four capped hard peaks per face bear on the bone, at the rear and in the middle; the steep front slope meets only a thick soft lip on a low frame."
+  }
+ ],
+ "rejected": [],
+ "grammar_requests": [
+  "mid-height primitive: distance from the mid-surface or height as a fraction of the local column height (I-11 uses six stepped slabs, I-01 fixed neck heights)",
+  "inclined strut primitive with an angle (I-01 is a one-column step today; finer angles need a finer lattice)",
+  "surface offset relative to the endplate: protruding or independently curved faces with free height (I-01, I-08, I-10, I-11)",
+  "automatic printing supports below a recessed frame, reported separately from the design's contact area (I-16)",
+  "contact between parts of the cage (hard stops, sliding pivots): a limit of the case builder, not of the grammar (I-01, I-11)",
+  "fluid or negative pressure in a closed groove: a limit of the platform (I-10)"
+ ],
+ "self_checks": {
+  "compile": "all 12 specifications build at 0.8 and 0.5 mm (work/round2/r1/B/mentor/check.out; reports in work/round2/r1/B/mentor/build)",
+  "facts": "work/round2/r1/B/mentor/verify.out (script verify.py)",
+  "slopes": "work/round2/r1/B/mentor/slope_map.py",
+  "generator": "work/round2/r1/B/mentor/make_specs.py",
+  "not_checked": "S2 insertion, S6 strength, S7 height loss, S8 bone pressure and S10 interface shear are not tested by the compiler and I did not estimate them. Small hard sections to watch: the I-11 pivots (0.6 x 1.6 mm each side) and the I-01 necks. The case builder was not run on these files"
+ },
+ "summary_zh": "六個點子都寫成了可以製造的設計規格，每個點子另有一份拿掉關鍵機制的對照設計，共十二份。十二份在撐高 0.8 毫米和 0.5 毫米下都通過幾何檢查程式，沒有退回任何點子。目前還沒有跑任何力學模擬，所以不知道哪一個設計有效。\n主要修改如下。\n一、斜撐腳（I-01）：實際做出的傾斜是 0.2 毫米，約 4.6 到 5.5 度；對照設計是 0 度，兩個設計確實不同。\n二、後樑承重（I-03）：硬料只有後樑碰到骨頭，前段改用 0.8 毫米厚的軟層接觸。\n三、後方凸脊（I-08）：第一版的空間不足一半，被檢查程式退回；後壁改薄 0.4 毫米後通過。\n四、環形吸盤（I-10）：支架環在中間高度縮窄，才能保住一半以上的空間。平台不計算吸力，所以任何結果都不能說明吸盤有沒有用。\n五、曬衣夾（I-11）：支架必須是一整塊，所以支點是黏住的細頸，靠材料變形擺動，不是能自由轉動的關節。\n六、蛋盒承重峰（I-16）：前峰放在離中線 2.0 到 3.4 毫米處，對照設計的前峰所在坡度約 18 度，原設計約 9 度，差別才夠明顯。支架下方另加一對很小的軟料支撐腳，方便列印，兩個設計相同。\n共同的限制有三點。第一，目前的建模方法只能讓支架表面貼著骨頭走，做不出真正凸出的脊、唇或弧面。第二，支架內部零件互相碰撞不會被計算，所以硬擋塊在模擬裡不會發揮作用。第三，能不能從前方放入、強度、高度損失和骨頭壓力都還沒有檢查。"
+}

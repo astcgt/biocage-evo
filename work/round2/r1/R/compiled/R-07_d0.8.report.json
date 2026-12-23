@@ -1,0 +1,60 @@
+{
+ "name": "R-07",
+ "spec_sha256": "e00eb4b6785ac1121e69dc546d49e73b4de502b02f117aad886df9d2e19a1e4e",
+ "built": true,
+ "checks": {
+  "S3_one_part": {
+   "ok": true,
+   "islands_removed": 0,
+   "changed_fraction": 0.0
+  },
+  "S4_void": {
+   "ok": true,
+   "void_fraction_through_both_endplates": 0.5056,
+   "void_face_fraction_top": 0.482,
+   "void_face_fraction_bottom": 0.482,
+   "min_face_fraction_provisional": 0.25,
+   "void_fraction_volume": 0.5056,
+   "void_fraction_projected": 0.482,
+   "void_regions_touching_both_endplates": 1
+  },
+  "S5_min_feature": {
+   "ok": true,
+   "thin_elements": 0,
+   "fraction": 0.0,
+   "tolerance": 0.02
+  },
+  "S5_overhang": {
+   "ok": true,
+   "unsupported_elements": 0,
+   "bridged_elements": 0,
+   "max_bridge_mm": 2.0,
+   "fraction": 0.0,
+   "tolerance": 0.005
+  },
+  "C1_touches_both_endplates": {
+   "ok": true,
+   "top_columns": 1197,
+   "bottom_columns": 1197
+  },
+  "C2_no_contact_over_void": {
+   "ok": true,
+   "quads": 0
+  },
+  "C3_recessed_columns": {
+   "ok": true,
+   "warning": false,
+   "columns": 0
+  },
+  "repair_limit": {
+   "ok": true,
+   "limit": 0.02
+  }
+ },
+ "log": [],
+ "n_solid": 29925,
+ "mean_phi": 0.55,
+ "hard_fraction": 0.5419,
+ "mechanism": null,
+ "source": "control arm R: random draw from the grammar"
+}

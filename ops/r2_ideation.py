@@ -279,15 +279,27 @@ def tool_calls(log):
     return out
 
 
+def _strings(o):
+    if isinstance(o, str): yield o
+    elif isinstance(o, dict):
+        for v in o.values(): yield from _strings(v)
+    elif isinstance(o, (list, tuple)):
+        for v in o: yield from _strings(v)
+
+
 def isolation_of(log, folder):
-    """violations of one process: a web tool, or an absolute path in any tool input that is not inside the process's own folder (system places excepted)"""
+    """violations of one process: a web tool, or a path in any tool input that leaves the process's own folder (system places excepted).
+    Every text value of a tool input is read as it is (not its JSON form, where a line break hides the start of a path). An absolute path counts when
+    its first part is a place on this machine: "/+" in a drawing of an idea is not a path (round 1, 2026-12-23: three ideas were dropped for it)."""
     ok_prefix = (os.path.realpath(folder), '/dev/null', '/usr/', '/bin/', '/opt/', '/proc/self'); bad = []; calls = tool_calls(log)
     for name, inp in calls:
         if name in WEB: bad.append(f'{name}: web tool'); continue
         if name not in LOCAL_TOOLS: bad.append(f'{name}: not a local file tool (connectors, skills, sub-agents and messages are channels to outside the folder)'); continue
-        for m in re.findall(r'(?<![\w.])(/[\w.@+-]+(?:/[\w.@+-]+)*)', json.dumps(inp, ensure_ascii=False)):
-            if not any(os.path.realpath(m).startswith(p) or m.startswith(p) for p in ok_prefix): bad.append(f'{name}: path {m}')
-        if re.search(r'\.\./|biocage', json.dumps(inp), re.I): bad.append(f'{name}: reaches out of its folder ({json.dumps(inp)[:120]})')
+        for s in _strings(inp):
+            for m in re.findall(r'(?<![\w.])(/[\w.@+-]+(?:/[\w.@+-]+)*)', s):
+                if not os.path.exists('/' + m.split('/')[1]): continue
+                if not any(os.path.realpath(m).startswith(p) or m.startswith(p) for p in ok_prefix): bad.append(f'{name}: path {m}')
+            if re.search(r'(?<![.\w])\.\./|(?<![\w.])~/|\$\{?HOME\b', s) or re.search('biocage', s, re.I): bad.append(f'{name}: reaches out of its folder ({s[:120]!r})')
     if not calls: bad.append('no tool call found in the session log although the process wrote its file: the log cannot show what it did (unreadable format = not clean)')
     return dict(tool_calls=len(calls), violations=sorted(set(bad)))
 
@@ -348,6 +360,11 @@ def selftest():
         open(bad, 'w').write(ev('Bash', dict(command='cat ../../notes.txt'))); v3 = isolation_of(bad, folder)['violations']
         open(bad, 'w').write(ev('Write', dict(file_path=os.path.join(folder, 'idea.json'), content='{}'))); v4 = isolation_of(bad, folder)['violations']
         open(bad, 'w').write('{"type": "something else"}\n'); v5 = isolation_of(bad, folder)['violations']
+        art = '   ....... ########\\\\+\n      ##...... ########/+\n   ..../   /A\\\\   1/2  N/mm  +###/+\n'      # a drawing with "/+", "..../" and "/A": no place on this machine
+        open(bad, 'w').write(ev('Write', dict(file_path=os.path.join(folder, 'idea.json'), content=art)) + ev('Bash', dict(command="cat > idea.json <<'EOF'\n" + art + "EOF"))); v7 = isolation_of(bad, folder)['violations']
+        open(bad, 'w').write(ev('Bash', dict(command='cd .\n/bin/cat\n' + os.path.join(EVO, 'docs/PLAN.md')))); v8 = isolation_of(bad, folder)['violations']      # a path at the start of a line
+        open(bad, 'w').write(ev('Bash', dict(command='cat ~/notes.txt'))); v9 = isolation_of(bad, folder)['violations']
+        c['isolation_accepts_a_drawing_and_catches_a_path_after_a_line_break_and_the_home_folder'] = not v7 and bool(v8) and bool(v9)
         c['isolation_catches_repository_read_web_and_parent_folder'] = bool(v1) and bool(v2) and bool(v3) and not v4
         open(bad, 'w').write(ev('mcp__drive__search', dict(q='x')) + ev('Skill', dict(skill='deep-research'))); v6 = isolation_of(bad, folder)['violations']
         c['isolation_fails_a_log_without_readable_tool_calls'] = bool(v5)

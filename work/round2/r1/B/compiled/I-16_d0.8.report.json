@@ -1,0 +1,60 @@
+{
+ "name": "I-16",
+ "spec_sha256": "77515171dc5ec6bbbcd51732f0b40b8ed196885106cf768a56212c8b054361f0",
+ "built": true,
+ "checks": {
+  "S3_one_part": {
+   "ok": true,
+   "islands_removed": 0,
+   "changed_fraction": 0.0
+  },
+  "S4_void": {
+   "ok": true,
+   "void_fraction_through_both_endplates": 0.5447,
+   "void_face_fraction_top": 0.7845,
+   "void_face_fraction_bottom": 0.781,
+   "min_face_fraction_provisional": 0.25,
+   "void_fraction_volume": 0.5447,
+   "void_fraction_projected": 0.4989,
+   "void_regions_touching_both_endplates": 1
+  },
+  "S5_min_feature": {
+   "ok": true,
+   "thin_elements": 0,
+   "fraction": 0.0,
+   "tolerance": 0.02
+  },
+  "S5_overhang": {
+   "ok": true,
+   "unsupported_elements": 32,
+   "bridged_elements": 196,
+   "max_bridge_mm": 2.0,
+   "fraction": 0.0012,
+   "tolerance": 0.005
+  },
+  "C1_touches_both_endplates": {
+   "ok": true,
+   "top_columns": 498,
+   "bottom_columns": 506
+  },
+  "C2_no_contact_over_void": {
+   "ok": true,
+   "quads": 0
+  },
+  "C3_recessed_columns": {
+   "ok": true,
+   "warning": true,
+   "columns": 660
+  },
+  "repair_limit": {
+   "ok": true,
+   "limit": 0.02
+  }
+ },
+ "log": [],
+ "n_solid": 26118,
+ "mean_phi": 0.8484,
+ "hard_fraction": 0.8484,
+ "mechanism": "硬料承重點只放在凹形終板後段「越往後越窄」的坡面與中段近乎水平處，避開「越往後越高」的前段坡面，讓上下骨頭夾下來的合力朝前或接近零，而不是只靠摩擦力擋住往後滑。",
+ "source": "arm B, idea I-16"
+}

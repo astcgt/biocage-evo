@@ -1,0 +1,15 @@
+{
+ "idea_id": "I-01",
+ "hypothesis": "If the one-way struts convert a backward push into extra normal force (M), then mu_req of the design is lower than that of its twin with upright struts by more than 0.006.",
+ "ablation_twin": "Same frame, slots, soft filler, hinge necks, hard stop, foot pads (same size, same place on the bone) and materials. ONE change: every strut stands upright, its root directly under / over its foot pad (lean 0 deg), instead of the foot pad lying behind the root. Shift only the root and the strut body; keep strut thickness and hinge width.",
+ "primary_readout": "mu_req",
+ "predicted_direction": "lower",
+ "refutation": "M is refuted if the upright struts need less friction than the leaning ones. mu_req(design) - mu_req(twin) > +0.006 refutes M; < -0.006 confirms M; |difference| <= 0.006 (or a run not computable) is inconclusive and may not be reported as support. mu_req = the maximum over the windows of the tied screening at 0.5 mm, same pass for both.",
+ "learnt_if_confirmed": "The backward lean itself lowers the friction needed, so strut lean is a usable design variable.",
+ "learnt_if_refuted": "Leaning struts do not tighten under a backward push in this segment (or lose more normal force than they gain); any benefit of the idea comes from the frame or soft filler.",
+ "premise_and_limits": "Resolution: a strut about 2 mm high leaning 4-6 deg shifts by 0.14-0.21 mm, about one 0.2 mm lattice column (atan(0.2/2) = 5.7 deg). The mentor should state the realised lean; if it rounds to 0, design and twin are identical and the card is void. In the tied run the feet are glued, so M is seen only as a change of normal force and shear, not as real locking. M acts only against backward motion, whereas mu_req takes the worst window.",
+ "secondary_readouts_not_deciding": [
+  "posterior translation in extension (design only)",
+  "translation in flexion (design only)"
+ ]
+}

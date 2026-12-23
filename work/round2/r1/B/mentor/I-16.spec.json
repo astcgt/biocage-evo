@@ -1,0 +1,1825 @@
+{
+ "name": "I-16",
+ "base_mesh": "human_study/al/meshes/cage_A_axial_mix_d0.800.npz",
+ "fabrication": "interleave",
+ "solid": {
+  "op": "union",
+  "of": [
+   {
+    "op": "intersect",
+    "of": [
+     {
+      "op": "union",
+      "of": [
+       {
+        "op": "intersect",
+        "of": [
+         {
+          "op": "band",
+          "axis": "x",
+          "lo": -9,
+          "hi": -2.4
+         },
+         {
+          "op": "band",
+          "axis": "y",
+          "lo": -3.8,
+          "hi": 3.8
+         }
+        ]
+       },
+       {
+        "op": "intersect",
+        "of": [
+         {
+          "op": "band",
+          "axis": "x",
+          "lo": -9,
+          "hi": 9
+         },
+         {
+          "op": "union",
+          "of": [
+           {
+            "op": "band",
+            "axis": "y",
+            "lo": 2.0,
+            "hi": 3.8
+           },
+           {
+            "op": "band",
+            "axis": "y",
+            "lo": -3.8,
+            "hi": -2.0
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "op": "intersect",
+        "of": [
+         {
+          "op": "band",
+          "axis": "x",
+          "lo": 3.0,
+          "hi": 9
+         },
+         {
+          "op": "band",
+          "axis": "y",
+          "lo": -3.8,
+          "hi": 3.8
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "op": "face",
+      "side": "both",
+      "lo": 0.6,
+      "hi": 99
+     }
+    ]
+   },
+   {
+    "op": "intersect",
+    "of": [
+     {
+      "op": "union",
+      "of": [
+       {
+        "op": "intersect",
+        "of": [
+         {
+          "op": "intersect",
+          "of": [
+           {
+            "op": "band",
+            "axis": "x",
+            "lo": -4.0,
+            "hi": -2.6
+           },
+           {
+            "op": "union",
+            "of": [
+             {
+              "op": "band",
+              "axis": "y",
+              "lo": 1.0,
+              "hi": 3.6
+             },
+             {
+              "op": "band",
+              "axis": "y",
+              "lo": -3.6,
+              "hi": -1.0
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "op": "face",
+          "side": "both",
+          "lo": 0,
+          "hi": 0.25
+         }
+        ]
+       },
+       {
+        "op": "intersect",
+        "of": [
+         {
+          "op": "intersect",
+          "of": [
+           {
+            "op": "band",
+            "axis": "x",
+            "lo": -4.2,
+            "hi": -2.4
+           },
+           {
+            "op": "union",
+            "of": [
+             {
+              "op": "band",
+              "axis": "y",
+              "lo": 0.8,
+              "hi": 3.8
+             },
+             {
+              "op": "band",
+              "axis": "y",
+              "lo": -3.8,
+              "hi": -0.8
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "op": "face",
+          "side": "both",
+          "lo": 0.25,
+          "hi": 0.45
+         }
+        ]
+       },
+       {
+        "op": "intersect",
+        "of": [
+         {
+          "op": "intersect",
+          "of": [
+           {
+            "op": "band",
+            "axis": "x",
+            "lo": -4.4,
+            "hi": -2.2
+           },
+           {
+            "op": "union",
+            "of": [
+             {
+              "op": "band",
+              "axis": "y",
+              "lo": 0.6,
+              "hi": 4.0
+             },
+             {
+              "op": "band",
+              "axis": "y",
+              "lo": -4.0,
+              "hi": -0.6
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "op": "face",
+          "side": "both",
+          "lo": 0.45,
+          "hi": 0.6
+         }
+        ]
+       },
+       {
+        "op": "intersect",
+        "of": [
+         {
+          "op": "intersect",
+          "of": [
+           {
+            "op": "band",
+            "axis": "x",
+            "lo": -0.4,
+            "hi": 1.0
+           },
+           {
+            "op": "union",
+            "of": [
+             {
+              "op": "band",
+              "axis": "y",
+              "lo": 2.0,
+              "hi": 3.4
+             },
+             {
+              "op": "band",
+              "axis": "y",
+              "lo": -3.4,
+              "hi": -2.0
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "op": "face",
+          "side": "both",
+          "lo": 0,
+          "hi": 0.25
+         }
+        ]
+       },
+       {
+        "op": "intersect",
+        "of": [
+         {
+          "op": "intersect",
+          "of": [
+           {
+            "op": "band",
+            "axis": "x",
+            "lo": -0.6,
+            "hi": 1.2
+           },
+           {
+            "op": "union",
+            "of": [
+             {
+              "op": "band",
+              "axis": "y",
+              "lo": 1.8,
+              "hi": 3.6
+             },
+             {
+              "op": "band",
+              "axis": "y",
+              "lo": -3.6,
+              "hi": -1.8
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "op": "face",
+          "side": "both",
+          "lo": 0.25,
+          "hi": 0.45
+         }
+        ]
+       },
+       {
+        "op": "intersect",
+        "of": [
+         {
+          "op": "intersect",
+          "of": [
+           {
+            "op": "band",
+            "axis": "x",
+            "lo": -0.8,
+            "hi": 1.4
+           },
+           {
+            "op": "union",
+            "of": [
+             {
+              "op": "band",
+              "axis": "y",
+              "lo": 1.6,
+              "hi": 3.8
+             },
+             {
+              "op": "band",
+              "axis": "y",
+              "lo": -3.8,
+              "hi": -1.6
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "op": "face",
+          "side": "both",
+          "lo": 0.45,
+          "hi": 0.6
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "op": "union",
+      "of": [
+       {
+        "op": "intersect",
+        "of": [
+         {
+          "op": "band",
+          "axis": "x",
+          "lo": -9,
+          "hi": -2.4
+         },
+         {
+          "op": "band",
+          "axis": "y",
+          "lo": -3.8,
+          "hi": 3.8
+         }
+        ]
+       },
+       {
+        "op": "intersect",
+        "of": [
+         {
+          "op": "band",
+          "axis": "x",
+          "lo": -9,
+          "hi": 9
+         },
+         {
+          "op": "union",
+          "of": [
+           {
+            "op": "band",
+            "axis": "y",
+            "lo": 2.0,
+            "hi": 3.8
+           },
+           {
+            "op": "band",
+            "axis": "y",
+            "lo": -3.8,
+            "hi": -2.0
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "op": "intersect",
+        "of": [
+         {
+          "op": "band",
+          "axis": "x",
+          "lo": 3.0,
+          "hi": 9
+         },
+         {
+          "op": "band",
+          "axis": "y",
+          "lo": -3.8,
+          "hi": 3.8
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "op": "subtract",
+    "a": {
+     "op": "union",
+     "of": [
+      {
+       "op": "intersect",
+       "of": [
+        {
+         "op": "intersect",
+         "of": [
+          {
+           "op": "band",
+           "axis": "x",
+           "lo": 3.4,
+           "hi": 9
+          },
+          {
+           "op": "band",
+           "axis": "y",
+           "lo": -3.8,
+           "hi": 3.8
+          }
+         ]
+        },
+        {
+         "op": "face",
+         "side": "both",
+         "lo": 0,
+         "hi": 0.25
+        }
+       ]
+      },
+      {
+       "op": "intersect",
+       "of": [
+        {
+         "op": "intersect",
+         "of": [
+          {
+           "op": "band",
+           "axis": "x",
+           "lo": 3.2,
+           "hi": 9
+          },
+          {
+           "op": "band",
+           "axis": "y",
+           "lo": -3.8,
+           "hi": 3.8
+          }
+         ]
+        },
+        {
+         "op": "face",
+         "side": "both",
+         "lo": 0.25,
+         "hi": 0.45
+        }
+       ]
+      },
+      {
+       "op": "intersect",
+       "of": [
+        {
+         "op": "intersect",
+         "of": [
+          {
+           "op": "band",
+           "axis": "x",
+           "lo": 3.0,
+           "hi": 9
+          },
+          {
+           "op": "band",
+           "axis": "y",
+           "lo": -3.8,
+           "hi": 3.8
+          }
+         ]
+        },
+        {
+         "op": "face",
+         "side": "both",
+         "lo": 0.45,
+         "hi": 1.0
+        }
+       ]
+      }
+     ]
+    },
+    "b": {
+     "op": "union",
+     "of": [
+      {
+       "op": "intersect",
+       "of": [
+        {
+         "op": "intersect",
+         "of": [
+          {
+           "op": "band",
+           "axis": "x",
+           "lo": -4.0,
+           "hi": -2.6
+          },
+          {
+           "op": "union",
+           "of": [
+            {
+             "op": "band",
+             "axis": "y",
+             "lo": 1.0,
+             "hi": 3.6
+            },
+            {
+             "op": "band",
+             "axis": "y",
+             "lo": -3.6,
+             "hi": -1.0
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "op": "face",
+         "side": "both",
+         "lo": 0,
+         "hi": 0.25
+        }
+       ]
+      },
+      {
+       "op": "intersect",
+       "of": [
+        {
+         "op": "intersect",
+         "of": [
+          {
+           "op": "band",
+           "axis": "x",
+           "lo": -4.2,
+           "hi": -2.4
+          },
+          {
+           "op": "union",
+           "of": [
+            {
+             "op": "band",
+             "axis": "y",
+             "lo": 0.8,
+             "hi": 3.8
+            },
+            {
+             "op": "band",
+             "axis": "y",
+             "lo": -3.8,
+             "hi": -0.8
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "op": "face",
+         "side": "both",
+         "lo": 0.25,
+         "hi": 0.45
+        }
+       ]
+      },
+      {
+       "op": "intersect",
+       "of": [
+        {
+         "op": "intersect",
+         "of": [
+          {
+           "op": "band",
+           "axis": "x",
+           "lo": -4.4,
+           "hi": -2.2
+          },
+          {
+           "op": "union",
+           "of": [
+            {
+             "op": "band",
+             "axis": "y",
+             "lo": 0.6,
+             "hi": 4.0
+            },
+            {
+             "op": "band",
+             "axis": "y",
+             "lo": -4.0,
+             "hi": -0.6
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "op": "face",
+         "side": "both",
+         "lo": 0.45,
+         "hi": 0.6
+        }
+       ]
+      },
+      {
+       "op": "intersect",
+       "of": [
+        {
+         "op": "intersect",
+         "of": [
+          {
+           "op": "band",
+           "axis": "x",
+           "lo": -0.4,
+           "hi": 1.0
+          },
+          {
+           "op": "union",
+           "of": [
+            {
+             "op": "band",
+             "axis": "y",
+             "lo": 2.0,
+             "hi": 3.4
+            },
+            {
+             "op": "band",
+             "axis": "y",
+             "lo": -3.4,
+             "hi": -2.0
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "op": "face",
+         "side": "both",
+         "lo": 0,
+         "hi": 0.25
+        }
+       ]
+      },
+      {
+       "op": "intersect",
+       "of": [
+        {
+         "op": "intersect",
+         "of": [
+          {
+           "op": "band",
+           "axis": "x",
+           "lo": -0.6,
+           "hi": 1.2
+          },
+          {
+           "op": "union",
+           "of": [
+            {
+             "op": "band",
+             "axis": "y",
+             "lo": 1.8,
+             "hi": 3.6
+            },
+            {
+             "op": "band",
+             "axis": "y",
+             "lo": -3.6,
+             "hi": -1.8
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "op": "face",
+         "side": "both",
+         "lo": 0.25,
+         "hi": 0.45
+        }
+       ]
+      },
+      {
+       "op": "intersect",
+       "of": [
+        {
+         "op": "intersect",
+         "of": [
+          {
+           "op": "band",
+           "axis": "x",
+           "lo": -0.8,
+           "hi": 1.4
+          },
+          {
+           "op": "union",
+           "of": [
+            {
+             "op": "band",
+             "axis": "y",
+             "lo": 1.6,
+             "hi": 3.8
+            },
+            {
+             "op": "band",
+             "axis": "y",
+             "lo": -3.8,
+             "hi": -1.6
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "op": "face",
+         "side": "both",
+         "lo": 0.45,
+         "hi": 0.6
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "op": "union",
+    "of": [
+     {
+      "op": "intersect",
+      "of": [
+       {
+        "op": "intersect",
+        "of": [
+         {
+          "op": "band",
+          "axis": "x",
+          "lo": -1.4,
+          "hi": -1.0
+         },
+         {
+          "op": "union",
+          "of": [
+           {
+            "op": "band",
+            "axis": "y",
+            "lo": 2.6,
+            "hi": 3.0
+           },
+           {
+            "op": "band",
+            "axis": "y",
+            "lo": -3.0,
+            "hi": -2.6
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "op": "face",
+        "side": "bottom",
+        "lo": 0,
+        "hi": 0.25
+       }
+      ]
+     },
+     {
+      "op": "intersect",
+      "of": [
+       {
+        "op": "intersect",
+        "of": [
+         {
+          "op": "band",
+          "axis": "x",
+          "lo": -1.6,
+          "hi": -0.8
+         },
+         {
+          "op": "union",
+          "of": [
+           {
+            "op": "band",
+            "axis": "y",
+            "lo": 2.4,
+            "hi": 3.2
+           },
+           {
+            "op": "band",
+            "axis": "y",
+            "lo": -3.2,
+            "hi": -2.4
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "op": "face",
+        "side": "bottom",
+        "lo": 0.25,
+        "hi": 0.45
+       }
+      ]
+     },
+     {
+      "op": "intersect",
+      "of": [
+       {
+        "op": "intersect",
+        "of": [
+         {
+          "op": "band",
+          "axis": "x",
+          "lo": -1.8,
+          "hi": -0.6
+         },
+         {
+          "op": "union",
+          "of": [
+           {
+            "op": "band",
+            "axis": "y",
+            "lo": 2.2,
+            "hi": 3.4
+           },
+           {
+            "op": "band",
+            "axis": "y",
+            "lo": -3.4,
+            "hi": -2.2
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "op": "face",
+        "side": "bottom",
+        "lo": 0.45,
+        "hi": 0.6
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "phi": [
+  {
+   "where": {
+    "op": "intersect",
+    "of": [
+     {
+      "op": "union",
+      "of": [
+       {
+        "op": "intersect",
+        "of": [
+         {
+          "op": "intersect",
+          "of": [
+           {
+            "op": "band",
+            "axis": "x",
+            "lo": -1.4,
+            "hi": -1.0
+           },
+           {
+            "op": "union",
+            "of": [
+             {
+              "op": "band",
+              "axis": "y",
+              "lo": 2.6,
+              "hi": 3.0
+             },
+             {
+              "op": "band",
+              "axis": "y",
+              "lo": -3.0,
+              "hi": -2.6
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "op": "face",
+          "side": "bottom",
+          "lo": 0,
+          "hi": 0.25
+         }
+        ]
+       },
+       {
+        "op": "intersect",
+        "of": [
+         {
+          "op": "intersect",
+          "of": [
+           {
+            "op": "band",
+            "axis": "x",
+            "lo": -1.6,
+            "hi": -0.8
+           },
+           {
+            "op": "union",
+            "of": [
+             {
+              "op": "band",
+              "axis": "y",
+              "lo": 2.4,
+              "hi": 3.2
+             },
+             {
+              "op": "band",
+              "axis": "y",
+              "lo": -3.2,
+              "hi": -2.4
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "op": "face",
+          "side": "bottom",
+          "lo": 0.25,
+          "hi": 0.45
+         }
+        ]
+       },
+       {
+        "op": "intersect",
+        "of": [
+         {
+          "op": "intersect",
+          "of": [
+           {
+            "op": "band",
+            "axis": "x",
+            "lo": -1.8,
+            "hi": -0.6
+           },
+           {
+            "op": "union",
+            "of": [
+             {
+              "op": "band",
+              "axis": "y",
+              "lo": 2.2,
+              "hi": 3.4
+             },
+             {
+              "op": "band",
+              "axis": "y",
+              "lo": -3.4,
+              "hi": -2.2
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "op": "face",
+          "side": "bottom",
+          "lo": 0.45,
+          "hi": 0.6
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "op": "face",
+      "side": "bottom",
+      "lo": 0,
+      "hi": 0.6
+     }
+    ]
+   },
+   "value": 0.0,
+   "mode": "set"
+  },
+  {
+   "where": {
+    "op": "union",
+    "of": [
+     {
+      "op": "intersect",
+      "of": [
+       {
+        "op": "intersect",
+        "of": [
+         {
+          "op": "band",
+          "axis": "x",
+          "lo": -4.0,
+          "hi": -2.6
+         },
+         {
+          "op": "union",
+          "of": [
+           {
+            "op": "band",
+            "axis": "y",
+            "lo": 1.0,
+            "hi": 3.6
+           },
+           {
+            "op": "band",
+            "axis": "y",
+            "lo": -3.6,
+            "hi": -1.0
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "op": "face",
+        "side": "both",
+        "lo": 0,
+        "hi": 0.25
+       }
+      ]
+     },
+     {
+      "op": "intersect",
+      "of": [
+       {
+        "op": "intersect",
+        "of": [
+         {
+          "op": "band",
+          "axis": "x",
+          "lo": -4.2,
+          "hi": -2.4
+         },
+         {
+          "op": "union",
+          "of": [
+           {
+            "op": "band",
+            "axis": "y",
+            "lo": 0.8,
+            "hi": 3.8
+           },
+           {
+            "op": "band",
+            "axis": "y",
+            "lo": -3.8,
+            "hi": -0.8
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "op": "face",
+        "side": "both",
+        "lo": 0.25,
+        "hi": 0.45
+       }
+      ]
+     },
+     {
+      "op": "intersect",
+      "of": [
+       {
+        "op": "intersect",
+        "of": [
+         {
+          "op": "band",
+          "axis": "x",
+          "lo": -4.4,
+          "hi": -2.2
+         },
+         {
+          "op": "union",
+          "of": [
+           {
+            "op": "band",
+            "axis": "y",
+            "lo": 0.6,
+            "hi": 4.0
+           },
+           {
+            "op": "band",
+            "axis": "y",
+            "lo": -4.0,
+            "hi": -0.6
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "op": "face",
+        "side": "both",
+        "lo": 0.45,
+        "hi": 0.6
+       }
+      ]
+     },
+     {
+      "op": "intersect",
+      "of": [
+       {
+        "op": "intersect",
+        "of": [
+         {
+          "op": "band",
+          "axis": "x",
+          "lo": -0.4,
+          "hi": 1.0
+         },
+         {
+          "op": "union",
+          "of": [
+           {
+            "op": "band",
+            "axis": "y",
+            "lo": 2.0,
+            "hi": 3.4
+           },
+           {
+            "op": "band",
+            "axis": "y",
+            "lo": -3.4,
+            "hi": -2.0
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "op": "face",
+        "side": "both",
+        "lo": 0,
+        "hi": 0.25
+       }
+      ]
+     },
+     {
+      "op": "intersect",
+      "of": [
+       {
+        "op": "intersect",
+        "of": [
+         {
+          "op": "band",
+          "axis": "x",
+          "lo": -0.6,
+          "hi": 1.2
+         },
+         {
+          "op": "union",
+          "of": [
+           {
+            "op": "band",
+            "axis": "y",
+            "lo": 1.8,
+            "hi": 3.6
+           },
+           {
+            "op": "band",
+            "axis": "y",
+            "lo": -3.6,
+            "hi": -1.8
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "op": "face",
+        "side": "both",
+        "lo": 0.25,
+        "hi": 0.45
+       }
+      ]
+     },
+     {
+      "op": "intersect",
+      "of": [
+       {
+        "op": "intersect",
+        "of": [
+         {
+          "op": "band",
+          "axis": "x",
+          "lo": -0.8,
+          "hi": 1.4
+         },
+         {
+          "op": "union",
+          "of": [
+           {
+            "op": "band",
+            "axis": "y",
+            "lo": 1.6,
+            "hi": 3.8
+           },
+           {
+            "op": "band",
+            "axis": "y",
+            "lo": -3.8,
+            "hi": -1.6
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "op": "face",
+        "side": "both",
+        "lo": 0.45,
+        "hi": 0.6
+       }
+      ]
+     }
+    ]
+   },
+   "value": 1.0,
+   "mode": "set"
+  },
+  {
+   "where": {
+    "op": "intersect",
+    "of": [
+     {
+      "op": "union",
+      "of": [
+       {
+        "op": "intersect",
+        "of": [
+         {
+          "op": "intersect",
+          "of": [
+           {
+            "op": "band",
+            "axis": "x",
+            "lo": -4.0,
+            "hi": -2.6
+           },
+           {
+            "op": "union",
+            "of": [
+             {
+              "op": "band",
+              "axis": "y",
+              "lo": 1.0,
+              "hi": 3.6
+             },
+             {
+              "op": "band",
+              "axis": "y",
+              "lo": -3.6,
+              "hi": -1.0
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "op": "face",
+          "side": "both",
+          "lo": 0,
+          "hi": 0.25
+         }
+        ]
+       },
+       {
+        "op": "intersect",
+        "of": [
+         {
+          "op": "intersect",
+          "of": [
+           {
+            "op": "band",
+            "axis": "x",
+            "lo": -4.2,
+            "hi": -2.4
+           },
+           {
+            "op": "union",
+            "of": [
+             {
+              "op": "band",
+              "axis": "y",
+              "lo": 0.8,
+              "hi": 3.8
+             },
+             {
+              "op": "band",
+              "axis": "y",
+              "lo": -3.8,
+              "hi": -0.8
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "op": "face",
+          "side": "both",
+          "lo": 0.25,
+          "hi": 0.45
+         }
+        ]
+       },
+       {
+        "op": "intersect",
+        "of": [
+         {
+          "op": "intersect",
+          "of": [
+           {
+            "op": "band",
+            "axis": "x",
+            "lo": -4.4,
+            "hi": -2.2
+           },
+           {
+            "op": "union",
+            "of": [
+             {
+              "op": "band",
+              "axis": "y",
+              "lo": 0.6,
+              "hi": 4.0
+             },
+             {
+              "op": "band",
+              "axis": "y",
+              "lo": -4.0,
+              "hi": -0.6
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "op": "face",
+          "side": "both",
+          "lo": 0.45,
+          "hi": 0.6
+         }
+        ]
+       },
+       {
+        "op": "intersect",
+        "of": [
+         {
+          "op": "intersect",
+          "of": [
+           {
+            "op": "band",
+            "axis": "x",
+            "lo": -0.4,
+            "hi": 1.0
+           },
+           {
+            "op": "union",
+            "of": [
+             {
+              "op": "band",
+              "axis": "y",
+              "lo": 2.0,
+              "hi": 3.4
+             },
+             {
+              "op": "band",
+              "axis": "y",
+              "lo": -3.4,
+              "hi": -2.0
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "op": "face",
+          "side": "both",
+          "lo": 0,
+          "hi": 0.25
+         }
+        ]
+       },
+       {
+        "op": "intersect",
+        "of": [
+         {
+          "op": "intersect",
+          "of": [
+           {
+            "op": "band",
+            "axis": "x",
+            "lo": -0.6,
+            "hi": 1.2
+           },
+           {
+            "op": "union",
+            "of": [
+             {
+              "op": "band",
+              "axis": "y",
+              "lo": 1.8,
+              "hi": 3.6
+             },
+             {
+              "op": "band",
+              "axis": "y",
+              "lo": -3.6,
+              "hi": -1.8
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "op": "face",
+          "side": "both",
+          "lo": 0.25,
+          "hi": 0.45
+         }
+        ]
+       },
+       {
+        "op": "intersect",
+        "of": [
+         {
+          "op": "intersect",
+          "of": [
+           {
+            "op": "band",
+            "axis": "x",
+            "lo": -0.8,
+            "hi": 1.4
+           },
+           {
+            "op": "union",
+            "of": [
+             {
+              "op": "band",
+              "axis": "y",
+              "lo": 1.6,
+              "hi": 3.8
+             },
+             {
+              "op": "band",
+              "axis": "y",
+              "lo": -3.8,
+              "hi": -1.6
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "op": "face",
+          "side": "both",
+          "lo": 0.45,
+          "hi": 0.6
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "op": "face",
+      "side": "both",
+      "lo": 0,
+      "hi": 0.25
+     }
+    ]
+   },
+   "value": 0.0,
+   "mode": "set"
+  },
+  {
+   "where": {
+    "op": "subtract",
+    "a": {
+     "op": "union",
+     "of": [
+      {
+       "op": "intersect",
+       "of": [
+        {
+         "op": "intersect",
+         "of": [
+          {
+           "op": "band",
+           "axis": "x",
+           "lo": 3.4,
+           "hi": 9
+          },
+          {
+           "op": "band",
+           "axis": "y",
+           "lo": -3.8,
+           "hi": 3.8
+          }
+         ]
+        },
+        {
+         "op": "face",
+         "side": "both",
+         "lo": 0,
+         "hi": 0.25
+        }
+       ]
+      },
+      {
+       "op": "intersect",
+       "of": [
+        {
+         "op": "intersect",
+         "of": [
+          {
+           "op": "band",
+           "axis": "x",
+           "lo": 3.2,
+           "hi": 9
+          },
+          {
+           "op": "band",
+           "axis": "y",
+           "lo": -3.8,
+           "hi": 3.8
+          }
+         ]
+        },
+        {
+         "op": "face",
+         "side": "both",
+         "lo": 0.25,
+         "hi": 0.45
+        }
+       ]
+      },
+      {
+       "op": "intersect",
+       "of": [
+        {
+         "op": "intersect",
+         "of": [
+          {
+           "op": "band",
+           "axis": "x",
+           "lo": 3.0,
+           "hi": 9
+          },
+          {
+           "op": "band",
+           "axis": "y",
+           "lo": -3.8,
+           "hi": 3.8
+          }
+         ]
+        },
+        {
+         "op": "face",
+         "side": "both",
+         "lo": 0.45,
+         "hi": 1.0
+        }
+       ]
+      }
+     ]
+    },
+    "b": {
+     "op": "union",
+     "of": [
+      {
+       "op": "intersect",
+       "of": [
+        {
+         "op": "intersect",
+         "of": [
+          {
+           "op": "band",
+           "axis": "x",
+           "lo": -4.0,
+           "hi": -2.6
+          },
+          {
+           "op": "union",
+           "of": [
+            {
+             "op": "band",
+             "axis": "y",
+             "lo": 1.0,
+             "hi": 3.6
+            },
+            {
+             "op": "band",
+             "axis": "y",
+             "lo": -3.6,
+             "hi": -1.0
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "op": "face",
+         "side": "both",
+         "lo": 0,
+         "hi": 0.25
+        }
+       ]
+      },
+      {
+       "op": "intersect",
+       "of": [
+        {
+         "op": "intersect",
+         "of": [
+          {
+           "op": "band",
+           "axis": "x",
+           "lo": -4.2,
+           "hi": -2.4
+          },
+          {
+           "op": "union",
+           "of": [
+            {
+             "op": "band",
+             "axis": "y",
+             "lo": 0.8,
+             "hi": 3.8
+            },
+            {
+             "op": "band",
+             "axis": "y",
+             "lo": -3.8,
+             "hi": -0.8
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "op": "face",
+         "side": "both",
+         "lo": 0.25,
+         "hi": 0.45
+        }
+       ]
+      },
+      {
+       "op": "intersect",
+       "of": [
+        {
+         "op": "intersect",
+         "of": [
+          {
+           "op": "band",
+           "axis": "x",
+           "lo": -4.4,
+           "hi": -2.2
+          },
+          {
+           "op": "union",
+           "of": [
+            {
+             "op": "band",
+             "axis": "y",
+             "lo": 0.6,
+             "hi": 4.0
+            },
+            {
+             "op": "band",
+             "axis": "y",
+             "lo": -4.0,
+             "hi": -0.6
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "op": "face",
+         "side": "both",
+         "lo": 0.45,
+         "hi": 0.6
+        }
+       ]
+      },
+      {
+       "op": "intersect",
+       "of": [
+        {
+         "op": "intersect",
+         "of": [
+          {
+           "op": "band",
+           "axis": "x",
+           "lo": -0.4,
+           "hi": 1.0
+          },
+          {
+           "op": "union",
+           "of": [
+            {
+             "op": "band",
+             "axis": "y",
+             "lo": 2.0,
+             "hi": 3.4
+            },
+            {
+             "op": "band",
+             "axis": "y",
+             "lo": -3.4,
+             "hi": -2.0
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "op": "face",
+         "side": "both",
+         "lo": 0,
+         "hi": 0.25
+        }
+       ]
+      },
+      {
+       "op": "intersect",
+       "of": [
+        {
+         "op": "intersect",
+         "of": [
+          {
+           "op": "band",
+           "axis": "x",
+           "lo": -0.6,
+           "hi": 1.2
+          },
+          {
+           "op": "union",
+           "of": [
+            {
+             "op": "band",
+             "axis": "y",
+             "lo": 1.8,
+             "hi": 3.6
+            },
+            {
+             "op": "band",
+             "axis": "y",
+             "lo": -3.6,
+             "hi": -1.8
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "op": "face",
+         "side": "both",
+         "lo": 0.25,
+         "hi": 0.45
+        }
+       ]
+      },
+      {
+       "op": "intersect",
+       "of": [
+        {
+         "op": "intersect",
+         "of": [
+          {
+           "op": "band",
+           "axis": "x",
+           "lo": -0.8,
+           "hi": 1.4
+          },
+          {
+           "op": "union",
+           "of": [
+            {
+             "op": "band",
+             "axis": "y",
+             "lo": 1.6,
+             "hi": 3.8
+            },
+            {
+             "op": "band",
+             "axis": "y",
+             "lo": -3.8,
+             "hi": -1.6
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "op": "face",
+         "side": "both",
+         "lo": 0.45,
+         "hi": 0.6
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "value": 0.0,
+   "mode": "set"
+  }
+ ],
+ "mechanism": "硬料承重點只放在凹形終板後段「越往後越窄」的坡面與中段近乎水平處，避開「越往後越高」的前段坡面，讓上下骨頭夾下來的合力朝前或接近零，而不是只靠摩擦力擋住往後滑。",
+ "source": "arm B, idea I-16"
+}

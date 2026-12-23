@@ -1,0 +1,60 @@
+{
+ "name": "I-10t",
+ "spec_sha256": "6f87a964131de8e81c8dd499c1e6268a1902080b77ca6e997a2518973426728f",
+ "built": true,
+ "checks": {
+  "S3_one_part": {
+   "ok": true,
+   "islands_removed": 0,
+   "changed_fraction": 0.0
+  },
+  "S4_void": {
+   "ok": true,
+   "void_fraction_through_both_endplates": 0.5466,
+   "void_face_fraction_top": 0.4976,
+   "void_face_fraction_bottom": 0.4976,
+   "min_face_fraction_provisional": 0.25,
+   "void_fraction_volume": 0.5688,
+   "void_fraction_projected": 0.3799,
+   "void_regions_touching_both_endplates": 1
+  },
+  "S5_min_feature": {
+   "ok": true,
+   "thin_elements": 56,
+   "fraction": 0.0021,
+   "tolerance": 0.02
+  },
+  "S5_overhang": {
+   "ok": true,
+   "unsupported_elements": 35,
+   "bridged_elements": 45,
+   "max_bridge_mm": 2.0,
+   "fraction": 0.0013,
+   "tolerance": 0.005
+  },
+  "C1_touches_both_endplates": {
+   "ok": true,
+   "top_columns": 838,
+   "bottom_columns": 838
+  },
+  "C2_no_contact_over_void": {
+   "ok": true,
+   "quads": 0
+  },
+  "C3_recessed_columns": {
+   "ok": true,
+   "warning": true,
+   "columns": 595
+  },
+  "repair_limit": {
+   "ok": true,
+   "limit": 0.02
+  }
+ },
+ "log": [],
+ "n_solid": 26157,
+ "mean_phi": 0.8621,
+ "hard_fraction": 0.8621,
+ "mechanism": "Ablation twin of I-10: same ring, ridge, lips and grooves; every groove is vented by one 0.4 mm slot through each lip on the left and on the right.",
+ "source": "arm B, idea I-10"
+}

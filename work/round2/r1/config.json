@@ -1,0 +1,93 @@
+{
+ "batch": "r1",
+ "round": 1,
+ "created": "2026-12-23T07:50:02",
+ "test": false,
+ "heights": {
+  "reference": 0.8,
+  "loosened": 0.5
+ },
+ "sets": {
+  "insertion": "pilot_mu03_r2G",
+  "tied_prerun": "r2_tied_prerun",
+  "tied_split": "r2_tied_split",
+  "window": "pilot_mu03_r2GrN"
+ },
+ "windows": "extension flexion",
+ "base_family": "axial_mix",
+ "grammar_genes": {
+  "E_hard": 625.0,
+  "E_soft": 5.15,
+  "theta": 0.34,
+  "rule": "medians of the baseline archive (149 designs); the same for every grammar design",
+  "decided_by": "implementer; signed by the PI 2026-12-23 (platform pending item 85 (b))"
+ },
+ "arm_A": {
+  "n_candidates": 4000,
+  "seed": 1
+ },
+ "arm_R": {
+  "n": 7,
+  "seed": 2001
+ },
+ "arm_B": {
+  "n_naive": 14,
+  "lot_n": 7,
+  "min_new": 3,
+  "per_tag_cap": 2,
+  "replacements_max": 4,
+  "seed": 2001,
+  "cues": [
+   "a finger trap toy",
+   "a snow shoe",
+   "a dovetail drawer joint",
+   "a stone in a rock crevice",
+   "a keystone in an arch",
+   "a shoe insole",
+   "a sandbag",
+   "a jar lid",
+   "a climbing cam",
+   "a suction cup",
+   "a clothes peg",
+   "a door wedge",
+   "an umbrella",
+   "a bottle cork",
+   "a tent peg",
+   "an egg carton",
+   "a zip tie",
+   "a wall plug (expansion anchor)",
+   "a toggle bolt",
+   "a rubber door stop",
+   "a snap button",
+   "a bookend"
+  ],
+  "iso_root": "/raid/jupyter-alz.ee09/projects/claude-work/r2_isolation",
+  "models": {
+   "naive": "medium",
+   "tagger": "small",
+   "senior": "large",
+   "mentor": "large"
+  }
+ },
+ "lanes": {
+  "max_alive": 5,
+  "gpu_order": [
+   3,
+   5,
+   4,
+   1,
+   6
+  ],
+  "gpu_never": [
+   0,
+   2
+  ]
+ },
+ "not_fixed_by_the_preregistration": [
+  "models of the roles",
+  "analogy cues and their order",
+  "seeds (2000 + round number)",
+  "material genes of grammar designs",
+  "base family of the lattice (axial_mix)"
+ ]
+}

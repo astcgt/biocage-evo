@@ -1,0 +1,50 @@
+{
+ "written": "2026-12-23 08:11:36",
+ "batch": "r1",
+ "what": "note on the first (and only) result of arm B of round 1; no file under B/ was changed after the step ended at 08:04:57; no role process was started again; no simulation, no case id and no deck exists for this batch at the time of this note",
+ "result": {
+  "naive_processes": 18,
+  "ideas": 18,
+  "kept_by_the_cap": 6,
+  "cards": 6,
+  "specifications": 6,
+  "mentor_rejections": 0,
+  "left_the_draw_for_a_changed_tag": [
+   "I-11",
+   "I-16"
+  ],
+  "designs_of_arm_B": 4,
+  "wanted": 7,
+  "audit_lane_designs": 0
+ },
+ "cause_1_tags": {
+  "fact": "13 of 18 ideas carry the tag \"wedge self-locking\"; the cap allows 2 ideas for one tag",
+  "reading": "the mechanism sentences of at least 11 ideas say the same thing (load only on the rear slope of the endplate hollow, where the gap narrows to the rear) whatever the cue was; so the ideas are alike, and the tagger is not the only cause. Not separated by a measurement.",
+  "note": "the tagger was not run again"
+ },
+ "cause_2_isolation_rule": {
+  "fact": "the isolation check marked naive_I-02, naive_I-04 and naive_I-18 as not isolated; all three are false alarms",
+  "detail": "the path rule read \"/+\" in the drawing of the idea (field sketch) as an absolute path; each of the three processes made one tool call that wrote only its own idea.json",
+  "effect_replayed_in_memory": "with the three counted as clean the cap keeps I-01, I-02, I-08, I-10, I-11, I-16, I-18 (7 ideas) in place of I-01, I-03, I-08, I-10, I-11, I-16 (6): I-02 would stand where I-03 stands (the same mechanism), and I-18 (the only idea tagged \"load-path steering\") was lost; so the false alarms cost at most one design",
+  "rule_corrected": "ops/r2_ideation.py isolation_of (for later batches): text values read as they are, a path counts when its first part is a place on this machine; it now also finds a path at the start of a line, which the old rule missed; self-test cases added. With the corrected rule 42 of 42 processes of this batch are clean (computed in memory; B/isolation.json is the record of the first run and is not rewritten)",
+  "consequence_for_the_process_check": "ops/r2_round.py check reads the field passed of B/isolation.json and so reports FAIL for this batch, although no idea of a marked process reached the draw"
+ },
+ "observed_mentor_reuse": {
+  "fact": "the mentor of this batch read files of the rehearsal batch (3 tool calls: the rehearsal mentor generator script, its specifications and its check scripts) and ops/r2_ideation.py; it needed 379 s against 2264 s in the rehearsal",
+  "check": "no specification of this batch equals a rehearsal specification (solid and phi compared); distance of every mesh of this batch to every rehearsal mesh is 1.61 or more on the frozen descriptor scale (novelty floor 0.9074); the four kept designs come from cues that the rehearsal did not use",
+  "reading": "reuse of tools, not of designs; the naive and tagger processes could not read the rehearsal (isolation)"
+ },
+ "senior_web_use": "2 web searches (suction cup adhesion on wet porous surfaces; endplate permeability): no project or person name in the queries; the senior role has the web tools by design",
+ "mentor_remarks_on_limits": "see B/mentor.json: the modelling route cannot make a ridge, lip or dome that stands out of the surface; contact between parts of the cage is not computed; suction is not computed, so no result can show whether the suction idea (I-10) works",
+ "options_before_the_first_FEBio_start": [
+  "keep arm B at 4 designs (the result as it is; default)",
+  "on the order of the PI: one more senior and mentor start for idea I-18 only (labelled as a second start after a program defect), at most one more design",
+  "no new draw, no new naive process and no new tag in any case"
+ ],
+ "arms": {
+  "R": 7,
+  "B": 4,
+  "audit_lane": 0,
+  "A": "not proposed yet (runs at the start of the lanes)"
+ }
+}

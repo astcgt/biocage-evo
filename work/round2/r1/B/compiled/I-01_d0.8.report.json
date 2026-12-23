@@ -1,0 +1,60 @@
+{
+ "name": "I-01",
+ "spec_sha256": "f592d1219c8cec0379c08ff9616fdcc22894d517c35fd0464980e7851b06e700",
+ "built": true,
+ "checks": {
+  "S3_one_part": {
+   "ok": true,
+   "islands_removed": 0,
+   "changed_fraction": 0.0
+  },
+  "S4_void": {
+   "ok": true,
+   "void_fraction_through_both_endplates": 0.6298,
+   "void_face_fraction_top": 0.5911,
+   "void_face_fraction_bottom": 0.5911,
+   "min_face_fraction_provisional": 0.25,
+   "void_fraction_volume": 0.6298,
+   "void_fraction_projected": 0.5565,
+   "void_regions_touching_both_endplates": 1
+  },
+  "S5_min_feature": {
+   "ok": true,
+   "thin_elements": 2,
+   "fraction": 0.0001,
+   "tolerance": 0.02
+  },
+  "S5_overhang": {
+   "ok": true,
+   "unsupported_elements": 0,
+   "bridged_elements": 36,
+   "max_bridge_mm": 2.0,
+   "fraction": 0.0,
+   "tolerance": 0.005
+  },
+  "C1_touches_both_endplates": {
+   "ok": true,
+   "top_columns": 945,
+   "bottom_columns": 945
+  },
+  "C2_no_contact_over_void": {
+   "ok": true,
+   "quads": 0
+  },
+  "C3_recessed_columns": {
+   "ok": true,
+   "warning": true,
+   "columns": 80
+  },
+  "repair_limit": {
+   "ok": true,
+   "limit": 0.02
+  }
+ },
+ "log": [],
+ "n_solid": 23787,
+ "mean_phi": 0.961,
+ "hard_fraction": 0.961,
+ "mechanism": "靠單向自鎖的斜撐楔緊（sprag，像單向離合器）：斜撐腳的腳尖朝後上、後下斜出，支架一想後退，腳根就往腳尖正下方靠，撐腳想變高卻被兩塊骨頭擋住，正向力隨後推力一起增加；只要撐腳與骨面法線的夾角小於摩擦角（tanθ < μ），後推再大也只會夾得更緊而不會滑。",
+ "source": "arm B, idea I-01"
+}

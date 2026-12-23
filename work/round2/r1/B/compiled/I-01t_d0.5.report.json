@@ -1,0 +1,60 @@
+{
+ "name": "I-01t",
+ "spec_sha256": "f42dea6a8989a93b17e5fc96c7a119b8def0fd895818887ed758bbefd033e384",
+ "built": true,
+ "checks": {
+  "S3_one_part": {
+   "ok": true,
+   "islands_removed": 0,
+   "changed_fraction": 0.0
+  },
+  "S4_void": {
+   "ok": true,
+   "void_fraction_through_both_endplates": 0.6335,
+   "void_face_fraction_top": 0.5911,
+   "void_face_fraction_bottom": 0.5911,
+   "min_face_fraction_provisional": 0.25,
+   "void_fraction_volume": 0.6335,
+   "void_fraction_projected": 0.5565,
+   "void_regions_touching_both_endplates": 1
+  },
+  "S5_min_feature": {
+   "ok": true,
+   "thin_elements": 0,
+   "fraction": 0.0,
+   "tolerance": 0.02
+  },
+  "S5_overhang": {
+   "ok": true,
+   "unsupported_elements": 0,
+   "bridged_elements": 18,
+   "max_bridge_mm": 2.0,
+   "fraction": 0.0,
+   "tolerance": 0.005
+  },
+  "C1_touches_both_endplates": {
+   "ok": true,
+   "top_columns": 945,
+   "bottom_columns": 945
+  },
+  "C2_no_contact_over_void": {
+   "ok": true,
+   "quads": 0
+  },
+  "C3_recessed_columns": {
+   "ok": true,
+   "warning": true,
+   "columns": 80
+  },
+  "repair_limit": {
+   "ok": true,
+   "limit": 0.02
+  }
+ },
+ "log": [],
+ "n_solid": 21827,
+ "mean_phi": 0.973,
+ "hard_fraction": 0.973,
+ "mechanism": "Ablation twin of I-01: same frame, slots, soft filler, necks and foot pads; every strut stands upright, its root directly under or over its foot pad.",
+ "source": "arm B, idea I-01"
+}

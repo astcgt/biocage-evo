@@ -1,0 +1,16 @@
+{
+ "idea_id": "I-08",
+ "hypothesis": "If a hard cross ridge seated in front of the rear edge must climb to move back (M), then mu_req of the design is lower than that of its twin without the hard ridge by more than 0.006.",
+ "ablation_twin": "Same frame, window, gasket and materials. ONE change: in the band of the ridge (upper and lower faces) the hard crest is replaced by the same soft gasket, with the same thickness, as on the neighbouring faces; the hard frame underneath continues at its normal height.",
+ "primary_readout": "mu_req",
+ "predicted_direction": "lower",
+ "refutation": "M is refuted if the twin with a soft band instead of the ridge needs less friction. mu_req(design) - mu_req(twin) > +0.006 refutes M; < -0.006 confirms M; |difference| <= 0.006 (or a run not computable) is inconclusive and may not be reported as support. mu_req = the maximum over the windows of the tied screening at 0.5 mm, same pass for both.",
+ "learnt_if_confirmed": "A hard rear cross ridge lowers the friction needed; its position and width deserve a parameter study.",
+ "learnt_if_refuted": "The hard ridge does not act as a catch in this segment; concentrating load on it is worse than an even soft seat.",
+ "premise_and_limits": "At the 0.5 mm height the C3-C4 gap over the usable footprint narrows towards posterior in only 3.1 % of the columns and in 0 % of the rear third; it widens towards posterior by 9.6 deg on average, deepest column at the rear edge (x -4.28 mm) (work/agents/senior/gap_profile_r1.txt). No rear rim lies inside the footprint, so there is no net edge to climb in this model. Grammar v0 cannot make a crest that sticks out beyond the bone face: the ridge can only be a hard band reaching the face between soft bands. A confirmation would show the effect of that hard band, not proof of a catch behind a rim.",
+ "secondary_readouts_not_deciding": [
+  "posterior translation in extension (design only)",
+  "translation in flexion (design only)",
+  "required interface shear (design only)"
+ ]
+}

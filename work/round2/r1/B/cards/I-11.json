@@ -1,0 +1,16 @@
+{
+ "idea_id": "I-11",
+ "hypothesis": "If two arms that rock on a pivot and are spread by soft springs keep the faces seated in the bone hollows (M), then mu_req of the design is lower than that of its twin with locked arms by more than 0.006.",
+ "ablation_twin": "Same outer faces, outline, window and pivot position. ONE change (material only): the soft pads between the arms at the front and rear and the soft sleeve around the pivots become hard, so the two arms are one rigid block that can neither rock nor spring. No geometry changes.",
+ "primary_readout": "mu_req",
+ "predicted_direction": "lower",
+ "refutation": "M is refuted if the locked block needs less friction than the rocking arms. mu_req(design) - mu_req(twin) > +0.006 refutes M; < -0.006 confirms M; |difference| <= 0.006 (or a run not computable) is inconclusive and may not be reported as support. mu_req = the maximum over the windows of the tied screening at 0.5 mm, same pass for both.",
+ "learnt_if_confirmed": "Rocking, spring-loaded arms lower the friction needed: internal compliance is worth keeping between hard faces.",
+ "learnt_if_refuted": "Rocking and springing do not help; a rigid block with the same faces holds at least as well, and the pivots can be dropped.",
+ "premise_and_limits": "At the 0.5 mm height the C3-C4 gap over the usable footprint narrows towards posterior in only 3.1 % of the columns and in 0 % of the rear third; it widens towards posterior by 9.6 deg on average, deepest column at the rear edge (x -4.28 mm) (work/agents/senior/gap_profile_r1.txt). The twin keeps the outer faces, so the card tests the rocking / spring part of the idea, not the claim that the faces must climb out of a hollow; that claim lacks its rear slope here. Grammar v0 faces always follow the bone, so the 0.5 mm convexity cannot be built as an independent shape. Any slot clearance at the pivot must be the same in both.",
+ "secondary_readouts_not_deciding": [
+  "posterior translation in extension (design only)",
+  "translation in flexion (design only)",
+  "required interface shear (design only)"
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "name": "I-03",
+ "base_mesh": "human_study/al/meshes/cage_A_axial_mix_d0.800.npz",
+ "fabrication": "interleave",
+ "solid": {
+  "op": "subtract",
+  "a": {
+   "op": "union",
+   "of": [
+    {
+     "op": "ring",
+     "outer": 0.0,
+     "inner": 1.4
+    },
+    {
+     "op": "intersect",
+     "of": [
+      {
+       "op": "band",
+       "axis": "x",
+       "lo": -9,
+       "hi": -2.0
+      },
+      {
+       "op": "band",
+       "axis": "y",
+       "lo": -9,
+       "hi": 9
+      }
+     ]
+    }
+   ]
+  },
+  "b": {
+   "op": "intersect",
+   "of": [
+    {
+     "op": "band",
+     "axis": "x",
+     "lo": 1.4,
+     "hi": 9
+    },
+    {
+     "op": "band",
+     "axis": "y",
+     "lo": -2.2,
+     "hi": 2.2
+    }
+   ]
+  }
+ },
+ "phi": [
+  {
+   "where": {
+    "op": "intersect",
+    "of": [
+     {
+      "op": "band",
+      "axis": "x",
+      "lo": -2.0,
+      "hi": 1.0
+     },
+     {
+      "op": "union",
+      "of": [
+       {
+        "op": "face",
+        "side": "both",
+        "lo": 0,
+        "hi": 0.3
+       },
+       {
+        "op": "intersect",
+        "of": [
+         {
+          "op": "ring",
+          "outer": 0.4,
+          "inner": 1.0
+         },
+         {
+          "op": "face",
+          "side": "both",
+          "lo": 0.3,
+          "hi": 0.6
+         }
+        ]
+       },
+       {
+        "op": "intersect",
+        "of": [
+         {
+          "op": "ring",
+          "outer": 0.2,
+          "inner": 1.2
+         },
+         {
+          "op": "face",
+          "side": "both",
+          "lo": 0.6,
+          "hi": 0.9
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "value": 0.0,
+   "mode": "set"
+  },
+  {
+   "where": {
+    "op": "intersect",
+    "of": [
+     {
+      "op": "band",
+      "axis": "x",
+      "lo": 1.0,
+      "hi": 9
+     },
+     {
+      "op": "face",
+      "side": "both",
+      "lo": 0,
+      "hi": 0.8
+     }
+    ]
+   },
+   "value": 0.0,
+   "mode": "set"
+  }
+ ],
+ "mechanism": "硬料只在上下骨面凹窩的「後半坡」承重，那裡的骨間隙往後越來越窄（局部斜度與整體前窄後寬相反），所以骨頭夾得越緊，法向力往前的分量越大，像鳩尾斜面一樣擋住支架往後滑。",
+ "source": "arm B, idea I-03"
+}

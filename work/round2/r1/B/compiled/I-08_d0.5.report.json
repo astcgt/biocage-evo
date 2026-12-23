@@ -1,0 +1,60 @@
+{
+ "name": "I-08",
+ "spec_sha256": "f08c51b61850993272f69a1a0120ded6c22e2e13e9553b427ddb47e5b4ef6026",
+ "built": true,
+ "checks": {
+  "S3_one_part": {
+   "ok": true,
+   "islands_removed": 0,
+   "changed_fraction": 0.0
+  },
+  "S4_void": {
+   "ok": true,
+   "void_fraction_through_both_endplates": 0.5185,
+   "void_face_fraction_top": 0.5097,
+   "void_face_fraction_bottom": 0.5097,
+   "min_face_fraction_provisional": 0.25,
+   "void_fraction_volume": 0.5185,
+   "void_fraction_projected": 0.5097,
+   "void_regions_touching_both_endplates": 1
+  },
+  "S5_min_feature": {
+   "ok": true,
+   "thin_elements": 0,
+   "fraction": 0.0,
+   "tolerance": 0.02
+  },
+  "S5_overhang": {
+   "ok": true,
+   "unsupported_elements": 0,
+   "bridged_elements": 0,
+   "max_bridge_mm": 2.0,
+   "fraction": 0.0,
+   "tolerance": 0.005
+  },
+  "C1_touches_both_endplates": {
+   "ok": true,
+   "top_columns": 1133,
+   "bottom_columns": 1133
+  },
+  "C2_no_contact_over_void": {
+   "ok": true,
+   "quads": 0
+  },
+  "C3_recessed_columns": {
+   "ok": true,
+   "warning": false,
+   "columns": 0
+  },
+  "repair_limit": {
+   "ok": true,
+   "limit": 0.02
+  }
+ },
+ "log": [],
+ "n_solid": 26059,
+ "mean_phi": 0.8659,
+ "hard_fraction": 0.8659,
+ "mechanism": "支架後段上下各有一道圓緩的硬凸脊，卡在骨面後緣前方的淺凹裡，要往後滑就得先把兩節骨頭撐開爬過後緣，所以脖子壓得越緊，擋住它的力越大（靠斜面的幾何抵擋，不只靠摩擦）。",
+ "source": "arm B, idea I-08"
+}

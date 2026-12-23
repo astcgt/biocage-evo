@@ -1,0 +1,15 @@
+{
+ "idea_id": "I-10",
+ "hypothesis": "If the closed ring groove holds a negative pressure that adds attachment independent of the squeeze (M), then mu_req of the design is lower than that of its twin with vented grooves by more than 0.006.",
+ "ablation_twin": "Same ring, hard ridge, soft lips, grooves and materials. ONE change: every groove is vented so it cannot seal: one radial slot 0.4 mm wide through the outer lip and one through the inner lip, on the upper and on the lower face, at the same angular position on the left and right sides (mirror pair).",
+ "primary_readout": "mu_req",
+ "predicted_direction": "lower",
+ "refutation": "Formally, M is refuted if the vented twin needs less friction. mu_req(design) - mu_req(twin) > +0.006 refutes M; < -0.006 confirms M; |difference| <= 0.006 (or a run not computable) is inconclusive and may not be reported as support. mu_req = the maximum over the windows of the tied screening at 0.5 mm, same pass for both.",
+ "learnt_if_confirmed": "Only that the uninterrupted lips hold better as a solid part; NOT that suction works, because no suction pressure is computed.",
+ "learnt_if_refuted": "Only that cutting the lips does not cost fixation as a solid part; suction itself stays untested.",
+ "premise_and_limits": "DEFECT DECLARED: the platform's mu_req comes from solid contact stresses (methods/e04_dislocation.py, metrics_at); I found no fluid or negative-pressure model in the project documents searched (docs/*.md). The expected outcome is therefore inconclusive, and no outcome can be cited for or against suction. The vented twin was chosen over a filled groove because filling changes the contact area and could give a false 'confirmed'. Literature (search summary read, not the full paper): suction cups on rough surfaces fail by leakage through the contact (Tiwari & Persson, Soft Matter 2019, doi 10.1039/C9SM01679A); no value for PLCL lips on a bony endplate was found.",
+ "secondary_readouts_not_deciding": [
+  "posterior translation in extension (design only)",
+  "translation in flexion (design only)"
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "role": "senior",
+ "round": 1,
+ "batch": "r1",
+ "cards": [
+  {
+   "idea_id": "I-01",
+   "hypothesis": "If the one-way struts convert a backward push into extra normal force (M), then mu_req of the design is lower than that of its twin with upright struts by more than 0.006.",
+   "ablation_twin": "Same frame, slots, soft filler, hinge necks, hard stop, foot pads (same size, same place on the bone) and materials. ONE change: every strut stands upright, its root directly under / over its foot pad (lean 0 deg), instead of the foot pad lying behind the root. Shift only the root and the strut body; keep strut thickness and hinge width.",
+   "primary_readout": "mu_req",
+   "predicted_direction": "lower",
+   "refutation": "M is refuted if the upright struts need less friction than the leaning ones. mu_req(design) - mu_req(twin) > +0.006 refutes M; < -0.006 confirms M; |difference| <= 0.006 (or a run not computable) is inconclusive and may not be reported as support. mu_req = the maximum over the windows of the tied screening at 0.5 mm, same pass for both.",
+   "learnt_if_confirmed": "The backward lean itself lowers the friction needed, so strut lean is a usable design variable.",
+   "learnt_if_refuted": "Leaning struts do not tighten under a backward push in this segment (or lose more normal force than they gain); any benefit of the idea comes from the frame or soft filler.",
+   "premise_and_limits": "Resolution: a strut about 2 mm high leaning 4-6 deg shifts by 0.14-0.21 mm, about one 0.2 mm lattice column (atan(0.2/2) = 5.7 deg). The mentor should state the realised lean; if it rounds to 0, design and twin are identical and the card is void. In the tied run the feet are glued, so M is seen only as a change of normal force and shear, not as real locking. M acts only against backward motion, whereas mu_req takes the worst window.",
+   "secondary_readouts_not_deciding": [
+    "posterior translation in extension (design only)",
+    "translation in flexion (design only)"
+   ]
+  },
+  {
+   "idea_id": "I-03",
+   "hypothesis": "If letting hard material carry load only at the rear turns the squeeze of the bones into a forward (or less backward) force (M), then mu_req of the design is lower than that of its twin that also bears hard at the front by more than 0.006.",
+   "ablation_twin": "Same outline, window, rear beam, pads elsewhere and materials. ONE change: the soft, almost unloaded layers on the upper and lower faces of the front section become hard, so the front bears on both bones like the rear beam.",
+   "primary_readout": "mu_req",
+   "predicted_direction": "lower",
+   "refutation": "M is refuted if the twin with hard front bearing needs less friction. mu_req(design) - mu_req(twin) > +0.006 refutes M; < -0.006 confirms M; |difference| <= 0.006 (or a run not computable) is inconclusive and may not be reported as support. mu_req = the maximum over the windows of the tied screening at 0.5 mm, same pass for both.",
+   "learnt_if_confirmed": "Moving the hard bearing to the rear lowers the friction needed: load placement is a fixation lever.",
+   "learnt_if_refuted": "Rear-only bearing gives no dovetail effect here; spreading hard bearing to the front holds better.",
+   "premise_and_limits": "At the 0.5 mm height the C3-C4 gap over the usable footprint narrows towards posterior in only 3.1 % of the columns and in 0 % of the rear third; it widens towards posterior by 9.6 deg on average, deepest column at the rear edge (x -4.28 mm) (work/agents/senior/gap_profile_r1.txt). The rear slope the idea relies on is therefore absent as a net gap narrowing. The card still tests the weaker form: bearing where the backward-widening is smaller. A confirmation must not be worded as 'dovetail locking'. The front must keep contact through its soft layer: a front recessed from the bone has no contact surface in grammar v0 (C3 warning).",
+   "secondary_readouts_not_deciding": [
+    "posterior translation in extension (design only)",
+    "translation in flexion (design only)",
+    "required interface shear (design only)"
+   ]
+  },
+  {
+   "idea_id": "I-08",
+   "hypothesis": "If a hard cross ridge seated in front of the rear edge must climb to move back (M), then mu_req of the design is lower than that of its twin without the hard ridge by more than 0.006.",
+   "ablation_twin": "Same frame, window, gasket and materials. ONE change: in the band of the ridge (upper and lower faces) the hard crest is replaced by the same soft gasket, with the same thickness, as on the neighbouring faces; the hard frame underneath continues at its normal height.",
+   "primary_readout": "mu_req",
+   "predicted_direction": "lower",
+   "refutation": "M is refuted if the twin with a soft band instead of the ridge needs less friction. mu_req(design) - mu_req(twin) > +0.006 refutes M; < -0.006 confirms M; |difference| <= 0.006 (or a run not computable) is inconclusive and may not be reported as support. mu_req = the maximum over the windows of the tied screening at 0.5 mm, same pass for both.",
+   "learnt_if_confirmed": "A hard rear cross ridge lowers the friction needed; its position and width deserve a parameter study.",
+   "learnt_if_refuted": "The hard ridge does not act as a catch in this segment; concentrating load on it is worse than an even soft seat.",
+   "premise_and_limits": "At the 0.5 mm height the C3-C4 gap over the usable footprint narrows towards posterior in only 3.1 % of the columns and in 0 % of the rear third; it widens towards posterior by 9.6 deg on average, deepest column at the rear edge (x -4.28 mm) (work/agents/senior/gap_profile_r1.txt). No rear rim lies inside the footprint, so there is no net edge to climb in this model. Grammar v0 cannot make a crest that sticks out beyond the bone face: the ridge can only be a hard band reaching the face between soft bands. A confirmation would show the effect of that hard band, not proof of a catch behind a rim.",
+   "secondary_readouts_not_deciding": [
+    "posterior translation in extension (design only)",
+    "translation in flexion (design only)",
+    "required interface shear (design only)"
+   ]
+  },
+  {
+   "idea_id": "I-10",
+   "hypothesis": "If the closed ring groove holds a negative pressure that adds attachment independent of the squeeze (M), then mu_req of the design is lower than that of its twin with vented grooves by more than 0.006.",
+   "ablation_twin": "Same ring, hard ridge, soft lips, grooves and materials. ONE change: every groove is vented so it cannot seal: one radial slot 0.4 mm wide through the outer lip and one through the inner lip, on the upper and on the lower face, at the same angular position on the left and right sides (mirror pair).",
+   "primary_readout": "mu_req",
+   "predicted_direction": "lower",
+   "refutation": "Formally, M is refuted if the vented twin needs less friction. mu_req(design) - mu_req(twin) > +0.006 refutes M; < -0.006 confirms M; |difference| <= 0.006 (or a run not computable) is inconclusive and may not be reported as support. mu_req = the maximum over the windows of the tied screening at 0.5 mm, same pass for both.",
+   "learnt_if_confirmed": "Only that the uninterrupted lips hold better as a solid part; NOT that suction works, because no suction pressure is computed.",
+   "learnt_if_refuted": "Only that cutting the lips does not cost fixation as a solid part; suction itself stays untested.",
+   "premise_and_limits": "DEFECT DECLARED: the platform's mu_req comes from solid contact stresses (methods/e04_dislocation.py, metrics_at); I found no fluid or negative-pressure model in the project documents searched (docs/*.md). The expected outcome is therefore inconclusive, and no outcome can be cited for or against suction. The vented twin was chosen over a filled groove because filling changes the contact area and could give a false 'confirmed'. Literature (search summary read, not the full paper): suction cups on rough surfaces fail by leakage through the contact (Tiwari & Persson, Soft Matter 2019, doi 10.1039/C9SM01679A); no value for PLCL lips on a bony endplate was found.",
+   "secondary_readouts_not_deciding": [
+    "posterior translation in extension (design only)",
+    "translation in flexion (design only)"
+   ]
+  },
+  {
+   "idea_id": "I-11",
+   "hypothesis": "If two arms that rock on a pivot and are spread by soft springs keep the faces seated in the bone hollows (M), then mu_req of the design is lower than that of its twin with locked arms by more than 0.006.",
+   "ablation_twin": "Same outer faces, outline, window and pivot position. ONE change (material only): the soft pads between the arms at the front and rear and the soft sleeve around the pivots become hard, so the two arms are one rigid block that can neither rock nor spring. No geometry changes.",
+   "primary_readout": "mu_req",
+   "predicted_direction": "lower",
+   "refutation": "M is refuted if the locked block needs less friction than the rocking arms. mu_req(design) - mu_req(twin) > +0.006 refutes M; < -0.006 confirms M; |difference| <= 0.006 (or a run not computable) is inconclusive and may not be reported as support. mu_req = the maximum over the windows of the tied screening at 0.5 mm, same pass for both.",
+   "learnt_if_confirmed": "Rocking, spring-loaded arms lower the friction needed: internal compliance is worth keeping between hard faces.",
+   "learnt_if_refuted": "Rocking and springing do not help; a rigid block with the same faces holds at least as well, and the pivots can be dropped.",
+   "premise_and_limits": "At the 0.5 mm height the C3-C4 gap over the usable footprint narrows towards posterior in only 3.1 % of the columns and in 0 % of the rear third; it widens towards posterior by 9.6 deg on average, deepest column at the rear edge (x -4.28 mm) (work/agents/senior/gap_profile_r1.txt). The twin keeps the outer faces, so the card tests the rocking / spring part of the idea, not the claim that the faces must climb out of a hollow; that claim lacks its rear slope here. Grammar v0 faces always follow the bone, so the 0.5 mm convexity cannot be built as an independent shape. Any slot clearance at the pivot must be the same in both.",
+   "secondary_readouts_not_deciding": [
+    "posterior translation in extension (design only)",
+    "translation in flexion (design only)",
+    "required interface shear (design only)"
+   ]
+  },
+  {
+   "idea_id": "I-16",
+   "hypothesis": "If choosing where the hard peaks touch controls the direction of the squeeze force (M), then mu_req of the design is lower than that of its twin whose front peaks stand on the avoided front slope by more than 0.006.",
+   "ablation_twin": "Same frame, rear peaks, number, size, height rule and soft caps of peaks, and materials. ONE change: the front pair of peaks (upper and lower) is moved forward, at the same lateral position, from the near-level middle zone onto the front slope that the idea avoids; the soft lip is displaced only where the peaks now stand, and the vacated places get the face condition of the surrounding frame.",
+   "primary_readout": "mu_req",
+   "predicted_direction": "lower",
+   "refutation": "M is refuted if the twin with front peaks on the front slope needs less friction. mu_req(design) - mu_req(twin) > +0.006 refutes M; < -0.006 confirms M; |difference| <= 0.006 (or a run not computable) is inconclusive and may not be reported as support. mu_req = the maximum over the windows of the tied screening at 0.5 mm, same pass for both.",
+   "learnt_if_confirmed": "Bearing position relative to the endplate slope controls the friction needed; the front slope should be kept unloaded.",
+   "learnt_if_refuted": "Avoiding the front slope does not help; the longer front-to-back base of the twin, or its load sharing, matters more.",
+   "premise_and_limits": "At the 0.5 mm height the C3-C4 gap over the usable footprint narrows towards posterior in only 3.1 % of the columns and in 0 % of the rear third; it widens towards posterior by 9.6 deg on average, deepest column at the rear edge (x -4.28 mm) (work/agents/senior/gap_profile_r1.txt). So the rear peaks cannot sit on a backward-narrowing slope; what differs is the steepness of the widening: near the midline 22-30 deg at x +1 to +4 mm against 1-7 deg at x -4 to -2 mm. At 3-5 mm from the midline the front slope is only 3-8 deg, so peaks placed far to the side give little contrast: the mentor should state the local gap slope under both positions. Moving the peaks also lengthens the support base, which works against M.",
+   "secondary_readouts_not_deciding": [
+    "posterior translation in extension (design only)",
+    "translation in flexion (design only)"
+   ]
+  }
+ ],
+ "change_requests": [
+  {
+   "owner": "integrator",
+   "severity": "major",
+   "change": "Report card I-10 as 'mechanism not testable on this platform' next to its coded outcome; do not count any outcome as evidence on suction.",
+   "reason": "mu_req is computed from solid contact stress only",
+   "evidence": "methods/e04_dislocation.py metrics_at"
+  },
+  {
+   "owner": "integrator",
+   "severity": "major",
+   "change": "When cards I-03, I-08, I-11, I-16 are reported, state the measured gap direction and do not word a confirmation as locking behind a rear rim or slope.",
+   "reason": "these ideas assume a gap that narrows towards posterior; the lattice gap widens towards posterior",
+   "evidence": "work/agents/senior/gap_profile_r1.txt (script gap_profile_r1.py, base mesh cage_A_axial_mix_d0.500.npz)"
+  }
+ ],
+ "summary_zh": "六個點子各寫了一張實驗卡，每張卡都拿「原設計」和「只拿掉關鍵機制的對照設計」相比，看哪一個需要的摩擦係數較低。比較都在鬆弛高度（比天然椎間盤高 0.5 毫米）進行；差距要超過 0.006 才算數，原設計較低就是支持，對照設計較低就是推翻，差距太小則沒有結論。\n對照設計的唯一改動：I-01 把後斜的撐腳改成直立；I-03 把前段不承重的軟層改成硬料；I-08 把後方硬凸脊改成軟墊；I-10 在吸盤的軟唇切開通氣口；I-11 把兩片夾臂之間的軟料改硬，使夾臂不能擺動；I-16 把前面一對承重峰移到點子想避開的前段斜坡。\n有三件事要先知道。第一，I-03、I-08、I-11、I-16 都假設骨頭間隙往後會變窄，但實際量測模型的骨頭間隙，後三分之一的區域沒有任何一處往後變窄，整體是往後變寬（平均約 9.6 度）。這四張卡仍可做，但即使結果支持，也不能說成「卡在後緣或後坡」。第二，I-10 的吸力無法在目前的平台上驗證，因為模型沒有計算液體或負壓；預期沒有結論，任何結果都不能當成吸盤有效或無效的證據。第三，I-01 的撐腳只斜 4 到 6 度，大約只差一個 0.2 毫米的格子，建模時要確認真的做出傾斜，否則兩個設計會完全相同。\n以上都是模擬之前寫下的預測，還沒有任何模擬結果。"
+}

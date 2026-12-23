@@ -1,0 +1,88 @@
+{
+ "written": "2026-12-23T07:55:14",
+ "per_tag_cap": 2,
+ "kept": [
+  "I-01",
+  "I-03",
+  "I-08",
+  "I-10",
+  "I-11",
+  "I-16"
+ ],
+ "over_cap": [
+  "I-05",
+  "I-06",
+  "I-07",
+  "I-09",
+  "I-12",
+  "I-13",
+  "I-14",
+  "I-15",
+  "I-17"
+ ],
+ "no_tag": [],
+ "dropped_not_isolated": [
+  "I-02",
+  "I-04",
+  "I-18"
+ ],
+ "tags": {
+  "I-01": "wedge self-locking",
+  "I-03": "wedge self-locking",
+  "I-05": "wedge self-locking",
+  "I-06": "wedge self-locking",
+  "I-07": "wedge self-locking",
+  "I-08": "posterior lip or hook",
+  "I-09": "wedge self-locking",
+  "I-10": "suction or sealing",
+  "I-11": "curvature interlock",
+  "I-12": "wedge self-locking",
+  "I-13": "wedge self-locking",
+  "I-14": "wedge self-locking",
+  "I-15": "wedge self-locking",
+  "I-16": "curvature interlock",
+  "I-17": "wedge self-locking"
+ },
+ "passes": [
+  {
+   "ideas": 14,
+   "kept": 5,
+   "over_cap": [
+    "I-05",
+    "I-06",
+    "I-07",
+    "I-09",
+    "I-12",
+    "I-13",
+    "I-14"
+   ],
+   "no_tag": [
+    "I-02",
+    "I-04"
+   ],
+   "replacements_asked": 4
+  },
+  {
+   "ideas": 18,
+   "kept": 6,
+   "over_cap": [
+    "I-05",
+    "I-06",
+    "I-07",
+    "I-09",
+    "I-12",
+    "I-13",
+    "I-14",
+    "I-15",
+    "I-17"
+   ],
+   "no_tag": [
+    "I-02",
+    "I-04",
+    "I-18"
+   ],
+   "replacements_asked": 0
+  }
+ ],
+ "rule": "at most per_tag_cap ideas per tag, in idea order; replacements = new naive processes with unused cues, at most replacements_max in the round"
+}
