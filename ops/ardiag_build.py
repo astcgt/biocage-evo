@@ -14,7 +14,7 @@ import json, os, re, subprocess, sys, glob
 import xml.etree.ElementTree as ET
 P = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../biocage_simulation_test_oct2026'))
 A = 'human_study/al_v2/'; DESIGN = 'p094'
-PEN = {'laugon': 0, 'two_pass': 0}                      # pure penalty, single pass: removed the cartilage inversions in extension on 2026-10-23 (platform DECISIONS)
+PEN = {'laugon': 0, 'two_pass': 0}                      # pure penalty, single pass = the defaults of FEBio's sliding-elastic contact. The two were tried one at a time on 2026-10-23 (al_v2/facet_test), never together; both logs still hold cartilage inversions (QA D-20261224-32)
 TRIALS = {'A': dict(facet_contact=PEN), 'B': dict(facet_E=30.0), 'C': dict(facet_contact=PEN, facet_E=30.0)}
 FCC = re.compile(r'<contact [^>]*name="C34_[LR]_FC"[^>]*>.*?</contact>', re.S)
 FCM = re.compile(r'<material id="\d+" name="FC"[^>]*>.*?</material>', re.S)
