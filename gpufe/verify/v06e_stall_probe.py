@@ -22,7 +22,9 @@ How:  hooks only (the solver's option 'probe', wrappers around relax, _dofmap an
       and takes the stored state instead of solving. check="<file>": a later stored state of the same run; the largest
       node difference at its time is reported (test of the ff shortcut). time_points must hold both times.
 usage: v06e_stall_probe.py <case.feb> <state at a step start .pt> <tag> mode=log|headroom t_log=<t> t_to=<t> [ff=..] [check=..]
-       [out=<dir>] [solver option key=value ...]
+       [out=<dir>] [variants=["exact",...]] [solver option key=value ...]
+      headroom mode: variants=[names] solves only these first iterates (default all); a baseline attempt that did not
+      converge inside the logged range is listed under 'attempts' (the solver then cuts the increment).
 """
 # preflight-env: /opt/tljh/user/bin/python3
 import os, sys, json, time, collections
@@ -41,7 +43,7 @@ for a in sys.argv[4:]:
     try: O[k] = json.loads(v)
     except ValueError: O[k] = v
 MODE = O.pop('mode'); T_LOG = float(O.pop('t_log')); T_TO = float(O.pop('t_to')); OUTDIR = O.pop('out', None) or OUT
-FF = O.pop('ff', None); CHECK = O.pop('check', None)
+FF = O.pop('ff', None); CHECK = O.pop('check', None); VARS = O.pop('variants', None)     # variants=[names]: headroom mode solves only these
 if O.pop('anchor', None) == 'law':                                     # development hook: anchor rule with the normal of the force law
     sys.path.insert(0, HERE); import v06g_anchor_law_hook as anchor_law; anchor_law.install(); O['friction_anchor'] = 'return_map'
 s = newton.NewtonSolver(mdl.build(feb.read(path)), O)
@@ -187,7 +189,9 @@ def relax_headroom(label=''):
     S0 = s._snap(); x0 = s.x.clone(); rb0 = rb_get()
     if inwin: s.o['probe'] = probe; cur['keep'] = True; cur['x1'] = None; cur['x_start_next'] = x0
     info = orig(label); s.o['probe'] = None; cur['keep'] = False
-    if not info['converged']: cur['all'] = []; return info
+    if not info['converged']:
+        if inwin: rep['attempts'].append(dict(t=float(tn), dt=float(dti), converged=False, iters=info['iters'], res=info['res'], why=info['why']))
+        cur['all'] = []; return info
     x1 = s.x.clone(); rb1 = rb_get(); S1 = s._snap(); st1 = states()
     if inwin:
         rows = finish_rows(x1, True); rows.append(dict(it=info['iters'] + 1, res=info['res'], dist=0.0))
@@ -200,6 +204,7 @@ def relax_headroom(label=''):
             (ta, xa, ra), (tb, xb, rbb) = hist[-2], hist[-1]
             V['extrap'] = blend(xa, ra, xb, rbb, 1.0 + dti / (tb - ta))
         for nm, (xg, rg) in V.items():
+            if VARS is not None and nm not in VARS: continue
             s._restore(S0); s.t = tn; s.dt_inc = dti; s._need_fac = True
             cur.update(guess=(xg, rg), x1=x1, keep=False, x_start_next=x0); s.o['probe'] = probe; s.o['max_newton'] = max(info['iters'], 4)
             d = dict(guess_err_max=float((xg - x1).norm(dim=1).max()))
