@@ -2525,13 +2525,13 @@
    }
   },
   "source": "physio_rot_split2/p027/w_AR_left",
-  "verdict": "open",
+  "verdict": "fail",
   "unstable_windows": [
    "extension",
    "AR_right"
   ],
-  "class": "[\u6578\u503c]/unstable-window",
-  "reason": "window(s) ['extension', 'AR_right']: spurious states dropped and the moment is not monotonic or the ramp did not end in a valid state (contact / element instability); recompute before any verdict",
+  "class": "DESIGN/compression-under-friction",
+  "reason": "\u9ecf\u6b7b\u7a97\u53e3\u4e0d\u7a69\u5b9a\uff08window(s) ['extension', 'AR_right']: spurious states dropped\u2026\uff09\uff0c\u4f46\u771f\u5be6\u6469\u64e6\u7a97\u53e3\u53ef\u7528\u4e14\u58d3\u7e2e\u5df2\u8d85\u904e\u9650\u503c\uff08\u6301\u7e8c 15 % \u6216\u5cf0\u503c 25 %\uff1bPI 2026-12-14\u300c\u6703\u78b0\u5230\u9019\u7a2e\u6536\u6582\u554f\u984c\u7684\u8a2d\u8a08\u90fd\u662f\u4e0d\u5408\u683c\u7684\u8a2d\u8a08\uff0c\u90a3\u5c31\u4e0d\u9700\u8981\u89e3\u6c7a\uff0c\u76f4\u63a5\u8cbc\u4e0d\u5408\u683c\u6a19\u7c64\u300d\uff09\uff1ap027 \u6301\u7e8c 17.4 %\u3001\u5cf0\u503c flexion 36.0 %",
   "gates": {
    "tied_screening": {
     "verdict": "open",
@@ -2577,7 +2577,7 @@
    "rule": "PI 2026-11-18: flag + ranking by shear_req; gate after the bond-strength test"
   },
   "compression_under_friction": {
-   "holds": null,
+   "holds": false,
    "sustained": 0.1743819635102108,
    "peak": {
     "flexion": 0.3599898487769399

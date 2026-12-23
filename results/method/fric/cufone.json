@@ -1,0 +1,82 @@
+{
+ "prereg": "results/method/fric/CUFONE_PREREGISTRATION.md",
+ "reference": {
+  "made": "2026-12-23 12:33",
+  "committed_at": "17cdcb7",
+  "gate_A": {
+   "ok": true,
+   "differ": {
+    "results/method/fric/compression_under_friction.json": [],
+    "results/method/split/comp_by_design_merged.json": [],
+    "results/method/mu_req_field.csv": []
+   },
+   "n_records": {
+    "results/method/fric/compression_under_friction.json": 75,
+    "results/method/split/comp_by_design_merged.json": 149,
+    "results/method/mu_req_field.csv": 149
+   }
+  }
+ },
+ "final": {
+  "made": "2026-12-23 12:34",
+  "gate_B": {
+   "ok": true,
+   "differ": {
+    "results/method/fric/compression_under_friction.json": [
+     "p027"
+    ],
+    "results/method/split/comp_by_design_merged.json": [
+     "p027"
+    ],
+    "results/method/mu_req_field.csv": [
+     "p027"
+    ]
+   },
+   "n_records": {
+    "results/method/fric/compression_under_friction.json": 75,
+    "results/method/split/comp_by_design_merged.json": 149,
+    "results/method/mu_req_field.csv": 149
+   }
+  },
+  "holds_changed": [
+   "p027"
+  ],
+  "classes_changed": {
+   "p027": [
+    "[數值]/unstable-window",
+    "DESIGN/compression-under-friction"
+   ]
+  },
+  "counts_before": {
+   "fail": 129,
+   "grey": 10,
+   "open": 7,
+   "pass": 3
+  },
+  "counts_after": {
+   "fail": 130,
+   "grey": 10,
+   "open": 6,
+   "pass": 3
+  },
+  "target": {
+   "design": "p027",
+   "holds_before": null,
+   "holds_after": false,
+   "record_after": {
+    "sustained_fric": 0.1743819635102108,
+    "peak_fric": {
+     "flexion": 0.3599898487769399
+    },
+    "errors": {},
+    "friction_verdict": "open"
+   },
+   "class_before": "[數值]/unstable-window",
+   "class_after": "DESIGN/compression-under-friction",
+   "verdict_after": "fail",
+   "reason_after": "黏死窗口不穩定（window(s) ['extension', 'AR_right']: spurious states dropped…），但真實摩擦窗口可用且壓縮已超過限值（持續 15 % 或峰值 25 %；PI 2026-12-14「會碰到這種收斂問題的設計都是不合格的設計，那就不需要解決，直接貼不合格標籤」）：p027 持續 17.4 %、峰值 flexion 36.0 %"
+  },
+  "verdict": "通過",
+  "rule": "作廢 = a gate failed; 通過 = only p027 changed its answer (None -> False) and its class is DESIGN/compression-under-friction; 不通過 = gates met, p027 not changed in that way"
+ }
+}
