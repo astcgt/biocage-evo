@@ -7,12 +7,27 @@
           reached its checkpoint; 作廢 = gate 2 failed).
 This program reads run records and result files only; the evaluation point, the translations and the compression are read by the programs of the chain.
 usage: python3 ops/f13fric_read.py scan|final        -> results/method/fric/f13fric.json
+       python3 ops/f13fric_read.py reached <insertion run folder>     exit 0 only if the insertion reached its checkpoint (for a lane)
+       python3 ops/f13fric_read.py --test
+Correction 2026-12-23 (audit item D-20261223-71): "the insertion reached its t 3.5 checkpoint" is read from the insertion's own solver log
+(normal end line, last converged time 3.5) together with the checkpoint file. The file alone is no proof: a segmented case writes case.dmp at
+the end of every analysis step. The scan of 10:08 and the read of 10:24 were made with the old test and are not made again (the read is void).
 """
-import json, os, sys, glob, shutil, time
+import json, os, re, sys, glob, shutil, time
 E = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); P = os.path.join(os.path.dirname(E), 'biocage_simulation_test_oct2026')
 R = os.path.join(P, 'human_study/al_v2'); OUT = os.path.join(E, 'results/method/fric'); SPLIT = os.path.join(E, 'results/method/split')
 DESIGNS = ('p048', 'p115', 'p003', 'p027'); WINDOWS = ('extension', 'flexion'); F = os.path.join(OUT, 'f13fric.json'); BEFORE = os.path.join(OUT, 'f13fric_before')
 KEEP = (('verdicts.json', OUT), ('compare.json', OUT), ('comp_by_design_merged.json', SPLIT))
+T_CKPT = 3.5                                   # end time of the process-G insertion (the checkpoint the windows start from)
+
+
+def insertion_end(run_dir):
+    """-> dict(normal, t_last, reached) from the insertion's own solver log (case.log by name, not the first *.log) and its checkpoint file."""
+    lg = os.path.join(run_dir, 'case.log') if run_dir else None
+    if not (lg and os.path.isfile(lg)): return dict(normal=False, t_last=None, reached=False)
+    txt = open(lg, errors='ignore').read(); conv = re.findall(r'converged at time : ([0-9.eE+-]+)', txt)
+    t_last = float(conv[-1]) if conv else None; normal = 'N O R M A L   T E R M I N A T I O N' in txt[-4000:]
+    return dict(normal=normal, t_last=t_last, reached=bool(normal and t_last is not None and abs(t_last - T_CKPT) < 1e-6 and os.path.isfile(os.path.join(run_dir, 'case.dmp'))))
 
 
 def window_status(case, w):
@@ -31,9 +46,8 @@ def scan():
     des = {}
     for p in DESIGNS:
         ins = sorted(glob.glob(os.path.join(R, 'pilot_mu03G', p + '_gpu*')))
-        res = os.path.join(ins[0], 'resources.json') if ins else None
-        d = dict(insertion=dict(run_dir=os.path.relpath(ins[0], R) if ins else None, normal=bool(res and os.path.exists(res) and json.load(open(res)).get('normal')),
-                                checkpoint=bool(ins and os.path.exists(os.path.join(ins[0], 'case.dmp')))), windows={})
+        e = insertion_end(ins[0] if ins else None)
+        d = dict(insertion=dict(run_dir=os.path.relpath(ins[0], R) if ins else None, normal=e['normal'], t_last=e['t_last'], checkpoint=e['reached']), windows={})
         for w in WINDOWS:
             d['windows'][w] = dict(full_newton=window_status(os.path.join(R, 'pilot_mu03GrN', p), w), small_step=window_status(os.path.join(R, 'pilot_mu03Grdt', p), w))
         des[p] = d
@@ -49,6 +63,7 @@ def scan():
 
 def final():
     o = json.load(open(F)); des = o['designs']
+    if 'verdict' in o: sys.exit('f13fric.json holds a study verdict: the read was already made (one read; a second read needs a new registration)')
     b = {n: json.load(open(os.path.join(BEFORE, n))) for n, _ in KEEP}; a = {n: json.load(open(os.path.join(d, n))) for n, d in KEEP}
     key = lambda r: (r['set'], r['design'], r.get('case_dir'), r['window'])
     rb = {key(r): r for r in b['compare.json'] if r['design'] not in DESIGNS}; ra = {key(r): r for r in a['compare.json'] if r['design'] not in DESIGNS}
@@ -74,5 +89,26 @@ def final():
     for p in DESIGNS: print(p, des[p]['result']['class_before'], '->', des[p]['result']['cls'], '| friction', des[p]['result']['friction']['verdict'], '| compression holds', des[p]['result']['compression_under_friction']['holds'])
 
 
+def selftest():
+    import tempfile
+    def mk(d, log, dmp=True):
+        os.makedirs(d)
+        if log is not None: open(os.path.join(d, 'case.log'), 'w').write(log)
+        if dmp: open(os.path.join(d, 'case.dmp'), 'w').write('x')
+        return d
+    END = '\n N O R M A L   T E R M I N A T I O N\n'; C = '------- converged at time : %s\n'
+    with tempfile.TemporaryDirectory() as t:
+        assert insertion_end(mk(t + '/a', C % 3.4 + C % 3.5 + END))['reached']
+        assert not insertion_end(mk(t + '/b', C % 3.4 + C % 3.5 + END, dmp=False))['reached']                 # normal end, no checkpoint file
+        assert not insertion_end(mk(t + '/c', C % 2.5 + C % 3.1 + '\n E R R O R   T E R M I N A T I O N\n'))['reached']   # checkpoint of an earlier step, error end
+        assert not insertion_end(mk(t + '/d', C % 2.5 + C % 3.1))['reached']                                    # checkpoint of an earlier step, run stopped
+        assert not insertion_end(mk(t + '/e', C % 2.5 + END))['reached']                                        # normal end at another time
+        assert not insertion_end(mk(t + '/f', None))['reached'] and not insertion_end(None)['reached']
+        open(t + '/a/stderr.log', 'w').write('a line with no end mark\n'); assert insertion_end(t + '/a')['normal']          # another *.log beside it does not matter
+    print('f13fric_read self-test OK')
+
+
 if __name__ == '__main__':
-    {'scan': scan, 'final': final}[sys.argv[1]]()
+    if sys.argv[1] == '--test': selftest()
+    elif sys.argv[1] == 'reached': e = insertion_end(sys.argv[2]); print(e); sys.exit(0 if e['reached'] else 1)
+    else: {'scan': scan, 'final': final}[sys.argv[1]]()

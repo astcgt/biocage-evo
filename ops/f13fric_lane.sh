@@ -46,7 +46,8 @@ for it in "$@"; do
     echo "$(stamp) $p $k insertion ended: $(tr -d '\n ' < $(ls $I/${p}_gpu*/resources.json | head -1) | cut -c1-160)"
   fi
   src=$(ls -d $I/${p}_gpu* | head -1)
-  if [ ! -f $src/case.dmp ]; then echo "$(stamp) $p $k no checkpoint after the insertion: not computable (insertion)"; continue; fi
+  # the checkpoint file alone is no proof (a segmented case writes case.dmp at the end of every analysis step): the insertion's own log must end normally at t 3.5
+  if ! python3 ../biocage-evo/ops/f13fric_read.py reached $src > /dev/null; then echo "$(stamp) $p $k the insertion did not reach its t 3.5 checkpoint: not computable (insertion)"; continue; fi
   unset BIOCAGE_FEBIO BIOCAGE_RIGID_STATIC_REST BIOCAGE_STICK_MEMORY          # the windows take their environment from the window class (h47)
   if [ ! -f $W/preflight.json ]; then
     python scripts/5_compute/h47_restart_pilot.py build $W $src "${WKEYS[@]}" window_max_ups=0 $WK || { echo "$(stamp) $p $k window build REFUSED: skipped"; continue; }

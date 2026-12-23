@@ -20,6 +20,17 @@ MIRROR = os.path.join(P, 'human_study/al_v2/gap_1208/f13fric2_mirror'); MERGE = 
 DESIGNS = ('p048', 'p115', 'p003', 'p027'); F13_SETS = ('pilot_mu03GrN', 'pilot_mu03Grdt')
 TIED = ('tied_mu_squeeze', 'tied_slip_bound_mm', 'tied_translation_mm', 'tied_source')
 key = lambda r: (r['set'], r['design'], r.get('case_dir'), r['window'])
+
+
+def stale_read_files(method=None):
+    """Per-window read files of the F13FRIC sets and designs that stand in the live result folders (the chain programs reuse such a file when it
+    exists). The void read left 47 of them; they were moved to f13fric_void_1223/ (note 1 of the pre-registration): the live step reads anew."""
+    import glob
+    m = method or os.path.dirname(OUT); out = []
+    for d in ('fric', 'fric/e07', 'fric/compression_under_friction_cache', 'obs01'):
+        out += [f for s in F13_SETS for p in DESIGNS for f in glob.glob(os.path.join(m, d, f'*{s}__{p}__*'))]
+    return sorted(out)
+
 sha = lambda f: hashlib.sha256(open(f, 'rb').read()).hexdigest()
 
 
@@ -100,6 +111,7 @@ def live():
     if 'live' in o: sys.exit('the live step was already made (one read)')
     if not o['reference']['gate_R']['ok']: sys.exit('gate R failed: the reference is not valid, no live run')
     if not os.path.exists(os.path.join(OUT, 'F13FRIC2_GO')): sys.exit('no file results/method/fric/F13FRIC2_GO: the live step waits for the PI answer to pending item 88 (write the answer and its date into that file)')
+    if stale_read_files(): sys.exit(f'{len(stale_read_files())} per-window read files of the F13FRIC windows stand in the live result folders (left by an earlier read): the live step reads the windows anew. Refused')
     if sha(MERGE) != o['reference']['tied_merge_sha256']: sys.exit('the tied merge changed since the reference step: the reference is older than its inputs. Refused')
     if sha(os.path.join(OUT, 'compare.json')) != o['reference']['live_compare_sha256']: sys.exit('live compare.json changed since the reference step. Refused')
     keep = os.path.join(OUT, 'f13fric2_before'); os.makedirs(keep)

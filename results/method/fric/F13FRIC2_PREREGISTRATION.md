@@ -67,3 +67,9 @@ results/method/fric/MU03_DT_STEP_CONCLUSION_AUDIT.md：相容：小窗口步窗�
 - results/method/fric/f13fric2.json、results/method/fric/f13fric2_ref/、results/method/fric/f13fric2_before/（ops/f13fric2_read.py）。
 - results/method/fric/F13FRIC2_CONCLUSION_AUDIT.md（postflight，通過檢查才說結論）。
 - live 通過後判定鏈改寫的結果檔（verdicts.json、compare.json、合併類別、滑出總表等）才提交成正式結果。
+
+## 補記 1（2026-12-23 11:36，live 步驟之前；負責人還沒有回覆待決第 88 題）
+不改閘門 R、閘門 2R、判定規則、順序、預測。只補兩件本文沒有寫到的事。
+- **live 步驟重新讀取窗口，不沿用作廢那次留下的中間檔。** 作廢的那次讀數（2026-12-23 10:09–10:24）在正式資料夾留下 47 個沒有進版本控制的逐窗口讀數檔（results/method/fric/ 的 *.e04.json 11 個、fric/e07/ 8 個、fric/compression_under_friction_cache/ 7 個、results/method/obs01/ 21 個），全部屬於 pilot_mu03GrN、pilot_mu03Grdt 兩個集合裡 p048、p115、p003、p027 的窗口。ops/fric_compare.py（第 66 行）與 ops/e07_batch.py（第 28 行）遇到已存在的檔會直接沿用。這 47 個檔在 2026-12-23 11:36 之前已經照原路徑移到 results/method/fric/f13fric_void_1223/results/method/…，清單在 f13fric_void_1223/byproduct_read_files_moved.txt。live 步驟因此會從 FEBio 的輸出檔重新讀這 11 個窗口。理由：作廢讀數的產物不當成重讀的輸入。移動之後，live 步驟守的兩個 sha256（黏死合併檔、正式 compare.json）與 reference 步驟的紀錄相同（已核對）。
+- **「置入到 t 3.5 檔點」的依據。** F13FRIC 的讀數程式原本用「case.dmp 存在」判斷（稽核項目 D-20261223-71：分段案例每個分析步結束都會寫 case.dmp，檔案存在不能證明置入算完）。四個置入的求解紀錄 case.log 都以正常結束行收尾、最後一個收斂時間是 3.5（ops/f13fric_read.py 的 reached 指令，2026-12-23 11:36 之前核對，四個都成立）。本研究沿用這四個置入的依據是這項核對，不是 f13fric.json 裡的 checkpoint 欄；f13fric.json 的 insertion.normal 欄寫的是 false，是平台 h18 讀錯紀錄檔造成的（D-20261223-69），不採用。
+- 這份補記寫在 live 步驟之前、結果未知的時候。先後由 commit 時間證明。
