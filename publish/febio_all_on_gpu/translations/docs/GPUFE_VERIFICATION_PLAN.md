@@ -1,4 +1,4 @@
-<!-- translation of docs/GPUFE_VERIFICATION_PLAN.md; source sha256 47287b4f7a8e39d9f8314c3436aa9b313ec59deca39574175b7df90154d5782e -->
+<!-- translation of docs/GPUFE_VERIFICATION_PLAN.md; source sha256 92277428f0cd5f6fe9ca785aa920a7408d2f5b7481976b5ac3cd3ec11b9645ff -->
 # gpufe verification plan (own GPU solver vs FEBio)
 Version v0.2, 2026-11-05 (v0.1 revised after independent review; review record in section 9). **Stage 0 has triggered the stop-loss. From stage 1 on, we wait for the PI to decide (`human_study/PI_PENDING_DECISIONS.md`).** The thresholds are registered here in advance. A change must be entered in `docs/DECISIONS.md` with a reason. Do not change a threshold to make a test pass.
 **Note 2026-12-13**: The "Status" columns of the tables in section 4 and the stop-loss statement in the line above show the state of 2026-11-05. They are left unchanged on purpose (section 10). For the current state, read only `results/gpufe_verify/VERIFICATION.md`. The thresholds have not changed.
