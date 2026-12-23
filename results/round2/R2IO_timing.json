@@ -88,7 +88,9 @@
    "case": "p913 extension",
    "design": "io_C02 (hand-written grammar specification, four-line all-hard ring)",
    "febio_cudss": {
-    "insertion_s": 3188.8,
+    "insertion_step_s": 3188.8,
+    "insertion_s": 660.3,
+    "insertion_note": "corrected 2026-12-23 10:5x (audit finding D-20261223-41): 3188.8 s is the whole case-starter step = insertion (660.3 s, line 'Total elapsed time' of the insertion's solver log) + two windows inside the insertion folder (2528.5 s) that no round-2 program reads; the record first gave 3188.8 s under the key insertion_s",
     "insertion_threads": 6,
     "insertion_card": 4,
     "window_s": 261.3,

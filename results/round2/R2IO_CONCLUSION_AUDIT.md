@@ -102,3 +102,10 @@ R2IO 依事先寫死的規則，第一次嘗試判「未接通」：五格裡有
 - 證據：work/round2/io_check_1223/markers/gpufe_p901_extension.started、work/round2/io_check_1223/markers/gpufe_p913_extension.started。
 - 這一項不影響任何一格的判定；它只改「gpufe 用的是哪一版程式」的說法。
 
+
+## 補記三（2026-12-23 10:48，判定不變；更正「置入時間」的說法，稽核發現 D-20261223-41）
+- 錯在哪裡：第四段第 7 點與第四段末的「p913 置入 3188.8 秒」，寫的是**整個啟動步驟**的時間，不是置入的時間。這一步在置入結束後，還在置入資料夾裡多跑了兩個窗口（平台 `scripts/5_compute/h31_split_run.py`；環境變數與摩擦版執行檔都符合時它不會跳過）。
+- 正確的數字（取自置入紀錄檔的「Total elapsed time」一行）：p913 置入 660.3 秒（約 11 分鐘），其後資料夾內兩個窗口 2528.5 秒，整步 3188.8 秒。p901（2026-12-11 的運算）置入 580.0 秒，整步 2236.2 秒。預先註冊 V4 寫的「FEBio 置入約 37 分」同樣是整步；註冊檔已凍結，不改，在這裡更正。
+- 對判定的影響：沒有。L2b 判的是「置入正常結束、窗口輸入檔建好、伸展窗口正常結束」，三件事都不靠這個秒數；R3 的四個時間（建檔、建窗口檔、讀出、gpufe 轉檔）都不含置入。V4 的理由（求解至少要數分鐘，所以每步 2 分鐘以內的輸入輸出不是瓶頸）在置入 10 到 11 分鐘時仍成立。
+- 這個錯是獨立稽核查到的（平台 `human_study/qa/audits/QA_AUDIT_2026-12-23b.md`），不是我自己查到的。它連帶讓「置入上限 120 分鐘」的依據寫錯；更正在 `results/round2/prereg_amendment_2026-12-23b.json`。
+- 證據：results/round2/R2IO_timing.json（鍵 insertion_step_s 與 insertion_s）、results/round2/prereg_amendment_2026-12-23b.json、results/round2/r2_lane_selftest_2026-12-23.json。

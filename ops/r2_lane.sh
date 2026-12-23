@@ -4,9 +4,11 @@
 # window keys READ from the registered settings classes (human_study/current_settings.json) instead of typed here.
 #
 #   r2_lane.sh fric <gpu> <insertion set> <case id> [...]
-#       per case: (1) insertion of <insertion set>/<id> (h18, friction binary, environment of the insertion class);
-#                     limit R2_INS_CAP_S seconds (default 7200 = 120 min; PI 2026-12-23 item 85 (f)): at the limit the run is stopped by ops/r2_cap_run.sh,
-#                     the case is "not computable (insertion, time limit)" and no window is built from it;
+#       per case: (1) insertion of <insertion set>/<id> (h18, friction binary, environment of the insertion class). With this environment the same step
+#                     also runs two windows inside the insertion folder after the insertion (platform h31); no round-2 program reads them.
+#                     Limit R2_INS_CAP_S seconds (default 7200 = 120 min; PI 2026-12-23 item 85 (f); round-2 amendment 2026-12-23b): at the limit the step
+#                     is stopped by ops/r2_cap_run.sh. Insertion log without a normal end -> "not computable (insertion, time limit)", no window is built.
+#                     Insertion log with a normal end -> the limit met only the windows inside the folder: the case stays computable and goes on to (2);
 #                 (2) h47 build of the window case <insertion set>rN/<id> from the t 3.5 checkpoint (keys of the window class);
 #                 (3) the windows of R2_WINDOWS (default "extension flexion"), cap R2_CAP_S seconds each (default 21600).
 #       No small-step replacement window here: no small-step class is registered for the round-2 sets (open point U6 of the platform runner).
@@ -59,19 +61,25 @@ for k, v in (S.get('restart_env') or {}).items(): print(f'{k}={v}')")
     [ -f $W/resources$sfx.json ] && grep -q '"normal": true' $W/resources$sfx.json && [ ! -f $W/TIME_CAP_$w ] && return 0
     return 1
   }
+  has() { compgen -G "$1" > /dev/null; }
   for p in "$@"; do
     I=$A/$S; W=$A/$WS/$p
-    if ! ls $I/${p}_gpu*/resources.json > /dev/null 2>&1; then
+    # end record of the insertion step: the resources file, or one of the two markers of the time limit (a step stopped at the limit writes no resources file)
+    if ! has "$I/${p}_gpu*/resources.json" && ! has "$I/${p}_gpu*/TIME_CAP_insertion" && ! has "$I/${p}_gpu*/LIMIT_after_insertion_end" && ! has "$I/TIME_CAP_insertion_${p}_gpu"; then
       if ls -d $I/${p}_gpu* > /dev/null 2>&1; then echo "$(stamp) $p insertion was started and has no end record: interrupted, NOT rerun"; continue; fi
       bash scripts/5_compute/wait_quota.sh $C; echo "$(stamp) $p insertion start on GPU $G"
-      n=0; until env "${IENV[@]}" BIOCAGE_FEBIO=$PWD/third_party/FEBio/cbuild_fric/bin/febio4 bash "$OPS/r2_cap_run.sh" $ICAP "$I/${p}_gpu*" TIME_CAP_insertion -- python scripts/5_compute/h18_run_gpu_case.py $G $I/$p $C; [ $? -ne 3 ]; do   # 3 = no idle cores; 4 = h24 gate failed (h18 renews a stale preflight itself)
+      n=0; until env "${IENV[@]}" BIOCAGE_FEBIO=$PWD/third_party/FEBio/cbuild_fric/bin/febio4 bash "$OPS/r2_cap_run.sh" $ICAP "$I/${p}_gpu*" TIME_CAP_insertion phase case.log LIMIT_after_insertion_end -- python scripts/5_compute/h18_run_gpu_case.py $G $I/$p $C; [ $? -ne 3 ]; do   # 3 = no idle cores; 4 = h24 gate failed (h18 renews a stale preflight itself)
         n=$((n+1)); [ $n -ge 36 ] && { echo "$(stamp) $p insertion gave up: no idle cores after 36 tries"; break; }; sleep 600; bash scripts/5_compute/wait_quota.sh $C; done
-      echo "$(stamp) $p insertion ended: $(tr -d '\n ' < $(ls $I/${p}_gpu*/resources.json 2>/dev/null | head -1) 2>/dev/null | cut -c1-160)"
+      rj=$(ls $I/${p}_gpu*/resources.json 2>/dev/null | head -1); echo "$(stamp) $p insertion step ended: $([ -n "$rj" ] && tr -d '\n ' < $rj | cut -c1-160 || echo 'no resources file (stopped at the limit)')"
     fi
-    # time limit of the insertion (R2_INS_CAP_S, default 7200 s = 120 min; round-2 amendment 2026-12-23a): a stopped insertion is not computable. No window is built from it:
-    # a stopped run can leave a checkpoint of an earlier time, so this test comes before the checkpoint test.
-    if ls $I/${p}_gpu*/TIME_CAP_insertion > /dev/null 2>&1 || ls $I/TIME_CAP_insertion_${p}_gpu > /dev/null 2>&1; then echo "$(stamp) $p insertion stopped at the limit of $ICAP s: not computable (insertion, time limit); no window is built"; continue; fi
-    src=$(ls -d $I/${p}_gpu* | head -1)
+    # time limit of the insertion (R2_INS_CAP_S, default 7200 s = 120 min; round-2 amendments 2026-12-23a and 23b): an insertion that did not end inside the limit
+    # is not computable. No window is built from it.
+    if has "$I/${p}_gpu*/TIME_CAP_insertion" || has "$I/TIME_CAP_insertion_${p}_gpu"; then echo "$(stamp) $p insertion did not end inside the limit of $ICAP s: not computable (insertion, time limit); no window is built"; continue; fi
+    has "$I/${p}_gpu*/LIMIT_after_insertion_end" && echo "$(stamp) $p the limit of $ICAP s came after the normal end of the insertion: the windows inside the insertion folder were stopped (no round-2 program reads them); the case stays computable"
+    src=$(ls -d $I/${p}_gpu* 2>/dev/null | head -1)
+    # the checkpoint is used only after a NORMAL end of the insertion: the solver writes case.dmp at the end of every step of the deck, so a stalled or failed
+    # insertion also leaves a case.dmp (of an earlier time). The "normal" field of the insertion's resources file is not used (it reads the wrong log in some folders).
+    if [ -z "$src" ] || ! tail -c 4000 $src/case.log 2>/dev/null | grep -q 'N O R M A L   T E R M I N A T I O N'; then echo "$(stamp) $p no normal end of the insertion: not computable (insertion); no window is built"; continue; fi
     if [ ! -f $src/case.dmp ]; then echo "$(stamp) $p no checkpoint after the insertion: not computable (insertion)"; continue; fi
     if [ ! -f $W/preflight.json ]; then
       python scripts/5_compute/h47_restart_pilot.py build $W $src "${WKEYS[@]}" || { echo "$(stamp) $p window build REFUSED: skipped"; continue; }

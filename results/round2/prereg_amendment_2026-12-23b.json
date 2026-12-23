@@ -1,0 +1,97 @@
+{
+ "amends": [
+  "results/round2/prereg.json",
+  "results/round2/prereg_amendment_2026-11-18a.json",
+  "results/round2/prereg_amendment_2026-11-18b.json",
+  "results/round2/prereg_amendment_2026-11-18c.json",
+  "results/round2/prereg_amendment_2026-11-22a.json",
+  "results/round2/prereg_amendment_2026-12-23a.json"
+ ],
+ "amends_sha256": [
+  "4359a4f751d394aab7cb00af0f38aae3d000cabfc32f598e4a12a4bd3a7ae432",
+  "b4bf9957138a685a38f295c4acb95eeda318aaa84d40ae6a12a8ca3e2e4dbeda",
+  "075ab977ecf418abbb270aea8bff4060fbaa7be1fa78c560eff4191be01c6da0",
+  "e8be3881274a0f7d5fed5af064350936882d44afb90748d6fbc82868faddbacc",
+  "15bacb6eafe937e095304bfc959839e210b5645bfdec3c2263d8bed6e7463f44",
+  "0049ffaed7b04c727022fc3bc753822547c0be8f2a74a518dd4e1a89b8927887"
+ ],
+ "dated": "2026-12-23 10:47",
+ "status": "added before any round-2 simulation; earlier files unchanged",
+ "reason": "finding D-20261223-41 of the layer-B audit of 2026-12-23 (platform human_study/qa/audits/QA_AUDIT_2026-12-23b.md): the limit of amendment 2026-12-23a did not time the insertion, and the insertion times in its basis were not insertion times",
+ "what_was_wrong_in_amendment_2026-12-23a": {
+  "program": "ops/r2_lane.sh put the limit around the whole case-starter step. With the environment of the insertion class and the friction binary, platform scripts/5_compute/h31_split_run.py runs the insertion AND two windows inside the insertion folder in that one step. So the limit timed insertion plus two windows, and a design with a normally ended insertion could have been stopped during those windows and counted not computable.",
+  "numbers": "the basis named whole-step times as insertion times: 'p901 inserted in about 37 min' (whole step 2236.2 s; insertion 580.0 s), 'p913 in 53 min' (whole step 3188.8 s; insertion 660.3 s), '120 min is about 2.3 times the longest finished insertion' (it is 2.3 times the longest whole step of those two)",
+  "found_by": "the auditor, not by this line; no round-2 case had started"
+ },
+ "insertion_time_limit": {
+  "seconds": 7200,
+  "value": "unchanged. The PI signed 120 min on 2026-12-23 (pending item 85 (f)) on the basis of amendment 2026-12-23a, which was wrong as stated above. The value is carried forward by the implementer (delegated authority); it is NOT signed again by the PI on the corrected basis. The corrected numbers are put before the PI with the option of another value; a new value would need its own dated amendment before the first round-2 start.",
+  "applies_to": "every design of every arm (A, B, R, audit lane), every height, the same value",
+  "measured": "from the start of the case-starter step by the lane (the wait for cores before it does not count; the seconds of the checks before the solver starts do count) to the normal end line of the insertion's own solver log (<run folder>/case.log)",
+  "at_the_limit": "the step is stopped (every process the step started; solvers in the run folder and in its w_<window> folders). Then the insertion log decides. No normal end line: the run folder gets TIME_CAP_insertion, the case is 'not computable (insertion, time limit)', no window is built, the case is never started again. Normal end line: the insertion ended inside the limit and the stop met only the two windows inside the insertion folder; the run folder gets LIMIT_after_insertion_end, the case STAYS computable and its two friction windows are built from the checkpoint and run as for every other case.",
+  "windows_inside_the_insertion_folder": "no round-2 program reads them (checked 2026-12-23: ops/r2_eval.py, ops/r2_round.py and ops/r2_score.py do not read split_check.json, the insertion's resources file or <insertion folder>/w_*; the read-out reads the window set built from the checkpoint). A stop of these windows therefore changes no read-out. They are not skipped on purpose in this amendment: the step runs as in the I/O check R2IO until the limit.",
+  "programs": [
+   "ops/r2_lane.sh (R2_INS_CAP_S, default 7200)",
+   "ops/r2_cap_run.sh (form 'phase case.log LIMIT_after_insertion_end')",
+   "ops/r2_lane_selftest.sh"
+  ],
+  "class_of_the_case": "not computable (insertion, time limit) only when the insertion log has no normal end at the limit",
+  "scoring": "unchanged, as frozen and as in amendment 2026-12-23a"
+ },
+ "basis_corrected": {
+  "source": "the line 'Total elapsed time' of each insertion's solver log (platform human_study/al_v2/<set>/<case>_gpu<N>/case.log); whole step = wall_s of the case starter's resources file",
+  "I/O_check_R2IO_tests": {
+   "threads": 6,
+   "p901_gpu3": {
+    "insertion_s": 580.0,
+    "whole_step_s": 2236.2
+   },
+   "p913_gpu4": {
+    "insertion_s": 660.3,
+    "whole_step_s": 3188.8
+   },
+   "p911_gpu4": "not finished: t about 2.406 of 3.5 after 26 min, stopped by the lane owner (this number was an insertion time and stays)"
+  },
+  "study_F13FRIC_2026-12-23": {
+   "what": "four archive designs, the process class the round-2 insertion class copies (pilot_mu03G), 6 threads, started 01:52 to 02:02 with the account at its core limit; runs of the platform main line, read here only for their run times",
+   "p003_gpu3": {
+    "insertion_s": 2998.5,
+    "whole_step_s": 7151.0
+   },
+   "p115_gpu1": {
+    "insertion_s": 3637.3,
+    "whole_step_s": 6537.0
+   },
+   "p048_gpu5": {
+    "insertion_s": 3854.8,
+    "whole_step_s": 5702.9
+   },
+   "p027_gpu4": {
+    "insertion_s": 4054.0,
+    "whole_step_s": 7960.3
+   }
+  },
+  "what_120_min_is": "10.9 times the longest insertion of the two R2IO tests (660.3 s); 1.78 times the longest of the four F13FRIC insertions (4054.0 s), which ran under a full account. As a limit of the WHOLE step it would have stopped p027 (7960.3 s), a case that ended normally.",
+  "not_blind": "the value was chosen after the R2IO tests; the F13FRIC times were read after the value was chosen. No round-2 design had run at either time."
+ },
+ "further_corrections_of_the_lane_in_the_same_change": {
+  "normal_end_before_a_window": "the lane built a window when the insertion folder held a case.dmp. The solver writes case.dmp at the end of every step of the deck, so an insertion that stalls or fails later still leaves one (seen: p911_gpu4). The lane now builds a window only when the insertion log has the normal end line; else the case is 'not computable (insertion)'. The frozen rule is unchanged (a design whose insertion does not solve is not computable); the program now applies it.",
+  "end_record": "a step stopped at the limit writes no resources file; the two marker files count as the end record, so a second start of the lane does not call the case interrupted and does not drop its windows",
+  "resources_field_not_used": "the field 'normal' of the insertion's resources file is not used by the lane (in some folders the case starter reads another log for it: the four F13FRIC insertions print false after a normal end)",
+  "stop_rule": "the step runs in its own session and the stop goes to every process of that session; a solver whose working folder is the run folder or a folder below it is stopped too; a process of another session in any other folder is not touched"
+ },
+ "tests": {
+  "record": "results/round2/r2_lane_selftest_2026-12-23.json",
+  "result": "9 checks pass on the scripts of this amendment; on the scripts before it 4 of the 9 fail (the finished insertion counted not computable; a window built after an error end; the second lane start)",
+  "not_tested": [
+   "a real FEBio insertion at the limit",
+   "a real FEBio window inside the insertion folder at the limit"
+  ]
+ },
+ "known_limits": [
+  "the margin under a full account is 1.78 times the slowest of four archive designs; a new design whose insertion needs more than 120 min under load counts as not computable and is not started again with a longer limit",
+  "a case whose whole step passes 120 min loses the two windows inside its insertion folder; no round-2 program reads them",
+  "until the limit the step still spends cores on those two windows (28 to 42 min of the step in the two R2IO tests, 31 to 69 min in F13FRIC); skipping them needs a change of the settings class and is not part of this amendment",
+  "tied screening runs have no time limit (as in amendment 2026-12-23a)"
+ ]
+}

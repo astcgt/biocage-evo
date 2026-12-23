@@ -1,0 +1,64 @@
+{
+ "what": "self-test of the insertion time limit of the round-2 friction lane (ops/r2_lane_selftest.sh): stand-in programs and a stand-in solver in a throw-away tree; no FEBio, no GPU, no platform file",
+ "run_at": "2026-12-23 10:47",
+ "limit_s": 4,
+ "scripts_after_the_amendment": {
+  "files": {
+   "ops/r2_lane.sh": "00952154f383e9914fc6cea9ba98ed73f140f5a3d742d183b55e3cb586ab1155",
+   "ops/r2_cap_run.sh": "1a2953693ae5a93438144b0e91bb3d43a6270a36261f10212e30dddcbc5d8361",
+   "ops/r2_lane_selftest.sh": "d4c45c47e03b90f00408b58509310a0a22d76a4165a1b1884d000ae3d706c310"
+  },
+  "exit_code": 0,
+  "result": {
+   "lane_exit_0_twice": true,
+   "p001_no_normal_end_is_not_computable": true,
+   "p002_insertion_ended_normally_stays_computable": true,
+   "p003_error_end_with_an_old_checkpoint_gets_no_window": true,
+   "p004_normal_step_gets_its_windows": true,
+   "no_solver_and_no_starter_left_after_the_stop": true,
+   "solver_in_another_folder_untouched": true,
+   "second_lane_start_runs_nothing_again": true,
+   "second_lane_start_keeps_p002_windows": true,
+   "wall_s_first_start": 11,
+   "limit_s": 4,
+   "lane": "r2_lane.sh",
+   "PASS": true
+  }
+ },
+ "scripts_before_the_amendment": {
+  "files": "ops/r2_lane.sh and ops/r2_cap_run.sh of commit e7aaa38 (unchanged since 5df197e)",
+  "exit_code": 1,
+  "result": {
+   "lane_exit_0_twice": true,
+   "p001_no_normal_end_is_not_computable": true,
+   "p002_insertion_ended_normally_stays_computable": false,
+   "p003_error_end_with_an_old_checkpoint_gets_no_window": false,
+   "p004_normal_step_gets_its_windows": true,
+   "no_solver_and_no_starter_left_after_the_stop": true,
+   "solver_in_another_folder_untouched": true,
+   "second_lane_start_runs_nothing_again": false,
+   "second_lane_start_keeps_p002_windows": false,
+   "wall_s_first_start": 11,
+   "limit_s": 4,
+   "lane": "r2_lane_old.sh",
+   "PASS": false
+  },
+  "failed_checks": [
+   "p002_insertion_ended_normally_stays_computable",
+   "p003_error_end_with_an_old_checkpoint_gets_no_window",
+   "second_lane_start_runs_nothing_again",
+   "second_lane_start_keeps_p002_windows"
+  ],
+  "meaning": "the mutation check: the test fails on the scripts it was written against, on the checks that state the defect"
+ },
+ "real_folders": {
+  "what": "the normal-end test of the lane (tail of case.log) applied by hand to two insertion folders of the I/O check",
+  "p913_gpu4": "normal end line present; solver log: Total elapsed time 660.289 s",
+  "p911_gpu4": "no normal end line (stopped by the lane owner at t about 2.406); a case.dmp exists all the same (the solver writes it at the end of every step of the deck)"
+ },
+ "not_tested": [
+  "a real FEBio insertion at the limit",
+  "a real FEBio window inside the insertion folder at the limit",
+  "the limit of 7200 s itself (the test uses 4 s)"
+ ]
+}
