@@ -1,0 +1,16 @@
+{
+ "written": "2026-12-24 00:41:33",
+ "checks": {
+  "one_start_then_it_waits_for_the_placeholder_and_for_a_started_case_of_the_first_lane": true,
+  "a_lane_without_a_live_placeholder_stops_the_autopilot": true,
+  "no_start_when_the_reserved_threads_leave_too_few": true,
+  "no_start_without_the_scheduler_status_and_a_stop_after_five_times": true,
+  "the_first_lane_that_ends_with_no_started_case_stops_the_autopilot": true,
+  "by_hand_and_interrupted_are_alerts_that_do_not_stop_and_the_end_is_written": true,
+  "an_insertion_whose_inside_windows_were_not_skipped_stops_the_autopilot": true,
+  "a_failed_lane_start_stops_the_autopilot": true,
+  "a_design_that_stays_not_ready_gets_a_refresh_then_an_alert_and_does_not_block_the_end": true
+ },
+ "passed": true,
+ "note": "stand-ins for the settings, the scheduler, the driver and the lanes; nothing is started"
+}
