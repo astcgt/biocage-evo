@@ -8,6 +8,7 @@ Rule fixed BEFORE the read (platform human_study/DECISIONS.md 2026-12-08 09:59, 
      sustained = the state at t 3.5 of the friction run; peak = maximum over the valid states of the window up to the FRICTION
      evaluation point (the 1.5 N m state if reached, else the intact-ROM state), with the value interpolated to that point.
   2. pass-list check: a pass-list design holds if sustained <= 15 % and both peaks <= 25 %; otherwise it is flagged (no class change).
+     One value over its limit is enough for 'not holding', also when the other window has no read-out (holds_of, 2026-12-23).
   3. bias of TIED: friction minus tied (results/method/split/comp_by_design_merged.json): median, 5th-95th percentile, min, max.
   4. false-fail side: tied-fail designs (compression classes) whose tied value lies within the most negative measured difference
      of its limit are candidates for a pre-registered friction run.
@@ -23,6 +24,18 @@ import e03_mu_req as e3, e05_compression as e5
 SUS, PEAK, T_SUS = e5.SUSTAINED, e5.PEAK, 3.5
 READ_PROGRAMS = ('methods/e05_compression.py', 'methods/e03_mu_req.py', 'common/xplt.py')
 OUT = os.path.join(E, 'results/method/fric/compression_under_friction.json'); CACHE = os.path.join(E, 'results/method/fric/compression_under_friction_cache')
+
+
+def holds_of(sustained, peaks):
+    """The compression gate under real friction (limits: platform DECISIONS 2026-12-08 09:59). -> False / None / True.
+    False (not holding): the sustained value is over its limit, or ONE available peak is over its limit. A limit that is passed cannot be
+      un-passed by a window that has no read-out (rule of 2026-12-23, results/method/fric/CUFONE_PREREGISTRATION.md, pending item 90).
+    None (no answer): nothing is over a limit and the sustained value or one of the two window peaks is missing (no pass by absence).
+    True (holds): the sustained value and both window peaks are there and none is over its limit."""
+    pk = [x for x in peaks if x is not None]
+    if (sustained is not None and sustained > SUS) or any(x > PEAK for x in pk): return False
+    if sustained is None or len(pk) < 2: return None
+    return True
 
 
 def one(job):
@@ -72,8 +85,7 @@ if __name__ == '__main__':
         d = dict(friction_verdict=v[p].get('verdict'), in_pass_list=p in passl, sustained_fric=max(sus) if sus else None, sustained_fric_by_window={k: w.get('sustained') for k, w in ws.items()},
                  sustained_tied=t.get('sustained'), peak_fric={k: w.get('peak') for k, w in ws.items()}, peak_tied={k: (t.get('windows', {}).get(k) or {}).get('peak') for k in ws},
                  mu={k: w.get('mu') for k, w in ws.items()}, eval_point={k: w.get('eval_point') for k, w in ws.items()}, errors={k: w['error'] for k, w in ws.items() if 'error' in w})
-        pk = [x for x in d['peak_fric'].values() if x is not None]
-        d['holds'] = None if (d['sustained_fric'] is None or len(pk) < 2) else bool(d['sustained_fric'] <= SUS and max(pk) <= PEAK)
+        d['holds'] = holds_of(d['sustained_fric'], d['peak_fric'].values())
         designs[p] = d
     q = lambda a: dict(n=len(a), median=float(np.median(a)), p5=float(np.percentile(a, 5)), p95=float(np.percentile(a, 95)), min=float(min(a)), max=float(max(a))) if a else dict(n=0)
     dsus = [d['sustained_fric'] - d['sustained_tied'] for d in designs.values() if d['sustained_fric'] is not None and d['sustained_tied'] is not None]
