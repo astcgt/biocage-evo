@@ -1,0 +1,70 @@
+{
+ "what": "self-test of the round-2 lane (ops/r2_lane_selftest.sh), second form: the insertion time limit (amendment 2026-12-23b) and the cases that never started (amendment 2026-12-23c); stand-in programs and a stand-in solver in a throw-away tree; no FEBio, no GPU, no platform file",
+ "run_at": "2026-12-23 11:36",
+ "limit_s": 4,
+ "scripts_after_the_change": {
+  "files": {
+   "ops/r2_lane.sh": "c8b0939bb7935403faad9f5a59703564e0df0b27fa4e8c40be264b6487881f04",
+   "ops/r2_cap_run.sh": "1a2953693ae5a93438144b0e91bb3d43a6270a36261f10212e30dddcbc5d8361",
+   "ops/r2_lane_selftest.sh": "814d5f92deb2d8ce9990a43afe7d6b43c6deadbc16840a99d6dd28cdadda6e1e"
+  },
+  "exit_code": 0,
+  "result": {
+   "lane_exit_0_twice": true,
+   "p001_no_normal_end_is_not_computable": true,
+   "p002_insertion_ended_normally_stays_computable": true,
+   "p003_error_end_with_an_old_checkpoint_gets_no_window": true,
+   "p004_normal_step_gets_its_windows": true,
+   "p005_refused_start_is_not_started_and_not_an_outcome": true,
+   "p005_runs_at_the_next_lane_start": true,
+   "p006_no_idle_cores_is_not_started_at_both_starts": true,
+   "no_solver_and_no_starter_left_after_the_stop": true,
+   "solver_in_another_folder_untouched": true,
+   "second_lane_start_runs_no_ended_step_again": true,
+   "second_lane_start_keeps_p002_windows": true,
+   "tied_refused_start_is_not_started_then_runs": true,
+   "wall_s_first_start": 11,
+   "limit_s": 4,
+   "cases": "p001 p002 p003 p004 p005 p006",
+   "lane": "r2_lane.sh",
+   "PASS": true
+  }
+ },
+ "scripts_before_the_change": {
+  "files": "ops/r2_lane.sh and ops/r2_cap_run.sh of commit 4a81769",
+  "cases": "p001 to p005 and the tied case p007 (p006 left out: the lane of 4a81769 waits 36 times 10 minutes after \"no idle cores\")",
+  "exit_code": 1,
+  "result": {
+   "lane_exit_0_twice": true,
+   "p001_no_normal_end_is_not_computable": true,
+   "p002_insertion_ended_normally_stays_computable": true,
+   "p003_error_end_with_an_old_checkpoint_gets_no_window": true,
+   "p004_normal_step_gets_its_windows": true,
+   "p005_refused_start_is_not_started_and_not_an_outcome": false,
+   "p005_runs_at_the_next_lane_start": false,
+   "no_solver_and_no_starter_left_after_the_stop": true,
+   "solver_in_another_folder_untouched": true,
+   "second_lane_start_runs_no_ended_step_again": false,
+   "second_lane_start_keeps_p002_windows": true,
+   "tied_refused_start_is_not_started_then_runs": false,
+   "wall_s_first_start": 11,
+   "limit_s": 4,
+   "cases": "p001 p002 p003 p004 p005",
+   "lane": "lane_4a81769.sh",
+   "PASS": false
+  },
+  "failed_checks": [
+   "p005_refused_start_is_not_started_and_not_an_outcome",
+   "p005_runs_at_the_next_lane_start",
+   "second_lane_start_runs_no_ended_step_again",
+   "tied_refused_start_is_not_started_then_runs"
+  ],
+  "meaning": "the mutation check for audit finding D-20261223-66: on the lane before the change a refused start is printed as not computable, and the second lane start prints interrupted"
+ },
+ "exit_code_3_of_the_case_starter": "covered now by case p006: exit 3 passes through ops/r2_cap_run.sh, the lane tries again and ends with NOT STARTED; no marker file is written",
+ "not_tested": [
+  "a real FEBio insertion at the limit",
+  "a real FEBio window inside the insertion folder at the limit",
+  "a real refusal of the platform case starter (exit 4 or exit 3)"
+ ]
+}

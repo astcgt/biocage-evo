@@ -17,17 +17,32 @@
 #                 prerun; (3) tied split run <split set>/<id>. Retarget passes (as the first round's split3 / split4) are built after the read-out.
 #
 # One start per step: a step that was started and has no end record is marked interrupted and is NOT run again (the rule of the registered lanes).
+# "Started" = the run folder holds started_at (the case starter writes it just before the solver). The case starter makes the run folder BEFORE its two
+# refusals (exit 4 = preflight failed, exit 3 = no idle cores), so a folder alone proves nothing. A case that never started is NOT "not computable" and NOT
+# "interrupted": the lane says NOT STARTED, lists it in <first set>_r2_not_started.txt, removes the folder of the refused start (only when it holds copies of
+# the inputs and nothing else) and the next lane start tries the case again (round-2 amendment 2026-12-23c; audit finding D-20261223-66).
 # Every FEBio start waits in scripts/5_compute/wait_quota.sh (32-core account quota). The placeholder in the shared scheduler is registered by the
 # starter (ops/r2_start.sh), not here. Log: platform human_study/al_v2/<first set>_r2_lanes.log   last line: R2 LANE DONE ...
 OPS="$(dirname "$(readlink -f "$0")")"; cd "$OPS/../../biocage_simulation_test_oct2026" || exit 1     # the platform repository beside this one
 MODE=$1; G=$2; shift 2; A=human_study/al_v2
 stamp() { date '+%m-%d %H:%M'; }
 class_ok() { python -c "import json,sys; S=json.load(open('human_study/current_settings.json'))['classes']; sys.exit(0 if '$A/$1/' in S else 1)"; }
+has() { compgen -G "$1" > /dev/null; }
+started() { has "$1/${2}_gpu*/started_at"; }                 # started <set folder> <case id>
+RN=${R2_RETRY_N:-36}; RS=${R2_RETRY_S:-600}; NSL=            # tries and wait after "no idle cores" (the two variables are for the self-test)
+not_started() {   # not_started <set folder> <case id> <exit code of the case starter>: the case never started
+  local d=$1/${2}_gpu$G c f=none
+  case $3 in 3) c="no idle cores after $RN tries";; 4) c="the preflight failed at the case starter";; 124) c="the time limit came before the solver start";; *) c="the case starter ended with exit $3 before the solver start";; esac
+  rm -f "$d/TIME_CAP_insertion" "$1/TIME_CAP_insertion_${2}_gpu"          # written by the limit wrapper; without a solver start it is no outcome of the design
+  if [ -d "$d" ]; then if [ -z "$(find "$d" -type f ! -name '*.feb' ! -name '*.json' ! -name '*.npz' -print -quit)" ]; then rm -rf -- "$d"; f=removed; else f="kept: it holds other files"; fi; fi
+  echo "$(stamp) $1 $2 NOT STARTED ($c): the case was not run. It is not 'not computable' and not 'interrupted'; the next lane start tries it again (folder of the refused start: $f)"
+  echo "$(date '+%Y-%m-%d %H:%M') $1 $2 gpu $G: $c" >> $NSF; NSL="$NSL $2"
+}
 [ "$MODE" = fric ] || [ "$MODE" = tied ] || { echo "usage: r2_lane.sh fric <gpu> <insertion set> <id>... | tied <gpu> <prerun set> <split set> <design.json> <id>..."; exit 2; }
 
 if [ "$MODE" = fric ]; then
   S=$1; shift; WS=${S}rN; C=${R2_THREADS:-6}; CAP=${R2_CAP_S:-21600}; ICAP=${R2_INS_CAP_S:-7200}; WINDOWS=${R2_WINDOWS:-extension flexion}     # 6 threads = the process-G lanes; R2_THREADS only for a test run that must fit a smaller gap in the quota
-  exec >> $A/${S}_r2_lanes.log 2>&1
+  exec >> $A/${S}_r2_lanes.log 2>&1; NSF=$A/${S}_r2_not_started.txt
   class_ok $S && class_ok $WS || { echo "$(stamp) REFUSED: settings class of $S or $WS is not registered"; exit 3; }
   # window keys = the four keys of the platform runner (H51_KEY_ORDER) with the values of the registered WINDOW class; insertion environment = restart_env of the INSERTION class
   mapfile -t WKEYS < <(python -c "
@@ -61,20 +76,22 @@ for k, v in (S.get('restart_env') or {}).items(): print(f'{k}={v}')")
     [ -f $W/resources$sfx.json ] && grep -q '"normal": true' $W/resources$sfx.json && [ ! -f $W/TIME_CAP_$w ] && return 0
     return 1
   }
-  has() { compgen -G "$1" > /dev/null; }
   for p in "$@"; do
     I=$A/$S; W=$A/$WS/$p
-    # end record of the insertion step: the resources file, or one of the two markers of the time limit (a step stopped at the limit writes no resources file)
-    if ! has "$I/${p}_gpu*/resources.json" && ! has "$I/${p}_gpu*/TIME_CAP_insertion" && ! has "$I/${p}_gpu*/LIMIT_after_insertion_end" && ! has "$I/TIME_CAP_insertion_${p}_gpu"; then
-      if ls -d $I/${p}_gpu* > /dev/null 2>&1; then echo "$(stamp) $p insertion was started and has no end record: interrupted, NOT rerun"; continue; fi
+    if started $I $p; then
+      # end record of the insertion step: the resources file, or one of the two markers of the time limit (a step stopped at the limit writes no resources file)
+      if ! has "$I/${p}_gpu*/resources.json" && ! has "$I/${p}_gpu*/TIME_CAP_insertion" && ! has "$I/${p}_gpu*/LIMIT_after_insertion_end"; then echo "$(stamp) $p insertion was started and has no end record: interrupted, NOT rerun"; continue; fi
+    else
       bash scripts/5_compute/wait_quota.sh $C; echo "$(stamp) $p insertion start on GPU $G"
-      n=0; until env "${IENV[@]}" BIOCAGE_FEBIO=$PWD/third_party/FEBio/cbuild_fric/bin/febio4 bash "$OPS/r2_cap_run.sh" $ICAP "$I/${p}_gpu*" TIME_CAP_insertion phase case.log LIMIT_after_insertion_end -- python scripts/5_compute/h18_run_gpu_case.py $G $I/$p $C; [ $? -ne 3 ]; do   # 3 = no idle cores; 4 = h24 gate failed (h18 renews a stale preflight itself)
-        n=$((n+1)); [ $n -ge 36 ] && { echo "$(stamp) $p insertion gave up: no idle cores after 36 tries"; break; }; sleep 600; bash scripts/5_compute/wait_quota.sh $C; done
+      n=0; while :; do   # exit 3 of the case starter = no idle cores (wait and try again); 4 = h24 gate failed (h18 renews a stale preflight itself)
+        env "${IENV[@]}" BIOCAGE_FEBIO=$PWD/third_party/FEBio/cbuild_fric/bin/febio4 bash "$OPS/r2_cap_run.sh" $ICAP "$I/${p}_gpu*" TIME_CAP_insertion phase case.log LIMIT_after_insertion_end -- python scripts/5_compute/h18_run_gpu_case.py $G $I/$p $C; rc=$?
+        [ $rc -ne 3 ] && break; n=$((n+1)); [ $n -ge $RN ] && break; sleep $RS; bash scripts/5_compute/wait_quota.sh $C; done
+      if ! started $I $p; then not_started $I $p $rc; continue; fi
       rj=$(ls $I/${p}_gpu*/resources.json 2>/dev/null | head -1); echo "$(stamp) $p insertion step ended: $([ -n "$rj" ] && tr -d '\n ' < $rj | cut -c1-160 || echo 'no resources file (stopped at the limit)')"
     fi
     # time limit of the insertion (R2_INS_CAP_S, default 7200 s = 120 min; round-2 amendments 2026-12-23a and 23b): an insertion that did not end inside the limit
     # is not computable. No window is built from it.
-    if has "$I/${p}_gpu*/TIME_CAP_insertion" || has "$I/TIME_CAP_insertion_${p}_gpu"; then echo "$(stamp) $p insertion did not end inside the limit of $ICAP s: not computable (insertion, time limit); no window is built"; continue; fi
+    if has "$I/${p}_gpu*/TIME_CAP_insertion"; then echo "$(stamp) $p insertion did not end inside the limit of $ICAP s: not computable (insertion, time limit); no window is built"; continue; fi
     has "$I/${p}_gpu*/LIMIT_after_insertion_end" && echo "$(stamp) $p the limit of $ICAP s came after the normal end of the insertion: the windows inside the insertion folder were stopped (no round-2 program reads them); the case stays computable"
     src=$(ls -d $I/${p}_gpu* 2>/dev/null | head -1)
     # the checkpoint is used only after a NORMAL end of the insertion: the solver writes case.dmp at the end of every step of the deck, so a stalled or failed
@@ -86,16 +103,17 @@ for k, v in (S.get('restart_env') or {}).items(): print(f'{k}={v}')")
     fi
     for w in $WINDOWS; do runwin $W $w; echo "$(stamp) $p $w window status $?"; done
   done
-  echo "$(stamp) R2 LANE DONE fric gpu $G set $S: $*"; touch $A/${S}_r2_lane_gpu${G}_$(echo "$*" | tr ' :' '_-' | cut -c1-120).done
+  echo "$(stamp) R2 LANE DONE fric gpu $G set $S: $*${NSL:+ | NOT STARTED (to be run by the next lane start):$NSL}"; touch $A/${S}_r2_lane_gpu${G}_$(echo "$*" | tr ' :' '_-' | cut -c1-120).done
 else
   PS=$1; SS=$2; DESIGN=$3; shift 3; C=4
-  exec >> $A/${PS}_r2_lanes.log 2>&1
+  exec >> $A/${PS}_r2_lanes.log 2>&1; NSF=$A/${PS}_r2_not_started.txt
   echo "$(stamp) R2 LANE START tied gpu $G prerun set $PS split set $SS design $DESIGN cases $*"
-  run() {   # <set> <case id>: one start; exit 3 of h18 = refused before the start (wait and retry)
-    if ls $A/$1/${2}_gpu*/resources.json > /dev/null 2>&1; then return 0; fi
-    if ls -d $A/$1/${2}_gpu* > /dev/null 2>&1; then echo "$(stamp) $1 $2 was started and has no end record: interrupted, NOT rerun"; return 3; fi
+  run() {   # <set> <case id>: one start; exit 3 of h18 = refused before the start (wait and retry); 0 ended; 2 never started; 3 interrupted earlier
+    if has "$A/$1/${2}_gpu*/resources.json"; then return 0; fi
+    if started $A/$1 $2; then echo "$(stamp) $1 $2 was started and has no end record: interrupted, NOT rerun"; return 3; fi
     bash scripts/5_compute/wait_quota.sh $C; echo "$(stamp) $1 $2 start on GPU $G"
-    local n=0; until python scripts/5_compute/h18_run_gpu_case.py $G $A/$1/$2 $C; [ $? -ne 3 ]; do n=$((n+1)); [ $n -ge 36 ] && { echo "$(stamp) $1 $2 gave up: no idle cores after 36 tries"; return 2; }; sleep 600; bash scripts/5_compute/wait_quota.sh $C; done
+    local n=0 rc; while :; do python scripts/5_compute/h18_run_gpu_case.py $G $A/$1/$2 $C; rc=$?; [ $rc -ne 3 ] && break; n=$((n+1)); [ $n -ge $RN ] && break; sleep $RS; bash scripts/5_compute/wait_quota.sh $C; done
+    if ! started $A/$1 $2; then not_started $A/$1 $2 $rc; return 2; fi
     echo "$(stamp) $1 $2 ended: $(tr -d '\n ' < $(ls $A/$1/${2}_gpu*/resources.json 2>/dev/null | head -1) 2>/dev/null | cut -c1-160)"
   }
   for p in "$@"; do run $PS $p; done
@@ -104,5 +122,5 @@ else
     python scripts/5_compute/h63_new_design_runner.py build-tied $DESIGN --set $SS --stage tied_split --prerun $PS || { echo "$(stamp) split build REFUSED / FAILED for $DESIGN: stop"; exit 1; }
   fi
   for p in "$@"; do [ -f $A/$SS/$p/case.feb ] && run $SS $p; done
-  echo "$(stamp) R2 LANE DONE tied gpu $G sets $PS $SS: $*"; touch $A/${PS}_r2_lane_gpu${G}_$(echo "$*" | tr ' :' '_-' | cut -c1-120).done
+  echo "$(stamp) R2 LANE DONE tied gpu $G sets $PS $SS: $*${NSL:+ | NOT STARTED (to be run by the next lane start):$NSL}"; touch $A/${PS}_r2_lane_gpu${G}_$(echo "$*" | tr ' :' '_-' | cut -c1-120).done
 fi

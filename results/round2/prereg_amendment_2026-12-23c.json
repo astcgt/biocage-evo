@@ -1,0 +1,53 @@
+{
+ "amends": [
+  "results/round2/prereg.json",
+  "results/round2/prereg_amendment_2026-11-18a.json",
+  "results/round2/prereg_amendment_2026-11-18b.json",
+  "results/round2/prereg_amendment_2026-11-18c.json",
+  "results/round2/prereg_amendment_2026-11-22a.json",
+  "results/round2/prereg_amendment_2026-12-23a.json",
+  "results/round2/prereg_amendment_2026-12-23b.json"
+ ],
+ "amends_sha256": [
+  "4359a4f751d394aab7cb00af0f38aae3d000cabfc32f598e4a12a4bd3a7ae432",
+  "b4bf9957138a685a38f295c4acb95eeda318aaa84d40ae6a12a8ca3e2e4dbeda",
+  "075ab977ecf418abbb270aea8bff4060fbaa7be1fa78c560eff4191be01c6da0",
+  "e8be3881274a0f7d5fed5af064350936882d44afb90748d6fbc82868faddbacc",
+  "15bacb6eafe937e095304bfc959839e210b5645bfdec3c2263d8bed6e7463f44",
+  "0049ffaed7b04c727022fc3bc753822547c0be8f2a74a518dd4e1a89b8927887",
+  "f965014701cf5efd48c68c00c619ebc41c793d4d628525d69f09253f24a72ba7"
+ ],
+ "dated": "2026-12-23 11:36",
+ "status": "added before any round-2 simulation; earlier files unchanged",
+ "reason": "finding D-20261223-66 of the layer-B audit of 2026-12-23 (platform human_study/qa/audits/QA_AUDIT_2026-12-23c.md): the lane printed a case that never started as 'not computable', and never ran it again; plus a dated note on one sentence of amendment 2026-12-23b",
+ "a_case_that_never_started": {
+  "what_was_wrong": "the platform case starter (scripts/5_compute/h18_run_gpu_case.py) makes the run folder before its two refusals (exit 4: the preflight failed; exit 3: no idle cores). ops/r2_lane.sh took 'the run folder exists' for 'the case was started'. After a refusal it printed 'no normal end of the insertion: not computable (insertion)', and at its next start 'interrupted, NOT rerun'. The frozen score keeps a design without two usable windows in the denominator of its arm, so a scheduling or preflight problem would have counted against an arm. This path is older than amendment 2026-12-23b; no round-2 case had started.",
+  "rule": "A case is started only when its run folder holds the file started_at, which the case starter writes just before the solver. A case that never started (refused preflight, no idle cores after the tries, the time limit before the solver start, any other end of the case starter before the solver start) is NOT 'not computable' and NOT 'interrupted'. It is 'not run'. The lane prints NOT STARTED with the cause, lists the case in <first set>_r2_not_started.txt, removes the folder of the refused start (only when it holds copies of the inputs and nothing else), and the next start of the lane tries the case again. The rule holds for the friction lane (insertion) and the tied lane (prerun, split run).",
+  "score": "ops/r2_round.py score refuses to compute the round table while a case of the batch has a deck and no run to an end (never started; started without an end record; an insertion that ended normally without a window case; a window that never started or has no end record). The list goes to work/round2/<batch>/run_gaps.json. A case that never started is run by the next lane start. How a case is scored that was started and has no end record (interrupted; the rule 'one start per step' forbids a second start) is NOT fixed by this amendment: it needs a recorded decision of the PI when it happens.",
+  "unchanged": "the scoring of a case with a run to an end, as frozen and as in amendments 2026-12-23a and 23b: an insertion without a normal end (error end, or no end inside the time limit) is not computable and stays in the denominator",
+  "programs": [
+   "ops/r2_lane.sh (started = started_at; not_started)",
+   "ops/r2_round.py (run_gaps, score, lane_state, status)",
+   "ops/r2_lane_selftest.sh"
+  ]
+ },
+ "note_on_amendment_2026-12-23b": {
+  "sentence": "known_limits, third point: '... skipping them needs a change of the settings class and is not part of this amendment'",
+  "correction": "incomplete. Skipping the two windows inside the insertion folder needs TWO changes: a marker name in restart_env of the insertion class, AND a change of ops/r2_lane.sh so that the lane does not hand that name to the insertion step. The lane hands every key of the class's restart_env to the step, and platform scripts/5_compute/h31_split_run.py skips the windows only when a key of restart_env is missing from the environment. Neither change is made; the round-2 insertion class stays an exact copy of pilot_mu03G (pending item 89 (b)).",
+  "found_by": "an advisory review and the audit of 11:26, after the commit of amendment 2026-12-23b; the file of amendment 2026-12-23b is not edited"
+ },
+ "tests": {
+  "record": "results/round2/r2_lane_selftest_2026-12-23b.json",
+  "result": "13 checks pass on the scripts of this amendment; on the lane of commit 4a81769, 4 fail (the refused start as an outcome; no second try; 'interrupted' at the second start; the tied case)",
+  "driver": "ops/r2_round.py selftest: checks a_case_that_never_started_is_a_gap_and_a_stopped_insertion_is_not and score_refuses_while_a_case_never_started",
+  "not_tested": [
+   "a real refusal of the platform case starter",
+   "a real FEBio run at the time limit"
+  ]
+ },
+ "known_limits": [
+  "the removal of the folder of a refused start is a delete by the lane; it is done only when the folder holds no file other than .feb, .json and .npz copies and no started_at; else the folder is kept and the lane says so",
+  "a case that is refused at every lane start is never run; the score step then stays refused until the cause is removed or the PI decides",
+  "the platform runner's own tests ('a run folder exists = one start per case') are not changed; the removal of the refused folder keeps them true"
+ ]
+}

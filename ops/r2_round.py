@@ -241,7 +241,7 @@ def lane_state(C, d):
     ids_ = list(d['case_ids'].values()); S = sessions(); out = {}
     for kind, st in (('tied', C['sets']['tied_prerun']), ('friction', C['sets']['insertion'])):
         if kind == 'friction' and d['kind'] == 'twin': out[kind] = 'none'; continue
-        sess = f"r2{'t' if kind == 'tied' else 'f'}_{st}_{ids_[0]}"; started = any(glob.glob(os.path.join(PLAT, AL, st, p + '_gpu*')) for p in ids_)
+        sess = f"r2{'t' if kind == 'tied' else 'f'}_{st}_{ids_[0]}"; started = any(glob.glob(os.path.join(PLAT, AL, st, p + '_gpu*', 'started_at*')) for p in ids_)      # a folder without started_at was made by a refused start
         out[kind] = 'running' if sess in S else 'ended' if started else 'todo'
     return out
 
@@ -315,8 +315,44 @@ def read(b):
     print(f"read: {sum(r['status'] != 'not finished' for r in rows)} of {len(rows)} windows read")
 
 
+def run_gaps(C, T, root=None):
+    """Cases of the batch that have a deck and no run to an end. None of these states is a property of the design, so the score step refuses while one exists
+    (round-2 amendment 2026-12-23c; audit finding D-20261223-66: a case that never started is not a case that cannot be solved).
+      never started          no started_at in any run folder (the case starter refused the start, no idle cores, or no lane has taken the case yet)
+      no end record          started; neither a resources file nor a marker of the time limit (still running, or interrupted)
+      window case not built  the insertion ended normally and its window case does not exist
+      window never started / window without end record
+    A stopped or failed insertion with an end record is NOT a gap: it is the design's outcome 'not computable'."""
+    R = root or os.path.join(PLAT, AL); out = []
+    def one(st, p, kind):
+        if not os.path.exists(os.path.join(R, st, p, 'case.feb')): return None
+        runs = sorted(glob.glob(os.path.join(R, st, p + '_gpu*')))
+        if not any(glob.glob(os.path.join(r, 'started_at*')) for r in runs): out.append(dict(case=p, set=st, kind=kind, state='never started')); return None
+        ended = [r for r in runs if any(os.path.exists(os.path.join(r, f)) for f in ('resources.json', 'TIME_CAP_insertion', 'LIMIT_after_insertion_end'))]
+        if not ended: out.append(dict(case=p, set=st, kind=kind, state='no end record (running or interrupted)')); return None
+        return ended[0]
+    for d in T['designs']:
+        for h, p in d['case_ids'].items():
+            one(C['sets']['tied_prerun'], p, 'tied prerun'); one(C['sets']['tied_split'], p, 'tied split')
+            if d['kind'] == 'twin': continue
+            r = one(C['sets']['insertion'], p, 'insertion'); lg = os.path.join(r, 'case.log') if r else ''
+            if not r or os.path.exists(os.path.join(r, 'TIME_CAP_insertion')) or not os.path.exists(lg) or 'N O R M A L   T E R M I N A T I O N' not in open(lg, errors='ignore').read()[-4000:]: continue
+            W = os.path.join(R, C['sets']['window'], p)
+            if not os.path.exists(os.path.join(W, 'preflight.json')): out.append(dict(case=p, set=C['sets']['window'], kind='window', state='window case not built')); continue
+            for w in C['windows'].split():
+                sfx = '' if w == 'extension' else '_' + w
+                if not os.path.exists(os.path.join(W, 'started_at' + sfx)): out.append(dict(case=p, set=C['sets']['window'], kind='window ' + w, state='window never started'))
+                elif not os.path.exists(os.path.join(W, f'resources{sfx}.json')) and not os.path.exists(os.path.join(W, 'TIME_CAP_' + w)): out.append(dict(case=p, set=C['sets']['window'], kind='window ' + w, state='window without end record (running or interrupted)'))
+    return out
+
+
 def score(b):
     import r2_score as S
+    g = run_gaps(cfg(b), rd(os.path.join(bdir(b), 'designs.json')))
+    if g:
+        dump(dict(time=now(), gaps=g, note='the score step was refused: these cases have a deck and no run to an end; that is not an outcome of the design'), os.path.join(bdir(b), 'run_gaps.json'))
+        sys.exit(f"score refused: {len(g)} case(s) of batch {b} have a deck and no run to an end ({', '.join(sorted({x['state'] for x in g}))}); list in {rel(os.path.join(bdir(b), 'run_gaps.json'))}. "
+                 'A case that never started is run by the next lane start (pump); an interrupted case needs a recorded decision before it is scored.')
     n = S.novelty(b); c = S.cards(b); a = S.arms([b]); mark(b, 'score', novelty=sum(bool(d.get('new')) for d in n['designs']), cards=c['counts'], primary=a['primary'])
     print(json.dumps(dict(new_designs=sum(bool(d.get('new')) for d in n['designs']), cards=c['counts'], primary=a['primary'], claim_allowed=a['claim_allowed']), indent=1))
 
@@ -363,6 +399,7 @@ def status(b):
     if os.path.exists(f):
         T = rd(f); st = [lane_state(C, d) for d in T['designs']]
         for k in ('tied', 'friction'): print(f"  lanes {k:8s} " + ', '.join(f"{v} {sum(1 for s in st if s[k] == v)}" for v in ('todo', 'running', 'ended')))
+        g = run_gaps(C, T); print(f"  cases with a deck and no run to an end: {len(g)}" + (' (' + ', '.join(f"{k} {sum(1 for x in g if x['state'] == k)}" for k in sorted({x['state'] for x in g})) + ')' if g else ''))
     nxt = next((s for s in steps if not done(b, s)), None); print('  next step: ' + (nxt if nxt and nxt != 'score' else 'pump --go (until every lane has ended), then read, score, check'))
 
 
@@ -401,6 +438,25 @@ def selftest():
             read(b); r0 = rd(os.path.join(ev, 'p999_extension_febio_cudss.json')); c['read_step_gives_the_window_folder'] = r0['status'] == 'not_finished' and r0['provenance']['window_dir'] == os.path.join(fake, 'w_extension')
             C0['windows'] = wins; dump(C0, os.path.join(bdir(b), 'config.json'))
         finally: window_dirs = keep; shutil.rmtree(ev, ignore_errors=True)
+        # cases that never started are found and stop the score step (made-up run folders; no solver)
+        global run_gaps
+        R = os.path.join(tmp, 'al'); Cg = dict(sets=dict(tied_prerun='tp', tied_split='ts', insertion='ins', window='win'), windows='extension flexion')
+        def mk(path, text=''): os.makedirs(os.path.dirname(os.path.join(R, path)), exist_ok=True); open(os.path.join(R, path), 'w').write(text)
+        ok = ' N O R M A L   T E R M I N A T I O N\n'
+        mk('tp/p901/case.feb'); mk('tp/p901_gpu3/case.feb')                                                                      # refused start: folder with input copies, no started_at
+        for q in ('p902', 'p903', 'p904', 'p905'): mk(f'ins/{q}/case.feb'); mk(f'ins/{q}_gpu3/started_at')
+        mk('ins/p902_gpu3/resources.json'); mk('ins/p902_gpu3/case.log', ok); mk('win/p902/preflight.json'); mk('win/p902/started_at'); mk('win/p902/resources.json'); mk('win/p902/started_at_flexion'); mk('win/p902/TIME_CAP_flexion')
+        mk('ins/p903_gpu3/LIMIT_after_insertion_end'); mk('ins/p903_gpu3/case.log', ok)                                           # limit after the insertion's end, window case missing
+        mk('ins/p904_gpu3/TIME_CAP_insertion'); mk('ins/p904_gpu3/case.log', ' converged at time : 2.4\n')                        # not computable: an outcome, no gap
+        Tg = dict(designs=[dict(kind='design', case_ids={'0.8': 'p901'}), dict(kind='design', case_ids={'0.8': 'p902', '0.5': 'p903'}), dict(kind='design', case_ids={'0.8': 'p904', '0.5': 'p905'})])
+        gg = sorted((x['case'], x['state']) for x in run_gaps(Cg, Tg, R))
+        c['a_case_that_never_started_is_a_gap_and_a_stopped_insertion_is_not'] = gg == [('p901', 'never started'), ('p903', 'window case not built'), ('p905', 'no end record (running or interrupted)')]
+        keepg = run_gaps
+        try:
+            run_gaps = lambda C, T, root=None: [dict(case='p901', set='tp', kind='tied prerun', state='never started')]
+            try: score(b); c['score_refuses_while_a_case_never_started'] = False
+            except SystemExit: c['score_refuses_while_a_case_never_started'] = os.path.exists(os.path.join(bdir(b), 'run_gaps.json')) and not done(b, 'score')
+        finally: run_gaps = keepg
         g = gpus(); k = gpu_pick(); c['gpu_pick_obeys_the_rule'] = (k is None or (k in GPU_ORDER and k not in cards_owned() and next(x for x in g if x[0] == k)[1] == 0)) and gpu_pick(taken=GPU_ORDER, share=True) is None
     finally:
         os.environ.pop('R2_AGENT_STUB', None); shutil.rmtree(tmp, ignore_errors=True); shutil.rmtree(bdir(b), ignore_errors=True)
