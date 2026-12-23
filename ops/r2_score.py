@@ -95,6 +95,7 @@ def first_start(pid):
 
 
 def cards(batch):
+    refuse_on_gaps([batch])
     P = prereg(); floor = P['experiment_cards']['noise_floor_mu_req']; bd = os.path.join(EVO, 'work/round2', batch); T = mu_req_table()
     designs = {d['design']: d for d in json.load(open(os.path.join(bd, 'designs.json')))['designs']}; out = []
     lot = json.load(open(os.path.join(bd, 'B/lot.json')))['kept']          # cards are files per IDEA, stamped before the draw; the draw names the designs
@@ -119,7 +120,19 @@ def fisher_one_sided(a, n1, b, n2):
     return float(fisher_exact([[a, n1 - a], [b, n2 - b]], alternative='greater')[1])
 
 
+def refuse_on_gaps(batches):
+    """No card outcome and no arm table while a case of the batch has a deck and no run to an end (ops/r2_round.py run_gaps; round-2 amendments 2026-12-23c and 23e):
+    such a case is not an outcome of its design. A test batch has no deck and is not checked."""
+    import r2_round as RR
+    for b in batches:
+        C = RR.cfg(b); f = os.path.join(EVO, 'work/round2', b, 'designs.json')
+        if C.get('test') or not os.path.exists(f): continue
+        g = RR.run_gaps(C, json.load(open(f)))
+        if g: sys.exit(f"refused: {len(g)} case(s) of batch {b} have a deck and no run to an end ({', '.join(sorted({x['state'] for x in g}))}); see `python ops/r2_round.py status {b}`")
+
+
 def arms(batches):
+    refuse_on_gaps(batches)
     T = mu_req_table(); vf = os.path.join(EVO, 'results/method/fric/verdicts.json'); V = json.load(open(vf)) if os.path.exists(vf) else {}
     rows = []
     for b in batches:

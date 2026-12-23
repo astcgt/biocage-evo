@@ -1,0 +1,66 @@
+{
+ "what": "self-test of the round-2 lane (ops/r2_lane_selftest.sh), third form: plus the skip marker of the windows inside the insertion folder (amendment 2026-12-23e); stand-ins only",
+ "run_at": "2026-12-23 12:13",
+ "scripts_after_the_change": {
+  "files": {
+   "ops/r2_lane.sh": "376b058df4e7e375f1074792fa7246f6b3da139810c7a3af457a77d9070989dc",
+   "ops/r2_cap_run.sh": "1a2953693ae5a93438144b0e91bb3d43a6270a36261f10212e30dddcbc5d8361",
+   "ops/r2_lane_selftest.sh": "b8f9429eb25e0a61f7cc7ebb1c8a7301e33ffb344bd218d5379f9723ead76e93"
+  },
+  "exit_code": 0,
+  "result": {
+   "lane_exit_0_twice": true,
+   "p001_no_normal_end_is_not_computable": true,
+   "p002_insertion_ended_normally_stays_computable": true,
+   "p003_error_end_with_an_old_checkpoint_gets_no_window": true,
+   "p004_normal_step_gets_its_windows": true,
+   "p005_refused_start_is_not_started_and_not_an_outcome": true,
+   "p005_runs_at_the_next_lane_start": true,
+   "p006_no_idle_cores_is_not_started_at_both_starts": true,
+   "insertion_step_gets_the_class_environment_without_the_skip_marker": true,
+   "no_solver_and_no_starter_left_after_the_stop": true,
+   "solver_in_another_folder_untouched": true,
+   "second_lane_start_runs_no_ended_step_again": true,
+   "second_lane_start_keeps_p002_windows": true,
+   "tied_refused_start_is_not_started_then_runs": true,
+   "wall_s_first_start": 11,
+   "limit_s": 4,
+   "cases": "p001 p002 p003 p004 p005 p006",
+   "lane": "r2_lane.sh",
+   "PASS": true
+  }
+ },
+ "lane_before_the_change": {
+  "file": "ops/r2_lane.sh of commit d5845fe",
+  "exit_code": 1,
+  "result": {
+   "lane_exit_0_twice": true,
+   "p001_no_normal_end_is_not_computable": true,
+   "p002_insertion_ended_normally_stays_computable": true,
+   "p003_error_end_with_an_old_checkpoint_gets_no_window": true,
+   "p004_normal_step_gets_its_windows": true,
+   "p005_refused_start_is_not_started_and_not_an_outcome": true,
+   "p005_runs_at_the_next_lane_start": true,
+   "p006_no_idle_cores_is_not_started_at_both_starts": true,
+   "insertion_step_gets_the_class_environment_without_the_skip_marker": false,
+   "no_solver_and_no_starter_left_after_the_stop": true,
+   "solver_in_another_folder_untouched": true,
+   "second_lane_start_runs_no_ended_step_again": true,
+   "second_lane_start_keeps_p002_windows": true,
+   "tied_refused_start_is_not_started_then_runs": true,
+   "wall_s_first_start": 11,
+   "limit_s": 4,
+   "cases": "p001 p002 p003 p004 p005 p006",
+   "lane": "lane_d5845fe.sh",
+   "PASS": false
+  },
+  "failed_checks": [
+   "insertion_step_gets_the_class_environment_without_the_skip_marker"
+  ]
+ },
+ "not_tested": [
+  "the real platform runner h31 with the marker in a real class (the main line's MURAMPG lanes use that path)",
+  "a real FEBio at the limit",
+  "a real refusal of the platform case starter"
+ ]
+}

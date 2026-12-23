@@ -6,6 +6,7 @@
 #   r2_lane.sh fric <gpu> <insertion set> <case id> [...]
 #       per case: (1) insertion of <insertion set>/<id> (h18, friction binary, environment of the insertion class). With this environment the same step
 #                     also runs two windows inside the insertion folder after the insertion (platform h31); no round-2 program reads them.
+#                     They are skipped when the insertion class carries the marker BIOCAGE_WINDOWS_BY_RESTART in restart_env (see SKIPVAR below).
 #                     Limit R2_INS_CAP_S seconds (default 7200 = 120 min; PI 2026-12-23 item 85 (f); round-2 amendment 2026-12-23b): at the limit the step
 #                     is stopped by ops/r2_cap_run.sh. Insertion log without a normal end -> "not computable (insertion, time limit)", no window is built.
 #                     Insertion log with a normal end -> the limit met only the windows inside the folder: the case stays computable and goes on to (2);
@@ -41,6 +42,9 @@ not_started() {   # not_started <set folder> <case id> <exit code of the case st
 [ "$MODE" = fric ] || [ "$MODE" = tied ] || { echo "usage: r2_lane.sh fric <gpu> <insertion set> <id>... | tied <gpu> <prerun set> <split set> <design.json> <id>..."; exit 2; }
 
 if [ "$MODE" = fric ]; then
+  SKIPVAR=BIOCAGE_WINDOWS_BY_RESTART   # a marker name, read by no solver. When the insertion class names it in restart_env, the lane does NOT hand it to the insertion step:
+  # platform h31_split_run.py then finds a key of restart_env missing from the environment, stops after the insertion (windows_skipped.json) and runs no window
+  # inside the insertion folder. Without the marker in the class nothing changes (PI 2026-12-23, pending item 89 (b); round-2 amendment 2026-12-23e).
   S=$1; shift; WS=${S}rN; C=${R2_THREADS:-6}; CAP=${R2_CAP_S:-21600}; ICAP=${R2_INS_CAP_S:-7200}; WINDOWS=${R2_WINDOWS:-extension flexion}     # 6 threads = the process-G lanes; R2_THREADS only for a test run that must fit a smaller gap in the quota
   exec >> $A/${S}_r2_lanes.log 2>&1; NSF=$A/${S}_r2_not_started.txt
   class_ok $S && class_ok $WS || { echo "$(stamp) REFUSED: settings class of $S or $WS is not registered"; exit 3; }
@@ -52,7 +56,8 @@ for k in ('restart_env', 'window_drive_mode', 'window_min_residual', 'window_max
   mapfile -t IENV < <(python -c "
 import json
 S = json.load(open('human_study/current_settings.json'))['classes']['$A/$S/']
-for k, v in (S.get('restart_env') or {}).items(): print(f'{k}={v}')")
+for k, v in (S.get('restart_env') or {}).items():
+    if k != '$SKIPVAR': print(f'{k}={v}')")
   [ ${#WKEYS[@]} -eq 4 ] || { echo "$(stamp) REFUSED: window keys not readable from the class of $WS"; exit 3; }
   echo "$(stamp) R2 LANE START fric gpu $G set $S window set $WS cases $* windows [$WINDOWS] window keys ${WKEYS[*]} insertion env ${IENV[*]}"
   runwin() {   # runwin <window case dir> <window> -> 0 normal end; 1 error end or cap; 2 never started; 3 interrupted earlier
@@ -84,7 +89,7 @@ for k, v in (S.get('restart_env') or {}).items(): print(f'{k}={v}')")
     else
       bash scripts/5_compute/wait_quota.sh $C; echo "$(stamp) $p insertion start on GPU $G"
       n=0; while :; do   # exit 3 of the case starter = no idle cores (wait and try again); 4 = h24 gate failed (h18 renews a stale preflight itself)
-        env "${IENV[@]}" BIOCAGE_FEBIO=$PWD/third_party/FEBio/cbuild_fric/bin/febio4 bash "$OPS/r2_cap_run.sh" $ICAP "$I/${p}_gpu*" TIME_CAP_insertion phase case.log LIMIT_after_insertion_end -- python scripts/5_compute/h18_run_gpu_case.py $G $I/$p $C; rc=$?
+        env -u $SKIPVAR "${IENV[@]}" BIOCAGE_FEBIO=$PWD/third_party/FEBio/cbuild_fric/bin/febio4 bash "$OPS/r2_cap_run.sh" $ICAP "$I/${p}_gpu*" TIME_CAP_insertion phase case.log LIMIT_after_insertion_end -- python scripts/5_compute/h18_run_gpu_case.py $G $I/$p $C; rc=$?
         [ $rc -ne 3 ] && break; n=$((n+1)); [ $n -ge $RN ] && break; sleep $RS; bash scripts/5_compute/wait_quota.sh $C; done
       if ! started $I $p; then not_started $I $p $rc; continue; fi
       rj=$(ls $I/${p}_gpu*/resources.json 2>/dev/null | head -1); echo "$(stamp) $p insertion step ended: $([ -n "$rj" ] && tr -d '\n ' < $rj | cut -c1-160 || echo 'no resources file (stopped at the limit)')"

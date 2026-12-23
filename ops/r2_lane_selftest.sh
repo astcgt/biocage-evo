@@ -13,6 +13,8 @@
 #   p004  the whole step ends normally after 1 s                                                              -> windows built
 #   p005  first lane start: the case starter makes the run folder and refuses (exit 4, preflight)             -> NOT STARTED, folder removed;
 #         second lane start: the step runs normally                                                           -> windows built
+#   all   the insertion class of the test names the marker BIOCAGE_WINDOWS_BY_RESTART in restart_env, and the calling shell exports it too:
+#         the insertion step must get the other keys of restart_env and NOT the marker (so the platform runner skips the windows inside the folder)
 #   p006  the case starter makes the run folder and says "no idle cores" (exit 3) every time                  -> NOT STARTED at both lane starts
 # Tied lane, two starts: p007  first start refused (exit 4) -> NOT STARTED; second start: prerun, split build, split run.
 # Exit 0 = all checks pass. Prints one line per check and a JSON summary.
@@ -20,7 +22,7 @@ HERE="$(dirname "$(readlink -f "$0")")"; LANE=${1:-$HERE/r2_lane.sh}; CAPR=${2:-
 T=$(mktemp -d); E=$T/biocage-evo/ops; P=$T/biocage_simulation_test_oct2026; A=$P/human_study/al_v2
 mkdir -p $E $P/scripts/5_compute $A $T/bin $T/other; cp "$LANE" $E/r2_lane.sh; cp "$CAPR" $E/r2_cap_run.sh; cp "$(command -v sleep)" $T/bin/febio4
 cat > $P/human_study/current_settings.json <<'J'
-{"classes": {"human_study/al_v2/tS/": {"restart_env": {"BIOCAGE_STICK_MEMORY": "1"}},
+{"classes": {"human_study/al_v2/tS/": {"restart_env": {"BIOCAGE_STICK_MEMORY": "1", "BIOCAGE_WINDOWS_BY_RESTART": "1"}},
              "human_study/al_v2/tSrN/": {"restart_env": {"BIOCAGE_STICK_MEMORY": "1"}, "window_drive_mode": "rigid_relative", "window_min_residual": 0.0001, "window_max_ups": 0}}}
 J
 echo 'exit 0' > $P/scripts/5_compute/wait_quota.sh
@@ -31,6 +33,7 @@ import os, sys, subprocess, time
 T = os.environ['R2_SELFTEST_ROOT']; g, case = sys.argv[1], sys.argv[2]; p = os.path.basename(case); st = os.path.basename(os.path.dirname(case)); d = f'{case}_gpu{g}'
 os.makedirs(d + '/w_extension', exist_ok=True); os.makedirs(d + '/w_flexion', exist_ok=True)
 for f in ('case.feb', 'case.json', 'cage_elems.npz', 'w_extension/restart.feb', 'w_flexion/restart.feb'): open(f'{d}/{f}', 'w').write('copy of an input')
+open(f'{T}/env_{st}_{p}.txt', 'w').write(' '.join(sorted(f'{k}={v}' for k, v in os.environ.items() if k.startswith('BIOCAGE_') and k != 'BIOCAGE_FEBIO')))
 cf = f'{T}/count_{st}_{p}'; n = int(open(cf).read()) + 1 if os.path.exists(cf) else 1; open(cf, 'w').write(str(n)); open(T + '/calls.log', 'a').write(f'H18 {st} {p}\n')
 if p == 'p006': print('only 0 idle cores'); sys.exit(3)
 if p in ('p005', 'p007') and st in ('tS', 'tT') and n == 1: print('NOT LAUNCHED: h24 preflight FAIL'); sys.exit(4)
@@ -64,7 +67,7 @@ T = os.environ['R2_SELFTEST_ROOT']; A = 'human_study/al_v2'; a = sys.argv; ss = 
 if not glob.glob(f'{A}/{ps}/p007_gpu*/resources.json'): open(T + '/calls.log', 'a').write('SPLITBUILD refused\n'); sys.exit(1)
 os.makedirs(f'{A}/{ss}/p007', exist_ok=True); open(f'{A}/{ss}/p007/case.feb', 'w').write('deck'); open(T + '/calls.log', 'a').write('SPLITBUILD p007\n')
 PY
-export R2_SELFTEST_ROOT=$T R2_INS_CAP_S=4 R2_RETRY_N=2 R2_RETRY_S=0
+export R2_SELFTEST_ROOT=$T R2_INS_CAP_S=4 R2_RETRY_N=2 R2_RETRY_S=0 BIOCAGE_WINDOWS_BY_RESTART=1      # the marker is in the class AND in the calling shell: the insertion step must still not get it
 ( cd $T/other && exec $T/bin/febio4 1000 ) & other=$!                    # a solver of the same name in another folder: must stay alive
 t0=$SECONDS; bash $E/r2_lane.sh fric 9 tS $CASES; rc1=$?; wall=$((SECONDS - t0))
 kill -0 $other 2>/dev/null && bystander=1 || bystander=0
@@ -90,6 +93,7 @@ chk p005_runs_at_the_next_lane_start                     'grep -q "H18 tS p005" 
 if in_cases p006; then
 chk p006_no_idle_cores_is_not_started_at_both_starts     '[ $(grep -c "p006 NOT STARTED (no idle cores after 2 tries)" $L) -eq 2 ] && [ $f6 -eq 0 ] && [ ! -d $I/p006_gpu9 ] && ! grep "p006" $L | grep -q "not computable (\|interrupted, NOT rerun" && [ $(grep -c "H18 tS p006" $T/calls.log) -eq 4 ]'
 fi
+chk insertion_step_gets_the_class_environment_without_the_skip_marker '[ "$(cat $T/env_tS_p004.txt)" = "BIOCAGE_STICK_MEMORY=1" ]'
 chk no_solver_and_no_starter_left_after_the_stop         '[ $left -eq 0 ]'
 chk solver_in_another_folder_untouched                   '[ $bystander -eq 1 ]'
 chk second_lane_start_runs_no_ended_step_again           '! grep -q "H18 tS p00[1-4]\|BUILD p00[1-4]\|RUN p00[1-4]" $T/calls_2.log && [ $(grep -c "interrupted, NOT rerun" $L) -eq 0 ]'

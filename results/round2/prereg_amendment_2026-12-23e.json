@@ -1,0 +1,65 @@
+{
+ "amends": [
+  "results/round2/prereg.json",
+  "results/round2/prereg_amendment_2026-11-18a.json",
+  "results/round2/prereg_amendment_2026-11-18b.json",
+  "results/round2/prereg_amendment_2026-11-18c.json",
+  "results/round2/prereg_amendment_2026-11-22a.json",
+  "results/round2/prereg_amendment_2026-12-23a.json",
+  "results/round2/prereg_amendment_2026-12-23b.json",
+  "results/round2/prereg_amendment_2026-12-23c.json",
+  "results/round2/prereg_amendment_2026-12-23d.json"
+ ],
+ "amends_sha256": [
+  "4359a4f751d394aab7cb00af0f38aae3d000cabfc32f598e4a12a4bd3a7ae432",
+  "b4bf9957138a685a38f295c4acb95eeda318aaa84d40ae6a12a8ca3e2e4dbeda",
+  "075ab977ecf418abbb270aea8bff4060fbaa7be1fa78c560eff4191be01c6da0",
+  "e8be3881274a0f7d5fed5af064350936882d44afb90748d6fbc82868faddbacc",
+  "15bacb6eafe937e095304bfc959839e210b5645bfdec3c2263d8bed6e7463f44",
+  "0049ffaed7b04c727022fc3bc753822547c0be8f2a74a518dd4e1a89b8927887",
+  "f965014701cf5efd48c68c00c619ebc41c793d4d628525d69f09253f24a72ba7",
+  "7393614dd5a60f43ab1e577cea21c675c9e2d87a6400226b26bef10ad62cc13b",
+  "5bb87ef81db48ff0bd7b105be38ec3644af9e66b95f053c862f8e4c0614cddef"
+ ],
+ "dated": "2026-12-23 12:13",
+ "status": "added before any round-2 simulation; earlier files unchanged",
+ "reason": "PI 2026-12-23 about 11:41 (pending item 89 (b), option 甲: skip the two windows inside the insertion folder); finding D-20261223-72 of the audit of 11:58 (platform human_study/qa/audits/QA_AUDIT_2026-12-23d.md); the six points of amendment 2026-12-23c that the audit lists for sign-off (D-20261223-73)",
+ "skip_of_the_windows_inside_the_insertion_folder": {
+  "what": "the lane step that runs the insertion also ran two windows inside the insertion folder (platform scripts/5_compute/h31_split_run.py). No round-2 program reads them; they took 28 to 69 min of 6 threads per design in the runs measured.",
+  "how": "two changes. (1) This line, in force with this amendment: ops/r2_lane.sh does not hand the marker name BIOCAGE_WINDOWS_BY_RESTART to the insertion step (it removes the name from the step's environment and leaves the other keys of restart_env as they are). (2) The platform main line, NOT made yet: the marker in restart_env of the insertion class human_study/al_v2/pilot_mu03_r2G/, after its running lanes have ended, with its own audit. With both, h31 finds a key of restart_env missing from the environment, stops after the insertion and writes windows_skipped.json. With (1) alone nothing changes.",
+  "effect_on_what_is_read": "none: the friction windows that are read are built from the t 3.5 checkpoint and run by the lane afterwards, as before. The insertion solver gets the same environment as before (the marker is read by no solver).",
+  "effect_on_the_classes": "after (2) the round-2 insertion class is pilot_mu03G plus that one marker, no longer an exact copy",
+  "path_checked": "the I/O check R2IO ran the path WITH the in-folder windows. The path without them (windows_skipped.json, then windows from the checkpoint) is the path of the main line's MURAMPG lanes; this line has not run it with a real solver. The first round-2 insertion is the first run of this lane on that path.",
+  "limit": "the 120-min limit and the rule 'a window only after a normal end of the insertion' are unchanged; with the windows skipped the step is the insertion alone, so LIMIT_after_insertion_end can no longer occur in practice"
+ },
+ "run_gaps_additions": {
+  "tied_second_stage": "a tied first stage that ended NORMALLY and has no second-stage deck is a gap ('tied split deck not built'): the score is refused, as for a normal insertion without a window case. A tied first stage without a normal end stays an outcome of the design.",
+  "scorer": "ops/r2_score.py cards and arms refuse on a gap themselves (refuse_on_gaps), so a direct call of the scorer cannot go around ops/r2_round.py score. A test batch has no deck and is not checked.",
+  "design_with_one_refused_height": "when one case of a design never started and another has run, the platform runner answers NOT READY (one start per case) and the driver cannot start the lane again. ops/r2_round.py lane_state calls this state 'partly'; pump prints the lane command for a start by hand; the score stays refused until then. The earlier message 'run by pump' was not true for this state and is corrected."
+ },
+ "points_of_amendment_2026-12-23c_recorded_as_delegated_choices": {
+  "basis": "the PI's standing instruction of 2026-12-23 (「都照建議，不必問我」); the PI has not read these six points one by one",
+  "points": [
+   "an interrupted case (started, no end record) does not enter the denominator by itself: the score is refused and waits for a recorded decision",
+   "a solver that fails right after its start counts as an outcome of the design (not computable), because started_at exists",
+   "the time limit reached before the solver start = NOT STARTED",
+   "the lane removes the folder of a refused start and takes every .json, .feb and .npz file for an input copy",
+   "the number of tries after 'no idle cores' and the wait between them can be changed by the environment variables R2_RETRY_N and R2_RETRY_S (meant for the self-test; a real lane uses the defaults 36 and 600 s; the lane log does not print the values)",
+   "the lane prints DONE also when a case is NOT STARTED; it names those cases on the same line"
+  ]
+ },
+ "programs": [
+  "ops/r2_lane.sh",
+  "ops/r2_round.py (lane_state, pump, run_gaps, score, status, init)",
+  "ops/r2_score.py (refuse_on_gaps)",
+  "ops/r2_lane_selftest.sh"
+ ],
+ "tests": {
+  "lane": "results/round2/r2_lane_selftest_2026-12-23c.json: 14 checks pass; the lane of commit d5845fe fails the new check (it hands the marker to the insertion step)",
+  "driver": "ops/r2_round.py selftest: lane_state_tells_a_refused_start_from_a_start, the_scorer_refuses_cards_and_arms_on_a_gap, a tied first stage without a second-stage deck in a_case_that_never_started_is_a_gap_and_a_stopped_insertion_is_not, a_batch_of_round_2_gets_the_three_ideator_kinds",
+  "not_tested": [
+   "pump on a real design in the state 'partly'",
+   "the real h31 with the marker in the round-2 class"
+  ]
+ }
+}
