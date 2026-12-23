@@ -2,7 +2,8 @@
 # Run one round of the independent roles (headless Claude, one process each, own permissions). usage: roles/run_roles.sh <round> <role...>
 cd "$(dirname "$0")/.."
 R=$(printf "r%04d" "$1"); shift
-MODEL=claude-opus-5-5
+MODEL=$(python -c "import json; print(json.load(open('roles/role_runner.local.json'))['first_round_models']['roles'])" 2>/dev/null)   # the model name is in the local file, which is not tracked (PI 2026-12-23, pending item 89 (c))
+[ -n "$MODEL" ] || { echo "roles/role_runner.local.json has no first_round_models.roles: no role started"; exit 1; }
 mkdir -p work/board/$R
 for role in "$@"; do
   [ -f work/board/$R/$role.json ] && { echo "$role $R already done"; continue; }

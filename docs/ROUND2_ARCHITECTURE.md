@@ -77,7 +77,7 @@ one (B8), and archive distance, feasibility checks and build success are compute
 Source: D'Ambrosio, Albalak, Lehman, Stanley 2026, arXiv 2611.11725 (naive model kept ignorant of the topic produces seed
 ideas; a mentor model turns them into concrete proposals; novelty and usefulness both rose). Related: EvoSci (ACL 2026; not re-verified 2026-11-18, the other four citations of B and C were checked against arXiv)
 mentor agent; LLM self-judged novelty is unreliable (arXiv 2606.12071; AI2 novelty bench) -> our judge is the simulation.
-**B1 Naive proposer.** A small model (Haiku-class) or the same model with a context stripped of PLAN / DECISIONS / results;
+**B1 Naive proposer.** A small model (tier "small") or the same model with a context stripped of PLAN / DECISIONS / results;
 it gets only: the physical task in lay terms (a resorbable spacer that must not slide out of the C3-C4 disc space under bending,
 must leave >= 50 % void for the living disc, printable in two PLCL stiffnesses in 0.2 mm layers, inserted from the front),
 the constraint list S1-S10 as plain rules, and NO list of what we tried. Output: 10 seed ideas per round as text + a rough
