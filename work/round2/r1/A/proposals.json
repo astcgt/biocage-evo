@@ -1,0 +1,319 @@
+{
+ "meta": {
+  "status": "DRY RUN - NOT LAUNCHED (waits for the from-scratch insertion fix and the new-design runner)",
+  "arm": "A",
+  "created": "2026-12-23 20:34",
+  "seed": 1,
+  "n_candidates": 4000,
+  "heights_mm": {
+   "reference": 0.8,
+   "loosened": 0.5
+  },
+  "runs": 10,
+  "weights": {
+   "fixation": 0.8,
+   "space": 0.2
+  },
+  "limits": {
+   "post_ext_mm": 0.45,
+   "uh_flex_mm": 1.0,
+   "grey_upper_mm": 0.55
+  },
+  "mu_real": 0.3,
+  "beta": 0.3,
+  "reference_conditions": {
+   "screening_pass": "split windows",
+   "insertion_process": "both predicted, less favourable used"
+  },
+  "conformal_scale": {
+   "post_ext": 2.93,
+   "uh_flex": 1.87,
+   "mu_req": 1.51
+  },
+  "pool_families": [
+   "axial_mix",
+   "radial_interleave"
+  ],
+  "friction_rows_per_family": {
+   "radial_mix": 26,
+   "radial_interleave": 28,
+   "axial_mix": 18,
+   "axial_interleave": 2
+  },
+  "family_rate_not_compression": {
+   "axial_interleave": 0.0,
+   "axial_mix": 0.82,
+   "both_interleave": 0.1,
+   "both_mix": 0.0,
+   "radial_interleave": 0.87,
+   "radial_mix": 1.0
+  },
+  "family_rate_computable": {
+   "axial_mix": 0.95,
+   "radial_interleave": 0.97
+  },
+  "notes": {
+   "p_limits": "probability that the translation limits are met at the reference height x family rates; not the PASS-class probability",
+   "mu_req_model": "post-hoc pass-type variant (Gaussian coverage 0.70, conformal 0.91), not in the run-3 validation file",
+   "integrator_choices": "fixed heights 1.0 / 0.5 mm, run budget 20 = 9 designs x 2 heights + 2 replicates, spread penalty in material space, fixation score formula, space score fixed at void 0.597"
+  },
+  "pool_summary": {
+   "candidates": 4000,
+   "steerable": 2435,
+   "out_of_distribution": 1565,
+   "p_limits_reference_gt_0p5": 1765,
+   "fixation_score_loosened_range": [
+    0.265,
+    0.388
+   ],
+   "post_ext_loosened_range_mm": [
+    0.432,
+    0.626
+   ]
+  },
+  "inputs": {
+   "results/method/mu_req_field.csv": "2026-12-23 12:34",
+   "results/method/fric/verdicts.json": "2026-12-23 12:17"
+  }
+ },
+ "proposals": [
+  {
+   "source": "surrogate",
+   "why": "highest P(limits met at the reference height) x utility (fixation at the loosened height) + uncertainty bonus, spread over materials",
+   "family": "radial_interleave",
+   "E_hard_MPa": 554.8,
+   "E_soft_MPa": 9.58,
+   "theta": 0.245,
+   "runs": [
+    {
+     "height_mm": 0.8,
+     "role": "reference: the verdict is read here",
+     "predicted": {
+      "post_ext_mm": 0.421,
+      "post_ext_interval90_mm": [
+       0.167,
+       0.675
+      ],
+      "uh_flex_mm": 0.837,
+      "mu_req": 0.1243
+     }
+    },
+    {
+     "height_mm": 0.5,
+     "role": "loosened: fixation without relying on the squeeze force",
+     "predicted": {
+      "post_ext_mm": 0.488,
+      "post_ext_interval90_mm": [
+       0.203,
+       0.773
+      ],
+      "uh_flex_mm": 0.832,
+      "mu_req": 0.1378
+     }
+    }
+   ],
+   "predicted": {
+    "p_limits_reference": 0.452,
+    "fixation_score_loosened": 0.327,
+    "utility": 0.3,
+    "score": 0.564
+   },
+   "flags": {
+    "out_of_distribution": false,
+    "family_has_friction_data": true,
+    "under_covered_family_for": [
+     "uh_flex",
+     "mu_req"
+    ]
+   },
+   "id": "A-01"
+  },
+  {
+   "source": "surrogate",
+   "why": "highest P(limits met at the reference height) x utility (fixation at the loosened height) + uncertainty bonus, spread over materials",
+   "family": "radial_interleave",
+   "E_hard_MPa": 323.5,
+   "E_soft_MPa": 9.711,
+   "theta": 0.288,
+   "runs": [
+    {
+     "height_mm": 0.8,
+     "role": "reference: the verdict is read here",
+     "predicted": {
+      "post_ext_mm": 0.456,
+      "post_ext_interval90_mm": [
+       0.15,
+       0.761
+      ],
+      "uh_flex_mm": 0.772,
+      "mu_req": 0.1236
+     }
+    },
+    {
+     "height_mm": 0.5,
+     "role": "loosened: fixation without relying on the squeeze force",
+     "predicted": {
+      "post_ext_mm": 0.53,
+      "post_ext_interval90_mm": [
+       0.261,
+       0.798
+      ],
+      "uh_flex_mm": 0.823,
+      "mu_req": 0.1396
+     }
+    }
+   ],
+   "predicted": {
+    "p_limits_reference": 0.405,
+    "fixation_score_loosened": 0.286,
+    "utility": 0.268,
+    "score": 0.512
+   },
+   "flags": {
+    "out_of_distribution": false,
+    "family_has_friction_data": true,
+    "under_covered_family_for": [
+     "uh_flex",
+     "mu_req"
+    ]
+   },
+   "id": "A-02"
+  },
+  {
+   "source": "surrogate",
+   "why": "highest P(limits met at the reference height) x utility (fixation at the loosened height) + uncertainty bonus, spread over materials",
+   "family": "radial_interleave",
+   "E_hard_MPa": 821.8,
+   "E_soft_MPa": 10.868,
+   "theta": 0.288,
+   "runs": [
+    {
+     "height_mm": 0.8,
+     "role": "reference: the verdict is read here",
+     "predicted": {
+      "post_ext_mm": 0.455,
+      "post_ext_interval90_mm": [
+       0.15,
+       0.76
+      ],
+      "uh_flex_mm": 0.823,
+      "mu_req": 0.1234
+     }
+    },
+    {
+     "height_mm": 0.5,
+     "role": "loosened: fixation without relying on the squeeze force",
+     "predicted": {
+      "post_ext_mm": 0.529,
+      "post_ext_interval90_mm": [
+       0.262,
+       0.796
+      ],
+      "uh_flex_mm": 0.833,
+      "mu_req": 0.1369
+     }
+    }
+   ],
+   "predicted": {
+    "p_limits_reference": 0.383,
+    "fixation_score_loosened": 0.291,
+    "utility": 0.271,
+    "score": 0.505
+   },
+   "flags": {
+    "out_of_distribution": false,
+    "family_has_friction_data": true,
+    "under_covered_family_for": [
+     "uh_flex",
+     "mu_req"
+    ]
+   },
+   "id": "A-03"
+  },
+  {
+   "source": "exploration",
+   "why": "material set farthest from every simulated design of its family",
+   "family": "radial_interleave",
+   "E_hard_MPa": 746.6,
+   "E_soft_MPa": 1.697,
+   "theta": 0.227,
+   "runs": [
+    {
+     "height_mm": 0.8,
+     "role": "reference: the verdict is read here",
+     "predicted": {
+      "post_ext_mm": 0.409,
+      "post_ext_interval90_mm": [
+       0.188,
+       0.631
+      ],
+      "uh_flex_mm": 0.797,
+      "mu_req": 0.1235
+     }
+    },
+    {
+     "height_mm": 0.5,
+     "role": "loosened: fixation without relying on the squeeze force",
+     "predicted": {
+      "post_ext_mm": 0.475,
+      "post_ext_interval90_mm": [
+       0.192,
+       0.758
+      ],
+      "uh_flex_mm": 0.813,
+      "mu_req": 0.137
+     }
+    }
+   ],
+   "predicted": {
+    "p_limits_reference": 0.481,
+    "fixation_score_loosened": 0.34,
+    "utility": 0.311,
+    "score": 0.575
+   },
+   "flags": {
+    "out_of_distribution": true,
+    "family_has_friction_data": true,
+    "under_covered_family_for": [
+     "uh_flex",
+     "mu_req"
+    ]
+   },
+   "id": "A-04"
+  },
+  {
+   "source": "replicate",
+   "why": "existing design at height 0.5 mm closest to the 0.45 mm limit",
+   "replicate_of": "p122",
+   "family": "axial_mix",
+   "E_hard_MPa": 675.65,
+   "E_soft_MPa": 3.299,
+   "theta": 0.215,
+   "runs": [
+    {
+     "height_mm": 0.5,
+     "role": "replicate",
+     "observed_post_ext_mm": 0.454
+    }
+   ],
+   "id": "A-05"
+  },
+  {
+   "source": "replicate",
+   "why": "existing design at height 0.8 mm closest to the 0.45 mm limit",
+   "replicate_of": "p142",
+   "family": "radial_interleave",
+   "E_hard_MPa": 576.06,
+   "E_soft_MPa": 10.346,
+   "theta": 0.358,
+   "runs": [
+    {
+     "height_mm": 0.8,
+     "role": "replicate",
+     "observed_post_ext_mm": 0.449
+    }
+   ],
+   "id": "A-06"
+  }
+ ]
+}

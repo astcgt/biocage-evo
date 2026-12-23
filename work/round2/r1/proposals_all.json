@@ -1,0 +1,575 @@
+{
+ "meta": {
+  "batch": "r1",
+  "created": "2026-12-23T20:34:50",
+  "sources": {
+   "work/round2/r1/A/proposals.json": "df0c2f004fff9bc0d5577a8ba41c1f6008d4eeb3d057d57b3efcd847e3ae0f3b",
+   "work/round2/r1/R/proposals.json": "c32d4df012e91557a5a1d4a4c83a0d2db43bf6a254fd21360ad69786bfc312bb",
+   "work/round2/r1/B/proposals.json": "478e8b5117c55ca05636a6d317429d9843cfb409a6eecfa1e0cb3c590a227924"
+  },
+  "config_sha256": "ee5c93c9d6c51397c141f2b7e585d8b6fddfd538fadae220f5718ef288a39a47",
+  "counts": {
+   "A": 6,
+   "R": 7,
+   "B": 8,
+   "audit": 0
+  },
+  "runs": 36
+ },
+ "proposals": [
+  {
+   "source": "surrogate",
+   "why": "highest P(limits met at the reference height) x utility (fixation at the loosened height) + uncertainty bonus, spread over materials",
+   "family": "radial_interleave",
+   "E_hard_MPa": 554.8,
+   "E_soft_MPa": 9.58,
+   "theta": 0.245,
+   "runs": [
+    {
+     "height_mm": 0.8,
+     "role": "reference: the verdict is read here",
+     "predicted": {
+      "post_ext_mm": 0.421,
+      "post_ext_interval90_mm": [
+       0.167,
+       0.675
+      ],
+      "uh_flex_mm": 0.837,
+      "mu_req": 0.1243
+     }
+    },
+    {
+     "height_mm": 0.5,
+     "role": "loosened: fixation without relying on the squeeze force",
+     "predicted": {
+      "post_ext_mm": 0.488,
+      "post_ext_interval90_mm": [
+       0.203,
+       0.773
+      ],
+      "uh_flex_mm": 0.832,
+      "mu_req": 0.1378
+     }
+    }
+   ],
+   "predicted": {
+    "p_limits_reference": 0.452,
+    "fixation_score_loosened": 0.327,
+    "utility": 0.3,
+    "score": 0.564
+   },
+   "flags": {
+    "out_of_distribution": false,
+    "family_has_friction_data": true,
+    "under_covered_family_for": [
+     "uh_flex",
+     "mu_req"
+    ]
+   },
+   "id": "A-01",
+   "arm": "A",
+   "kind": "design"
+  },
+  {
+   "source": "surrogate",
+   "why": "highest P(limits met at the reference height) x utility (fixation at the loosened height) + uncertainty bonus, spread over materials",
+   "family": "radial_interleave",
+   "E_hard_MPa": 323.5,
+   "E_soft_MPa": 9.711,
+   "theta": 0.288,
+   "runs": [
+    {
+     "height_mm": 0.8,
+     "role": "reference: the verdict is read here",
+     "predicted": {
+      "post_ext_mm": 0.456,
+      "post_ext_interval90_mm": [
+       0.15,
+       0.761
+      ],
+      "uh_flex_mm": 0.772,
+      "mu_req": 0.1236
+     }
+    },
+    {
+     "height_mm": 0.5,
+     "role": "loosened: fixation without relying on the squeeze force",
+     "predicted": {
+      "post_ext_mm": 0.53,
+      "post_ext_interval90_mm": [
+       0.261,
+       0.798
+      ],
+      "uh_flex_mm": 0.823,
+      "mu_req": 0.1396
+     }
+    }
+   ],
+   "predicted": {
+    "p_limits_reference": 0.405,
+    "fixation_score_loosened": 0.286,
+    "utility": 0.268,
+    "score": 0.512
+   },
+   "flags": {
+    "out_of_distribution": false,
+    "family_has_friction_data": true,
+    "under_covered_family_for": [
+     "uh_flex",
+     "mu_req"
+    ]
+   },
+   "id": "A-02",
+   "arm": "A",
+   "kind": "design"
+  },
+  {
+   "source": "surrogate",
+   "why": "highest P(limits met at the reference height) x utility (fixation at the loosened height) + uncertainty bonus, spread over materials",
+   "family": "radial_interleave",
+   "E_hard_MPa": 821.8,
+   "E_soft_MPa": 10.868,
+   "theta": 0.288,
+   "runs": [
+    {
+     "height_mm": 0.8,
+     "role": "reference: the verdict is read here",
+     "predicted": {
+      "post_ext_mm": 0.455,
+      "post_ext_interval90_mm": [
+       0.15,
+       0.76
+      ],
+      "uh_flex_mm": 0.823,
+      "mu_req": 0.1234
+     }
+    },
+    {
+     "height_mm": 0.5,
+     "role": "loosened: fixation without relying on the squeeze force",
+     "predicted": {
+      "post_ext_mm": 0.529,
+      "post_ext_interval90_mm": [
+       0.262,
+       0.796
+      ],
+      "uh_flex_mm": 0.833,
+      "mu_req": 0.1369
+     }
+    }
+   ],
+   "predicted": {
+    "p_limits_reference": 0.383,
+    "fixation_score_loosened": 0.291,
+    "utility": 0.271,
+    "score": 0.505
+   },
+   "flags": {
+    "out_of_distribution": false,
+    "family_has_friction_data": true,
+    "under_covered_family_for": [
+     "uh_flex",
+     "mu_req"
+    ]
+   },
+   "id": "A-03",
+   "arm": "A",
+   "kind": "design"
+  },
+  {
+   "source": "exploration",
+   "why": "material set farthest from every simulated design of its family",
+   "family": "radial_interleave",
+   "E_hard_MPa": 746.6,
+   "E_soft_MPa": 1.697,
+   "theta": 0.227,
+   "runs": [
+    {
+     "height_mm": 0.8,
+     "role": "reference: the verdict is read here",
+     "predicted": {
+      "post_ext_mm": 0.409,
+      "post_ext_interval90_mm": [
+       0.188,
+       0.631
+      ],
+      "uh_flex_mm": 0.797,
+      "mu_req": 0.1235
+     }
+    },
+    {
+     "height_mm": 0.5,
+     "role": "loosened: fixation without relying on the squeeze force",
+     "predicted": {
+      "post_ext_mm": 0.475,
+      "post_ext_interval90_mm": [
+       0.192,
+       0.758
+      ],
+      "uh_flex_mm": 0.813,
+      "mu_req": 0.137
+     }
+    }
+   ],
+   "predicted": {
+    "p_limits_reference": 0.481,
+    "fixation_score_loosened": 0.34,
+    "utility": 0.311,
+    "score": 0.575
+   },
+   "flags": {
+    "out_of_distribution": true,
+    "family_has_friction_data": true,
+    "under_covered_family_for": [
+     "uh_flex",
+     "mu_req"
+    ]
+   },
+   "id": "A-04",
+   "arm": "A",
+   "kind": "design"
+  },
+  {
+   "source": "replicate",
+   "why": "existing design at height 0.5 mm closest to the 0.45 mm limit",
+   "replicate_of": "p122",
+   "family": "axial_mix",
+   "E_hard_MPa": 675.65,
+   "E_soft_MPa": 3.299,
+   "theta": 0.215,
+   "runs": [
+    {
+     "height_mm": 0.5,
+     "role": "replicate",
+     "observed_post_ext_mm": 0.454
+    }
+   ],
+   "id": "A-05",
+   "arm": "A",
+   "kind": "replicate"
+  },
+  {
+   "source": "replicate",
+   "why": "existing design at height 0.8 mm closest to the 0.45 mm limit",
+   "replicate_of": "p142",
+   "family": "radial_interleave",
+   "E_hard_MPa": 576.06,
+   "E_soft_MPa": 10.346,
+   "theta": 0.358,
+   "runs": [
+    {
+     "height_mm": 0.8,
+     "role": "replicate",
+     "observed_post_ext_mm": 0.449
+    }
+   ],
+   "id": "A-06",
+   "arm": "A",
+   "kind": "replicate"
+  },
+  {
+   "id": "R-01",
+   "arm": "R",
+   "kind": "design",
+   "source": "random grammar",
+   "why": "random draw from the Design Grammar, seed 2001, draw number 3",
+   "spec_file": "/raid/jupyter-alz.ee09/projects/claude-work/biocage-evo/work/round2/r1/R/specs/R-01.spec.json",
+   "base_family": "axial_mix",
+   "runs": [
+    {
+     "height_mm": 0.8,
+     "role": "reference: the verdict is read here"
+    },
+    {
+     "height_mm": 0.5,
+     "role": "loosened: fixation without relying on the squeeze force"
+    }
+   ],
+   "spec_sha256": "17caee5fc52003b8b058b362ac5e4d124447dcf118302948295f7f40482a26eb"
+  },
+  {
+   "id": "R-02",
+   "arm": "R",
+   "kind": "design",
+   "source": "random grammar",
+   "why": "random draw from the Design Grammar, seed 2001, draw number 4",
+   "spec_file": "/raid/jupyter-alz.ee09/projects/claude-work/biocage-evo/work/round2/r1/R/specs/R-02.spec.json",
+   "base_family": "axial_mix",
+   "runs": [
+    {
+     "height_mm": 0.8,
+     "role": "reference: the verdict is read here"
+    },
+    {
+     "height_mm": 0.5,
+     "role": "loosened: fixation without relying on the squeeze force"
+    }
+   ],
+   "spec_sha256": "c127342ae74a986851934a0a20cfbd8d759bf418a8e739a0a5076bd724842075"
+  },
+  {
+   "id": "R-03",
+   "arm": "R",
+   "kind": "design",
+   "source": "random grammar",
+   "why": "random draw from the Design Grammar, seed 2001, draw number 11",
+   "spec_file": "/raid/jupyter-alz.ee09/projects/claude-work/biocage-evo/work/round2/r1/R/specs/R-03.spec.json",
+   "base_family": "axial_mix",
+   "runs": [
+    {
+     "height_mm": 0.8,
+     "role": "reference: the verdict is read here"
+    },
+    {
+     "height_mm": 0.5,
+     "role": "loosened: fixation without relying on the squeeze force"
+    }
+   ],
+   "spec_sha256": "8b740eb5468f94ab9ef1f386cd5f247b47121356d6c7466cdf490f31654d5072"
+  },
+  {
+   "id": "R-04",
+   "arm": "R",
+   "kind": "design",
+   "source": "random grammar",
+   "why": "random draw from the Design Grammar, seed 2001, draw number 14",
+   "spec_file": "/raid/jupyter-alz.ee09/projects/claude-work/biocage-evo/work/round2/r1/R/specs/R-04.spec.json",
+   "base_family": "axial_mix",
+   "runs": [
+    {
+     "height_mm": 0.8,
+     "role": "reference: the verdict is read here"
+    },
+    {
+     "height_mm": 0.5,
+     "role": "loosened: fixation without relying on the squeeze force"
+    }
+   ],
+   "spec_sha256": "6047c008f7e075038141ba8e5646d75c7e65e9e1cd0cdef5cd2033d9d936959e"
+  },
+  {
+   "id": "R-05",
+   "arm": "R",
+   "kind": "design",
+   "source": "random grammar",
+   "why": "random draw from the Design Grammar, seed 2001, draw number 16",
+   "spec_file": "/raid/jupyter-alz.ee09/projects/claude-work/biocage-evo/work/round2/r1/R/specs/R-05.spec.json",
+   "base_family": "axial_mix",
+   "runs": [
+    {
+     "height_mm": 0.8,
+     "role": "reference: the verdict is read here"
+    },
+    {
+     "height_mm": 0.5,
+     "role": "loosened: fixation without relying on the squeeze force"
+    }
+   ],
+   "spec_sha256": "7b3d1f22885b3695467bd79e903d91c49887f9835b1175451fba17523c377d13"
+  },
+  {
+   "id": "R-06",
+   "arm": "R",
+   "kind": "design",
+   "source": "random grammar",
+   "why": "random draw from the Design Grammar, seed 2001, draw number 17",
+   "spec_file": "/raid/jupyter-alz.ee09/projects/claude-work/biocage-evo/work/round2/r1/R/specs/R-06.spec.json",
+   "base_family": "axial_mix",
+   "runs": [
+    {
+     "height_mm": 0.8,
+     "role": "reference: the verdict is read here"
+    },
+    {
+     "height_mm": 0.5,
+     "role": "loosened: fixation without relying on the squeeze force"
+    }
+   ],
+   "spec_sha256": "d34a76719c680d8233aac0151ff3e618057e4aa3dc98e753fecd8fd9d930679d"
+  },
+  {
+   "id": "R-07",
+   "arm": "R",
+   "kind": "design",
+   "source": "random grammar",
+   "why": "random draw from the Design Grammar, seed 2001, draw number 18",
+   "spec_file": "/raid/jupyter-alz.ee09/projects/claude-work/biocage-evo/work/round2/r1/R/specs/R-07.spec.json",
+   "base_family": "axial_mix",
+   "runs": [
+    {
+     "height_mm": 0.8,
+     "role": "reference: the verdict is read here"
+    },
+    {
+     "height_mm": 0.5,
+     "role": "loosened: fixation without relying on the squeeze force"
+    }
+   ],
+   "spec_sha256": "033a0bc66a43cbbfbd403996b3a52d47371af138e4d72d429b590cd0bd1eec20"
+  },
+  {
+   "id": "B-01",
+   "arm": "B",
+   "kind": "design",
+   "source": "ideation chain",
+   "why": "idea I-01 (tag: wedge self-locking): 靠單向自鎖的斜撐楔緊（sprag，像單向離合器）：斜撐腳的腳尖朝後上、後下斜出，支架一想後退，腳根就往腳尖正下方靠，撐腳想變高卻被兩塊骨頭擋住，正向力隨後推力一起增加；只要撐腳與骨面法線的夾角小於摩擦角（tanθ < μ），後推再大也只會夾得更緊而不會滑。",
+   "idea_id": "I-01",
+   "mechanism_tag": "wedge self-locking",
+   "spec_file": "/raid/jupyter-alz.ee09/projects/claude-work/biocage-evo/work/round2/r1/B/mentor/I-01.spec.json",
+   "base_family": "axial_mix",
+   "runs": [
+    {
+     "height_mm": 0.8,
+     "role": "reference: the verdict is read here"
+    },
+    {
+     "height_mm": 0.5,
+     "role": "loosened: fixation without relying on the squeeze force"
+    }
+   ],
+   "spec_sha256": "86c6a8eeef6a4d19087b2fdb86ae125ac2c4c2a25a86f6149ca009dd8fa281ab"
+  },
+  {
+   "id": "B-01t",
+   "arm": "B",
+   "kind": "twin",
+   "twin_of": "B-01",
+   "source": "ablation twin",
+   "why": "twin of B-01 as the card of idea I-01 describes it",
+   "idea_id": "I-01",
+   "spec_file": "/raid/jupyter-alz.ee09/projects/claude-work/biocage-evo/work/round2/r1/B/mentor/I-01t.spec.json",
+   "base_family": "axial_mix",
+   "runs": [
+    {
+     "height_mm": 0.5,
+     "role": "ablation twin: tied screening at the loosened height only"
+    }
+   ],
+   "single_height_reason": "ablation twin of an experiment card: tied screening at the loosened height only (pre-registration amendment a)",
+   "spec_sha256": "562160752571f0873dd2ee808283c9c647b3d4f06feb63f9638fb79b4222eef7"
+  },
+  {
+   "id": "B-02",
+   "arm": "B",
+   "kind": "design",
+   "source": "ideation chain",
+   "why": "idea I-03 (tag: wedge self-locking): 硬料只在上下骨面凹窩的「後半坡」承重，那裡的骨間隙往後越來越窄（局部斜度與整體前窄後寬相反），所以骨頭夾得越緊，法向力往前的分量越大，像鳩尾斜面一樣擋住支架往後滑。",
+   "idea_id": "I-03",
+   "mechanism_tag": "wedge self-locking",
+   "spec_file": "/raid/jupyter-alz.ee09/projects/claude-work/biocage-evo/work/round2/r1/B/mentor/I-03.spec.json",
+   "base_family": "axial_mix",
+   "runs": [
+    {
+     "height_mm": 0.8,
+     "role": "reference: the verdict is read here"
+    },
+    {
+     "height_mm": 0.5,
+     "role": "loosened: fixation without relying on the squeeze force"
+    }
+   ],
+   "spec_sha256": "520f7126b8c88a33f7a2d09545e3a35f4c6484f016ef2ac109e9c1e074146dd4"
+  },
+  {
+   "id": "B-02t",
+   "arm": "B",
+   "kind": "twin",
+   "twin_of": "B-02",
+   "source": "ablation twin",
+   "why": "twin of B-02 as the card of idea I-03 describes it",
+   "idea_id": "I-03",
+   "spec_file": "/raid/jupyter-alz.ee09/projects/claude-work/biocage-evo/work/round2/r1/B/mentor/I-03t.spec.json",
+   "base_family": "axial_mix",
+   "runs": [
+    {
+     "height_mm": 0.5,
+     "role": "ablation twin: tied screening at the loosened height only"
+    }
+   ],
+   "single_height_reason": "ablation twin of an experiment card: tied screening at the loosened height only (pre-registration amendment a)",
+   "spec_sha256": "e9c7f1a3a4984c6dbfbd18533499477dd478716db06a221de2c570a0ed139aa1"
+  },
+  {
+   "id": "B-03",
+   "arm": "B",
+   "kind": "design",
+   "source": "ideation chain",
+   "why": "idea I-08 (tag: posterior lip or hook): 支架後段上下各有一道圓緩的硬凸脊，卡在骨面後緣前方的淺凹裡，要往後滑就得先把兩節骨頭撐開爬過後緣，所以脖子壓得越緊，擋住它的力越大（靠斜面的幾何抵擋，不只靠摩擦）。",
+   "idea_id": "I-08",
+   "mechanism_tag": "posterior lip or hook",
+   "spec_file": "/raid/jupyter-alz.ee09/projects/claude-work/biocage-evo/work/round2/r1/B/mentor/I-08.spec.json",
+   "base_family": "axial_mix",
+   "runs": [
+    {
+     "height_mm": 0.8,
+     "role": "reference: the verdict is read here"
+    },
+    {
+     "height_mm": 0.5,
+     "role": "loosened: fixation without relying on the squeeze force"
+    }
+   ],
+   "spec_sha256": "668d91b9ec7b03ce03999c71fa2a3ebbbb77df31cfef16c2a274a6a5afe1ade7"
+  },
+  {
+   "id": "B-03t",
+   "arm": "B",
+   "kind": "twin",
+   "twin_of": "B-03",
+   "source": "ablation twin",
+   "why": "twin of B-03 as the card of idea I-08 describes it",
+   "idea_id": "I-08",
+   "spec_file": "/raid/jupyter-alz.ee09/projects/claude-work/biocage-evo/work/round2/r1/B/mentor/I-08t.spec.json",
+   "base_family": "axial_mix",
+   "runs": [
+    {
+     "height_mm": 0.5,
+     "role": "ablation twin: tied screening at the loosened height only"
+    }
+   ],
+   "single_height_reason": "ablation twin of an experiment card: tied screening at the loosened height only (pre-registration amendment a)",
+   "spec_sha256": "6410aabeb2b70ad07ebce71e2f30b9216561e303746b6721e3987aea6f4a77fe"
+  },
+  {
+   "id": "B-04",
+   "arm": "B",
+   "kind": "design",
+   "source": "ideation chain",
+   "why": "idea I-10 (tag: suction or sealing): 上下表面各有一條由內外兩圈軟唇圍成的封閉環形淺槽，脖子每次受壓就擠出槽內體液、放鬆時軟唇回彈形成負壓，讓支架在原有的骨頭夾持摩擦之外，多一份不依賴受壓大小的貼附力來抵抗向後滑。",
+   "idea_id": "I-10",
+   "mechanism_tag": "suction or sealing",
+   "spec_file": "/raid/jupyter-alz.ee09/projects/claude-work/biocage-evo/work/round2/r1/B/mentor/I-10.spec.json",
+   "base_family": "axial_mix",
+   "runs": [
+    {
+     "height_mm": 0.8,
+     "role": "reference: the verdict is read here"
+    },
+    {
+     "height_mm": 0.5,
+     "role": "loosened: fixation without relying on the squeeze force"
+    }
+   ],
+   "spec_sha256": "9fbaca2fea33944042bbcffef3f3da8c41acaf96c5659ffc1faf6c4fcea22db4"
+  },
+  {
+   "id": "B-04t",
+   "arm": "B",
+   "kind": "twin",
+   "twin_of": "B-04",
+   "source": "ablation twin",
+   "why": "twin of B-04 as the card of idea I-10 describes it",
+   "idea_id": "I-10",
+   "spec_file": "/raid/jupyter-alz.ee09/projects/claude-work/biocage-evo/work/round2/r1/B/mentor/I-10t.spec.json",
+   "base_family": "axial_mix",
+   "runs": [
+    {
+     "height_mm": 0.5,
+     "role": "ablation twin: tied screening at the loosened height only"
+    }
+   ],
+   "single_height_reason": "ablation twin of an experiment card: tied screening at the loosened height only (pre-registration amendment a)",
+   "spec_sha256": "f5cb57244557a04bd25256b2a9d03b73fb8456884d7aeeb89af7cff99ffef89a"
+  }
+ ]
+}
