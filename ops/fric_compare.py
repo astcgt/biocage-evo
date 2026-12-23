@@ -52,6 +52,13 @@ REPL_NOISE = BOUNDARY   # PI 2026-11-17: replicate read-outs within this band ar
 GREY_LO, GREY_HI = 0.45, 0.55   # PI 2026-11-10: posterior translation in [0.45, 0.55] mm at the evaluation point is GREY - analysis only, never a final design   # 2026-11-09 PI decision 1: fric5 = fric3 windows recomputed from the same checkpoints with the stick-memory law; it SUPERSEDES fric3 per window (RANK)
 RANK = {s: i for i, s in enumerate(SETS)}     # fric3: flexion + extension only, every passing design (PI 2026-11-03)             # 2026-11-03: second pass (physrotFr2_, amplitudes retargeted from physio_fric) added
 wds = [w for s_ in SETS for w in sorted(glob.glob(R + s_ + '/p*/w_*')) if ended(w + '/case.log') and os.path.exists(w + '/case.xplt')]
+# F13FRIC2 (pre-registration results/method/fric/F13FRIC2_PREREGISTRATION.md, 2026-12-23): reference run for gate 2R. FRIC_COMPARE_WITHHOLD = '<set>/<case> ...'
+# leaves the named window folders out. Unset (every normal run): nothing changes. A withheld run must write into a mirror of this repository
+# (ops/f13fric2_read.py builds it), never into the live result folder.
+_WH = tuple(os.environ.get('FRIC_COMPARE_WITHHOLD', '').split())
+if _WH:
+    if os.path.realpath(OUT) == os.path.join(os.path.dirname(os.path.dirname(os.path.realpath(__file__))), 'results/method/fric'): sys.exit('FRIC_COMPARE_WITHHOLD is set and the output folder is the live one: refused')
+    wds = [w for w in wds if not any('/al_v2/' + h + '/' in w for h in _WH)]; print('WITHHELD (reference run, not a verdict source):', _WH, flush=True)
 
 def one(w):
     set_ = w.split('/al_v2/')[1].split('/')[0]
