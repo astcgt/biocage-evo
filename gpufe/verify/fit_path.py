@@ -39,12 +39,12 @@ tp, up = rel(par); tf = np.concatenate([tp[tp < tw[0] - 1e-9], tw]); uf = np.con
 fr = os.path.join(OUT, f'fit_read_{tag}.json'); te = json.load(open(fr))['febio'].get('t_eval') if os.path.exists(fr) else None
 marks = [1.0, 2.0, 2.01, 2.1, 2.5, 3.0, 3.5] + ([te] if te else []) + [min(tf[-1], tg[-1])]
 at = lambda T, U, t: [float(np.interp(t, T, U[:, c])) for c in range(3)]
-rows = [dict(t=t, febio=at(tf, uf, t), gpufe=at(tg, ug, t)) for t in marks if t <= min(tf[-1], tg[-1]) + 1e-9]
+rows = [dict(t=t, febio=at(tf, uf, t), gpufe=at(tg, ug, t)) for t in marks if max(tf[0], tg[0]) - 1e-9 <= t <= min(tf[-1], tg[-1]) + 1e-9]
 for r in rows: r['diff_post_mm'] = -(r['gpufe'][0] - r['febio'][0])
 print(f'{tag}: posterior displacement of the cage against C4 (= -u_x, mm); FEBio parent {os.path.relpath(par, AL)} ({len(tp)} times), window {len(tw)} times; gpufe {len(tg)} times')
 print('    t      FEBio    gpufe    diff')
 for r in rows: print(f"  {r['t']:6.3f} {-r['febio'][0]:8.4f} {-r['gpufe'][0]:8.4f} {r['diff_post_mm']:+8.4f}" + ('   <- FEBio evaluation time' if te and abs(r['t'] - te) < 1e-12 else ''))
-seg = lambda a, b: None if b > min(tf[-1], tg[-1]) + 1e-9 else dict(febio=-(at(tf, uf, b)[0] - at(tf, uf, a)[0]), gpufe=-(at(tg, ug, b)[0] - at(tg, ug, a)[0]))
+seg = lambda a, b: None if (b > min(tf[-1], tg[-1]) + 1e-9 or a < max(tf[0], tg[0]) - 1e-9) else dict(febio=-(at(tf, uf, b)[0] - at(tf, uf, a)[0]), gpufe=-(at(tg, ug, b)[0] - at(tg, ug, a)[0]))
 parts = dict(seating_0_to_2=seg(0.0, 2.0), release_2_to_3=seg(2.0, 3.0), rotation_3_to_3p5=seg(3.0, 3.5), window_3p5_to_eval=seg(3.5, te) if te else None)
 for k, v in parts.items():
     if v: v['diff'] = v['gpufe'] - v['febio']; print(f"  part {k:20s} FEBio {v['febio']:+.4f}  gpufe {v['gpufe']:+.4f}  diff {v['diff']:+.4f}")
