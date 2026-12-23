@@ -114,15 +114,18 @@ def selftest():
     print('murampg_read selftest', 'OK' if ok else 'FAIL'); return bool(ok)
 
 
-if __name__ == '__main__':
-    if sys.argv[1:2] == ['--test']: sys.exit(0 if selftest() else 1)
-    R = M.R; logs = {p: R + f'{WSET}_lane_{p}.log' for p in DESIGNS}
+def read_study(root, out, verdicts_file):
+    """The read. root: folder that holds the three sets and the lane logs (with a slash at the end; production: M.R); out: output folder;
+    verdicts_file: the stored mu 0.3 verdicts (side report only). The main block calls it with the real folders; a check in a scratch folder
+    calls it with stand-in sets. (2026-12-23 10:06: the body of the main block moved here unchanged so that the whole path can be run once
+    before the real read; no rule changed.)"""
+    R = root; logs = {p: R + f'{WSET}_lane_{p}.log' for p in DESIGNS}
     open_ = [p for p, f in logs.items() if not (os.path.exists(f) and f'MURAMPG LANE DONE {p}' in open(f).read())]
     if open_: sys.exit(f'read refused: lanes not finished for {open_}')
-    if os.path.exists(os.path.join(M.OUT, 'murampg.json')): sys.exit('read refused: results/method/muramp/murampg.json exists (the study is read once)')
-    try: VD = json.load(open(os.path.join(M.E, 'results/method/fric/verdicts.json')))
+    if os.path.exists(os.path.join(out, 'murampg.json')): sys.exit('read refused: results/method/muramp/murampg.json exists (the study is read once)')
+    try: VD = json.load(open(verdicts_file))
     except (OSError, ValueError): VD = {}
-    os.makedirs(M.OUT, exist_ok=True); res = dict(designs={})
+    os.makedirs(out, exist_ok=True); res = dict(designs={})
     for p in DESIGNS:
         new = sorted(glob.glob(R + f'{ISET}/{p}_gpu*')); old = sorted(glob.glob(R + f'{SSET}/{p}_gpu*')); g2 = dict(passed=False, reason='no finished insertion')
         if len(new) == 1 and len(old) == 1 and os.path.exists(new[0] + '/cage_nodes.txt'): g2 = gate2(*end_state(new[0]), *end_state(old[0]))
@@ -130,7 +133,7 @@ if __name__ == '__main__':
         for w in WINDOWS:
             wd = R + f'{WSET}/{p}/w_{w}'
             if not os.path.exists(wd + '/cage_nodes.txt'): rows[w] = None; continue
-            r = M.read(wd); json.dump(r, open(os.path.join(M.OUT, f'{WSET}__{p}__{w}.json'), 'w'), indent=1); rows[w] = {k: v for k, v in r.items() if k != 'curve'}
+            r = M.read(wd); json.dump(r, open(os.path.join(out, f'{WSET}__{p}__{w}.json'), 'w'), indent=1); rows[w] = {k: v for k, v in r.items() if k != 'curve'}
             mu_end = r['mu0'] * r['mu_tail'][-1][1]
         d = design_value(rows, g2['passed'], mu_end); d['gate2'] = g2
         stored = {w: x.get('post_at_rom') for w, x in ((VD.get(p) or {}).get('windows') or {}).items() if x.get('eval_point') == 'ROM' and x.get('post_at_rom') is not None}
@@ -143,4 +146,10 @@ if __name__ == '__main__':
         res['designs'][p] = d
         print(p, 'gate 2', g2['passed'], '| all six', d['all_six'], '| value', d.get('mu_min_ramp'), d.get('governing_motion'), '| lower bound', d.get('lower_bound'), d.get('lower_bound_motion'), '| without value', d['without_value'])
     v, n, void = study_verdict(res['designs']); res.update(n_designs_with_value=n, verdict=v, gate3_void=void, count_verdict_if_not_void=verdict(n), ar_resolved=sum(1 for d in res['designs'].values() for w in ('AR_left', 'AR_right') if w not in d['without_value']))
-    json.dump(res, open(os.path.join(M.OUT, 'murampg.json'), 'w'), indent=1, ensure_ascii=False); print('gate 3 (all 18 windows without an onset -> void):', 'VOID' if void else 'not void', '| designs with a value', n, 'of', len(DESIGNS), '->', res['verdict'])
+    json.dump(res, open(os.path.join(out, 'murampg.json'), 'w'), indent=1, ensure_ascii=False); print('gate 3 (all 18 windows without an onset -> void):', 'VOID' if void else 'not void', '| designs with a value', n, 'of', len(DESIGNS), '->', res['verdict'])
+    return res
+
+
+if __name__ == '__main__':
+    if sys.argv[1:2] == ['--test']: sys.exit(0 if selftest() else 1)
+    read_study(M.R, M.OUT, os.path.join(M.E, 'results/method/fric/verdicts.json'))
