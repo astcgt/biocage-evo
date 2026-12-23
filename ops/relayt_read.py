@@ -205,6 +205,8 @@ def read(cd, src, lane, out, rt):
 
 
 if __name__ == '__main__':
+    _a = sys.argv[1:]   # 2026-12-24: a bare call is THE one read, so a mistyped argument must not fall through to it
+    if _a and not (_a == ['--test'] or (len(_a) == 2 and _a[0] == '--dry')): sys.exit('relayt_read.py: unknown argument(s) %s; a call with no argument is the one read; allowed: --test, --dry <folder>' % _a)
     if '--test' in sys.argv: selftest()
     elif '--dry' in sys.argv: dry(sys.argv[sys.argv.index('--dry') + 1])
     else: main()

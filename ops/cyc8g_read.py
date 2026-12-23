@@ -22,6 +22,8 @@ U = 0.031; LIMIT = 1.0; N = 8; TOL = 0.05; CLS = 'pilot_cyc8g56GNdt'; DESIGNS = 
 STUDIES = {'cyc8g': (['p094', 'p110', 'p036', 'p086'], 'results/method/e10/CYC8G_PREREGISTRATION.md'),
            'cyc8g2': (['p066', 'p146'], 'results/method/e10/CYC8G2_PREREGISTRATION.md'),   # CYC8G2: PI pending item 69 甲, same method
            'cyc8g3': (['p131'], 'results/method/e10/CYC8G3_PREREGISTRATION.md')}           # CYC8G3: PI pending item 72 甲, same method
+_A = sys.argv[1:]   # 2026-12-24: a mistyped argument must not fall through to the read of the default study
+if _A and not (len(_A) == 2 and _A[0] == '--study' and _A[1] in STUDIES): sys.exit('cyc8g_read.py: unknown argument(s) %s; allowed: no argument (study cyc8g) or --study <%s>' % (_A, ' | '.join(STUDIES)))
 STUDY = sys.argv[sys.argv.index('--study') + 1] if '--study' in sys.argv else 'cyc8g'; DESIGNS, PREREG = STUDIES[STUDY]
 OUT = os.path.join(E, 'results/method/e10/cyc8g'); os.makedirs(OUT, exist_ok=True)
 REF = json.load(open(os.path.join(E, 'results/method/e10/cyc8m03_summary.json')))['designs']
