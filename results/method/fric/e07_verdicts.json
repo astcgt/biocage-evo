@@ -44,6 +44,20 @@
    "shear_req_max_MPa": 29.754,
    "shear_req_complete": true
   },
+  "p003": {
+   "verdict": "open",
+   "reasons": [],
+   "windows": {},
+   "missing": [
+    "flexion",
+    "extension"
+   ],
+   "shear_req_p99_MPa": null,
+   "shear_req_window": null,
+   "shear_req_max_MPa": null,
+   "shear_req_complete": false,
+   "open_reason": "window(s) flexion, extension did not reach the intact ROM (or missing)"
+  },
   "p014": {
    "verdict": "fail",
    "reasons": [
@@ -117,6 +131,20 @@
    "shear_req_window": "flexion",
    "shear_req_max_MPa": 25.289,
    "shear_req_complete": true
+  },
+  "p027": {
+   "verdict": "open",
+   "reasons": [],
+   "windows": {},
+   "missing": [
+    "flexion",
+    "extension"
+   ],
+   "shear_req_p99_MPa": null,
+   "shear_req_window": null,
+   "shear_req_max_MPa": null,
+   "shear_req_complete": false,
+   "open_reason": "window(s) flexion, extension did not reach the intact ROM (or missing)"
   },
   "p036": {
    "verdict": "fail",
@@ -1773,24 +1801,24 @@
    "reasons": [],
    "windows": {
     "extension": {
-     "set": "physio_relG",
-     "case_dir": "p115_gpu4",
-     "shear_p99_at_rom": 0.159,
-     "horizontal": 0.15873860544489818,
-     "vertical": 0.11228586550438645,
-     "window_drive": "absolute rigid joint (snaps C3 to its t=0 orientation at activation)",
+     "set": "pilot_mu03GrN",
+     "case_dir": "p115",
+     "shear_p99_at_rom": 0.168,
+     "horizontal": 0.16797611612308244,
+     "vertical": 0.11785899081170623,
+     "window_drive": "relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a)",
      "fallback": false,
-     "peel_max_at_rom": 1.520150428429948,
-     "shear_p99_max_to_rom": 0.181,
-     "shear_max_to_rom": 1.478
+     "peel_max_at_rom": 0.5394723341080212,
+     "shear_p99_max_to_rom": 0.204,
+     "shear_max_to_rom": 0.265
     }
    },
    "missing": [
     "flexion"
    ],
-   "shear_req_p99_MPa": 0.181,
+   "shear_req_p99_MPa": 0.204,
    "shear_req_window": "extension",
-   "shear_req_max_MPa": 1.478,
+   "shear_req_max_MPa": 0.265,
    "shear_req_complete": false,
    "open_reason": "window(s) flexion did not reach the intact ROM (or missing)"
   },

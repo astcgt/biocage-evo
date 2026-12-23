@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "generated": "2026-12-23 03:54",
+  "generated": "2026-12-23 12:21",
   "n": 149,
   "limits": {
    "posterior_mm": 0.55,
@@ -11,7 +11,7 @@
   "counts": {
    "screening": 94,
    "screening_coverage_run": 43,
-   "friction_single_motion": 70,
+   "friction_single_motion": 73,
    "direct_test": 0,
    "repeated_motion": 10
   }
@@ -535,13 +535,34 @@
     "governing_motion": "LB_left",
     "lower_bound": true,
     "reason_none": null,
-    "tied_class": "[數值]/unstable-window"
+    "tied_class": "DESIGN/compression-under-friction"
    },
    "friction_mu03": {
-    "available": false,
-    "verdict": null,
-    "insertion_process": null,
-    "windows": {}
+    "available": true,
+    "verdict": "fail",
+    "insertion_process": "process G",
+    "windows": {
+     "extension": {
+      "usable": true,
+      "eval_point": "ROM",
+      "posterior_mm": 0.8125009372805814,
+      "direction": "posterior",
+      "u_h_at_rom_mm": 0.8125080986875932,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     },
+     "flexion": {
+      "usable": true,
+      "eval_point": "1.5Nm",
+      "posterior_mm": -0.6799638381201788,
+      "direction": "anterior",
+      "u_h_at_rom_mm": 0.8977557843623719,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     }
+    }
    },
    "direct_test": {
     "available": false,
@@ -555,7 +576,7 @@
    "computability": {
     "screening": true,
     "screening_coverage_run": false,
-    "friction_single_motion": false,
+    "friction_single_motion": true,
     "direct_test": false,
     "repeated_motion": false
    },
@@ -622,9 +643,12 @@
     "screening ranks lateral bending highest (ranking only)"
    ],
    "hypotheses": {
-    "mechanism": [],
+    "mechanism": [
+     "extension pushes the cage posteriorly (0.81 mm at the evaluation point; limit 0.55 mm): C3 rotates back and the posterior contact unloads"
+    ],
     "redesign": [
-     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)"
+     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)",
+     "at the same distraction height: stiffer material near the contact faces, higher axial and bending stiffness, less height loss under 100 N (correlations -0.51, -0.45, -0.45, +0.45 with the extension posterior displacement)"
     ],
     "basis": "hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated"
    }
@@ -3868,10 +3892,21 @@
     "tied_class": "[數值]/unstable-window"
    },
    "friction_mu03": {
-    "available": false,
-    "verdict": null,
-    "insertion_process": null,
-    "windows": {}
+    "available": true,
+    "verdict": "open",
+    "insertion_process": "process G",
+    "windows": {
+     "flexion": {
+      "usable": true,
+      "eval_point": "1.5Nm",
+      "posterior_mm": -0.7405190464155635,
+      "direction": "anterior",
+      "u_h_at_rom_mm": 0.8228039220630083,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     }
+    }
    },
    "direct_test": {
     "available": false,
@@ -6942,31 +6977,31 @@
     "governing_motion": "LB_right",
     "lower_bound": false,
     "reason_none": null,
-    "tied_class": "[數值]/not-computable-both-laws"
+    "tied_class": "[觀測]/cycles-not-run"
    },
    "friction_mu03": {
     "available": true,
-    "verdict": "open",
+    "verdict": "pass",
     "insertion_process": "process G",
     "windows": {
      "extension": {
-      "usable": false,
-      "eval_point": null,
-      "posterior_mm": -0.07831408420382921,
-      "direction": "anterior",
-      "u_h_at_rom_mm": 0.0783141013423329,
-      "mu": 0.35,
+      "usable": true,
+      "eval_point": "ROM",
+      "posterior_mm": 0.2095690052190044,
+      "direction": "posterior",
+      "u_h_at_rom_mm": 0.20956909551511615,
+      "mu": 0.3,
       "change_vs_mu035_mm": null,
       "fallback": null
      },
      "flexion": {
       "usable": true,
       "eval_point": "1.5Nm",
-      "posterior_mm": -0.20778480740855212,
+      "posterior_mm": -0.24369213703162249,
       "direction": "anterior",
-      "u_h_at_rom_mm": 0.8352522491590173,
-      "mu": 0.35,
-      "change_vs_mu035_mm": null,
+      "u_h_at_rom_mm": 0.930811065040803,
+      "mu": 0.3,
+      "change_vs_mu035_mm": -0.0359,
       "fallback": null
      }
     }
@@ -6983,7 +7018,7 @@
    "computability": {
     "screening": true,
     "screening_coverage_run": false,
-    "friction_single_motion": false,
+    "friction_single_motion": true,
     "direct_test": false,
     "repeated_motion": false
    },
@@ -7047,12 +7082,16 @@
     }
    },
    "observation_tags": [
-    "screening ranks lateral bending highest (ranking only)"
+    "screening ranks lateral bending highest (ranking only)",
+    "translation changes with the coefficient between 0.30 and 0.35 (flexion): partial slip likely"
    ],
    "hypotheses": {
-    "mechanism": [],
+    "mechanism": [
+     "partial slip: the translation changes with the friction coefficient, so friction limits the motion"
+    ],
     "redesign": [
-     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)"
+     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)",
+     "raise the effective friction of the faces (surface texture or teeth) - not modelled on this platform; needs a bench test of PLCL on bone"
     ],
     "basis": "hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated"
    }
@@ -17512,30 +17551,30 @@
     "governing_motion": "LB_right",
     "lower_bound": false,
     "reason_none": null,
-    "tied_class": "[數值]/not-computable-both-laws"
+    "tied_class": "[觀測]/cycles-not-run"
    },
    "friction_mu03": {
     "available": true,
-    "verdict": "open",
+    "verdict": "pass",
     "insertion_process": "process G",
     "windows": {
      "extension": {
       "usable": true,
       "eval_point": "ROM",
-      "posterior_mm": 0.2112146377604403,
+      "posterior_mm": 0.2106526606904507,
       "direction": "posterior",
-      "u_h_at_rom_mm": 0.21121535074897524,
-      "mu": 0.35,
-      "change_vs_mu035_mm": null,
+      "u_h_at_rom_mm": 0.2106527721343638,
+      "mu": 0.3,
+      "change_vs_mu035_mm": -0.0006,
       "fallback": null
      },
      "flexion": {
-      "usable": false,
-      "eval_point": null,
-      "posterior_mm": -0.08726649945334912,
+      "usable": true,
+      "eval_point": "1.5Nm",
+      "posterior_mm": -0.22120883947903905,
       "direction": "anterior",
-      "u_h_at_rom_mm": 0.08726894172471678,
-      "mu": 0.35,
+      "u_h_at_rom_mm": 1.4145173547551886,
+      "mu": 0.3,
       "change_vs_mu035_mm": null,
       "fallback": null
      }
@@ -17553,7 +17592,7 @@
    "computability": {
     "screening": true,
     "screening_coverage_run": false,
-    "friction_single_motion": false,
+    "friction_single_motion": true,
     "direct_test": false,
     "repeated_motion": false
    },
@@ -17617,7 +17656,9 @@
     }
    },
    "observation_tags": [
-    "screening ranks lateral bending highest (ranking only)"
+    "screening ranks lateral bending highest (ranking only)",
+    "translation does not change between 0.30 and 0.35: not friction-limited at this level (elastic / rocking motion likely)",
+    "flexion: in-plane translation over 1.0 mm at the intact range of motion"
    ],
    "hypotheses": {
     "mechanism": [],

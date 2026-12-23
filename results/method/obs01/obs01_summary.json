@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-23T03:06",
- "windows": 726,
+ "generated": "2026-12-23T12:21",
+ "windows": 729,
  "status": {
-  "ok": 726
+  "ok": 729
  },
- "wall_s": 4.7,
+ "wall_s": 84.5,
  "t19": {
   "TIED": {
    "hard_fit_minus_mean_mm": {
@@ -40,34 +40,34 @@
   },
   "FRIC": {
    "hard_fit_minus_mean_mm": {
-    "n": 162,
-    "median": 0.008935379150022457,
-    "p90": 0.026538607318664306,
-    "max": 0.06655688553184719
+    "n": 165,
+    "median": 0.009231793068843945,
+    "p90": 0.02746022520803314,
+    "max": 0.09412932557972785
    },
    "hard_fit_rotation_z_deg": {
-    "n": 162,
-    "median": 0.022595835873821406,
-    "p90": 0.03999162308141682,
+    "n": 165,
+    "median": 0.022527524401429955,
+    "p90": 0.03825691202041573,
     "max": 1.9157075437674076
    },
    "hard_local_max_inplane_mm": {
-    "n": 162,
-    "median": 0.1687938617776027,
-    "p90": 0.6831747031028956,
-    "max": 0.8296661207034833
+    "n": 165,
+    "median": 0.16914859665059145,
+    "p90": 0.743588595848724,
+    "max": 1.6748744617531768
    },
    "posterior_rim_minus_mean_mm": {
-    "n": 162,
-    "median": 0.06872657240359759,
-    "p90": 0.12647156534522927,
-    "max": 0.22997349120935753
+    "n": 165,
+    "median": 0.0697095679576787,
+    "p90": 0.1289161056279076,
+    "max": 0.5937882564318779
    },
    "posterior_most_minus_mean_posterior_mm": {
-    "n": 162,
-    "median": 0.2619262326981877,
-    "p90": 0.35980736205760816,
-    "max": 0.8217455694342868
+    "n": 165,
+    "median": 0.26793757043758226,
+    "p90": 0.3723271338788751,
+    "max": 1.3670672822603027
    }
   }
  },
@@ -79,7 +79,7 @@
    "exceeded_sustained": 564
   },
   "FRIC": {
-   "n": 162,
+   "n": 165,
    "sustained_p99_median": 10.518752190556338,
    "within_sustained": 0,
    "exceeded_sustained": 16
@@ -25560,6 +25560,98 @@
   },
   {
    "config": "FRIC",
+   "design": "p003",
+   "window": "extension",
+   "case_dir": "pilot_mu03Grdt/p003/w_extension",
+   "eval_point": "ROM",
+   "t_rom": 3.8311642335029075,
+   "e04": {
+    "cage_translation_tied_mm": [
+     -0.8125012932550617,
+     -0.0034113277989518045,
+     -0.3827228282837618
+    ],
+    "t19_available": true,
+    "posterior_rim_n": 3556.0,
+    "posterior_rim_translation_mm": [
+     -1.4062847503763438,
+     -0.0010241424648378742,
+     -0.7495081820811845
+    ],
+    "posterior_rim_posterior_mm": 1.4062847503763438,
+    "posterior_most_node_posterior_mm": 2.1795685755153644,
+    "posterior_rim_minus_mean_mm": 0.5937882564318779,
+    "hard_fit_n": 21148.0,
+    "hard_phi": 1.0,
+    "hard_fit_translation_mm": [
+     -0.8403515778456798,
+     0.0005311437758551684,
+     -0.38325692138153655
+    ],
+    "hard_fit_rotation_deg": 5.017730677120872,
+    "hard_fit_rotation_z_deg": 0.023487839578347658,
+    "hard_fit_rms_mm": 0.5890275443271081,
+    "hard_fit_minus_mean_mm": 0.0281279832425173,
+    "hard_local_max_inplane_mm": 1.6748744617531768
+   },
+   "e06": {
+    "limit_MPa": 2.6999999999999997,
+    "sustained_p99": null,
+    "sustained_max": null,
+    "peak_p99": 36.42378308180884,
+    "peak_max": 72.31368428161656,
+    "within_sustained": null,
+    "at": "ROM"
+   },
+   "status": "ok"
+  },
+  {
+   "config": "FRIC",
+   "design": "p003",
+   "window": "flexion",
+   "case_dir": "pilot_mu03GrN/p003/w_flexion",
+   "eval_point": "1.5Nm",
+   "e04": {
+    "cage_translation_tied_mm": [
+     0.6799638381201788,
+     -0.0004823169817564763,
+     -0.18555236635954722
+    ],
+    "t19_available": true,
+    "posterior_rim_n": 3556.0,
+    "posterior_rim_translation_mm": [
+     0.601929321212584,
+     0.0008574418226020273,
+     -0.020354550114106796
+    ],
+    "posterior_rim_posterior_mm": -0.601929321212584,
+    "posterior_most_node_posterior_mm": 0.15090494936970675,
+    "posterior_rim_minus_mean_mm": 0.07804601720999609,
+    "hard_fit_n": 21148.0,
+    "hard_phi": 1.0,
+    "hard_fit_translation_mm": [
+     0.7009080540426711,
+     0.0012785269132205537,
+     -0.1825731072606979
+    ],
+    "hard_fit_rotation_deg": 2.9450459020996003,
+    "hard_fit_rotation_z_deg": 0.011544375734722159,
+    "hard_fit_rms_mm": 0.3074188203914074,
+    "hard_fit_minus_mean_mm": 0.021018106320207376,
+    "hard_local_max_inplane_mm": 0.6664038717746034
+   },
+   "e06": {
+    "limit_MPa": 2.6999999999999997,
+    "sustained_p99": null,
+    "sustained_max": null,
+    "peak_p99": 42.01489019490802,
+    "peak_max": 59.03461898911324,
+    "within_sustained": null
+   },
+   "status": "ok"
+  },
+  {
+   "config": "FRIC",
    "design": "p014",
    "window": "extension",
    "case_dir": "pilot_g56Grdt/p014/w_extension",
@@ -25738,6 +25830,51 @@
     "sustained_max": null,
     "peak_p99": 47.559657704017646,
     "peak_max": 64.275926730924,
+    "within_sustained": null
+   },
+   "status": "ok"
+  },
+  {
+   "config": "FRIC",
+   "design": "p027",
+   "window": "flexion",
+   "case_dir": "pilot_mu03GrN/p027/w_flexion",
+   "eval_point": "1.5Nm",
+   "e04": {
+    "cage_translation_tied_mm": [
+     0.7405190464155635,
+     -0.0007949717330941327,
+     -0.21691838530881352
+    ],
+    "t19_available": true,
+    "posterior_rim_n": 3683.0,
+    "posterior_rim_translation_mm": [
+     0.595234556965424,
+     0.0006285415775688215,
+     -0.07082561455623525
+    ],
+    "posterior_rim_posterior_mm": -0.595234556965424,
+    "posterior_most_node_posterior_mm": 0.24253850419665557,
+    "posterior_rim_minus_mean_mm": 0.14529146315229124,
+    "hard_fit_n": 22298.0,
+    "hard_phi": 1.0,
+    "hard_fit_translation_mm": [
+     0.8346353135198625,
+     0.0007728896502311474,
+     -0.25529565129699955
+    ],
+    "hard_fit_rotation_deg": 2.8560921020665204,
+    "hard_fit_rotation_z_deg": 0.012585288796936989,
+    "hard_fit_rms_mm": 0.3522029139351311,
+    "hard_fit_minus_mean_mm": 0.09412932557972785,
+    "hard_local_max_inplane_mm": 0.8908330461483133
+   },
+   "e06": {
+    "limit_MPa": 2.6999999999999997,
+    "sustained_p99": null,
+    "sustained_max": null,
+    "peak_p99": 42.95990372955885,
+    "peak_max": 102.70393220120155,
     "within_sustained": null
    },
    "status": "ok"
@@ -26022,44 +26159,46 @@
    "config": "FRIC",
    "design": "p048",
    "window": "extension",
-   "case_dir": "physio_relGr/p048/w_extension",
-   "eval_point": null,
+   "case_dir": "pilot_mu03Grdt/p048/w_extension",
+   "eval_point": "ROM",
+   "t_rom": 3.831348334048318,
    "e04": {
     "cage_translation_tied_mm": [
-     0.07831408420382921,
-     5.181093258628372e-05,
-     -0.05963631841998962
+     -0.2095689795202732,
+     -0.000193965382562726,
+     0.24788980503733665
     ],
     "t19_available": true,
-    "posterior_rim_n": 3683,
+    "posterior_rim_n": 3683.0,
     "posterior_rim_translation_mm": [
-     0.002349779493607948,
-     2.2649719439279804e-05,
-     -0.09252815525567654
+     -0.09063015879244403,
+     -0.00016246122555646912,
+     -0.12161833829036418
     ],
-    "posterior_rim_posterior_mm": -0.002349779493607948,
-    "posterior_most_node_posterior_mm": 0.11732202574234836,
-    "posterior_rim_minus_mean_mm": 0.0759643103074312,
-    "hard_fit_n": 22298,
+    "posterior_rim_posterior_mm": 0.09063015879244403,
+    "posterior_most_node_posterior_mm": 0.4943694460300928,
+    "posterior_rim_minus_mean_mm": 0.11893882676807012,
+    "hard_fit_n": 22298.0,
     "hard_phi": 1.0,
     "hard_fit_translation_mm": [
-     0.07860244116551751,
-     0.000514692343442081,
-     -0.06281787295796093
+     -0.16529127665398402,
+     -5.7918832835922266e-05,
+     0.25352692285843176
     ],
-    "hard_fit_rotation_deg": 0.4743450943961449,
-    "hard_fit_rotation_z_deg": 0.012039677689291952,
-    "hard_fit_rms_mm": 0.08485920025115774,
-    "hard_fit_minus_mean_mm": 0.0005453521228252093,
-    "hard_local_max_inplane_mm": 0.2078390294457206
+    "hard_fit_rotation_deg": 5.471058714669985,
+    "hard_fit_rotation_z_deg": 0.008896297390780837,
+    "hard_fit_rms_mm": 0.08287283773566068,
+    "hard_fit_minus_mean_mm": 0.04427791189785672,
+    "hard_local_max_inplane_mm": 0.31645308143936446
    },
    "e06": {
     "limit_MPa": 2.6999999999999997,
     "sustained_p99": null,
     "sustained_max": null,
-    "peak_p99": 28.54417897322801,
-    "peak_max": 42.08181039664209,
-    "within_sustained": null
+    "peak_p99": 35.150154899196664,
+    "peak_max": 41.51644869629095,
+    "within_sustained": null,
+    "at": "ROM"
    },
    "status": "ok"
   },
@@ -26067,43 +26206,43 @@
    "config": "FRIC",
    "design": "p048",
    "window": "flexion",
-   "case_dir": "physio_relGr/p048/w_flexion",
+   "case_dir": "pilot_mu03GrN/p048/w_flexion",
    "eval_point": "1.5Nm",
    "e04": {
     "cage_translation_tied_mm": [
-     0.20778480740855212,
-     0.0005789371592570499,
-     -0.07130237372625237
+     0.24369213703162249,
+     0.0006442938259928014,
+     -0.07486861989760214
     ],
     "t19_available": true,
     "posterior_rim_n": 3683.0,
     "posterior_rim_translation_mm": [
-     0.1573291224695338,
-     -2.826584652556023e-05,
-     -0.02224092238391913
+     0.18658632811105605,
+     -4.445331457576106e-05,
+     -0.022210199190516054
     ],
-    "posterior_rim_posterior_mm": -0.1573291224695338,
-    "posterior_most_node_posterior_mm": 0.046803899403255286,
-    "posterior_rim_minus_mean_mm": 0.05045934000472347,
+    "posterior_rim_posterior_mm": -0.18658632811105605,
+    "posterior_most_node_posterior_mm": 0.061877155938013205,
+    "posterior_rim_minus_mean_mm": 0.05710996223463907,
     "hard_fit_n": 22298.0,
     "hard_phi": 1.0,
     "hard_fit_translation_mm": [
-     0.21226324747799868,
-     0.0003754602431939561,
-     -0.07226290487413764
+     0.24819055184544636,
+     0.00046728025589014445,
+     -0.0761842338958781
     ],
-    "hard_fit_rotation_deg": 0.8219863496507595,
-    "hard_fit_rotation_z_deg": 0.013291790237901818,
-    "hard_fit_rms_mm": 0.0984407531208828,
-    "hard_fit_minus_mean_mm": 0.004483060255341491,
-    "hard_local_max_inplane_mm": 0.2147075920669651
+    "hard_fit_rotation_deg": 0.8906230034448609,
+    "hard_fit_rotation_z_deg": 0.014180055574808522,
+    "hard_fit_rms_mm": 0.11071374546972934,
+    "hard_fit_minus_mean_mm": 0.004501900948017683,
+    "hard_local_max_inplane_mm": 0.259135562262357
    },
    "e06": {
     "limit_MPa": 2.6999999999999997,
     "sustained_p99": null,
     "sustained_max": null,
-    "peak_p99": 38.11626130906388,
-    "peak_max": 47.30810943649119,
+    "peak_p99": 39.80179766824389,
+    "peak_max": 48.086110352933645,
     "within_sustained": null
    },
    "status": "ok"
@@ -30522,44 +30661,44 @@
    "config": "FRIC",
    "design": "p115",
    "window": "extension",
-   "case_dir": "physio_relG/p115_gpu4/w_extension",
+   "case_dir": "pilot_mu03GrN/p115/w_extension",
    "eval_point": "ROM",
-   "t_rom": 3.8993779580692336,
+   "t_rom": 3.8373180954658617,
    "e04": {
     "cage_translation_tied_mm": [
-     -0.21121456983050613,
-     0.0005271963261748108,
-     0.2617575356915292
+     -0.21065256212122516,
+     0.00020704088284972117,
+     0.2562868490541548
     ],
     "t19_available": true,
     "posterior_rim_n": 3683.0,
     "posterior_rim_translation_mm": [
-     -0.15096639613492951,
-     -0.00026373636247902833,
-     -0.10350693248730145
+     -0.15480218619107744,
+     -0.0002512142206453275,
+     -0.10558165006477331
     ],
-    "posterior_rim_posterior_mm": 0.15096639613492951,
-    "posterior_most_node_posterior_mm": 0.4827125850037711,
-    "posterior_rim_minus_mean_mm": 0.06025375185378828,
+    "posterior_rim_posterior_mm": 0.15480218619107744,
+    "posterior_most_node_posterior_mm": 0.485905882010453,
+    "posterior_rim_minus_mean_mm": 0.05585230995187504,
     "hard_fit_n": 22298.0,
     "hard_phi": 1.0,
     "hard_fit_translation_mm": [
-     -0.18672670833903696,
-     0.0004918415666637588,
-     0.26595818169455526
+     -0.18585708944349438,
+     0.00024053315826823974,
+     0.2603542789608345
     ],
-    "hard_fit_rotation_deg": 5.257268041371149,
-    "hard_fit_rotation_z_deg": 0.011906370225379123,
-    "hard_fit_rms_mm": 0.046374805872139935,
-    "hard_fit_minus_mean_mm": 0.02448788816125194,
-    "hard_local_max_inplane_mm": 0.21364262899494452
+    "hard_fit_rotation_deg": 5.2133783861160525,
+    "hard_fit_rotation_z_deg": 0.010578132346844966,
+    "hard_fit_rms_mm": 0.04783569373807757,
+    "hard_fit_minus_mean_mm": 0.02479549532469008,
+    "hard_local_max_inplane_mm": 0.21786552858830954
    },
    "e06": {
     "limit_MPa": 2.6999999999999997,
     "sustained_p99": null,
     "sustained_max": null,
-    "peak_p99": 29.381256522533608,
-    "peak_max": 36.361049250285376,
+    "peak_p99": 29.689374022729808,
+    "peak_max": 37.76288314865354,
     "within_sustained": null,
     "at": "ROM"
    },
@@ -30569,43 +30708,43 @@
    "config": "FRIC",
    "design": "p115",
    "window": "flexion",
-   "case_dir": "physio_relGr/p115/w_flexion",
-   "eval_point": null,
+   "case_dir": "pilot_mu03GrN/p115/w_flexion",
+   "eval_point": "1.5Nm",
    "e04": {
     "cage_translation_tied_mm": [
-     0.08726649945334912,
-     0.0006528881302572715,
-     -0.05461607741192635
+     0.22120883947903905,
+     0.0006510770792911654,
+     -0.06204885495683436
     ],
     "t19_available": true,
-    "posterior_rim_n": 3683,
+    "posterior_rim_n": 3683.0,
     "posterior_rim_translation_mm": [
-     0.03636975315407431,
-     -0.00010771615370024377,
-     -0.06298493204650582
+     0.174037223872256,
+     -2.6512990450857207e-05,
+     -0.009676218246901262
     ],
-    "posterior_rim_posterior_mm": -0.03636975315407431,
-    "posterior_most_node_posterior_mm": 0.04440265875056627,
-    "posterior_rim_minus_mean_mm": 0.05090242924192832,
-    "hard_fit_n": 22298,
+    "posterior_rim_posterior_mm": -0.174037223872256,
+    "posterior_most_node_posterior_mm": 0.044575595838893124,
+    "posterior_rim_minus_mean_mm": 0.04717648193116637,
+    "hard_fit_n": 22298.0,
     "hard_phi": 1.0,
     "hard_fit_translation_mm": [
-     0.09063350754911637,
-     0.0004943367956763813,
-     -0.05612347311730659
+     0.22311850449979248,
+     0.0004380340307970624,
+     -0.06189283792615112
     ],
-    "hard_fit_rotation_deg": 0.14003399203267736,
-    "hard_fit_rotation_z_deg": 0.013762107111827212,
-    "hard_fit_rms_mm": 0.0662275778354101,
-    "hard_fit_minus_mean_mm": 0.003370739094421216,
-    "hard_local_max_inplane_mm": 0.14075575473450316
+    "hard_fit_rotation_deg": 0.8615975213342513,
+    "hard_fit_rotation_z_deg": 0.013092440186716644,
+    "hard_fit_rms_mm": 0.09307361963806743,
+    "hard_fit_minus_mean_mm": 0.0019216732655201476,
+    "hard_local_max_inplane_mm": 0.21518281801186828
    },
    "e06": {
     "limit_MPa": 2.6999999999999997,
     "sustained_p99": null,
     "sustained_max": null,
-    "peak_p99": 23.27815910776599,
-    "peak_max": 37.27106671976319,
+    "peak_p99": 38.953904723040615,
+    "peak_max": 48.686556777836294,
     "within_sustained": null
    },
    "status": "ok"

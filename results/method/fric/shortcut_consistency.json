@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-23T03:06",
- "n_designs_with_friction_verdict": 73,
- "n_ext": 72,
- "spearman_ext_posterior": 0.9251060071082547,
- "spearman_ext_p": 3.73418004069669e-31,
+ "generated": "2026-12-23T12:20",
+ "n_designs_with_friction_verdict": 75,
+ "n_ext": 74,
+ "spearman_ext_posterior": 0.8703697286815644,
+ "spearman_ext_p": 7.533959121443463e-24,
  "linear_fit_ext": {
-  "slope": 5.269049158192071,
-  "intercept": -0.22644603153310042,
-  "rms_residual_mm": 0.04790917551356839,
-  "max_abs_residual_mm": 0.17060966570938108,
-  "p90_abs_residual_mm": 0.06563859495957379
+  "slope": 4.673032288282606,
+  "intercept": -0.14987096853831633,
+  "rms_residual_mm": 0.08155104206945933,
+  "max_abs_residual_mm": 0.5590892193401088,
+  "p90_abs_residual_mm": 0.07370056100575542
  },
- "mu_req_at_0p5mm": 0.13787042210522105,
- "mu_req_at_0p55mm": 0.14735980026413656,
- "n_flex": 71,
- "spearman_flex_u_h": 0.3706567833296273,
+ "mu_req_at_0p5mm": 0.1390683668434809,
+ "mu_req_at_0p55mm": 0.1497680575187139,
+ "n_flex": 74,
+ "spearman_flex_u_h": 0.3124430743557414,
  "grey_band_0p140_pm_0p005": [
   "p051",
   "p075",
@@ -29,11 +29,12 @@
  ],
  "grey_band_without_friction_run": [],
  "agreement_table": {
-  "('tied<=mu(0.5mm)', 'pass')": 50,
-  "('tied<=mu(0.5mm)', 'grey')": 12,
-  "('tied<=mu(0.5mm)', 'open')": 3,
-  "('tied>mu(0.5mm)', 'fail')": 5,
-  "('tied>mu(0.5mm)', 'grey')": 3
+  "('tied<=mu(0.5mm)', 'pass')": 52,
+  "('tied<=mu(0.5mm)', 'fail')": 5,
+  "('tied<=mu(0.5mm)', 'grey')": 13,
+  "('tied<=mu(0.5mm)', 'open')": 2,
+  "('tied>mu(0.5mm)', 'grey')": 2,
+  "('tied>mu(0.5mm)', 'fail')": 1
  },
  "rule": "PI 2026-11-10: Spearman >= 0.9 and linear residual <= 0.05 mm (RMS reading; max also reported); grey band mu_req 0.140 +- 0.005 must have a friction run",
  "rows": [
@@ -47,6 +48,19 @@
    "ext_eval": "ROM",
    "ext_usable": true,
    "flex_u_h_mm": 0.27134605063769557,
+   "flex_eval": "1.5Nm",
+   "flex_usable": true
+  },
+  {
+   "design": "p003",
+   "verdict": "fail",
+   "own_verdict": null,
+   "mu_req_max": 0.0863,
+   "tied_class": "DESIGN/compression-under-friction",
+   "ext_posterior_mm": 0.8125009372805814,
+   "ext_eval": "ROM",
+   "ext_usable": true,
+   "flex_u_h_mm": 0.6799640091804827,
    "flex_eval": "1.5Nm",
    "flex_usable": true
   },
@@ -73,6 +87,19 @@
    "ext_eval": "ROM",
    "ext_usable": true,
    "flex_u_h_mm": 0.35589778039987985,
+   "flex_eval": "1.5Nm",
+   "flex_usable": true
+  },
+  {
+   "design": "p027",
+   "verdict": "open",
+   "own_verdict": null,
+   "mu_req_max": 0.0776,
+   "tied_class": "[\u6578\u503c]/unstable-window",
+   "ext_posterior_mm": null,
+   "ext_eval": null,
+   "ext_usable": null,
+   "flex_u_h_mm": 0.7405194731296888,
    "flex_eval": "1.5Nm",
    "flex_usable": true
   },
@@ -117,14 +144,14 @@
   },
   {
    "design": "p048",
-   "verdict": "open",
+   "verdict": "pass",
    "own_verdict": null,
    "mu_req_max": 0.0755,
-   "tied_class": "[\u6578\u503c]/not-computable-both-laws",
-   "ext_posterior_mm": -0.07831408420382921,
-   "ext_eval": null,
-   "ext_usable": false,
-   "flex_u_h_mm": 0.20778561393427472,
+   "tied_class": "[\u89c0\u6e2c]/cycles-not-run",
+   "ext_posterior_mm": 0.2095690052190044,
+   "ext_eval": "ROM",
+   "ext_usable": true,
+   "flex_u_h_mm": 0.243692988749314,
    "flex_eval": "1.5Nm",
    "flex_usable": true
   },
@@ -676,16 +703,16 @@
   },
   {
    "design": "p115",
-   "verdict": "open",
+   "verdict": "pass",
    "own_verdict": null,
    "mu_req_max": 0.079,
-   "tied_class": "[\u6578\u503c]/not-computable-both-laws",
-   "ext_posterior_mm": 0.2112146377604403,
+   "tied_class": "[\u89c0\u6e2c]/cycles-not-run",
+   "ext_posterior_mm": 0.2106526606904507,
    "ext_eval": "ROM",
    "ext_usable": true,
-   "flex_u_h_mm": 0.08726894172471678,
-   "flex_eval": null,
-   "flex_usable": false
+   "flex_u_h_mm": 0.22120979762439646,
+   "flex_eval": "1.5Nm",
+   "flex_usable": true
   },
   {
    "design": "p116",
