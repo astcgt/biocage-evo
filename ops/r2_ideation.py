@@ -2,6 +2,8 @@
 
   naive   N separate processes, ONE idea each, each started in an empty folder OUTSIDE both repositories with its own prompt
           (roles/prompts/naive.md only, no shared role text) and its own everyday-analogy cue; at most MAX_ALIVE processes alive.
+          From round 2 on the batch configuration names ideator kinds (IDEATOR_KINDS: task text and model tier); the kinds take turns over the ideas.
+          A table per kind (ideas, tags, kept, in the lot) is written to B/ideator_kinds.json at the end of the chain (descriptive).
   tag     one blind process per text (roles/prompts/tagger.md): it sees one file and nothing else. Ideas first, the mentor's specifications later.
   cap     code keeps at most 2 ideas per mechanism tag (idea order) and asks for replacements with unused cues (bounded).
   senior  one process, one experiment card per kept idea; code writes every card as its own file with a SHA-256 and a time stamp
@@ -31,6 +33,11 @@ sys.path.insert(0, os.path.join(EVO, 'ops'))
 PLAT = os.path.join(os.path.dirname(EVO), 'biocage_simulation_test_oct2026')
 ROLE_TIER = dict(naive='medium', tagger='small', senior='large', mentor='large')      # PI 2026-12-23 item 85 (g): tracked files name the tier of a role's model; roles/role_runner.local.json maps a tier to a model name
 MAX_ALIVE = 3                                     # PI 2026-12-07: at most 3 role processes alive
+# Ideator kinds (PI 2026-12-23, pending item 87: from round 2 on arm B asks the same number of ideas of each kind; round-2 amendment 2026-12-23d). Round 1 had the
+# first kind only: 13 of its 18 ideas got one mechanism tag. The kinds take turns over the idea numbers; the cue order is drawn apart from it, by the seed.
+IDEATOR_KINDS = [dict(name='lay_medium', prompt='naive', tier='medium', what='the ideator of round 1: lay task text, medium model'),
+                 dict(name='lay_large', prompt='naive', tier='large', what='the same task text, large model'),
+                 dict(name='lay_medium_no_slope', prompt='naive_no_slope', tier='medium', what='task text without the sentence on the wedge shape of the disc space and with a ban on fixation by the slope of the endplate hollow, medium model')]
 CUES = ['a door wedge', 'a wall plug (expansion anchor)', 'a climbing cam', 'a suction cup', 'a zip tie', 'a bottle cork', 'a dovetail drawer joint', 'a tent peg',
         'a snow shoe', 'a jar lid', 'a bookend', 'a clothes peg', 'an egg carton', 'a keystone in an arch', 'a rubber door stop', 'a finger trap toy', 'a toggle bolt',
         'a shoe insole', 'a sandbag', 'a stone in a rock crevice', 'an umbrella', 'a snap button']
@@ -101,13 +108,21 @@ def pool(jobs):
     with ThreadPoolExecutor(max_workers=MAX_ALIVE) as ex: return list(ex.map(lambda f: f(), jobs))
 
 
+def kinds_of(C):
+    """the ideator kinds of a batch; a batch without the key (round 1) has the one kind of round 1, with the model tier its configuration names"""
+    return C['arm_B'].get('ideator_kinds') or [dict(name='lay_medium', prompt='naive', tier=C['arm_B']['models']['naive'])]
+
+
 # ---- naive ----------------------------------------------------------------------------------------------------------------------------
 def naive(batch, extra=0):
     C = cfg(batch); B = os.path.join(bdir(batch), 'B'); have = sorted(glob.glob(os.path.join(B, 'ideas/I-*.meta.json'))); n = C['arm_B']['n_naive'] + extra; cues = C['arm_B']['cues']
     if n > len(cues): raise SystemExit(f'{n} ideas asked, {len(cues)} cues in the configuration')
+    K = kinds_of(C)
+    if C['arm_B']['n_naive'] % len(K): raise SystemExit(f"n_naive {C['arm_B']['n_naive']} is not a multiple of the {len(K)} ideator kinds: every kind gets the same number of ideas")
 
     def one(i):
-        iid = f'I-{i + 1:02d}'; d = iso_dir(C, 'naive_' + iid); rec = agent('naive', prompt_of('naive', common=False).replace('{ANALOGY}', cues[i]), d, C['arm_B']['models']['naive'], os.path.join(bdir(batch), 'sessions', f'naive_{iid}.jsonl'))
+        iid = f'I-{i + 1:02d}'; d = iso_dir(C, 'naive_' + iid); k = K[i % len(K)]      # the kinds take turns; replacement ideas go on in the same turn
+        rec = agent('naive', prompt_of(k['prompt'], common=False).replace('{ANALOGY}', cues[i]), d, k['tier'], os.path.join(bdir(batch), 'sessions', f'naive_{iid}.jsonl')); rec.update(ideator_kind=k['name'], tier=k['tier'], prompt_file=f"roles/prompts/{k['prompt']}.md")
         f = os.path.join(d, 'idea.json'); rec.update(idea_id=iid, cue=cues[i], folder_listing_before=[], folder_listing_after=sorted(os.listdir(d)))
         try: idea = rd(f); dump(idea, os.path.join(B, 'ideas', iid + '.json')); rec['idea_sha256'] = sha_file(os.path.join(B, 'ideas', iid + '.json'))
         except (OSError, ValueError) as e: rec['no_idea'] = str(e)[:200]
@@ -332,8 +347,20 @@ def proposals(batch):
     print(f"proposals: {sum(r['kind'] == 'design' and r['arm'] == 'B' for r in rows)} designs, {sum(r['kind'] == 'twin' for r in rows)} twins, {sum(r['arm'] == 'audit' for r in rows)} audit-lane design"); return rows
 
 
+def kinds_table(batch):
+    """per ideator kind: ideas, mechanism tags, ideas kept by the cap, designs in the lot. Descriptive only: the registered comparison is arm B (all kinds together) against arm R."""
+    C = cfg(batch); B = os.path.join(bdir(batch), 'B'); tags = rd(os.path.join(B, 'cap.json')).get('tags', {}) if os.path.exists(os.path.join(B, 'cap.json')) else {}
+    kept = set(rd(os.path.join(B, 'cap.json')).get('kept', [])) if tags else set(); lot_ = {k['idea_id'] for k in rd(os.path.join(B, 'lot.json'))['kept']} if os.path.exists(os.path.join(B, 'lot.json')) else set(); T = {}
+    for f in sorted(glob.glob(os.path.join(B, 'ideas/I-*.meta.json'))):
+        m = rd(f); t = T.setdefault(m.get('ideator_kind', 'lay_medium'), dict(ideas=0, wrote_an_idea=0, tags={}, kept_by_the_cap=0, designs_in_the_lot=0)); i = m['idea_id']
+        t['ideas'] += 1; t['wrote_an_idea'] += 'idea_sha256' in m; t['kept_by_the_cap'] += i in kept; t['designs_in_the_lot'] += i in lot_
+        if i in tags: t['tags'][tags[i] or '(no tag)'] = t['tags'].get(tags[i] or '(no tag)', 0) + 1
+    out = dict(batch=batch, written=now(), kinds=[dict(k, **T.get(k['name'], {})) for k in kinds_of(C)], note='descriptive: counts per ideator kind; no claim on a difference between kinds is registered')
+    dump(out, os.path.join(B, 'ideator_kinds.json')); return out
+
+
 def run_all(batch):
-    naive(batch); tag(batch, 'ideas'); cap(batch); senior(batch); mentor(batch); tag(batch, 'specs'); compile_step(batch); lot(batch); audit(batch); iso = isolation(batch); proposals(batch); return iso
+    naive(batch); tag(batch, 'ideas'); cap(batch); senior(batch); mentor(batch); tag(batch, 'specs'); compile_step(batch); lot(batch); audit(batch); iso = isolation(batch); proposals(batch); kinds_table(batch); return iso
 
 
 # ---- plumbing test with the stand-in role program ----------------------------------------------------------------------------------------
@@ -378,6 +405,23 @@ def selftest():
             except SystemExit: return True
         c['tier_label_gives_the_local_model_name_or_stops'] = model_name(dict(tiers=dict(small='s1', medium='m1', large='l1')), 'medium') == 'm1' and refused(dict(tiers=dict(small='s1')), 'large') and refused({}, 'medium') and set(ROLE_TIER) == {'naive', 'tagger', 'senior', 'mentor'}
         c['no_compile_ended_with_a_program_error'] = not [1 for r in rd(os.path.join(B, 'compiled.json'))['rows'] for k in ('spec', 'twin') if r.get(k) for v in r[k].values() if isinstance(v.get('failed'), str)]      # a string = an exception, not a refusal by the compiler's checks
+        # ideator kinds (from round 2 on): the kinds take turns, every kind gets the same number of ideas, each process gets the task text and the tier of its kind
+        import difflib
+        kb = '_selftest_kinds'; shutil.rmtree(bdir(kb), ignore_errors=True)
+        try:
+            dump(dict(batch=kb, arm_B=dict(n_naive=6, cues=CUES, iso_root=tmp, ideator_kinds=IDEATOR_KINDS, models=dict(naive='-'))), os.path.join(bdir(kb), 'config.json')); naive(kb)
+            M = [rd(f) for f in sorted(glob.glob(os.path.join(bdir(kb), 'B/ideas/I-*.meta.json')))]; names = [k['name'] for k in IDEATOR_KINDS]
+            pt = lambda i: open(os.path.join(bdir(kb), 'sessions', f'naive_I-{i:02d}.jsonl.prompt.txt')).read()
+            c['ideator_kinds_take_turns_with_their_task_text_and_tier'] = ([m['ideator_kind'] for m in M] == names * 2 and [m['tier'] for m in M] == ['medium', 'large', 'medium'] * 2
+                                                                           and '前窄後寬' in pt(1) and '前窄後寬' in pt(2) and '前窄後寬' not in pt(3) and '不可以靠骨頭表面凹窩的坡度' in pt(3) and '不可以靠骨頭表面凹窩的坡度' not in pt(1))
+            t = kinds_table(kb); c['table_per_ideator_kind'] = [(k['name'], k['ideas']) for k in t['kinds']] == [(n, 2) for n in names]
+            Cq = rd(os.path.join(bdir(kb), 'config.json')); Cq['arm_B']['n_naive'] = 7; dump(Cq, os.path.join(bdir(kb), 'config.json'))
+            try: naive(kb); c['unequal_number_of_ideas_per_kind_refused'] = False
+            except SystemExit: c['unequal_number_of_ideas_per_kind_refused'] = True
+        finally: shutil.rmtree(bdir(kb), ignore_errors=True)
+        P = os.path.join(EVO, 'roles/prompts'); df = [l for l in difflib.unified_diff(open(os.path.join(P, 'naive.md')).read().splitlines(), open(os.path.join(P, 'naive_no_slope.md')).read().splitlines(), lineterm='', n=0) if l[:1] in '+-' and l[:3] not in ('+++', '---')]
+        c['the_two_task_texts_differ_in_the_slope_sentence_and_the_ban_only'] = len(df) == 3 and df[0].startswith('-- S9') and df[1].startswith('+- S9') and df[2].startswith('+限制')
+        c['a_batch_without_kinds_has_the_one_kind_of_round_1'] = kinds_of(dict(arm_B=dict(models=dict(naive='medium')))) == [dict(name='lay_medium', prompt='naive', tier='medium')] and all(rd(f).get('ideator_kind') == 'lay_medium' for f in glob.glob(os.path.join(B, 'ideas/*.meta.json')))
         c['cap_rule'] = cap_rule([('a', 'x'), ('b', 'x'), ('c', 'x'), ('d', 'y'), ('e', '')], 2) == (['a', 'b', 'd'], ['c'], ['e'])
     finally:
         shutil.rmtree(tmp, ignore_errors=True); os.environ.pop('R2_AGENT_STUB', None)
@@ -390,7 +434,7 @@ if __name__ == '__main__':
     if step == 'selftest': r = selftest(); print(json.dumps(r, indent=1)); sys.exit(0 if r['passed'] else 1)
     if len(sys.argv) < 3: print(__doc__); sys.exit(2)
     b = sys.argv[2]
-    f = dict(naive=naive, cap=cap, senior=senior, mentor=mentor, compile=compile_step, lot=lot, audit=audit, isolation=isolation, proposals=proposals, all=run_all).get(step)
+    f = dict(naive=naive, cap=cap, senior=senior, mentor=mentor, compile=compile_step, lot=lot, audit=audit, isolation=isolation, proposals=proposals, kinds=kinds_table, all=run_all).get(step)
     if step == 'tag': tag(b, sys.argv[3] if len(sys.argv) > 3 else 'ideas')
     elif f: f(b)
     else: print(__doc__); sys.exit(2)
