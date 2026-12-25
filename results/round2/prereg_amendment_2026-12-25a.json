@@ -1,0 +1,98 @@
+{
+ "amends": [
+  "results/round2/prereg.json",
+  "results/round2/prereg_amendment_2026-11-18a.json",
+  "results/round2/prereg_amendment_2026-11-18b.json",
+  "results/round2/prereg_amendment_2026-11-18c.json",
+  "results/round2/prereg_amendment_2026-11-22a.json",
+  "results/round2/prereg_amendment_2026-12-23a.json",
+  "results/round2/prereg_amendment_2026-12-23b.json",
+  "results/round2/prereg_amendment_2026-12-23c.json",
+  "results/round2/prereg_amendment_2026-12-23d.json",
+  "results/round2/prereg_amendment_2026-12-23e.json",
+  "results/round2/prereg_amendment_2026-12-23f.json"
+ ],
+ "amends_sha256": [
+  "4359a4f751d394aab7cb00af0f38aae3d000cabfc32f598e4a12a4bd3a7ae432",
+  "b4bf9957138a685a38f295c4acb95eeda318aaa84d40ae6a12a8ca3e2e4dbeda",
+  "075ab977ecf418abbb270aea8bff4060fbaa7be1fa78c560eff4191be01c6da0",
+  "e8be3881274a0f7d5fed5af064350936882d44afb90748d6fbc82868faddbacc",
+  "15bacb6eafe937e095304bfc959839e210b5645bfdec3c2263d8bed6e7463f44",
+  "0049ffaed7b04c727022fc3bc753822547c0be8f2a74a518dd4e1a89b8927887",
+  "f965014701cf5efd48c68c00c619ebc41c793d4d628525d69f09253f24a72ba7",
+  "7393614dd5a60f43ab1e577cea21c675c9e2d87a6400226b26bef10ad62cc13b",
+  "5bb87ef81db48ff0bd7b105be38ec3644af9e66b95f053c862f8e4c0614cddef",
+  "6ebd5cc9fc4d55ae15b0e8f0350d63ad758c29f1e563f8182550adc36e557e09",
+  "d667233b3cef4a8c805d8dbd11aedf0c2457e05df000414d17cbe88522e571ad"
+ ],
+ "dated": "2026-12-25 15:58",
+ "status": "written before any retarget run and before any read-out of batch r1 (no evaluation record, no chain run, no score exists for r1 at this time)",
+ "reason": "Batch r1 ended its lanes on 2026-12-25 04:30 (autopilot DONE, cases with no run to an end 0). Three things are fixed here before the read stage: the retarget passes of the tied screening, how an ended run that did not end normally is counted, and the limits that go into the round-1 report.",
+ "tied_screening_retarget_passes": {
+  "basis": "platform pending item 43 U4 (PI 2026-12-11): a new design gets the tied screening of the first round: moment-driven first stage, rotation-driven second stage, retarget passes for windows short of the target moment (first round: physio_rot_split3 / split4)",
+  "rule": "platform h28 rot_retarget through the new-design runner tied_amplitudes; set r2_tied_split_b from r2_tied_split, then r2_tied_split_c from r2_tied_split_b; a case is run again only when the rule changes at least one amplitude; no pass after c",
+  "program": "ops/r2_retarget.py (one program, no session; it reads no result and writes no table)",
+  "list_of_pass_b_before_any_run": {
+   "cases": 27,
+   "of": 36,
+   "designs": 16,
+   "windows": {
+    "extension": 25,
+    "LB_right": 21,
+    "LB_left": 19,
+    "AR_left": 21,
+    "AR_right": 19,
+    "flexion": 1
+   },
+   "case_ids": [
+    "p150",
+    "p151",
+    "p152",
+    "p153",
+    "p154",
+    "p155",
+    "p156",
+    "p157",
+    "p159",
+    "p160",
+    "p161",
+    "p162",
+    "p163",
+    "p166",
+    "p167",
+    "p169",
+    "p174",
+    "p175",
+    "p176",
+    "p177",
+    "p178",
+    "p180",
+    "p181",
+    "p182",
+    "p183",
+    "p184",
+    "p185"
+   ]
+  },
+  "why_so_many": "31 of 36 first-stage runs ended with a solver error, 30 of them before the extension peak; the second stage of those cases used the first-round fallback amplitude in extension, lateral bending and axial rotation; on that amplitude the driving moment often stays below 1.5 Nm",
+  "merge": "the verdict chain merges per design and window by its own first-round rule (a window that reached the target beats one that did not; then the later pass). Nothing in that rule is changed for round 2."
+ },
+ "experiment_cards_reading": {
+  "registered": "mu_req from tied screening, design against its ablation twin, both through the same screening pass; noise floor 0.006 = largest difference between screening pass types seen in the archive",
+  "reading_of_the_implementer": "\"the same screening pass\" = the same procedure for both (first stage, second stage, retarget passes by the same rule). When the governing window of a design and of its twin come from different passes (one needed a retarget pass, the other did not), the card outcome is computed as registered and the report marks that card as \"values from different passes\". The outcome rule and the floor are not changed.",
+  "known_before_the_read": "pair B-02 / B-02t: p178 has 5 windows in pass b, p179 none. The other three pairs have both sides in pass b."
+ },
+ "ended_runs_that_did_not_end_normally": {
+  "checked": "2026-12-25, every friction window record of r1 (58) and the three insertions with an error end, from the solver logs",
+  "windows": "20 of 58 windows did not end normally. Each started from a valid restart (record: valid true, stick-memory line logged, 0 dropped profile lines), converged at least one step (1 to 246) and then stopped: 19 by a solver error (negative Jacobian), 1 (p178 flexion) by the platform stall watchdog after 45 minutes at t 3.707 with 40 converged steps. None is a refused or invalid start.",
+  "insertions": "p166, p167 (R-04) and p169 (R-05, 0.5 mm) ended by a solver error inside the insertion (t 2.34, 2.50, 1.69; 358, 603, 79 converged steps): not computable (insertion), no window built, as the lane rule says.",
+  "counted_as": "outcomes of the design, read by the verdict chain as it reads every stopped window of the first round. No case of r1 is rerun."
+ },
+ "limits_for_the_round_1_report": [
+  "card outcomes and the ranking of arm A are statements about the tied screening value, not about slip under real friction (D-20261223-92)",
+  "the estimator was weaker and under-covered for the family of arm A when the batch was drawn (D-20261223-92)",
+  "amplitudes of the first tied pass: flexion from the design's own first stage for 32 of 36 cases (fallback for p166 to p169); extension on the first-round fallback for 30 of 36; lateral bending and axial rotation on the fallback for 31 of 36; own amplitudes in all six windows for 5 cases (p158, p170 to p173). This corrects the sentence of the platform record of 2026-12-24 02:36, which said the flexion amplitude is each design's own for every design.",
+  "a window still short of the target after pass c is a lower bound of the required friction, as in the first round"
+ ],
+ "not_changed": "arms, metrics, comparisons, the card outcome rule, the floor, the claim rule (no claim of an advantage before 14 designs per arm)"
+}

@@ -1,0 +1,31 @@
+{
+ "time": "2026-12-25 15:58:06",
+ "checks": [
+  {
+   "check": "an ended run gives its amplitudes; a run without end record or without start gives none",
+   "passed": true
+  },
+  {
+   "check": "changed lists only the windows whose amplitude differs",
+   "passed": true
+  },
+  {
+   "check": "case states: todo, running, ended",
+   "passed": true
+  },
+  {
+   "check": "pass b: the case with a changed window is listed, the unchanged case and the cases with no ended run are not",
+   "passed": true
+  },
+  {
+   "check": "pass c: only a case that ran in pass b can be listed, compared with its pass-b amplitudes",
+   "passed": true
+  },
+  {
+   "check": "pass c: a case whose pass-b run reached the target everywhere is not listed",
+   "passed": true
+  }
+ ],
+ "passed": true,
+ "level": "stand-in folders only; no build, no lane, no scheduler"
+}
