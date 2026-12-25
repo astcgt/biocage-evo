@@ -1,0 +1,230 @@
+{
+ "pre_registration": "results/method/e10/RELAYT_PREREGISTRATION.md",
+ "study": "RELAYT",
+ "design": "p094",
+ "reference": "human_study/al_v2/pilot_cyc8g56GNdt/p094_gpu3",
+ "case": "human_study/al_v2/pilot_relayT/p094",
+ "TOL_mm": 0.007,
+ "REP_mm": 0.0035,
+ "legs": {
+  "T1": {
+   "exit": 0,
+   "normal": true,
+   "wall_s": 18901.5,
+   "gpu": 1,
+   "cores": 6,
+   "core_h": 31.503,
+   "gpu_h": 5.25,
+   "profile_drops": 0,
+   "valid": true,
+   "n_converged": 2613,
+   "t_last": 5.5,
+   "dump": {
+    "written_as": "case.dmp",
+    "bytes": 305604922
+   },
+   "n_new_checkpoints": 1,
+   "dump_ok": true,
+   "archive_unchanged": true,
+   "restart_point_lines": [
+    "* Restart point created. Archive name is case.dmp.                      *",
+    "* Restart point created. Archive name is case.dmp.                      *"
+   ],
+   "env_lines": [
+    "BIOCAGE patch 7: interface 'cage_C3': stick_memory = 1, laugon = 0, atol = 0.1 (env settings in effect, logged at the first update)",
+    "BIOCAGE patch 7: interface 'cage_C4': stick_memory = 1, laugon = 0, atol = 0.1 (env settings in effect, logged at the first update)"
+   ],
+   "stick_memory_logged": true,
+   "time_cap": false
+  },
+  "T2": {
+   "exit": 0,
+   "normal": true,
+   "wall_s": 37907.7,
+   "gpu": 1,
+   "cores": 6,
+   "core_h": 63.18,
+   "gpu_h": 10.53,
+   "profile_drops": 0,
+   "valid": true,
+   "n_converged": 5016,
+   "t_last": 9.75,
+   "dump": {
+    "written_as": "case.dmp",
+    "bytes": 308146903
+   },
+   "n_new_checkpoints": 1,
+   "dump_ok": true,
+   "archive_unchanged": true,
+   "restart_point_lines": [
+    "* Restart point created. Archive name is case.dmp.                      *",
+    "* Restart point created. Archive name is case.dmp.                      *"
+   ],
+   "env_lines": [
+    "BIOCAGE patch 7: interface 'cage_C3': stick_memory = 1, laugon = 0, atol = 0.1 (env settings in effect, logged at the first update)",
+    "BIOCAGE patch 7: interface 'cage_C4': stick_memory = 1, laugon = 0, atol = 0.1 (env settings in effect, logged at the first update)"
+   ],
+   "stick_memory_logged": true,
+   "time_cap": false
+  },
+  "T2b": null
+ },
+ "second_leg": "T2",
+ "plot_note": null,
+ "rotation": {
+  "neutral_rad": -0.00836854288674,
+  "neutral_state_time": 3.5,
+  "law": "rotation = neutral + 0.126 x curve(t)",
+  "tolerance_rad": 1e-06,
+  "T1": {
+   "max_dev_rad": 1.2802200497624705e-09,
+   "n_states": 2613
+  },
+  "second_leg_cycles": {
+   "max_dev_rad": 1.2872600346769403e-09,
+   "n_states": 4951
+  },
+  "hold": {
+   "max_dev_rad": 0.0,
+   "n_states": 65,
+   "max_dev_from_the_ORIGINAL_curve_rad": 0.0504,
+   "original_curve_would_add_at_9_75_rad": 0.0504
+  }
+ },
+ "cycles": [
+  {
+   "cycle": 1,
+   "extension_peak_posterior_mm": {
+    "ref": 0.5144899575053938,
+    "trial": 0.5357233203919437,
+    "diff": 0.021233362886549867
+   },
+   "flexion_peak_posterior_mm": {
+    "ref": -0.30257370992528243,
+    "trial": -0.30269280894447165,
+    "diff": 0.00011909901918921717
+   },
+   "neutral_posterior_mm": {
+    "ref": 0.05123782078771405,
+    "trial": 0.06408890800146504,
+    "diff": 0.012851087213750986
+   },
+   "extension_peak_inplane_mm": {
+    "ref": 0.5144975928433313,
+    "trial": 0.5357310632518771
+   },
+   "flexion_peak_inplane_mm": {
+    "ref": 0.30257409027308596,
+    "trial": 0.3026931716810007
+   }
+  },
+  {
+   "cycle": 2,
+   "extension_peak_posterior_mm": {
+    "ref": 0.5566120612498031,
+    "trial": 0.5640700269997019,
+    "diff": 0.007457965749898765
+   },
+   "flexion_peak_posterior_mm": {
+    "ref": -0.23359009916776197,
+    "trial": -0.2156194027482866,
+    "diff": 0.01797069641947538
+   },
+   "neutral_posterior_mm": {
+    "ref": 0.08651858002940131,
+    "trial": 0.09278811913844529,
+    "diff": 0.006269539109043973
+   },
+   "extension_peak_inplane_mm": {
+    "ref": 0.556612165107048,
+    "trial": 0.5640701839706831
+   },
+   "flexion_peak_inplane_mm": {
+    "ref": 0.23359528415005795,
+    "trial": 0.215623742979053
+   }
+  },
+  {
+   "cycle": 3,
+   "extension_peak_posterior_mm": {
+    "ref": 0.5799301187127119,
+    "trial": 0.5815921138336981,
+    "diff": 0.0016619951209861927
+   },
+   "flexion_peak_posterior_mm": {
+    "ref": -0.1901423743133395,
+    "trial": -0.1832300591498243,
+    "diff": 0.006912315163515204
+   },
+   "neutral_posterior_mm": {
+    "ref": 0.11154815777989908,
+    "trial": 0.11430534711264657,
+    "diff": 0.0027571893327474895
+   },
+   "extension_peak_inplane_mm": {
+    "ref": 0.5799301188963237,
+    "trial": 0.5815921347263295
+   },
+   "flexion_peak_inplane_mm": {
+    "ref": 0.19015773397063818,
+    "trial": 0.18324635460426078
+   }
+  }
+ ],
+ "series": {
+  "note": "|trial - run A| of the posterior translation at every trial state, run A linearly interpolated to the trial times; reported, not a gate",
+  "n_states": {
+   "ref": 7705,
+   "trial": 7629
+  },
+  "max_T1_mm": 0.030137587455742076,
+  "max_T2_cycle2_mm": 0.021077384115855774,
+  "max_T2_cycle3_mm": 0.012922971958523988,
+  "first_ten_states_after_handover_mm": [
+   0.012830457061565784,
+   0.012990726048864053,
+   0.012998354601495926,
+   0.012922098290860724,
+   0.01292726997888561,
+   0.013015173028506022,
+   0.013087622322208142,
+   0.013116038092100893,
+   0.013121465972743607,
+   0.013131683907703195
+  ]
+ },
+ "baseline": {
+  "ref": "insertion log 3.5000 (human_study/al_v2/pilot_cyc8g56GNdt/p094_gpu3)",
+  "trial": "insertion log 3.5000 (human_study/al_v2/pilot_cyc8g56GNdt/p094_gpu3)"
+ },
+ "stored_run_A_extension_peaks_mm": [
+  0.5144899575053938,
+  0.5566120612498031,
+  0.5799301187127119
+ ],
+ "gates": {
+  "T1: normal end, no dropped stiffness entry, source checkpoint unchanged, stick-memory line": true,
+  "T1: checkpoint written at the end of the leg": true,
+  "second leg (T2 or T2b): normal end, no dropped stiffness entry, T1 checkpoint unchanged, stick-memory line": true,
+  "second leg: checkpoint written at the end of the leg": true,
+  "second leg computed to t 9.75": true,
+  "stored run A checkpoint unchanged": true,
+  "neutral rotation read at the end of the insertion (t 3.5)": true,
+  "T1: C3 rotation follows the cycle curve at every logged state (1e-6 rad)": true,
+  "second leg: C3 rotation follows the REDEFINED curve at every logged state of cycles 2 and 3 (1e-6 rad)": true,
+  "hold (t 9.5 -> 9.75): at least one logged state, rotation stays at neutral (1e-6 rad), so the redefined curve was in effect": true
+ },
+ "comparison_gates": {
+  "legs ran with the binary, library and solver plug-in of run A": true,
+  "read_ref reproduces the stored CYC8G record of run A (5e-5 mm)": true,
+  "both read folders use the insertion log of run A as baseline": true
+ },
+ "d_mm": [
+  0.021233362886549867,
+  0.007457965749898765,
+  0.0016619951209861927
+ ],
+ "verdict": "無法判定",
+ "verdict_reason": "a repeat from the same checkpoint differs too much to isolate the hand-over",
+ "rule": "mechanism gate fails -> 不通過; comparison gate fails -> 無法判定; d1, d2, d3 <= TOL -> 通過; d1 <= REP and max(d2, d3) > TOL -> 不通過; otherwise 無法判定"
+}
