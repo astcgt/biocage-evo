@@ -1,8 +1,8 @@
 {
- "time": "2026-12-25 16:10:26",
+ "time": "2026-12-25 16:33:27",
  "batch": "r1",
  "mirror": "/raid/jupyter-alz.ee09/projects/claude-work/r2_chain_mirror_r1",
- "commit": "c5491399520623144645d86cfc8b18d6da24d792",
+ "commit": "b75e976bb41858511295d2e2ee1382ce141327f7",
  "live_tables_equal_commit": true,
  "patch": [
   {
@@ -41,6 +41,11 @@
    "new": "'pilot_mu03Gr', 'pilot_g56Grdt', 'pilot_g56Gr', 'pilot_rel49Gr', 'pilot_mu03_r2GrN') else 'absolute rigid joint"
   },
   {
+   "file": "ops/e07_batch.py",
+   "old": "        if r.returncode: open(o[:-5] + '.err', 'w').write(r.stderr[-3000:]); return None\n",
+   "new": "        if r.returncode: open(o[:-5] + '.err', 'w').write(r.stderr[-3000:]); return None\n        if not os.path.exists(o): open(o[:-5] + '.nofaces', 'w').write(r.stdout[-600:]); return None   # a cage of one material has no material interface: the read method writes no file\n"
+  },
+  {
    "file": "ops/collect_split.py",
    "old": "SETS = ('physio_rot_split2', 'physio_rot_split3', 'physio_rot_split4')",
    "new": "SETS = ('physio_rot_split2', 'physio_rot_split3', 'physio_rot_split4', 'r2_tied_split', 'r2_tied_split_b', 'r2_tied_split_c')"
@@ -58,7 +63,7 @@
  },
  "program_sha256_mirror": {
   "ops/collect_split.py": "fb2a6f780b534bb7e2351230162feb1dd71f95dacfdaede865f23564edb061ea",
-  "ops/e07_batch.py": "6bc332f5e0b0bd7d673918c7c29056495be79f749e9f290502b74548747aed34",
+  "ops/e07_batch.py": "cbb94d126817f79ac80ba98e9baa01b2447ddda538cf1a6ca1a795e585234a80",
   "ops/fric_compare.py": "943b14c80b509f5d825dccf18957e74e9a4369e06dd76799995b4f2f3bcc8ceb"
  },
  "table_sha256_live": {

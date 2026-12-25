@@ -1,0 +1,63 @@
+{
+ "amends": [
+  "results/round2/prereg.json",
+  "results/round2/prereg_amendment_2026-11-18a.json",
+  "results/round2/prereg_amendment_2026-11-18b.json",
+  "results/round2/prereg_amendment_2026-11-18c.json",
+  "results/round2/prereg_amendment_2026-11-22a.json",
+  "results/round2/prereg_amendment_2026-12-23a.json",
+  "results/round2/prereg_amendment_2026-12-23b.json",
+  "results/round2/prereg_amendment_2026-12-23c.json",
+  "results/round2/prereg_amendment_2026-12-23d.json",
+  "results/round2/prereg_amendment_2026-12-23e.json",
+  "results/round2/prereg_amendment_2026-12-23f.json",
+  "results/round2/prereg_amendment_2026-12-25a.json",
+  "results/round2/prereg_amendment_2026-12-25b.json"
+ ],
+ "amends_sha256": [
+  "4359a4f751d394aab7cb00af0f38aae3d000cabfc32f598e4a12a4bd3a7ae432",
+  "b4bf9957138a685a38f295c4acb95eeda318aaa84d40ae6a12a8ca3e2e4dbeda",
+  "075ab977ecf418abbb270aea8bff4060fbaa7be1fa78c560eff4191be01c6da0",
+  "e8be3881274a0f7d5fed5af064350936882d44afb90748d6fbc82868faddbacc",
+  "15bacb6eafe937e095304bfc959839e210b5645bfdec3c2263d8bed6e7463f44",
+  "0049ffaed7b04c727022fc3bc753822547c0be8f2a74a518dd4e1a89b8927887",
+  "f965014701cf5efd48c68c00c619ebc41c793d4d628525d69f09253f24a72ba7",
+  "7393614dd5a60f43ab1e577cea21c675c9e2d87a6400226b26bef10ad62cc13b",
+  "5bb87ef81db48ff0bd7b105be38ec3644af9e66b95f053c862f8e4c0614cddef",
+  "6ebd5cc9fc4d55ae15b0e8f0350d63ad758c29f1e563f8182550adc36e557e09",
+  "d667233b3cef4a8c805d8dbd11aedf0c2457e05df000414d17cbe88522e571ad",
+  "2559fe65d75efe490d6f308788fd934c8213d0403109694d6951bae60fd39ce2",
+  "7eabb26f14f1437ec721e8d677cde6b69ba311d8c41eae5d03a2d5e99bbddf13"
+ ],
+ "dated": "2026-12-25 16:30",
+ "status": "written before any table row of batch r1 was read and before any score. Seen so far, beyond amendment 2026-12-25b: (1) the first mirror run of 16:15 stopped at 16:26 in its second program with an error (below); its log printed one summary line of the friction read program that names a case of r1 (largest cage translation among the windows that reached 1.5 N m: 0.942 mm, p156 flexion); (2) for the diagnosis: which of the 58 friction windows have a shear read-out file (presence only) and the material block names of the cage of p164, p165, p170, p171, p172. No tied value of r1, no class, no card value and no table of the stopped run was read.",
+ "retarget_wait_rule": {
+  "why": "the retarget program (amendment 2026-12-25a) has no end time: a FEBio lane of this project starts only on a card with no process and no owner. On 2026-12-25 16:20 (pass-b decks ready, 27 cases) every card from 1 to 6 was in use by other projects of the account and the shared scheduler had GPU jobs waiting. The lanes of this project have no place in that queue (account rule; a change is the PI's decision, platform pending item 97). Amendment 2026-12-25a has no rule for passes that do not end.",
+  "t1": "2026-12-26 16:21",
+  "t2": "2026-12-30 16:21",
+  "rule": [
+   "a. The retarget program writes its DONE line before t1 (24 h after the decks of pass b were ready): the chain is run in the mirror once more and ONE score is taken. It is the final score.",
+   "b. No DONE line at t1: the chain is run in the mirror on the runs that have ended by then, and ONE provisional score is taken. A retarget lane that runs at t1 is neither waited for nor stopped; a window with an end record counts, another one does not.",
+   "c. The provisional score is stored apart (work/round2/r1/score_provisional/, tables under results/round2/chain_r1/provisional/) and every statement made from it carries the word \"provisional\". With it, per case and tied window: the pass the chain took the value from and whether the window reached the target moment (results/round2/chain_r1/tied_marks.json, from the chain's own merged table).",
+   "d. A card is marked \"not settled\" when, for the design or its twin, a window that the list of pass b names has no ended pass-b run at the time of the score. Its outcome word is computed as registered and reported with the mark; the tally of card outcomes is given twice (all cards; settled cards only).",
+   "e. The DONE line comes after t1 and before t2: the chain is run again and ONE final score is taken into the regular files of the batch. The report lists every design and card whose class, value or outcome differs between the provisional and the final score. There is no further score.",
+   "f. No DONE line at t2 (5 days): the provisional score stays the record of the round, with its marks; the report says the retarget passes did not end. The retarget program is stopped or left running on the PI's word only.",
+   "g. A retarget case that started and has no end record while its lane is gone is not run again (amendment 2026-12-25a: no case of r1 is rerun); its windows keep the value of their last ended pass, marked."
+  ],
+  "not_changed_by_this_rule": "the card outcome rule, the floor 0.006, the arms, the metrics, the claim rule. The friction verdicts do not depend on the retarget passes.",
+  "program": "ops/r2_finish.py (waits for the DONE line or t1, queues the mirror run as a CPU job of the shared scheduler, then diff, marks, score, check; the score waits for a gate file written after the narrow audit of the read programs is read)"
+ },
+ "mirror_patch_one_more_line": {
+  "found": "2026-12-25 16:26, first mirror run: ops/e07_batch.py stopped with FileNotFoundError on results/method/fric/e07/pilot_mu03_r2GrN__p164__extension.json. Cause, read from the code and the case files: methods/e07_interface_shear.py returns without writing a file when the cage model has no face shared by two elements of different material (\"faces 0\"), and e07_batch.py then opens the file. Three case models of r1 have one cage material only: p164 (R-03 at 0.8 mm: every element in block cage_hard_1.0), p170 and p171 (R-06 at both heights: every element in block cage_mix_0.5). Every archive design has two or more cage materials, so the first round never met this.",
+  "patch": "ops/e07_batch.py, function one(): after the read method returned 0, a window for which it wrote no file is skipped (a note file <tag>.nofaces keeps the method's last output lines), exactly as a window whose read method failed is skipped. Nothing else in the program is changed.",
+  "effect_known_from_the_chain_code": "a design with no shear record gets shear_check \"not evaluated\" and no shear_req value. Since PI 2026-11-18 the interface-shear level is a flag and a ranking key and never changes the class (ops/collect_split.py), so no class depends on this patch. The report words these designs as \"no material interface inside the cage model: the interface-shear flag has nothing to read\", not as \"not evaluated\".",
+  "mirror": "the mirror of 16:10 is removed and built again from the same commit of the chain programs with the ten patch lines; the partial tables of the stopped run are discarded unread. The build record results/round2/chain_r1/build.json is written again.",
+  "for_the_owner_of_the_chain": "the live ops/e07_batch.py stops in the same way on any design with one cage material. This line does not edit it; the notice is in the platform record."
+ },
+ "observation_recorded_before_the_read": "R-03 (random draw; interleave fabrication, phi 0.75 in a band of 0.2 mm at both faces): its model at 0.8 mm has 0 soft elements of 16225, its model at 0.5 mm has 315 soft elements of 14927. The two heights of this design therefore differ in material layout. The round table marks R-03 with this; whether the geometry compiler should refuse or warn on a band that it resolves differently at the two heights is a question for the step before round 2, not changed now.",
+ "guards_added_to_the_mirror_program": [
+  "run removes the done file of an earlier run at its start, so a stopped run leaves none",
+  "diff is refused unless a run ended and the mirror tables are the tables that run left"
+ ],
+ "not_changed": "arms, metrics, comparisons, card outcome rule, floor, claim rule, the nine set lines of amendment 2026-12-25b"
+}

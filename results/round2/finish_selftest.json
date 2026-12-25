@@ -1,0 +1,213 @@
+{
+ "time": "2026-12-25 16:33:05",
+ "program": "ops/r2_finish.py",
+ "checks": [
+  {
+   "check": "no read-out yet: read first",
+   "got": [
+    "read",
+    null
+   ],
+   "want": [
+    "read",
+    null
+   ],
+   "ok": true
+  },
+  {
+   "check": "before t1, retarget not ended: wait, nothing is queued",
+   "got": [
+    "wait",
+    null
+   ],
+   "want": [
+    "wait",
+    null
+   ],
+   "ok": true
+  },
+  {
+   "check": "retarget ended before t1: the final chain job is queued",
+   "got": [
+    "queue_chain",
+    "final"
+   ],
+   "want": [
+    "queue_chain",
+    "final"
+   ],
+   "ok": true
+  },
+  {
+   "check": "final chain job queued and not reported: wait for it",
+   "got": [
+    "wait_chain",
+    "final"
+   ],
+   "want": [
+    "wait_chain",
+    "final"
+   ],
+   "ok": true
+  },
+  {
+   "check": "final chain job ended well, gate file missing: no score",
+   "got": [
+    "wait_gate",
+    "final"
+   ],
+   "want": [
+    "wait_gate",
+    "final"
+   ],
+   "ok": true
+  },
+  {
+   "check": "final chain job ended well, gate file present: score",
+   "got": [
+    "score",
+    "final"
+   ],
+   "want": [
+    "score",
+    "final"
+   ],
+   "ok": true
+  },
+  {
+   "check": "final scored: done",
+   "got": [
+    "done",
+    "final"
+   ],
+   "want": [
+    "done",
+    "final"
+   ],
+   "ok": true
+  },
+  {
+   "check": "diff not passed in the chain job: alert and stop, no score",
+   "got": [
+    "alert_stop",
+    "final"
+   ],
+   "want": [
+    "alert_stop",
+    "final"
+   ],
+   "ok": true
+  },
+  {
+   "check": "t1 passed, retarget not ended: the provisional chain job is queued",
+   "got": [
+    "queue_chain",
+    "provisional"
+   ],
+   "want": [
+    "queue_chain",
+    "provisional"
+   ],
+   "ok": true
+  },
+  {
+   "check": "provisional chain ended well: provisional score",
+   "got": [
+    "score",
+    "provisional"
+   ],
+   "want": [
+    "score",
+    "provisional"
+   ],
+   "ok": true
+  },
+  {
+   "check": "provisional scored, before t2: wait for the retarget end",
+   "got": [
+    "wait",
+    null
+   ],
+   "want": [
+    "wait",
+    null
+   ],
+   "ok": true
+  },
+  {
+   "check": "provisional scored, retarget ends before t2: the final chain job is queued",
+   "got": [
+    "queue_chain",
+    "final"
+   ],
+   "want": [
+    "queue_chain",
+    "final"
+   ],
+   "ok": true
+  },
+  {
+   "check": "provisional scored, t2 passed: done, provisional only",
+   "got": [
+    "done",
+    "provisional"
+   ],
+   "want": [
+    "done",
+    "provisional"
+   ],
+   "ok": true
+  },
+  {
+   "check": "retarget ends while the provisional chain job runs: that job is waited for, no second mirror run beside it",
+   "got": [
+    "wait_chain",
+    "provisional"
+   ],
+   "want": [
+    "wait_chain",
+    "provisional"
+   ],
+   "ok": true
+  },
+  {
+   "check": "retarget ended, provisional chain ended but was never scored: the final read is taken, no provisional score",
+   "got": [
+    "queue_chain",
+    "final"
+   ],
+   "want": [
+    "queue_chain",
+    "final"
+   ],
+   "ok": true
+  },
+  {
+   "check": "a provisional chain job that failed: alert and stop, no score",
+   "got": [
+    "alert_stop",
+    "provisional"
+   ],
+   "want": [
+    "alert_stop",
+    "provisional"
+   ],
+   "ok": true
+  },
+  {
+   "check": "STOP file: stop before anything else",
+   "got": [
+    "stop",
+    null
+   ],
+   "want": [
+    "stop",
+    null
+   ],
+   "ok": true
+  }
+ ],
+ "passed": 17,
+ "of": 17,
+ "pass": true
+}

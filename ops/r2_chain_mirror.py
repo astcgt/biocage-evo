@@ -21,7 +21,12 @@ every difference for designs outside the batch.
           into the batch folder unchanged. Refused unless `diff` has passed for the tables as they are now.
 It starts no solver and edits no file of the live chain.
 
-usage: python ops/r2_chain_mirror.py <batch> build | run [workers] | diff | score | status"""
+  marks   per case and tied window: the pass the value comes from, target reached or not, pass-b run ended or not; cards "not settled"
+          (amendment 2026-12-25c) -> results/round2/chain_<batch>/tied_marks.json
+`diff` is refused (exit 2) unless a `run` has ended and the mirror tables are the ones it left. `score provisional` stores the score apart.
+To build again (a new patch line): remove the mirror folder by hand, then `build`.
+
+usage: python ops/r2_chain_mirror.py <batch> build | run [workers] | diff | marks | score [provisional] | status"""
 import csv, glob, hashlib, json, os, shutil, subprocess, sys, time
 
 EVO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -37,6 +42,9 @@ PATCH = [   # (file, old text, new text): old must occur exactly once in the fil
     ('ops/fric_compare.py', "'pilot_mu03rN', 'pilot_mu03GrN', 'pilot_mu03r', 'pilot_mu03Gr')   # stick-memory-law sets", f"'pilot_mu03rN', 'pilot_mu03GrN', 'pilot_mu03r', 'pilot_mu03Gr', '{WIN}')   # stick-memory-law sets"),
     ('ops/e07_batch.py', "'pilot_g56Grdt', 'pilot_g56Gr', 'pilot_rel49Gr'); RANK", f"'pilot_g56Grdt', 'pilot_g56Gr', 'pilot_rel49Gr', '{WIN}'); RANK"),
     ('ops/e07_batch.py', "'pilot_mu03Gr', 'pilot_g56Grdt', 'pilot_g56Gr', 'pilot_rel49Gr') else 'absolute rigid joint", f"'pilot_mu03Gr', 'pilot_g56Grdt', 'pilot_g56Gr', 'pilot_rel49Gr', '{WIN}') else 'absolute rigid joint"),
+    ('ops/e07_batch.py', "        if r.returncode: open(o[:-5] + '.err', 'w').write(r.stderr[-3000:]); return None\n",      # amendment 2026-12-25c: the one line that is not a set line
+     "        if r.returncode: open(o[:-5] + '.err', 'w').write(r.stderr[-3000:]); return None\n"
+     "        if not os.path.exists(o): open(o[:-5] + '.nofaces', 'w').write(r.stdout[-600:]); return None   # a cage of one material has no material interface: the read method writes no file\n"),
     ('ops/collect_split.py', "SETS = ('physio_rot_split2', 'physio_rot_split3', 'physio_rot_split4')", f"SETS = ('physio_rot_split2', 'physio_rot_split3', 'physio_rot_split4', '{TS}', '{TS}_b', '{TS}_c')"),
     ('ops/collect_split.py', "ORDER = ('physio_rot_split4',", f"ORDER = ('{TS}_c', '{TS}_b', '{TS}', 'physio_rot_split4',"),
 ]
@@ -108,6 +116,7 @@ def sync_batch(b):
 
 def run(b, workers='3'):
     m = mevo(b); log = os.path.join(odir(b), 'run.log'); os.makedirs(odir(b), exist_ok=True)
+    if os.path.exists(os.path.join(odir(b), 'run_done.json')): os.remove(os.path.join(odir(b), 'run_done.json'))     # a stopped run leaves no done file
     live_sets = json.load(open(os.path.join(EVO, 'results/method/fric/replicate_agreement.json')))['sets']
     steps = [[sys.executable, 'ops/fric_compare.py', workers], [sys.executable, 'ops/e07_batch.py', workers], [sys.executable, 'ops/replicate_agreement.py'] + list(live_sets) + [WIN], ['bash', 'ops/verdict_chain.sh', workers]]
     with open(log, 'a') as L:
@@ -140,8 +149,13 @@ def differs(a, b):
     return [] if a == b else ['(record)']
 
 
+def tables_now(b): return {t: sha(os.path.join(mevo(b), t)) for t in TABLES if os.path.exists(os.path.join(mevo(b), t))}
+
+
 def diff(b):
     m = mevo(b); ids = set(batch_ids(b)); sh = shared_signature(b); out = dict(time=now(), batch=b, shared_signature=sh, tables={}); stop = []
+    rd_ = os.path.join(odir(b), 'run_done.json')
+    if not os.path.exists(rd_) or json.load(open(rd_))['tables'] != tables_now(b): print('diff refused: no run has ended, or the mirror tables are not the tables the last ended run left'); return 2
     for t in TABLES:
         fl, fm = os.path.join(EVO, t), os.path.join(m, t)
         if not (os.path.exists(fl) and os.path.exists(fm)): out['tables'][t] = dict(missing=True); continue
@@ -162,24 +176,62 @@ def diff(b):
     print('diff', 'PASSED' if not stop else f'FAILED: {stop[:6]}'); return 0 if not stop else 1
 
 
-def score(b):
+def score(b, label=None):
+    """label 'provisional' (amendment 2026-12-25c): the score files go to work/round2/<batch>/score_provisional/ and the tables that were read to
+    results/round2/chain_<batch>/provisional/; the regular files of the batch and its score marker are not written."""
     m = mevo(b); f = os.path.join(odir(b), 'outside_diff.json')
     if not os.path.exists(f): sys.exit('refused: run `diff` first')
     D = json.load(open(f))
     if not D['passed'] or D['tables_sha256_mirror'] != {t: sha(os.path.join(m, t)) for t in TABLES if os.path.exists(os.path.join(m, t))}: sys.exit('refused: `diff` did not pass for the mirror tables as they are now')
     sync_batch(b); q = subprocess.run([sys.executable, 'ops/r2_round.py', 'score', b], cwd=m, capture_output=True, text=True); print(q.stdout[-3000:] + q.stderr[-1500:])
     if q.returncode: sys.exit(q.returncode)
-    for x in ('novelty.json', 'cards_scored.json', 'arms.json', 'markers/score.done'):
+    prov = label == 'provisional'; dst = os.path.join(EVO, 'work/round2', b, 'score_provisional') if prov else os.path.join(EVO, 'work/round2', b)
+    for x in ('novelty.json', 'cards_scored.json', 'arms.json') + (() if prov else ('markers/score.done',)):
         s = os.path.join(m, 'work/round2', b, x)
-        if os.path.exists(s): shutil.copy2(s, os.path.join(EVO, 'work/round2', b, x))
-    dump(dict(time=now(), batch=b, read_from='the mirror tables (results/round2/chain_%s/)' % b, commit=git('rev-parse', 'HEAD'), tables_sha256=D['tables_sha256_mirror']), os.path.join(odir(b), 'score_source.json'))
+        if os.path.exists(s): os.makedirs(os.path.dirname(os.path.join(dst, x)), exist_ok=True); shutil.copy2(s, os.path.join(dst, x))
+    if prov:
+        for t in ('verdicts.json', 'mu_req_field.csv', 'verdict_classes_merged.json', 'tied_marks.json', 'outside_diff.json'):
+            if os.path.exists(os.path.join(odir(b), t)): os.makedirs(os.path.join(odir(b), 'provisional'), exist_ok=True); shutil.copy2(os.path.join(odir(b), t), os.path.join(odir(b), 'provisional', t))
+    dump(dict(time=now(), batch=b, label=label or 'final', read_from='the mirror tables (results/round2/chain_%s/)' % b, commit=git('rev-parse', 'HEAD'), tables_sha256=D['tables_sha256_mirror']),
+         os.path.join(odir(b), 'score_source_provisional.json' if prov else 'score_source.json'))
+
+
+def marks(b):
+    """per case of the batch and tied window: the pass the chain took its value from, whether the window reached the target moment, and whether a window that
+    the retarget list of pass b names has an ended pass-b run (amendment 2026-12-25c, points c and d) -> results/round2/chain_<batch>/tied_marks.json"""
+    m = mevo(b); C = json.load(open(os.path.join(EVO, 'work/round2', b, 'config.json'))); ts = C['sets']['tied_split']; al = os.path.join(PLAT, 'human_study/al_v2')
+    best = json.load(open(os.path.join(m, 'results/method/split/best_by_design_merged.json'))); T = json.load(open(os.path.join(EVO, 'work/round2', b, 'designs.json')))['designs']
+    ended = lambda log: os.path.exists(log) and any(k in open(log, errors='ignore').read()[-4000:] for k in ('N O R M A L', 'E R R O R'))
+    need = {}
+    for pas in ('b', 'c'):
+        f = os.path.join(EVO, 'work/round2', b, 'retarget', f'need_{pas}.json')
+        for r in (json.load(open(f))['rows'] if os.path.exists(f) else []): need.setdefault(r['case'], {})[pas] = sorted(r['need'])
+    pass_of = lambda src: next((k for k, sfx in (('c', ts + '_c/'), ('b', ts + '_b/'), ('1', ts + '/')) if (src or '').startswith(sfx)), 'other: ' + str(src))
+    cases = {}
+    for d in T:
+        for h, p in d['case_ids'].items():
+            w = {wn: dict(value_from_pass=pass_of(r.get('source')), target_reached=r.get('target_reached')) for wn, r in (best.get(p) or {}).items() if isinstance(r, dict) and 'source' in r}
+            open_b = [wn for wn in need.get(p, {}).get('b', []) if not any(ended(x) for x in glob.glob(os.path.join(al, ts + '_b', p + '*', 'w_' + wn, 'case.log')))]
+            cases[p] = dict(design=d['design'], arm=d['arm'], height=h, windows=w, listed_for_pass_b=need.get(p, {}).get('b', []), listed_for_pass_c=need.get(p, {}).get('c'),
+                            pass_b_not_ended=open_b, short_of_target=sorted(wn for wn, x in w.items() if x['target_reached'] is False))
+    by = {d['design']: d for d in T}; cards = []
+    for d in T:
+        if d['design'] + 't' in by:
+            ps = [d['case_ids'].get('0.5')] + list(by[d['design'] + 't']['case_ids'].values())
+            cards.append(dict(design=d['design'], twin=d['design'] + 't', cases=ps, not_settled=any(cases[p]['pass_b_not_ended'] for p in ps if p in cases),
+                              pass_b_listed={p: bool(cases[p]['listed_for_pass_b']) for p in ps if p in cases}))
+    out = dict(time=now(), batch=b, retarget_done=os.path.exists(os.path.join(EVO, 'work/round2', b, 'retarget', 'final.json')), cases=cases, cards=cards,
+               counts=dict(cases=len(cases), cases_with_a_window_short_of_target=sum(bool(c['short_of_target']) for c in cases.values()),
+                           cases_with_pass_b_not_ended=sum(bool(c['pass_b_not_ended']) for c in cases.values()), cards_not_settled=sum(c['not_settled'] for c in cards)))
+    dump(out, os.path.join(odir(b), 'tied_marks.json')); print(json.dumps(out['counts']))
 
 
 if __name__ == '__main__':
-    if len(sys.argv) < 3 or sys.argv[2] not in ('build', 'run', 'diff', 'score', 'status'): sys.exit(__doc__.split('usage:')[1])
+    if len(sys.argv) < 3 or sys.argv[2] not in ('build', 'run', 'diff', 'marks', 'score', 'status'): sys.exit(__doc__.split('usage:')[1])
     b, c = sys.argv[1], sys.argv[2]
     if c == 'build': build(b)
     elif c == 'run': run(b, sys.argv[3] if len(sys.argv) > 3 else '3')
     elif c == 'diff': sys.exit(diff(b))
-    elif c == 'score': score(b)
+    elif c == 'marks': marks(b)
+    elif c == 'score': score(b, sys.argv[3] if len(sys.argv) > 3 else None)
     else: print(dict(mirror=os.path.exists(mevo(b)), build=os.path.exists(os.path.join(odir(b), 'build.json')), run_done=os.path.exists(os.path.join(odir(b), 'run_done.json')), shared_signature=shared_signature(b)))
