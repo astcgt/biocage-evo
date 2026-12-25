@@ -1,0 +1,242 @@
+{
+ "pre_registration": "results/method/e10/CYC8G3_PREREGISTRATION.md",
+ "study": "cyc8g3",
+ "U_mm": 0.031,
+ "gate2": {
+  "ok": true,
+  "designs": {
+   "p052": {
+    "ok": true,
+    "dev": {
+     "posterior": 4.3867481923809404e-05,
+     "max_inplane": 0.0
+    },
+    "error": null
+   },
+   "p110": {
+    "ok": true,
+    "dev": {
+     "posterior": 4.190813904947355e-05,
+     "max_inplane": 0.0
+    },
+    "error": null
+   }
+  }
+ },
+ "designs": {
+  "p131": {
+   "verdict": "超過位移限值（下界）",
+   "confirmed": false,
+   "why": [],
+   "comparison": {},
+   "runs": {
+    "A": {
+     "started": true,
+     "time_cap_hit": false,
+     "ended": true,
+     "window": "human_study/al_v2/pilot_cyc8g56GNdt/p131_gpu5/w_flexion",
+     "complete": false,
+     "state": "ratcheting",
+     "t_end": 13.8543448,
+     "peaks_done": 5,
+     "peak_posterior_mm": [
+      0.6473866741159149,
+      0.7243985315460807,
+      0.812465869442578,
+      1.0143604585722328,
+      2.5223298193949684
+     ],
+     "max_inplane_mm": 2.5148270340208865,
+     "peaks_inplane": [
+      {
+       "cycle": 1,
+       "window": "flexion",
+       "t_nominal": 4.0,
+       "t_state": 3.99985864,
+       "inplane_mm": 0.3227
+      },
+      {
+       "cycle": 1,
+       "window": "extension",
+       "t_nominal": 5.0,
+       "t_state": 5.00043749,
+       "inplane_mm": 0.6474
+      },
+      {
+       "cycle": 2,
+       "window": "flexion",
+       "t_nominal": 6.0,
+       "t_state": 6.00007959,
+       "inplane_mm": 0.1163
+      },
+      {
+       "cycle": 2,
+       "window": "extension",
+       "t_nominal": 7.0,
+       "t_state": 6.99999504,
+       "inplane_mm": 0.7127
+      },
+      {
+       "cycle": 3,
+       "window": "flexion",
+       "t_nominal": 8.0,
+       "t_state": 8.0000352,
+       "inplane_mm": 0.0066
+      },
+      {
+       "cycle": 3,
+       "window": "extension",
+       "t_nominal": 9.0,
+       "t_state": 8.99982898,
+       "inplane_mm": 0.8115
+      },
+      {
+       "cycle": 4,
+       "window": "flexion",
+       "t_nominal": 10.0,
+       "t_state": 9.99996993,
+       "inplane_mm": 0.1245
+      },
+      {
+       "cycle": 4,
+       "window": "extension",
+       "t_nominal": 11.0,
+       "t_state": 10.9996596,
+       "inplane_mm": 1.0023
+      },
+      {
+       "cycle": 5,
+       "window": "flexion",
+       "t_nominal": 12.0,
+       "t_state": 12.0000688,
+       "inplane_mm": 0.3365
+      },
+      {
+       "cycle": 5,
+       "window": "extension",
+       "t_nominal": 13.0,
+       "t_state": 12.9998775,
+       "inplane_mm": 2.5148
+      }
+     ]
+    },
+    "B": {
+     "started": true,
+     "time_cap_hit": false,
+     "ended": true,
+     "window": "human_study/al_v2/pilot_cyc8g56GNdt/p131r1_gpu6/w_flexion",
+     "complete": false,
+     "state": "ratcheting",
+     "t_end": 16.0133152,
+     "peaks_done": 6,
+     "peak_posterior_mm": [
+      0.6461188241341336,
+      0.7241961487060927,
+      0.8184673226038,
+      1.0305075030416262,
+      2.5262012849307105,
+      3.1783151022716547
+     ],
+     "max_inplane_mm": 3.1783165263444575,
+     "peaks_inplane": [
+      {
+       "cycle": 1,
+       "window": "flexion",
+       "t_nominal": 4.0,
+       "t_state": 4.00003531,
+       "inplane_mm": 0.3229
+      },
+      {
+       "cycle": 1,
+       "window": "extension",
+       "t_nominal": 5.0,
+       "t_state": 4.99908434,
+       "inplane_mm": 0.6448
+      },
+      {
+       "cycle": 2,
+       "window": "flexion",
+       "t_nominal": 6.0,
+       "t_state": 6.00008912,
+       "inplane_mm": 0.1168
+      },
+      {
+       "cycle": 2,
+       "window": "extension",
+       "t_nominal": 7.0,
+       "t_state": 6.99972833,
+       "inplane_mm": 0.7147
+      },
+      {
+       "cycle": 3,
+       "window": "flexion",
+       "t_nominal": 8.0,
+       "t_state": 7.99999268,
+       "inplane_mm": 0.0065
+      },
+      {
+       "cycle": 3,
+       "window": "extension",
+       "t_nominal": 9.0,
+       "t_state": 8.99978347,
+       "inplane_mm": 0.8148
+      },
+      {
+       "cycle": 4,
+       "window": "flexion",
+       "t_nominal": 10.0,
+       "t_state": 9.99992245,
+       "inplane_mm": 0.131
+      },
+      {
+       "cycle": 4,
+       "window": "extension",
+       "t_nominal": 11.0,
+       "t_state": 11.0002257,
+       "inplane_mm": 1.0247
+      },
+      {
+       "cycle": 5,
+       "window": "flexion",
+       "t_nominal": 12.0,
+       "t_state": 12.000049,
+       "inplane_mm": 0.3604
+      },
+      {
+       "cycle": 5,
+       "window": "extension",
+       "t_nominal": 13.0,
+       "t_state": 12.9999828,
+       "inplane_mm": 2.5176
+      },
+      {
+       "cycle": 6,
+       "window": "flexion",
+       "t_nominal": 14.0,
+       "t_state": 14.0001262,
+       "inplane_mm": 2.0924
+      },
+      {
+       "cycle": 6,
+       "window": "extension",
+       "t_nominal": 15.0,
+       "t_state": 15.0008424,
+       "inplane_mm": 3.1783
+      },
+      {
+       "cycle": 7,
+       "window": "flexion",
+       "t_nominal": 16.0,
+       "t_state": 16.0000191,
+       "inplane_mm": 2.8083
+      }
+     ]
+    }
+   },
+   "record": "pilot_cyc8g56GNdt/p131 (run A, process-G parent, window step 0.005, 6 threads)"
+  }
+ },
+ "study_complete": true,
+ "n_pass": 0,
+ "rule": "collect_split.py: for G56-switched designs with a record here (or an identical design with one) the 8-cycle record is run A; 通過 keeps PASS, 算不出 -> [數值]/cycles-not-computable, 持續累積 -> DESIGN/cyclic-ratcheting, 超過位移限值 -> DESIGN/cyclic-displacement-limit(-lowerbound), 不重現 -> [數值]/pass-not-reproduced, 位移未讀 -> [觀測]/cycles-displacement-not-read, 無法判定 -> no change yet, 作廢 (gate 2 failed) -> no change"
+}
