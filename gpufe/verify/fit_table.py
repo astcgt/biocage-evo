@@ -4,13 +4,16 @@ The rows come from the lane lists when one is given (list=<file>, may repeat): a
 (not started, stopped, no report, evaluation point not reached) stays in the table and in every count as 'no answer'.
 The summary numbers of the difference use only rows where both codes are read at the same kind of evaluation point;
 rows with different points are listed and counted apart.
-usage: python3 fit_table.py <prefix> [<prefix> ...] [list=<lane list file> ...]
+skip=<suffix>,<suffix>: rows whose name ends with one of these (option variants of a window that has a base row) are
+printed but left out of the summary, so that a window counts once.
+usage: python3 fit_table.py <prefix> [<prefix> ...] [list=<lane list file> ...] [skip=<suffix>,...]
        reads results/gpufe_verify/v2/fit_read_<prefix>*.json     -> fit_table_<first prefix>.json"""
 # preflight-env: /opt/tljh/user/bin/python3
 import os, sys, glob, json, numpy as np
 from prov import OUT, save
 if __name__ != '__main__': raise SystemExit(0)
-rows = []; PRE = [a for a in sys.argv[1:] if not a.startswith('list=')]; LISTS = [a[5:] for a in sys.argv[1:] if a.startswith('list=')]
+rows = []; ARG = [a for a in sys.argv[1:] if not a.startswith('skip=')]; SKIP = [x for a in sys.argv[1:] if a.startswith('skip=') for x in a[5:].split(',') if x]
+PRE = [a for a in ARG if not a.startswith('list=')]; LISTS = [a[5:] for a in ARG if a.startswith('list=')]
 listed = [ln.split()[0] for L in LISTS for ln in open(L) if ln.strip() and not ln.startswith('#')]
 files = {os.path.basename(f)[9:-5]: f for pre in PRE for f in sorted(glob.glob(os.path.join(OUT, f'fit_read_{pre}*.json')))}
 for tag in listed + [t for t in files if t not in listed]:
@@ -30,7 +33,7 @@ for r in rows:
           + ('' if r['febio_point'] == r['gpufe_point'] else f"  POINT {r['febio_point']}/{r['gpufe_point']}") + (f"  {r['error'][:60]}" if r['error'] else ''))
 summ = {}
 for key, sel in (('all', lambda r: True), ('extension', lambda r: r['window'] == 'extension'), ('flexion', lambda r: r['window'] == 'flexion'), ('febio_0p35_to_0p65', lambda r: r['febio_post'] is not None and 0.35 <= r['febio_post'] <= 0.65)):
-    x = [r for r in rows if sel(r)]; ok = [r for r in x if r['diff_post'] is not None and r['febio_point'] == r['gpufe_point']]
+    x = [r for r in rows if sel(r) and not any(r['tag'].endswith(k) for k in SKIP)]; ok = [r for r in x if r['diff_post'] is not None and r['febio_point'] == r['gpufe_point']]
     d = np.array([r['diff_post'] for r in ok]); u = np.array([r['diff_u_h'] for r in ok])
     if not len(x): continue
     summ[key] = dict(n=len(x), read_same_point=len(d), no_answer=[r['tag'] for r in x if r['gpufe_post'] is None], other_point=[r['tag'] for r in x if r['gpufe_post'] is not None and r['febio_point'] != r['gpufe_point']], same_point=sum(1 for r in x if r['febio_point'] == r['gpufe_point'] and r['gpufe_point']), same_class=sum(1 for r in x if r['febio_cls'] == r['gpufe_cls']),
@@ -42,4 +45,4 @@ for key, sel in (('all', lambda r: True), ('extension', lambda r: r['window'] ==
         fx = np.array([r['febio_post'] for r in ok]); gx = fx + d
         summ[key]['fit_gpufe_on_febio'] = dict(zip(('slope', 'intercept'), map(float, np.polyfit(fx, gx, 1)))); summ[key]['pearson_r'] = float(np.corrcoef(fx, gx)[0, 1])
         rk = lambda v: np.argsort(np.argsort(v)); summ[key]['spearman_r'] = float(np.corrcoef(rk(fx), rk(gx))[0, 1])
-print(json.dumps(summ, indent=1)); save('fit_table_' + PRE[0], dict(note='development table, no verdict', rows=rows, summary=summ))
+print(json.dumps(summ, indent=1)); save('fit_table_' + PRE[0], dict(note='development table, no verdict', skipped_in_summary=SKIP, rows=rows, summary=summ))
