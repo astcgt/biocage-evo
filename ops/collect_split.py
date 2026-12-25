@@ -100,16 +100,23 @@ def signature(case_json):
     # p086 = p100 = p142, p051 = p075, p095 = p128 were missed)
     p = json.load(open(case_json)).get('params', {})
     return json.dumps([os.path.basename(p.get('cage_npz', '')), *(p.get(k) for k in ('E_hard', 'E_soft', 'theta', 'sig_hard', 'sig_soft', 'nu_soft', 'cage_mat'))], sort_keys=True)
+# Run sets held out of the record (2026-12-26): the folders of round 2 of the design evolution. Whether their designs enter this record is PI pending
+# item 98 (not decided). Without this line a round-2 replicate of an archive design entered on the archive design's evidence (p158 = p122,
+# p159 = p086 = p100 = p142: two new rows and four changed 'duplicates' fields in a chain run of 2026-12-26 in a copied tree). The round-2 mirror
+# (ops/r2_chain_mirror.py) must set HELD_PREFIX to () in its copy; the mirror built 2026-12-25 holds the program as it was.
+# By the first part of the set name (not by 'r2' anywhere in it: physio_rot_r2 is an archive set).
+HELD_PREFIX = ('r2_', 'pilot_mu03_r2')
+HELD_SETS = lambda f: f[len(R):].split('/')[0].startswith(HELD_PREFIX)
 sig, feat = {}, {}
 for f in sorted(glob.glob(R + '*/p*/case.json')):
-    if not valid(f) or 'degr' in f: continue        # degr* rescale E_soft on purpose
+    if HELD_SETS(f) or not valid(f) or 'degr' in f: continue        # degr* rescale E_soft on purpose
     q = pid(f)
     if q: sig.setdefault(q, signature(f))
 # design features for the design-level rules (2026-11-04): from any valid al_v2 case.json (the tied evidence of some designs,
 # e.g. p050, comes from sets other than the split runs); the cage block, else the mesh name cage_<A|B>_<grad>_<fab>_d<d>.npz
 for f in sorted(glob.glob(R + '*/p*/case.json')):
     q = pid(f)
-    if not q or q in feat or not valid(f): continue
+    if not q or q in feat or HELD_SETS(f) or not valid(f): continue
     j = json.load(open(f)); cg = j.get('cage') or {}
     mm = re.match(r'cage_([AB])_([a-z]+)_([a-z]+)_d', os.path.basename((j.get('params') or {}).get('cage_npz', '')))
     if cg.get('gradient') or mm:
