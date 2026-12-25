@@ -1,0 +1,64 @@
+{
+ "written": "2026-12-25T17:35:03",
+ "processes": 6,
+ "ok": 6,
+ "failed": [],
+ "rows": [
+  {
+   "process": "naive_I-01.jsonl",
+   "role": "naive",
+   "folder": "/raid/jupyter-alz.ee09/projects/claude-work/r2_isolation/rehearsal_1225k2/naive_I-01",
+   "outside_repositories": true,
+   "tool_calls": 2,
+   "violations": [],
+   "ok": true
+  },
+  {
+   "process": "naive_I-02.jsonl",
+   "role": "naive",
+   "folder": "/raid/jupyter-alz.ee09/projects/claude-work/r2_isolation/rehearsal_1225k2/naive_I-02",
+   "outside_repositories": true,
+   "tool_calls": 2,
+   "violations": [],
+   "ok": true
+  },
+  {
+   "process": "naive_I-03.jsonl",
+   "role": "naive",
+   "folder": "/raid/jupyter-alz.ee09/projects/claude-work/r2_isolation/rehearsal_1225k2/naive_I-03",
+   "outside_repositories": true,
+   "tool_calls": 1,
+   "violations": [],
+   "ok": true
+  },
+  {
+   "process": "tag_ideas_I-01.jsonl",
+   "role": "tagger",
+   "folder": "/raid/jupyter-alz.ee09/projects/claude-work/r2_isolation/rehearsal_1225k2/tag_idea_I-01",
+   "outside_repositories": true,
+   "tool_calls": 2,
+   "violations": [],
+   "ok": true
+  },
+  {
+   "process": "tag_ideas_I-02.jsonl",
+   "role": "tagger",
+   "folder": "/raid/jupyter-alz.ee09/projects/claude-work/r2_isolation/rehearsal_1225k2/tag_idea_I-02",
+   "outside_repositories": true,
+   "tool_calls": 2,
+   "violations": [],
+   "ok": true
+  },
+  {
+   "process": "tag_ideas_I-03.jsonl",
+   "role": "tagger",
+   "folder": "/raid/jupyter-alz.ee09/projects/claude-work/r2_isolation/rehearsal_1225k2/tag_idea_I-03",
+   "outside_repositories": true,
+   "tool_calls": 2,
+   "violations": [],
+   "ok": true
+  }
+ ],
+ "passed": true,
+ "rule": "naive and tagger processes: folder outside both repositories, no web tool, no tool run by the service, no second paid model, no path outside the own folder in any tool input (read from the session logs)"
+}

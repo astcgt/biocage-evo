@@ -1,0 +1,95 @@
+{
+ "written": "2026-12-25T17:28:48",
+ "processes": 6,
+ "ok": 4,
+ "failed": [
+  {
+   "process": "naive_I-01.jsonl",
+   "role": "naive",
+   "folder": "/raid/jupyter-alz.ee09/projects/claude-work/r2_isolation/rehearsal_1225k/naive_I-01",
+   "outside_repositories": true,
+   "tool_calls": 4,
+   "violations": [
+    "a second model was paid for in this session (1 model(s), 0.94 USD): the process is not of one tier",
+    "advisor: not a local file tool (connectors, skills, sub-agents and messages are channels to outside the folder)"
+   ],
+   "ok": false
+  },
+  {
+   "process": "naive_I-03.jsonl",
+   "role": "naive",
+   "folder": "/raid/jupyter-alz.ee09/projects/claude-work/r2_isolation/rehearsal_1225k/naive_I-03",
+   "outside_repositories": true,
+   "tool_calls": 5,
+   "violations": [
+    "a second model was paid for in this session (1 model(s), 1.17 USD): the process is not of one tier",
+    "advisor: not a local file tool (connectors, skills, sub-agents and messages are channels to outside the folder)"
+   ],
+   "ok": false
+  }
+ ],
+ "rows": [
+  {
+   "process": "naive_I-01.jsonl",
+   "role": "naive",
+   "folder": "/raid/jupyter-alz.ee09/projects/claude-work/r2_isolation/rehearsal_1225k/naive_I-01",
+   "outside_repositories": true,
+   "tool_calls": 4,
+   "violations": [
+    "a second model was paid for in this session (1 model(s), 0.94 USD): the process is not of one tier",
+    "advisor: not a local file tool (connectors, skills, sub-agents and messages are channels to outside the folder)"
+   ],
+   "ok": false
+  },
+  {
+   "process": "naive_I-02.jsonl",
+   "role": "naive",
+   "folder": "/raid/jupyter-alz.ee09/projects/claude-work/r2_isolation/rehearsal_1225k/naive_I-02",
+   "outside_repositories": true,
+   "tool_calls": 4,
+   "violations": [],
+   "ok": true
+  },
+  {
+   "process": "naive_I-03.jsonl",
+   "role": "naive",
+   "folder": "/raid/jupyter-alz.ee09/projects/claude-work/r2_isolation/rehearsal_1225k/naive_I-03",
+   "outside_repositories": true,
+   "tool_calls": 5,
+   "violations": [
+    "a second model was paid for in this session (1 model(s), 1.17 USD): the process is not of one tier",
+    "advisor: not a local file tool (connectors, skills, sub-agents and messages are channels to outside the folder)"
+   ],
+   "ok": false
+  },
+  {
+   "process": "tag_ideas_I-01.jsonl",
+   "role": "tagger",
+   "folder": "/raid/jupyter-alz.ee09/projects/claude-work/r2_isolation/rehearsal_1225k/tag_idea_I-01",
+   "outside_repositories": true,
+   "tool_calls": 2,
+   "violations": [],
+   "ok": true
+  },
+  {
+   "process": "tag_ideas_I-02.jsonl",
+   "role": "tagger",
+   "folder": "/raid/jupyter-alz.ee09/projects/claude-work/r2_isolation/rehearsal_1225k/tag_idea_I-02",
+   "outside_repositories": true,
+   "tool_calls": 2,
+   "violations": [],
+   "ok": true
+  },
+  {
+   "process": "tag_ideas_I-03.jsonl",
+   "role": "tagger",
+   "folder": "/raid/jupyter-alz.ee09/projects/claude-work/r2_isolation/rehearsal_1225k/tag_idea_I-03",
+   "outside_repositories": true,
+   "tool_calls": 2,
+   "violations": [],
+   "ok": true
+  }
+ ],
+ "passed": false,
+ "rule": "naive and tagger processes: folder outside both repositories, no web tool, no tool run by the service, no second paid model, no path outside the own folder in any tool input (read from the session logs)"
+}

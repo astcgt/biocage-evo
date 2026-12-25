@@ -94,10 +94,15 @@ def model_name(R, label):
 def runner():
     """the role command line of this machine: roles/role_runner.local.json (not tracked) = {"command": [..., "{prompt}", ..., "{model}", ..., "{tools}", ...],
     "drop_env": [names of environment variables a nested role process must not inherit], "tiers": {"small": .., "medium": .., "large": ..}}
+    The command must end with "--settings", '{"advisorModel": ""}': without it a role process inherits the adviser model of the account settings.
     A role's tier is ROLE_TIER; a batch configuration stores the tier label, and a record of a role process stores the tier label too."""
     f = os.path.join(EVO, 'roles/role_runner.local.json')
     if not os.path.exists(f): raise SystemExit('no roles/role_runner.local.json: write the role command line and the model name of each tier there (see the docstring of runner() in ops/r2_ideation.py)')
-    return rd(f)
+    R = rd(f)
+    if not any('advisorModel' in str(a) for a in R.get('command', [])):      # 2026-12-25: an account setting gave every role process an adviser model (a second, larger model); two of three rehearsal ideas were written with its advice
+        raise SystemExit('roles/role_runner.local.json: the command line does not switch the adviser model off for role processes. Add the two items "--settings" and \'{"advisorModel": ""}\' to "command" '
+                         '(a role process is of ONE tier; the isolation step also fails a session that paid a second model).')
+    return R
 
 
 def prompt_of(role, common=True):
@@ -290,8 +295,29 @@ def tool_calls(log):
         try: e = json.loads(line)
         except ValueError: continue
         for b in ((e.get('message') or {}).get('content') or []) if isinstance(e, dict) and e.get('type') == 'assistant' else []:
-            if isinstance(b, dict) and b.get('type') == 'tool_use': out.append((b.get('name'), b.get('input') or {}))
+            if isinstance(b, dict) and b.get('type') in ('tool_use', 'server_tool_use'): out.append((b.get('name'), b.get('input') or {}))      # server_tool_use: a tool run by the service, such as a second model asked for advice (2026-12-25)
     return out
+
+
+def helper_model():
+    """the model the command-line program itself uses for small side jobs of a session (a title and the like; a few thousand tokens, well under a cent):
+    the small tier of the local file. None when there is no local file."""
+    f = os.path.join(EVO, 'roles/role_runner.local.json')
+    return (rd(f).get('tiers') or {}).get('small') if os.path.exists(f) else None
+
+
+def second_models(log, helper='local'):
+    """models that were paid for in a session besides the model the process was started with and the helper model: [cost in USD] (the names stay in the
+    untracked log). Read from the start record (model) and the result record (modelUsage) of a stream-json log; a log without them gives []."""
+    own = None; usage = {}; helper = helper_model() if helper == 'local' else helper
+    for line in open(log, errors='replace'):
+        if '"init"' not in line and '"modelUsage"' not in line: continue
+        try: e = json.loads(line)
+        except ValueError: continue
+        if isinstance(e, dict) and e.get('type') == 'system' and e.get('model'): own = e['model']
+        if isinstance(e, dict) and e.get('type') == 'result': usage = e.get('modelUsage') or {}
+    same = lambda k, m: m is not None and (k == m or k.startswith(m) or m.startswith(k))
+    return [round(float(u.get('costUSD') or 0), 3) for k, u in usage.items() if isinstance(u, dict) and (u.get('costUSD') or 0) > 0 and not same(k, own) and not same(k, helper)]
 
 
 def _strings(o):
@@ -316,6 +342,8 @@ def isolation_of(log, folder):
                 if not any(os.path.realpath(m).startswith(p) or m.startswith(p) for p in ok_prefix): bad.append(f'{name}: path {m}')
             if re.search(r'(?<![.\w])\.\./|(?<![\w.])~/|\$\{?HOME\b', s) or re.search('biocage', s, re.I): bad.append(f'{name}: reaches out of its folder ({s[:120]!r})')
     if not calls: bad.append('no tool call found in the session log although the process wrote its file: the log cannot show what it did (unreadable format = not clean)')
+    sm = second_models(log)      # 2026-12-25: a role process of one tier that asked a second model is not the process the configuration names (found in a rehearsal: an account setting gave every role process an adviser model)
+    if sm: bad.append(f'a second model was paid for in this session ({len(sm)} model(s), {sum(sm):.2f} USD): the process is not of one tier')
     return dict(tool_calls=len(calls), violations=sorted(set(bad)))
 
 
@@ -325,7 +353,7 @@ def isolation(batch):
         m = rd(f); m = m.get('process', m); log = os.path.join(EVO, m['log']); r = dict(process=os.path.basename(log), role=m['role'], folder=m['cwd'], outside_repositories=not any(os.path.realpath(m['cwd']).startswith(os.path.realpath(x) + os.sep) for x in (EVO, PLAT)))
         r.update(isolation_of(log, m['cwd']) if os.path.exists(log) else dict(tool_calls=None, violations=['no session log'])); r['ok'] = r['outside_repositories'] and not r['violations']; rows.append(r)
     res = dict(written=now(), processes=len(rows), ok=sum(r['ok'] for r in rows), failed=[r for r in rows if not r['ok']], rows=rows, passed=bool(rows) and all(r['ok'] for r in rows),
-               rule='naive and tagger processes: folder outside both repositories, no web tool, no path outside the own folder in any tool input (read from the session logs)')
+               rule='naive and tagger processes: folder outside both repositories, no web tool, no tool run by the service, no second paid model, no path outside the own folder in any tool input (read from the session logs)')
     dump(res, os.path.join(B, 'isolation.json')); print(f"isolation: {res['ok']} of {res['processes']} processes clean"); return res
 
 
@@ -395,6 +423,13 @@ def selftest():
         c['isolation_catches_repository_read_web_and_parent_folder'] = bool(v1) and bool(v2) and bool(v3) and not v4
         open(bad, 'w').write(ev('mcp__drive__search', dict(q='x')) + ev('Skill', dict(skill='deep-research'))); v6 = isolation_of(bad, folder)['violations']
         c['isolation_fails_a_log_without_readable_tool_calls'] = bool(v5)
+        okw = ev('Write', dict(file_path=os.path.join(folder, 'idea.json'), content='{}'))
+        open(bad, 'w').write(okw + json.dumps(dict(type='assistant', message=dict(content=[dict(type='server_tool_use', name='advisor', input={})]))) + '\n'); v10 = isolation_of(bad, folder)['violations']
+        start = json.dumps(dict(type='system', subtype='init', model='tier-model-x')) + '\n'
+        open(bad, 'w').write(start + okw + json.dumps(dict(type='result', modelUsage={'tier-model-x': dict(costUSD=0.2), 'helper-model': dict(costUSD=0.0), 'other-model-y': dict(costUSD=0.9)})) + '\n'); v11 = isolation_of(bad, folder)['violations']
+        open(bad, 'w').write(start + okw + json.dumps(dict(type='result', modelUsage={'tier-model-x': dict(costUSD=0.2), 'helper-model': dict(costUSD=0.0)})) + '\n'); v12 = isolation_of(bad, folder)['violations']
+        open(bad, 'w').write(start + okw + json.dumps(dict(type='result', modelUsage={'tier-model-x': dict(costUSD=0.2), 'helper-model': dict(costUSD=0.002)})) + '\n')
+        c['isolation_catches_a_service_tool_and_a_second_paid_model_and_accepts_the_helper_model'] = bool(v10) and bool(v11) and not v12 and second_models(bad, helper='helper-model') == [] and second_models(bad, helper=None) == [0.002]
         c['isolation_catches_connectors_and_skills'] = len(v6) == 2
         # lot rule on made-up candidates: 12 candidates, 4 tags, 5 beyond the floor
         cands = [dict(idea_id=f'I-{i:02d}', tag=f't{i % 4}', beyond_floor=i in (1, 2, 3, 5, 9)) for i in range(1, 13)]; pk = draw_lot(cands, 7, 3, 5); sel = [x for x in cands if x['idea_id'] in pk]

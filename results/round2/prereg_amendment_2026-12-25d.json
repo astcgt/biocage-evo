@@ -1,0 +1,62 @@
+{
+ "amends": [
+  "results/round2/prereg.json",
+  "results/round2/prereg_amendment_2026-11-18a.json",
+  "results/round2/prereg_amendment_2026-11-18b.json",
+  "results/round2/prereg_amendment_2026-11-18c.json",
+  "results/round2/prereg_amendment_2026-11-22a.json",
+  "results/round2/prereg_amendment_2026-12-23a.json",
+  "results/round2/prereg_amendment_2026-12-23b.json",
+  "results/round2/prereg_amendment_2026-12-23c.json",
+  "results/round2/prereg_amendment_2026-12-23d.json",
+  "results/round2/prereg_amendment_2026-12-23e.json",
+  "results/round2/prereg_amendment_2026-12-23f.json",
+  "results/round2/prereg_amendment_2026-12-25a.json",
+  "results/round2/prereg_amendment_2026-12-25b.json",
+  "results/round2/prereg_amendment_2026-12-25c.json"
+ ],
+ "amends_sha256": [
+  "4359a4f751d394aab7cb00af0f38aae3d000cabfc32f598e4a12a4bd3a7ae432",
+  "b4bf9957138a685a38f295c4acb95eeda318aaa84d40ae6a12a8ca3e2e4dbeda",
+  "075ab977ecf418abbb270aea8bff4060fbaa7be1fa78c560eff4191be01c6da0",
+  "e8be3881274a0f7d5fed5af064350936882d44afb90748d6fbc82868faddbacc",
+  "15bacb6eafe937e095304bfc959839e210b5645bfdec3c2263d8bed6e7463f44",
+  "0049ffaed7b04c727022fc3bc753822547c0be8f2a74a518dd4e1a89b8927887",
+  "f965014701cf5efd48c68c00c619ebc41c793d4d628525d69f09253f24a72ba7",
+  "7393614dd5a60f43ab1e577cea21c675c9e2d87a6400226b26bef10ad62cc13b",
+  "5bb87ef81db48ff0bd7b105be38ec3644af9e66b95f053c862f8e4c0614cddef",
+  "6ebd5cc9fc4d55ae15b0e8f0350d63ad758c29f1e563f8182550adc36e557e09",
+  "d667233b3cef4a8c805d8dbd11aedf0c2457e05df000414d17cbe88522e571ad",
+  "2559fe65d75efe490d6f308788fd934c8213d0403109694d6951bae60fd39ce2",
+  "7eabb26f14f1437ec721e8d677cde6b69ba311d8c41eae5d03a2d5e99bbddf13",
+  "c348088165e41301dc243c4f9dfec5f7b75493316dab1aff69c06cb27905cfa2"
+ ],
+ "dated": "2026-12-25 17:37",
+ "status": "written before any batch of round 2 exists (no round-2 naive process has run; the two batches named below are test batches); batch r1 is not touched: its arm B is frozen and its stored isolation record is not rewritten",
+ "reason": "a rehearsal of the three ideator kinds with the real role programs (test batch rehearsal_1225k, 2026-12-25 17:17 to 17:24) found that both medium-tier ideators asked an adviser model twice each: a second, larger model outside the tier table. Cause: an account setting, changed on 2026-12-25, gives every session an adviser model, and a nested role process inherits it. The isolation rule of 2026-12-23 read local tool calls only and called all six processes clean.",
+ "one_tier_rule_for_role_processes": {
+  "rule": "a role process (naive, tagger, senior, mentor) runs on the model of its tier and on no other model. The role command line switches the adviser model off; ops/r2_ideation.py refuses to start a role process when the local command line does not.",
+  "isolation_step_adds_two_tests": [
+   "a tool run by the service (a call the session log marks as run on the service side, such as a second model asked for advice) is a violation",
+   "a second paid model in the result record of the session (besides the model the process was started with and the small helper model of the role program) is a violation"
+  ],
+  "effect_on_a_batch": "as for the other isolation violations (the cap step of ops/r2_ideation.py, as the runbook states it): an idea whose naive or tagger process is not clean leaves the round before the tag cap; the isolation step reads naive and tagger processes",
+  "self_test": "check isolation_catches_a_service_tool_and_a_second_paid_model_and_accepts_the_helper_model (ops/r2_ideation.py selftest, 22 checks)"
+ },
+ "evidence": {
+  "rehearsal_1225k": "3 ideators, one of each kind, 3 taggers: with the two new tests 4 of 6 clean; naive_I-01 and naive_I-03 (both medium tier) fail; cost 1.20 and 1.35 USD against 0.16 and 0.15 USD for the same two kinds without the adviser",
+  "rehearsal_1225k2": "the same steps after the adviser was switched off in the local command line (17:32 to 17:35): each process on the model of its tier, no service-side call, 6 of 6 clean",
+  "batch_r1_read_only": "the 44 session logs of batch r1 and the 14 of rehearsal_1223 were read with the same program: no service-side tool call and no second paid model. Round 1 was not affected. The three processes its stored record lists as not clean (naive_I-02, I-04, I-18) are the drawing-read-as-a-path cases of 2026-12-23, recorded then; today's rule gives no violation for them, and the stored record stays as it is"
+ },
+ "choices_of_this_line_not_signed_by_the_PI": [
+  "the helper model of the role program is exempt (it writes a session title and the like, under a cent, and gives the process no advice)",
+  "the account setting is not changed: the switch is on the role command line only",
+  "the senior and mentor steps get the same command line (they share it), though the isolation step does not read their logs"
+ ],
+ "known_limits": [
+  "the test reads what the session log records; a second model the log does not show would pass",
+  "senior, mentor, compile and lot draw were not rehearsed with ideas of the two new kinds",
+  "three ideas a test batch say nothing on whether the kinds differ"
+ ],
+ "not_changed": "arms, metrics, comparisons, card outcome rule, floor, claim rule, the ideator kinds and their numbers (15 naive processes a round, 5 of each kind, amendment 2026-12-23d), everything of batch r1"
+}

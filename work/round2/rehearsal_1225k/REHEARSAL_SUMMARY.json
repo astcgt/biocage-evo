@@ -1,0 +1,43 @@
+{
+ "written": "2026-12-25 17:36:04",
+ "what": "first rehearsal of the three ideator kinds with the real role programs (test batch: no case id, no deck, no run); steps naive, tag, cap, isolation, kinds table only; not a round, not a result; no idea of this batch enters a round",
+ "processes": {
+  "naive": 3,
+  "tagger": 3,
+  "max_alive": 2
+ },
+ "kinds": {
+  "lay_medium": "I-01, cue a sandbag, tag conforming seat",
+  "lay_large": "I-02, cue a toggle bolt, tag load-path steering",
+  "lay_medium_no_slope": "I-03, cue a jar lid, tag suction or sealing"
+ },
+ "seconds": {
+  "naive_medium": "184 and 200",
+  "naive_large": 180,
+  "tagger": "7 each"
+ },
+ "cost_usd": {
+  "total": 3.25,
+  "naive_medium": "1.20 and 1.35",
+  "naive_large": 0.68,
+  "tagger": "0.006 to 0.007 each",
+  "source": "result lines of the session logs (not tracked)"
+ },
+ "finding": {
+  "what": "both medium-tier ideators (I-01, I-03) asked an adviser model twice each: a second, larger model outside the tier table (0.94 and 1.17 USD of the two sessions). The large-tier ideator did not.",
+  "cause": "an account setting, changed on 2026-12-25, gives every session an adviser model; a nested role process inherits it. Not a fault of the role prompts.",
+  "why_it_matters": "the kinds are defined by one tier each; an idea written with the advice of a larger model is not the work of its tier, and the cost of a medium ideator was 7 to 9 times that of the same kind without the adviser (0.15 and 0.16 USD in the second rehearsal)",
+  "isolation_rule_of_the_day_before": "6 of 6 clean (kept as B/isolation.first_run_before_the_rule_of_1225.json): that rule read only local tool calls and did not see a service-side tool call",
+  "isolation_rule_now": "4 of 6 clean; naive_I-01 and naive_I-03 fail (a service-side tool call; a second paid model)",
+  "round_1": "the 44 session logs of batch r1 and the 14 of rehearsal_1223 hold no service-side tool call and no paid model outside the tier table and the helper model (read with the same program; nothing of r1 was rewritten)",
+  "fix": "the local role command line switches the adviser off for role processes; ops/r2_ideation.py refuses to start a role process when the command line does not; the isolation step fails a session with a service-side tool call or a second paid model; self-test check added; confirmed in the second rehearsal rehearsal_1225k2",
+  "ideas_of_this_batch": "I-01 and I-03 are NOT ideas of their kind; nothing reads them",
+  "cap_record_of_this_batch": "B/cap.json and B/ideator_kinds.json were written at 17:24 under the rule of the day before and keep all three ideas; under today's rule the cap step drops I-01 and I-03 before the cap. They are left as written (a test batch; nothing reads them)"
+ },
+ "not_tested": [
+  "the senior and mentor steps with ideas of the two new kinds (their programs are unchanged since the rehearsal of 2026-12-23)",
+  "compile, lot draw and audit lane with ideas of the new kinds",
+  "15 ideators in one batch (5 of each kind, amendment 2026-12-23d)",
+  "whether the three kinds differ in idea quality: three ideas a batch say nothing about that"
+ ]
+}
