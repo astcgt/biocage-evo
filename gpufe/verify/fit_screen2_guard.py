@@ -10,8 +10,12 @@ k = d * t'(0.95; n - 2, z_0.99 / d), d^2 = 1 / n + (x0 - mean x)^2 / Sxx; Krishn
 Tolerance Regions, Wiley 2009, section 3.2). The guard is the bound rounded UP to the next 0.01 mm.
 Why at the limit: a non-pass design is settled only when the under-read exceeds the guard plus the distance of the
 FEBio value above the limit, so the limit is the worst place.
-The levels 99 % / 95 % were written before the bound was computed (the stricter of the two usual pairs for a design
-value from a small sample; the other is 90 % / 95 %).
+The levels: the first computation (2026-12-25, an exploring script that is not kept in the repository) printed the bound
+for a content of 90, 95, 99 and 99.9 % in one run, beside the count of settled test designs from FEBio values for three
+pairs of guards. 99 % / 95 % was the pair named before that run, but the order cannot be checked from the repository.
+Reasons that can be checked: at a content of 95 % the extension bound (0.0454 mm) lies below the largest under-read
+already seen (0.0458 mm), so a guard at that level would be smaller than a seen error; 99 % / 95 % is the stricter of
+the two usual pairs for a design value from a small sample (the other is 90 % / 95 %); 99.9 % has no such use.
 Beside it (report only): the count of test designs that would be settled if gpufe equalled FEBio, from FEBio values
 that were already seen (no gpufe run of a test design is read here: none exists).
 usage: python3 fit_screen2_guard.py     -> results/gpufe_verify/v2/fit_screen2_guard.json"""

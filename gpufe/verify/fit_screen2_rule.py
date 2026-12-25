@@ -10,6 +10,7 @@ LIM_POST = 0.45        # mm: lower grey limit of the verdict chain (posterior di
 LIM_U = 1.0            # mm: limit of the verdict chain (horizontal displacement)
 NET_FACTOR = 2.0       # the FEBio wall time of the settled designs must exceed this many times the gpufe wall time of all runs
 MIN_ANSWERED = 24      # per quantity: fewer test windows with a FEBio value and a gpufe answer than this -> the guards are not tested
+MU_SCOPE = '0.3'       # friction coefficient of the production verdict and of every guard-setting window: a window of another value is listed, not tested
 BREAKER = 3            # this many windows in a row (run order of one lane) that end without an answer for a cause other than the machine: no new run
 QUANTITY = dict(extension='post_mm', flexion='u_h_mm'); GUARD = dict(extension=G_POST, flexion=G_U)
 ENVIRONMENT = re.compile(r'No space left on device|Disk quota exceeded|Input/output error|PermissionError', re.I)   # the machine's doing, like MACHINE
@@ -53,8 +54,9 @@ def settle(e, f):
 
 def under_read(w):
     """w: dict with window, state, febio, gpufe (values of the window's own quantity) -> FEBio - gpufe, or None when
-    the window has no FEBio value at the registered kind of evaluation point or no gpufe answer"""
-    if w['state'] != 'answer' or w['febio'] is None or w['gpufe'] is None: return None
+    the window has no FEBio value at the registered kind of evaluation point, no gpufe answer, or a deck outside the
+    scope (key in_scope False: its friction coefficient is not MU_SCOPE)"""
+    if w.get('in_scope') is False or w['state'] != 'answer' or w['febio'] is None or w['gpufe'] is None: return None
     return w['febio'] - w['gpufe']
 
 
@@ -105,6 +107,8 @@ def selftest():
     W = lambda w, fe, gp, st='answer', d='x': dict(design=d, window=w, state=st, febio=fe, gpufe=gp)
     assert under_read(W('flexion', 0.9, 0.85)) is not None and under_read(W('flexion', None, 0.85)) is None and under_read(W('flexion', 0.9, None, 'no answer')) is None
     assert guard_test([W('extension', 0.45, 0.3905), W('flexion', 0.9, 0.7805)])[0] == [] and len(guard_test([W('extension', 0.45, 0.3895)])[0]) == 1 and len(guard_test([W('flexion', 0.9, 0.7795)])[0]) == 1
+    assert under_read(dict(W('extension', 0.5, 0.3), in_scope=False)) is None and under_read(dict(W('extension', 0.5, 0.3), in_scope=True)) is not None
+    assert guard_test([dict(W('extension', 0.5, 0.3), in_scope=False)]) == ([], dict(extension=0, flexion=0))          # a window outside the scope is not tested
     assert guard_test([W('extension', 0.30, 0.40), W('flexion', 0.5, 0.9)])[0] == []                                    # an over-read never fails the guard test
     R = lambda v, s, e='answer', f='answer': dict(design='x', febio_verdict=v, settled=s, ext_state=e, fle_state=f)
     full = [W('extension', 0.30, 0.29)] * MIN_ANSWERED + [W('flexion', 0.50, 0.48)] * MIN_ANSWERED; few = full[:-1]
@@ -117,6 +121,7 @@ def selftest():
     assert V([R('pass', True)], few, 9e9, 1) == '無法判定' and V([R('pass', True), R('pass', False, 'not run')], few, 9e9, 1) == '算不出'
     assert V([R('pass', True)], full + [W('flexion', None, 0.2)] + [W('extension', 0.9, None, 'no answer')], 3000, 1000) == '通過'  # windows without a pair are not tested
     assert breaker(['answer', 'no answer', 'no snapshot', 'no answer']) and not breaker(['no answer', 'no snapshot', 'answer']) and not breaker(['no answer', 'no snapshot'])
+    assert not breaker(['no answer', 'no snapshot', 'acknowledged']) and not breaker(['no answer', 'acknowledged', 'no answer', 'no snapshot'])
     assert not breaker(['no answer', 'machine stop', 'no answer', 'no snapshot']) and breaker(['machine stop', 'no answer', 'no snapshot', 'not started'])
     win = lambda st, ev: dict(set=st, eval_point=ev); des = lambda e, f: dict(windows=dict(extension=e, flexion=f))
     sp = dict(groups=dict(t=['p9', 'p5', 'p7', 'p3', 'p1', 'p8']), designs=dict(

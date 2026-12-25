@@ -10,7 +10,8 @@ usage: python3 fit_screen2_lists.py order [prefix=scr2_] [group=test] [only=p026
                                                                                          window whose first run was a machine stop
        python3 fit_screen2_lists.py check [prefix=..] [group=..] [only=..] [fresh=1]      before any run: every deck and every
               file of the FEBio window folder that the read-out needs exists; the two decks of a design are equal before the
-              window step (a resumed flexion run is then the deck's own run); the line format equals the stored tuning list;
+              window step (a resumed flexion run is then the deck's own run); no counted design has a deck outside the scope
+              of the guards (friction coefficient fit_screen2_rule.MU_SCOPE); the line format equals the stored tuning list;
               with fresh=1 no run report with the prefix exists yet. Exit 0 = all hold, 2 = not."""
 # preflight-env: /opt/tljh/user/bin/python3
 import os, re, sys, json
@@ -68,6 +69,12 @@ elif mode == 'check':
         if len(R.run_windows(D[p])) == 2:
             (a, sa), (b, sb) = split(deck(p, 'extension')), split(deck(p, 'flexion'))
             if a != b or len(sa) < 2 or len(sa) != len(sb) or sa[:-1] != sb[:-1]: bad.append(f'{p}: the extension deck and the flexion deck differ before the window step (a resumed flexion run would not be the deck\'s own run)')
+    # a counted design must lie inside the scope of the guards (friction coefficient of its decks)
+    for p in O:
+        for w in R.run_windows(D[p]):
+            mu = sorted(set(re.findall(r'<fric_coeff[^>]*>([^<]+)<', open(deck(p, w)).read())))
+            if mu != [R.MU_SCOPE] and D[p]['verdict'] in ('pass', 'grey', 'fail'): bad.append(f'{p} {w}: friction coefficient {mu} is outside the scope and the design is counted')
+            if mu != [R.MU_SCOPE]: print(f'outside the scope (listed, not tested, not counted): {p} {w}, friction coefficient {mu}')
     # the line format against the list that the tuning-side runs of 2026-12-25 were started from (same lambdas, other names)
     ref = os.path.join(OUT, 'logs/screen/tuning.txt')
     if os.path.exists(ref):
