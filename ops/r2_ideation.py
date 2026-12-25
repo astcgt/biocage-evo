@@ -92,26 +92,29 @@ def model_name(R, label):
 
 
 def adviser_off(command):
-    """True when a role command line switches the adviser model off: an item "--settings" followed by a JSON object whose key advisorModel is the EMPTY string
-    (tested 2026-12-25 at the medium and the large tier: the empty string removes the adviser from the tools of the process; null does not, and a name sets one)"""
-    for i, a in enumerate(command[:-1]):
-        if a != '--settings': continue
-        try: v = json.loads(command[i + 1])
-        except (ValueError, TypeError): continue
-        if isinstance(v, dict) and v.get('advisorModel', None) == '': return True
-    return False
+    """True when a role command line switches the adviser model off: its LAST settings item ("--settings" followed by a value, or "--settings=<value>") is a JSON object
+    whose key advisorModel is the EMPTY string (tested 2026-12-25 at the medium and the large tier: the empty string removes the adviser from the tools of the process; null does not,
+    and a name sets one). Only the last item counts: when the item is given twice the role command takes the last one (tested 2026-12-25 22:31 at the medium tier), so an
+    empty string followed by a second settings item is not a switch."""
+    last = None
+    for i, a in enumerate(command):
+        if a == '--settings': last = command[i + 1] if i + 1 < len(command) else None
+        elif isinstance(a, str) and a.startswith('--settings='): last = a[len('--settings='):]
+    try: v = json.loads(last)
+    except (ValueError, TypeError): return False
+    return isinstance(v, dict) and v.get('advisorModel', None) == ''
 
 
 def runner():
     """the role command line of this machine: roles/role_runner.local.json (not tracked) = {"command": [..., "{prompt}", ..., "{model}", ..., "{tools}", ...],
     "drop_env": [names of environment variables a nested role process must not inherit], "tiers": {"small": .., "medium": .., "large": ..}}
-    The command must end with "--settings", '{"advisorModel": ""}': without it a role process inherits the adviser model of the account settings.
+    The LAST settings item of the command must be "--settings", '{"advisorModel": ""}': without it a role process inherits the adviser model of the account settings.
     A role's tier is ROLE_TIER; a batch configuration stores the tier label, and a record of a role process stores the tier label too."""
     f = os.path.join(EVO, 'roles/role_runner.local.json')
     if not os.path.exists(f): raise SystemExit('no roles/role_runner.local.json: write the role command line and the model name of each tier there (see the docstring of runner() in ops/r2_ideation.py)')
     R = rd(f)
     if not adviser_off(R.get('command', [])):      # 2026-12-25: an account setting gave every role process an adviser model (a second, larger model); two of three rehearsal ideas were written with its advice
-        raise SystemExit('roles/role_runner.local.json: the command line does not switch the adviser model off for role processes. Add the two items "--settings" and \'{"advisorModel": ""}\' to "command" '
+        raise SystemExit('roles/role_runner.local.json: the command line does not switch the adviser model off for role processes. Its last settings item must be the two items "--settings" and \'{"advisorModel": ""}\' in "command" '
                          '(a role process is of ONE tier; the isolation step also fails a session that paid a second model).')
     return R
 
@@ -387,7 +390,7 @@ def isolation(batch):
                passed=bool(rows) and all(r['ok'] for r in rows) and all(r['ok'] for r in tier),
                rule='naive and tagger processes: folder outside both repositories, no web tool, no tool run by the service, no second paid model, no path outside the own folder in any tool input (read from the session logs). '
                     'Senior and mentor processes (rows one_tier_rows): no tool run by the service, no second paid model')
-    dump(res, os.path.join(B, 'isolation.json')); print(f"isolation: {res['ok']} of {res['processes']} processes clean"); return res
+    dump(res, os.path.join(B, 'isolation.json')); print(f"isolation: {res['ok']} of {res['processes']} naive and tagger processes clean" + (f"; senior and mentor: {sum(r['ok'] for r in tier)} of {len(tier)} of one tier" if tier else '') + ('; passed' if res['passed'] else '; NOT PASSED')); return res
 
 
 # ---- proposals -------------------------------------------------------------------------------------------------------------------------
@@ -471,7 +474,10 @@ def selftest():
         base = ['prog', '-p', '{prompt}', '--model', '{model}']
         c['role_command_line_must_switch_the_adviser_off_with_an_empty_string'] = (adviser_off(base + ['--settings', '{"advisorModel": ""}']) and adviser_off(base + ['--settings', '{"x": 1, "advisorModel": ""}', '--verbose'])
             and not adviser_off(base) and not adviser_off(base + ['--settings', '{"advisorModel": null}']) and not adviser_off(base + ['--settings', '{"advisorModel": "some-model"}'])
-            and not adviser_off(base + ['--note', 'advisorModel']) and not adviser_off(base + ['--settings']) and not adviser_off(base + ['--settings', 'not json']))
+            and not adviser_off(base + ['--note', 'advisorModel']) and not adviser_off(base + ['--settings']) and not adviser_off(base + ['--settings', 'not json'])
+            and not adviser_off(base + ['--settings', '{"advisorModel": ""}', '--settings', '{"advisorModel": "some-model"}']) and not adviser_off(base + ['--settings', '{"advisorModel": ""}', '--settings', '{"x": 1}'])
+            and not adviser_off(base + ['--settings', '{"advisorModel": ""}', '--settings={"advisorModel": "some-model"}']) and adviser_off(base + ['--settings', '{"advisorModel": "some-model"}', '--settings', '{"advisorModel": ""}'])
+            and adviser_off(base + ['--settings={"advisorModel": ""}']))
         # lot rule on made-up candidates: 12 candidates, 4 tags, 5 beyond the floor
         cands = [dict(idea_id=f'I-{i:02d}', tag=f't{i % 4}', beyond_floor=i in (1, 2, 3, 5, 9)) for i in range(1, 13)]; pk = draw_lot(cands, 7, 3, 5); sel = [x for x in cands if x['idea_id'] in pk]
         cnt = [sum(1 for x in sel if x['tag'] == f't{k}') for k in range(4)]
