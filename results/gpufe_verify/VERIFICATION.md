@@ -209,6 +209,21 @@ miss of this size, and the registered check tests whether it is enough.
 - `v2/GPUFE_V18M_PREREGISTRATION.md` (2026-12-25): the intact segment in six directions under moment control against the stored FEBio curves (end
   rotation within 5 %, the criterion of the earlier gate 2). It is not the rotation-controlled V18 of the plan, which needs new FEBio references.
 
+**Results of the two registered checks (2026-12-25 21:50; the header above, "running; no result yet", was true when it was written at 16:5x).**
+- Screen check: VOID by its own gate. The 9 runs of tuning designs all gave an answer; one of the three gate conditions did not hold: the flexion
+  u_h of p086 is read 0.057 mm low by gpufe against the bound 0.05 mm (half the guard). By the registration no test design was run, so there is no
+  number on test designs, and this is not a result of the screen itself: a precondition on tuning-side runs did not hold. The forecast of this line
+  ("the gate holds, about 80 %") was wrong. Over the 26 tuning windows gpufe reads a large slip low by about 5 % of its size (description after the
+  fact, cause not found). Audit: `v2/GPUFE_SCREEN_CONCLUSION_AUDIT.md` (void). A second registration with guards set by a written rule from these
+  windows is the next step; it does not exist yet.
+- Six directions of the intact segment under moment control: all six runs ended; the end rotations at 1.5 N m are within 5 % of FEBio's in all six
+  (flexion 0.00003 %, extension 1.45 %, lateral bending 0.53 % and 0.37 %, axial rotation 0.008 % and 0.19 %). The second registered criterion (largest
+  deviation along the curve below 0.05 of the end value) reads 0.051 and 0.050 in axial rotation, so the registered program gives "not passed". This
+  line reads the whole check as "cannot be judged": the registered read-out puts a chord through gpufe's 0.1 increments and reads it at FEBio's first
+  output time, and for a code equal to FEBio this alone gives between 0 and 0.057 in axial rotation (found from FEBio's stored curves; amendment 1 of
+  the registration, written after three of the six runs and before any registered report was opened; its table was corrected afterwards). Both words
+  are in the audit, `v2/GPUFE_V18M_CONCLUSION_AUDIT.md`. This is not item V18 of the plan, and the state of V18 is not changed.
+
 **What this section does not say.** It does not say that any item of the plan has passed or changed its state. Development numbers are not used to
 rank a design or to give a verdict.
 
