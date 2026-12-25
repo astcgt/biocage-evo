@@ -1,16 +1,28 @@
 {
- "time": "2026-12-25 16:33:05",
+ "time": "2026-12-25 16:36:05",
  "program": "ops/r2_finish.py",
  "checks": [
   {
-   "check": "no read-out yet: read first",
+   "check": "no read-out and no read job queued: queue the read",
    "got": [
-    "read",
+    "queue_read",
     null
    ],
    "want": [
-    "read",
+    "queue_read",
     null
+   ],
+   "ok": true
+  },
+  {
+   "check": "read job queued, read-out not there yet: nothing waits for it",
+   "got": [
+    "queue_chain",
+    "final"
+   ],
+   "want": [
+    "queue_chain",
+    "final"
    ],
    "ok": true
   },
@@ -207,7 +219,7 @@
    "ok": true
   }
  ],
- "passed": 17,
- "of": 17,
+ "passed": 18,
+ "of": 18,
  "pass": true
 }

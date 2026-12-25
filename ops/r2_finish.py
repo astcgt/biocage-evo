@@ -4,7 +4,9 @@
 
 What it waits for and what it then does (one tick every --tick seconds; every finished stage has a marker, so a stopped program can be started
 again and repeats nothing):
-  read        `ops/r2_round.py read <batch>` once (the friction windows; it reads no tied run), unless work/round2/<batch>/readout.json exists
+  read        `ops/r2_round.py read <batch>` (the friction windows; it reads no tied run) is queued once as a CPU job of the shared scheduler
+              (2 threads), unless work/round2/<batch>/readout.json exists or finish/read.queued says it was queued. Nothing waits for it: the
+              score does not read it; the round table and the report do.
   which read  FINAL when the retarget program has written retarget/final.json; PROVISIONAL when the time t1 of the amendment has passed with
               no final.json; nothing before that. After a provisional score it goes on waiting for final.json until t2.
   chain       one CPU job in the shared scheduler (3 threads): mirror `run 2`, then `diff`, then `marks` (ops/r2_chain_mirror.py). This program
@@ -19,7 +21,7 @@ It starts no solver, edits no file of the live chain and writes no report. The c
 Files: work/round2/<batch>/finish/events.log (`time KIND text`, KIND = INFO | STAGE | ALERT | STOP | DONE), chain_<kind>.rc, check_<kind>.out,
 score_<kind>.out, final.json, STOP (touch it: the program leaves at the next tick), AUDIT_OK (the gate).
 
-usage: python ops/r2_finish.py <batch> [--tick 120] [--plan]   |   python ops/r2_finish.py <batch> chain-job <provisional|final>   |   python ops/r2_finish.py selftest
+usage: python ops/r2_finish.py <batch> [--tick 120] [--plan]   |   python ops/r2_finish.py <batch> chain-job <provisional|final|rehearsal>   |   python ops/r2_finish.py selftest
        start: tmux new-session -d -s r2fin_<batch> "cd <this repository> && python ops/r2_finish.py <batch> >> work/round2/<batch>/finish_stdout.log 2>&1"
               (it computes nothing itself: no placeholder; the chain job declares its own threads in the shared scheduler)
        --plan   prints what a tick would do now, once; writes nothing, queues nothing"""
@@ -56,7 +58,7 @@ def facts(b, t=None):
         f = fp(b, f'chain_{k}.rc'); rc[k] = json.load(open(f)) if os.path.exists(f) else None
     return dict(now=t or time.time(), t1=epoch(R['t1']), t2=epoch(R['t2']), stop=os.path.exists(fp(b, 'STOP')), read_done=os.path.exists(os.path.join(bdir(b), 'readout.json')),
                 retarget_final=os.path.exists(os.path.join(bdir(b), 'retarget', 'final.json')), retarget_stop=os.path.exists(os.path.join(bdir(b), 'retarget', 'STOP')),
-                audit_ok=os.path.exists(fp(b, 'AUDIT_OK')), rc=rc,
+                audit_ok=os.path.exists(fp(b, 'AUDIT_OK')), rc=rc, read_queued=os.path.exists(fp(b, 'read.queued')),
                 queued={k: (os.path.getmtime(fp(b, f'chain_{k}.queued')) if os.path.exists(fp(b, f'chain_{k}.queued')) else None) for k in KINDS},
                 scored={k: os.path.exists(fp(b, f'score_{k}.done')) for k in KINDS})
 
@@ -64,7 +66,7 @@ def facts(b, t=None):
 def decide(F):
     """the one action of this tick: (action, kind or None, text). Pure: the self-test drives it with made-up facts."""
     if F['stop']: return 'stop', None, 'STOP file found'
-    if not F['read_done']: return 'read', None, 'read the friction windows'
+    if not F['read_done'] and not F['read_queued']: return 'queue_read', None, 'queue the read of the friction windows'
     for k in KINDS:                                           # a chain job that was queued and has not reported is waited for first: two mirror runs never overlap
         if F['queued'][k] and F['rc'][k] is None: return 'wait_chain', k, f'the chain job of the {k} read has not reported'
     if F['scored']['final']: return 'done', 'final', 'final score taken'
@@ -99,16 +101,15 @@ def chain_job(b, kind):
 
 
 def act(b, a, kind, text):
-    if a == 'read':
-        ev(b, 'STAGE', 'READ start'); rc, tail = sh([sys.executable, 'ops/r2_round.py', 'read', b], fp(b, 'read.out'))
-        if rc or not os.path.exists(os.path.join(bdir(b), 'readout.json')): ev(b, 'ALERT', f'[read] rc {rc}: {tail[-200:]}'); open(fp(b, 'STOP'), 'w').write(now() + ' read failed\n'); return
-        rows = json.load(open(os.path.join(bdir(b), 'readout.json')))['rows']; n = {}
-        for r in rows: n[r['status']] = n.get(r['status'], 0) + 1
-        ev(b, 'STAGE', f'READ done: {len(rows)} windows, by status {json.dumps(n)}')
+    if a == 'queue_read':
+        q = subprocess.run(['gpusched', 'add', '--res', 'cpu', '--threads', '2', '--ram', '12000', '--project', 'biocage', '--name', f'r2_read_{b}',
+                            '--cmd', f'env OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 python ops/r2_round.py read {b}', '--done', f'test -f work/round2/{b}/readout.json'], cwd=EVO, capture_output=True, text=True)
+        open(fp(b, 'read.queued'), 'w').write(now() + (' queue refused: ' + (q.stdout + q.stderr)[-200:] if q.returncode else '') + '\n')
+        ev(b, 'ALERT' if q.returncode else 'STAGE', f'[read] the scheduler refused the read job (queue it by hand)' if q.returncode else f'READ queued as biocage/r2_read_{b} (2 threads)')
     elif a == 'queue_chain':
         for f in (f'chain_{kind}.rc',):
             if os.path.exists(fp(b, f)): os.remove(fp(b, f))
-        q = subprocess.run(['gpusched', 'add', '--res', 'cpu', '--threads', '3', '--ram', '16000', '--project', 'biocage', '--name', f'r2_chain_{b}_{kind}',
+        q = subprocess.run(['gpusched', 'add', '--res', 'cpu', '--threads', '3', '--ram', '12000', '--project', 'biocage', '--name', f'r2_chain_{b}_{kind}',
                             '--cmd', f'python ops/r2_finish.py {b} chain-job {kind}', '--done', f'test -f work/round2/{b}/finish/chain_{kind}.rc'], cwd=EVO, capture_output=True, text=True)
         if q.returncode: ev(b, 'ALERT', f'[queue] the scheduler refused the chain job: {(q.stdout + q.stderr)[-200:]}'); open(fp(b, 'STOP'), 'w').write(now() + ' queue failed\n'); return
         open(fp(b, f'chain_{kind}.queued'), 'w').write(now() + '\n'); ev(b, 'STAGE', f'CHAIN_{kind.upper()} queued as biocage/r2_chain_{b}_{kind} (3 threads)')
@@ -134,7 +135,7 @@ def main(b, tick):
     if not os.path.exists(os.path.join(bdir(b), 'designs.json')): sys.exit(f'refused: batch {b} has no designs.json')
     R = json.load(open(AMEND))['retarget_wait_rule']
     if PLAN:
-        F = facts(b); a, k, text = decide(F); print(json.dumps(dict(t1=R['t1'], t2=R['t2'], facts={x: F[x] for x in ('read_done', 'retarget_final', 'retarget_stop', 'audit_ok', 'queued', 'scored')}, action=a, kind=k, text=text), indent=1)); return
+        F = facts(b); a, k, text = decide(F); print(json.dumps(dict(t1=R['t1'], t2=R['t2'], facts={x: F[x] for x in ('read_done', 'read_queued', 'retarget_final', 'retarget_stop', 'audit_ok', 'queued', 'scored')}, action=a, kind=k, text=text), indent=1)); return
     ev(b, 'INFO', f"tail of batch {b} started (tick {tick} s; provisional read at {R['t1']}, last wait until {R['t2']})")
     while True:
         F = facts(b); a, k, text = decide(F)
@@ -149,7 +150,7 @@ def main(b, tick):
 
 def selftest():
     """the decision function on made-up facts (no file, no job, no clock)"""
-    base = dict(now=100.0, t1=1000.0, t2=5000.0, stop=False, read_done=True, retarget_final=False, retarget_stop=False, audit_ok=True,
+    base = dict(now=100.0, t1=1000.0, t2=5000.0, stop=False, read_done=True, read_queued=True, retarget_final=False, retarget_stop=False, audit_ok=True,
                 rc=dict(provisional=None, final=None), queued=dict(provisional=None, final=None), scored=dict(provisional=False, final=False))
     def F(**kw):
         d = json.loads(json.dumps(base))
@@ -159,7 +160,8 @@ def selftest():
         return d
     ok0, bad = dict(rc=0, step='marks'), dict(rc=1, step='diff')
     cases = [
-        ('no read-out yet: read first', F(read_done=False), ('read', None)),
+        ('no read-out and no read job queued: queue the read', F(read_done=False, read_queued=False), ('queue_read', None)),
+        ('read job queued, read-out not there yet: nothing waits for it', F(read_done=False, retarget_final=True), ('queue_chain', 'final')),
         ('before t1, retarget not ended: wait, nothing is queued', F(), ('wait', None)),
         ('retarget ended before t1: the final chain job is queued', F(retarget_final=True), ('queue_chain', 'final')),
         ('final chain job queued and not reported: wait for it', F(retarget_final=True, queued=dict(final=50.0)), ('wait_chain', 'final')),
@@ -189,7 +191,7 @@ def selftest():
 if __name__ == '__main__':
     A = sys.argv[1:]
     if A[:1] == ['selftest']: sys.exit(0 if selftest() else 1)
-    if len(A) >= 3 and A[1] == 'chain-job' and A[2] in KINDS: os.makedirs(fdir(A[0]), exist_ok=True); sys.exit(chain_job(A[0], A[2]))
+    if len(A) >= 3 and A[1] == 'chain-job' and A[2] in KINDS + ('rehearsal',): os.makedirs(fdir(A[0]), exist_ok=True); sys.exit(chain_job(A[0], A[2]))   # rehearsal: run + diff + marks with no score after it; the decisions never read its result file
     if not A or A[0].startswith('-'): sys.exit(__doc__.split('usage:')[1])
     PLAN = '--plan' in A; tick = int(A[A.index('--tick') + 1]) if '--tick' in A else 120
     main(A[0], tick)
