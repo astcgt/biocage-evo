@@ -1,0 +1,57 @@
+{
+ "amends": [
+  "results/round2/prereg.json",
+  "results/round2/prereg_amendment_2026-11-18a.json",
+  "results/round2/prereg_amendment_2026-11-18b.json",
+  "results/round2/prereg_amendment_2026-11-18c.json",
+  "results/round2/prereg_amendment_2026-11-22a.json",
+  "results/round2/prereg_amendment_2026-12-23a.json",
+  "results/round2/prereg_amendment_2026-12-23b.json",
+  "results/round2/prereg_amendment_2026-12-23c.json",
+  "results/round2/prereg_amendment_2026-12-23d.json",
+  "results/round2/prereg_amendment_2026-12-23e.json",
+  "results/round2/prereg_amendment_2026-12-23f.json",
+  "results/round2/prereg_amendment_2026-12-25a.json"
+ ],
+ "amends_sha256": [
+  "4359a4f751d394aab7cb00af0f38aae3d000cabfc32f598e4a12a4bd3a7ae432",
+  "b4bf9957138a685a38f295c4acb95eeda318aaa84d40ae6a12a8ca3e2e4dbeda",
+  "075ab977ecf418abbb270aea8bff4060fbaa7be1fa78c560eff4191be01c6da0",
+  "e8be3881274a0f7d5fed5af064350936882d44afb90748d6fbc82868faddbacc",
+  "15bacb6eafe937e095304bfc959839e210b5645bfdec3c2263d8bed6e7463f44",
+  "0049ffaed7b04c727022fc3bc753822547c0be8f2a74a518dd4e1a89b8927887",
+  "f965014701cf5efd48c68c00c619ebc41c793d4d628525d69f09253f24a72ba7",
+  "7393614dd5a60f43ab1e577cea21c675c9e2d87a6400226b26bef10ad62cc13b",
+  "5bb87ef81db48ff0bd7b105be38ec3644af9e66b95f053c862f8e4c0614cddef",
+  "6ebd5cc9fc4d55ae15b0e8f0350d63ad758c29f1e563f8182550adc36e557e09",
+  "d667233b3cef4a8c805d8dbd11aedf0c2457e05df000414d17cbe88522e571ad",
+  "2559fe65d75efe490d6f308788fd934c8213d0403109694d6951bae60fd39ce2"
+ ],
+ "dated": "2026-12-25 16:07",
+ "status": "written before any read-out of batch r1: no evaluation record, no chain run with a round-2 set, no score exists at this time. Seen so far: solver logs and end records (triage of amendment 2026-12-25a), amplitudes of the tied runs.",
+ "where_the_verdict_chain_is_run_for_round_1": {
+  "decision": "the chain programs of the evo HEAD commit are run in a MIRROR of this repository (a full copy of ops/, methods/, common/, results/method/ beside the repository), with the round-2 sets added there by a recorded patch. The live result tables (results/method/...) and the live chain programs are NOT changed by the design-evolution line.",
+  "why": [
+   "the registered definition of \"passing\" is the final class under the verdict chain in force, with the chain version recorded: commit + patch give that",
+   "the live tables are the production record of the 149 archive designs and belong to the main line, whose session is not reachable now",
+   "known before the read, from the chain code: two cases of r1 are replicates of archive designs with the same design signature (p158 = p122; p159 = p142, which is pooled with p086 and p100). The chain pools identical designs and applies its replicate rules, so the records of p122, p086, p100, p142 can change when round 2 is merged. That is a change of the production record and is not this line's to make."
+  ],
+  "program": "ops/r2_chain_mirror.py",
+  "patch_set_lines": [
+   "ops/fric_compare.py: pilot_mu03_r2GrN appended to SETS, MU03_SETS, NEWTON_SETS, STICK_SETS; PROCESS / WINDOW_LAW / WINDOW_DRIVE as pilot_mu03GrN (its settings class is an exact copy of that class plus the skip marker)",
+   "ops/e07_batch.py: pilot_mu03_r2GrN appended to SETS and to the route-E tuple",
+   "ops/collect_split.py: r2_tied_split, r2_tied_split_b, r2_tied_split_c appended to SETS; ORDER starts with r2_tied_split_c, r2_tied_split_b, r2_tied_split (later pass first, as split4, split3, split2)",
+   "ops/replicate_agreement.py: run with the sets of the live record plus pilot_mu03_r2GrN (report only)",
+   "not patched: ops/obs01_batch.py (its tag rule already covers a set whose name starts with pilot_mu03), ops/surrogate_fit.py (estimator refresh, a later step), the platform audit programs h59 / h62 / h57 (the QA owner's)"
+  ],
+  "rule_for_designs_outside_r1": "mirror tables against the live tables of the same commit. A design that shares no design signature with a case of r1: every field its record had must be equal, except fields that are a rank or a count over all designs (shear_rank, added hp_ columns, _meta), which are listed. The four designs named above: every difference is listed with its cause. A difference of any other kind stops the score.",
+  "live_merge": "left as a decision for the PI and the main line, with the mirror difference list as its evidence"
+ },
+ "known_before_the_read_from_the_chain_code": [
+  "No design of r1 can reach the final class PASS in this round: since PI 2026-12-11 (pending item 42) the chain requires an 8-cycle record for PASS, and the new-design runner does not cover the 8-cycle stage. The primary metric (passing-novel designs per design proposed) is therefore 0 for every arm by construction. It is reported as such. The class before that gate ([觀測]/cycles-not-run) is reported as \"passes every single-motion gate, 8 cycles not run\"; it is descriptive and is not counted as passing.",
+  "fric_compare.py scans stopped insertions only in the sets physio_fric3 and physio_relG. The three stopped insertions of r1 (p166, p167, p169) get no friction record, so the chain may label R-04 / R-05 as \"friction not run\". The report words them from the triage (insertion not computable).",
+  "a mu 0.3 window that reached no evaluation point takes no slot in fric_compare.py; a design of r1 with no usable window has no friction record. The score reads only the usable flags and the class, which this does not change."
+ ],
+ "score": "ops/r2_round.py score r1 is run from the mirror (it reads results/method/mu_req_field.csv and results/method/fric/verdicts.json of the mirror) after the gap rule of D-20261224-43 is corrected and read by the auditor; its output files are copied into the batch folder unchanged, and the mirror tables it read are stored under results/round2/chain_r1/.",
+ "not_changed": "arms, metrics, comparisons, card outcome rule, floor, claim rule"
+}
