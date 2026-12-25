@@ -1,0 +1,75 @@
+{
+ "time": "2026-12-25 16:10:26",
+ "batch": "r1",
+ "mirror": "/raid/jupyter-alz.ee09/projects/claude-work/r2_chain_mirror_r1",
+ "commit": "c5491399520623144645d86cfc8b18d6da24d792",
+ "live_tables_equal_commit": true,
+ "patch": [
+  {
+   "file": "ops/fric_compare.py",
+   "old": "'pilot_mu03rN', 'pilot_mu03GrN', 'pilot_mu03r', 'pilot_mu03Gr')   # physio_relG (PI 2026-11-10, issue 2 option a)",
+   "new": "'pilot_mu03rN', 'pilot_mu03GrN', 'pilot_mu03r', 'pilot_mu03Gr', 'pilot_mu03_r2GrN')   # physio_relG (PI 2026-11-10, issue 2 option a)"
+  },
+  {
+   "file": "ops/fric_compare.py",
+   "old": "MU03_SETS = ('pilot_mu03rN', 'pilot_mu03GrN', 'pilot_mu03r', 'pilot_mu03Gr')",
+   "new": "MU03_SETS = ('pilot_mu03rN', 'pilot_mu03GrN', 'pilot_mu03r', 'pilot_mu03Gr', 'pilot_mu03_r2GrN')"
+  },
+  {
+   "file": "ops/fric_compare.py",
+   "old": "NEWTON_SETS = ('pilot_mu03rN', 'pilot_mu03GrN');",
+   "new": "NEWTON_SETS = ('pilot_mu03rN', 'pilot_mu03GrN', 'pilot_mu03_r2GrN');"
+  },
+  {
+   "file": "ops/fric_compare.py",
+   "old": "PROCESS['pilot_mu03r'] = PROCESS['physio_fric5'];",
+   "new": "PROCESS['pilot_mu03_r2GrN'] = PROCESS['physio_relG']; WINDOW_LAW['pilot_mu03_r2GrN'] = 'stick memory (patch 6+7)'; WINDOW_DRIVE['pilot_mu03_r2GrN'] = WINDOW_DRIVE['physio_fric5r']; PROCESS['pilot_mu03r'] = PROCESS['physio_fric5'];"
+  },
+  {
+   "file": "ops/fric_compare.py",
+   "old": "'pilot_mu03rN', 'pilot_mu03GrN', 'pilot_mu03r', 'pilot_mu03Gr')   # stick-memory-law sets",
+   "new": "'pilot_mu03rN', 'pilot_mu03GrN', 'pilot_mu03r', 'pilot_mu03Gr', 'pilot_mu03_r2GrN')   # stick-memory-law sets"
+  },
+  {
+   "file": "ops/e07_batch.py",
+   "old": "'pilot_g56Grdt', 'pilot_g56Gr', 'pilot_rel49Gr'); RANK",
+   "new": "'pilot_g56Grdt', 'pilot_g56Gr', 'pilot_rel49Gr', 'pilot_mu03_r2GrN'); RANK"
+  },
+  {
+   "file": "ops/e07_batch.py",
+   "old": "'pilot_mu03Gr', 'pilot_g56Grdt', 'pilot_g56Gr', 'pilot_rel49Gr') else 'absolute rigid joint",
+   "new": "'pilot_mu03Gr', 'pilot_g56Grdt', 'pilot_g56Gr', 'pilot_rel49Gr', 'pilot_mu03_r2GrN') else 'absolute rigid joint"
+  },
+  {
+   "file": "ops/collect_split.py",
+   "old": "SETS = ('physio_rot_split2', 'physio_rot_split3', 'physio_rot_split4')",
+   "new": "SETS = ('physio_rot_split2', 'physio_rot_split3', 'physio_rot_split4', 'r2_tied_split', 'r2_tied_split_b', 'r2_tied_split_c')"
+  },
+  {
+   "file": "ops/collect_split.py",
+   "old": "ORDER = ('physio_rot_split4',",
+   "new": "ORDER = ('r2_tied_split_c', 'r2_tied_split_b', 'r2_tied_split', 'physio_rot_split4',"
+  }
+ ],
+ "program_sha256_live": {
+  "ops/collect_split.py": "81ead91f7a5079f8ba2cdfb6a4259b4294813828b1a5d591411d30ce309071a8",
+  "ops/e07_batch.py": "e9c9b0686f1d2d510044bb6c733386688a6d9eeec61a309b66853a8cfe1645cc",
+  "ops/fric_compare.py": "31e35a0799ea7b34df10689b4f31cbc3d84fe82c888b8d1a18b44dc5406cf6c4"
+ },
+ "program_sha256_mirror": {
+  "ops/collect_split.py": "fb2a6f780b534bb7e2351230162feb1dd71f95dacfdaede865f23564edb061ea",
+  "ops/e07_batch.py": "6bc332f5e0b0bd7d673918c7c29056495be79f749e9f290502b74548747aed34",
+  "ops/fric_compare.py": "943b14c80b509f5d825dccf18957e74e9a4369e06dd76799995b4f2f3bcc8ceb"
+ },
+ "table_sha256_live": {
+  "results/method/fric/verdicts.json": "9eed5fc759dc6aa3757d394971c60968f3b474cbd3a46d56bdb7be06b5858744",
+  "results/method/fric/compare.json": "1b96b65bdd331cd7f5b6c680597dba9fbcfdadb312947d3798c43e8f9d52aa57",
+  "results/method/fric/e07_verdicts.json": "5f60a7eedfd0a336d51a76aac8ba66f9fe440ebde5b5ec4f4a7fafdc8babda1f",
+  "results/method/fric/compression_under_friction.json": "138268296243e1d423e8457757b2a47218df94ff89d66ae0c893b46942ba2cfc",
+  "results/method/split/best_by_design_merged.json": "0e5c72857a41e89039d76e7e2482234c43a1307af76ad0ee05af82185cc5868f",
+  "results/method/split/comp_by_design_merged.json": "3a4496a7c1b758a22a1f8e9f928b36e60dcc6019a28e2924d4329a51299b45ce",
+  "results/method/split/verdict_classes_merged.json": "0041363f05fe369e1d0512dcb4076fc10bfac98a0ed9cccdafa44f13bd939521",
+  "results/method/mu_req_field.csv": "e97d49b89b715d20037ce4374d4ea553021ad25fb96b7304ff7cab0fc1fa7b1d",
+  "results/method/slipout/slipout_sheet.json": "b1d4b14ba5802f78386737040c1411c41a14dc5c4cb9b1e2aadfa1d7d1dd5338"
+ }
+}

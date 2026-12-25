@@ -360,7 +360,8 @@ def run_gaps(C, T, root=None):
       never started          no started_at in any run folder (the case starter refused the start, no idle cores, or no lane has taken the case yet)
       no end record          started; neither a resources file nor a marker of the time limit (still running, or interrupted)
       window case not built  the insertion ended normally and its window case does not exist
-      tied split deck not built  the tied first stage ended normally and the second-stage deck does not exist
+      tied split deck not built  the tied first stage ended (normally, or with a solver error but with C3pot.txt and physio_schedule.json, from which the lane builds
+                             the second stage) and the second-stage deck does not exist; a first stage that left neither file is an outcome of the design
       window never started / window without end record
       first-stage deck missing   a case id of the design has no deck in the tied first-stage set, or (not a twin) in the insertion set: without this state
                                  such a case would be read as "no pass" of its design (audit finding D-20261223-88, third point)
@@ -378,8 +379,11 @@ def run_gaps(C, T, root=None):
     for d in T['designs']:
         for h, p in d['case_ids'].items():
             rt = one(C['sets']['tied_prerun'], p, 'tied prerun'); one(C['sets']['tied_split'], p, 'tied split'); lt = os.path.join(rt, 'case.log') if rt else ''
-            if rt and os.path.exists(lt) and 'N O R M A L   T E R M I N A T I O N' in open(lt, errors='ignore').read()[-4000:] and not os.path.exists(os.path.join(R, C['sets']['tied_split'], p, 'case.feb')):
-                out.append(dict(case=p, set=C['sets']['tied_split'], kind='tied split', state='tied split deck not built'))      # the first stage ended normally and its second stage has no deck (audit finding D-20261223-72)
+            # the lane builds the second stage from an ended first stage whether it ended normally or with a solver error (the usual end of the moment-driven run): what
+            # counts is that the run left C3pot.txt and physio_schedule.json, which the amplitude rule reads (audit findings D-20261223-72 and D-20261224-43)
+            feeds = bool(rt) and ((os.path.exists(lt) and 'N O R M A L   T E R M I N A T I O N' in open(lt, errors='ignore').read()[-4000:]) or all(os.path.exists(os.path.join(rt, f)) for f in ('C3pot.txt', 'physio_schedule.json')))
+            if feeds and not os.path.exists(os.path.join(R, C['sets']['tied_split'], p, 'case.feb')):
+                out.append(dict(case=p, set=C['sets']['tied_split'], kind='tied split', state='tied split deck not built'))
             if d['kind'] == 'twin': continue
             r = one(C['sets']['insertion'], p, 'insertion'); lg = os.path.join(r, 'case.log') if r else ''
             if not r or os.path.exists(os.path.join(r, 'TIME_CAP_insertion')) or not os.path.exists(lg) or 'N O R M A L   T E R M I N A T I O N' not in open(lg, errors='ignore').read()[-4000:]: continue
@@ -514,6 +518,12 @@ def selftest():
         D2 = [dict(kind='twin', case_ids={'0.5': 'p910'}), dict(kind='design', case_ids={'0.8': 'p911'}), dict(kind='design', case_ids={'0.8': 'p912'}), dict(kind='design', case_ids={'0.8': 'p913'})]
         g2 = sorted((x['case'], x['set'], x['state']) for x in run_gaps(Cg, dict(designs=D2), R))
         c['a_refused_start_of_the_second_stage_and_a_missing_deck_are_gaps'] = g2 == [('p910', 'ts', 'never started'), ('p911', 'win', 'window never started'), ('p911', 'win', 'window never started'), ('p912', 'win', 'window without end record (running or interrupted)'), ('p913', 'ins', 'first-stage deck missing'), ('p913', 'tp', 'first-stage deck missing')]
+        # audit finding D-20261224-43: the first stage of p914 ended with a solver error and left what the second stage is built from; no second-stage deck = a gap.
+        # p915: the same and its second stage ran to an end = no gap. p908 (error end, nothing left for the second stage) stays an outcome.
+        for q in ('p914', 'p915'): mk(f'tp/{q}/case.feb'); mk(f'tp/{q}_gpu3/started_at'); mk(f'tp/{q}_gpu3/resources.json'); mk(f'tp/{q}_gpu3/case.log', er); mk(f'tp/{q}_gpu3/C3pot.txt'); mk(f'tp/{q}_gpu3/physio_schedule.json')
+        mk('ts/p915/case.feb'); mk('ts/p915_gpu3/started_at'); mk('ts/p915_gpu3/resources.json')
+        g3 = sorted((x['case'], x['set'], x['state']) for x in run_gaps(Cg, dict(designs=[dict(kind='twin', case_ids={'0.8': 'p914', '0.5': 'p915'}), dict(kind='twin', case_ids={'0.5': 'p908'})]), R))
+        c['an_error_ended_first_stage_that_feeds_the_second_stage_and_has_no_deck_is_a_gap'] = g3 == [('p914', 'ts', 'tied split deck not built')]
         st2 = [lane_state(Cg, d, R) for d in D2]; pl2 = [lane_plan(s_, lane_rest(Cg, d, s_, R)) for d, s_ in zip(D2, st2)]
         c['the_first_stage_states_are_unchanged_and_the_second_stage_is_for_a_start_by_hand'] = (st2[0]['tied'], st2[1]['friction'], st2[2]['friction']) == ('ended', 'ended', 'ended') and pl2[:3] == [(None, ['tied']), (None, ['friction']), (None, [])] \
             and [lanes_left(Cg, d, R) for d in D2[:3]] == [1, 1, 0]
