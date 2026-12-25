@@ -12,7 +12,7 @@ NET_FACTOR = 2.0       # the FEBio wall time of the settled designs must exceed 
 MIN_ANSWERED = 24      # per quantity: fewer test windows with a FEBio value and a gpufe answer than this -> the guards are not tested
 MU_SCOPE = '0.3'       # friction coefficient of the production verdict and of every guard-setting window: a window of another value is listed, not tested
 BREAKER = 3            # this many windows in a row (run order of one lane) that end without an answer for a cause other than the machine: no new run
-QUANTITY = dict(extension='post_mm', flexion='u_h_mm'); GUARD = dict(extension=G_POST, flexion=G_U)
+QUANTITY = dict(extension='post_mm', flexion='u_h_mm'); GUARD = dict(extension=G_POST, flexion=G_U); LIMIT = dict(extension=LIM_POST, flexion=LIM_U)
 ENVIRONMENT = re.compile(r'No space left on device|Disk quota exceeded|Input/output error|PermissionError', re.I)   # the machine's doing, like MACHINE
 
 
@@ -60,14 +60,22 @@ def under_read(w):
     return w['febio'] - w['gpufe']
 
 
+def room(w):
+    """the under-read a window may have before its guard is used up: the guard, plus the distance of the FEBio value
+    above the limit (amendment 1 of the registration). The guard is the bound of the under-read AT the limit; the
+    under-read grows with the FEBio value, and a window above the limit is let through wrongly only when the under-read
+    exceeds the guard plus that distance. Below the limit the room is the guard itself."""
+    return GUARD[w['window']] + max(0.0, w['febio'] - LIMIT[w['window']])
+
+
 def guard_test(wins):
-    """-> (windows whose under-read exceeds the guard of their quantity, number of tested windows per window kind)"""
+    """-> (windows whose under-read exceeds their room, number of tested windows per window kind)"""
     over = []; n = dict(extension=0, flexion=0)
     for w in wins:
         u = under_read(w)
         if u is None: continue
         n[w['window']] += 1
-        if u > GUARD[w['window']]: over.append(f"{w['design']} {w['window']}: under-read {u:.4f} mm > {GUARD[w['window']]} mm")
+        if u > room(w): over.append(f"{w['design']} {w['window']}: under-read {u:.4f} mm > {room(w):.4f} mm (guard {GUARD[w['window']]} mm, FEBio value {w['febio']:.4f} mm)")
     return over, n
 
 
@@ -107,6 +115,9 @@ def selftest():
     W = lambda w, fe, gp, st='answer', d='x': dict(design=d, window=w, state=st, febio=fe, gpufe=gp)
     assert under_read(W('flexion', 0.9, 0.85)) is not None and under_read(W('flexion', None, 0.85)) is None and under_read(W('flexion', 0.9, None, 'no answer')) is None
     assert guard_test([W('extension', 0.45, 0.3905), W('flexion', 0.9, 0.7805)])[0] == [] and len(guard_test([W('extension', 0.45, 0.3895)])[0]) == 1 and len(guard_test([W('flexion', 0.9, 0.7795)])[0]) == 1
+    assert abs(room(W('extension', 0.30, 0.3)) - 0.06) < 1e-12 and abs(room(W('extension', 0.598, 0.5)) - 0.208) < 1e-12 and abs(room(W('flexion', 0.9, 0.8)) - 0.12) < 1e-12 and abs(room(W('flexion', 1.05, 0.9)) - 0.17) < 1e-12
+    assert guard_test([W('extension', 0.813, 0.74), W('extension', 0.598, 0.395), W('flexion', 1.05, 0.89)])[0] == []          # above the limit: an under-read above the guard that leaves the window on the right side
+    assert len(guard_test([W('extension', 0.598, 0.385)])[0]) == 1 and len(guard_test([W('flexion', 1.05, 0.87)])[0]) == 1      # above the limit and read below limit - guard
     assert under_read(dict(W('extension', 0.5, 0.3), in_scope=False)) is None and under_read(dict(W('extension', 0.5, 0.3), in_scope=True)) is not None
     assert guard_test([dict(W('extension', 0.5, 0.3), in_scope=False)]) == ([], dict(extension=0, flexion=0))          # a window outside the scope is not tested
     assert guard_test([W('extension', 0.30, 0.40), W('flexion', 0.5, 0.9)])[0] == []                                    # an over-read never fails the guard test

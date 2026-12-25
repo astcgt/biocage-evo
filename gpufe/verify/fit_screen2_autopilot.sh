@@ -53,9 +53,16 @@ gate() {      # before every stage
   say "gate ok at $(git -C "$ROOT" rev-parse --short HEAD) (preflight: no failure)"
 }
 frozen() {    # gate 3: the frozen paths equal the commit of the first start
-  local c; c=$(cat "$S/START_COMMIT" 2>/dev/null) || return 1
-  git -C "$ROOT" diff --quiet "$c" -- gpufe ':(exclude)gpufe/verify' && git -C "$ROOT" diff --quiet "$c" -- gpufe/verify/v20_window.py gpufe/verify/fit_screen_rule.py gpufe/verify/fit_screen2_rule.py methods/e03_mu_req.py methods/e04_dislocation.py common/xplt.py && return 0
-  touch "$S/FROZEN_CHANGED"; say "FROZEN_CHANGED: a frozen path differs from the start commit $c (gate 3: the registration is void); nothing more is started"; return 1
+  local c rc i; c=$(cat "$S/START_COMMIT" 2>/dev/null) || { say "the start commit could not be read: nothing is started (no void)"; return 1; }
+  for i in 1 2 3; do      # git diff --quiet: 0 = equal, 1 = a difference, any other code = git itself failed (tried again, never read as a difference)
+    git -C "$ROOT" diff --quiet "$c" -- gpufe ':(exclude)gpufe/verify'; rc=$?
+    [ $rc -eq 0 ] && { git -C "$ROOT" diff --quiet "$c" -- gpufe/verify/v20_window.py gpufe/verify/fit_screen_rule.py gpufe/verify/fit_screen2_rule.py methods/e03_mu_req.py methods/e04_dislocation.py common/xplt.py; rc=$?; }
+    [ $rc -le 1 ] && break; sleep 20
+  done
+  [ $rc -eq 0 ] && return 0
+  if [ $rc -eq 1 ]; then touch "$S/FROZEN_CHANGED"; say "FROZEN_CHANGED: a frozen path differs from the start commit $c (gate 3: the registration is void); nothing more is started"
+  else say "the frozen paths could not be compared (git exit $rc, three tries): nothing more is started; this is NOT a difference and no void"; fi
+  return 1
 }
 names() { $PY fit_screen2_lists.py order $ARGS | $PY -c "import sys, json; print(' '.join(json.load(sys.stdin)['$1']))"; }
 half() {      # $1 = lane a or b: its designs one after the other

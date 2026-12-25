@@ -16,8 +16,10 @@ Rule (written before any run of a test design):
   under-read     = FEBio value - gpufe value of the window's own quantity (extension: posterior displacement; flexion:
                    horizontal displacement), each code at its own evaluation point; for every test window with a FEBio
                    value, a gpufe answer and a deck inside the scope (friction coefficient MU_SCOPE, read from the deck;
-                   a window of another value is run and listed, not tested and not counted). Guard exceeded = an under-read above the guard of its quantity
-                   (extension G_POST, flexion G_U). An over-read (gpufe above FEBio) never exceeds a guard.
+                   a window of another value is run and listed, not tested and not counted). Guard exceeded = an under-read above the
+                   room of the window: the guard of its quantity (extension G_POST, flexion G_U) plus the distance of the
+                   FEBio value above the limit, zero below the limit (amendment 1 of the registration: the guard is the
+                   bound of the under-read at the limit). An over-read (gpufe above FEBio) never exceeds a guard.
 Verdict, in this order: 不通過 when there is an unsafe settle; 不通過 when a guard is exceeded; 算不出 when a counted design
 has a window 'not run'; 無法判定 when fewer than MIN_ANSWERED windows of one kind were tested against their guard; 通過
 when the FEBio wall time of the settled designs (parent run + both windows, fit_cost.json) is more than NET_FACTOR times
@@ -79,7 +81,7 @@ for p in O:
         mu = sorted(set(re.findall(r'<fric_coeff[^>]*>([^<]+)<', open(os.path.join(AL, fw['deck'])).read())))
         wn = dict(design=p, window=w, state=st[w][0], quantity=q, febio=fw[q], gpufe=gv, febio_point=fw['eval_point'], febio_verdict=d['verdict'], deck_set=fw['set'], friction_coefficient=mu, in_scope=(mu == [R.MU_SCOPE]),
                   stop=[str(run.get('stop'))[:80] for run, _ in pair if run is not None])
-        wn['under_read'] = under_read(wn); wn['guard'] = GUARD[w]; wins.append(wn)
+        wn['under_read'] = under_read(wn); wn['guard'] = GUARD[w]; wn['room'] = None if wn['febio'] is None else R.room(wn); wins.append(wn)
     e, f = st['extension'], st['flexion']; both = e[1] is not None and f[1] is not None
     rows.append(dict(design=p, family=R.family(d), febio_verdict=d['verdict'], ext_state=e[0], fle_state=f[0], gpufe_post_max=max(e[1], f[1]) if both else None,
                      gpufe_u_h_max=max(e[2], f[2]) if both else None, settled=settle(e, f), febio_design_wall_s=(cost.get(p) or {}).get('febio_design_wall_s'),
@@ -93,8 +95,10 @@ def stats(w):
     T = [x for x in wins if x['window'] == w and x['under_read'] is not None]
     if not T: return None
     u = np.array([x['under_read'] for x in T]); k = int(u.argmax()); lim = LIM_POST if w == 'extension' else LIM_U
+    m = np.array([x['room'] - x['under_read'] for x in T]); j = int(m.argmin())
     return dict(n=len(T), guard=GUARD[w], largest_under_read=float(u.max()), largest_under_read_design=T[k]['design'], largest_under_read_febio=T[k]['febio'],
-                room_to_guard=float(GUARD[w] - u.max()), median=float(np.median(u)), largest_over_read=float(max(0.0, -u.min())),
+                smallest_margin=float(m.min()), smallest_margin_design=T[j]['design'], smallest_margin_febio=T[j]['febio'], n_febio_above_limit=sum(1 for x in T if x['febio'] > lim),
+                largest_under_read_below_limit=(lambda L: float(max(L)) if L else None)([x['under_read'] for x in T if x['febio'] <= lim]), median=float(np.median(u)), largest_over_read=float(max(0.0, -u.min())),
                 n_febio_within_0p15_of_limit=sum(1 for x in T if abs(x['febio'] - lim) <= 0.15), by_family={k2: sum(1 for x in T if D[x['design']] and R.family(D[x['design']]) == k2) for k2 in ('g56', 'mu03', 'mu03N', 'physio', 'other')})
 
 
