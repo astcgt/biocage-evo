@@ -91,6 +91,17 @@ def model_name(R, label):
     return label
 
 
+def adviser_off(command):
+    """True when a role command line switches the adviser model off: an item "--settings" followed by a JSON object whose key advisorModel is the EMPTY string
+    (tested 2026-12-25 at the medium and the large tier: the empty string removes the adviser from the tools of the process; null does not, and a name sets one)"""
+    for i, a in enumerate(command[:-1]):
+        if a != '--settings': continue
+        try: v = json.loads(command[i + 1])
+        except (ValueError, TypeError): continue
+        if isinstance(v, dict) and v.get('advisorModel', None) == '': return True
+    return False
+
+
 def runner():
     """the role command line of this machine: roles/role_runner.local.json (not tracked) = {"command": [..., "{prompt}", ..., "{model}", ..., "{tools}", ...],
     "drop_env": [names of environment variables a nested role process must not inherit], "tiers": {"small": .., "medium": .., "large": ..}}
@@ -99,7 +110,7 @@ def runner():
     f = os.path.join(EVO, 'roles/role_runner.local.json')
     if not os.path.exists(f): raise SystemExit('no roles/role_runner.local.json: write the role command line and the model name of each tier there (see the docstring of runner() in ops/r2_ideation.py)')
     R = rd(f)
-    if not any('advisorModel' in str(a) for a in R.get('command', [])):      # 2026-12-25: an account setting gave every role process an adviser model (a second, larger model); two of three rehearsal ideas were written with its advice
+    if not adviser_off(R.get('command', [])):      # 2026-12-25: an account setting gave every role process an adviser model (a second, larger model); two of three rehearsal ideas were written with its advice
         raise SystemExit('roles/role_runner.local.json: the command line does not switch the adviser model off for role processes. Add the two items "--settings" and \'{"advisorModel": ""}\' to "command" '
                          '(a role process is of ONE tier; the isolation step also fails a session that paid a second model).')
     return R
@@ -320,6 +331,21 @@ def second_models(log, helper='local'):
     return [round(float(u.get('costUSD') or 0), 3) for k, u in usage.items() if isinstance(u, dict) and (u.get('costUSD') or 0) > 0 and not same(k, own) and not same(k, helper)]
 
 
+def one_tier_of(log):
+    """violations of the one-tier rule for a role process that is NOT isolated (senior, mentor: they read the repositories and may search the web with their own tools):
+    a tool run by the service (a block of type server_tool_use in the session log, such as a second model asked for advice), or a second paid model"""
+    srv = set()
+    for line in open(log, errors='replace'):
+        if 'server_tool_use' not in line: continue
+        try: e = json.loads(line)
+        except ValueError: continue
+        for b in ((e.get('message') or {}).get('content') or []) if isinstance(e, dict) and e.get('type') == 'assistant' else []:
+            if isinstance(b, dict) and b.get('type') == 'server_tool_use': srv.add(str(b.get('name')))
+    bad = [f'{n}: a tool run by the service' for n in sorted(srv)]; sm = second_models(log)
+    if sm: bad.append(f'a second model was paid for in this session ({len(sm)} model(s), {sum(sm):.2f} USD): the process is not of one tier')
+    return bad
+
+
 def _strings(o):
     if isinstance(o, str): yield o
     elif isinstance(o, dict):
@@ -352,8 +378,15 @@ def isolation(batch):
     for f in sorted(glob.glob(os.path.join(B, 'ideas/I-*.meta.json'))) + sorted(glob.glob(os.path.join(B, 'tags/I-*.json'))) + sorted(glob.glob(os.path.join(B, 'tags_spec/I-*.json'))):
         m = rd(f); m = m.get('process', m); log = os.path.join(EVO, m['log']); r = dict(process=os.path.basename(log), role=m['role'], folder=m['cwd'], outside_repositories=not any(os.path.realpath(m['cwd']).startswith(os.path.realpath(x) + os.sep) for x in (EVO, PLAT)))
         r.update(isolation_of(log, m['cwd']) if os.path.exists(log) else dict(tool_calls=None, violations=['no session log'])); r['ok'] = r['outside_repositories'] and not r['violations']; rows.append(r)
-    res = dict(written=now(), processes=len(rows), ok=sum(r['ok'] for r in rows), failed=[r for r in rows if not r['ok']], rows=rows, passed=bool(rows) and all(r['ok'] for r in rows),
-               rule='naive and tagger processes: folder outside both repositories, no web tool, no tool run by the service, no second paid model, no path outside the own folder in any tool input (read from the session logs)')
+    tier = []      # senior and mentor are not isolated; the one-tier rule (amendment 2026-12-25d) holds for them too
+    for f in (os.path.join(B, 'senior.process.json'), os.path.join(B, 'mentor.process.json')):
+        if not os.path.exists(f): continue
+        m = rd(f); log = os.path.join(EVO, m['log']); v = one_tier_of(log) if os.path.exists(log) else ['no session log']
+        tier.append(dict(process=os.path.basename(log), role=m['role'], violations=v, ok=not v))
+    res = dict(written=now(), processes=len(rows), ok=sum(r['ok'] for r in rows), failed=[r for r in rows if not r['ok']] + [r for r in tier if not r['ok']], rows=rows, one_tier_rows=tier,
+               passed=bool(rows) and all(r['ok'] for r in rows) and all(r['ok'] for r in tier),
+               rule='naive and tagger processes: folder outside both repositories, no web tool, no tool run by the service, no second paid model, no path outside the own folder in any tool input (read from the session logs). '
+                    'Senior and mentor processes (rows one_tier_rows): no tool run by the service, no second paid model')
     dump(res, os.path.join(B, 'isolation.json')); print(f"isolation: {res['ok']} of {res['processes']} processes clean"); return res
 
 
@@ -431,6 +464,14 @@ def selftest():
         open(bad, 'w').write(start + okw + json.dumps(dict(type='result', modelUsage={'tier-model-x': dict(costUSD=0.2), 'helper-model': dict(costUSD=0.002)})) + '\n')
         c['isolation_catches_a_service_tool_and_a_second_paid_model_and_accepts_the_helper_model'] = bool(v10) and bool(v11) and not v12 and second_models(bad, helper='helper-model') == [] and second_models(bad, helper=None) == [0.002]
         c['isolation_catches_connectors_and_skills'] = len(v6) == 2
+        open(bad, 'w').write(start + ev('WebSearch', dict(query='x')) + ev('Read', dict(file_path=os.path.join(EVO, 'docs/PLAN.md'))) + json.dumps(dict(type='result', usage=dict(server_tool_use=dict(web_search_requests=0)), modelUsage={'tier-model-x': dict(costUSD=1.5)})) + '\n'); t1 = one_tier_of(bad)
+        open(bad, 'w').write(start + json.dumps(dict(type='assistant', message=dict(content=[dict(type='server_tool_use', name='advisor', input={})]))) + '\n'); t2 = one_tier_of(bad)
+        open(bad, 'w').write(start + json.dumps(dict(type='result', modelUsage={'tier-model-x': dict(costUSD=1.5), 'other-model-y': dict(costUSD=0.9)})) + '\n'); t3 = one_tier_of(bad)
+        c['one_tier_rule_for_senior_and_mentor_accepts_own_web_search_and_repository_reads_and_catches_a_service_tool_and_a_second_paid_model'] = not t1 and len(t2) == 1 and len(t3) == 1
+        base = ['prog', '-p', '{prompt}', '--model', '{model}']
+        c['role_command_line_must_switch_the_adviser_off_with_an_empty_string'] = (adviser_off(base + ['--settings', '{"advisorModel": ""}']) and adviser_off(base + ['--settings', '{"x": 1, "advisorModel": ""}', '--verbose'])
+            and not adviser_off(base) and not adviser_off(base + ['--settings', '{"advisorModel": null}']) and not adviser_off(base + ['--settings', '{"advisorModel": "some-model"}'])
+            and not adviser_off(base + ['--note', 'advisorModel']) and not adviser_off(base + ['--settings']) and not adviser_off(base + ['--settings', 'not json']))
         # lot rule on made-up candidates: 12 candidates, 4 tags, 5 beyond the floor
         cands = [dict(idea_id=f'I-{i:02d}', tag=f't{i % 4}', beyond_floor=i in (1, 2, 3, 5, 9)) for i in range(1, 13)]; pk = draw_lot(cands, 7, 3, 5); sel = [x for x in cands if x['idea_id'] in pk]
         cnt = [sum(1 for x in sel if x['tag'] == f't{k}') for k in range(4)]
