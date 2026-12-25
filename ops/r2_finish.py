@@ -102,10 +102,13 @@ def chain_job(b, kind):
         res.update(rc=0, step='skipped', tail='a real chain job was queued before this rehearsal got its turn', ended=now()); json.dump(res, open(fp(b, f'chain_{kind}.rc'), 'w'), indent=1); return 0
     lk = mirror_lock(b)
     try:
-        for step, cmd in (('run', [sys.executable, 'ops/r2_chain_mirror.py', b, 'run', '2']), ('diff', [sys.executable, 'ops/r2_chain_mirror.py', b, 'diff']), ('marks', [sys.executable, 'ops/r2_chain_mirror.py', b, 'marks'])):
-            res['step'] = step; rc, tail = sh(cmd, fp(b, f'chain_{kind}_{step}.out')); res['tail'] = tail[-300:]
-            if rc: res['rc'] = rc; break
-        else: res['rc'] = 0
+        if kind == 'rehearsal' and any(os.path.exists(fp(b, f'chain_{k}.queued')) for k in KINDS):      # asked again with the lock in hand: a real chain job may have been queued while this rehearsal waited for the lock (audit addendum 2026-12-25a)
+            res.update(rc=0, step='skipped', tail='a real chain job was queued while this rehearsal waited for the mirror lock')
+        else:
+            for step, cmd in (('run', [sys.executable, 'ops/r2_chain_mirror.py', b, 'run', '2']), ('diff', [sys.executable, 'ops/r2_chain_mirror.py', b, 'diff']), ('marks', [sys.executable, 'ops/r2_chain_mirror.py', b, 'marks'])):
+                res['step'] = step; rc, tail = sh(cmd, fp(b, f'chain_{kind}_{step}.out')); res['tail'] = tail[-300:]
+                if rc: res['rc'] = rc; break
+            else: res['rc'] = 0
     finally:
         lk.close(); res['ended'] = now(); json.dump(res, open(fp(b, f'chain_{kind}.rc.tmp'), 'w'), indent=1); os.replace(fp(b, f'chain_{kind}.rc.tmp'), fp(b, f'chain_{kind}.rc'))
     return res['rc']

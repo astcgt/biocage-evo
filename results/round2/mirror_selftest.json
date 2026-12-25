@@ -1,5 +1,5 @@
 {
- "time": "2026-12-25 17:14:38",
+ "time": "2026-12-25 22:09:10",
  "program": "ops/r2_chain_mirror.py",
  "checks": [
   {
@@ -63,9 +63,69 @@
     }
    ],
    "ok": true
+  },
+  {
+   "check": "whole check on stand-in tables: batch rows, the shared-signature design, ranks, counts and the cut list pass",
+   "got": [],
+   "want": "pass",
+   "ok": true
+  },
+  {
+   "check": "the list cut by a statistic over all designs is LISTED with the outside design that entered it",
+   "got": {
+    "key": "false_fail_candidates",
+    "cause": "a count or a statistic over all designs, or a list cut by one",
+    "outside_designs_only_in_the_mirror_value": [
+     "p003"
+    ],
+    "outside_designs_only_in_the_live_value": []
+   },
+   "want": "p003 named",
+   "ok": true
+  },
+  {
+   "check": "a top-level list that differs by batch rows only, and one that differs by the shared-signature design only, are told apart",
+   "got": [
+    "rows of the batch only",
+    "only designs that share a design signature with a case of the batch (pooled by ops/collect_split.py)"
+   ],
+   "want": "batch only / shared signature",
+   "ok": true
+  },
+  {
+   "check": "a table missing in the mirror stops the check",
+   "got": [
+    "results/method/fric/verdicts.json: table missing in the mirror"
+   ],
+   "want": "stop naming table missing in the mirror",
+   "ok": true
+  },
+  {
+   "check": "an outside design that enters a top-level list of the class table stops the check",
+   "got": [
+    "results/method/split/verdict_classes_merged.json: top-level key friction_grey"
+   ],
+   "want": "stop naming top-level key friction_grey",
+   "ok": true
+  },
+  {
+   "check": "an outside design that leaves a top-level list which is not a statistic over all designs stops the check",
+   "got": [
+    "results/method/fric/compression_under_friction.json: top-level key all_designs_not_holding"
+   ],
+   "want": "stop naming top-level key all_designs_not_holding",
+   "ok": true
+  },
+  {
+   "check": "outside designs in another order in the ranking list of the class table stop the check",
+   "got": [
+    "results/method/split/verdict_classes_merged.json: top-level key shear_ranking"
+   ],
+   "want": "stop naming top-level key shear_ranking",
+   "ok": true
   }
  ],
- "passed": 8,
- "of": 8,
+ "passed": 15,
+ "of": 15,
  "pass": true
 }

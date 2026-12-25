@@ -29,7 +29,7 @@ lock on <mirror>/mirror.lock and wait for it (R2_MIRROR_LOCK_HELD=1 in the envir
 To build again (a new patch line): remove the mirror folder by hand, then `build`.
 
 usage: python ops/r2_chain_mirror.py <batch> build | run [workers] | diff | marks | score [provisional] | status      |      python ops/r2_chain_mirror.py selftest"""
-import csv, glob, hashlib, json, os, shutil, subprocess, sys, time
+import csv, glob, hashlib, json, os, re, shutil, subprocess, sys, time
 
 EVO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PLAT = os.path.join(os.path.dirname(EVO), 'biocage_simulation_test_oct2026')
@@ -55,6 +55,11 @@ TABLES = ('results/method/fric/verdicts.json', 'results/method/fric/compare.json
           'results/method/mu_req_field.csv', 'results/method/slipout/slipout_sheet.json')
 RANK_FIELDS = {'shear_rank'}          # a rank over all designs: it moves when designs are added. NOT screening_rank of the slip-out sheet: that is the design's own tied value (audit D-20261225-9)
 COPY = ('ops', 'methods', 'common', 'config.json', 'results/method', 'results/round2')
+DIFF_RULE = '2026-12-25e'      # version of the difference check; `score` refuses a difference list made by another version (audit addendum 2026-12-25a: a list made before a correction must be made again)
+HEADER = ('_meta', 'meta')
+ALL_DESIGNS_KEYS = {           # top-level keys of a table that are a count or a statistic over ALL designs, or a list cut by such a statistic: they move when designs are added. Listed, never a stop.
+    'results/method/fric/compression_under_friction.json': ('time', 'n_windows', 'n_errors', 'n_designs', 'friction_minus_tied', 'false_fail_candidates'),
+}                              # false_fail_candidates: ops/fric_compression.py cuts that list with the smallest friction-minus-tied difference over all designs. Any other top-level key must be equal for the designs outside the batch.
 
 
 def mdir(b): return os.path.join(os.path.dirname(EVO), f'r2_chain_mirror_{b}')
@@ -158,6 +163,44 @@ def meta_of(path):
     return (j.get('_meta') if j.get('_meta') is not None else j.get('meta')) if isinstance(j, dict) else None
 
 
+def top_level(path):
+    """the top-level content of a dict table beside its per-design records and its header record: {key: value}; {} for a table that is itself {design: record}, a list, or a csv"""
+    if path.endswith('.csv'): return {}
+    j = json.load(open(path))
+    if not isinstance(j, dict): return {}
+    c = 'classes' if isinstance(j.get('classes'), dict) else ('rows' if isinstance(j.get('rows'), list) else ('designs' if isinstance(j.get('designs'), dict) else None))
+    return {k: v for k, v in j.items() if k != c and k not in HEADER} if c else {}
+
+
+def outside_part(v, drop):
+    """the part of a top-level value that belongs to designs not in `drop`: a list of design ids, a list of records with a design, or a dict keyed by design ids (order kept); any other value whole"""
+    isid = lambda x: isinstance(x, str) and re.fullmatch(r'p\d{3,}', x) is not None
+    if isinstance(v, list) and v and all(isid(x) for x in v): return [x for x in v if x not in drop]
+    if isinstance(v, list) and v and all(isinstance(x, dict) and 'design' in x for x in v): return [x for x in v if x['design'] not in drop]
+    if isinstance(v, dict) and v and all(isid(k) for k in v): return {k: x for k, x in v.items() if k not in drop}
+    return v
+
+
+def top_cause(t, key, a, b, ids, shared):
+    """why a top-level key of table t differs between the live value a and the mirror value b (amendment 2026-12-25b, made exact in 2026-12-25e)"""
+    if outside_part(a, ids) == outside_part(b, ids): return 'rows of the batch only'
+    if outside_part(a, ids | shared) == outside_part(b, ids | shared): return 'only designs that share a design signature with a case of the batch (pooled by ops/collect_split.py)'
+    if key in ALL_DESIGNS_KEYS.get(t, ()): return 'a count or a statistic over all designs, or a list cut by one'
+    return 'NOT EXPLAINED'
+
+
+def outside_ids(v, drop, acc=None):
+    """design ids outside `drop` that a top-level value names anywhere (for the difference list: which outside designs enter or leave a list; no value is printed)"""
+    acc = set() if acc is None else acc
+    if isinstance(v, str):
+        if re.fullmatch(r'p\d{3,}', v) and v not in drop: acc.add(v)
+    elif isinstance(v, dict):
+        for k, x in v.items(): outside_ids(k, drop, acc); outside_ids(x, drop, acc)
+    elif isinstance(v, list):
+        for x in v: outside_ids(x, drop, acc)
+    return acc
+
+
 def explained(fields, live_record):
     """amendment 2026-12-25b: for a design that shares no signature with the batch every field must be equal, except a rank over all designs and an hp_
     column that the batch ADDED (the live record does not have it). Any other field, an hp_ column the live table already had included, is not explained."""
@@ -173,30 +216,45 @@ def differs(a, b):
 def tables_now(b): return {t: sha(os.path.join(mevo(b), t)) for t in TABLES if os.path.exists(os.path.join(mevo(b), t))}
 
 
-def diff(b):
-    m = mevo(b); ids = set(batch_ids(b)); sh = shared_signature(b); out = dict(time=now(), batch=b, shared_signature=sh, tables={}); stop = []
-    rd_ = os.path.join(odir(b), 'run_done.json')
-    if not os.path.exists(rd_) or json.load(open(rd_))['tables'] != tables_now(b): print('diff refused: no run has ended, or the mirror tables are not the tables the last ended run left'); return 2
+def diff_tables(live_root, mirror_root, ids, sh):
+    """the difference check on the tables under two folders -> ({table: record}, [stops]). ids = designs of the batch, sh = {archive design: batch case with the same design signature}"""
+    tables = {}; stop = []; ids = set(ids); shared = set(sh)
     for t in TABLES:
-        fl, fm = os.path.join(EVO, t), os.path.join(m, t)
-        if not (os.path.exists(fl) and os.path.exists(fm)): out['tables'][t] = dict(missing=True); continue
+        fl, fm = os.path.join(live_root, t), os.path.join(mirror_root, t)
+        if not (os.path.exists(fl) and os.path.exists(fm)):      # a table that is not there cannot be compared: a stop, not a pass (audit addendum 2026-12-25a)
+            tables[t] = dict(missing=True); stop.append(f"{t}: table missing in the {'live repository' if not os.path.exists(fl) else 'mirror'}"); continue
         L, M = by_design(fl), by_design(fm); rows = []
         for p in sorted(set(L) | set(M)):
             if p in ids: continue
             k = differs(L.get(p), M.get(p)) if p in L and p in M else ['(only in the live table)' if p in L else '(only in the mirror table)']
-            if k: rows.append(dict(design=p, fields=k, cause=(f'shares its design signature with {sh[p]} of the batch (pooled evidence / replicate rules of the chain)' if p in sh else
+            if k: rows.append(dict(design=p, fields=k, cause=(f'shares its design signature with {sh[p]} of the batch (pooled by ops/collect_split.py)' if p in sh else
                                                               ('a rank over all designs, or an hp_ column that the batch added' if explained(k, L.get(p)) else 'NOT EXPLAINED'))))
         ml, mm = meta_of(fl), meta_of(fm)                      # the table's header record is listed, never dropped (it holds counts over all designs)
         md = ([dict(field=x, live=str(ml.get(x))[:160], mirror=str(mm.get(x))[:160]) for x in sorted(set(ml) | set(mm)) if ml.get(x) != mm.get(x)] if isinstance(ml, dict) and isinstance(mm, dict)
               else ([] if ml == mm else [dict(field='(header record)', live=str(ml)[:160], mirror=str(mm)[:160])]))
-        out['tables'][t] = dict(designs_outside=len([p for p in L if p not in ids]), designs_of_the_batch_in_the_mirror=len([p for p in M if p in ids]), differing=rows, header_record_differs=md)
-        stop += [f"{t}: {r['design']} {r['fields'][:4]}" for r in rows if r['cause'] == 'NOT EXPLAINED']
+        tl, tm = top_level(fl), top_level(fm); top = []        # top-level content beside the per-design records (two tables have it and no header record): compared too
+        for k in sorted(set(tl) | set(tm)):
+            if tl.get(k) == tm.get(k) and (k in tl) == (k in tm): continue
+            c = top_cause(t, k, tl.get(k), tm.get(k), ids, shared) if k in tl and k in tm else 'NOT EXPLAINED'; a, b = outside_ids(tl.get(k), ids), outside_ids(tm.get(k), ids)
+            top.append(dict(key=k, cause=c, outside_designs_only_in_the_mirror_value=sorted(b - a), outside_designs_only_in_the_live_value=sorted(a - b)))
+        tables[t] = dict(designs_outside=len([p for p in L if p not in ids]), designs_of_the_batch_in_the_mirror=len([p for p in M if p in ids]), differing=rows, header_record_differs=md, top_level_differs=top)
+        stop += [f"{t}: {r['design']} {r['fields'][:4]}" for r in rows if r['cause'] == 'NOT EXPLAINED'] + [f"{t}: top-level key {x['key']}" for x in top if x['cause'] == 'NOT EXPLAINED']
+    return tables, stop
+
+
+def diff(b):
+    m = mevo(b); out = dict(time=now(), batch=b, rule=DIFF_RULE, shared_signature=shared_signature(b))
+    rd_ = os.path.join(odir(b), 'run_done.json')
+    if not os.path.exists(rd_) or json.load(open(rd_))['tables'] != tables_now(b): print('diff refused: no run has ended, or the mirror tables are not the tables the last ended run left'); return 2
+    out['tables'], stop = diff_tables(EVO, m, batch_ids(b), out['shared_signature'])
     out['passed'] = not stop; out['not_explained'] = stop
     out['tables_sha256_mirror'] = {t: sha(os.path.join(m, t)) for t in TABLES if os.path.exists(os.path.join(m, t))}
     dump(out, os.path.join(odir(b), 'outside_diff.json'))
     for t in ('results/method/fric/verdicts.json', 'results/method/mu_req_field.csv', 'results/method/split/verdict_classes_merged.json'):
         if os.path.exists(os.path.join(m, t)): shutil.copy2(os.path.join(m, t), os.path.join(odir(b), os.path.basename(t)))
-    for t, v in out['tables'].items(): print(f"{t}: " + ('missing' if v.get('missing') else f"outside {v['designs_outside']}, batch rows {v['designs_of_the_batch_in_the_mirror']}, differing {[(r['design'], r['cause'][:22]) for r in v['differing']][:8]}, header fields that differ {[x['field'] for x in v['header_record_differs']][:8]}"))
+    for t, v in out['tables'].items():
+        print(f"{t}: " + ('MISSING' if v.get('missing') else f"outside {v['designs_outside']}, batch rows {v['designs_of_the_batch_in_the_mirror']}, differing {len(v['differing'])} {[(r['design'], r['cause'][:22]) for r in v['differing']][:6]}, "
+                          f"header fields that differ {[x['field'] for x in v['header_record_differs']][:8]}, top-level keys that differ {[(x['key'], x['cause'][:30], x['outside_designs_only_in_the_mirror_value'][:6], x['outside_designs_only_in_the_live_value'][:6]) for x in v['top_level_differs']]}"))
     print('diff', 'PASSED' if not stop else f'FAILED: {stop[:6]}'); return 0 if not stop else 1
 
 
@@ -206,6 +264,7 @@ def score(b, label=None):
     m = mevo(b); f = os.path.join(odir(b), 'outside_diff.json')
     if not os.path.exists(f): sys.exit('refused: run `diff` first')
     D = json.load(open(f))
+    if D.get('rule') != DIFF_RULE: sys.exit(f'refused: the difference list was made by another version of the check ({D.get("rule")}, now {DIFF_RULE}); run `diff` again')
     if not D['passed'] or D['tables_sha256_mirror'] != {t: sha(os.path.join(m, t)) for t in TABLES if os.path.exists(os.path.join(m, t))}: sys.exit('refused: `diff` did not pass for the mirror tables as they are now')
     sync_batch(b); q = subprocess.run([sys.executable, 'ops/r2_round.py', 'score', b], cwd=m, capture_output=True, text=True); print(q.stdout[-3000:] + q.stderr[-1500:])
     if q.returncode: sys.exit(q.returncode)
@@ -251,7 +310,7 @@ def marks(b):
 
 
 def selftest():
-    """the rule of `diff` for a design outside the batch, on made-up records (no mirror, no table)"""
+    """the rule of `diff`: first the field rule on made-up records, then the whole check (diff_tables) on stand-in tables in the layouts of the real ones"""
     live = dict(design='p001', mu_req_max='0.12', shear_rank='7', hp_E_soft='5.15', screening_rank=dict(value=0.12))
     T = [('a rank over all designs is explained', ['shear_rank'], live, True),
          ('the tied value record of the slip-out sheet is NOT a rank', ['screening_rank'], live, False),
@@ -265,6 +324,38 @@ def selftest():
     with tempfile.TemporaryDirectory() as d:
         f = os.path.join(d, 't.json'); json.dump(dict(_meta=dict(n=149), rows=[]), open(f, 'w')); g = os.path.join(d, 'u.json'); json.dump(dict(meta=dict(n=170), designs={}), open(g, 'w'))
         rows.append(dict(check='the header record of a table is read (_meta and meta)', got=[meta_of(f), meta_of(g)], want=[dict(n=149), dict(n=170)], ok=meta_of(f) == dict(n=149) and meta_of(g) == dict(n=170)))
+    # the whole check (diff_tables) on stand-in tables in the layouts of the real ones: batch = p900, p901; p002 shares a signature with p901; p001, p003, p004 are outside
+    def stand_in(root, mirror, **ch):
+        w = lambda rel, o: (os.makedirs(os.path.dirname(os.path.join(root, rel)), exist_ok=True), json.dump(o, open(os.path.join(root, rel), 'w')))
+        old_ = ['p001', 'p002', 'p003', 'p004']; ids_ = old_ + (['p900', 'p901'] if mirror else []); pooled = mirror and 'p002'
+        rec = lambda p: dict(verdict='holds', value=(2.0 if p == pooled else 1.0))
+        w('results/method/fric/verdicts.json', dict({p: rec(p) for p in ids_ if p != 'p004'}, _meta=dict(generated='m' if mirror else 'l')))
+        w('results/method/fric/compare.json', [dict(design=p, window='flexion', set='s') for p in ids_ if p != 'p004'])
+        w('results/method/fric/e07_verdicts.json', dict(meta=dict(metric='x'), designs={p: dict(flag=False) for p in ids_ if p != 'p004'}))
+        cand = [dict(design='p004', cls='c')] + ([dict(design='p003', cls='c')] if mirror else [])
+        w('results/method/fric/compression_under_friction.json', dict(time='m' if mirror else 'l', rule='r', limits=dict(sustained=1), n_windows=len(ids_), n_errors=0, n_designs=len(ids_), pass_list=dict(n=1, holds=['p001']),
+          friction_minus_tied=dict(min=-0.5 if mirror else 0.1), all_designs_not_holding=ch.get('not_holding', ['p003'] + (['p900'] if mirror else [])), false_fail_candidates=dict(margin_sustained=-0.5 if mirror else 0.1, candidates=cand),
+          designs={p: rec(p) for p in ids_ if p != 'p004'}, windows=[dict(design=p, window='flexion', sustained=(0.3 if p == pooled else 0.2)) for p in ids_ if p != 'p004']))
+        w('results/method/split/best_by_design_merged.json', {p: rec(p) for p in ids_}); w('results/method/split/comp_by_design_merged.json', {p: rec(p) for p in ids_})
+        w('results/method/split/verdict_classes_merged.json', dict(classes={'PASS': ['p001'], 'DESIGN/x': ['p002', 'p003', 'p004'] + (['p900', 'p901'] if mirror else [])}, pass_scope_note='n', rejected_windows={},
+          friction_grey=ch.get('grey', ['p003']), shear_ranking=[dict(design=p, v=len(p)) for p in (['p900'] if mirror else []) + ch.get('order', ['p003', 'p001', 'p002'])]))      # a record of the ranking list holds the design's own values, no position
+        w('results/method/slipout/slipout_sheet.json', dict(_meta=dict(n=len(ids_)), rows=[dict(design=p, **rec(p)) for p in ids_]))
+        with open(os.path.join(root, 'results/method/mu_req_field.csv'), 'w') as fh: fh.write('design,mu_req_max,shear_rank\n' + ''.join(f'{p},0.1,{i + (2 if mirror else 0)}\n' for i, p in enumerate(old_)) + ('p900,0.2,0\np901,0.2,1\n' if mirror else ''))
+    def case(name, want_pass, want_stop='', drop=None, **ch):
+        with tempfile.TemporaryDirectory() as d:
+            lv, mr = os.path.join(d, 'live'), os.path.join(d, 'mirror'); stand_in(lv, False); stand_in(mr, True, **ch)
+            if drop: os.remove(os.path.join(mr, drop))
+            tb, st = diff_tables(lv, mr, ['p900', 'p901'], {'p002': 'p901'}); ok = (not st) == want_pass and (want_pass or any(want_stop in x for x in st))
+            rows.append(dict(check=name, got=st[:3], want='pass' if want_pass else f'stop naming {want_stop}', ok=ok)); return tb
+    tb = case('whole check on stand-in tables: batch rows, the shared-signature design, ranks, counts and the cut list pass', True)
+    cu = {x['key']: x for x in tb['results/method/fric/compression_under_friction.json']['top_level_differs']}
+    rows.append(dict(check='the list cut by a statistic over all designs is LISTED with the outside design that entered it', got=cu.get('false_fail_candidates'), want='p003 named', ok=cu.get('false_fail_candidates', {}).get('outside_designs_only_in_the_mirror_value') == ['p003'] and cu['false_fail_candidates']['cause'].startswith('a count')))
+    rows.append(dict(check='a top-level list that differs by batch rows only, and one that differs by the shared-signature design only, are told apart', got=[cu.get('all_designs_not_holding', {}).get('cause'), cu.get('windows', {}).get('cause')], want='batch only / shared signature',
+                     ok=cu.get('all_designs_not_holding', {}).get('cause') == 'rows of the batch only' and cu.get('windows', {}).get('cause', '').startswith('only designs that share')))
+    case('a table missing in the mirror stops the check', False, 'table missing in the mirror', drop='results/method/fric/verdicts.json')
+    case('an outside design that enters a top-level list of the class table stops the check', False, 'top-level key friction_grey', grey=['p003', 'p001'])
+    case('an outside design that leaves a top-level list which is not a statistic over all designs stops the check', False, 'top-level key all_designs_not_holding', not_holding=['p900'])
+    case('outside designs in another order in the ranking list of the class table stop the check', False, 'top-level key shear_ranking', order=['p001', 'p003', 'p002'])
     res = dict(time=now(), program='ops/r2_chain_mirror.py', checks=rows, passed=sum(r['ok'] for r in rows), of=len(rows)); res['pass'] = res['passed'] == res['of']
     dump(res, os.path.join(EVO, 'results/round2/mirror_selftest.json'))
     for r in rows: print(('PASS ' if r['ok'] else 'FAIL ') + r['check'])

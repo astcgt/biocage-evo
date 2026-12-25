@@ -1,0 +1,68 @@
+{
+ "amends": [
+  "results/round2/prereg.json",
+  "results/round2/prereg_amendment_2026-11-18a.json",
+  "results/round2/prereg_amendment_2026-11-18b.json",
+  "results/round2/prereg_amendment_2026-11-18c.json",
+  "results/round2/prereg_amendment_2026-11-22a.json",
+  "results/round2/prereg_amendment_2026-12-23a.json",
+  "results/round2/prereg_amendment_2026-12-23b.json",
+  "results/round2/prereg_amendment_2026-12-23c.json",
+  "results/round2/prereg_amendment_2026-12-23d.json",
+  "results/round2/prereg_amendment_2026-12-23e.json",
+  "results/round2/prereg_amendment_2026-12-23f.json",
+  "results/round2/prereg_amendment_2026-12-25a.json",
+  "results/round2/prereg_amendment_2026-12-25b.json",
+  "results/round2/prereg_amendment_2026-12-25c.json",
+  "results/round2/prereg_amendment_2026-12-25d.json"
+ ],
+ "amends_sha256": [
+  "4359a4f751d394aab7cb00af0f38aae3d000cabfc32f598e4a12a4bd3a7ae432",
+  "b4bf9957138a685a38f295c4acb95eeda318aaa84d40ae6a12a8ca3e2e4dbeda",
+  "075ab977ecf418abbb270aea8bff4060fbaa7be1fa78c560eff4191be01c6da0",
+  "e8be3881274a0f7d5fed5af064350936882d44afb90748d6fbc82868faddbacc",
+  "15bacb6eafe937e095304bfc959839e210b5645bfdec3c2263d8bed6e7463f44",
+  "0049ffaed7b04c727022fc3bc753822547c0be8f2a74a518dd4e1a89b8927887",
+  "f965014701cf5efd48c68c00c619ebc41c793d4d628525d69f09253f24a72ba7",
+  "7393614dd5a60f43ab1e577cea21c675c9e2d87a6400226b26bef10ad62cc13b",
+  "5bb87ef81db48ff0bd7b105be38ec3644af9e66b95f053c862f8e4c0614cddef",
+  "6ebd5cc9fc4d55ae15b0e8f0350d63ad758c29f1e563f8182550adc36e557e09",
+  "d667233b3cef4a8c805d8dbd11aedf0c2457e05df000414d17cbe88522e571ad",
+  "2559fe65d75efe490d6f308788fd934c8213d0403109694d6951bae60fd39ce2",
+  "7eabb26f14f1437ec721e8d677cde6b69ba311d8c41eae5d03a2d5e99bbddf13",
+  "c348088165e41301dc243c4f9dfec5f7b75493316dab1aff69c06cb27905cfa2",
+  "2d1c1d0bc570bd480ac46935edfe9cd74c012b18333700119f60d7dc443aa172"
+ ],
+ "dated": "2026-12-25 22:10",
+ "status": "written AFTER the first run of the difference check on real data (rehearsal job, 2026-12-25 18:47, result PASSED; this line read its list at about 21:50) and AFTER the auditor's addendum of 22:02 named one difference that the check did not list. Written BEFORE any score. The rule of amendment 2026-12-25b is not changed; this file makes its application exact where the program was looser, and says plainly what was known when that was done.",
+ "what_was_seen_before_this_file": [
+  "the difference list of the first run: outside the batch, four archive designs that share a design signature with a case of the batch (p086, p100, p122, p142) differ in three tables and p122 in the slip-out sheet; the column shear_rank of mu_req_field.csv differs for 72 designs; no class of an archive design differs",
+  "from the addendum of the audit 2026-12-25a (the auditor compared the two tables that have top-level content and no header record): in the mirror the list false_fail_candidates of compression_under_friction.json holds two more archive designs (p013, p037) than the live table; their own values and classes are unchanged; every other top-level list, the window records and the ranking list are equal for the designs outside the batch that share no signature",
+  "one fact about the batch that came with that finding: at least one row of the batch has a sustained compression under friction lower than its tied value by more than 0.0102 (that is what moved the cut of the list). Which row and its value were not read by the auditor or by this line. No class, verdict, card value or score of a design of the batch was read."
+ ],
+ "the_check_made_exact": {
+  "a_missing_table": "a table of the list that is not in the mirror (or not in the live repository) stops the check. Before, it was recorded as missing and the check went on.",
+  "top_level_content": "for a table that holds content beside its per-design records and its header record, every top-level key is compared. A key that differs is listed with one of these causes: (1) rows of the batch only: the values are equal once the designs of the batch are left out (a list of design ids, a list of records with a design, a dict keyed by design; the order of the outside designs must be the same); (2) only designs that share a design signature with a case of the batch; (3) the key is named in the program as a count or a statistic over all designs, or a list cut by such a statistic: listed with the outside designs that enter or leave it. Any other difference stops the score.",
+  "keys_named_as_over_all_designs": {
+   "results/method/fric/compression_under_friction.json": [
+    "time (generation time)",
+    "n_windows",
+    "n_errors",
+    "n_designs",
+    "friction_minus_tied (statistics of the differences over all designs)",
+    "false_fail_candidates (its margins are the smallest difference over all designs; ops/fric_compression.py cuts the candidate list with them)"
+   ]
+  },
+  "keys_that_must_be_equal_for_outside_designs": "every other top-level key, for example pass_list, all_designs_not_holding and windows of that table, and friction_check_exceeded, friction_grey, shear_check_exceeded, shear_ranking (records and order), rejected_windows and the note texts of verdict_classes_merged.json",
+  "version": "the difference list carries the version of the check (rule = 2026-12-25e); the score step refuses a list made by another version. The list of 18:47 is therefore not used for a score: the check runs again on the same mirror tables.",
+  "program": "ops/r2_chain_mirror.py (diff_tables, top_level, outside_part, top_cause); self-test: 15 checks, seven of them run the whole check on stand-in tables in the layouts of the real ones (a missing table, an outside design entering a list of the class table, an outside design leaving a list, another order in the ranking list: each stops)"
+ },
+ "choices_of_this_line_not_signed_by_the_PI": [
+  "naming false_fail_candidates as 'a list cut by a statistic over all designs' and so as listed, not a stop. Amendment 2026-12-25b says 'fields that are a rank or a count over all designs ... are listed'; this list is neither a rank nor a count by the letter. The choice was made after the difference was known. Ground: the list is recomputed from the minimum over all designs each time a design is added, as a rank is; no class, verdict or score reads it (ops/mu_req_field.py, ops/collect_split.py, ops/r2_score.py do not read these keys).",
+  "the generation time of that table is treated as a header field",
+  "an edge that amendment 2026-12-25c does not name (audit D-20261225-25): the retarget passes end after t2 and no provisional score was taken yet (for example the gate file came late) -> the provisional score is taken, by rule f. 'With the complete data' holds there only when no provisional chain job had reported before; when the chain job of t1 already ran, the score reads the tables of t1. The report sentence of rule f ('the retarget passes have not ended') is then worded as 'the retarget passes ended after t2'."
+ ],
+ "also_corrected": "ops/r2_finish.py: a rehearsal job asks once more, with the mirror lock in hand, whether a real chain job was queued while it waited (audit D-20261225-16)",
+ "effect_on_results": "none so far: no score was taken. The classes of the archive designs are unchanged in the mirror (class table: no outside row differs).",
+ "not_changed": "arms, metrics, comparisons, card outcome rule, floor, claim rule, the ten patch lines, the wait rule of amendment 2026-12-25c (t1, t2), everything of amendment 2026-12-25d"
+}
