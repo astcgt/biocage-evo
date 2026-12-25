@@ -1,5 +1,5 @@
 {
- "time": "2026-12-25 15:58:06",
+ "time": "2026-12-25 21:48:08",
  "checks": [
   {
    "check": "an ended run gives its amplitudes; a run without end record or without start gives none",
@@ -23,6 +23,22 @@
   },
   {
    "check": "pass c: a case whose pass-b run reached the target everywhere is not listed",
+   "passed": true
+  },
+  {
+   "check": "scheduler status text: alive and queued records are told apart",
+   "passed": true
+  },
+  {
+   "check": "a placeholder that is alive, or a lane that has ended, clears the wait",
+   "passed": true
+  },
+  {
+   "check": "a placeholder still queued in the scheduler is waited for and never counts toward the alert (the case of 2026-12-25 18:43)",
+   "passed": true
+  },
+  {
+   "check": "a placeholder the scheduler does not know stops the program at the fourth tick, not before",
    "passed": true
   }
  ],

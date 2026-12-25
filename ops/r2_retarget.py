@@ -20,7 +20,7 @@ Per pass, with a done-marker each (markers/rt_<stage>_<pass>.done; a stopped pro
           a card with no process and no owner (rule of ops/r2_round.py gpu_pick), and the first lane of the pass has a started case.
 It never starts a case twice. A lane that ended with a listed case NOT STARTED (refused before the solver) is started again, at most 3 starts
 per design; then an ALERT. A started case with no end record and no live lane = interrupted: ALERT, not run again.
-ALERT and STOP (exit 3): a build fails, a built case is not as listed, a lane without its placeholder after 4 ticks, a lane start fails, the
+ALERT and STOP (exit 3): a build fails, a built case is not as listed, a lane whose placeholder the shared scheduler does not know (neither alive nor queued) after 4 ticks, a lane start fails, the
 first lane of a pass ends with no started case, the scheduler status cannot be read 5 times.
 
 Files: work/round2/<batch>/retarget/events.log (`time KIND text`, KIND = INFO | STAGE | ALERT | STOP | DONE), state.json, need_<pass>.json,
@@ -37,7 +37,7 @@ import r2_round as RR
 
 PLAT, AL = RR.PLAT, RR.AL
 H63 = os.path.join(PLAT, 'scripts/5_compute/h63_new_design_runner.py')
-THREADS = 4; MAX_STARTS = 3; PLAN = False
+THREADS = 4; MAX_STARTS = 3; QUEUED_NOTE = 24; PLAN = False      # QUEUED_NOTE: ticks a placeholder may sit in the queue of the shared scheduler before one alert line is written (no stop)
 _mods = {}
 
 
@@ -115,11 +115,33 @@ def case_state(root, st, p):
     return 'ended' if any(os.path.exists(os.path.join(r, 'resources.json')) for r in runs) else 'running'
 
 
+def status_names(out):
+    """names in the status text of the shared scheduler: (records alive in its running list, records still in its queue)"""
+    alive = {l.split()[1] for l in out.splitlines() if '存活' in l and len(l.split()) > 2 and 'pid=' in l}; queued = set(); inq = False
+    for l in out.splitlines():
+        if l.startswith('==='): inq = '佇列' in l; continue
+        if inq and 'thr=' in l and len(l.split()) > 2: queued.add(l.split()[1])
+    return alive, queued
+
+
 def reserved():
     try: out = subprocess.run(['gpusched', 'status'], capture_output=True, text=True, timeout=120).stdout
-    except Exception: return None, set()
+    except Exception: return None, set(), set()
     m = re.search(r'已保留\s*(\d+)\s*/\s*上限\s*(\d+)', out)
-    return (int(m.group(1)) if m else None), {l.split()[1] for l in out.splitlines() if '存活' in l and len(l.split()) > 2 and 'pid=' in l}
+    return ((int(m.group(1)) if m else None),) + status_names(out)
+
+
+def pending_step(pend, ticks, alive, queued, sess):
+    """what a tick does about a lane start whose placeholder was not yet seen alive -> (action, ticks, text); action = clear | queued | unknown | alert.
+    A placeholder that is still in the scheduler's QUEUE waits for its turn there: it is registered, not lost, and does not count toward the alert
+    (2026-12-25 18:33: the scheduler's memory margin was below zero and it started the placeholder of r2tb_p156_gpu5 after 12 minutes; the rule of that day
+    counted those ticks and stopped the program 2 minutes before the placeholder came alive). Only ticks in which the scheduler does not know the
+    placeholder at all (neither alive nor queued) count. While a start waits, the tick makes no new start."""
+    if 'hold_' + pend in alive: return 'clear', 0, f'placeholder hold_{pend} is alive'
+    if pend not in sess: return 'clear', 0, f'lane {pend} has already ended'
+    if 'hold_' + pend in queued: return 'queued', ticks, f'placeholder hold_{pend} is still queued in the shared scheduler; no new lane start until it is alive'
+    ticks += 1
+    return ('alert' if ticks >= 4 else 'unknown'), ticks, f'lane {pend} runs and the shared scheduler knows no placeholder hold_{pend} (neither alive nor queued) after {ticks} ticks'
 
 
 def stage_need(b, pas):
@@ -158,7 +180,7 @@ def stage_build(b, pas, N):
 def tick_once(b, pas, N, S, go=True):
     """one tick of the run stage; returns True when the pass has nothing left to start and no lane alive"""
     C = RR.cfg(b); st = N['set']; root = os.path.join(PLAT, AL); pre = f'r2t{pas}_'
-    res, names = reserved(); sess = RR.sessions()
+    res, names, queued = reserved(); sess = RR.sessions()
     if res is None:
         S['status_fail'] = S.get('status_fail', 0) + 1
         if S['status_fail'] >= 5: alert(b, 'status', 'the scheduler status could not be read 5 times', stop=True)
@@ -180,10 +202,13 @@ def tick_once(b, pas, N, S, go=True):
         elif todo: cand.append((dsg, f, ids[0], todo))
     pend = S.get('pending')
     if pend:
-        if 'hold_' + pend in names or pend not in sess: ev(b, 'INFO', f'placeholder hold_{pend} is alive' if pend in sess else f'lane {pend} has already ended'); S['pending'] = None; S['pending_ticks'] = 0
+        act, S['pending_ticks'], text = pending_step(pend, S.get('pending_ticks', 0), names, queued, sess)
+        if act == 'clear': ev(b, 'INFO', text); S['pending'] = None; S['queued_ticks'] = 0
         else:
-            S['pending_ticks'] = S.get('pending_ticks', 0) + 1
-            if S['pending_ticks'] >= 4: alert(b, f'placeholder_{pend}', f'lane {pend} runs and its placeholder hold_{pend} is not alive in the shared scheduler after 4 ticks', stop=True)
+            if act == 'alert': alert(b, f'placeholder_{pend}', text, stop=True)
+            S['queued_ticks'] = S.get('queued_ticks', 0) + 1 if act == 'queued' else S.get('queued_ticks', 0)
+            if act == 'queued' and S['queued_ticks'] == 2: ev(b, 'INFO', text)
+            if act == 'queued' and S['queued_ticks'] == QUEUED_NOTE: alert(b, f'placeholder_queued_{pend}', f'placeholder hold_{pend} is queued in the shared scheduler for {QUEUED_NOTE} ticks: the lane goes on, no new lane starts; look at the memory margin of the scheduler')
             return False
     if not cand: return alive == 0
     if S.get('canary') not in (None, 'ok'): return False                     # the first lane of the pass has not started a case yet
@@ -277,6 +302,14 @@ def selftest():
         Nc2 = need_table(b, 'c', amp=lambda p: dict(A, extension=0.07), root=R)
         out.append(('pass c: a case whose pass-b run reached the target everywhere is not listed', lanes_of(Nc2) == []))
     finally: RR.bdir = keep
+    txt = ('=== 佇列 2 項 ===\n  biocage        hold_r2tb_p901_gpu5 cpu thr=6   vram=0      ram=64     bash x\n  other          job_a              gpu thr=4   vram=1      ram=8      y\n\n'
+           '=== 執行中 1 項（依 PID 實查）===\n  biocage        hold_r2tb_p902_gpu3 pid=11  cpu gpu=None 存活  已跑 1.0 分\n\n=== 資源（全帳號）===\n  CPU：已保留 6 / 上限 32 執行緒\n')
+    al, qu = status_names(txt)
+    out.append(('scheduler status text: alive and queued records are told apart', al == {'hold_r2tb_p902_gpu3'} and qu == {'hold_r2tb_p901_gpu5', 'job_a'}))
+    ps = lambda pend, ticks, sess=('r2tb_p901_gpu5', 'r2tb_p902_gpu3', 'r2tb_p903_gpu1'): pending_step(pend, ticks, al, qu, set(sess))[:2]
+    out.append(('a placeholder that is alive, or a lane that has ended, clears the wait', ps('r2tb_p902_gpu3', 2) == ('clear', 0) and ps('r2tb_p904_gpu4', 3) == ('clear', 0)))
+    out.append(('a placeholder still queued in the scheduler is waited for and never counts toward the alert (the case of 2026-12-25 18:43)', ps('r2tb_p901_gpu5', 3) == ('queued', 3) and ps('r2tb_p901_gpu5', 40) == ('queued', 40)))
+    out.append(('a placeholder the scheduler does not know stops the program at the fourth tick, not before', ps('r2tb_p903_gpu1', 2) == ('unknown', 3) and ps('r2tb_p903_gpu1', 3) == ('alert', 4)))
     for t, ok in out: print(('PASS ' if ok else 'FAIL ') + t)
     RR.dump(dict(time=now(), checks=[dict(check=t, passed=bool(ok)) for t, ok in out], passed=all(ok for _, ok in out), level='stand-in folders only; no build, no lane, no scheduler'), os.path.join(EVO, 'results/round2/retarget_selftest.json'))
     return 0 if all(ok for _, ok in out) else 1
