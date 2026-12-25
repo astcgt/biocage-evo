@@ -157,6 +157,61 @@ row with the earliest committed version of the plan); the wording "below the dec
 
 **Later work (not started; only a new decision of the PI starts it).** Items V5, V6, V10, V12, V13, V14, V16, V18, V20, V21, V23 were not finished and stay as possible later work that only a new decision of the PI starts. The nearest step would be a registered check of a sub-stepped first increment of the release step, with FEBio's own dependence on that increment measured beside it.
 
+## After the closing: reopened work (2026-12-24 and 2026-12-25; development, and two registered checks that are running)
+
+This section adds to the record. It changes nothing above it: the status file, the count sentence, the closing sentence and the state of every
+item are as they were on 2026-12-24. The solver is not verified. Restriction R04 stays.
+
+**What was decided.** The section "Closing" says that a new decision of the PI is needed before any item is started again. PI, 2026-12-24 about 01:50
+and 01:58, typed in this line's session: 「把gpufe優化到有利用價值，盡量優化」 ("optimise gpufe until it has use value, as far as possible") and
+「V10、V18、V23；V5、V12、V16、V21 的後續；初始猜測模型的訓練；改預設或門檻；Hugging Face 推送；新 repo ／ 這些都嘗試過了嗎？如果沒有，完成到結束」
+("V10, V18, V23; the follow-up of V5, V12, V16, V21; training of the start-guess model; changes of defaults or thresholds; a Hugging Face push; a new
+repository / were these all tried? If not, carry them to the end"). PI, 2026-12-25 about 15:48: 「繼續」 ("go on"). This line read these messages as
+that new decision (platform DECISIONS 2026-12-24 02:25 and 2026-12-25 16:23; the PI can revoke each line of the reading). Not read into them: lifting
+R04, a change of the capability label. A threshold of a registered verdict is not moved; a default changes only where a registered check supports it.
+
+**Purpose of the new work (reading of this line).** One use: gpufe as a first screen of the production friction verdict. gpufe may settle a design as
+"pass" only when both windows gave an answer and the read-out is clear of the limits by a guard (post below 0.40 mm against the limit 0.45 mm; u_h
+below 0.90 mm against 1.0 mm). Every other design goes to FEBio as today; gpufe never gives "fail" or "grey". Whether this holds is the question of a
+registered check (below). Until its result exists and the PI decides, nothing changes in how gpufe may be used.
+
+**A defect found in the solver (2026-12-24).** In the release step the production friction decks put two loads on the z translation of C3: the ramp
+of the stored reaction to zero over the step, and the follower preload on its own load curve. `gpufe/solver.py` kept one entry per rigid degree of
+freedom, so the later load replaced the earlier one, and the axial reaction (+87 N in p036) was dropped in the first increment instead of over the
+step. FEBio adds the two loads (checked against its rigid-body output at six times for p036). The x force and the moments were ramped correctly. The
+defect was found by splitting the friction read-out by deck part (`gpufe/verify/fit_path.py`) and then read in the code. Every earlier gpufe run that
+went through the release step of a production friction deck had it. The verdicts recorded in this file are verdicts on the code as it was, and they
+stay as recorded. That this defect explains the finding of V6 that the increment effect is made in the first increment of the release step is
+inferred, not tested: no V6-type read has been made with the correction. Its part in the differences recorded for V21 has not been examined.
+
+**Correction as an option, default unchanged.** `rigid_force_sum` (default off = the behaviour so far; on = loads on one degree of freedom of a
+rigid body are added). Development check on p036 with the option on: the z translation of C3 follows FEBio's within 0.001 mm through the release
+step; the movement of the cage in the first increment is 0.0005 to 0.0012 mm (FEBio 0.0003 to 0.0021 mm; with the option off 0.0017 to 0.0170 mm).
+
+**Tuning table with the option on (development, no verdict; `v2/fit_table_dev_fit3_.json`).** The read-out and the class rule of the production
+friction verdict were applied to both codes (`gpufe/verify/fit_read.py`; on FEBio's output it gives the stored verdict values). 17 windows of 13
+designs that gpufe had run before, each window counted once: 17 of 17 in the same class as FEBio. Extension, 13 windows, post at the range-of-motion
+point, gpufe minus FEBio: median of the absolute difference 0.008 mm, 90th percentile 0.032 mm, largest 0.046 mm; p036 went from +0.036 mm (shipped
+defaults) to -0.004 mm. Flexion, 4 windows, u_h: mean -0.014 mm, largest absolute difference 0.043 mm. These designs were used to find the defect
+and to choose the option, so these numbers are not a test.
+
+**Not repaired.** Two designs with a sudden large slip at the evaluation point (p051, p075; both "fail" in both codes) are read 0.046 and 0.035 mm
+too low in extension. Four option changes were tried on p051 and did not remove this (`time_points` on a 0.005 grid, `auto_penalty_modulus="febio"`,
+`friction_anchor="return_map"`, the stop rule E of V6). No further option was tried on these two designs: the guard of the screen is there for a
+miss of this size, and the registered check tests whether it is enough.
+
+**Registered checks (both committed before any registered run; running; no result yet).**
+- `v2/GPUFE_SCREEN_PREREGISTRATION.md` (2026-12-25): a gate on runs of tuning designs, then both windows of 33 designs that gpufe has never run
+  (`v2/fit_split.json`; 15 more designs stay sealed for a later check). Not passed when gpufe settles any design that FEBio does not class as
+  "pass"; passed only when in addition the FEBio wall time of the settled designs is above 2 times the gpufe wall time of all runs. Limits written in
+  the registration: 8 of the 33 designs are not "pass" in FEBio, so a result without an unsafe settle bounds the rate of unsafe settles only below
+  31 % (95 %); the result is for this design library and this verdict, not for new geometries.
+- `v2/GPUFE_V18M_PREREGISTRATION.md` (2026-12-25): the intact segment in six directions under moment control against the stored FEBio curves (end
+  rotation within 5 %, the criterion of the earlier gate 2). It is not the rotation-controlled V18 of the plan, which needs new FEBio references.
+
+**What this section does not say.** It does not say that any item of the plan has passed or changed its state. Development numbers are not used to
+rank a design or to give a verdict.
+
 ## First-iterate headroom (registered 2026-12-23; not one of the 23 items)
 
 Question (the PI's idea of a learned first guess, platform pending item 81): with stop rule E, how many Newton iterations
