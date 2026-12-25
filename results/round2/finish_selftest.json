@@ -1,5 +1,5 @@
 {
- "time": "2026-12-25 16:36:05",
+ "time": "2026-12-25 17:14:38",
  "program": "ops/r2_finish.py",
  "checks": [
   {
@@ -207,6 +207,42 @@
    "ok": true
   },
   {
+   "check": "the passes end AFTER t2, a provisional score exists: no final score, done with the provisional record",
+   "got": [
+    "done",
+    "provisional"
+   ],
+   "want": [
+    "done",
+    "provisional"
+   ],
+   "ok": true
+  },
+  {
+   "check": "the passes end AFTER t2, no provisional score yet (the gate came late): the provisional read is taken, not a final one",
+   "got": [
+    "queue_chain",
+    "provisional"
+   ],
+   "want": [
+    "queue_chain",
+    "provisional"
+   ],
+   "ok": true
+  },
+  {
+   "check": "the passes ended BEFORE t2, the gate came after t2: the final score is still taken",
+   "got": [
+    "score",
+    "final"
+   ],
+   "want": [
+    "score",
+    "final"
+   ],
+   "ok": true
+  },
+  {
    "check": "STOP file: stop before anything else",
    "got": [
     "stop",
@@ -219,7 +255,7 @@
    "ok": true
   }
  ],
- "passed": 18,
- "of": 18,
+ "passed": 21,
+ "of": 21,
  "pass": true
 }

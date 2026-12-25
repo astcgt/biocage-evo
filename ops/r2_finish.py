@@ -57,7 +57,8 @@ def facts(b, t=None):
     for k in KINDS:
         f = fp(b, f'chain_{k}.rc'); rc[k] = json.load(open(f)) if os.path.exists(f) else None
     return dict(now=t or time.time(), t1=epoch(R['t1']), t2=epoch(R['t2']), stop=os.path.exists(fp(b, 'STOP')), read_done=os.path.exists(os.path.join(bdir(b), 'readout.json')),
-                retarget_final=os.path.exists(os.path.join(bdir(b), 'retarget', 'final.json')), retarget_stop=os.path.exists(os.path.join(bdir(b), 'retarget', 'STOP')),
+                retarget_final=os.path.exists(os.path.join(bdir(b), 'retarget', 'final.json')),
+                retarget_final_time=(os.path.getmtime(os.path.join(bdir(b), 'retarget', 'final.json')) if os.path.exists(os.path.join(bdir(b), 'retarget', 'final.json')) else None), retarget_stop=os.path.exists(os.path.join(bdir(b), 'retarget', 'STOP')),
                 audit_ok=os.path.exists(fp(b, 'AUDIT_OK')), rc=rc, read_queued=os.path.exists(fp(b, 'read.queued')),
                 queued={k: (os.path.getmtime(fp(b, f'chain_{k}.queued')) if os.path.exists(fp(b, f'chain_{k}.queued')) else None) for k in KINDS},
                 scored={k: os.path.exists(fp(b, f'score_{k}.done')) for k in KINDS})
@@ -70,10 +71,11 @@ def decide(F):
     for k in KINDS:                                           # a chain job that was queued and has not reported is waited for first: two mirror runs never overlap
         if F['queued'][k] and F['rc'][k] is None: return 'wait_chain', k, f'the chain job of the {k} read has not reported'
     if F['scored']['final']: return 'done', 'final', 'final score taken'
-    kind = 'final' if F['retarget_final'] else ('provisional' if F['now'] >= F['t1'] else None)
+    in_time = F['retarget_final'] and F['retarget_final_time'] <= F['t2']          # amendment 2026-12-25c (e), (f): an end of the passes after t2 gives no final score (audit D-20261225-15)
+    kind = 'final' if in_time else ('provisional' if F['now'] >= F['t1'] else None)
     if kind is None: return 'wait', None, 'the retarget passes have not ended and t1 has not passed'
     if kind == 'provisional' and F['scored']['provisional']:
-        return ('done', 'provisional', 'provisional score only: t2 passed with no end of the retarget passes') if F['now'] >= F['t2'] else ('wait', None, 'provisional score taken; waiting for the end of the retarget passes until t2')
+        return ('done', 'provisional', 'provisional score only: t2 passed with no end of the retarget passes before it') if F['now'] >= F['t2'] else ('wait', None, 'provisional score taken; waiting for the end of the retarget passes until t2')
     if not F['queued'][kind]: return 'queue_chain', kind, f'queue the mirror chain job of the {kind} read'
     r = F['rc'][kind]
     if r['rc'] != 0: return 'alert_stop', kind, f"the chain job of the {kind} read failed at step {r.get('step')} (rc {r['rc']})"
@@ -87,16 +89,25 @@ def sh(cmd, out=None):
     return q.returncode, (q.stdout + q.stderr)[-600:]
 
 
+def mirror_lock(b):
+    """the lock of ops/r2_chain_mirror.py, held here over several steps so that no other mirror job runs between them (audit D-20261225-16)"""
+    import fcntl
+    d = os.path.join(os.path.dirname(EVO), f'r2_chain_mirror_{b}'); f = open(os.path.join(d, 'mirror.lock'), 'w'); fcntl.flock(f, fcntl.LOCK_EX); os.environ['R2_MIRROR_LOCK_HELD'] = '1'; return f
+
+
 def chain_job(b, kind):
     """runs inside the scheduler's CPU job; always leaves a result file"""
     res = dict(kind=kind, started=now(), rc=1, step='start')
+    if kind == 'rehearsal' and any(os.path.exists(fp(b, f'chain_{k}.queued')) for k in KINDS):      # a rehearsal never runs beside or after a real chain job: it would change the tables a score waits on
+        res.update(rc=0, step='skipped', tail='a real chain job was queued before this rehearsal got its turn', ended=now()); json.dump(res, open(fp(b, f'chain_{kind}.rc'), 'w'), indent=1); return 0
+    lk = mirror_lock(b)
     try:
         for step, cmd in (('run', [sys.executable, 'ops/r2_chain_mirror.py', b, 'run', '2']), ('diff', [sys.executable, 'ops/r2_chain_mirror.py', b, 'diff']), ('marks', [sys.executable, 'ops/r2_chain_mirror.py', b, 'marks'])):
             res['step'] = step; rc, tail = sh(cmd, fp(b, f'chain_{kind}_{step}.out')); res['tail'] = tail[-300:]
             if rc: res['rc'] = rc; break
         else: res['rc'] = 0
     finally:
-        res['ended'] = now(); json.dump(res, open(fp(b, f'chain_{kind}.rc.tmp'), 'w'), indent=1); os.replace(fp(b, f'chain_{kind}.rc.tmp'), fp(b, f'chain_{kind}.rc'))
+        lk.close(); res['ended'] = now(); json.dump(res, open(fp(b, f'chain_{kind}.rc.tmp'), 'w'), indent=1); os.replace(fp(b, f'chain_{kind}.rc.tmp'), fp(b, f'chain_{kind}.rc'))
     return res['rc']
 
 
@@ -121,10 +132,10 @@ def act(b, a, kind, text):
     elif a == 'wait_gate': once(b, f'gate_{kind}', 'INFO', text)
     elif a == 'wait': once(b, 'wait_' + re.sub(r'[^a-z0-9]+', '_', text.lower())[:48], 'INFO', text)
     elif a == 'score':
-        ev(b, 'STAGE', f'SCORE_{kind.upper()} start (gate file: {open(fp(b, "AUDIT_OK")).read().strip()[:160]})')
+        ev(b, 'STAGE', f'SCORE_{kind.upper()} start (gate file: {open(fp(b, "AUDIT_OK")).read().strip()[:160]})'); lk = mirror_lock(b)
         rc, tail = sh([sys.executable, 'ops/r2_chain_mirror.py', b, 'score'] + (['provisional'] if kind == 'provisional' else []), fp(b, f'score_{kind}.out'))
-        if rc: ev(b, 'ALERT', f'[score] rc {rc}: {tail[-300:]}'); ev(b, 'STOP', 'the score step refused or failed; nothing was scored'); open(fp(b, 'STOP'), 'w').write(now() + ' score failed\n'); return
-        rc2, tail2 = sh([sys.executable, 'ops/r2_round.py', 'check', b], fp(b, f'check_{kind}.out'))
+        if rc: lk.close(); os.environ.pop('R2_MIRROR_LOCK_HELD', None); ev(b, 'ALERT', f'[score] rc {rc}: {tail[-300:]}'); ev(b, 'STOP', 'the score step refused or failed; nothing was scored'); open(fp(b, 'STOP'), 'w').write(now() + ' score failed\n'); return
+        rc2, tail2 = sh([sys.executable, 'ops/r2_round.py', 'check', b], fp(b, f'check_{kind}.out')); lk.close(); os.environ.pop('R2_MIRROR_LOCK_HELD', None)
         open(fp(b, f'score_{kind}.done'), 'w').write(now() + '\n')
         lines = [l for l in open(fp(b, f'check_{kind}.out')).read().splitlines() if l.startswith(('PASS ', 'FAIL '))]
         ev(b, 'STAGE', f'SCORE_{kind.upper()} done; process checks: ' + '; '.join(l[:60] for l in lines))
@@ -150,13 +161,14 @@ def main(b, tick):
 
 def selftest():
     """the decision function on made-up facts (no file, no job, no clock)"""
-    base = dict(now=100.0, t1=1000.0, t2=5000.0, stop=False, read_done=True, read_queued=True, retarget_final=False, retarget_stop=False, audit_ok=True,
+    base = dict(now=100.0, t1=1000.0, t2=5000.0, stop=False, read_done=True, read_queued=True, retarget_final=False, retarget_final_time=None, retarget_stop=False, audit_ok=True,
                 rc=dict(provisional=None, final=None), queued=dict(provisional=None, final=None), scored=dict(provisional=False, final=False))
     def F(**kw):
         d = json.loads(json.dumps(base))
         for k, v in kw.items():
             if isinstance(v, dict): d[k].update(v)
             else: d[k] = v
+        if d['retarget_final'] and d['retarget_final_time'] is None: d['retarget_final_time'] = min(d['now'], d['t2'])      # made-up facts: the passes ended in time unless the check says otherwise
         return d
     ok0, bad = dict(rc=0, step='marks'), dict(rc=1, step='diff')
     cases = [
@@ -177,6 +189,9 @@ def selftest():
         ('retarget ends while the provisional chain job runs: that job is waited for, no second mirror run beside it', F(now=1100.0, retarget_final=True, queued=dict(provisional=1001.0)), ('wait_chain', 'provisional')),
         ('retarget ended, provisional chain ended but was never scored: the final read is taken, no provisional score', F(now=1100.0, retarget_final=True, queued=dict(provisional=1001.0), rc=dict(provisional=ok0)), ('queue_chain', 'final')),
         ('a provisional chain job that failed: alert and stop, no score', F(now=1100.0, queued=dict(provisional=1001.0), rc=dict(provisional=bad)), ('alert_stop', 'provisional')),
+        ('the passes end AFTER t2, a provisional score exists: no final score, done with the provisional record', F(now=6000.0, retarget_final=True, retarget_final_time=5500.0, queued=dict(provisional=1001.0), rc=dict(provisional=ok0), scored=dict(provisional=True)), ('done', 'provisional')),
+        ('the passes end AFTER t2, no provisional score yet (the gate came late): the provisional read is taken, not a final one', F(now=6000.0, retarget_final=True, retarget_final_time=5500.0), ('queue_chain', 'provisional')),
+        ('the passes ended BEFORE t2, the gate came after t2: the final score is still taken', F(now=6000.0, retarget_final=True, retarget_final_time=4000.0, queued=dict(final=4100.0), rc=dict(final=ok0)), ('score', 'final')),
         ('STOP file: stop before anything else', F(stop=True, retarget_final=True), ('stop', None)),
     ]
     rows = []

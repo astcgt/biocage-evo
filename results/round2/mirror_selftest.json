@@ -1,0 +1,71 @@
+{
+ "time": "2026-12-25 17:14:38",
+ "program": "ops/r2_chain_mirror.py",
+ "checks": [
+  {
+   "check": "a rank over all designs is explained",
+   "got": true,
+   "want": true,
+   "ok": true
+  },
+  {
+   "check": "the tied value record of the slip-out sheet is NOT a rank",
+   "got": false,
+   "want": false,
+   "ok": true
+  },
+  {
+   "check": "an hp_ column that the live table did not have is explained",
+   "got": true,
+   "want": true,
+   "ok": true
+  },
+  {
+   "check": "an hp_ column that the live table already had is NOT explained",
+   "got": false,
+   "want": false,
+   "ok": true
+  },
+  {
+   "check": "a rank together with a value field is NOT explained",
+   "got": false,
+   "want": false,
+   "ok": true
+  },
+  {
+   "check": "a record that is not a dict and differs is NOT explained",
+   "got": false,
+   "want": false,
+   "ok": true
+  },
+  {
+   "check": "a design only in one table is NOT explained",
+   "got": false,
+   "want": false,
+   "ok": true
+  },
+  {
+   "check": "the header record of a table is read (_meta and meta)",
+   "got": [
+    {
+     "n": 149
+    },
+    {
+     "n": 170
+    }
+   ],
+   "want": [
+    {
+     "n": 149
+    },
+    {
+     "n": 170
+    }
+   ],
+   "ok": true
+  }
+ ],
+ "passed": 8,
+ "of": 8,
+ "pass": true
+}

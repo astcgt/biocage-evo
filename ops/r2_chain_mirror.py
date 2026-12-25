@@ -24,9 +24,11 @@ It starts no solver and edits no file of the live chain.
   marks   per case and tied window: the pass the value comes from, target reached or not, pass-b run ended or not; cards "not settled"
           (amendment 2026-12-25c) -> results/round2/chain_<batch>/tied_marks.json
 `diff` is refused (exit 2) unless a `run` has ended and the mirror tables are the ones it left. `score provisional` stores the score apart.
+`diff` lists the header record (_meta / meta) of every table when it differs. One user of the mirror at a time: run, diff, marks and score take a
+lock on <mirror>/mirror.lock and wait for it (R2_MIRROR_LOCK_HELD=1 in the environment: the caller holds it over several steps).
 To build again (a new patch line): remove the mirror folder by hand, then `build`.
 
-usage: python ops/r2_chain_mirror.py <batch> build | run [workers] | diff | marks | score [provisional] | status"""
+usage: python ops/r2_chain_mirror.py <batch> build | run [workers] | diff | marks | score [provisional] | status      |      python ops/r2_chain_mirror.py selftest"""
 import csv, glob, hashlib, json, os, shutil, subprocess, sys, time
 
 EVO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -51,7 +53,7 @@ PATCH = [   # (file, old text, new text): old must occur exactly once in the fil
 TABLES = ('results/method/fric/verdicts.json', 'results/method/fric/compare.json', 'results/method/fric/e07_verdicts.json', 'results/method/fric/compression_under_friction.json',
           'results/method/split/best_by_design_merged.json', 'results/method/split/comp_by_design_merged.json', 'results/method/split/verdict_classes_merged.json',
           'results/method/mu_req_field.csv', 'results/method/slipout/slipout_sheet.json')
-RANK_FIELDS = {'shear_rank', 'screening_rank'}          # a rank over all designs: it moves when designs are added
+RANK_FIELDS = {'shear_rank'}          # a rank over all designs: it moves when designs are added. NOT screening_rank of the slip-out sheet: that is the design's own tied value (audit D-20261225-9)
 COPY = ('ops', 'methods', 'common', 'config.json', 'results/method', 'results/round2')
 
 
@@ -114,6 +116,12 @@ def sync_batch(b):
     subprocess.run(['rsync', '-a', os.path.join(EVO, 'results/round2') + '/', os.path.join(m, 'results/round2') + '/'], check=True)
 
 
+def lock(b):
+    """one user of the mirror at a time (audit D-20261225-16): a second run, diff, marks or score waits here until the first has ended. The caller keeps the returned file open."""
+    import fcntl
+    f = open(os.path.join(mdir(b), 'mirror.lock'), 'w'); fcntl.flock(f, fcntl.LOCK_EX); return f
+
+
 def run(b, workers='3'):
     m = mevo(b); log = os.path.join(odir(b), 'run.log'); os.makedirs(odir(b), exist_ok=True)
     if os.path.exists(os.path.join(odir(b), 'run_done.json')): os.remove(os.path.join(odir(b), 'run_done.json'))     # a stopped run leaves no done file
@@ -143,6 +151,19 @@ def by_design(path):
     return {k: v for k, v in j.items() if not k.startswith('_')}
 
 
+def meta_of(path):
+    """the table's own header record (_meta / meta), or None"""
+    if path.endswith('.csv'): return None
+    j = json.load(open(path))
+    return (j.get('_meta') if j.get('_meta') is not None else j.get('meta')) if isinstance(j, dict) else None
+
+
+def explained(fields, live_record):
+    """amendment 2026-12-25b: for a design that shares no signature with the batch every field must be equal, except a rank over all designs and an hp_
+    column that the batch ADDED (the live record does not have it). Any other field, an hp_ column the live table already had included, is not explained."""
+    return all(x in RANK_FIELDS or (x.startswith('hp_') and isinstance(live_record, dict) and x not in live_record) for x in fields)
+
+
 def differs(a, b):
     """the top-level fields in which two records differ (a record that is not a dict is compared whole)"""
     if isinstance(a, dict) and isinstance(b, dict): return sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k))
@@ -164,15 +185,18 @@ def diff(b):
             if p in ids: continue
             k = differs(L.get(p), M.get(p)) if p in L and p in M else ['(only in the live table)' if p in L else '(only in the mirror table)']
             if k: rows.append(dict(design=p, fields=k, cause=(f'shares its design signature with {sh[p]} of the batch (pooled evidence / replicate rules of the chain)' if p in sh else
-                                                              ('a rank or a count over all designs' if all(x in RANK_FIELDS or x.startswith('hp_') for x in k) else 'NOT EXPLAINED'))))
-        out['tables'][t] = dict(designs_outside=len([p for p in L if p not in ids]), designs_of_the_batch_in_the_mirror=len([p for p in M if p in ids]), differing=rows)
+                                                              ('a rank over all designs, or an hp_ column that the batch added' if explained(k, L.get(p)) else 'NOT EXPLAINED'))))
+        ml, mm = meta_of(fl), meta_of(fm)                      # the table's header record is listed, never dropped (it holds counts over all designs)
+        md = ([dict(field=x, live=str(ml.get(x))[:160], mirror=str(mm.get(x))[:160]) for x in sorted(set(ml) | set(mm)) if ml.get(x) != mm.get(x)] if isinstance(ml, dict) and isinstance(mm, dict)
+              else ([] if ml == mm else [dict(field='(header record)', live=str(ml)[:160], mirror=str(mm)[:160])]))
+        out['tables'][t] = dict(designs_outside=len([p for p in L if p not in ids]), designs_of_the_batch_in_the_mirror=len([p for p in M if p in ids]), differing=rows, header_record_differs=md)
         stop += [f"{t}: {r['design']} {r['fields'][:4]}" for r in rows if r['cause'] == 'NOT EXPLAINED']
     out['passed'] = not stop; out['not_explained'] = stop
     out['tables_sha256_mirror'] = {t: sha(os.path.join(m, t)) for t in TABLES if os.path.exists(os.path.join(m, t))}
     dump(out, os.path.join(odir(b), 'outside_diff.json'))
     for t in ('results/method/fric/verdicts.json', 'results/method/mu_req_field.csv', 'results/method/split/verdict_classes_merged.json'):
         if os.path.exists(os.path.join(m, t)): shutil.copy2(os.path.join(m, t), os.path.join(odir(b), os.path.basename(t)))
-    for t, v in out['tables'].items(): print(f"{t}: " + ('missing' if v.get('missing') else f"outside {v['designs_outside']}, batch rows {v['designs_of_the_batch_in_the_mirror']}, differing {[(r['design'], r['cause'][:22]) for r in v['differing']][:8]}"))
+    for t, v in out['tables'].items(): print(f"{t}: " + ('missing' if v.get('missing') else f"outside {v['designs_outside']}, batch rows {v['designs_of_the_batch_in_the_mirror']}, differing {[(r['design'], r['cause'][:22]) for r in v['differing']][:8]}, header fields that differ {[x['field'] for x in v['header_record_differs']][:8]}"))
     print('diff', 'PASSED' if not stop else f'FAILED: {stop[:6]}'); return 0 if not stop else 1
 
 
@@ -226,9 +250,32 @@ def marks(b):
     dump(out, os.path.join(odir(b), 'tied_marks.json')); print(json.dumps(out['counts']))
 
 
+def selftest():
+    """the rule of `diff` for a design outside the batch, on made-up records (no mirror, no table)"""
+    live = dict(design='p001', mu_req_max='0.12', shear_rank='7', hp_E_soft='5.15', screening_rank=dict(value=0.12))
+    T = [('a rank over all designs is explained', ['shear_rank'], live, True),
+         ('the tied value record of the slip-out sheet is NOT a rank', ['screening_rank'], live, False),
+         ('an hp_ column that the live table did not have is explained', ['hp_new_gene'], live, True),
+         ('an hp_ column that the live table already had is NOT explained', ['hp_E_soft'], live, False),
+         ('a rank together with a value field is NOT explained', ['shear_rank', 'mu_req_max'], live, False),
+         ('a record that is not a dict and differs is NOT explained', ['(record)'], [dict(set='x')], False),
+         ('a design only in one table is NOT explained', ['(only in the mirror table)'], None, False)]
+    rows = [dict(check=n, got=explained(k, r), want=w, ok=explained(k, r) == w) for n, k, r, w in T]
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        f = os.path.join(d, 't.json'); json.dump(dict(_meta=dict(n=149), rows=[]), open(f, 'w')); g = os.path.join(d, 'u.json'); json.dump(dict(meta=dict(n=170), designs={}), open(g, 'w'))
+        rows.append(dict(check='the header record of a table is read (_meta and meta)', got=[meta_of(f), meta_of(g)], want=[dict(n=149), dict(n=170)], ok=meta_of(f) == dict(n=149) and meta_of(g) == dict(n=170)))
+    res = dict(time=now(), program='ops/r2_chain_mirror.py', checks=rows, passed=sum(r['ok'] for r in rows), of=len(rows)); res['pass'] = res['passed'] == res['of']
+    dump(res, os.path.join(EVO, 'results/round2/mirror_selftest.json'))
+    for r in rows: print(('PASS ' if r['ok'] else 'FAIL ') + r['check'])
+    print(f"{res['passed']} of {res['of']}"); return res['pass']
+
+
 if __name__ == '__main__':
+    if sys.argv[1:2] == ['selftest']: sys.exit(0 if selftest() else 1)
     if len(sys.argv) < 3 or sys.argv[2] not in ('build', 'run', 'diff', 'marks', 'score', 'status'): sys.exit(__doc__.split('usage:')[1])
     b, c = sys.argv[1], sys.argv[2]
+    _lk = lock(b) if c in ('run', 'diff', 'marks', 'score') and os.path.exists(mdir(b)) and not os.environ.get('R2_MIRROR_LOCK_HELD') else None      # R2_MIRROR_LOCK_HELD: the caller (ops/r2_finish.py) holds the lock over several steps
     if c == 'build': build(b)
     elif c == 'run': run(b, sys.argv[3] if len(sys.argv) > 3 else '3')
     elif c == 'diff': sys.exit(diff(b))
