@@ -102,10 +102,14 @@ def signature(case_json):
     return json.dumps([os.path.basename(p.get('cage_npz', '')), *(p.get(k) for k in ('E_hard', 'E_soft', 'theta', 'sig_hard', 'sig_soft', 'nu_soft', 'cage_mat'))], sort_keys=True)
 # Run sets held out of the record (2026-12-26): the folders of round 2 of the design evolution. Whether their designs enter this record is PI pending
 # item 98 (not decided). Without this line a round-2 replicate of an archive design entered on the archive design's evidence (p158 = p122,
-# p159 = p086 = p100 = p142: two new rows and four changed 'duplicates' fields in a chain run of 2026-12-26 in a copied tree). The round-2 mirror
-# (ops/r2_chain_mirror.py) must set HELD_PREFIX to () in its copy; the mirror built 2026-12-25 holds the program as it was.
+# p159 = p086 = p100 = p142: two new rows and four changed 'duplicates' fields in a chain run of 2026-12-26 in a copied tree).
+# The hold is in force only while no round-2 set is among SETS. A chain that is told to read round-2 sets (the round-2 mirror adds them to SETS;
+# a decision of item 98 would do the same here) scans their folders as every other set, with no further line to change. The first form
+# (2026-12-26 03:37, a fixed hold) would have left such a chain with rows of round-2 designs that are not pooled with their archive twins and
+# have no design features, without any error (layer-B audit D-20261226-27). The mirror built 2026-12-25 holds the program as it was.
 # By the first part of the set name (not by 'r2' anywhere in it: physio_rot_r2 is an archive set).
-HELD_PREFIX = ('r2_', 'pilot_mu03_r2')
+R2_PREFIX = ('r2_', 'pilot_mu03_r2')
+HELD_PREFIX = () if any(s.startswith(R2_PREFIX) for s in SETS) else R2_PREFIX
 HELD_SETS = lambda f: f[len(R):].split('/')[0].startswith(HELD_PREFIX)
 sig, feat = {}, {}
 for f in sorted(glob.glob(R + '*/p*/case.json')):
