@@ -1,0 +1,125 @@
+{
+ "prov": {
+  "time": "2026-12-26 13:44:16",
+  "git": "baaf12f",
+  "dirty_gpufe": true,
+  "inputs": {},
+  "opts": {},
+  "gpu": null
+ },
+ "prefix": "dev_slide_",
+ "main": "p038",
+ "control": "",
+ "constants": {
+  "U_OK": 0.06,
+  "U_HALF": 0.222,
+  "TOL_BASE": 0.005,
+  "TOL_CTRL": 0.01
+ },
+ "registered": {
+  "tag": "dev_scr2s_p038_ext",
+  "febio": 0.34280592150686273,
+  "gpufe": 0.33973833686376176,
+  "eval_point": "ROM",
+  "t_eval": 3.8742329152652846,
+  "stop": "finished",
+  "wall_s": 667.9031744003296,
+  "counts": {
+   "increments": 339,
+   "iterations": 1401,
+   "factorizations": 1018,
+   "cuts": 5,
+   "plans": 172,
+   "patterns": 168,
+   "fallbacks": 1,
+   "guard_blocks": 0,
+   "rejected_steps": 29,
+   "alloc_retries": 0,
+   "ndof": 150294
+  },
+  "resumed_from": null,
+  "state": "answer",
+  "under_read": 0.0030675846431009735
+ },
+ "base": {
+  "tag": "dev_slide_p038_base",
+  "febio": 0.34280592150686273,
+  "gpufe": 0.3397383383834259,
+  "eval_point": "ROM",
+  "t_eval": 3.8742329152652846,
+  "stop": "stop_at 3.88",
+  "wall_s": 282.7786660194397,
+  "counts": {
+   "increments": 76,
+   "iterations": 369,
+   "factorizations": 369,
+   "cuts": 0,
+   "plans": 109,
+   "patterns": 109,
+   "fallbacks": 0,
+   "guard_blocks": 0,
+   "rejected_steps": 0,
+   "alloc_retries": 0,
+   "ndof": 150294
+  },
+  "resumed_from": "biocage-evo/results/gpufe_verify/v2/runs/dev_scr2s_p038_ext/snap_t3.5.pt",
+  "state": "answer",
+  "under_read": 0.0030675831234368567
+ },
+ "variants": {
+  "g0010": {
+   "tag": "dev_slide_p038_g0010",
+   "febio": 0.34280592150686273,
+   "gpufe": 0.3400658017705358,
+   "eval_point": "ROM",
+   "t_eval": 3.8742329152669384,
+   "stop": "stop_at 3.88",
+   "wall_s": 380.83292865753174,
+   "counts": {
+    "increments": 108,
+    "iterations": 441,
+    "factorizations": 441,
+    "cuts": 0,
+    "plans": 119,
+    "patterns": 119,
+    "fallbacks": 0,
+    "guard_blocks": 0,
+    "rejected_steps": 0,
+    "alloc_retries": 0,
+    "ndof": 150294
+   },
+   "resumed_from": "biocage-evo/results/gpufe_verify/v2/runs/dev_scr2s_p038_ext/snap_t3.5.pt",
+   "state": "answer",
+   "under_read": 0.002740119736326929
+  },
+  "g0005": {
+   "tag": "dev_slide_p038_g0005",
+   "state": "no report"
+  },
+  "g00025": {
+   "tag": "dev_slide_p038_g00025",
+   "state": "no report"
+  },
+  "law": {
+   "tag": "dev_slide_p038_law",
+   "state": "no report"
+  },
+  "law_g0010": {
+   "tag": "dev_slide_p038_law_g0010",
+   "state": "no report"
+  }
+ },
+ "control_runs": {},
+ "control_move_mm": null,
+ "verdict": "\u7b97\u4e0d\u51fa",
+ "verdict_en": "not computable",
+ "why": "the base run or two of the three increment runs have no answer",
+ "increment_series_post_mm": {
+  "base": 0.3397383383834259,
+  "g0010": 0.3400658017705358,
+  "g0005": null,
+  "g00025": null
+ },
+ "increment_series_rising": false,
+ "wall_s_all": 663.6115946769714
+}
