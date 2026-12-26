@@ -51,7 +51,7 @@ PMSG="Count cells and class counts after the official rerun of item 98 (written 
 FOREIGN=(results/method/e10/CYC24_PREREGISTRATION.md 'results/method/e10/cyc24/*' results/method/e10/cyc24.json results/method/e10/CYC24_CONCLUSION_AUDIT.md
          results/method/fric/ARVAR_PREREGISTRATION.md 'results/method/fric/arvar*' results/method/fric/ARVAR_CONCLUSION_AUDIT.md
          'results/method/muramp/pilot_arvarr__*')   # ops/arvar_read.py writes one read-out a window there (its starter runs the read when the lane ends)
-MSG="Official tables after pending item 98 option A: the official chain reads the round-2 sets (ops/verdict_chain_full.sh, two passes). Made by ops/chain98_live.sh; equal to the forecast from a copied tree by ops/chain_tree_diff.py --expect-forecast (class lists the same; no file differs but in time fields and the path of the tree)"
+MSG="Official tables after pending item 98 option A: the official chain reads the round-2 sets (ops/verdict_chain_full.sh, two passes). Made by ops/chain98_live.sh; equal to the forecast from a copied tree by ops/chain_tree_diff.py --expect-forecast (class lists the same; a file differs only in a time field, in the path of the tree or in the commit field of a new read-out, or it is named beforehand as a file of another study)"   # text corrected 2026-12-26 17:47 (audit D-20261226-159): the commit b2ae7b0 of 15:56 still carries the old wording "no file differs but in time fields and the path of the tree"; that run had 1,420 files that differ in the commit field only and 2 named files
 stamp() { date '+%F %T'; }
 say() { echo "$(stamp) $*" | tee -a "$M/run.log"; }
 alert() { echo "$(stamp) $*" > "$M/run.alert"; say "ALERT $*"; }
