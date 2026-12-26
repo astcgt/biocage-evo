@@ -103,6 +103,8 @@ def build(b):
     done = []
     for f, old, new in PATCH:
         p = os.path.join(m, f); t = open(p).read(); st = os.stat(p)
+        if t.count(new) == 1 and (t.count(old) == 0 or old in new):          # 2026-12-26, PI pending item 98 option A: the main line put the ten lines into the official programs; the mirror then holds them already
+            done.append(dict(file=f, old=old, new=new, state='already in the official program')); continue
         if t.count(old) != 1: sys.exit(f'patch refused: {f}: the old text occurs {t.count(old)} times: {old[:80]}')
         open(p, 'w').write(t.replace(old, new)); os.utime(p, (st.st_atime, st.st_mtime))          # the file time is kept: a patched program must not make every stored read-out look old
         done.append(dict(file=f, old=old, new=new))

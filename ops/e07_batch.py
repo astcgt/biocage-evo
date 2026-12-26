@@ -18,7 +18,7 @@ E = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 R = '/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/'
 OUT = os.path.join(E, 'results/method/fric/e07'); os.makedirs(OUT, exist_ok=True)
 ended = lambda log: os.path.exists(log) and any(k in open(log, errors='ignore').read()[-4000:] for k in ('N O R M A L', 'E R R O R'))
-SETS = ('physio_fric3', 'physio_fric5', 'physio_relG_pl', 'physio_relG', 'physio_fric5r', 'physio_relGr', 'pilot_mu03rN', 'pilot_mu03GrN', 'pilot_mu03r', 'pilot_mu03Gr', 'pilot_g56Grdt', 'pilot_g56Gr', 'pilot_rel49Gr'); RANK = {s_: i for i, s_ in enumerate(SETS)}   # 2026-11-22: full-Newton mu 0.3 sets (PI item 12) added, ranked below the quasi-Newton mu 0.3 sets as in fric_compare;   # physio_relG_pl (2026-11-10 17:xx): production-law fallback source of the process-G windows, ranked below physio_relG   # 2026-11-09 (PI decision 1): fric5 = the same windows recomputed with the stick-memory law; it supersedes fric3 per (design, window) in the shear gate too
+SETS = ('physio_fric3', 'physio_fric5', 'physio_relG_pl', 'physio_relG', 'physio_fric5r', 'physio_relGr', 'pilot_mu03rN', 'pilot_mu03GrN', 'pilot_mu03r', 'pilot_mu03Gr', 'pilot_g56Grdt', 'pilot_g56Gr', 'pilot_rel49Gr', 'pilot_mu03_r2GrN'); RANK = {s_: i for i, s_ in enumerate(SETS)}   # 2026-11-22: full-Newton mu 0.3 sets (PI item 12) added, ranked below the quasi-Newton mu 0.3 sets as in fric_compare;   # physio_relG_pl (2026-11-10 17:xx): production-law fallback source of the process-G windows, ranked below physio_relG   # 2026-11-09 (PI decision 1): fric5 = the same windows recomputed with the stick-memory law; it supersedes fric3 per (design, window) in the shear gate too
 # 2026-12-18 (G56 switch-over, PI pending item 56): the process-G sets rank on top (full Newton over the small-step window), so where the friction verdict
 # window of a switched design ran to the intact ROM the shear gate reads that same window (FE-330); pilot_rel49Gr holds only p014.
 wds = [w for s_ in SETS for w in sorted(glob.glob(R + s_ + '/p*/w_*')) if ended(w + '/case.log') and os.path.exists(w + '/case.xplt')]
@@ -30,6 +30,7 @@ def one(w):
     if not os.path.exists(o):
         r = subprocess.run(['timeout', '1800', sys.executable, os.path.join(E, 'methods/e07_interface_shear.py'), w, o], capture_output=True, text=True)
         if r.returncode: open(o[:-5] + '.err', 'w').write(r.stderr[-3000:]); return None
+        if not os.path.exists(o): open(o[:-5] + '.nofaces', 'w').write(r.stdout[-600:]); return None   # a cage of one material has no material interface: the read method writes no file
     return w, o
 
 
@@ -84,7 +85,7 @@ for r in [best[k] for k in sorted(best)]:
     v = max(x for x in (r.get('horizontal_shear_p99_at_rom'), r.get('vertical_shear_p99_at_rom')) if x is not None)
     k = (r['design'], r['window']); fb = r['set'] == 'physio_relG_pl' or (r['set'] == 'physio_fric3' and 'physio_fric5' in sets_of[k])   # production-law window used because the stick-law one did not reach the ROM
     d['windows'][r['window']] = dict(set=r['set'], case_dir=r['case_dir'], shear_p99_at_rom=round(v, 3), horizontal=r.get('horizontal_shear_p99_at_rom'), vertical=r.get('vertical_shear_p99_at_rom'),
-                                     window_drive=('relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a)' if r['set'] in ('physio_fric5r', 'physio_relGr', 'pilot_mu03rN', 'pilot_mu03GrN', 'pilot_mu03r', 'pilot_mu03Gr', 'pilot_g56Grdt', 'pilot_g56Gr', 'pilot_rel49Gr') else 'absolute rigid joint (snaps C3 to its t=0 orientation at activation)'),   # S8 2026-11-17: provenance as in fric_compare
+                                     window_drive=('relative prescribed rotation of the C3 pot (route E, PI 2026-11-11 1a)' if r['set'] in ('physio_fric5r', 'physio_relGr', 'pilot_mu03rN', 'pilot_mu03GrN', 'pilot_mu03r', 'pilot_mu03Gr', 'pilot_g56Grdt', 'pilot_g56Gr', 'pilot_rel49Gr', 'pilot_mu03_r2GrN') else 'absolute rigid joint (snaps C3 to its t=0 orientation at activation)'),   # S8 2026-11-17: provenance as in fric_compare
                                      fallback=fb, **({'fallback_note': 'PI 2026-11-11 decision 6: production-law window of the same checkpoint; no law-shift margin exists for the shear metric (not quantified), flagged only'} if fb else {}),
                                      peel_max_at_rom=max(x for x in (r.get('horizontal_peel_max_at_rom'), r.get('vertical_peel_max_at_rom')) if x is not None))
     if v > THR: d['reasons'].append(f"{r['window']}@ROM shear p99 {v:.1f} MPa > {THR}")

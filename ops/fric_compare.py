@@ -15,7 +15,7 @@ R = '/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026
 OUT = os.path.join(E, 'results/method/fric'); os.makedirs(OUT, exist_ok=True)
 WIN = ('flexion', 'extension', 'LB_right', 'LB_left', 'AR_left', 'AR_right')
 ended = lambda log: os.path.exists(log) and any(k in open(log, errors='ignore').read()[-4000:] for k in ('N O R M A L', 'E R R O R'))
-SETS = ('physio_fric', 'physio_fric2', 'physio_fric3', 'physio_fric5', 'physio_relG_pl', 'physio_relG', 'physio_fric5r', 'physio_relGr', 'pilot_mu03rN', 'pilot_mu03GrN', 'pilot_mu03r', 'pilot_mu03Gr')   # physio_relG (PI 2026-11-10, issue 2 option a): process-G insertion of the designs whose production insertion stopped; different designs, so it supersedes nothing in practice
+SETS = ('physio_fric', 'physio_fric2', 'physio_fric3', 'physio_fric5', 'physio_relG_pl', 'physio_relG', 'physio_fric5r', 'physio_relGr', 'pilot_mu03rN', 'pilot_mu03GrN', 'pilot_mu03r', 'pilot_mu03Gr', 'pilot_mu03_r2GrN')   # physio_relG (PI 2026-11-10, issue 2 option a): process-G insertion of the designs whose production insertion stopped; different designs, so it supersedes nothing in practice
 PROCESS = {s: 'production (release at t 3.0 with the static->dynamic switch; production friction law in the insertion)' for s in ('physio_fric', 'physio_fric2', 'physio_fric3', 'physio_fric5')}
 PROCESS['physio_relG'] = 'G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a)'
 WINDOW_LAW = {'physio_fric': 'production', 'physio_fric2': 'production', 'physio_fric3': 'production', 'physio_fric5': 'stick memory (patch 6+7)', 'physio_relG': 'stick memory (patch 6+7)'}
@@ -34,17 +34,17 @@ WINDOW_DRIVE['physio_fric5r'] = WINDOW_DRIVE['physio_relGr'] = 'relative prescri
 # mu 0.3 (decision 7 = 甲′: pilot_mu03r = physio_fric5r recipe with mu 0.3, pilot_mu03Gr = physio_relGr recipe with mu 0.3, same route-E window drive
 # and stick-memory law) supersede their mu 0.35 windows per (design, window); the mu 0.35 read-out stays on file in each window (mu035); a design
 # whose required windows are still mu 0.35 is flagged when its 0.35 read-out plus the largest observed 0.35 -> 0.3 shift would reach a line.
-MU03_SETS = ('pilot_mu03rN', 'pilot_mu03GrN', 'pilot_mu03r', 'pilot_mu03Gr')
+MU03_SETS = ('pilot_mu03rN', 'pilot_mu03GrN', 'pilot_mu03r', 'pilot_mu03Gr', 'pilot_mu03_r2GrN')
 # PI 2026-11-22 (pending item 12): full Newton (window Control max_ups 0; sets pilot_mu03rN / pilot_mu03GrN, same mu 0.3 checkpoints, route-E drive, stick-memory
 # law) is the official window solver setting. Existing quasi-Newton mu 0.3 windows keep their slot (ranked above); a full-Newton window takes the slot where
 # the quasi-Newton window did not reach an evaluation point, and is the only mu 0.3 window of designs computed from now on. window_solver is recorded per window.
-NEWTON_SETS = ('pilot_mu03rN', 'pilot_mu03GrN'); SOLVER = lambda s_: 'full Newton (max_ups 0)' if s_ in NEWTON_SETS else 'quasi-Newton (BFGS, max_ups 10)'
-PROCESS['pilot_mu03r'] = PROCESS['physio_fric5']; PROCESS['pilot_mu03Gr'] = PROCESS['physio_relG']; PROCESS['pilot_mu03rN'] = PROCESS['physio_fric5']; PROCESS['pilot_mu03GrN'] = PROCESS['physio_relG']
+NEWTON_SETS = ('pilot_mu03rN', 'pilot_mu03GrN', 'pilot_mu03_r2GrN'); SOLVER = lambda s_: 'full Newton (max_ups 0)' if s_ in NEWTON_SETS else 'quasi-Newton (BFGS, max_ups 10)'
+PROCESS['pilot_mu03_r2GrN'] = PROCESS['physio_relG']; WINDOW_LAW['pilot_mu03_r2GrN'] = 'stick memory (patch 6+7)'; WINDOW_DRIVE['pilot_mu03_r2GrN'] = WINDOW_DRIVE['physio_fric5r']; PROCESS['pilot_mu03r'] = PROCESS['physio_fric5']; PROCESS['pilot_mu03Gr'] = PROCESS['physio_relG']; PROCESS['pilot_mu03rN'] = PROCESS['physio_fric5']; PROCESS['pilot_mu03GrN'] = PROCESS['physio_relG']
 WINDOW_LAW['pilot_mu03r'] = WINDOW_LAW['pilot_mu03Gr'] = WINDOW_LAW['pilot_mu03rN'] = WINDOW_LAW['pilot_mu03GrN'] = 'stick memory (patch 6+7)'
 WINDOW_DRIVE['pilot_mu03r'] = WINDOW_DRIVE['pilot_mu03Gr'] = WINDOW_DRIVE['pilot_mu03rN'] = WINDOW_DRIVE['pilot_mu03GrN'] = WINDOW_DRIVE['physio_fric5r']
 MU = {s: (0.3 if s in MU03_SETS else 0.35) for s in SETS}
 BOUNDARY = 0.031   # expanded uncertainty U (95 %) of the posterior read-out near the lines (ops/precision_budget.py -> results/method/fric/precision_budget.json; pending item 19, applied 2026-12-07 under the PI's instruction of that day). A read-out within U of the 0.45 / 0.55 line is marked 「邊界」 (boundary); the mark never changes the class. Was 0.005 (PI 2026-11-20 decision 9).
-STICK_SETS = ('physio_fric5', 'physio_relG', 'physio_fric5r', 'physio_relGr', 'pilot_mu03rN', 'pilot_mu03GrN', 'pilot_mu03r', 'pilot_mu03Gr')   # stick-memory-law sets (joint drive and route-E drive)
+STICK_SETS = ('physio_fric5', 'physio_relG', 'physio_fric5r', 'physio_relGr', 'pilot_mu03rN', 'pilot_mu03GrN', 'pilot_mu03r', 'pilot_mu03Gr', 'pilot_mu03_r2GrN')   # stick-memory-law sets (joint drive and route-E drive)
 FALLBACK_SRC = {'physio_fric5': 'physio_fric3', 'physio_relG': 'physio_relG_pl', 'physio_fric5r': 'physio_fric3', 'physio_relGr': 'physio_relG_pl'}   # stick-law set -> production-law set of the same checkpoints (route-E sets: the production-law windows are joint-driven; the margin was measured on joint pairs - approximation, flagged in margin_basis)
 FALLBACK_ONLY = ('physio_relG_pl',)                                                 # sets that exist only as a fallback source
 LOCK_T, LOCK_NJ = 3.52, 100   # first-increment pattern (last converged time < 3.52, > 100 negative-Jacobian warnings). 2026-11-11: noted only (first_increment_pattern), no veto - the identical decks p050 / p068 / p084 / p127 differ in this outcome (run-to-run variability, not a design property)

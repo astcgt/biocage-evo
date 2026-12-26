@@ -25,7 +25,7 @@ WIN = ('flexion', 'extension', 'LB_right', 'LB_left', 'AR_left', 'AR_right')
 SUS, PEAK = 0.15, 0.25
 ended = lambda log: os.path.exists(log) and any(k in open(log, errors='ignore').read()[-4000:] for k in ('N O R M A L', 'E R R O R'))
 
-SETS = ('physio_rot_split2', 'physio_rot_split3', 'physio_rot_split4')   # split3 / split4 = second / third pass with retargeted amplitudes (2026-10-31)
+SETS = ('physio_rot_split2', 'physio_rot_split3', 'physio_rot_split4', 'r2_tied_split', 'r2_tied_split_b', 'r2_tied_split_c')   # split3 / split4 = second / third pass with retargeted amplitudes (2026-10-31)
 wds = [w for s in SETS for w in sorted(glob.glob(R + s + '/p*/w_*')) if ended(w + '/case.log') and os.path.exists(w + '/case.xplt')]
 set_of = lambda w: w.split('/al_v2/')[1].split('/')[0]
 
@@ -57,7 +57,7 @@ with ThreadPoolExecutor(int(sys.argv[1]) if len(sys.argv) > 1 else 3) as ex: rc 
 # takes the preferred set that has it. Sources are recorded per value.
 import re
 INVALID = ('invalid', 'physio_rot_split/', 'physio_rot_split_test', 'cases_invalid', 'physio_test', 'facet_test', 'lb_test', 'physio_rot_facet')
-ORDER = ('physio_rot_split4', 'physio_rot_split3', 'physio_rot_split2', 'physio_rot_dyn2', 'physio_rot_dyn', 'physio_rot_r2', 'physio_rot')
+ORDER = ('r2_tied_split_c', 'r2_tied_split_b', 'r2_tied_split', 'physio_rot_split4', 'physio_rot_split3', 'physio_rot_split2', 'physio_rot_dyn2', 'physio_rot_dyn', 'physio_rot_r2', 'physio_rot')
 rank = lambda case: next((i for i, s in enumerate(ORDER) if f'/{s}/' in case + '/'), len(ORDER))
 pid = lambda case: (re.search(r'/(p\d{3})', case) or [None, None])[1]
 valid = lambda case: not any(k in case for k in INVALID)
@@ -111,6 +111,13 @@ def signature(case_json):
 R2_PREFIX = ('r2_', 'pilot_mu03_r2')
 HELD_PREFIX = () if any(s.startswith(R2_PREFIX) for s in SETS) else R2_PREFIX
 HELD_SETS = lambda f: f[len(R):].split('/')[0].startswith(HELD_PREFIX)
+# Stop before anything is written (2026-12-26, layer-B audit D-20261226-32): while the hold is in force no stored read-out may come from a held set. The rows of
+# the tables come from the stored read-outs whatever SETS says, so such a read-out would give a round-2 design a row without pooling and without design
+# features, with no error. Since the PI's answer to pending item 98 (2026-12-26, option A) the round-2 sets are among SETS and the hold is off; this stop
+# acts only if they are ever taken out again while their read-outs are still in the result folder. A read-out is named <set>__<run folder>__<window>.
+_held_ro = sorted(os.path.basename(f) for f in glob.glob(os.path.join(OUT, '*.e0[45].json')) if HELD_PREFIX and os.path.basename(f).startswith(HELD_PREFIX))
+if _held_ro: sys.exit(f'HELD SET READ-OUTS: {len(_held_ro)} stored read-outs come from a held round-2 set (first: {_held_ro[0]}) while no round-2 set is among SETS. '
+                      'Nothing was written. Put the round-2 sets back into SETS, or move these read-outs out of results/method/split.')
 sig, feat = {}, {}
 for f in sorted(glob.glob(R + '*/p*/case.json')):
     if HELD_SETS(f) or not valid(f) or 'degr' in f: continue        # degr* rescale E_soft on purpose
@@ -250,7 +257,12 @@ for _f8 in ('cyc8g.json', 'cyc8g2.json', 'cyc8g3.json'):   # CYC8G, CYC8G2 (PI p
 CYC8G_CLASS = {'算不出': ('open', '[數值]/cycles-not-computable'), '持續累積': ('fail', 'DESIGN/cyclic-ratcheting'), '超過位移限值': ('fail', 'DESIGN/cyclic-displacement-limit'),
                '超過位移限值（下界）': ('fail', 'DESIGN/cyclic-displacement-limit-lowerbound'), '不重現': ('open', '[數值]/pass-not-reproduced'),
                '位移未讀': ('open', '[觀測]/cycles-displacement-not-read')}   # 2026-12-18 pre-read correction (QA D-20261218-19 b); a void read-out (作廢, gate 2 failed) changes nothing (D-20261218-16)
-def g56_switched(q): return any((w or {}).get('g56') for w in ((fricv.get(q) or {}).get('windows') or {}).values())
+# 2026-12-26 (PI pending item 98 option A; found in the forecast run in a copied tree, before any live run): a round-2 design is run under process G from
+# the start: its friction windows come from a round-2 set and carry no g56 mark. Its single-motion verdict uses process-G windows exactly as a G56-switched
+# design's does, so the CYC8G verdict of an IDENTICAL design applies to it by the same rule. Without this line p159 (= p086 = p100 = p142) stood as
+# "8 cycles not run" (open, a candidate for the pass list) while its three identical first-round designs fail on p086's computed peaks. A round-2 design
+# with no identical design among the CYC8G read-outs is not touched: it has no record and stays "8 cycles not run".
+def g56_switched(q): return any((w or {}).get('g56') or str((w or {}).get('set') or '').startswith(R2_PREFIX) for w in ((fricv.get(q) or {}).get('windows') or {}).values())
 def over_limit_peaks(r, src):
     return [dict(pk, source=src) for pk in (r or {}).get('peaks_inplane') or [] if pk['inplane_mm'] > CYC_INPLANE_LIMIT and abs(pk['t_state'] - pk['t_nominal']) <= CYC_PEAK_TOL]
 def cycle_record(q):
