@@ -2,6 +2,9 @@
 # Pending item 98 option A, step 2: the official tables are rebuilt with the round-2 sets in the official chain programs. Kept in a program so
 # that the step does not depend on a session and the official tables are never left changed and uncommitted.
 #
+# NOT READY FOR THE OFFICIAL RUN (2026-12-26 12:25, walk in a clone): the commit hook of this repository refuses the commit of gate 5 while the
+# documents still quote the class counts of the 149-design tables (quality rule R5). The step that recounts the cells and writes the counts
+# has to run between gate 4 and gate 5; until it is in this program, `run` in the official tree would end at gate 5 with the tables restored.
 #   run     each gate stops with an alert file and leaves results/method as committed:
 #             1 results/method and the chain programs equal the commit; the programs are those the forecast was made with (sha256 list
 #               beside the forecast)
@@ -47,9 +50,9 @@ run)
   [ -f "$M/run.alert" ] && { say "an alert of an earlier run stands ($M/run.alert): a session must read it first"; exit 3; }
   say "RUN START (forecast tree $FC; passes $PASSES)"
   d=$(dirty); [ -z "$d" ] || { alert "gate 1: results/method or a chain program differs from the commit: $(echo "$d" | head -3 | tr '\n' ' ')"; exit 3; }
-  ( cd "$EVO" && sha256sum -c --quiet "$FC/../programs_sha256.txt" ) >> "$M/run.log" 2>&1 || { alert "gate 1: a chain program is not the one the forecast was made with ($FC/../programs_sha256.txt)"; exit 3; }
   n=$(python3 -c "import json,re; d=json.load(open('$FC/results/method/split/comp_by_design_merged.json')); print(sum(1 for k in d if re.match(r'^p\d{3}$', k)))" 2>/dev/null)
-  [ "$n" = "$NDES" ] || { alert "gate 2: the forecast tree is absent or holds ${n:-no} designs, not $NDES"; exit 3; }
+  [ "$n" = "$NDES" ] && [ -f "$FC/../programs_sha256.txt" ] || { alert "gate 2: the forecast tree or its program list is absent, or it holds ${n:-no} designs, not $NDES ($FC)"; exit 3; }
+  ( cd "$EVO" && sha256sum -c --quiet "$FC/../programs_sha256.txt" ) >> "$M/run.log" 2>&1 || { alert "gate 1: a chain program is not the one the forecast was made with ($FC/../programs_sha256.txt)"; exit 3; }
   say "gates 1 and 2 met"
   if [ -n "$CHAIN98_RUN" ]; then say "gate 3 runs the stand-in: $CHAIN98_RUN"; bash -c "$CHAIN98_RUN" >> "$M/run.log" 2>&1; rc=$?
   else bash ops/verdict_chain_full.sh 3 "$PASSES" >> "$M/run.log" 2>&1; rc=$?; fi
