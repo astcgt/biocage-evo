@@ -10,8 +10,10 @@
 #             2 the kept forecast tree is there and its class list holds the expected number of designs
 #             3 `bash ops/verdict_chain_full.sh 3 2` (two passes, cache watcher inside), exit 0
 #             4 `python3 ops/chain_tree_diff.py <forecast tree> . --expect-forecast`: no file differs from the forecast (but clock-time and
-#               duration fields and the absolute path of the tree), no file of the forecast is absent, no file is new that the forecast does
-#               not hold (but the FOREIGN files), the class lists are the same
+#               duration fields, the absolute path of the tree, and the commit a read-out names beside the content hash of its program),
+#               no file of the forecast is absent, no file is new that the forecast does not hold (but the FOREIGN files), the class lists
+#               are the same. A TRACKED file of another study (its registration) may differ from the forecast, which is older than its
+#               newest amendment; the run itself must not have changed it (checked against the commit before the comparison)
 #             5 the recount of the platform (scripts/8_audit/h63_recount_after_chain.py --apply): the count cells DIV-03, DIV-07, DIV-04 and
 #               OBS-10 and the class counts in the documents follow the new tables. Without it the commit hook refuses gate 6 (quality rule
 #               R5: the documents would quote the class counts of the tables before; found in a walk in a clone, 2026-12-26 12:25)
@@ -60,8 +62,9 @@ dirty() {   # every difference from the commit under results/method and the chai
   changes results/method "${PROGS[@]}" | while IFS= read -r l; do [ "${l:0:2}" = '??' ] && foreign "${l:3}" && continue; echo "$l"; done
 }
 pdirty() { git -C "$PLAT" status --porcelain -- "${PDOCS[@]}" 2>/dev/null; }
+foreign_changed() { changes results/method | grep -v '^??' | while IFS= read -r l; do foreign "${l:3}" && echo "${l:3}"; done; }   # tracked files of another study that differ from the commit
 run_files() {   # the files of the run, one path a line: changed tables, new files that are not of another study, the decision record of this repository
-  changes results/method | while IFS= read -r l; do [ "${l:0:2}" = '??' ] && foreign "${l:3}" && continue; echo "${l:3}"; done
+  changes results/method | while IFS= read -r l; do foreign "${l:3}" && continue; echo "${l:3}"; done
   [ -n "$(changes docs/DECISIONS.md)" ] && echo docs/DECISIONS.md
 }
 tables_committed() {   # asked of git: is the head the commit of the tables that gate 6 of THIS run made?
@@ -79,7 +82,8 @@ restore() {   # back to the committed tables; sets RESTORED to what happened; re
     python3 "$PLAT/scripts/8_audit/h63_recount_after_chain.py" --undo "$M/h63_backup" >> "$M/run.log" 2>&1 || { bad=1; why="$why the undo of the recount left a document as it is (changed by someone after the recount, or its entry not found: the line of h63 in run.log names it);"; }
     mv "$M/h63_backup" "$M/h63_backup_undone_$(date +%H%M%S)"
   fi
-  changes results/method | grep -v '^??' | sed 's/^...//' > "$M/restore_tracked.txt"
+  changes results/method | grep -v '^??' | sed 's/^...//' | while IFS= read -r f; do foreign "$f" || echo "$f"; done > "$M/restore_tracked.txt"
+  l=$(foreign_changed | tr '\n' ' '); [ -z "$l" ] || { bad=1; why="$why a tracked file of another study differs from its commit and is left as it is ($l);"; say "restore: left as it is, a tracked file of another study: $l"; }
   [ -s "$M/restore_tracked.txt" ] && { git checkout -q HEAD --pathspec-from-file="$M/restore_tracked.txt" >> "$M/run.log" 2>&1 || { bad=1; why="$why git could not put back the tracked tables;"; }; }
   while IFS= read -r l; do f=${l:3}
     if foreign "$f"; then say "restore: left in place, a file of another study: $f"; continue; fi
@@ -127,7 +131,8 @@ run)
   else child bash ops/verdict_chain_full.sh 3 "$PASSES"; rc=$?; fi
   [ "$rc" = 0 ] || { restore; alert "gate 3: the full chain ended with exit $rc (results/method/verdict_chain_full.log). $RESTORED"; exit 3; }
   say "gate 3 met"; stage "gate 4 (comparison with the forecast)"
-  a=(); for g in "${FOREIGN[@]}"; do a+=(--allow-only-in-b "$g"); done
+  d=$(foreign_changed | tr '\n' ' '); [ -z "$d" ] || { restore; alert "gate 4: a tracked file of another study changed while the run was under way ($d). $RESTORED"; exit 3; }
+  a=(); for g in "${FOREIGN[@]}"; do a+=(--allow-only-in-b "$g" --allow-differs "$g"); done
   python3 ops/chain_tree_diff.py "$FC" . --json "$M/live_vs_forecast.json" --expect-forecast "${a[@]}" > "$M/live_vs_forecast.txt" 2>&1; rc=$?
   tail -1 "$M/live_vs_forecast.txt" | tee -a "$M/run.log"
   [ "$rc" = 0 ] || { mkdir -p "$M/not_the_forecast"; cp -a results/method/split/comp_by_design_merged.json results/method/split/verdict_lists_merged.json results/method/fric/compare.json "$M/not_the_forecast/" 2>/dev/null
