@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "generated": "2026-12-24 00:51",
+  "generated": "2026-12-26 08:25",
   "n": 149,
   "limits": {
    "posterior_mm": 0.55,
@@ -20448,7 +20448,7 @@
     "governing_motion": "LB_right",
     "lower_bound": false,
     "reason_none": null,
-    "tied_class": "[數值]/cycles-not-computable",
+    "tied_class": "DESIGN/cyclic-displacement-limit-lowerbound",
     "coverage_run": {
      "set": "tied_cov_split",
      "mu_req_per_motion": {
@@ -20507,27 +20507,36 @@
     "per_motion": {}
    },
    "repeated_motion": {
-    "source": "CYC8M03",
+    "source": "CYC8G3 p131 run A (window step 0.005)",
     "complete": false,
-    "state": null,
-    "cycles_read": 3,
+    "state": "ratcheting",
+    "cycles_read": 5,
     "peak_posterior_mm": [
-     0.6622,
-     0.7282,
-     0.8096
+     0.6474,
+     0.7244,
+     0.8125,
+     1.0144,
+     2.5223
     ],
     "changes_mm": [
-     0.066,
-     0.0814
+     0.077,
+     0.0881,
+     0.2019,
+     1.508
     ],
-    "total_change_mm": 0.1474,
-    "largest_step_mm": 0.0814,
+    "total_change_mm": 1.8749,
+    "largest_step_mm": 1.508,
     "same_sign": true,
     "direction": "posterior",
     "first_cycle_over_0p55": 1,
-    "first_cycle_over_1p0": null,
-    "parent": "one-step-release production parent (PI pending item 68 b: designs still passing after the G56 switch-over are rerun from the process-G parent, CYC8G)",
-    "max_inplane_mm": 0.8075
+    "first_cycle_over_1p0": 4,
+    "rate_last3_mm_per_cycle": 0.5993,
+    "forecast": {
+     "withheld": "a cycle-to-cycle change above 0.06 mm: the constant-rate rule missed cycle 8 by 0.24 to 2.2 mm on such series (hold-out check)"
+    },
+    "parent": "process-G parent (PI pending items 68 b and 69)",
+    "cycles_verdict": "超過位移限值（下界）",
+    "max_inplane_mm": 2.5148
    },
    "computability": {
     "screening": true,
@@ -20597,11 +20606,13 @@
    },
    "observation_tags": [
     "screening ranks lateral bending highest (ranking only)",
-    "repeated motion: walks posterior every cycle (total +0.15 mm in 3 cycles)"
+    "repeated motion: walks posterior every cycle (total +1.87 mm in 5 cycles)",
+    "repeated motion: one cycle moved +1.51 mm (sudden step)"
    ],
    "hypotheses": {
     "mechanism": [
-     "ratcheting: a small net slip in the same direction every cycle (posterior)"
+     "ratcheting: a small net slip in the same direction every cycle (posterior)",
+     "sudden step in one cycle: stick-slip (the contact holds, then lets go at once)"
     ],
     "redesign": [
      "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)",

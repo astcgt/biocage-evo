@@ -17950,15 +17950,15 @@
    }
   },
   "source": "physio_rot/p131_gpu3",
-  "verdict": "open",
+  "verdict": "fail",
   "window_replacements": {
    "extension": {
     "source": "tied_cov_split/p131_gpu6/w_extension",
     "decision": "PI pending item 72, 2026-12-22 (option \u7532); read-outs of 2026-12-14 (TIEDCOV, registered read)"
    }
   },
-  "class": "[\u6578\u503c]/cycles-not-computable",
-  "reason": "8 \u5708\u7b97\u4e0d\u51fa\uff08CYC8M03\uff1a\u6c42\u89e3\u5668\u5728\u7b2c 8 \u5708\u524d\u505c\u7b97\uff0cp131 t 9.52\u3001\u5f8c\u4f38\u5cf0\u503c 3 \u500b\uff09\uff1b\u6578\u503c\u554f\u984c\uff0c\u4e0d\u662f\u8a2d\u8a08\u5931\u6557",
+  "class": "DESIGN/cyclic-displacement-limit-lowerbound",
+  "reason": "8 \u5708\uff08\u88fd\u7a0b G \u6bcd\u6d41\u7a0b\uff0cCYC8G p131\uff09\uff1a\u8d85\u904e\u4f4d\u79fb\u9650\u503c\uff08\u4e0b\u754c\uff09\uff1bPI 2026-12-22 \u7b2c 72 \u984c\u7532",
   "gates": {
    "tied_screening": {
     "verdict": "pass",
@@ -18043,6 +18043,22 @@
    "over_limit_peaks": null,
    "small_step": null,
    "pooled": null
+  },
+  "cycles_8_G": {
+   "source": "pilot_cyc8g56GNdt/p131 (run A, process-G parent, window step 0.005, 6 threads)",
+   "design": "p131",
+   "verdict": "\u8d85\u904e\u4f4d\u79fb\u9650\u503c\uff08\u4e0b\u754c\uff09",
+   "state": "ratcheting",
+   "max_inplane_mm": 2.5148270340208865,
+   "peak_posterior_mm": [
+    0.6473866741159149,
+    0.7243985315460807,
+    0.812465869442578,
+    1.0143604585722328,
+    2.5223298193949684
+   ],
+   "comparison": {},
+   "why": []
   },
   "insertion_process": "G (all steps dynamic, stored moment ramped to zero under the follower load, stick-memory law in the insertion; PI 2026-11-10 option a); staged release (G56, PI pending item 56)",
   "window_law": {
