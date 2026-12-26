@@ -224,6 +224,23 @@ miss of this size, and the registered check tests whether it is enough.
   the registration, written after three of the six runs and before any registered report was opened; its table was corrected afterwards). Both words
   are in the audit, `v2/GPUFE_V18M_CONCLUSION_AUDIT.md`. This is not item V18 of the plan, and the state of V18 is not changed.
 
+**Second screen check (`v2/GPUFE_SCREEN2_PREREGISTRATION.md`, registered 2026-12-25 with amendment 1; read 2026-12-26 13:13): NOT PASSED.**
+- Guards set by a written rule from the 26 tuning windows (0.12 mm on the flexion u_h, 0.06 mm on the extension posterior displacement); both
+  windows of the 33 test designs, 64 runs, all with an answer. Of the 31 counted designs gpufe settled 19; 18 are "pass" in FEBio and one is "fail"
+  (p003). By the registered order one unsafe settle gives "not passed".
+- p003, extension, at the same prescribed rotation: FEBio 0.813 mm, gpufe 0.368 mm (settle bound 0.39 mm). The same window exceeds the guard
+  (under-read 0.444 mm against a room of 0.423 mm). The other 62 tested windows stay inside the guards (largest under-read 0.029 mm in extension,
+  0.085 mm in flexion).
+- Read from the reports, not tested: the cage starts to slide back at the same rotation in both solvers; in the running slide it moves about twice
+  as fast in FEBio. The cause is not known. The earlier sentence "gpufe reads a large slip low by about 5 %" holds for the tuning windows only; in
+  this window the under-read is 55 % of FEBio's value.
+- Listed, not used to discount: the FEBio reference run of this window ended without convergence 0.0003 after its evaluation point; its value had
+  been above the fail limit through 150 valid output rows, and the registration named it before any run.
+- Consequence: the screen rule is not used to spare any design a FEBio run. No guard or limit was moved after the read. The ratio of FEBio wall
+  time of the settled designs to gpufe wall time of all runs is 3.97 (different resources, cards shared); with this verdict it is not a result.
+  Three of the seven forecasts of this line were wrong (no unsafe settle; no guard exceeded; "passed" at about 0.7). The 15 sealed designs are
+  still untouched. Audit: `v2/GPUFE_SCREEN2_CONCLUSION_AUDIT.md`.
+
 **What this section does not say.** It does not say that any item of the plan has passed or changed its state. Development numbers are not used to
 rank a design or to give a verdict.
 
