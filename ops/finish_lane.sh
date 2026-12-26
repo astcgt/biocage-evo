@@ -23,7 +23,7 @@ elif [ "$1" = e ]; then
   until [ "$(cat $L/drive_e_fric.log $L/drive_e_G1.log $L/drive_e_G3.log 2>/dev/null | grep -c 'MU03R_E')" -ge 3 ] && lanes_done; do sleep 300; done
   cd ../biocage-evo; LOG=results/method/fric/pipeline_e.log
   [ -f results/method/fric/verdicts_before_batch_e.json ] || cp results/method/fric/verdicts.json results/method/fric/verdicts_before_batch_e.json
-  python ops/fric_compare.py 3 >> $LOG 2>&1 && python ops/e07_batch.py 3 >> $LOG 2>&1 && python ops/replicate_agreement.py physio_fric5r physio_relGr pilot_mu03r pilot_mu03Gr pilot_g56Gr pilot_g56Grdt >> $LOG 2>&1 && \
+  python ops/fric_compare.py 3 >> $LOG 2>&1 && python ops/e07_batch.py 3 >> $LOG 2>&1 && python ops/replicate_agreement.py physio_fric5r physio_relGr pilot_mu03r pilot_mu03Gr pilot_g56Gr pilot_g56Grdt pilot_mu03_r2GrN >> $LOG 2>&1 && \
   python ops/collect_split.py 3 >> $LOG 2>&1 && python ops/mu_req_field.py >> $LOG 2>&1 && python ops/shortcut_consistency.py >> $LOG 2>&1 && python ops/obs01_batch.py 2 >> $LOG 2>&1
   echo "$(date '+%m-%d %H:%M') PIPELINE_E DONE rc=$?" >> $LOG
 fi

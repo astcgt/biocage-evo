@@ -13,10 +13,18 @@ the fields that only say WHEN or HOW LONG are taken out (TIME_KEYS, at any depth
   only-in-A / only-in-B
 It also prints the class of every design that differs between the two merged class lists (results/method/split/comp_by_design_merged.json).
 
-usage: python3 ops/chain_tree_diff.py <tree A> <tree B> [--json <out file>] [--expect-equal]
-       --expect-equal: exit 1 unless every file is equal or time-only (the check after a live run: A = forecast tree, B = live tree)
+  tree-path-only   equal after the absolute path of the folder that holds each tree is replaced by the token <work>, in both files (a read-out names the
+                   program file that made it and the run folder it read, a stored error text names the file of its traceback; the platform repository
+                   stands beside this one). A tree whose files hold the token already (a kept copy of a forecast) compares the same way.
+When tree B is a git tree its untracked files under results/method are compared too (a rerun leaves its new files untracked until the commit).
+
+usage: python3 ops/chain_tree_diff.py <tree A> <tree B> [--json <out file>] [--expect-equal] [--expect-forecast [--allow-only-in-b <glob>]...]
+       --expect-equal: exit 1 unless every file is equal, time-only or tree-path-only
+       --expect-forecast: the check after a live run (A = forecast tree, B = live tree). Exit 1 unless: no file differs, no file is only in A, every
+                          file only in B matches one of the --allow-only-in-b globs (files the live tree gained for other reasons, named beforehand),
+                          and the two merged class lists hold the same designs with the same verdict and class.
 Not covered: files outside results/method; a difference inside a time field; the meaning of a difference (that is the reader's work)."""
-import json, os, re, subprocess, sys
+import fnmatch, json, os, re, subprocess, sys
 
 TIME_KEYS = {'time', 'generated', 'generated_at', 'wall_s', 'timestamp', 'elapsed_s', 'date', 'run_time', 'written'}
 PID = re.compile(r'^p\d{3}$')
@@ -24,9 +32,14 @@ SUB = 'results/method'
 COMP = 'results/method/split/comp_by_design_merged.json'
 
 
-def tracked(tree):
+TOKEN = b'<work>'
+
+
+def tracked(tree, untracked=False):
     q = subprocess.run(['git', 'ls-files', SUB], cwd=tree, capture_output=True, text=True)
-    if q.returncode == 0 and q.stdout.strip(): return set(q.stdout.split('\n')) - {''}
+    if q.returncode == 0 and q.stdout.strip():
+        new = subprocess.run(['git', 'ls-files', '--others', '--exclude-standard', SUB], cwd=tree, capture_output=True, text=True).stdout if untracked else ''
+        return set((q.stdout + new).split('\n')) - {''}
     out = set()                                                     # a copied tree has no .git: every file under results/method
     for d, _, fs in os.walk(os.path.join(tree, SUB)):
         for f in fs: out.add(os.path.relpath(os.path.join(d, f), tree))
@@ -72,14 +85,26 @@ def walk(a, b, path, designs, others):
     else: others.add('/'.join(path))
 
 
+def roots(*trees):
+    """the spellings of the absolute path of the folder that holds each tree, longest first"""
+    return sorted({os.path.dirname(f(t)).encode() for t in trees for f in (os.path.abspath, os.path.realpath)} - {b'/', b''}, key=len, reverse=True)
+
+
+def no_root(data, rs):
+    for r in rs: data = data.replace(r, TOKEN)
+    return data
+
+
 def compare(A, B, files):
-    rows = []
+    rows = []; rs = roots(A, B)
     for f in sorted(files):
         pa, pb = os.path.join(A, f), os.path.join(B, f)
         if not os.path.exists(pa): rows.append(dict(file=f, state='only-in-B')); continue
         if not os.path.exists(pb): rows.append(dict(file=f, state='only-in-A')); continue
         ba, bb = open(pa, 'rb').read(), open(pb, 'rb').read()
         if ba == bb: rows.append(dict(file=f, state='equal')); continue
+        ba, bb = no_root(ba, rs), no_root(bb, rs)
+        if ba == bb: rows.append(dict(file=f, state='tree-path-only')); continue
         if f.endswith('.json'):
             try: ja, jb = strip(json.loads(ba)), strip(json.loads(bb))
             except ValueError: rows.append(dict(file=f, state='differs', note='not readable as JSON')); continue
@@ -103,17 +128,31 @@ def classes(tree):
     return {k: (v.get('verdict'), v.get('class')) for k, v in t.items() if PID.match(str(k)) and isinstance(v, dict)}
 
 
+def expect_forecast(rows, ca, cb, allow):
+    """reasons why tree B is not the forecast A (empty list = it is)"""
+    bad = []
+    d = [r['file'] for r in rows if r['state'] == 'differs']
+    if d: bad.append(f'{len(d)} files differ (first: {d[0]})')
+    oa = [r['file'] for r in rows if r['state'] == 'only-in-A']
+    if oa: bad.append(f'{len(oa)} files of the forecast are absent (first: {oa[0]})')
+    ob = [r['file'] for r in rows if r['state'] == 'only-in-B' and not any(fnmatch.fnmatchcase(r['file'], g) for g in allow)]
+    if ob: bad.append(f'{len(ob)} files are not in the forecast and not named beforehand (first: {ob[0]})')
+    if not ca or ca != cb: bad.append(f'the class lists differ or are absent ({len(ca)} and {len(cb)} designs; {len([k for k in set(ca) | set(cb) if ca.get(k) != cb.get(k)])} differ)')
+    return bad
+
+
 def main():
-    a = [x for x in sys.argv[1:] if not x.startswith('--')]
+    skip = {i + 1 for i, x in enumerate(sys.argv) if x in ('--json', '--allow-only-in-b')}
+    a = [x for i, x in enumerate(sys.argv) if i >= 1 and i not in skip and not x.startswith('--')]
     if len(a) < 2: print(__doc__); sys.exit(2)
     A, B = a[0], a[1]
     out = sys.argv[sys.argv.index('--json') + 1] if '--json' in sys.argv else None
-    files = {f for f in tracked(A) | tracked(B) if not f.endswith('.log')}
+    files = {f for f in tracked(A) | tracked(B, untracked=True) if not f.endswith('.log')}
     rows = compare(A, B, files)
     ca, cb = classes(A), classes(B)
     moved = {k: dict(A=ca.get(k), B=cb.get(k)) for k in sorted(set(ca) | set(cb)) if ca.get(k) != cb.get(k)}
     count = lambda c: {v: sum(1 for x in c.values() if x[0] == v) for v in sorted({x[0] for x in c.values()})}
-    n = {s: sum(1 for r in rows if r['state'] == s) for s in ('equal', 'time-only', 'differs', 'only-in-A', 'only-in-B')}
+    n = {s: sum(1 for r in rows if r['state'] == s) for s in ('equal', 'time-only', 'tree-path-only', 'differs', 'only-in-A', 'only-in-B')}
     res = dict(A=os.path.abspath(A), B=os.path.abspath(B), files=len(rows), states=n, designs_A=len(ca), designs_B=len(cb), verdict_counts_A=count(ca), verdict_counts_B=count(cb),
                class_moved=moved, rows=[r for r in rows if r['state'] not in ('equal',)])
     if out: json.dump(res, open(out, 'w'), indent=1, ensure_ascii=False)
@@ -121,11 +160,15 @@ def main():
     print(f'designs A {len(ca)} {count(ca)} | B {len(cb)} {count(cb)}')
     print(f'class differs for {len(moved)} designs: first round {[k for k in moved if k <= "p149"]}; later {len([k for k in moved if k > "p149"])}')
     for r in rows:
-        if r['state'] in ('equal', 'time-only'): continue
+        if r['state'] in ('equal', 'time-only', 'tree-path-only'): continue
         print(f"  {r['state']:10s} {r['file']}" + (f" | first round {len(r['first_round'])} {r['first_round'][:12]} | later {len(r['later'])} | other {r['other_paths'][:6]}" if 'first_round' in r else f" | {r.get('note', '')}"))
     if '--expect-equal' in sys.argv:
-        bad = [r['file'] for r in rows if r['state'] not in ('equal', 'time-only')]
+        bad = [r['file'] for r in rows if r['state'] not in ('equal', 'time-only', 'tree-path-only')]
         print('EXPECT-EQUAL ' + ('MET' if not bad else f'NOT MET: {len(bad)} files')); sys.exit(1 if bad else 0)
+    if '--expect-forecast' in sys.argv:
+        allow = [sys.argv[i + 1] for i, x in enumerate(sys.argv[:-1]) if x == '--allow-only-in-b']
+        bad = expect_forecast(rows, ca, cb, allow)
+        print('EXPECT-FORECAST ' + ('MET' if not bad else 'NOT MET: ' + '; '.join(bad))); sys.exit(1 if bad else 0)
 
 
 if __name__ == '__main__':
