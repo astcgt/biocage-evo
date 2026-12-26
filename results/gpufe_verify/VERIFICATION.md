@@ -232,10 +232,18 @@ miss of this size, and the registered check tests whether it is enough.
   (under-read 0.444 mm against a room of 0.423 mm). The other 62 tested windows stay inside the guards (largest under-read 0.029 mm in extension,
   0.085 mm in flexion).
 - Read from the reports, not tested: the posterior displacement passes zero at the same rotation in both solvers; after that it grows about
-  twice as fast in FEBio (an average over the slide; the gap opens between 0.088 and 0.112 rad). This is one window, not a class: three other
-  extension windows slide back by more than half a millimetre inside the window and gpufe follows them (p114, p113, and p051 of the tuning
-  group). p003 is the fastest slide of the set, and the only test window whose FEBio reference run ended in an error. The cause is not known. The earlier sentence "gpufe reads a large slip low by about 5 %" holds for the tuning windows only; in
-  this window the under-read is 55 % of FEBio's value.
+  twice as fast in FEBio (an average over the slide; the gap opens between 0.088 and 0.112 rad). This is one window, not a class: up to the evaluation point three other
+  extension windows slide back by more than half a millimetre inside the window and gpufe follows them within 0.05 mm (p114, p113, and p051 of
+  the tuning group). After the evaluation point, where the slide speeds up, gpufe reads less (corrected 2026-12-26 17:53 after the layer-B audit
+  2026-12-26e; the rule does not read that part): at the end of the window the 11 windows with a FEBio value of 0.855 mm or more (a line drawn
+  after the data were seen) read 0.095 to 0.211 mm less in gpufe, 7 % to 20 % of FEBio's value; the other 33 windows lie between -0.045 and
+  +0.044 mm; p003 has no FEBio state there. Whether that and the under-read of p003 have one cause was not tested; neither "the other slides
+  are followed, so not every slide-out reads low" nor "a fast slide always reads half" can be said. Up to the evaluation point p003 is the
+  fastest slide of the set (largest increase of FEBio's posterior displacement over a span of 0.004 rad: 0.135 to 0.151 mm, by where the spans
+  start; next p093 of the tuning group with 0.063 to 0.065 mm); after the evaluation point p093 and p114 reach about 0.12 mm. p003 is the only
+  test window whose FEBio reference run ended in an error. The cause is not known. The earlier sentence "gpufe reads a large slip low by about
+  5 %" is a figure at the evaluation point of the tuning windows (largest there: p051, about 8 %); in this window the under-read is 55 % of
+  FEBio's value.
 - Listed, not used to discount: the FEBio reference run of this window ended without convergence 0.0003 after its evaluation point; its value had
   been above the fail limit through 150 valid output rows, and the registration named it before any run.
 - Consequence: the screen rule is not used to spare any design a FEBio run. No guard or limit was moved after the read. The ratio of FEBio wall
