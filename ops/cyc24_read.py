@@ -6,6 +6,13 @@ Amendment 2 of the registration (2026-12-26, before any start): the 24-cycle ser
 segment 1). Every other started leg of a segment whose earlier segments are gated (stopped from outside, cut at the time cap, ended without
 an end record, or ended without a gated end) is read up to its last whole logged state. Its computed peaks COUNT (fail rule, and they block a
 pass) when the mechanism checks that need no end of the leg hold (leg_mechanism); they are listed and NOT counted when one of them fails.
+Amendment 3 (2026-12-26, after the start of the lanes, before any read; audit finding D-20261226-119): the one read never ends without a result
+file. It refuses BEFORE its marker when an input it needs is absent (the case folder, the stored run A with its three logs, the stored records).
+After the marker an error is caught where it happens and becomes a verdict that is never a pass: the stored run A cannot be re-read -> the read
+gate is not met -> 作廢; the gated segments or segment 1 cannot be read -> a read error -> 沒有答案 (or 超過位移限值（下界） when a counted peak of
+another leg is over 1.05 mm); any other error in the read of a design -> 沒有答案 for that design, the other design is still read. A started leg
+that left some of its three logs but not all of them is a leg that cannot be read (never a pass); a leg that left no log with a state computed
+nothing and is listed only. The functions the lanes call (prestart, gate_leg) are not changed.
 
 The verdict of THIS study (per design; values as the read-out stores them, rounded to 0.0001 mm; "peak" = any-direction translation of the cage
 at the logged state nearest a flexion / extension peak time, within 0.05 of it, as in ops/cyc8g_read.py):
@@ -275,25 +282,35 @@ def read_design(p, cd, src_a, stored_a, stored_b, rt, root=None):
                 gates[k] = dict(leg=used[k], segment=k, ok=False, checks={'gate could be evaluated': False}, rotation=None, error=ex_(e))
         ok[k] = bool(gates[k] and gates[k]['ok']) and all(ok[j] for j in range(1, k))
     # read gate: e10 (unchanged) on the stored run A must give the stored CYC8G record of run A
-    ra = e10.main(os.path.join(src_a, 'w_flexion'), os.path.join(rt, '%s_runA_reread.json' % p)); sa = series(ra, NCYC); st = series(json.load(open(stored_a)), NCYC)
-    dv = [abs(a - b) for a, b in zip(sa['post'], st['post'])]
-    rg = dict(posterior_dev_mm=max(dv) if dv else None, max_inplane_dev_mm=abs((sa['max_inplane'] or 0) - (st['max_inplane'] or 0)))
-    read_gate = bool(len(sa['post']) == len(st['post']) == NCYC and dv and rg['posterior_dev_mm'] <= 5e-5 and rg['max_inplane_dev_mm'] <= 1e-6 and sa['state'] == st['state'])
+    sa = None; read_gate = False
+    try:
+        ra = e10.main(os.path.join(src_a, 'w_flexion'), os.path.join(rt, '%s_runA_reread.json' % p)); sa = series(ra, NCYC); st = series(json.load(open(stored_a)), NCYC)
+        dv = [abs(a - b) for a, b in zip(sa['post'], st['post'])]
+        rg = dict(posterior_dev_mm=max(dv) if dv else None, max_inplane_dev_mm=abs((sa['max_inplane'] or 0) - (st['max_inplane'] or 0)))
+        read_gate = bool(len(sa['post']) == len(st['post']) == NCYC and dv and rg['posterior_dev_mm'] <= 5e-5 and rg['max_inplane_dev_mm'] <= 1e-6 and sa['state'] == st['state'])
+    except Exception as e:                    # amendment 3: the stored run A cannot be re-read: the read gate is not met (作廢), the read goes on and lists what it finds
+        sa = None; read_gate = False; rg = dict(posterior_dev_mm=None, max_inplane_dev_mm=None, error=ex_(e)); errors.append('read gate (re-read of the stored run A): ' + rg['error'])
     body = dict(case=relp(cd), reference=relp(src_a), attempts=att, used_legs=used, segment_gates={k: gates[k] for k in gates}, segments_with_gated_end=[k for k in ok if ok[k]],
                 read_gate=dict(ok=read_gate, **rg))
     sch = os.path.join(cd, 'w_flexion/physio_schedule.json'); pk = {}; extra = []; rep = None; post = []; others = {}
     cj = next((f for f in (os.path.join(cd, 'w_%s/case.json' % l) for l in ([used[1]] if used[1] else []) + ['S1', 'S1b']) if os.path.isfile(f)), None)
     parts = [os.path.join(cd, 'w_' + used[k]) for k in range(1, NSEG + 1) if ok[k]]            # the gated segments: an unbroken chain from segment 1
     if parts:
-        folder(os.path.join(cd, 'read_S1'), parts[:1], cj, sch, NCYC, seg_limits(1)[1])
-        sc = series(e10.main(os.path.join(cd, 'read_S1'), os.path.join(rt, '%s_S1.json' % p)), NCYC)
-        r_ok, r_why, r_cmp = reproduction(sa, sc); _, b_why, b_cmp = reproduction(series(json.load(open(stored_b)), NCYC), sc)
-        rep = dict(reproduced=r_ok, why=r_why, against_run_A=r_cmp, against_run_B=dict(b_cmp, why=b_why, note='reported, not a gate: run B had 4 threads and its own insertion'))
-        folder(os.path.join(cd, 'read_24'), parts, cj, sch, N, seg_limits(NSEG)[1])
-        d24 = e10.main(os.path.join(cd, 'read_24'), os.path.join(rt, '%s_24.json' % p)); s24 = series(d24, N); pk = s24['pk']; post = s24['post']
-        body.update(baseline=d24.get('baseline'), t_end=s24['t_end'], state_e10_24_cycles=s24['state'], state_note='the state word of methods/e10_cycles.py, reported only: it does not see a slow drift in one direction (pending item 82)')
-        try: body['largest_any_state_mm'] = largest_any_state(os.path.join(cd, 'read_24'), src_a, T0)
-        except Exception as e: body['largest_any_state_mm'] = None; body['largest_any_state_error'] = ex_(e)
+        try:                                  # amendment 3: an error in the read of the gated segments is a read error (never a pass), not the end of the read
+            folder(os.path.join(cd, 'read_S1'), parts[:1], cj, sch, NCYC, seg_limits(1)[1])
+            sc = series(e10.main(os.path.join(cd, 'read_S1'), os.path.join(rt, '%s_S1.json' % p)), NCYC)
+            if sa is None: rep = dict(reproduced=False, why='the stored run A could not be re-read: no comparison', against_run_A=None, against_run_B=None)
+            else:
+                r_ok, r_why, r_cmp = reproduction(sa, sc); _, b_why, b_cmp = reproduction(series(json.load(open(stored_b)), NCYC), sc)
+                rep = dict(reproduced=r_ok, why=r_why, against_run_A=r_cmp, against_run_B=dict(b_cmp, why=b_why, note='reported, not a gate: run B had 4 threads and its own insertion'))
+        except Exception as e: rep = None; body['segment_1_read_error'] = ex_(e); errors.append('segment 1 (reproduction against run A): ' + body['segment_1_read_error'])
+        try:
+            folder(os.path.join(cd, 'read_24'), parts, cj, sch, N, seg_limits(NSEG)[1])
+            d24 = e10.main(os.path.join(cd, 'read_24'), os.path.join(rt, '%s_24.json' % p)); s24 = series(d24, N); pk = dict(s24['pk']); post = list(s24['post'])
+            body.update(baseline=d24.get('baseline'), t_end=s24['t_end'], state_e10_24_cycles=s24['state'], state_note='the state word of methods/e10_cycles.py, reported only: it does not see a slow drift in one direction (pending item 82)')
+            try: body['largest_any_state_mm'] = largest_any_state(os.path.join(cd, 'read_24'), src_a, T0)
+            except Exception as e: body['largest_any_state_mm'] = None; body['largest_any_state_error'] = ex_(e)
+        except Exception as e: pk = {}; post = []; body['gated_segments_read_error'] = ex_(e); errors.append('gated segments %s: %s' % ([k for k in ok if ok[k]], body['gated_segments_read_error']))
     for k in range(1, NSEG + 1):
         if not all(ok[j] for j in range(1, k)): break          # the lane starts no leg after a segment without a gated end: nothing later is read
         for l in ('S%d' % k, 'S%db' % k):                      # every started leg of the segment that is not its gated leg (amendment 2)
@@ -302,7 +319,9 @@ def read_design(p, cd, src_a, stored_a, stored_b, rt, root=None):
             try:
                 m = leg_mechanism(p, l, root); o.update(mechanism_ok=m['ok'], mechanism_checks=m['checks'], rotation=m['rotation'])
                 cut = os.path.join(cd, 'w_' + l)
-                if not all(os.path.isfile(os.path.join(cut, g)) for g in LOGS): o['note'] = 'the leg left no complete set of logs: it computed no state that can be read'; continue
+                have = [g for g in LOGS if os.path.isfile(os.path.join(cut, g)) and os.path.getsize(os.path.join(cut, g)) > 0]
+                if not have: o['note'] = 'the leg left no log with a state: it computed nothing that can be read'; continue
+                if len(have) < len(LOGS): raise IOError('the leg left %d of its %d logs (%s): what it computed cannot be read' % (len(have), len(LOGS), ', '.join(have)))   # amendment 3: never a pass
                 r = jload(os.path.join(cd, 'resources_%s.json' % l)); pd = os.path.join(cd, 'read_partial_' + l)
                 folder(pd, parts[:k - 1] + [cut], cj, sch, N, seg_limits(NSEG)[1], drop_last=() if (r and r.get('normal')) else (cut,))
                 sp = series(e10.main(pd, os.path.join(rt, '%s_partial_%s.json' % (p, l))), N)
@@ -327,12 +346,38 @@ def read_design(p, cd, src_a, stored_a, stored_b, rt, root=None):
     return body
 
 
+def stored_records(p): return tuple(os.path.join(E, 'results/method/e10/cyc8g/%s.json' % DESIGNS[p][t]) for t in ('tagA', 'tagB'))
+
+
+def inputs_missing(p):
+    """amendment 3: what the one read of design p needs and cannot be made again; asked BEFORE the marker is written (a stored run can sit
+    behind a link to the archive). Returns the list of absent paths."""
+    cd, src, _ = paths(p); need = [cd, os.path.join(cd, 'relay_legs.json')] + [os.path.join(src, 'w_flexion', g) for g in LOGS] + list(stored_records(p))
+    return [q for q in need if not os.path.exists(q)]
+
+
+def read_one(p, cd, src_a, stored_a, stored_b, rt, root=None):
+    """read_design that never raises (amendment 3): an error nobody caught lower down gives 沒有答案 for this design, with the error; the
+    other design is still read and the result file is still written."""
+    try: return read_design(p, cd, src_a, stored_a, stored_b, rt, root)
+    except Exception as e:
+        import traceback
+        err = '%s: %s' % (type(e).__name__, str(e)[:300])
+        return dict(case=os.path.relpath(cd, root or P), reference=os.path.relpath(src_a, root or P), read_stopped=True, verdict=NOANS,
+                    verdict_reason='the read of this design stopped on an error (%s): no answer, never a pass' % err, read_errors=['read of the design: ' + err],
+                    traceback=traceback.format_exc()[-2000:], read_gate=dict(ok=None), complete=False, peak_read_outs=0, max_peak_mm=None, segment_gates={}, segments_with_gated_end=[],
+                    reproduction=None, segment_drift=[], hand_over_steps_mm=[], other_started_legs={}, peaks_of_stopped_starts_mm=[], cycles=[], class_table=CLASS_NOTE)
+
+
 def main():
     out = os.path.join(E, 'results/method/e10/cyc24.json'); rt = os.path.join(E, 'results/method/e10/cyc24'); mark = os.path.join(rt, 'read_started')
     if os.path.exists(out): sys.exit('results/method/e10/cyc24.json exists: the study is read once')
     for p in DESIGNS:
         lane = os.path.join(P, A, 'gap_1208', 'lane_cyc24_%s.log' % p)
         if not (os.path.isfile(lane) and 'CYC24 LANE DONE %s' % p in open(lane).read()): sys.exit('the lane of %s has not printed CYC24 LANE DONE: not read' % p)
+    for p in DESIGNS:
+        miss = inputs_missing(p)
+        if miss: sys.exit('an input of the read of %s is absent (%s): not read, the marker is not written' % (p, '; '.join(os.path.relpath(q, os.path.dirname(E)) for q in miss[:4])))
     os.makedirs(rt, exist_ok=True)
     try: fd = os.open(mark, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
     except FileExistsError: sys.exit('a read was started before (%s) and left no result: not read again without a registered decision' % os.path.relpath(mark, E))
@@ -341,10 +386,10 @@ def main():
     designs = {}
     for p, d in DESIGNS.items():
         cd, src, _ = paths(p)
-        designs[p] = read_design(p, cd, src, os.path.join(E, 'results/method/e10/cyc8g/%s.json' % d['tagA']), os.path.join(E, 'results/method/e10/cyc8g/%s.json' % d['tagB']), rt)
+        designs[p] = read_one(p, cd, src, *stored_records(p), rt)
     res = dict(pre_registration='results/method/e10/CYC24_PREREGISTRATION.md', study='CYC24', U_mm=U, limit_mm=LIMIT, band_mm=BAND, fail_over_mm=HI, pass_under_mm=LO, cycles=N, rule=RULE,
                designs=designs, verdicts={p: designs[p]['verdict'] for p in designs})
-    json.dump(res, open(out, 'w'), indent=1, ensure_ascii=False)
+    tmp = out + '.tmp'; json.dump(res, open(tmp, 'w'), indent=1, ensure_ascii=False, default=str); os.replace(tmp, out)      # default=str: a value json does not know never costs the read
     print(json.dumps(dict(verdicts=res['verdicts'], reasons={p: designs[p]['verdict_reason'] for p in designs}, read_errors={p: designs[p]['read_errors'] for p in designs if designs[p]['read_errors']}), ensure_ascii=False))
 
 
@@ -414,7 +459,7 @@ def dry(out, cut=False):
     rt = os.path.join(root, 'rt'); os.makedirs(rt)
     thin = lambda tag: (json.dump(__import__('e10_cycles').main(os.path.join(sa, 'w_flexion'), os.path.join(rt, 'thin_A.json')), open(os.path.join(rt, 'stored_%s.json' % tag), 'w')) or os.path.join(rt, 'stored_%s.json' % tag))
     stored = thin('A')         # the stand-in for the stored record of run A is the e10 record of the thinned run A itself, so the read gate can hold
-    r = read_design(p, cd, sa, stored, os.path.join(E, 'results/method/e10/cyc8g/%s.json' % DESIGNS[p]['tagB']), rt, root)
+    r = read_one(p, cd, sa, stored, stored_records(p)[1], rt, root)
     json.dump(r, open(os.path.join(root, 'dry_result.json'), 'w'), indent=1, ensure_ascii=False)
     print(json.dumps(dict(NOT_A_RESULT=True, verdict=r['verdict'], reason=r['verdict_reason'], read_gate=r['read_gate'], complete=r['complete'], peak_read_outs=r['peak_read_outs'], max_peak_mm=r['max_peak_mm'],
                           gates={k: (g or {}).get('ok') for k, g in r['segment_gates'].items()}, reproduction=(r['reproduction'] or {}).get('why'), drift=[(x['segment'], x['flag']) for x in r['segment_drift']],
