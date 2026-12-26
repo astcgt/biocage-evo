@@ -9,6 +9,8 @@ Gate 1 of the pre-registration = the assertions here + h24:
   (d) h24 passes on the built case directory.
 Existing build or run directories are left alone. Nothing is started.
 usage (any directory): python3 ops/arvar_build.py          -> platform human_study/al_v2/pilot_arvar/<design>, <design>_params.json
+       python3 ops/arvar_build.py record   -> results/method/fric/arvar_build.json: gate 1 looked at AGAIN on the built cases (classes, deck gate,
+                                              sha256 of the decks, h24 still valid). It builds nothing and changes no case; exit 1 when a gate is not met.
        python3 ops/arvar_build.py --test
 """
 import json, os, subprocess, sys, glob, hashlib
@@ -44,10 +46,36 @@ def selftest():
 def sha(f): return hashlib.sha256(open(f, 'rb').read()).hexdigest()
 
 
+def record():
+    """Gate 1 on the built cases, read only. -> (dict for results/method/fric/arvar_build.json, all gates met)."""
+    import time, h24_preflight
+    CL = json.load(open('human_study/current_settings.json'))['classes']; cerr = class_gate(CL)
+    rec = dict(study='ARVAR', looked_at=time.strftime('%Y-%m-%d %H:%M:%S'), gate_a_classes=cerr or 'ok', settings_sha256=sha('human_study/current_settings.json'), designs={})
+    good = not cerr
+    for p in DESIGNS:
+        out = A + f'{ISET}/{p}'; srcs = glob.glob(A + f'{STORED}/{p}_gpu*'); d = dict(case=out, built=os.path.exists(out + '/case.feb'), started=bool(glob.glob(out + '_gpu*')))
+        if d['built'] and len(srcs) == 1:
+            prm = json.load(open(out + '_params.json')); src = json.load(open(A + f'{STORED}/{p}_params.json'))
+            d.update(source=srcs[0], params_differ_only_in=sorted(k for k in set(prm) | set(src) if prm.get(k) != src.get(k)),
+                     gate_b_deck=AB.deck_gate(open(out + '/case.feb').read(), open(srcs[0] + '/case.feb').read(), CHANGE) or 'ok',
+                     deck_sha256=sha(out + '/case.feb'), stored_official_deck_sha256=sha(srcs[0] + '/case.feb'), gate_d_h24_valid=bool(h24_preflight.valid(out)))
+            ok = d['gate_b_deck'] == 'ok' and d['gate_d_h24_valid'] and set(d['params_differ_only_in']) <= set(CHANGE)
+            if p == 'p094':
+                pri = glob.glob(A + f'{PRIOR}/{p}_gpu*'); d['ardiag_C_deck_sha256'] = sha(pri[0] + '/case.feb') if len(pri) == 1 else None
+                d['gate_c_same_deck_as_ardiag_C'] = d['ardiag_C_deck_sha256'] == d['deck_sha256']; ok = ok and d['gate_c_same_deck_as_ardiag_C']
+        else: ok = False
+        d['gate_1_met'] = bool(ok); good = good and ok; rec['designs'][p] = d
+    rec['gate_1_met'] = bool(good); return rec, bool(good)
+
+
 if __name__ == '__main__':
     if sys.argv[1:] == ['--test']: sys.exit(0 if selftest() else 1)
-    if sys.argv[1:]: sys.exit('arvar_build.py: unknown argument(s) %s; allowed: no argument (build) or --test' % sys.argv[1:])
+    if sys.argv[1:] not in ([], ['record']): sys.exit('arvar_build.py: unknown argument(s) %s; allowed: no argument (build), record, or --test' % sys.argv[1:])
     os.chdir(P); sys.path.insert(0, 'scripts/5_compute'); import h24_preflight
+    if sys.argv[1:] == ['record']:
+        rec, good = record(); f = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'results/method/fric/arvar_build.json')
+        json.dump(rec, open(f, 'w'), indent=1); print(json.dumps({p: {k: v for k, v in d.items() if k.startswith('gate')} for p, d in rec['designs'].items()}), '| classes', rec['gate_a_classes'], '| gate 1 met', good)
+        sys.exit(0 if good else 1)
     CL = json.load(open('human_study/current_settings.json'))['classes']; err = class_gate(CL)
     if err: sys.exit('arvar_build.py: gate 1 (a) not met, nothing built: ' + '; '.join(err))
     bad = 0
