@@ -61,20 +61,20 @@ run_files() {   # the files of the run, one path a line: changed tables, new fil
   [ -n "$(changes docs/DECISIONS.md)" ] && echo docs/DECISIONS.md
 }
 restore() {   # back to the committed tables; sets RESTORED to what happened; returns 1 when something could not be put back
-  local bad=0 l f left pleft
+  local bad=0 l f left pleft why=""
   if [ -f "$M/h63_backup/h63_backup.json" ]; then
-    python3 "$PLAT/scripts/8_audit/h63_recount_after_chain.py" --undo "$M/h63_backup" >> "$M/run.log" 2>&1 || { bad=1; say "restore: the undo of the recount left a file (see the line above in run.log)"; }
+    python3 "$PLAT/scripts/8_audit/h63_recount_after_chain.py" --undo "$M/h63_backup" >> "$M/run.log" 2>&1 || { bad=1; why="$why the undo of the recount left a document as it is (changed by someone after the recount, or its entry not found: the line of h63 in run.log names it);"; }
     mv "$M/h63_backup" "$M/h63_backup_undone_$(date +%H%M%S)"
   fi
   changes results/method | grep -v '^??' | sed 's/^...//' > "$M/restore_tracked.txt"
-  [ -s "$M/restore_tracked.txt" ] && { git checkout -q HEAD --pathspec-from-file="$M/restore_tracked.txt" >> "$M/run.log" 2>&1 || bad=1; }
+  [ -s "$M/restore_tracked.txt" ] && { git checkout -q HEAD --pathspec-from-file="$M/restore_tracked.txt" >> "$M/run.log" 2>&1 || { bad=1; why="$why git could not put back the tracked tables;"; }; }
   while IFS= read -r l; do f=${l:3}
     if foreign "$f"; then say "restore: left in place, a file of another study: $f"; continue; fi
-    mkdir -p "$M/unexpected_new/$(dirname "$f")" && mv "$f" "$M/unexpected_new/$f" || bad=1
+    mkdir -p "$M/unexpected_new/$(dirname "$f")" && mv "$f" "$M/unexpected_new/$f" || { bad=1; why="$why a new file of the run could not be moved ($f);"; }
   done < <(changes results/method | grep '^??')
   left=$(dirty | wc -l); pleft=$(pdirty | wc -l)
   if [ $bad = 0 ] && [ "$left" = 0 ] && [ "$pleft" = 0 ]; then RESTORED="restored: the tables and the documents of the recount equal their commit again (new files of the run moved to $M/unexpected_new)"; say "$RESTORED"; return 0; fi
-  RESTORED="RESTORE NOT COMPLETE: $left lines of difference left under results/method and the chain programs, $pleft in the platform documents (git status in both repositories; $M/run.log)"; say "$RESTORED"; return 1
+  RESTORED="RESTORE NOT COMPLETE:$why $left lines of difference left under results/method and the chain programs, $pleft in the platform documents (git status in both repositories; $M/run.log)"; say "$RESTORED"; return 1
 }
 on_stop() {   # a stop from outside that can be caught
   trap '' TERM INT HUP
