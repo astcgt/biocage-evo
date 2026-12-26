@@ -1,0 +1,154 @@
+{
+ "prefix": "dev_scr2_",
+ "group": "tuning",
+ "constants": {
+  "G_POST": 0.06,
+  "G_U": 0.12,
+  "LIM_POST": 0.45,
+  "LIM_U": 1.0,
+  "NET_FACTOR": 2.0,
+  "MIN_ANSWERED": 24,
+  "MU_SCOPE": "0.3"
+ },
+ "verdict": "\u7121\u6cd5\u5224\u5b9a",
+ "why": "guards tested on too few windows: {'extension': 1, 'flexion': 1} (needed 24 of each kind)",
+ "summary": {
+  "counted": 1,
+  "settled": 0,
+  "settled_share": 0.0,
+  "settled_by_febio_verdict": {
+   "pass": 0,
+   "grey": 0,
+   "fail": 0
+  },
+  "settled_by_family": {
+   "g56": 0,
+   "mu03": 0,
+   "mu03N": 0,
+   "physio": 0,
+   "other": 0
+  },
+  "febio_pass_counted": 0,
+  "unsafe": [],
+  "guard_exceeded": [],
+  "guard_tested": {
+   "extension": 1,
+   "flexion": 1
+  },
+  "both_windows_answered": 1,
+  "window_states": {
+   "answer": 2
+  },
+  "febio_wall_settled_s": 0.0,
+  "febio_wall_counted_s": 1815.2199999999998,
+  "gpufe_wall_all_runs_s": 781.2608001232147,
+  "gpufe_runs": 2,
+  "net_wall_saved_s": -781.2608001232147,
+  "febio_core_h_settled": 0.0,
+  "gpufe_core_h_all_runs": 0.21701688892311521,
+  "under_read_extension_post": {
+   "n": 1,
+   "guard": 0.06,
+   "largest_under_read": -0.010602445170069585,
+   "largest_under_read_design": "p026",
+   "largest_under_read_febio": 0.4646663649517409,
+   "smallest_margin": 0.08526881012181048,
+   "smallest_margin_design": "p026",
+   "smallest_margin_febio": 0.4646663649517409,
+   "n_febio_above_limit": 1,
+   "largest_under_read_below_limit": NaN,
+   "median": -0.010602445170069585,
+   "largest_over_read": 0.010602445170069585,
+   "n_febio_within_0p15_of_limit": 1,
+   "by_family": {
+    "g56": 1,
+    "mu03": 0,
+    "mu03N": 0,
+    "physio": 0,
+    "other": 0
+   }
+  },
+  "under_read_flexion_u_h": {
+   "n": 1,
+   "guard": 0.12,
+   "largest_under_read": 0.02141960817004024,
+   "largest_under_read_design": "p026",
+   "largest_under_read_febio": 0.35589778039987985,
+   "smallest_margin": 0.09858039182995976,
+   "smallest_margin_design": "p026",
+   "smallest_margin_febio": 0.35589778039987985,
+   "n_febio_above_limit": 0,
+   "largest_under_read_below_limit": 0.02141960817004024,
+   "median": 0.02141960817004024,
+   "largest_over_read": 0.0,
+   "n_febio_within_0p15_of_limit": 0,
+   "by_family": {
+    "g56": 1,
+    "mu03": 0,
+    "mu03N": 0,
+    "physio": 0,
+    "other": 0
+   }
+  },
+  "not_counted": [],
+  "out_of_scope": []
+ },
+ "designs": [
+  {
+   "design": "p026",
+   "family": "g56",
+   "febio_verdict": "grey",
+   "ext_state": "answer",
+   "fle_state": "answer",
+   "gpufe_post_max": 0.4752688101218105,
+   "gpufe_u_h_max": 0.4752688862472062,
+   "settled": false,
+   "febio_design_wall_s": 1815.2199999999998,
+   "febio_design_core_h": 3.0253666666666668
+  }
+ ],
+ "windows": [
+  {
+   "design": "p026",
+   "window": "extension",
+   "state": "answer",
+   "quantity": "post_mm",
+   "febio": 0.4646663649517409,
+   "gpufe": 0.4752688101218105,
+   "febio_point": "ROM",
+   "febio_verdict": "grey",
+   "deck_set": "pilot_g56Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": -0.010602445170069585,
+   "guard": 0.06,
+   "room": 0.0746663649517409
+  },
+  {
+   "design": "p026",
+   "window": "flexion",
+   "state": "answer",
+   "quantity": "u_h_mm",
+   "febio": 0.35589778039987985,
+   "gpufe": 0.3344781722298396,
+   "febio_point": "1.5Nm",
+   "febio_verdict": "grey",
+   "deck_set": "pilot_g56Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": 0.02141960817004024,
+   "guard": 0.12,
+   "room": 0.12
+  }
+ ]
+}

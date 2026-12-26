@@ -1,0 +1,1849 @@
+{
+ "prefix": "scr2_",
+ "group": "test",
+ "constants": {
+  "G_POST": 0.06,
+  "G_U": 0.12,
+  "LIM_POST": 0.45,
+  "LIM_U": 1.0,
+  "NET_FACTOR": 2.0,
+  "MIN_ANSWERED": 24,
+  "MU_SCOPE": "0.3"
+ },
+ "verdict": "\u4e0d\u901a\u904e",
+ "why": "unsafe settle: ['p003']",
+ "summary": {
+  "counted": 31,
+  "settled": 19,
+  "settled_share": 0.6129032258064516,
+  "settled_by_febio_verdict": {
+   "pass": 18,
+   "grey": 0,
+   "fail": 1
+  },
+  "settled_by_family": {
+   "g56": 3,
+   "mu03": 12,
+   "mu03N": 4,
+   "physio": 0,
+   "other": 0
+  },
+  "febio_pass_counted": 23,
+  "unsafe": [
+   "p003"
+  ],
+  "guard_exceeded": [
+   "p003 extension: under-read 0.4444 mm > 0.4225 mm (guard 0.06 mm, FEBio value 0.8125 mm)"
+  ],
+  "guard_tested": {
+   "extension": 31,
+   "flexion": 32
+  },
+  "both_windows_answered": 31,
+  "window_states": {
+   "answer": 64
+  },
+  "febio_wall_settled_s": 124395.93399999998,
+  "febio_wall_counted_s": 176935.959,
+  "gpufe_wall_all_runs_s": 31333.839494228363,
+  "gpufe_runs": 64,
+  "net_wall_saved_s": 93062.09450577162,
+  "febio_core_h_settled": 194.17695666666663,
+  "gpufe_core_h_all_runs": 8.703844303952323,
+  "under_read_extension_post": {
+   "n": 31,
+   "guard": 0.06,
+   "largest_under_read": 0.44437145554658725,
+   "largest_under_read_design": "p003",
+   "largest_under_read_febio": 0.8125009372805814,
+   "smallest_margin": -0.02187051826600589,
+   "smallest_margin_design": "p003",
+   "smallest_margin_febio": 0.8125009372805814,
+   "n_febio_above_limit": 8,
+   "largest_under_read_below_limit": 0.007834364429521956,
+   "median": -0.002207525943821842,
+   "largest_over_read": 0.01760123307713851,
+   "n_febio_within_0p15_of_limit": 20,
+   "by_family": {
+    "g56": 13,
+    "mu03": 14,
+    "mu03N": 4,
+    "physio": 0,
+    "other": 0
+   }
+  },
+  "under_read_flexion_u_h": {
+   "n": 32,
+   "guard": 0.12,
+   "largest_under_read": 0.0852354119624954,
+   "largest_under_read_design": "p083",
+   "largest_under_read_febio": 0.8368808306725052,
+   "smallest_margin": 0.034764588037504596,
+   "smallest_margin_design": "p083",
+   "smallest_margin_febio": 0.8368808306725052,
+   "n_febio_above_limit": 0,
+   "largest_under_read_below_limit": 0.0852354119624954,
+   "median": 9.299142029582652e-05,
+   "largest_over_read": 0.01721509902327384,
+   "n_febio_within_0p15_of_limit": 3,
+   "by_family": {
+    "g56": 13,
+    "mu03": 14,
+    "mu03N": 5,
+    "physio": 0,
+    "other": 0
+   }
+  },
+  "not_counted": [
+   "p074",
+   "p027"
+  ],
+  "out_of_scope": [
+   "p074 extension (friction coefficient ['0.35'])"
+  ]
+ },
+ "designs": [
+  {
+   "design": "p077",
+   "family": "g56",
+   "febio_verdict": "pass",
+   "ext_state": "answer",
+   "fle_state": "answer",
+   "gpufe_post_max": 0.43501960365661074,
+   "gpufe_u_h_max": 0.43501968923937995,
+   "settled": false,
+   "febio_design_wall_s": 6283.668,
+   "febio_design_core_h": 10.47278
+  },
+  {
+   "design": "p061",
+   "family": "mu03",
+   "febio_verdict": "grey",
+   "ext_state": "answer",
+   "fle_state": "answer",
+   "gpufe_post_max": 0.4423395222220208,
+   "gpufe_u_h_max": 0.8038240874536303,
+   "settled": false,
+   "febio_design_wall_s": 5870.8949999999995,
+   "febio_design_core_h": 9.784825000000001
+  },
+  {
+   "design": "p003",
+   "family": "mu03N",
+   "febio_verdict": "fail",
+   "ext_state": "answer",
+   "fle_state": "answer",
+   "gpufe_post_max": 0.3681294817339941,
+   "gpufe_u_h_max": 0.6615800399501627,
+   "settled": true,
+   "febio_design_wall_s": 9465.16,
+   "febio_design_core_h": 15.775266666666667
+  },
+  {
+   "design": "p074",
+   "family": "physio",
+   "febio_verdict": "open",
+   "ext_state": "answer",
+   "fle_state": "no reference",
+   "gpufe_post_max": null,
+   "gpufe_u_h_max": null,
+   "settled": false,
+   "febio_design_wall_s": 2381.9995,
+   "febio_design_core_h": 3.969999166666667
+  },
+  {
+   "design": "p027",
+   "family": "mu03N",
+   "febio_verdict": "open",
+   "ext_state": "no reference",
+   "fle_state": "answer",
+   "gpufe_post_max": null,
+   "gpufe_u_h_max": null,
+   "settled": false,
+   "febio_design_wall_s": null,
+   "febio_design_core_h": null
+  },
+  {
+   "design": "p048",
+   "family": "mu03N",
+   "febio_verdict": "pass",
+   "ext_state": "answer",
+   "fle_state": "answer",
+   "gpufe_post_max": 0.21341357981762518,
+   "gpufe_u_h_max": 0.2443478867988709,
+   "settled": true,
+   "febio_design_wall_s": 9972.22,
+   "febio_design_core_h": 16.620366666666666
+  },
+  {
+   "design": "p050",
+   "family": "mu03N",
+   "febio_verdict": "pass",
+   "ext_state": "answer",
+   "fle_state": "answer",
+   "gpufe_post_max": 0.20571650885424006,
+   "gpufe_u_h_max": 0.20571778589485104,
+   "settled": true,
+   "febio_design_wall_s": 6131.2119999999995,
+   "febio_design_core_h": 10.218686666666667
+  },
+  {
+   "design": "p064",
+   "family": "mu03",
+   "febio_verdict": "pass",
+   "ext_state": "answer",
+   "fle_state": "answer",
+   "gpufe_post_max": 0.24178324751500027,
+   "gpufe_u_h_max": 0.28825780627224834,
+   "settled": true,
+   "febio_design_wall_s": 10600.01,
+   "febio_design_core_h": 11.428638888888889
+  },
+  {
+   "design": "p068",
+   "family": "mu03",
+   "febio_verdict": "pass",
+   "ext_state": "answer",
+   "fle_state": "answer",
+   "gpufe_post_max": 0.20572667160898167,
+   "gpufe_u_h_max": 0.20572820613185291,
+   "settled": true,
+   "febio_design_wall_s": 5376.725,
+   "febio_design_core_h": 8.961208333333333
+  },
+  {
+   "design": "p078",
+   "family": "g56",
+   "febio_verdict": "pass",
+   "ext_state": "answer",
+   "fle_state": "answer",
+   "gpufe_post_max": 0.3379974156212774,
+   "gpufe_u_h_max": 0.33799785934081134,
+   "settled": true,
+   "febio_design_wall_s": 2245.964,
+   "febio_design_core_h": 3.7432733333333332
+  },
+  {
+   "design": "p081",
+   "family": "g56",
+   "febio_verdict": "grey",
+   "ext_state": "answer",
+   "fle_state": "answer",
+   "gpufe_post_max": 0.5020524525043498,
+   "gpufe_u_h_max": 0.5020524764089447,
+   "settled": false,
+   "febio_design_wall_s": 1946.842,
+   "febio_design_core_h": 3.2447366666666664
+  },
+  {
+   "design": "p083",
+   "family": "mu03",
+   "febio_verdict": "pass",
+   "ext_state": "answer",
+   "fle_state": "answer",
+   "gpufe_post_max": 0.3582525024189406,
+   "gpufe_u_h_max": 0.7516454187100098,
+   "settled": true,
+   "febio_design_wall_s": 6233.824,
+   "febio_design_core_h": 10.389706666666667
+  },
+  {
+   "design": "p084",
+   "family": "mu03",
+   "febio_verdict": "pass",
+   "ext_state": "answer",
+   "fle_state": "answer",
+   "gpufe_post_max": 0.2056847684652354,
+   "gpufe_u_h_max": 0.20568619253067008,
+   "settled": true,
+   "febio_design_wall_s": 5553.4580000000005,
+   "febio_design_core_h": 9.255763333333332
+  },
+  {
+   "design": "p094",
+   "family": "g56",
+   "febio_verdict": "pass",
+   "ext_state": "answer",
+   "fle_state": "answer",
+   "gpufe_post_max": 0.30600736725786465,
+   "gpufe_u_h_max": 0.30600738464019994,
+   "settled": true,
+   "febio_design_wall_s": 5131.632,
+   "febio_design_core_h": 8.55272
+  },
+  {
+   "design": "p095",
+   "family": "mu03",
+   "febio_verdict": "pass",
+   "ext_state": "answer",
+   "fle_state": "answer",
+   "gpufe_post_max": 0.26626349427163204,
+   "gpufe_u_h_max": 0.2662646078642172,
+   "settled": true,
+   "febio_design_wall_s": 6844.1900000000005,
+   "febio_design_core_h": 9.057894444444443
+  },
+  {
+   "design": "p100",
+   "family": "g56",
+   "febio_verdict": "pass",
+   "ext_state": "answer",
+   "fle_state": "answer",
+   "gpufe_post_max": 0.4417069865713463,
+   "gpufe_u_h_max": 0.8602435993773229,
+   "settled": false,
+   "febio_design_wall_s": 4976.049999999999,
+   "febio_design_core_h": 8.293416666666666
+  },
+  {
+   "design": "p101",
+   "family": "mu03",
+   "febio_verdict": "pass",
+   "ext_state": "answer",
+   "fle_state": "answer",
+   "gpufe_post_max": 0.3232728119511086,
+   "gpufe_u_h_max": 0.42135423134048394,
+   "settled": true,
+   "febio_design_wall_s": 5541.784,
+   "febio_design_core_h": 9.236306666666666
+  },
+  {
+   "design": "p102",
+   "family": "g56",
+   "febio_verdict": "grey",
+   "ext_state": "answer",
+   "fle_state": "answer",
+   "gpufe_post_max": 0.4650520988937417,
+   "gpufe_u_h_max": 0.4650523499628288,
+   "settled": false,
+   "febio_design_wall_s": 3443.571,
+   "febio_design_core_h": 5.739285
+  },
+  {
+   "design": "p109",
+   "family": "mu03",
+   "febio_verdict": "pass",
+   "ext_state": "answer",
+   "fle_state": "answer",
+   "gpufe_post_max": 0.20604794319785502,
+   "gpufe_u_h_max": 0.20604954461427682,
+   "settled": true,
+   "febio_design_wall_s": 5887.780000000001,
+   "febio_design_core_h": 9.812966666666668
+  },
+  {
+   "design": "p111",
+   "family": "g56",
+   "febio_verdict": "pass",
+   "ext_state": "answer",
+   "fle_state": "answer",
+   "gpufe_post_max": 0.40776778681020726,
+   "gpufe_u_h_max": 0.4077678087842805,
+   "settled": false,
+   "febio_design_wall_s": 3909.539,
+   "febio_design_core_h": 6.515898333333333
+  },
+  {
+   "design": "p113",
+   "family": "g56",
+   "febio_verdict": "grey",
+   "ext_state": "answer",
+   "fle_state": "answer",
+   "gpufe_post_max": 0.5119435983495698,
+   "gpufe_u_h_max": 0.5323557362577511,
+   "settled": false,
+   "febio_design_wall_s": 2463.16,
+   "febio_design_core_h": 4.105266666666666
+  },
+  {
+   "design": "p114",
+   "family": "g56",
+   "febio_verdict": "fail",
+   "ext_state": "answer",
+   "fle_state": "answer",
+   "gpufe_post_max": 0.600448867065535,
+   "gpufe_u_h_max": 0.8613260114404835,
+   "settled": false,
+   "febio_design_wall_s": 3988.05,
+   "febio_design_core_h": 6.646750000000001
+  },
+  {
+   "design": "p115",
+   "family": "mu03N",
+   "febio_verdict": "pass",
+   "ext_state": "answer",
+   "fle_state": "answer",
+   "gpufe_post_max": 0.2282538937675892,
+   "gpufe_u_h_max": 0.22825393482496725,
+   "settled": true,
+   "febio_design_wall_s": 8670.692000000001,
+   "febio_design_core_h": 14.451153333333334
+  },
+  {
+   "design": "p116",
+   "family": "mu03",
+   "febio_verdict": "pass",
+   "ext_state": "answer",
+   "fle_state": "answer",
+   "gpufe_post_max": 0.24081695715665058,
+   "gpufe_u_h_max": 0.24081807184139536,
+   "settled": true,
+   "febio_design_wall_s": 7007.51,
+   "febio_design_core_h": 9.450650000000001
+  },
+  {
+   "design": "p124",
+   "family": "g56",
+   "febio_verdict": "pass",
+   "ext_state": "answer",
+   "fle_state": "answer",
+   "gpufe_post_max": 0.29903451086358307,
+   "gpufe_u_h_max": 0.29903466815514573,
+   "settled": true,
+   "febio_design_wall_s": 5384.257,
+   "febio_design_core_h": 8.973761666666666
+  },
+  {
+   "design": "p127",
+   "family": "mu03",
+   "febio_verdict": "pass",
+   "ext_state": "answer",
+   "fle_state": "answer",
+   "gpufe_post_max": 0.2055025052406148,
+   "gpufe_u_h_max": 0.20550405247411446,
+   "settled": true,
+   "febio_design_wall_s": 7388.38,
+   "febio_design_core_h": 9.980033333333331
+  },
+  {
+   "design": "p129",
+   "family": "mu03",
+   "febio_verdict": "pass",
+   "ext_state": "answer",
+   "fle_state": "answer",
+   "gpufe_post_max": 0.40054822497278236,
+   "gpufe_u_h_max": 0.8156014198877208,
+   "settled": false,
+   "febio_design_wall_s": 4976.886,
+   "febio_design_core_h": 8.29481
+  },
+  {
+   "design": "p130",
+   "family": "mu03",
+   "febio_verdict": "pass",
+   "ext_state": "answer",
+   "fle_state": "answer",
+   "gpufe_post_max": 0.317939590878015,
+   "gpufe_u_h_max": 0.3179403756274427,
+   "settled": true,
+   "febio_design_wall_s": 3012.374,
+   "febio_design_core_h": 5.020623333333333
+  },
+  {
+   "design": "p133",
+   "family": "g56",
+   "febio_verdict": "grey",
+   "ext_state": "answer",
+   "fle_state": "answer",
+   "gpufe_post_max": 0.5052684067034006,
+   "gpufe_u_h_max": 0.5052684751906296,
+   "settled": false,
+   "febio_design_wall_s": 1954.049,
+   "febio_design_core_h": 3.2567483333333334
+  },
+  {
+   "design": "p135",
+   "family": "g56",
+   "febio_verdict": "grey",
+   "ext_state": "answer",
+   "fle_state": "answer",
+   "gpufe_post_max": 0.4773287150807653,
+   "gpufe_u_h_max": 0.47732877590976464,
+   "settled": false,
+   "febio_design_wall_s": 5318.684,
+   "febio_design_core_h": 8.864473333333335
+  },
+  {
+   "design": "p140",
+   "family": "mu03",
+   "febio_verdict": "pass",
+   "ext_state": "answer",
+   "fle_state": "answer",
+   "gpufe_post_max": 0.3079166821102138,
+   "gpufe_u_h_max": 0.370920320614913,
+   "settled": true,
+   "febio_design_wall_s": 5770.829,
+   "febio_design_core_h": 9.618048333333334
+  },
+  {
+   "design": "p142",
+   "family": "g56",
+   "febio_verdict": "pass",
+   "ext_state": "answer",
+   "fle_state": "answer",
+   "gpufe_post_max": 0.44161603121373805,
+   "gpufe_u_h_max": 0.8262034589339668,
+   "settled": false,
+   "febio_design_wall_s": 7408.630999999999,
+   "febio_design_core_h": 12.347718333333331
+  },
+  {
+   "design": "p149",
+   "family": "mu03",
+   "febio_verdict": "pass",
+   "ext_state": "answer",
+   "fle_state": "answer",
+   "gpufe_post_max": 0.31647346505727,
+   "gpufe_u_h_max": 0.3164745966346311,
+   "settled": true,
+   "febio_design_wall_s": 8177.933000000001,
+   "febio_design_core_h": 13.629888333333335
+  }
+ ],
+ "windows": [
+  {
+   "design": "p077",
+   "window": "extension",
+   "state": "answer",
+   "quantity": "post_mm",
+   "febio": 0.44237615503923255,
+   "gpufe": 0.43501960365661074,
+   "febio_point": "ROM",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_g56Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": 0.007356551382621812,
+   "guard": 0.06,
+   "room": 0.06
+  },
+  {
+   "design": "p077",
+   "window": "flexion",
+   "state": "answer",
+   "quantity": "u_h_mm",
+   "febio": 0.20893018356874188,
+   "gpufe": 0.215035904710393,
+   "febio_point": "1.5Nm",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_g56Grdt",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": -0.006105721141651116,
+   "guard": 0.12,
+   "room": 0.12
+  },
+  {
+   "design": "p061",
+   "window": "extension",
+   "state": "answer",
+   "quantity": "post_mm",
+   "febio": 0.4716840205907975,
+   "gpufe": 0.4423395222220208,
+   "febio_point": "ROM",
+   "febio_verdict": "grey",
+   "deck_set": "pilot_mu03Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": 0.029344498368776728,
+   "guard": 0.06,
+   "room": 0.08168402059079749
+  },
+  {
+   "design": "p061",
+   "window": "flexion",
+   "state": "answer",
+   "quantity": "u_h_mm",
+   "febio": 0.8169180119044135,
+   "gpufe": 0.8038240874536303,
+   "febio_point": "1.5Nm",
+   "febio_verdict": "grey",
+   "deck_set": "pilot_mu03Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": 0.013093924450783168,
+   "guard": 0.12,
+   "room": 0.12
+  },
+  {
+   "design": "p003",
+   "window": "extension",
+   "state": "answer",
+   "quantity": "post_mm",
+   "febio": 0.8125009372805814,
+   "gpufe": 0.3681294817339941,
+   "febio_point": "ROM",
+   "febio_verdict": "fail",
+   "deck_set": "pilot_mu03Grdt",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": 0.44437145554658725,
+   "guard": 0.06,
+   "room": 0.42250093728058136
+  },
+  {
+   "design": "p003",
+   "window": "flexion",
+   "state": "answer",
+   "quantity": "u_h_mm",
+   "febio": 0.6799640091804827,
+   "gpufe": 0.6615800399501627,
+   "febio_point": "1.5Nm",
+   "febio_verdict": "fail",
+   "deck_set": "pilot_mu03GrN",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": 0.01838396923032004,
+   "guard": 0.12,
+   "room": 0.12
+  },
+  {
+   "design": "p074",
+   "window": "extension",
+   "state": "answer",
+   "quantity": "post_mm",
+   "febio": 0.26214897818591104,
+   "gpufe": 0.2625104807934685,
+   "febio_point": "ROM",
+   "febio_verdict": "open",
+   "deck_set": "physio_relG",
+   "friction_coefficient": [
+    "0.35"
+   ],
+   "in_scope": false,
+   "stop": [
+    "finished"
+   ],
+   "under_read": null,
+   "guard": 0.06,
+   "room": 0.06
+  },
+  {
+   "design": "p027",
+   "window": "flexion",
+   "state": "answer",
+   "quantity": "u_h_mm",
+   "febio": 0.7405194731296888,
+   "gpufe": 0.6997997682709118,
+   "febio_point": "1.5Nm",
+   "febio_verdict": "open",
+   "deck_set": "pilot_mu03GrN",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": 0.04071970485877696,
+   "guard": 0.12,
+   "room": 0.12
+  },
+  {
+   "design": "p048",
+   "window": "extension",
+   "state": "answer",
+   "quantity": "post_mm",
+   "febio": 0.2095690052190044,
+   "gpufe": 0.21341357981762518,
+   "febio_point": "ROM",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_mu03Grdt",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": -0.0038445745986207813,
+   "guard": 0.06,
+   "room": 0.06
+  },
+  {
+   "design": "p048",
+   "window": "flexion",
+   "state": "answer",
+   "quantity": "u_h_mm",
+   "febio": 0.243692988749314,
+   "gpufe": 0.2443478867988709,
+   "febio_point": "1.5Nm",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_mu03GrN",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": -0.0006548980495569012,
+   "guard": 0.12,
+   "room": 0.12
+  },
+  {
+   "design": "p050",
+   "window": "extension",
+   "state": "answer",
+   "quantity": "post_mm",
+   "febio": 0.20040941906420404,
+   "gpufe": 0.20571650885424006,
+   "febio_point": "ROM",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_mu03GrN",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": -0.005307089790036024,
+   "guard": 0.06,
+   "room": 0.06
+  },
+  {
+   "design": "p050",
+   "window": "flexion",
+   "state": "answer",
+   "quantity": "u_h_mm",
+   "febio": 0.18132927786826478,
+   "gpufe": 0.19170780909614588,
+   "febio_point": "1.5Nm",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_mu03Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": -0.0103785312278811,
+   "guard": 0.12,
+   "room": 0.12
+  },
+  {
+   "design": "p064",
+   "window": "extension",
+   "state": "answer",
+   "quantity": "post_mm",
+   "febio": 0.23974737316911032,
+   "gpufe": 0.24178324751500027,
+   "febio_point": "ROM",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_mu03Grdt",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": -0.0020358743458899486,
+   "guard": 0.06,
+   "room": 0.06
+  },
+  {
+   "design": "p064",
+   "window": "flexion",
+   "state": "answer",
+   "quantity": "u_h_mm",
+   "febio": 0.2710427072489745,
+   "gpufe": 0.28825780627224834,
+   "febio_point": "1.5Nm",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_mu03Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": -0.01721509902327384,
+   "guard": 0.12,
+   "room": 0.12
+  },
+  {
+   "design": "p068",
+   "window": "extension",
+   "state": "answer",
+   "quantity": "post_mm",
+   "febio": 0.20195856339866305,
+   "gpufe": 0.20572667160898167,
+   "febio_point": "ROM",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_mu03Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": -0.003768108210318616,
+   "guard": 0.06,
+   "room": 0.06
+  },
+  {
+   "design": "p068",
+   "window": "flexion",
+   "state": "answer",
+   "quantity": "u_h_mm",
+   "febio": 0.18134470299451308,
+   "gpufe": 0.19172226144699858,
+   "febio_point": "1.5Nm",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_mu03Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": -0.010377558452485502,
+   "guard": 0.12,
+   "room": 0.12
+  },
+  {
+   "design": "p078",
+   "window": "extension",
+   "state": "answer",
+   "quantity": "post_mm",
+   "febio": 0.33889665722781237,
+   "gpufe": 0.3379974156212774,
+   "febio_point": "ROM",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_g56Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": 0.000899241606534984,
+   "guard": 0.06,
+   "room": 0.06
+  },
+  {
+   "design": "p078",
+   "window": "flexion",
+   "state": "answer",
+   "quantity": "u_h_mm",
+   "febio": 0.21700792639394892,
+   "gpufe": 0.21870301997641908,
+   "febio_point": "1.5Nm",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_g56Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": -0.001695093582470164,
+   "guard": 0.12,
+   "room": 0.12
+  },
+  {
+   "design": "p081",
+   "window": "extension",
+   "state": "answer",
+   "quantity": "post_mm",
+   "febio": 0.4938213691053395,
+   "gpufe": 0.5020524525043498,
+   "febio_point": "ROM",
+   "febio_verdict": "grey",
+   "deck_set": "pilot_g56Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": -0.008231083399010297,
+   "guard": 0.06,
+   "room": 0.10382136910533951
+  },
+  {
+   "design": "p081",
+   "window": "flexion",
+   "state": "answer",
+   "quantity": "u_h_mm",
+   "febio": 0.3748893084827999,
+   "gpufe": 0.34716479483118257,
+   "febio_point": "1.5Nm",
+   "febio_verdict": "grey",
+   "deck_set": "pilot_g56Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": 0.027724513651617322,
+   "guard": 0.12,
+   "room": 0.12
+  },
+  {
+   "design": "p083",
+   "window": "extension",
+   "state": "answer",
+   "quantity": "post_mm",
+   "febio": 0.34868722080848713,
+   "gpufe": 0.3582525024189406,
+   "febio_point": "ROM",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_mu03Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": -0.009565281610453447,
+   "guard": 0.06,
+   "room": 0.06
+  },
+  {
+   "design": "p083",
+   "window": "flexion",
+   "state": "answer",
+   "quantity": "u_h_mm",
+   "febio": 0.8368808306725052,
+   "gpufe": 0.7516454187100098,
+   "febio_point": "1.5Nm",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_mu03Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": 0.0852354119624954,
+   "guard": 0.12,
+   "room": 0.12
+  },
+  {
+   "design": "p084",
+   "window": "extension",
+   "state": "answer",
+   "quantity": "post_mm",
+   "febio": 0.20066715363868529,
+   "gpufe": 0.2056847684652354,
+   "febio_point": "ROM",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_mu03Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": -0.00501761482655011,
+   "guard": 0.06,
+   "room": 0.06
+  },
+  {
+   "design": "p084",
+   "window": "flexion",
+   "state": "answer",
+   "quantity": "u_h_mm",
+   "febio": 0.18251917373441148,
+   "gpufe": 0.1917942861193527,
+   "febio_point": "1.5Nm",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_mu03Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": -0.00927511238494122,
+   "guard": 0.12,
+   "room": 0.12
+  },
+  {
+   "design": "p094",
+   "window": "extension",
+   "state": "answer",
+   "quantity": "post_mm",
+   "febio": 0.31166151431163497,
+   "gpufe": 0.30600736725786465,
+   "febio_point": "ROM",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_g56Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": 0.00565414705377032,
+   "guard": 0.06,
+   "room": 0.06
+  },
+  {
+   "design": "p094",
+   "window": "flexion",
+   "state": "answer",
+   "quantity": "u_h_mm",
+   "febio": 0.10666558063198468,
+   "gpufe": 0.11659725642672504,
+   "febio_point": "1.5Nm",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_g56Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": -0.009931675794740358,
+   "guard": 0.12,
+   "room": 0.12
+  },
+  {
+   "design": "p095",
+   "window": "extension",
+   "state": "answer",
+   "quantity": "post_mm",
+   "febio": 0.2652123963106509,
+   "gpufe": 0.26626349427163204,
+   "febio_point": "ROM",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_mu03Grdt",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": -0.0010510979609811288,
+   "guard": 0.06,
+   "room": 0.06
+  },
+  {
+   "design": "p095",
+   "window": "flexion",
+   "state": "answer",
+   "quantity": "u_h_mm",
+   "febio": 0.17587800981562982,
+   "gpufe": 0.17988199427210472,
+   "febio_point": "1.5Nm",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_mu03Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": -0.004003984456474902,
+   "guard": 0.12,
+   "room": 0.12
+  },
+  {
+   "design": "p100",
+   "window": "extension",
+   "state": "answer",
+   "quantity": "post_mm",
+   "febio": 0.4474894957780247,
+   "gpufe": 0.4417069865713463,
+   "febio_point": "ROM",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_g56Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": 0.005782509206678388,
+   "guard": 0.06,
+   "room": 0.06
+  },
+  {
+   "design": "p100",
+   "window": "flexion",
+   "state": "answer",
+   "quantity": "u_h_mm",
+   "febio": 0.9168135834329115,
+   "gpufe": 0.8602435993773229,
+   "febio_point": "1.5Nm",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_g56Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": 0.05656998405558866,
+   "guard": 0.12,
+   "room": 0.12
+  },
+  {
+   "design": "p101",
+   "window": "extension",
+   "state": "answer",
+   "quantity": "post_mm",
+   "febio": 0.32008823839325,
+   "gpufe": 0.3232728119511086,
+   "febio_point": "ROM",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_mu03Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": -0.003184573557858561,
+   "guard": 0.06,
+   "room": 0.06
+  },
+  {
+   "design": "p101",
+   "window": "flexion",
+   "state": "answer",
+   "quantity": "u_h_mm",
+   "febio": 0.45959618000248775,
+   "gpufe": 0.42135423134048394,
+   "febio_point": "1.5Nm",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_mu03Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": 0.03824194866200381,
+   "guard": 0.12,
+   "room": 0.12
+  },
+  {
+   "design": "p102",
+   "window": "extension",
+   "state": "answer",
+   "quantity": "post_mm",
+   "febio": 0.46006381798603396,
+   "gpufe": 0.4650520988937417,
+   "febio_point": "ROM",
+   "febio_verdict": "grey",
+   "deck_set": "pilot_g56Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": -0.004988280907707754,
+   "guard": 0.06,
+   "room": 0.07006381798603395
+  },
+  {
+   "design": "p102",
+   "window": "flexion",
+   "state": "answer",
+   "quantity": "u_h_mm",
+   "febio": 0.19417854176894714,
+   "gpufe": 0.19333766087879858,
+   "febio_point": "1.5Nm",
+   "febio_verdict": "grey",
+   "deck_set": "pilot_g56Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": 0.0008408808901485543,
+   "guard": 0.12,
+   "room": 0.12
+  },
+  {
+   "design": "p109",
+   "window": "extension",
+   "state": "answer",
+   "quantity": "post_mm",
+   "febio": 0.2027364588523062,
+   "gpufe": 0.20604794319785502,
+   "febio_point": "ROM",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_mu03Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": -0.003311484345548815,
+   "guard": 0.06,
+   "room": 0.06
+  },
+  {
+   "design": "p109",
+   "window": "flexion",
+   "state": "answer",
+   "quantity": "u_h_mm",
+   "febio": 0.18116493029818323,
+   "gpufe": 0.19023749156426306,
+   "febio_point": "1.5Nm",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_mu03Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": -0.009072561266079832,
+   "guard": 0.12,
+   "room": 0.12
+  },
+  {
+   "design": "p111",
+   "window": "extension",
+   "state": "answer",
+   "quantity": "post_mm",
+   "febio": 0.4089397307748927,
+   "gpufe": 0.40776778681020726,
+   "febio_point": "ROM",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_g56Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": 0.0011719439646854513,
+   "guard": 0.06,
+   "room": 0.06
+  },
+  {
+   "design": "p111",
+   "window": "flexion",
+   "state": "answer",
+   "quantity": "u_h_mm",
+   "febio": 0.15742813046955736,
+   "gpufe": 0.16539275520829894,
+   "febio_point": "1.5Nm",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_g56Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": -0.007964624738741571,
+   "guard": 0.12,
+   "room": 0.12
+  },
+  {
+   "design": "p113",
+   "window": "extension",
+   "state": "answer",
+   "quantity": "post_mm",
+   "febio": 0.5086232567644345,
+   "gpufe": 0.5119435983495698,
+   "febio_point": "ROM",
+   "febio_verdict": "grey",
+   "deck_set": "pilot_g56Grdt",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": -0.003320341585135278,
+   "guard": 0.06,
+   "room": 0.11862325676443453
+  },
+  {
+   "design": "p113",
+   "window": "flexion",
+   "state": "answer",
+   "quantity": "u_h_mm",
+   "febio": 0.5436976518765106,
+   "gpufe": 0.5323557362577511,
+   "febio_point": "1.5Nm",
+   "febio_verdict": "grey",
+   "deck_set": "pilot_g56Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": 0.011341915618759524,
+   "guard": 0.12,
+   "room": 0.12
+  },
+  {
+   "design": "p114",
+   "window": "extension",
+   "state": "answer",
+   "quantity": "post_mm",
+   "febio": 0.5984558982349432,
+   "gpufe": 0.600448867065535,
+   "febio_point": "ROM",
+   "febio_verdict": "fail",
+   "deck_set": "pilot_g56Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": -0.001992968830591857,
+   "guard": 0.06,
+   "room": 0.20845589823494315
+  },
+  {
+   "design": "p114",
+   "window": "flexion",
+   "state": "answer",
+   "quantity": "u_h_mm",
+   "febio": 0.86997208912981,
+   "gpufe": 0.8613260114404835,
+   "febio_point": "1.5Nm",
+   "febio_verdict": "fail",
+   "deck_set": "pilot_g56Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": 0.008646077689326459,
+   "guard": 0.12,
+   "room": 0.12
+  },
+  {
+   "design": "p115",
+   "window": "extension",
+   "state": "answer",
+   "quantity": "post_mm",
+   "febio": 0.2106526606904507,
+   "gpufe": 0.2282538937675892,
+   "febio_point": "ROM",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_mu03GrN",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": -0.01760123307713851,
+   "guard": 0.06,
+   "room": 0.06
+  },
+  {
+   "design": "p115",
+   "window": "flexion",
+   "state": "answer",
+   "quantity": "u_h_mm",
+   "febio": 0.22120979762439646,
+   "gpufe": 0.22336564413127488,
+   "febio_point": "1.5Nm",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_mu03GrN",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": -0.002155846506878417,
+   "guard": 0.12,
+   "room": 0.12
+  },
+  {
+   "design": "p116",
+   "window": "extension",
+   "state": "answer",
+   "quantity": "post_mm",
+   "febio": 0.23286239770476674,
+   "gpufe": 0.24081695715665058,
+   "febio_point": "ROM",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_mu03Grdt",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": -0.007954559451883836,
+   "guard": 0.06,
+   "room": 0.06
+  },
+  {
+   "design": "p116",
+   "window": "flexion",
+   "state": "answer",
+   "quantity": "u_h_mm",
+   "febio": 0.17006190904702997,
+   "gpufe": 0.1769185238809408,
+   "febio_point": "1.5Nm",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_mu03Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": -0.006856614833910812,
+   "guard": 0.12,
+   "room": 0.12
+  },
+  {
+   "design": "p124",
+   "window": "extension",
+   "state": "answer",
+   "quantity": "post_mm",
+   "febio": 0.3056401538174774,
+   "gpufe": 0.29903451086358307,
+   "febio_point": "ROM",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_g56Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": 0.0066056429538943195,
+   "guard": 0.06,
+   "room": 0.06
+  },
+  {
+   "design": "p124",
+   "window": "flexion",
+   "state": "answer",
+   "quantity": "u_h_mm",
+   "febio": 0.1147684175913589,
+   "gpufe": 0.1244192370548863,
+   "febio_point": "1.5Nm",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_g56Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": -0.009650819463527402,
+   "guard": 0.12,
+   "room": 0.12
+  },
+  {
+   "design": "p127",
+   "window": "extension",
+   "state": "answer",
+   "quantity": "post_mm",
+   "febio": 0.19953828267566848,
+   "gpufe": 0.2055025052406148,
+   "febio_point": "ROM",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_mu03Grdt",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": -0.005964222564946331,
+   "guard": 0.06,
+   "room": 0.06
+  },
+  {
+   "design": "p127",
+   "window": "flexion",
+   "state": "answer",
+   "quantity": "u_h_mm",
+   "febio": 0.1827389395376271,
+   "gpufe": 0.19175017771619843,
+   "febio_point": "1.5Nm",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_mu03Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": -0.00901123817857133,
+   "guard": 0.12,
+   "room": 0.12
+  },
+  {
+   "design": "p129",
+   "window": "extension",
+   "state": "answer",
+   "quantity": "post_mm",
+   "febio": 0.39131085755051526,
+   "gpufe": 0.40054822497278236,
+   "febio_point": "ROM",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_mu03Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": -0.009237367422267106,
+   "guard": 0.06,
+   "room": 0.06
+  },
+  {
+   "design": "p129",
+   "window": "flexion",
+   "state": "answer",
+   "quantity": "u_h_mm",
+   "febio": 0.8333077054596291,
+   "gpufe": 0.8156014198877208,
+   "febio_point": "1.5Nm",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_mu03Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": 0.01770628557190823,
+   "guard": 0.12,
+   "room": 0.12
+  },
+  {
+   "design": "p130",
+   "window": "extension",
+   "state": "answer",
+   "quantity": "post_mm",
+   "febio": 0.3198348615526285,
+   "gpufe": 0.317939590878015,
+   "febio_point": "ROM",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_mu03Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": 0.0018952706746135362,
+   "guard": 0.06,
+   "room": 0.06
+  },
+  {
+   "design": "p130",
+   "window": "flexion",
+   "state": "answer",
+   "quantity": "u_h_mm",
+   "febio": 0.22586641071266197,
+   "gpufe": 0.22249555968900261,
+   "febio_point": "1.5Nm",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_mu03Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": 0.0033708510236593603,
+   "guard": 0.12,
+   "room": 0.12
+  },
+  {
+   "design": "p133",
+   "window": "extension",
+   "state": "answer",
+   "quantity": "post_mm",
+   "febio": 0.4954708728155518,
+   "gpufe": 0.5052684067034006,
+   "febio_point": "ROM",
+   "febio_verdict": "grey",
+   "deck_set": "pilot_g56Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": -0.009797533887848764,
+   "guard": 0.06,
+   "room": 0.10547087281555179
+  },
+  {
+   "design": "p133",
+   "window": "flexion",
+   "state": "answer",
+   "quantity": "u_h_mm",
+   "febio": 0.42252021454086097,
+   "gpufe": 0.38476591648600067,
+   "febio_point": "1.5Nm",
+   "febio_verdict": "grey",
+   "deck_set": "pilot_g56Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": 0.0377542980548603,
+   "guard": 0.12,
+   "room": 0.12
+  },
+  {
+   "design": "p135",
+   "window": "extension",
+   "state": "answer",
+   "quantity": "post_mm",
+   "febio": 0.4803481816377432,
+   "gpufe": 0.4773287150807653,
+   "febio_point": "ROM",
+   "febio_verdict": "grey",
+   "deck_set": "pilot_g56Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": 0.003019466556977879,
+   "guard": 0.06,
+   "room": 0.09034818163774316
+  },
+  {
+   "design": "p135",
+   "window": "flexion",
+   "state": "answer",
+   "quantity": "u_h_mm",
+   "febio": 0.22520049569182915,
+   "gpufe": 0.23042785324116755,
+   "febio_point": "1.5Nm",
+   "febio_verdict": "grey",
+   "deck_set": "pilot_g56Grdt",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": -0.005227357549338396,
+   "guard": 0.12,
+   "room": 0.12
+  },
+  {
+   "design": "p140",
+   "window": "extension",
+   "state": "answer",
+   "quantity": "post_mm",
+   "febio": 0.30779546417046233,
+   "gpufe": 0.3079166821102138,
+   "febio_point": "ROM",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_mu03Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": -0.00012121793975145012,
+   "guard": 0.06,
+   "room": 0.06
+  },
+  {
+   "design": "p140",
+   "window": "flexion",
+   "state": "answer",
+   "quantity": "u_h_mm",
+   "febio": 0.38569607470016354,
+   "gpufe": 0.370920320614913,
+   "febio_point": "1.5Nm",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_mu03Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": 0.014775754085250559,
+   "guard": 0.12,
+   "room": 0.12
+  },
+  {
+   "design": "p142",
+   "window": "extension",
+   "state": "answer",
+   "quantity": "post_mm",
+   "febio": 0.44945039564326,
+   "gpufe": 0.44161603121373805,
+   "febio_point": "ROM",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_g56Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": 0.007834364429521956,
+   "guard": 0.06,
+   "room": 0.06
+  },
+  {
+   "design": "p142",
+   "window": "flexion",
+   "state": "answer",
+   "quantity": "u_h_mm",
+   "febio": 0.9060441584833783,
+   "gpufe": 0.8262034589339668,
+   "febio_point": "1.5Nm",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_g56Grdt",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": 0.07984069954941142,
+   "guard": 0.12,
+   "room": 0.12
+  },
+  {
+   "design": "p149",
+   "window": "extension",
+   "state": "answer",
+   "quantity": "post_mm",
+   "febio": 0.31426593911344813,
+   "gpufe": 0.31647346505727,
+   "febio_point": "ROM",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_mu03Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": -0.002207525943821842,
+   "guard": 0.06,
+   "room": 0.06
+  },
+  {
+   "design": "p149",
+   "window": "flexion",
+   "state": "answer",
+   "quantity": "u_h_mm",
+   "febio": 0.1841478359779142,
+   "gpufe": 0.17837841081899466,
+   "febio_point": "1.5Nm",
+   "febio_verdict": "pass",
+   "deck_set": "pilot_mu03Gr",
+   "friction_coefficient": [
+    "0.3"
+   ],
+   "in_scope": true,
+   "stop": [
+    "finished"
+   ],
+   "under_read": 0.005769425158919539,
+   "guard": 0.12,
+   "room": 0.12
+  }
+ ]
+}
