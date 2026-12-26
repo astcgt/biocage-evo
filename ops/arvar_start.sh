@@ -9,6 +9,9 @@
 # Markers in platform human_study/al_v2/gap_1208/arvar/:  lane.done  read.done  all.done  |  alert (first line = the reason; nothing more is done until
 # a person has read it and removed it). It never commits, never pushes and writes no conclusion: the conclusion audit (postflight) is a person's step.
 # Safe to run again after a stop of the server: a finished step is not run again (the lane and the read keep their own one-start rules).
+# This starter runs in plain tmux WITHOUT a placeholder: it uses no thread while it waits (accepted 2026-12-26). Everything that computes goes through
+# scripts/5_compute/run_after_hold.sh: the lane (6 threads) and the read (2 threads). The card this starter sees empty is only a first choice
+# for the lane: the lane chooses its card itself, under the card lock human_study/al_v2/gap_1208/card_pick.lock.
 # usage: tmux new-session -d -s biocage_arvar_start 'bash <evo>/ops/arvar_start.sh'      (this script computes nothing itself)
 #        bash ops/arvar_start.sh status
 # log: gap_1208/arvar/start.log     last line: ARVAR START DONE

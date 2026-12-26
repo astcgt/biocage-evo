@@ -5,21 +5,25 @@ one-way search), for the three pass-list designs. Seven windows: the six axial-r
 behind p094's lower bound in the official model) as the measure of how far the variant moves a slip reading.
 The window read-out is read() of ops/muramp_read.py, unchanged.
 
-Per window, one of four registered outcomes (window_outcome):
+Per window, one of five registered outcomes (window_outcome; four in the first text, the fifth by amendment 1 of 2026-12-26, before any run):
   'slip_reading'     x = friction coefficient at which the in-plane change since the hold start first reaches 0.10 mm (read status 'onset')
   'no_slip_down_to'  x = coefficient at the last logged state; kind 'ramp_end' (the window ended normally at the end of the ramp) or
                      'solver_stopped' (the solver's own error, or the watchdog's stall stop, after the hold). A statement "not yet slipping at x
                      in the variant". It is NOT a minimum and a stop of the solver is NOT a slip.
   'not_computable'   kind 'stalled_before_hold' (no hold, an end by the solver's own error or the watchdog's stall rule, no time cap) or
                      'insertion_failed' (the insertion in the variant ended by the solver's error or the watchdog's stop, short of its checkpoint)
+  'posture_not_held' the window reached the hold in a valid window and the drive did NOT hold the posture (rotation drift in the hold above 1 % of
+                     the target; gate 4 of MURAMPG). Its own outcome (amendment 1): no reading is taken from it, it is never a failure, and it
+                     does NOT count towards 通過.
   'no_answer'        a step cut by a time cap or from outside (before or after the hold), interrupted, never started, skipped by the study's
-                     GPU-hour budget, an invalid window (dropped stiffness entries, no stick-memory evidence line), no node log, a drive that
-                     did not hold the posture (drift above 1 % of the target), an insertion stopped at its cap, a window whose logs the unchanged
-                     read program could not read (kind 'read_error', listed in read_errors). Never counted as a failure.
+                     GPU-hour budget, an invalid window (dropped stiffness entries, no stick-memory evidence line), no node log, a drift that
+                     could not be checked (kind 'drift_not_checkable'), an insertion stopped at its cap, a window whose logs the unchanged
+                     read program could not read (kind 'read_error', listed in read_errors). Never counted as a failure, never counted towards 通過.
 Study verdict (study_verdict), over the six rotation windows, on the question "does the variant carry the rotation window past the place where it
 stood still in MURAMPG (t 3.82 to 3.83), in three designs and both directions":
   不通過   at least one rotation window is 'not_computable' (one counter-example is enough)
-  通過     all six rotation windows reached the hold in a valid window
+  通過     all six rotation windows have an answer in the hold: outcome 'slip_reading' or 'no_slip_down_to' (amendment 1, the cautious reading:
+           a window cut after the hold and a window whose posture was not held reached the hold and still do NOT count)
   無法判定  anything else
 "No slip reading in any window" is a registered outcome (field no_slip_reading_in_any_window), not a failure of the study.
 Inside the variant, p094 only (order_vs_flexion, calibration): the reading band of an onset = the coefficients at which the change reaches
@@ -38,6 +42,7 @@ ROT6 = ('p094/AR_left', 'p094/AR_right', 'p110/AR_left', 'p110/AR_right', 'p036/
 ONSET_MM = 0.10
 U_READ = 0.031
 DRIFT = 0.01
+ANSWERED = ('slip_reading', 'no_slip_down_to')          # the outcomes that count towards 通過 (amendment 1)
 assert ONSET_MM == M.ONSET_MM and U_READ == M.U_READ and DRIFT == MG.DRIFT and ROT6 == tuple(f'{p}/{w}' for p in DESIGNS for w in ROT)
 
 
@@ -58,8 +63,9 @@ def window_outcome(row, ins, win):
     (insertion_state, plus budget_skip); win: facts of the window run (started = h47 wrote started_at_<window>; end_record = resources_<window>.json
     exists; time_cap, interrupted_mark, budget_skip = the lane's markers; drops = stiffness entries dropped outside the matrix profile, counted in the
     window's stderr log; stick_memory = the patch-7 evidence line of the window's solver log says stick_memory = 1).
-    -> dict(outcome, kind, x, hold_reached_valid). x is a friction coefficient or None. hold_reached_valid is True only for a valid window with a
-    logged state at or after the hold start; a window cut after the hold keeps it True and still gives 'no_answer' (its x is a side note)."""
+    -> dict(outcome, kind, x, hold_reached_valid). x is a friction coefficient or None. hold_reached_valid is a description (True only for a valid
+    window with a logged state at or after the hold start); it is NOT the test of the verdict: a window cut after the hold keeps it True and gives
+    'no_answer' (its x is a side note), a window whose posture was not held keeps it True and gives 'posture_not_held'."""
     def out(o, k, x=None, hold=None): return dict(outcome=o, kind=k, x=x, hold_reached_valid=hold)
     s = insertion_state(ins)
     if s == 'insertion_failed': return out('not_computable', s)
@@ -73,7 +79,8 @@ def window_outcome(row, ins, win):
     if not row.get('hold_reached'):
         return out('not_computable', 'stalled_before_hold', hold=False) if stall else out('no_answer', 'cut_before_hold')
     drift, tgt = row.get('theta_drift_rad'), row.get('theta_target_rad')
-    if drift is None or not tgt or abs(drift) > DRIFT * abs(tgt): return out('no_answer', 'drive_drift', hold=True)
+    if drift is None or not tgt: return out('no_answer', 'drift_not_checkable', hold=True)
+    if abs(drift) > DRIFT * abs(tgt): return out('posture_not_held', 'drive_drift', hold=True)
     if row.get('status') == 'onset' and row.get('mu_onset') is not None: return out('slip_reading', 'onset', row.get('mu_onset'), True)
     if row.get('status') == 'no_onset_to_end': return out('no_slip_down_to', 'ramp_end', row.get('mu_end'), True)
     if stall: return out('no_slip_down_to', 'solver_stopped', row.get('mu_end'), True)
@@ -84,7 +91,7 @@ def study_verdict(outs):
     """outs: {'<design>/<window>': window_outcome dict} of the six rotation windows (a missing key = not run). Pure rule of the pre-registration."""
     o = [outs.get(k) or dict(outcome='no_answer', kind='not_run', x=None, hold_reached_valid=None) for k in ROT6]
     if any(x.get('outcome') == 'not_computable' for x in o): return '不通過'
-    if all(x.get('hold_reached_valid') is True for x in o): return '通過'
+    if all(x.get('outcome') in ANSWERED for x in o): return '通過'
     return '無法判定'
 
 
@@ -92,7 +99,7 @@ def tally(outs):
     """Counts over the six rotation windows, and the registered outcome 'no slip reading in any window'."""
     o = [outs.get(k) or dict(outcome='no_answer', kind='not_run') for k in ROT6]; n = {}
     for x in o: n[x.get('outcome')] = n.get(x.get('outcome'), 0) + 1
-    return dict(counts=n, hold_reached_valid=sum(1 for x in o if x.get('hold_reached_valid') is True),
+    return dict(counts=n, answered_in_hold=sum(1 for x in o if x.get('outcome') in ANSWERED), hold_reached_valid=sum(1 for x in o if x.get('hold_reached_valid') is True),
                 no_slip_reading_in_any_window=not any(x.get('outcome') == 'slip_reading' for x in o))
 
 
@@ -148,7 +155,8 @@ def selftest():
     ok &= wo(r(False, 'not_computable_ramp'), I, W) == ('not_computable', 'stalled_before_hold') and wo(r(False, 'not_computable_ramp', 'STOPPED', True), I, W) == ('not_computable', 'stalled_before_hold')
     ok &= wo(r(False, 'not_computable_ramp', 'STOPPED'), I, W) == ('no_answer', 'cut_before_hold') and wo(r(False, 'not_computable_ramp'), I, dict(W, time_cap=True)) == ('no_answer', 'cut_before_hold')
     ok &= wo(r(True, 'onset', mu_on=0.1), I, dict(W, drops=2)) == ('no_answer', 'invalid_window') and wo(r(False, 'not_computable_ramp'), I, dict(W, stick_memory=False)) == ('no_answer', 'invalid_window')
-    ok &= wo(r(True, 'onset', mu_on=0.1, drift=0.01), I, W) == ('no_answer', 'drive_drift') and wo(None, I, W) == ('no_answer', 'no_output')
+    ok &= wo(r(True, 'onset', mu_on=0.1, drift=0.01), I, W) == ('posture_not_held', 'drive_drift') and wo(None, I, W) == ('no_answer', 'no_output')
+    ok &= wo(r(True, 'onset', mu_on=0.1, drift=None), I, W) == ('no_answer', 'drift_not_checkable') and wo(r(False, 'not_computable_ramp', drift=0.01), I, W) == ('not_computable', 'stalled_before_hold')
     ok &= wo(r(False, 'running', 'running or not started'), I, W) == ('no_answer', 'interrupted') and wo(r(True, 'onset', mu_on=0.1), I, dict(W, interrupted_mark=True)) == ('no_answer', 'interrupted')
     ok &= wo(None, I, {}) == ('no_answer', 'not_run') and wo(None, I, dict(budget_skip=True)) == ('no_answer', 'budget_skip') and wo(None, dict(budget_skip=True), {}) == ('no_answer', 'budget_skip')
     ok &= wo(None, dict(started=True, capped=True), W) == ('no_answer', 'insertion_capped') and wo(None, dict(started=True, end_record=True, error_end=True), W) == ('not_computable', 'insertion_failed')
@@ -156,8 +164,12 @@ def selftest():
     H = dict(outcome='no_slip_down_to', kind='solver_stopped', x=0.09, hold_reached_valid=True); S = dict(outcome='slip_reading', kind='onset', x=0.12, hold_reached_valid=True)
     NC = dict(outcome='not_computable', kind='stalled_before_hold', x=None, hold_reached_valid=False); NA = dict(outcome='no_answer', kind='cut_before_hold', x=None, hold_reached_valid=None)
     CA = dict(outcome='no_answer', kind='cut_after_hold', x=0.2, hold_reached_valid=True); six = lambda *v: dict(zip(ROT6, v))
+    PN = dict(outcome='posture_not_held', kind='drive_drift', x=None, hold_reached_valid=True)
     ok &= study_verdict(six(H, H, H, H, H, H)) == '通過' and tally(six(H, H, H, H, H, H))['no_slip_reading_in_any_window'] is True          # no slip reading anywhere: a registered outcome, the verdict stands
-    ok &= study_verdict(six(S, H, CA, H, S, H)) == '通過' and study_verdict(six(S, H, NC, H, S, H)) == '不通過' and study_verdict(six(NA, NA, NC, NA, NA, NA)) == '不通過'
+    ok &= study_verdict(six(S, H, S, H, S, H)) == '通過' and study_verdict(six(S, H, NC, H, S, H)) == '不通過' and study_verdict(six(NA, NA, NC, NA, NA, NA)) == '不通過'
+    ok &= study_verdict(six(S, H, CA, H, S, H)) == '無法判定' and study_verdict(six(S, H, PN, H, S, H)) == '無法判定' and study_verdict(six(PN, CA, NC, H, S, H)) == '不通過'      # amendment 1
+    ok &= tally(six(S, H, CA, PN, S, H)) == dict(counts={'slip_reading': 2, 'no_slip_down_to': 2, 'no_answer': 1, 'posture_not_held': 1}, answered_in_hold=4, hold_reached_valid=6, no_slip_reading_in_any_window=False)
+    ok &= order_vs_flexion(PN, dict(top=0.05), dict(outcome='slip_reading', kind='onset', x=0.2, hold_reached_valid=True), dict(top=0.22, mid=0.205, bottom=0.19)) == 'no_comparison'
     ok &= study_verdict(six(S, H, NA, H, S, H)) == '無法判定' and study_verdict({}) == '無法判定' and study_verdict(six(S, S, S, S, S)) == '無法判定'
     c = lambda pts: [dict(mu=m, d_mm=d) for m, d in pts]
     b = reading_band(c([(0.30, 0.0), (0.20, 0.069), (0.15, 0.10), (0.10, 0.131), (0.05, 0.3)]))
@@ -221,7 +233,7 @@ def read_study(root, out_w, out_f, stored_w=None):
                 if r is not None:
                     os.makedirs(out_w, exist_ok=True); json.dump(r, open(os.path.join(out_w, f'{WSET}__{p}__{w}.json'), 'w'), indent=1)
                     curve = r.get('curve'); row = {k: v for k, v in r.items() if k != 'curve'}
-            o = window_outcome(row, ins, win); b = reading_band(curve) if o.get('hold_reached_valid') else dict(top=None, mid=None, bottom=None, mu_last=None)
+            o = window_outcome(row, ins, win); b = reading_band(curve) if o.get('outcome') in ANSWERED else dict(top=None, mid=None, bottom=None, mu_last=None)
             if rerr: o = dict(outcome='no_answer', kind='read_error', x=None, hold_reached_valid=None, read_error=rerr); res.setdefault('read_errors', []).append(f'{p}/{w}: {rerr}')
             outs[f'{p}/{w}'] = o; bands[f'{p}/{w}'] = b
             res['windows'][f'{p}/{w}'] = dict(o, reading_band=b, window_run=win, window=row, wall_s=wall)
@@ -255,7 +267,8 @@ def read_study(root, out_w, out_f, stored_w=None):
     res['cross_model_side_table'] = dict(note='two different models side by side; the pre-registration allows no conclusion from this table', designs=side)
     res['gpu_seconds'] = sum(float(v.get('wall_s') or 0) for v in list(res['windows'].values()) + list(res['insertions'].values()))
     tmp = out_f + '.tmp'; json.dump(res, open(tmp, 'w'), indent=1, ensure_ascii=False); os.replace(tmp, out_f)
-    print('study verdict:', res['verdict'], '| rotation windows that reached the hold:', res['tally']['hold_reached_valid'], 'of 6 | no slip reading in any window:', res['tally']['no_slip_reading_in_any_window'])
+    print('study verdict:', res['verdict'], '| rotation windows with an answer in the hold:', res['tally']['answered_in_hold'], 'of 6 (reached the hold in a valid window:',
+          str(res['tally']['hold_reached_valid']) + ') | no slip reading in any window:', res['tally']['no_slip_reading_in_any_window'])
     return res
 
 

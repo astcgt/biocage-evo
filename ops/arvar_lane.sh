@@ -15,7 +15,11 @@
 #     the lane refuses to start if an edit makes them add up to more.
 #   - ONE start per step: a started step without an end record is marked interrupted and NOT rerun.
 # Card: a card with NO compute process, the card of the step before first, then 3 5 4 1 6; never GPU 0 or GPU 2. No card: the lane waits and looks
-# every 300 s. wait_quota.sh guards the 32-core quota before every start; the card is looked at again after that wait.
+# every 300 s. wait_quota.sh guards the 32-core quota before every start; the card is chosen after that wait.
+# Card lock (2026-12-26, shared by every lane of the project that chooses a card itself): the choice is made under an exclusive flock on
+#   human_study/al_v2/gap_1208/card_pick.lock
+# and the lock stays held until this lane's own solver shows on that card in nvidia-smi (a compute process whose working folder is the run folder
+# of the step), at most 180 s. So two lanes cannot choose the same empty card in the gap between the choice and the solver's first use of the card.
 # h18 and h47 refuse a start without a valid h24 preflight; the lane then refreshes the check and tries again (at most 12 times, 10 min apart).
 # usage (platform repository root, through scripts/5_compute/run_after_hold.sh with 6 threads; ops/arvar_start.sh does this):
 #   bash ../biocage-evo/ops/arvar_lane.sh [first card 1|3|4|5|6]
@@ -24,7 +28,7 @@
 E=$(dirname "$(readlink -f "$0")"); SC=1
 if [ -n "$ARVAR_PLATFORM" ]; then [ -f "$ARVAR_PLATFORM/THIS_IS_A_STAND_IN" ] || { echo "ARVAR_PLATFORM is set and is not a stand-in folder: refused"; exit 2; }; SC=${ARVAR_STANDIN_DIV:-1}; fi
 cd "${ARVAR_PLATFORM:-$E/../../biocage_simulation_test_oct2026}" || exit 1
-C=6; BUDGET=$((86400 / SC)); A=human_study/al_v2; I=$A/pilot_arvar; WS=$A/pilot_arvarr; M=$A/gap_1208/arvar; L=$A/pilot_arvar_lane.log; LEDGER=$M/gpu_seconds.tsv
+C=6; BUDGET=$((86400 / SC)); HOLD=$((180 / SC)); POLL=5; [ $SC -gt 1 ] && POLL=1; A=human_study/al_v2; LOCK=$A/gap_1208/card_pick.lock; I=$A/pilot_arvar; WS=$A/pilot_arvarr; M=$A/gap_1208/arvar; L=$A/pilot_arvar_lane.log; LEDGER=$M/gpu_seconds.tsv
 STEPS="ins:p094:-:1620 win:p094:AR_left:7920 win:p094:AR_right:7920 win:p094:flexion:23400 ins:p110:-:1620 win:p110:AR_left:7920 win:p110:AR_right:7920 ins:p036:-:2700 win:p036:AR_left:7920 win:p036:AR_right:7920"
 LAST=""; case "${1:-}" in 1|3|4|5|6) LAST=$1;; "") ;; *) echo "usage: arvar_lane.sh [first card 1|3|4|5|6]"; exit 2;; esac
 sum=0; for s in $STEPS; do sum=$((sum + ${s##*:})); done
@@ -35,16 +39,25 @@ stamp() { date '+%m-%d %H:%M'; }
 used() { [ -f $LEDGER ] || { echo 0; return; }; awk '$1 == "START" || $1 == "END" { c[$2] = $4 } END { s = 0; for (k in c) s += c[k]; printf "%d\n", s + 0.999 }' $LEDGER; }
 free() { local out; out=$(nvidia-smi -i $1 --query-compute-apps=pid --format=csv,noheader 2>/dev/null) || return 1; [ -z "$out" ]; }
 pick() { local c; for c in $LAST 3 5 4 1 6; do free $c && { echo $c; return; }; done; }
-takecard() {   # sets G: a card with no compute process, seen free again after the wait for cores
+takecard() {   # sets G: a card with no compute process, chosen under the card lock. The lock (fd 8) stays held: the caller hands it to release_when_seen
   local told=""
   while :; do
-    G=$(pick)
-    if [ -z "$G" ]; then [ -z "$told" ] && echo "$(stamp) no card without a compute process (order 3 5 4 1 6): the lane waits, one look every $((300 / SC)) s"; told=1; sleep $((300 / SC)); continue; fi
     bash scripts/5_compute/wait_quota.sh $C
-    free $G && break
-    echo "$(stamp) GPU $G was taken while the lane waited for cores: choosing again"
+    exec 8>> $LOCK
+    if ! flock -w $((900 / SC)) 8; then exec 8>&-; echo "$(stamp) the card lock $LOCK was not free for $((900 / SC)) s: trying again"; continue; fi
+    G=$(pick); [ -n "$G" ] && break
+    exec 8>&-
+    [ -z "$told" ] && echo "$(stamp) no card without a compute process (order 3 5 4 1 6): the lane waits, one look every $((300 / SC)) s"; told=1; sleep $((300 / SC))
   done
   LAST=$G
+}
+release_when_seen() {   # release_when_seen <run folder of the step>: a background watcher keeps the card lock until this lane's solver shows on GPU $G, at most HOLD s
+  local d=$PWD/$1 g=$G t0 q; t0=$(date +%s)
+  ( while [ $(( $(date +%s) - t0 )) -lt $HOLD ]; do
+      for q in $(nvidia-smi -i $g --query-compute-apps=pid --format=csv,noheader 2>/dev/null); do [ "$(readlink /proc/$q/cwd 2>/dev/null)" = "$d" ] && exit 0; done
+      sleep $POLL
+    done ) &
+  exec 8>&-          # the lane's own copy is closed: the solver does not inherit the lock, the watcher alone holds it
 }
 fits() { [ $(( $(used) + $1 )) -le $BUDGET ]; }
 stop_solver() { local q; for q in $(pgrep -u "$(id -u)" -x febio4); do [ "$(readlink /proc/$q/cwd)" = "$PWD/$1" ] && kill $q; done; }
@@ -60,7 +73,7 @@ ins() {   # ins <design> <cap s> <cap s of the design's first window: an inserti
   if ! fits $((cap + next)); then echo "$(stamp) $p insertion NOT started: its cap and one window ($cap + $next s) do not fit into the budget (used $(used) of $BUDGET s)"; touch $I/BUDGET_SKIP_insertion_$p; return; fi
   while :; do
     takecard; echo "$(stamp) $p insertion start on GPU $G (cap $cap s; used $(used) of $BUDGET s)"
-    echo "START ins_$p $(date +%s) $cap" >> $LEDGER; t0=$(date +%s)
+    echo "START ins_$p $(date +%s) $cap" >> $LEDGER; t0=$(date +%s); release_when_seen $I/${p}_gpu$G
     timeout -s TERM $cap env -u BIOCAGE_WINDOWS_BY_RESTART -u BIOCAGE_RIGID_STATIC_REST BIOCAGE_FEBIO=$PWD/third_party/FEBio/cbuild_fric/bin/febio4 BIOCAGE_STICK_MEMORY=1 \
         python scripts/5_compute/h18_run_gpu_case.py $G $I/$p $C; rc=$?
     if [ $rc -eq 124 ]; then
@@ -91,7 +104,7 @@ win() {   # win <design> <window> <cap s>
   if ! fits $cap; then echo "$(stamp) $p $w NOT started: its cap ($cap s) does not fit into the budget (used $(used) of $BUDGET s)"; touch $W/BUDGET_SKIP_$w; return; fi
   while :; do
     takecard; echo "$(stamp) $p $w start on GPU $G (cap $cap s; used $(used) of $BUDGET s)"
-    echo "START win_${p}_$w $(date +%s) $cap" >> $LEDGER; t0=$(date +%s)
+    echo "START win_${p}_$w $(date +%s) $cap" >> $LEDGER; t0=$(date +%s); release_when_seen $W/w_$w
     timeout -s TERM $cap python scripts/5_compute/h47_restart_pilot.py run $W $G $C $w; rc=$?
     [ -f $W/started_at$sfx ] && break
     echo "END win_${p}_$w $(date +%s) 0" >> $LEDGER                            # h47 refused before the start (no valid preflight, too few idle cores): nothing ran
