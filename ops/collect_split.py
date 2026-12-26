@@ -257,11 +257,18 @@ for _f8 in ('cyc8g.json', 'cyc8g2.json', 'cyc8g3.json'):   # CYC8G, CYC8G2 (PI p
 CYC8G_CLASS = {'算不出': ('open', '[數值]/cycles-not-computable'), '持續累積': ('fail', 'DESIGN/cyclic-ratcheting'), '超過位移限值': ('fail', 'DESIGN/cyclic-displacement-limit'),
                '超過位移限值（下界）': ('fail', 'DESIGN/cyclic-displacement-limit-lowerbound'), '不重現': ('open', '[數值]/pass-not-reproduced'),
                '位移未讀': ('open', '[觀測]/cycles-displacement-not-read')}   # 2026-12-18 pre-read correction (QA D-20261218-19 b); a void read-out (作廢, gate 2 failed) changes nothing (D-20261218-16)
-# 2026-12-26 (PI pending item 98 option A; found in the forecast run in a copied tree, before any live run): a round-2 design is run under process G from
-# the start: its friction windows come from a round-2 set and carry no g56 mark. Its single-motion verdict uses process-G windows exactly as a G56-switched
-# design's does, so the CYC8G verdict of an IDENTICAL design applies to it by the same rule. Without this line p159 (= p086 = p100 = p142) stood as
-# "8 cycles not run" (open, a candidate for the pass list) while its three identical first-round designs fail on p086's computed peaks. A round-2 design
-# with no identical design among the CYC8G read-outs is not touched: it has no record and stays "8 cycles not run".
+# 2026-12-26, a rule of the main line, NOT a decision of the PI (written while pending item 98 option A was carried out; on the sign-off list, audit
+# item D-20261226-103; found in the forecast run in a copied tree, before any live run): a round-2 design is run under process G from the start: its
+# friction windows come from a round-2 set and carry no g56 mark. Its single-motion verdict uses process-G windows exactly as a G56-switched design's
+# does, so the CYC8G verdict of an IDENTICAL design applies to it by the rule that already holds between identical first-round designs. Without this
+# line p159 (= p086 = p100 = p142) stood as "8 cycles not run" (open, a candidate for the pass list) while its three identical first-round designs fail
+# on p086's computed peaks. A round-2 design with no identical design among the CYC8G read-outs is not touched: it stays "8 cycles not run".
+# What follows from it (no design is in either case on 2026-12-26):
+#   (1) the rule works in both directions: a round-2 design identical to a design whose CYC8G verdict is 通過 stays on the pass list through that
+#       design's 8 cycles, without 8 cycles of its own (its record names the design the 8 cycles belong to);
+#   (2) a round-2 design held open by an unstable TIED window is no longer failed by the production-parent 8-cycle record of an identical first-round
+#       design (the "F13 step 1" line below; that record belongs to another insertion process), and the CYC8G verdict of an identical design is applied
+#       only to a design that otherwise passes; such a design stays open ([數值]/unstable-window).
 def g56_switched(q): return any((w or {}).get('g56') or str((w or {}).get('set') or '').startswith(R2_PREFIX) for w in ((fricv.get(q) or {}).get('windows') or {}).values())
 def over_limit_peaks(r, src):
     return [dict(pk, source=src) for pk in (r or {}).get('peaks_inplane') or [] if pk['inplane_mm'] > CYC_INPLANE_LIMIT and abs(pk['t_state'] - pk['t_nominal']) <= CYC_PEAK_TOL]

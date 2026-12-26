@@ -5,7 +5,9 @@ Why: a rerun of the verdict chain changes live tables. The rule since 2026-12-26
 that the live tables are the forecast". This program is that check, and the list of what a rerun changes (which files, which designs, which classes).
 
 What it compares: every file under results/method that git tracks in tree A or exists in tree B's list (--files), but *.log. JSON files are compared after
-the fields that only say WHEN or HOW LONG are taken out (TIME_KEYS, at any depth). For each file it says one of:
+the fields that only say WHEN or HOW LONG are taken out, at any depth: a field named in STAMP_KEYS whose value is text (a clock time), and a field named
+in DURATION_KEYS. A field named `time` that holds a NUMBER is a result (the simulation time of a read-out state) and is compared like any value.
+For each file it says one of:
   equal            byte-equal
   time-only        equal after the time fields are taken out
   differs          and then: the designs (pNNN) whose records differ, split into designs of the first round (p000-p149) and later ones, and the top-level
@@ -23,10 +25,11 @@ usage: python3 ops/chain_tree_diff.py <tree A> <tree B> [--json <out file>] [--e
        --expect-forecast: the check after a live run (A = forecast tree, B = live tree). Exit 1 unless: no file differs, no file is only in A, every
                           file only in B matches one of the --allow-only-in-b globs (files the live tree gained for other reasons, named beforehand),
                           and the two merged class lists hold the same designs with the same verdict and class.
-Not covered: files outside results/method; a difference inside a time field; the meaning of a difference (that is the reader's work)."""
+Not covered: files outside results/method; a difference inside a clock-time or duration field; the meaning of a difference (that is the reader's work)."""
 import fnmatch, json, os, re, subprocess, sys
 
-TIME_KEYS = {'time', 'generated', 'generated_at', 'wall_s', 'timestamp', 'elapsed_s', 'date', 'run_time', 'written'}
+STAMP_KEYS = {'time', 'generated', 'generated_at', 'timestamp', 'date', 'written'}      # taken out only when the value is text or empty: a clock time
+DURATION_KEYS = {'wall_s', 'elapsed_s', 'run_time'}                                  # how long a step took: always taken out
 PID = re.compile(r'^p\d{3}$')
 SUB = 'results/method'
 COMP = 'results/method/split/comp_by_design_merged.json'
@@ -47,7 +50,7 @@ def tracked(tree, untracked=False):
 
 
 def strip(o):
-    if isinstance(o, dict): return {k: strip(v) for k, v in o.items() if k not in TIME_KEYS}
+    if isinstance(o, dict): return {k: strip(v) for k, v in o.items() if not (k in DURATION_KEYS or (k in STAMP_KEYS and (v is None or isinstance(v, str))))}
     if isinstance(o, list): return [strip(v) for v in o]
     return o
 
