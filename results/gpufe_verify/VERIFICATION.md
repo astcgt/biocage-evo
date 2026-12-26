@@ -225,14 +225,16 @@ miss of this size, and the registered check tests whether it is enough.
   are in the audit, `v2/GPUFE_V18M_CONCLUSION_AUDIT.md`. This is not item V18 of the plan, and the state of V18 is not changed.
 
 **Second screen check (`v2/GPUFE_SCREEN2_PREREGISTRATION.md`, registered 2026-12-25 with amendment 1; read 2026-12-26 13:13): NOT PASSED.**
-- Guards set by a written rule from the 26 tuning windows (0.12 mm on the flexion u_h, 0.06 mm on the extension posterior displacement); both
-  windows of the 33 test designs, 64 runs, all with an answer. Of the 31 counted designs gpufe settled 19; 18 are "pass" in FEBio and one is "fail"
+- Guards set by a written rule from the 26 tuning windows (0.12 mm on the flexion u_h, 0.06 mm on the extension posterior displacement); 64
+  runs on the 33 test designs (both windows of 31 designs, one window each of p027 and p074), all with an answer. Of the 31 counted designs gpufe settled 19; 18 are "pass" in FEBio and one is "fail"
   (p003). By the registered order one unsafe settle gives "not passed".
 - p003, extension, at the same prescribed rotation: FEBio 0.813 mm, gpufe 0.368 mm (settle bound 0.39 mm). The same window exceeds the guard
   (under-read 0.444 mm against a room of 0.423 mm). The other 62 tested windows stay inside the guards (largest under-read 0.029 mm in extension,
   0.085 mm in flexion).
-- Read from the reports, not tested: the cage starts to slide back at the same rotation in both solvers; in the running slide it moves about twice
-  as fast in FEBio. The cause is not known. The earlier sentence "gpufe reads a large slip low by about 5 %" holds for the tuning windows only; in
+- Read from the reports, not tested: the posterior displacement passes zero at the same rotation in both solvers; after that it grows about
+  twice as fast in FEBio (an average over the slide; the gap opens between 0.088 and 0.112 rad). This is one window, not a class: three other
+  extension windows slide back by more than half a millimetre inside the window and gpufe follows them (p114, p113, and p051 of the tuning
+  group). p003 is the fastest slide of the set, and the only test window whose FEBio reference run ended in an error. The cause is not known. The earlier sentence "gpufe reads a large slip low by about 5 %" holds for the tuning windows only; in
   this window the under-read is 55 % of FEBio's value.
 - Listed, not used to discount: the FEBio reference run of this window ended without convergence 0.0003 after its evaluation point; its value had
   been above the fail limit through 150 valid output rows, and the registration named it before any run.
@@ -244,7 +246,8 @@ miss of this size, and the registered check tests whether it is enough.
 **Look at the running slide (`v2/GPUFE_SLIDE_PREREGISTRATION.md`, registered and read 2026-12-26): NOT PASSED; no visible effect.**
 - Question: in the extension window of p003, does a smaller increment in the slide or another friction anchor remove the under-read? Eight runs
   from the stored state of the registered full run at t 3.5 (the resumed base equals the full run within 0.0002 mm), each one job of the shared
-  scheduler. The design was chosen after its answer was known: this is a look for a cause, not a test.
+  scheduler. One point where the driver did not do what the registration says, without effect here: its gate does not refuse a start when a
+  run name is already used, it skips that name (all eight names were new). The design was chosen after its answer was known: this is a look for a cause, not a test.
 - Posterior displacement at the range-of-motion point: base 0.368 mm; must points every 0.001, 0.0005, 0.00025 from t 3.60: 0.358, 0.365,
   0.379 mm; anchor `return_map_law`: 0.368 mm; both: 0.360 mm; FEBio 0.813 mm. No setting moves the read-out by more than 0.011 mm (below the
   expanded uncertainty 0.031 mm of the platform); the under-read stays 0.433 to 0.454 mm. The control design p038 moved 0.0004 mm.
