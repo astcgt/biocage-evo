@@ -5,7 +5,8 @@
 #   run     each gate stops with an alert file (run.alert) that says what state it left:
 #             1 results/method, the chain programs and the three platform documents of the recount equal their commit; the programs are those
 #               the forecast was made with (sha256 list beside the forecast). Untracked files of ANOTHER study under results/method (the
-#               FOREIGN list below: read products of ARVAR and CYC24) are accepted, named in the log, never moved and never committed
+#               FOREIGN list below: read products of ARVAR and CYC24, the window read-outs of ARVAR under results/method/muramp among
+#               them) are accepted, named in the log, never moved and never committed, also when they appear while the run is under way
 #             2 the kept forecast tree is there and its class list holds the expected number of designs
 #             3 `bash ops/verdict_chain_full.sh 3 2` (two passes, cache watcher inside), exit 0
 #             4 `python3 ops/chain_tree_diff.py <forecast tree> . --expect-forecast`: no file differs from the forecast (but clock-time and
@@ -19,6 +20,8 @@
 #           When gate 3, 4, 5 or 6 is not met: the tracked tables are put back from the commit, new files of the run are moved to the marker
 #           folder (reversible), the recount is undone (its own entries only), and run.alert says whether all of that worked. When the tables
 #           are committed and the platform commit is refused, the tables stay and platform_commit.alert is written. Nothing is pushed.
+#           Whether the tables are committed is asked of git (the head is the commit of this run), not of a marker: a stop that arrives
+#           while the commit and its hook run, or a tree that is not clean after the commit, never undoes the recount of committed tables.
 #           A stop from outside (TERM, INT, HUP) ends the chain of gate 3, restores in the same way and writes run.alert. A stop that cannot
 #           be caught (KILL, a machine restart) leaves run.started without run.done: the NEXT call restores, writes run.alert and starts
 #           nothing. While a run or one of its children is alive a second call does nothing (run.lock).
@@ -44,7 +47,8 @@ PMSG="Count cells and class counts after the official rerun of item 98 (written 
 # FOREIGN: files under results/method that belong to another study and may appear at any time (a lane that ends, its one read). They are
 # not in the forecast. Untracked ones are accepted at gate 1 and gate 4, left where they are by a restore, and not in the commit of gate 6.
 FOREIGN=(results/method/e10/CYC24_PREREGISTRATION.md 'results/method/e10/cyc24/*' results/method/e10/cyc24.json results/method/e10/CYC24_CONCLUSION_AUDIT.md
-         results/method/fric/ARVAR_PREREGISTRATION.md 'results/method/fric/arvar*' results/method/fric/ARVAR_CONCLUSION_AUDIT.md)
+         results/method/fric/ARVAR_PREREGISTRATION.md 'results/method/fric/arvar*' results/method/fric/ARVAR_CONCLUSION_AUDIT.md
+         'results/method/muramp/pilot_arvarr__*')   # ops/arvar_read.py writes one read-out a window there (its starter runs the read when the lane ends)
 MSG="Official tables after pending item 98 option A: the official chain reads the round-2 sets (ops/verdict_chain_full.sh, two passes). Made by ops/chain98_live.sh; equal to the forecast from a copied tree by ops/chain_tree_diff.py --expect-forecast (class lists the same; no file differs but in time fields and the path of the tree)"
 stamp() { date '+%F %T'; }
 say() { echo "$(stamp) $*" | tee -a "$M/run.log"; }
@@ -60,8 +64,17 @@ run_files() {   # the files of the run, one path a line: changed tables, new fil
   changes results/method | while IFS= read -r l; do [ "${l:0:2}" = '??' ] && foreign "${l:3}" && continue; echo "${l:3}"; done
   [ -n "$(changes docs/DECISIONS.md)" ] && echo docs/DECISIONS.md
 }
+tables_committed() {   # asked of git: is the head the commit of the tables that gate 6 of THIS run made?
+  [ -f "$M/head_before_commit.txt" ] && [ "$(git rev-parse HEAD 2>/dev/null)" != "$(cat "$M/head_before_commit.txt")" ] && [ "$(git log -1 --format=%B 2>/dev/null | head -1)" = "$(printf '%s\n' "$MSG" | head -1)" ]
+}
+after_commit_alert() {   # after_commit_alert <what happened>: the tables stay, nothing is put back, the recount is not undone
+  stage "tables committed"
+  echo "$(stamp) $1 after the commit of the tables ($(git log --oneline -1 | cut -c1-12)): the tables stay committed and the recount is not undone; the platform documents of the recount may be written and not committed: ${PDOCS[*]}" > "$M/platform_commit.alert"
+  say "ALERT $1 after the commit of the tables; see platform_commit.alert"
+}
 restore() {   # back to the committed tables; sets RESTORED to what happened; returns 1 when something could not be put back
   local bad=0 l f left pleft why=""
+  git reset -q -- results/method docs/DECISIONS.md >> "$M/run.log" 2>&1   # a stop inside gate 6 can leave the files of the run staged; the working files are not touched by this
   if [ -f "$M/h63_backup/h63_backup.json" ]; then
     python3 "$PLAT/scripts/8_audit/h63_recount_after_chain.py" --undo "$M/h63_backup" >> "$M/run.log" 2>&1 || { bad=1; why="$why the undo of the recount left a document as it is (changed by someone after the recount, or its entry not found: the line of h63 in run.log names it);"; }
     mv "$M/h63_backup" "$M/h63_backup_undone_$(date +%H%M%S)"
@@ -80,10 +93,7 @@ on_stop() {   # a stop from outside that can be caught
   trap '' TERM INT HUP
   local at; at=$(cat "$M/run.stage" 2>/dev/null)
   if [ -n "$CPID" ]; then kill -TERM -- "-$CPID" 2>/dev/null; for _ in $(seq 20); do kill -0 -- "-$CPID" 2>/dev/null || break; sleep 1; done; kill -KILL -- "-$CPID" 2>/dev/null; fi
-  if [ "$at" = "tables committed" ]; then
-    echo "$(stamp) stopped from outside (signal $1) after the commit of the tables: the tables stay committed; the platform documents of the recount may be written and not committed: ${PDOCS[*]}" > "$M/platform_commit.alert"
-    say "ALERT stopped from outside (signal $1) after the commit of the tables; see platform_commit.alert"; exit 3
-  fi
+  if [ "$at" = "tables committed" ] || tables_committed; then after_commit_alert "stopped from outside (signal $1)"; alert "stopped from outside (signal $1) after the commit of the tables (see platform_commit.alert); nothing was put back"; exit 3; fi
   restore; alert "stopped from outside (signal $1) at: ${at:-before gate 1}. $RESTORED"; exit 3
 }
 child() {   # child <command...>: in its own process group, so that a stop from outside can end all of it; its output goes to run.log
@@ -97,11 +107,11 @@ run)
   [ -f "$M/run.alert" ] && { say "an alert of an earlier run stands ($M/run.alert): a session must read it first"; exit 3; }
   if [ -f "$M/run.started" ]; then   # an earlier run ended without a word (a stop that cannot be caught); nothing of it is alive, this call holds the lock
     at=$(cat "$M/run.stage" 2>/dev/null); say "an earlier run ($(cat "$M/run.started")) ended without run.done and without an alert, at: ${at:-unknown}"
-    if [ "$at" = "tables committed" ]; then echo "$(stamp) an earlier run ended without a word after the commit of the tables: the platform documents of the recount may be written and not committed: ${PDOCS[*]}" > "$M/platform_commit.alert"; alert "an earlier run ended without a word after the commit of the tables (see platform_commit.alert); nothing started"
+    if [ "$at" = "tables committed" ] || tables_committed; then after_commit_alert "an earlier run ended without a word"; alert "an earlier run ended without a word after the commit of the tables (see platform_commit.alert); nothing started"
     else restore; alert "an earlier run ended without a word at: ${at:-unknown}. $RESTORED. Nothing started"; fi
     mv "$M/run.started" "$M/run.started_ended_without_a_word_$(date +%H%M%S)"; exit 3
   fi
-  say "RUN START (forecast tree $FC; passes $PASSES)"; stage "gate 1"
+  say "RUN START (forecast tree $FC; passes $PASSES)"; stage "gate 1"; rm -f "$M/head_before_commit.txt"
   d=$(dirty); [ -z "$d" ] || { alert "gate 1: results/method or a chain program differs from the commit: $(echo "$d" | head -3 | tr '\n' ' '). Nothing was changed"; exit 3; }
   d=$(changes results/method | grep '^?? "'); [ -z "$d" ] || { alert "gate 1: a file name under results/method needs quoting; this program does not handle it: $d. Nothing was changed"; exit 3; }
   d=$(pdirty); [ -z "$d" ] || { alert "gate 1: a platform document the recount writes differs from its commit: $(echo "$d" | head -3 | tr '\n' ' '). Nothing was changed"; exit 3; }
@@ -131,9 +141,12 @@ run)
   run_files > "$M/commit_files.txt"; say "gate 6: $(wc -l < "$M/commit_files.txt") files of the run ($M/commit_files.txt)"
   if [ "${CHAIN98_NOCOMMIT:-0}" = 1 ]; then say "gate 6 skipped by CHAIN98_NOCOMMIT: git add --pathspec-from-file=commit_files.txt && git commit -m <message> --pathspec-from-file=commit_files.txt; then the platform documents"
   else
+    git rev-parse HEAD > "$M/head_before_commit.txt"
     git add --pathspec-from-file="$M/commit_files.txt" >> "$M/run.log" 2>&1 && git commit -q -m "$MSG" --pathspec-from-file="$M/commit_files.txt" >> "$M/run.log" 2>&1; rc=$?
-    [ "$rc" = 0 ] && [ -z "$(dirty)" ] || { git reset -q --pathspec-from-file="$M/commit_files.txt" >> "$M/run.log" 2>&1; restore; alert "gate 6: the commit of the tables did not end clean (exit $rc; see $M/run.log). $RESTORED"; exit 3; }
-    stage "tables committed"; say "gate 6 met: $(git log --oneline -1 | cut -c1-60)"
+    if ! tables_committed; then restore; alert "gate 6: the commit of the tables was not made (exit $rc; see $M/run.log). $RESTORED"; exit 3; fi
+    stage "tables committed"
+    d=$(dirty); [ -z "$d" ] || { after_commit_alert "gate 6: the tree is not clean"; alert "gate 6: the tables are committed ($(git log --oneline -1 | cut -c1-12)) and results/method or a chain program differs from that commit: $(echo "$d" | head -3 | tr '\n' ' '). Nothing was put back and the recount is not undone (see platform_commit.alert)"; exit 3; }
+    say "gate 6 met: $(git log --oneline -1 | cut -c1-60)"
     if git -C "$PLAT" rev-parse --git-dir > /dev/null 2>&1; then
       git -C "$PLAT" add -- "${PDOCS[@]}" >> "$M/run.log" 2>&1 && git -C "$PLAT" commit -q -m "$PMSG" -- "${PDOCS[@]}" >> "$M/run.log" 2>&1; rc=$?
       if [ "$rc" = 0 ] && [ -z "$(pdirty)" ]; then say "platform documents committed: $(git -C "$PLAT" log --oneline -1 | cut -c1-60)"
