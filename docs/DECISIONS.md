@@ -349,3 +349,6 @@ The 10 runs freed in arm A go to the ideation arm B and the random-grammar contr
 - Contact rounding width (commit 64e776b): static steps 0.005 mm, dynamic steps 1e-5 mm. The single value 0.005 mm left every loaded node of the production cage deck inside the rounding (30-45 Newton iterations per dynamic increment against 4-10). The static value is a regularisation of the first touch and is not FEBio's law at low load (gate 1c low-load control row: 209 %).
 - The production friction deck now runs from t 0 to t 4.0 on gpufe (p014 extension 553 s). V21a (registered, three hold-out windows: p038 extension, p038 flexion, p026 extension): NOT passed. Slip at the window end within 1.7-4.2 % of FEBio's, largest difference inside the window 4.2-6.9 % (limit 5 %). The difference arises in the follower-load step; cause not quantified (results/gpufe_verify/v2/GPUFE_V21A_CONCLUSION_AUDIT.md).
 - Status 2026-12-13 evening: 1 of 23 verification items passed (V22). results/gpufe_verify/VERIFICATION.md lists every item. R04 unchanged.
+
+## 2026-12-26 15:56 official verdict tables rebuilt (platform human_study/DECISIONS.md, entry of the same time)
+- 正式判定鏈納入第二輪案例集（待決第 98 題甲；ops/chain98_live.sh）. Tables: 185 designs: fail 155, grey 12, open 15, pass 3; friction-check-exceeded 12, interface-shear 58 (flag), radial-mix 28, friction-computability 1.

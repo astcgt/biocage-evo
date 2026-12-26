@@ -1,118 +1,78 @@
 {
- "case": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/physio_rot_split3/p100_gpu3/w_LB_right",
+ "case": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/r2_tied_split_b/p159_gpu3/w_LB_right",
  "windows": {
   "LB_right": {
-   "t": 3.9461458177061295,
+   "t": 3.9900726445952954,
    "target_reached": true,
    "M_at_target": -1500.0,
-   "mu_squeeze": 0.12251273568981927,
-   "net_push_N": 18.407713549186063,
-   "net_twist_Nmm": 49.293897257388586,
-   "N_total": 231.4507695054003,
-   "one_face_slip_bound_mm": 0.13554244945296795,
+   "mu_squeeze": 0.12225694164759343,
+   "net_push_N": 18.34960365645896,
+   "net_twist_Nmm": 49.11878506088291,
+   "N_total": 231.42818682405633,
+   "one_face_slip_bound_mm": 0.135678622658967,
    "cage_translation_tied_mm": [
-    0.013248959191220079,
-    -0.03441436612749666,
-    -0.02898636769034014
+    0.013286418525409063,
+    -0.03417429345268849,
+    -0.028969532178984653
    ],
    "t19_available": true,
    "posterior_rim_n": 3302.0,
    "posterior_rim_translation_mm": [
-    -0.005544153530934716,
-    -0.009206098384527253,
-    -0.04618675568520262
+    -0.005464386009680348,
+    -0.008522451378335752,
+    -0.04602601036831686
    ],
-   "posterior_rim_posterior_mm": 0.005544153530934716,
-   "posterior_most_node_posterior_mm": 0.06172915456426983,
-   "posterior_rim_minus_mean_mm": 0.031444957820801325,
+   "posterior_rim_posterior_mm": 0.005464386009680348,
+   "posterior_most_node_posterior_mm": 0.06185802476087879,
+   "posterior_rim_minus_mean_mm": 0.03177988465740218,
    "hard_fit_n": 20076.0,
    "hard_phi": 1.0,
    "hard_fit_translation_mm": [
-    0.014219664754644186,
-    -0.027434419791908644,
-    -0.02862807892908705
+    0.01426161099857983,
+    -0.02720829152811695,
+    -0.028611668309804317
    ],
-   "hard_fit_rotation_deg": 1.0358515743384007,
-   "hard_fit_rotation_z_deg": -0.17604342730512765,
-   "hard_fit_rms_mm": 0.04832543793378772,
-   "hard_fit_minus_mean_mm": 0.007047130829029478,
-   "hard_local_max_inplane_mm": 0.06547512994822544,
+   "hard_fit_rotation_deg": 1.035058258503967,
+   "hard_fit_rotation_z_deg": -0.182403938634077,
+   "hard_fit_rms_mm": 0.04834465330460747,
+   "hard_fit_minus_mean_mm": 0.007033977023914034,
+   "hard_local_max_inplane_mm": 0.06510319466944542,
    "eval": {
-    "t_a": 3.93952043,
-    "M_a": -1476.60765279,
-    "t_b": 3.98310048,
-    "M_b": -1630.47633282,
-    "frac": 0.15202799689604923,
+    "t_a": 3.9,
+    "M_a": -1218.78628304,
+    "t_b": 4.0,
+    "M_b": -1530.99396632,
+    "frac": 0.9007264459529543,
     "coarse": false,
     "invalid": [
      [
-      3.59545455,
-      0.045454550000000093,
-      6799.29382796,
+      3.95,
+      0.050000000000000266,
+      -1375.21736374,
       "dyn",
-      6880.7,
-      21.5
-     ],
-     [
-      3.62946169,
-      0.034007139999999936,
-      -438.855398085,
-      "dyn",
-      358.1,
-      8.8
-     ],
-     [
-      3.66346883,
-      0.034007139999999936,
-      -506.610190915,
-      "dyn",
-      109.7,
-      1.6
-     ],
-     [
-      3.68860953,
-      0.025140700000000127,
-      -628.174098525,
-      "dyn",
-      55.5,
-      0.72
-     ],
-     [
-      3.74832819,
-      0.030407859999999953,
-      -1223.5895078,
-      "dyn",
-      438.3,
-      0.47
-     ],
-     [
-      3.78265448,
-      0.03432629000000009,
-      -933.311533777,
-      "dyn",
-      35.1,
-      0.31
+      41.0,
+      5.5
      ]
     ]
    },
    "window_check": {
-    "n_rows": 14,
-    "n_invalid": 6,
-    "n_dyn": 6,
-    "dt_min": 0.016899519999999946,
+    "n_rows": 10,
+    "n_invalid": 1,
+    "n_dyn": 1,
+    "dt_min": 0.04999999999999982,
     "monotonic": true,
-    "rb_res_max": 18.172424967834573,
-    "rb_fres_max": 2.17032773154682,
+    "rb_res_max": 15.208620347700105,
+    "rb_fres_max": 1.98547182074619,
     "t_last": 4.0,
     "complete": true
    }
   }
  },
  "provenance": {
-  "git": "aedd06bf2db9082783f9b24a252913a776e6d18f",
+  "git": "0cc9198c777093ac2c26d8dd2ad1e675e1cea6f4",
   "script_dirty": false,
   "script_sha256": "6ae52596d92f6c0cb51def6ed9375b33e314b0016541e880ef77e977810c9dab",
-  "case_feb": "178e5a2adf1c91ca234a4b32ab3347f52079c873cc7fc2b4708a98cd45e51aa9",
-  "case_xplt": "e0b9f4e5decb7ce0d00d03c84edc8a91c87d4e5f6a638c9f68e3591dab34025c"
+  "case_feb": "b8f5829e6085af4ea8f5f3ee97696815268fdee638f95405a4726a86dab697b9",
+  "case_xplt": "655f2d13d353f853e7d77a4b0686416780bd0961160af57bdc37d43dcd696c0a"
  }
 }

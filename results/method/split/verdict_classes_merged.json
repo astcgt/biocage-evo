@@ -53,7 +53,17 @@
    "p126",
    "p136",
    "p141",
-   "p144"
+   "p144",
+   "p161",
+   "p166",
+   "p167",
+   "p168",
+   "p169",
+   "p177",
+   "p178",
+   "p180",
+   "p181",
+   "p182"
   ],
   "DESIGN/compression-peak-lowerbound": [
    "p001",
@@ -93,7 +103,9 @@
   "DESIGN/compression-under-friction": [
    "p003",
    "p027",
-   "p039"
+   "p039",
+   "p152",
+   "p156"
   ],
   "DESIGN/compression-sustained-lowerbound": [
    "p009",
@@ -113,7 +125,11 @@
    "p123",
    "p134",
    "p147",
-   "p149"
+   "p149",
+   "p160",
+   "p183",
+   "p184",
+   "p185"
   ],
   "[\u591a\u5143]/computability": [
    "p023",
@@ -126,14 +142,24 @@
   ],
   "[\u89c0\u6e2c]/cycles-not-run": [
    "p048",
-   "p115"
+   "p115",
+   "p154",
+   "p170",
+   "p171"
   ],
   "DESIGN/dislocation-friction": [
    "p051",
    "p075",
    "p093",
    "p114",
-   "p145"
+   "p145",
+   "p151",
+   "p153",
+   "p155",
+   "p157",
+   "p163",
+   "p174",
+   "p175"
   ],
   "DESIGN/cyclic-ratcheting": [
    "p052",
@@ -152,7 +178,9 @@
    "p117",
    "p122",
    "p135",
-   "p143"
+   "p143",
+   "p150",
+   "p158"
   ],
   "DESIGN/cyclic-displacement-limit-lowerbound": [
    "p063",
@@ -169,7 +197,8 @@
    "p139",
    "p140",
    "p142",
-   "p146"
+   "p146",
+   "p159"
   ],
   "[\u6578\u503c]/cycles-not-computable": [
    "p064"
@@ -178,6 +207,21 @@
    "p082",
    "p088",
    "p105"
+  ],
+  "[\u6578\u503c]/unstable-window": [
+   "p162",
+   "p172",
+   "p173"
+  ],
+  "[\u89c0\u6e2c]/integrity": [
+   "p164"
+  ],
+  "[\u591a\u5143]/friction-computability": [
+   "p165"
+  ],
+  "[\u89c0\u6e2c]/friction-not-run": [
+   "p176",
+   "p179"
   ]
  },
  "pass_scope_note": "\u901a\u904e\uff1d\u55ae\u6b21\u52d5\u4f5c\u901a\u904e\u3001\u771f\u5be6\u6469\u64e6\u4e0b\u58d3\u7e2e\u4e5f\u5b88\u4f4f\u9650\u503c\uff08\u5f85\u6c7a\u7b2c 33 \u984c (b)\uff0c2026-12-13 \u4f9d\u6388\u6b0a\u5957\u7528\uff09\uff0c\u4e14 8 \u5708\u5167\u7a69\u5b9a\u6216\u6536\u6582\u4e2d\uff08PI 2026-12-08 \u7b2c 20 \u984c\u7532\uff1bPI 2026-12-11 \u7b2c 42 \u984c\u5957\u7528 CYC8M03 \u7684\u7d50\u679c\uff09\u30028 \u5708\u898f\u5247\u770b\u6700\u5f8c\u5169\u500b\u9010\u5708\u8b8a\u5316\uff0c\u53e6\u5916\u6bcf\u5708\u5cf0\u503c\u7684\u4efb\u4f55\u65b9\u5411\u5e73\u79fb\u4e0d\u5f97\u8d85\u904e 1.0 \u6beb\u7c73\uff08PI 2026-12-14 \u7b2c 45 \u984c (a)\uff09\uff1b\u6469\u64e6\u4fc2\u6578 0.3 \u662f\u63a1\u7528\u503c\u30028 \u5708\u904b\u7b97\u5f9e\u4e00\u6b65\u653e\u958b\u7684\u6b63\u5f0f\u6bcd\u6d41\u7a0b\u8d77\u7b97\uff1bG56 \u5207\u63db\u5230\u88fd\u7a0b G \u4e4b\u5f8c\uff0c\u4ecd\u901a\u904e\u7684\u8a2d\u8a08\u6703\u5f9e\u88fd\u7a0b G \u6bcd\u6d41\u7a0b\u91cd\u8dd1 8 \u5708\uff08PI 2026-12-17 \u7b2c 68 \u984c (b)\uff09\u3002\u4f86\u6e90 results/method/e10/cyc8m03_summary.json\u3001CYC8M03_CONCLUSION_AUDIT.md",
@@ -187,7 +231,14 @@
   "p075",
   "p093",
   "p114",
-  "p145"
+  "p145",
+  "p151",
+  "p153",
+  "p155",
+  "p157",
+  "p163",
+  "p174",
+  "p175"
  ],
  "friction_grey": [
   "p060",
@@ -199,7 +250,9 @@
   "p117",
   "p122",
   "p135",
-  "p143"
+  "p143",
+  "p150",
+  "p158"
  ],
  "shear_check_exceeded": [
   "p002",
@@ -253,9 +306,45 @@
   "p139",
   "p140",
   "p146",
-  "p148"
+  "p148",
+  "p158",
+  "p160",
+  "p161",
+  "p163",
+  "p172",
+  "p173"
  ],
  "shear_ranking": [
+  {
+   "design": "p174",
+   "shear_req_p99_MPa": 0.269,
+   "shear_req_max_MPa": 0.297,
+   "complete": true,
+   "source": "own",
+   "flag": "within",
+   "cls": "DESIGN/dislocation-friction",
+   "verdict": "fail"
+  },
+  {
+   "design": "p175",
+   "shear_req_p99_MPa": 0.273,
+   "shear_req_max_MPa": 0.296,
+   "complete": true,
+   "source": "own",
+   "flag": "within",
+   "cls": "DESIGN/dislocation-friction",
+   "verdict": "fail"
+  },
+  {
+   "design": "p151",
+   "shear_req_p99_MPa": 1.937,
+   "shear_req_max_MPa": 2.947,
+   "complete": true,
+   "source": "own",
+   "flag": "within",
+   "cls": "DESIGN/dislocation-friction",
+   "verdict": "fail"
+  },
   {
    "design": "p145",
    "shear_req_p99_MPa": 1.962,
@@ -277,9 +366,29 @@
    "verdict": "fail"
   },
   {
+   "design": "p155",
+   "shear_req_p99_MPa": 1.977,
+   "shear_req_max_MPa": 2.662,
+   "complete": true,
+   "source": "own",
+   "flag": "within",
+   "cls": "DESIGN/dislocation-friction",
+   "verdict": "fail"
+  },
+  {
    "design": "p114",
    "shear_req_p99_MPa": 2.058,
    "shear_req_max_MPa": 3.04,
+   "complete": true,
+   "source": "own",
+   "flag": "within",
+   "cls": "DESIGN/dislocation-friction",
+   "verdict": "fail"
+  },
+  {
+   "design": "p153",
+   "shear_req_p99_MPa": 2.08,
+   "shear_req_max_MPa": 3.104,
    "complete": true,
    "source": "own",
    "flag": "within",
@@ -357,6 +466,26 @@
    "verdict": "grey"
   },
   {
+   "design": "p150",
+   "shear_req_p99_MPa": 2.825,
+   "shear_req_max_MPa": 4.45,
+   "complete": true,
+   "source": "own",
+   "flag": "within",
+   "cls": "GREY/friction-posterior-0.45-0.55",
+   "verdict": "grey"
+  },
+  {
+   "design": "p159",
+   "shear_req_p99_MPa": 2.87,
+   "shear_req_max_MPa": 4.628,
+   "complete": true,
+   "source": "own",
+   "flag": "within",
+   "cls": "DESIGN/cyclic-displacement-limit-lowerbound",
+   "verdict": "fail"
+  },
+  {
    "design": "p086",
    "shear_req_p99_MPa": 2.9,
    "shear_req_max_MPa": 4.653,
@@ -374,6 +503,16 @@
    "source": "own",
    "flag": "within",
    "cls": "DESIGN/cyclic-displacement-limit-lowerbound",
+   "verdict": "fail"
+  },
+  {
+   "design": "p152",
+   "shear_req_p99_MPa": 2.909,
+   "shear_req_max_MPa": 4.596,
+   "complete": true,
+   "source": "own",
+   "flag": "within",
+   "cls": "DESIGN/compression-under-friction",
    "verdict": "fail"
   },
   {
@@ -395,6 +534,16 @@
    "flag": "within",
    "cls": "GREY/friction-posterior-0.45-0.55",
    "verdict": "grey"
+  },
+  {
+   "design": "p154",
+   "shear_req_p99_MPa": 2.941,
+   "shear_req_max_MPa": 4.344,
+   "complete": true,
+   "source": "own",
+   "flag": "within",
+   "cls": "[\u89c0\u6e2c]/cycles-not-run",
+   "verdict": "open"
   },
   {
    "design": "p083",
@@ -540,6 +689,16 @@
    "design": "p122",
    "shear_req_p99_MPa": 12.468,
    "shear_req_max_MPa": 24.918,
+   "complete": true,
+   "source": "own",
+   "flag": "exceeded",
+   "cls": "GREY/friction-posterior-0.45-0.55",
+   "verdict": "grey"
+  },
+  {
+   "design": "p158",
+   "shear_req_p99_MPa": 12.516,
+   "shear_req_max_MPa": 25.046,
    "complete": true,
    "source": "own",
    "flag": "exceeded",
@@ -857,6 +1016,16 @@
    "verdict": "fail"
   },
   {
+   "design": "p173",
+   "shear_req_p99_MPa": 18.724,
+   "shear_req_max_MPa": 27.816,
+   "complete": true,
+   "source": "own",
+   "flag": "exceeded",
+   "cls": "[\u6578\u503c]/unstable-window",
+   "verdict": "open"
+  },
+  {
    "design": "p071",
    "shear_req_p99_MPa": 19.845,
    "shear_req_max_MPa": 36.016,
@@ -927,6 +1096,36 @@
    "verdict": "fail"
   },
   {
+   "design": "p172",
+   "shear_req_p99_MPa": 21.534,
+   "shear_req_max_MPa": 30.911,
+   "complete": true,
+   "source": "own",
+   "flag": "exceeded",
+   "cls": "[\u6578\u503c]/unstable-window",
+   "verdict": "open"
+  },
+  {
+   "design": "p156",
+   "shear_req_p99_MPa": 0.076,
+   "shear_req_max_MPa": 0.148,
+   "complete": false,
+   "source": "own",
+   "flag": "not evaluated",
+   "cls": "DESIGN/compression-under-friction",
+   "verdict": "fail"
+  },
+  {
+   "design": "p157",
+   "shear_req_p99_MPa": 0.078,
+   "shear_req_max_MPa": 0.128,
+   "complete": false,
+   "source": "own",
+   "flag": "not evaluated",
+   "cls": "DESIGN/dislocation-friction",
+   "verdict": "fail"
+  },
+  {
    "design": "p064",
    "shear_req_p99_MPa": 0.082,
    "shear_req_max_MPa": 0.097,
@@ -957,6 +1156,66 @@
    "verdict": "open"
   },
   {
+   "design": "p165",
+   "shear_req_p99_MPa": 0.457,
+   "shear_req_max_MPa": 0.472,
+   "complete": false,
+   "source": "own",
+   "flag": "not evaluated",
+   "cls": "[\u591a\u5143]/friction-computability",
+   "verdict": "open"
+  },
+  {
+   "design": "p184",
+   "shear_req_p99_MPa": 0.483,
+   "shear_req_max_MPa": 0.62,
+   "complete": false,
+   "source": "own",
+   "flag": "not evaluated",
+   "cls": "DESIGN/compression-peak",
+   "verdict": "fail"
+  },
+  {
+   "design": "p177",
+   "shear_req_p99_MPa": 0.579,
+   "shear_req_max_MPa": 0.665,
+   "complete": false,
+   "source": "own",
+   "flag": "not evaluated",
+   "cls": "DESIGN/compression-sustained",
+   "verdict": "fail"
+  },
+  {
+   "design": "p180",
+   "shear_req_p99_MPa": 0.591,
+   "shear_req_max_MPa": 0.941,
+   "complete": false,
+   "source": "own",
+   "flag": "not evaluated",
+   "cls": "DESIGN/compression-sustained",
+   "verdict": "fail"
+  },
+  {
+   "design": "p178",
+   "shear_req_p99_MPa": 0.722,
+   "shear_req_max_MPa": 0.87,
+   "complete": false,
+   "source": "own",
+   "flag": "not evaluated",
+   "cls": "DESIGN/compression-sustained",
+   "verdict": "fail"
+  },
+  {
+   "design": "p181",
+   "shear_req_p99_MPa": 0.809,
+   "shear_req_max_MPa": 1.111,
+   "complete": false,
+   "source": "own",
+   "flag": "not evaluated",
+   "cls": "DESIGN/compression-sustained",
+   "verdict": "fail"
+  },
+  {
    "design": "p149",
    "shear_req_p99_MPa": 0.842,
    "shear_req_max_MPa": 1.113,
@@ -984,6 +1243,36 @@
    "source": "own",
    "flag": "not evaluated",
    "cls": "DESIGN/radial-mix-excluded",
+   "verdict": "fail"
+  },
+  {
+   "design": "p161",
+   "shear_req_p99_MPa": 5.003,
+   "shear_req_max_MPa": 8.079,
+   "complete": false,
+   "source": "own",
+   "flag": "exceeded",
+   "cls": "DESIGN/compression-sustained",
+   "verdict": "fail"
+  },
+  {
+   "design": "p160",
+   "shear_req_p99_MPa": 5.174,
+   "shear_req_max_MPa": 8.128,
+   "complete": false,
+   "source": "own",
+   "flag": "exceeded",
+   "cls": "DESIGN/compression-peak",
+   "verdict": "fail"
+  },
+  {
+   "design": "p163",
+   "shear_req_p99_MPa": 21.93,
+   "shear_req_max_MPa": 22.761,
+   "complete": false,
+   "source": "own",
+   "flag": "exceeded",
+   "cls": "DESIGN/dislocation-friction",
    "verdict": "fail"
   }
  ],

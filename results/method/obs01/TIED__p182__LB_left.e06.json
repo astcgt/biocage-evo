@@ -1,0 +1,45 @@
+{
+ "hard_blocks": [
+  10
+ ],
+ "hard_phi": 1.0,
+ "sig_hard_MPa": 15.0,
+ "limit_MPa": 2.6999999999999997,
+ "limit_rule": "0.18 x sig_hard (PI 2026-11-03 item 7, secondary; short-term strength proxied by the wet yield parameter - provisional)",
+ "sustained": {
+  "p99": 6.253668095177124,
+  "max": 8.610852405237805,
+  "n": 20911
+ },
+ "t_sustained": 3.5,
+ "t_last": 3.937274694442749,
+ "windows": {
+  "LB_left": {
+   "peak_p99": 15.728850658579141,
+   "peak_max": 31.83028079592855,
+   "reached": true,
+   "t_eval": 3.9276393234668396,
+   "window_check": {
+    "n_rows": 22,
+    "n_invalid": 4,
+    "n_dyn": 4,
+    "dt_min": 0.006834589999999974,
+    "monotonic": true,
+    "rb_res_max": 28.589618411076096,
+    "rb_fres_max": 3.3285532560436666,
+    "t_last": 3.93727476,
+    "complete": false
+   }
+  }
+ },
+ "peak_p99": 15.728850658579141,
+ "within_sustained": false,
+ "within_peak": false,
+ "provenance": {
+  "git": "0cc9198c777093ac2c26d8dd2ad1e675e1cea6f4",
+  "script_dirty": false,
+  "script_sha256": "6ae52596d92f6c0cb51def6ed9375b33e314b0016541e880ef77e977810c9dab",
+  "case_feb": "e53751fc0e7ee7f4d5960f1d2484c77a8560fd63354d8f3f3ed69d416474f050",
+  "case_xplt": "6aa9acba63cec206b7b107e5d48e500701e7bbde0f70bdfa9723d630261c3005"
+ }
+}

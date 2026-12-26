@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/raid/jupyter-alz.ee09/projects/claude-work/biocage-evo/methods/e05_compression.py", line 74, in <module>
+    r = main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None); r.pop('provenance'); print(json.dumps(r, indent=1))
+  File "/raid/jupyter-alz.ee09/projects/claude-work/biocage-evo/methods/e05_compression.py", line 39, in main
+    res = dict(sustained=meas(sus[0]) if sus else None, t_last=states[-1]['time'], windows={})
+  File "/raid/jupyter-alz.ee09/projects/claude-work/biocage-evo/methods/e05_compression.py", line 35, in <lambda>
+    meas = lambda st: float(np.percentile(np.concatenate([comp(st['elem']['Lagrange strain'][b]) for b in soft
+ValueError: need at least one array to concatenate

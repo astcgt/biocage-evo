@@ -1,7 +1,7 @@
 {
  "_meta": {
-  "generated": "2026-12-26 08:25",
-  "n": 149,
+  "generated": "2026-12-26 15:56",
+  "n": 185,
   "limits": {
    "posterior_mm": 0.55,
    "any_direction_mm": 1.0,
@@ -9,9 +9,9 @@
   },
   "note": "Compiled from existing read-outs; verdict files are not changed. mu 0.3 is the adopted coefficient (no bench value for PLCL on bone). observation_tags describe the numbers; they are not verified mechanisms. MURAMP (6 designs, audit results/method/fric/MURAMP_CONCLUSION_AUDIT.md): H1 撤回 - the tied required coefficient matched the measured onset coefficient in 3 of 20 resolved windows and was lower in the other 17, so a screening value is a ranking value, not the minimum friction. Pending item 64 甲′ (2026-12-15): min_friction_coefficient comes only from the friction ramp test; the tied value is in screening_rank (ranking only). MUROOT: flexion/extension onset is one-face slip (top face in flexion, bottom face in extension), lateral bending both faces; the tied value describes only the both-face (expulsion) mode. slip_profile: contact utilisation at mu 0.3 per face (1 = the face resultant at the friction limit); SLIPVEC2: no utilisation predicted the measured onset (rules 1-3 not passed), so these columns are descriptive and not validated.",
   "counts": {
-   "screening": 94,
+   "screening": 130,
    "screening_coverage_run": 43,
-   "friction_single_motion": 73,
+   "friction_single_motion": 92,
    "direct_test": 0,
    "repeated_motion": 10
   }
@@ -13008,10 +13008,10 @@
     "available": true,
     "mu_req_per_motion": {
      "flexion": 0.0301,
-     "extension": 0.0125,
-     "LB_right": 0.1225,
+     "extension": 0.0127,
+     "LB_right": 0.1223,
      "LB_left": 0.1227,
-     "AR_left": 0.0334,
+     "AR_left": 0.0335,
      "AR_right": 0.0336
     },
     "mu_req_max": 0.1227,
@@ -15240,10 +15240,10 @@
     "available": true,
     "mu_req_per_motion": {
      "flexion": 0.0301,
-     "extension": 0.0125,
-     "LB_right": 0.1225,
+     "extension": 0.0127,
+     "LB_right": 0.1223,
      "LB_left": 0.1227,
-     "AR_left": 0.0334,
+     "AR_left": 0.0335,
      "AR_right": 0.0336
     },
     "mu_req_max": 0.1227,
@@ -18964,7 +18964,7 @@
     "governing_motion": null
    },
    "screening_rank": {
-    "value": 0.135,
+    "value": 0.1344,
     "basis": "screening (tied estimate)",
     "direct_lower_bound": null,
     "below_direct_lower_bound": null,
@@ -18974,14 +18974,14 @@
    "screening": {
     "available": true,
     "mu_req_per_motion": {
-     "flexion": 0.0254,
-     "extension": 0.0145,
-     "LB_right": 0.135,
-     "LB_left": 0.1349,
-     "AR_left": 0.076,
-     "AR_right": 0.0755
+     "flexion": 0.0252,
+     "extension": 0.0149,
+     "LB_right": 0.1344,
+     "LB_left": 0.1343,
+     "AR_left": 0.0756,
+     "AR_right": 0.075
     },
-    "mu_req_max": 0.135,
+    "mu_req_max": 0.1344,
     "governing_motion": "LB_right",
     "lower_bound": false,
     "reason_none": null,
@@ -19085,7 +19085,7 @@
      }
     },
     "expulsion_demand_tied": {
-     "value": 0.135,
+     "value": 0.1344,
      "mode": "both faces (expulsion)",
      "status": "ranking only (MURAMP 撤回; MUROOT: not the flexion/extension slip mode)"
     }
@@ -22177,10 +22177,10 @@
     "available": true,
     "mu_req_per_motion": {
      "flexion": 0.0301,
-     "extension": 0.0125,
-     "LB_right": 0.1225,
+     "extension": 0.0127,
+     "LB_right": 0.1223,
      "LB_left": 0.1227,
-     "AR_left": 0.0334,
+     "AR_left": 0.0335,
      "AR_right": 0.0336
     },
     "mu_req_max": 0.1227,
@@ -23412,6 +23412,5244 @@
    "observation_tags": [
     "screening ranks lateral bending highest (ranking only)",
     "translation does not change between 0.30 and 0.35: not friction-limited at this level (elastic / rocking motion likely)"
+   ],
+   "hypotheses": {
+    "mechanism": [],
+    "redesign": [
+     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)"
+    ],
+    "basis": "hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated"
+   }
+  },
+  {
+   "design": "p150",
+   "family": "radial_interleave",
+   "d_mm": 0.8,
+   "E_soft": 9.58,
+   "E_hard": 554.8,
+   "theta": 0.245,
+   "min_friction_coefficient": {
+    "value": null,
+    "basis": "not measured: no friction ramp test",
+    "lower_bound": null,
+    "lower_bound_motion": null,
+    "governing_motion": null
+   },
+   "screening_rank": {
+    "value": 0.1225,
+    "basis": "screening (tied estimate)",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null,
+    "top_motion": "LB_left",
+    "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
+   },
+   "screening": {
+    "available": true,
+    "mu_req_per_motion": {
+     "flexion": 0.0303,
+     "extension": 0.0129,
+     "LB_right": 0.1222,
+     "LB_left": 0.1225,
+     "AR_left": 0.0314,
+     "AR_right": 0.0316
+    },
+    "mu_req_max": 0.1225,
+    "governing_motion": "LB_left",
+    "lower_bound": false,
+    "reason_none": null,
+    "tied_class": "GREY/friction-posterior-0.45-0.55"
+   },
+   "friction_mu03": {
+    "available": true,
+    "verdict": "grey",
+    "insertion_process": "process G",
+    "windows": {
+     "extension": {
+      "usable": true,
+      "eval_point": "ROM",
+      "posterior_mm": 0.45239833158359705,
+      "direction": "posterior",
+      "u_h_at_rom_mm": 0.4523983355614691,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     },
+     "flexion": {
+      "usable": true,
+      "eval_point": "1.5Nm",
+      "posterior_mm": -0.9046017997725836,
+      "direction": "anterior",
+      "u_h_at_rom_mm": 1.179635476098651,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     }
+    }
+   },
+   "direct_test": {
+    "available": false,
+    "source_set": null,
+    "per_motion": {}
+   },
+   "repeated_motion": {
+    "source": null,
+    "complete": false,
+    "reason": "no repeated-motion run (only designs that passed the single motion were run)"
+   },
+   "computability": {
+    "screening": true,
+    "screening_coverage_run": false,
+    "friction_single_motion": true,
+    "direct_test": false,
+    "repeated_motion": false
+   },
+   "slip_profile": {
+    "flexion": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "extension": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "expulsion_demand_tied": {
+     "value": 0.1225,
+     "mode": "both faces (expulsion)",
+     "status": "ranking only (MURAMP 撤回; MUROOT: not the flexion/extension slip mode)"
+    }
+   },
+   "observation_tags": [
+    "screening ranks lateral bending highest (ranking only)",
+    "flexion: in-plane translation over 1.0 mm at the intact range of motion"
+   ],
+   "hypotheses": {
+    "mechanism": [
+     "extension pushes the cage posteriorly (0.45 mm at the evaluation point; limit 0.55 mm): C3 rotates back and the posterior contact unloads"
+    ],
+    "redesign": [
+     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)",
+     "at the same distraction height: stiffer material near the contact faces, higher axial and bending stiffness, less height loss under 100 N (correlations -0.51, -0.45, -0.45, +0.45 with the extension posterior displacement)"
+    ],
+    "basis": "hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated"
+   }
+  },
+  {
+   "design": "p151",
+   "family": "radial_interleave",
+   "d_mm": 0.5,
+   "E_soft": 9.58,
+   "E_hard": 554.8,
+   "theta": 0.245,
+   "min_friction_coefficient": {
+    "value": null,
+    "basis": "not measured: no friction ramp test",
+    "lower_bound": null,
+    "lower_bound_motion": null,
+    "governing_motion": null
+   },
+   "screening_rank": {
+    "value": 0.1385,
+    "basis": "screening (tied estimate)",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null,
+    "top_motion": "LB_right",
+    "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
+   },
+   "screening": {
+    "available": true,
+    "mu_req_per_motion": {
+     "flexion": 0.0311,
+     "extension": 0.0155,
+     "LB_right": 0.1385,
+     "LB_left": 0.1385,
+     "AR_left": 0.0409,
+     "AR_right": 0.041
+    },
+    "mu_req_max": 0.1385,
+    "governing_motion": "LB_right",
+    "lower_bound": false,
+    "reason_none": null,
+    "tied_class": "DESIGN/dislocation-friction"
+   },
+   "friction_mu03": {
+    "available": true,
+    "verdict": "fail",
+    "insertion_process": "process G",
+    "windows": {
+     "extension": {
+      "usable": true,
+      "eval_point": "ROM",
+      "posterior_mm": 0.6397292556003542,
+      "direction": "posterior",
+      "u_h_at_rom_mm": 0.6397313639494421,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     },
+     "flexion": {
+      "usable": true,
+      "eval_point": "1.5Nm",
+      "posterior_mm": -0.880817373676478,
+      "direction": "anterior",
+      "u_h_at_rom_mm": 1.0583697897633177,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     }
+    }
+   },
+   "direct_test": {
+    "available": false,
+    "source_set": null,
+    "per_motion": {}
+   },
+   "repeated_motion": {
+    "source": null,
+    "complete": false,
+    "reason": "no repeated-motion run (only designs that passed the single motion were run)"
+   },
+   "computability": {
+    "screening": true,
+    "screening_coverage_run": false,
+    "friction_single_motion": true,
+    "direct_test": false,
+    "repeated_motion": false
+   },
+   "slip_profile": {
+    "flexion": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "extension": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "expulsion_demand_tied": {
+     "value": 0.1385,
+     "mode": "both faces (expulsion)",
+     "status": "ranking only (MURAMP 撤回; MUROOT: not the flexion/extension slip mode)"
+    }
+   },
+   "observation_tags": [
+    "screening ranks lateral bending highest (ranking only)",
+    "flexion: in-plane translation over 1.0 mm at the intact range of motion"
+   ],
+   "hypotheses": {
+    "mechanism": [
+     "extension pushes the cage posteriorly (0.64 mm at the evaluation point; limit 0.55 mm): C3 rotates back and the posterior contact unloads"
+    ],
+    "redesign": [
+     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)",
+     "at the same distraction height: stiffer material near the contact faces, higher axial and bending stiffness, less height loss under 100 N (correlations -0.51, -0.45, -0.45, +0.45 with the extension posterior displacement)"
+    ],
+    "basis": "hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated"
+   }
+  },
+  {
+   "design": "p152",
+   "family": "radial_interleave",
+   "d_mm": 0.8,
+   "E_soft": 9.711,
+   "E_hard": 323.5,
+   "theta": 0.288,
+   "min_friction_coefficient": {
+    "value": null,
+    "basis": "not measured: no friction ramp test",
+    "lower_bound": null,
+    "lower_bound_motion": null,
+    "governing_motion": null
+   },
+   "screening_rank": {
+    "value": 0.12,
+    "basis": "screening (tied estimate, lower bound)",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null,
+    "top_motion": "LB_right",
+    "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
+   },
+   "screening": {
+    "available": true,
+    "mu_req_per_motion": {
+     "flexion": 0.0263,
+     "extension": 0.0217,
+     "LB_right": 0.12,
+     "LB_left": 0.12,
+     "AR_left": 0.0074,
+     "AR_right": 0.0071
+    },
+    "mu_req_max": 0.12,
+    "governing_motion": "LB_right",
+    "lower_bound": true,
+    "reason_none": null,
+    "tied_class": "DESIGN/compression-under-friction"
+   },
+   "friction_mu03": {
+    "available": true,
+    "verdict": "grey",
+    "insertion_process": "process G",
+    "windows": {
+     "extension": {
+      "usable": true,
+      "eval_point": "ROM",
+      "posterior_mm": 0.47601249517304156,
+      "direction": "posterior",
+      "u_h_at_rom_mm": 0.47601503313152854,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     },
+     "flexion": {
+      "usable": true,
+      "eval_point": "1.5Nm",
+      "posterior_mm": -0.8085656917388524,
+      "direction": "anterior",
+      "u_h_at_rom_mm": 1.0369047038333086,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     }
+    }
+   },
+   "direct_test": {
+    "available": false,
+    "source_set": null,
+    "per_motion": {}
+   },
+   "repeated_motion": {
+    "source": null,
+    "complete": false,
+    "reason": "no repeated-motion run (only designs that passed the single motion were run)"
+   },
+   "computability": {
+    "screening": true,
+    "screening_coverage_run": false,
+    "friction_single_motion": true,
+    "direct_test": false,
+    "repeated_motion": false
+   },
+   "slip_profile": {
+    "flexion": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "extension": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "expulsion_demand_tied": {
+     "value": 0.12,
+     "mode": "both faces (expulsion)",
+     "status": "ranking only (MURAMP 撤回; MUROOT: not the flexion/extension slip mode)"
+    }
+   },
+   "observation_tags": [
+    "screening ranks lateral bending highest (ranking only)",
+    "flexion: in-plane translation over 1.0 mm at the intact range of motion"
+   ],
+   "hypotheses": {
+    "mechanism": [
+     "extension pushes the cage posteriorly (0.48 mm at the evaluation point; limit 0.55 mm): C3 rotates back and the posterior contact unloads"
+    ],
+    "redesign": [
+     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)",
+     "at the same distraction height: stiffer material near the contact faces, higher axial and bending stiffness, less height loss under 100 N (correlations -0.51, -0.45, -0.45, +0.45 with the extension posterior displacement)"
+    ],
+    "basis": "hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated"
+   }
+  },
+  {
+   "design": "p153",
+   "family": "radial_interleave",
+   "d_mm": 0.5,
+   "E_soft": 9.711,
+   "E_hard": 323.5,
+   "theta": 0.288,
+   "min_friction_coefficient": {
+    "value": null,
+    "basis": "not measured: no friction ramp test",
+    "lower_bound": null,
+    "lower_bound_motion": null,
+    "governing_motion": null
+   },
+   "screening_rank": {
+    "value": 0.138,
+    "basis": "screening (tied estimate)",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null,
+    "top_motion": "LB_left",
+    "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
+   },
+   "screening": {
+    "available": true,
+    "mu_req_per_motion": {
+     "flexion": 0.0244,
+     "extension": 0.011,
+     "LB_right": 0.138,
+     "LB_left": 0.138,
+     "AR_left": 0.0099,
+     "AR_right": 0.0091
+    },
+    "mu_req_max": 0.138,
+    "governing_motion": "LB_left",
+    "lower_bound": false,
+    "reason_none": null,
+    "tied_class": "DESIGN/dislocation-friction"
+   },
+   "friction_mu03": {
+    "available": true,
+    "verdict": "fail",
+    "insertion_process": "process G",
+    "windows": {
+     "extension": {
+      "usable": true,
+      "eval_point": "ROM",
+      "posterior_mm": 0.6266363188043789,
+      "direction": "posterior",
+      "u_h_at_rom_mm": 0.6266425961979171,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     },
+     "flexion": {
+      "usable": true,
+      "eval_point": "1.5Nm",
+      "posterior_mm": -0.8642582262262621,
+      "direction": "anterior",
+      "u_h_at_rom_mm": 0.9381083606579409,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     }
+    }
+   },
+   "direct_test": {
+    "available": false,
+    "source_set": null,
+    "per_motion": {}
+   },
+   "repeated_motion": {
+    "source": null,
+    "complete": false,
+    "reason": "no repeated-motion run (only designs that passed the single motion were run)"
+   },
+   "computability": {
+    "screening": true,
+    "screening_coverage_run": false,
+    "friction_single_motion": true,
+    "direct_test": false,
+    "repeated_motion": false
+   },
+   "slip_profile": {
+    "flexion": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "extension": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "expulsion_demand_tied": {
+     "value": 0.138,
+     "mode": "both faces (expulsion)",
+     "status": "ranking only (MURAMP 撤回; MUROOT: not the flexion/extension slip mode)"
+    }
+   },
+   "observation_tags": [
+    "screening ranks lateral bending highest (ranking only)"
+   ],
+   "hypotheses": {
+    "mechanism": [
+     "extension pushes the cage posteriorly (0.63 mm at the evaluation point; limit 0.55 mm): C3 rotates back and the posterior contact unloads"
+    ],
+    "redesign": [
+     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)",
+     "at the same distraction height: stiffer material near the contact faces, higher axial and bending stiffness, less height loss under 100 N (correlations -0.51, -0.45, -0.45, +0.45 with the extension posterior displacement)"
+    ],
+    "basis": "hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated"
+   }
+  },
+  {
+   "design": "p154",
+   "family": "radial_interleave",
+   "d_mm": 0.8,
+   "E_soft": 10.868,
+   "E_hard": 821.8,
+   "theta": 0.288,
+   "min_friction_coefficient": {
+    "value": null,
+    "basis": "not measured: no friction ramp test",
+    "lower_bound": null,
+    "lower_bound_motion": null,
+    "governing_motion": null
+   },
+   "screening_rank": {
+    "value": 0.1222,
+    "basis": "screening (tied estimate)",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null,
+    "top_motion": "LB_left",
+    "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
+   },
+   "screening": {
+    "available": true,
+    "mu_req_per_motion": {
+     "flexion": 0.0329,
+     "extension": 0.0133,
+     "LB_right": 0.122,
+     "LB_left": 0.1222,
+     "AR_left": 0.0526,
+     "AR_right": 0.0529
+    },
+    "mu_req_max": 0.1222,
+    "governing_motion": "LB_left",
+    "lower_bound": false,
+    "reason_none": null,
+    "tied_class": "[觀測]/cycles-not-run"
+   },
+   "friction_mu03": {
+    "available": true,
+    "verdict": "pass",
+    "insertion_process": "process G",
+    "windows": {
+     "extension": {
+      "usable": true,
+      "eval_point": "ROM",
+      "posterior_mm": 0.4403388024175963,
+      "direction": "posterior",
+      "u_h_at_rom_mm": 0.4403388426783651,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     },
+     "flexion": {
+      "usable": true,
+      "eval_point": "1.5Nm",
+      "posterior_mm": -0.8853563397826258,
+      "direction": "anterior",
+      "u_h_at_rom_mm": 1.264463106791274,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     }
+    }
+   },
+   "direct_test": {
+    "available": false,
+    "source_set": null,
+    "per_motion": {}
+   },
+   "repeated_motion": {
+    "source": null,
+    "complete": false,
+    "reason": "no repeated-motion run (only designs that passed the single motion were run)"
+   },
+   "computability": {
+    "screening": true,
+    "screening_coverage_run": false,
+    "friction_single_motion": true,
+    "direct_test": false,
+    "repeated_motion": false
+   },
+   "slip_profile": {
+    "flexion": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "extension": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "expulsion_demand_tied": {
+     "value": 0.1222,
+     "mode": "both faces (expulsion)",
+     "status": "ranking only (MURAMP 撤回; MUROOT: not the flexion/extension slip mode)"
+    }
+   },
+   "observation_tags": [
+    "screening ranks lateral bending highest (ranking only)",
+    "flexion: in-plane translation over 1.0 mm at the intact range of motion"
+   ],
+   "hypotheses": {
+    "mechanism": [
+     "extension pushes the cage posteriorly (0.44 mm at the evaluation point; limit 0.55 mm): C3 rotates back and the posterior contact unloads"
+    ],
+    "redesign": [
+     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)",
+     "at the same distraction height: stiffer material near the contact faces, higher axial and bending stiffness, less height loss under 100 N (correlations -0.51, -0.45, -0.45, +0.45 with the extension posterior displacement)"
+    ],
+    "basis": "hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated"
+   }
+  },
+  {
+   "design": "p155",
+   "family": "radial_interleave",
+   "d_mm": 0.5,
+   "E_soft": 10.868,
+   "E_hard": 821.8,
+   "theta": 0.288,
+   "min_friction_coefficient": {
+    "value": null,
+    "basis": "not measured: no friction ramp test",
+    "lower_bound": null,
+    "lower_bound_motion": null,
+    "governing_motion": null
+   },
+   "screening_rank": {
+    "value": 0.1375,
+    "basis": "screening (tied estimate)",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null,
+    "top_motion": "LB_right",
+    "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
+   },
+   "screening": {
+    "available": true,
+    "mu_req_per_motion": {
+     "flexion": 0.0345,
+     "extension": 0.0163,
+     "LB_right": 0.1375,
+     "LB_left": 0.1375,
+     "AR_left": 0.0659,
+     "AR_right": 0.0661
+    },
+    "mu_req_max": 0.1375,
+    "governing_motion": "LB_right",
+    "lower_bound": false,
+    "reason_none": null,
+    "tied_class": "DESIGN/dislocation-friction"
+   },
+   "friction_mu03": {
+    "available": true,
+    "verdict": "fail",
+    "insertion_process": "process G",
+    "windows": {
+     "extension": {
+      "usable": true,
+      "eval_point": "ROM",
+      "posterior_mm": 0.7125496939210452,
+      "direction": "posterior",
+      "u_h_at_rom_mm": 0.7125500273709642,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     },
+     "flexion": {
+      "usable": true,
+      "eval_point": "1.5Nm",
+      "posterior_mm": -0.9010815761680843,
+      "direction": "anterior",
+      "u_h_at_rom_mm": 1.131665179762213,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     }
+    }
+   },
+   "direct_test": {
+    "available": false,
+    "source_set": null,
+    "per_motion": {}
+   },
+   "repeated_motion": {
+    "source": null,
+    "complete": false,
+    "reason": "no repeated-motion run (only designs that passed the single motion were run)"
+   },
+   "computability": {
+    "screening": true,
+    "screening_coverage_run": false,
+    "friction_single_motion": true,
+    "direct_test": false,
+    "repeated_motion": false
+   },
+   "slip_profile": {
+    "flexion": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "extension": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "expulsion_demand_tied": {
+     "value": 0.1375,
+     "mode": "both faces (expulsion)",
+     "status": "ranking only (MURAMP 撤回; MUROOT: not the flexion/extension slip mode)"
+    }
+   },
+   "observation_tags": [
+    "screening ranks lateral bending highest (ranking only)",
+    "flexion: in-plane translation over 1.0 mm at the intact range of motion"
+   ],
+   "hypotheses": {
+    "mechanism": [
+     "extension pushes the cage posteriorly (0.71 mm at the evaluation point; limit 0.55 mm): C3 rotates back and the posterior contact unloads"
+    ],
+    "redesign": [
+     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)",
+     "at the same distraction height: stiffer material near the contact faces, higher axial and bending stiffness, less height loss under 100 N (correlations -0.51, -0.45, -0.45, +0.45 with the extension posterior displacement)"
+    ],
+    "basis": "hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated"
+   }
+  },
+  {
+   "design": "p156",
+   "family": "radial_interleave",
+   "d_mm": 0.8,
+   "E_soft": 1.697,
+   "E_hard": 746.6,
+   "theta": 0.227,
+   "min_friction_coefficient": {
+    "value": null,
+    "basis": "not measured: no friction ramp test",
+    "lower_bound": null,
+    "lower_bound_motion": null,
+    "governing_motion": null
+   },
+   "screening_rank": {
+    "value": 0.12,
+    "basis": "screening (tied estimate)",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null,
+    "top_motion": "LB_left",
+    "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
+   },
+   "screening": {
+    "available": true,
+    "mu_req_per_motion": {
+     "flexion": 0.0368,
+     "extension": 0.009,
+     "LB_right": 0.1197,
+     "LB_left": 0.12,
+     "AR_left": 0.0468,
+     "AR_right": 0.0471
+    },
+    "mu_req_max": 0.12,
+    "governing_motion": "LB_left",
+    "lower_bound": false,
+    "reason_none": null,
+    "tied_class": "DESIGN/compression-under-friction"
+   },
+   "friction_mu03": {
+    "available": true,
+    "verdict": "pass",
+    "insertion_process": "process G",
+    "windows": {
+     "extension": {
+      "usable": true,
+      "eval_point": "ROM",
+      "posterior_mm": 0.4459845524567742,
+      "direction": "posterior",
+      "u_h_at_rom_mm": 0.4459845524800241,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     },
+     "flexion": {
+      "usable": true,
+      "eval_point": "1.5Nm",
+      "posterior_mm": -0.9420022358960124,
+      "direction": "anterior",
+      "u_h_at_rom_mm": 1.061135224956349,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     }
+    }
+   },
+   "direct_test": {
+    "available": false,
+    "source_set": null,
+    "per_motion": {}
+   },
+   "repeated_motion": {
+    "source": null,
+    "complete": false,
+    "reason": "no repeated-motion run (only designs that passed the single motion were run)"
+   },
+   "computability": {
+    "screening": true,
+    "screening_coverage_run": false,
+    "friction_single_motion": true,
+    "direct_test": false,
+    "repeated_motion": false
+   },
+   "slip_profile": {
+    "flexion": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "extension": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "expulsion_demand_tied": {
+     "value": 0.12,
+     "mode": "both faces (expulsion)",
+     "status": "ranking only (MURAMP 撤回; MUROOT: not the flexion/extension slip mode)"
+    }
+   },
+   "observation_tags": [
+    "screening ranks lateral bending highest (ranking only)",
+    "flexion: in-plane translation over 1.0 mm at the intact range of motion"
+   ],
+   "hypotheses": {
+    "mechanism": [
+     "extension pushes the cage posteriorly (0.45 mm at the evaluation point; limit 0.55 mm): C3 rotates back and the posterior contact unloads"
+    ],
+    "redesign": [
+     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)",
+     "at the same distraction height: stiffer material near the contact faces, higher axial and bending stiffness, less height loss under 100 N (correlations -0.51, -0.45, -0.45, +0.45 with the extension posterior displacement)"
+    ],
+    "basis": "hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated"
+   }
+  },
+  {
+   "design": "p157",
+   "family": "radial_interleave",
+   "d_mm": 0.5,
+   "E_soft": 1.697,
+   "E_hard": 746.6,
+   "theta": 0.227,
+   "min_friction_coefficient": {
+    "value": null,
+    "basis": "not measured: no friction ramp test",
+    "lower_bound": null,
+    "lower_bound_motion": null,
+    "governing_motion": null
+   },
+   "screening_rank": {
+    "value": 0.136,
+    "basis": "screening (tied estimate)",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null,
+    "top_motion": "LB_right",
+    "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
+   },
+   "screening": {
+    "available": true,
+    "mu_req_per_motion": {
+     "flexion": 0.0395,
+     "extension": 0.0155,
+     "LB_right": 0.136,
+     "LB_left": 0.1358,
+     "AR_left": 0.059,
+     "AR_right": 0.059
+    },
+    "mu_req_max": 0.136,
+    "governing_motion": "LB_right",
+    "lower_bound": false,
+    "reason_none": null,
+    "tied_class": "DESIGN/dislocation-friction"
+   },
+   "friction_mu03": {
+    "available": true,
+    "verdict": "fail",
+    "insertion_process": "process G",
+    "windows": {
+     "extension": {
+      "usable": true,
+      "eval_point": "ROM",
+      "posterior_mm": 0.7046011307239093,
+      "direction": "posterior",
+      "u_h_at_rom_mm": 0.7046036043244767,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     }
+    }
+   },
+   "direct_test": {
+    "available": false,
+    "source_set": null,
+    "per_motion": {}
+   },
+   "repeated_motion": {
+    "source": null,
+    "complete": false,
+    "reason": "no repeated-motion run (only designs that passed the single motion were run)"
+   },
+   "computability": {
+    "screening": true,
+    "screening_coverage_run": false,
+    "friction_single_motion": true,
+    "direct_test": false,
+    "repeated_motion": false
+   },
+   "slip_profile": {
+    "flexion": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "extension": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "expulsion_demand_tied": {
+     "value": 0.136,
+     "mode": "both faces (expulsion)",
+     "status": "ranking only (MURAMP 撤回; MUROOT: not the flexion/extension slip mode)"
+    }
+   },
+   "observation_tags": [
+    "screening ranks lateral bending highest (ranking only)"
+   ],
+   "hypotheses": {
+    "mechanism": [
+     "extension pushes the cage posteriorly (0.70 mm at the evaluation point; limit 0.55 mm): C3 rotates back and the posterior contact unloads"
+    ],
+    "redesign": [
+     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)",
+     "at the same distraction height: stiffer material near the contact faces, higher axial and bending stiffness, less height loss under 100 N (correlations -0.51, -0.45, -0.45, +0.45 with the extension posterior displacement)"
+    ],
+    "basis": "hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated"
+   }
+  },
+  {
+   "design": "p158",
+   "family": "axial_mix",
+   "d_mm": 0.5,
+   "E_soft": 3.299,
+   "E_hard": 675.65,
+   "theta": 0.215,
+   "min_friction_coefficient": {
+    "value": null,
+    "basis": "not measured: no friction ramp test",
+    "lower_bound": null,
+    "lower_bound_motion": null,
+    "governing_motion": null
+   },
+   "screening_rank": {
+    "value": 0.1344,
+    "basis": "screening (tied estimate)",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null,
+    "top_motion": "LB_right",
+    "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
+   },
+   "screening": {
+    "available": true,
+    "mu_req_per_motion": {
+     "flexion": 0.0252,
+     "extension": 0.0149,
+     "LB_right": 0.1344,
+     "LB_left": 0.1343,
+     "AR_left": 0.0756,
+     "AR_right": 0.075
+    },
+    "mu_req_max": 0.1344,
+    "governing_motion": "LB_right",
+    "lower_bound": false,
+    "reason_none": null,
+    "tied_class": "GREY/friction-posterior-0.45-0.55"
+   },
+   "friction_mu03": {
+    "available": true,
+    "verdict": "grey",
+    "insertion_process": "process G",
+    "windows": {
+     "extension": {
+      "usable": true,
+      "eval_point": "ROM",
+      "posterior_mm": 0.4529072600246527,
+      "direction": "posterior",
+      "u_h_at_rom_mm": 0.45290726412474747,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     },
+     "flexion": {
+      "usable": true,
+      "eval_point": "1.5Nm",
+      "posterior_mm": -0.1743464929030533,
+      "direction": "anterior",
+      "u_h_at_rom_mm": 0.31340407264775455,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     }
+    }
+   },
+   "direct_test": {
+    "available": false,
+    "source_set": null,
+    "per_motion": {}
+   },
+   "repeated_motion": {
+    "source": null,
+    "complete": false,
+    "reason": "no repeated-motion run (only designs that passed the single motion were run)"
+   },
+   "computability": {
+    "screening": true,
+    "screening_coverage_run": false,
+    "friction_single_motion": true,
+    "direct_test": false,
+    "repeated_motion": false
+   },
+   "slip_profile": {
+    "flexion": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "extension": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "expulsion_demand_tied": {
+     "value": 0.1344,
+     "mode": "both faces (expulsion)",
+     "status": "ranking only (MURAMP 撤回; MUROOT: not the flexion/extension slip mode)"
+    }
+   },
+   "observation_tags": [
+    "screening ranks lateral bending highest (ranking only)"
+   ],
+   "hypotheses": {
+    "mechanism": [
+     "extension pushes the cage posteriorly (0.45 mm at the evaluation point; limit 0.55 mm): C3 rotates back and the posterior contact unloads"
+    ],
+    "redesign": [
+     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)",
+     "at the same distraction height: stiffer material near the contact faces, higher axial and bending stiffness, less height loss under 100 N (correlations -0.51, -0.45, -0.45, +0.45 with the extension posterior displacement)"
+    ],
+    "basis": "hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated"
+   }
+  },
+  {
+   "design": "p159",
+   "family": "radial_interleave",
+   "d_mm": 0.8,
+   "E_soft": 10.346,
+   "E_hard": 576.06,
+   "theta": 0.358,
+   "min_friction_coefficient": {
+    "value": null,
+    "basis": "not measured: no friction ramp test",
+    "lower_bound": null,
+    "lower_bound_motion": null,
+    "governing_motion": null
+   },
+   "screening_rank": {
+    "value": 0.1227,
+    "basis": "screening (tied estimate)",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null,
+    "top_motion": "LB_left",
+    "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
+   },
+   "screening": {
+    "available": true,
+    "mu_req_per_motion": {
+     "flexion": 0.0301,
+     "extension": 0.0127,
+     "LB_right": 0.1223,
+     "LB_left": 0.1227,
+     "AR_left": 0.0335,
+     "AR_right": 0.0336
+    },
+    "mu_req_max": 0.1227,
+    "governing_motion": "LB_left",
+    "lower_bound": false,
+    "reason_none": null,
+    "tied_class": "DESIGN/cyclic-displacement-limit-lowerbound"
+   },
+   "friction_mu03": {
+    "available": true,
+    "verdict": "pass",
+    "insertion_process": "process G",
+    "windows": {
+     "extension": {
+      "usable": true,
+      "eval_point": "ROM",
+      "posterior_mm": 0.4476200879849407,
+      "direction": "posterior",
+      "u_h_at_rom_mm": 0.4476201160851769,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     },
+     "flexion": {
+      "usable": true,
+      "eval_point": "1.5Nm",
+      "posterior_mm": -0.9131321640968358,
+      "direction": "anterior",
+      "u_h_at_rom_mm": 1.188892464124258,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     }
+    }
+   },
+   "direct_test": {
+    "available": false,
+    "source_set": null,
+    "per_motion": {}
+   },
+   "repeated_motion": {
+    "source": "CYC8G p086 run A (window step 0.005)",
+    "complete": false,
+    "state": null,
+    "cycles_read": 0,
+    "peak_posterior_mm": [],
+    "parent": "process-G parent (PI pending items 68 b and 69)",
+    "cycles_verdict": "超過位移限值（下界）",
+    "max_inplane_mm": 1.1278
+   },
+   "computability": {
+    "screening": true,
+    "screening_coverage_run": false,
+    "friction_single_motion": true,
+    "direct_test": false,
+    "repeated_motion": false
+   },
+   "slip_profile": {
+    "flexion": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "extension": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "expulsion_demand_tied": {
+     "value": 0.1227,
+     "mode": "both faces (expulsion)",
+     "status": "ranking only (MURAMP 撤回; MUROOT: not the flexion/extension slip mode)"
+    }
+   },
+   "observation_tags": [
+    "screening ranks lateral bending highest (ranking only)",
+    "flexion: in-plane translation over 1.0 mm at the intact range of motion"
+   ],
+   "hypotheses": {
+    "mechanism": [
+     "extension pushes the cage posteriorly (0.45 mm at the evaluation point; limit 0.55 mm): C3 rotates back and the posterior contact unloads"
+    ],
+    "redesign": [
+     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)",
+     "at the same distraction height: stiffer material near the contact faces, higher axial and bending stiffness, less height loss under 100 N (correlations -0.51, -0.45, -0.45, +0.45 with the extension posterior displacement)"
+    ],
+    "basis": "hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated"
+   }
+  },
+  {
+   "design": "p160",
+   "family": "",
+   "d_mm": null,
+   "E_soft": 5.15,
+   "E_hard": 625.0,
+   "theta": 0.34,
+   "min_friction_coefficient": {
+    "value": null,
+    "basis": "not measured: no friction ramp test",
+    "lower_bound": null,
+    "lower_bound_motion": null,
+    "governing_motion": null
+   },
+   "screening_rank": {
+    "value": 0.1582,
+    "basis": "screening (tied estimate, lower bound)",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null,
+    "top_motion": "LB_right",
+    "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
+   },
+   "screening": {
+    "available": true,
+    "mu_req_per_motion": {
+     "flexion": 0.0089,
+     "extension": 0.0146,
+     "LB_right": 0.1582,
+     "LB_left": 0.1582,
+     "AR_left": 0.094,
+     "AR_right": 0.0956
+    },
+    "mu_req_max": 0.1582,
+    "governing_motion": "LB_right",
+    "lower_bound": true,
+    "reason_none": null,
+    "tied_class": "DESIGN/compression-peak"
+   },
+   "friction_mu03": {
+    "available": true,
+    "verdict": "open",
+    "insertion_process": "process G",
+    "windows": {
+     "extension": {
+      "usable": true,
+      "eval_point": "ROM",
+      "posterior_mm": 0.39854796704217105,
+      "direction": "posterior",
+      "u_h_at_rom_mm": 0.39854991297946674,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     }
+    }
+   },
+   "direct_test": {
+    "available": false,
+    "source_set": null,
+    "per_motion": {}
+   },
+   "repeated_motion": {
+    "source": null,
+    "complete": false,
+    "reason": "no repeated-motion run (only designs that passed the single motion were run)"
+   },
+   "computability": {
+    "screening": true,
+    "screening_coverage_run": false,
+    "friction_single_motion": false,
+    "direct_test": false,
+    "repeated_motion": false
+   },
+   "slip_profile": {
+    "flexion": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "extension": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "expulsion_demand_tied": {
+     "value": 0.1582,
+     "mode": "both faces (expulsion)",
+     "status": "ranking only (MURAMP 撤回; MUROOT: not the flexion/extension slip mode)"
+    }
+   },
+   "observation_tags": [
+    "screening ranks lateral bending highest (ranking only)"
+   ],
+   "hypotheses": {
+    "mechanism": [],
+    "redesign": [
+     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)"
+    ],
+    "basis": "hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated"
+   }
+  },
+  {
+   "design": "p161",
+   "family": "",
+   "d_mm": null,
+   "E_soft": 5.15,
+   "E_hard": 625.0,
+   "theta": 0.34,
+   "min_friction_coefficient": {
+    "value": null,
+    "basis": "not measured: no friction ramp test",
+    "lower_bound": null,
+    "lower_bound_motion": null,
+    "governing_motion": null
+   },
+   "screening_rank": {
+    "value": 0.1678,
+    "basis": "screening (tied estimate, lower bound)",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null,
+    "top_motion": "LB_left",
+    "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
+   },
+   "screening": {
+    "available": true,
+    "mu_req_per_motion": {
+     "flexion": 0.0121,
+     "extension": 0.0113,
+     "LB_right": 0.1678,
+     "LB_left": 0.1678,
+     "AR_left": 0.1096,
+     "AR_right": 0.0932
+    },
+    "mu_req_max": 0.1678,
+    "governing_motion": "LB_left",
+    "lower_bound": true,
+    "reason_none": null,
+    "tied_class": "DESIGN/compression-sustained"
+   },
+   "friction_mu03": {
+    "available": true,
+    "verdict": "open",
+    "insertion_process": "process G",
+    "windows": {
+     "extension": {
+      "usable": true,
+      "eval_point": "ROM",
+      "posterior_mm": 0.5085445223971113,
+      "direction": "posterior",
+      "u_h_at_rom_mm": 0.5085474352928975,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     }
+    }
+   },
+   "direct_test": {
+    "available": false,
+    "source_set": null,
+    "per_motion": {}
+   },
+   "repeated_motion": {
+    "source": null,
+    "complete": false,
+    "reason": "no repeated-motion run (only designs that passed the single motion were run)"
+   },
+   "computability": {
+    "screening": true,
+    "screening_coverage_run": false,
+    "friction_single_motion": false,
+    "direct_test": false,
+    "repeated_motion": false
+   },
+   "slip_profile": {
+    "flexion": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "extension": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "expulsion_demand_tied": {
+     "value": 0.1678,
+     "mode": "both faces (expulsion)",
+     "status": "ranking only (MURAMP 撤回; MUROOT: not the flexion/extension slip mode)"
+    }
+   },
+   "observation_tags": [
+    "screening ranks lateral bending highest (ranking only)"
+   ],
+   "hypotheses": {
+    "mechanism": [
+     "extension pushes the cage posteriorly (0.51 mm at the evaluation point; limit 0.55 mm): C3 rotates back and the posterior contact unloads"
+    ],
+    "redesign": [
+     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)",
+     "at the same distraction height: stiffer material near the contact faces, higher axial and bending stiffness, less height loss under 100 N (correlations -0.51, -0.45, -0.45, +0.45 with the extension posterior displacement)"
+    ],
+    "basis": "hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated"
+   }
+  },
+  {
+   "design": "p162",
+   "family": "",
+   "d_mm": null,
+   "E_soft": 5.15,
+   "E_hard": 625.0,
+   "theta": 0.34,
+   "min_friction_coefficient": {
+    "value": null,
+    "basis": "not measured: no friction ramp test",
+    "lower_bound": null,
+    "lower_bound_motion": null,
+    "governing_motion": null
+   },
+   "screening_rank": {
+    "value": 0.1281,
+    "basis": "screening (tied estimate, lower bound)",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null,
+    "top_motion": "LB_left",
+    "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
+   },
+   "screening": {
+    "available": true,
+    "mu_req_per_motion": {
+     "flexion": 0.0564,
+     "extension": 0.0171,
+     "LB_right": 0.1273,
+     "LB_left": 0.1281,
+     "AR_left": 0.0206,
+     "AR_right": 0.022
+    },
+    "mu_req_max": 0.1281,
+    "governing_motion": "LB_left",
+    "lower_bound": true,
+    "reason_none": null,
+    "tied_class": "[數值]/unstable-window"
+   },
+   "friction_mu03": {
+    "available": false,
+    "verdict": null,
+    "insertion_process": null,
+    "windows": {}
+   },
+   "direct_test": {
+    "available": false,
+    "source_set": null,
+    "per_motion": {}
+   },
+   "repeated_motion": {
+    "source": null,
+    "complete": false,
+    "reason": "no repeated-motion run (only designs that passed the single motion were run)"
+   },
+   "computability": {
+    "screening": true,
+    "screening_coverage_run": false,
+    "friction_single_motion": false,
+    "direct_test": false,
+    "repeated_motion": false
+   },
+   "slip_profile": {
+    "flexion": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "extension": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "expulsion_demand_tied": {
+     "value": 0.1281,
+     "mode": "both faces (expulsion)",
+     "status": "ranking only (MURAMP 撤回; MUROOT: not the flexion/extension slip mode)"
+    }
+   },
+   "observation_tags": [
+    "screening ranks lateral bending highest (ranking only)"
+   ],
+   "hypotheses": {
+    "mechanism": [],
+    "redesign": [
+     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)"
+    ],
+    "basis": "hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated"
+   }
+  },
+  {
+   "design": "p163",
+   "family": "",
+   "d_mm": null,
+   "E_soft": 5.15,
+   "E_hard": 625.0,
+   "theta": 0.34,
+   "min_friction_coefficient": {
+    "value": null,
+    "basis": "not measured: no friction ramp test",
+    "lower_bound": null,
+    "lower_bound_motion": null,
+    "governing_motion": null
+   },
+   "screening_rank": {
+    "value": 0.1448,
+    "basis": "screening (tied estimate)",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null,
+    "top_motion": "LB_left",
+    "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
+   },
+   "screening": {
+    "available": true,
+    "mu_req_per_motion": {
+     "flexion": 0.0601,
+     "extension": 0.0222,
+     "LB_right": 0.1443,
+     "LB_left": 0.1448,
+     "AR_left": 0.0346,
+     "AR_right": 0.0348
+    },
+    "mu_req_max": 0.1448,
+    "governing_motion": "LB_left",
+    "lower_bound": false,
+    "reason_none": null,
+    "tied_class": "DESIGN/dislocation-friction"
+   },
+   "friction_mu03": {
+    "available": true,
+    "verdict": "fail",
+    "insertion_process": "process G",
+    "windows": {
+     "extension": {
+      "usable": true,
+      "eval_point": "ROM",
+      "posterior_mm": 1.0413134207658525,
+      "direction": "posterior",
+      "u_h_at_rom_mm": 1.0449113396908085,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     }
+    }
+   },
+   "direct_test": {
+    "available": false,
+    "source_set": null,
+    "per_motion": {}
+   },
+   "repeated_motion": {
+    "source": null,
+    "complete": false,
+    "reason": "no repeated-motion run (only designs that passed the single motion were run)"
+   },
+   "computability": {
+    "screening": true,
+    "screening_coverage_run": false,
+    "friction_single_motion": true,
+    "direct_test": false,
+    "repeated_motion": false
+   },
+   "slip_profile": {
+    "flexion": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "extension": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "expulsion_demand_tied": {
+     "value": 0.1448,
+     "mode": "both faces (expulsion)",
+     "status": "ranking only (MURAMP 撤回; MUROOT: not the flexion/extension slip mode)"
+    }
+   },
+   "observation_tags": [
+    "screening ranks lateral bending highest (ranking only)"
+   ],
+   "hypotheses": {
+    "mechanism": [
+     "extension pushes the cage posteriorly (1.04 mm at the evaluation point; limit 0.55 mm): C3 rotates back and the posterior contact unloads"
+    ],
+    "redesign": [
+     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)",
+     "at the same distraction height: stiffer material near the contact faces, higher axial and bending stiffness, less height loss under 100 N (correlations -0.51, -0.45, -0.45, +0.45 with the extension posterior displacement)"
+    ],
+    "basis": "hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated"
+   }
+  },
+  {
+   "design": "p164",
+   "family": "",
+   "d_mm": null,
+   "E_soft": 5.15,
+   "E_hard": 625.0,
+   "theta": 0.34,
+   "min_friction_coefficient": {
+    "value": null,
+    "basis": "not measured: no friction ramp test",
+    "lower_bound": null,
+    "lower_bound_motion": null,
+    "governing_motion": null
+   },
+   "screening_rank": {
+    "value": 0.1276,
+    "basis": "screening (tied estimate)",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null,
+    "top_motion": "LB_right",
+    "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
+   },
+   "screening": {
+    "available": true,
+    "mu_req_per_motion": {
+     "flexion": 0.0007,
+     "extension": 0.0166,
+     "LB_right": 0.1276,
+     "LB_left": 0.1273,
+     "AR_left": 0.0541,
+     "AR_right": 0.0537
+    },
+    "mu_req_max": 0.1276,
+    "governing_motion": "LB_right",
+    "lower_bound": false,
+    "reason_none": null,
+    "tied_class": "[觀測]/integrity"
+   },
+   "friction_mu03": {
+    "available": true,
+    "verdict": "pass",
+    "insertion_process": "process G",
+    "windows": {
+     "extension": {
+      "usable": true,
+      "eval_point": "ROM",
+      "posterior_mm": 0.39264393730126074,
+      "direction": "posterior",
+      "u_h_at_rom_mm": 0.3926461888299552,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     },
+     "flexion": {
+      "usable": true,
+      "eval_point": "1.5Nm",
+      "posterior_mm": -0.31203301424296775,
+      "direction": "anterior",
+      "u_h_at_rom_mm": 1.098541894735375,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     }
+    }
+   },
+   "direct_test": {
+    "available": false,
+    "source_set": null,
+    "per_motion": {}
+   },
+   "repeated_motion": {
+    "source": null,
+    "complete": false,
+    "reason": "no repeated-motion run (only designs that passed the single motion were run)"
+   },
+   "computability": {
+    "screening": true,
+    "screening_coverage_run": false,
+    "friction_single_motion": true,
+    "direct_test": false,
+    "repeated_motion": false
+   },
+   "slip_profile": {
+    "flexion": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "extension": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "expulsion_demand_tied": {
+     "value": 0.1276,
+     "mode": "both faces (expulsion)",
+     "status": "ranking only (MURAMP 撤回; MUROOT: not the flexion/extension slip mode)"
+    }
+   },
+   "observation_tags": [
+    "screening ranks lateral bending highest (ranking only)",
+    "flexion: in-plane translation over 1.0 mm at the intact range of motion"
+   ],
+   "hypotheses": {
+    "mechanism": [],
+    "redesign": [
+     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)"
+    ],
+    "basis": "hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated"
+   }
+  },
+  {
+   "design": "p165",
+   "family": "",
+   "d_mm": null,
+   "E_soft": 5.15,
+   "E_hard": 625.0,
+   "theta": 0.34,
+   "min_friction_coefficient": {
+    "value": null,
+    "basis": "not measured: no friction ramp test",
+    "lower_bound": null,
+    "lower_bound_motion": null,
+    "governing_motion": null
+   },
+   "screening_rank": {
+    "value": 0.139,
+    "basis": "screening (tied estimate)",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null,
+    "top_motion": "LB_right",
+    "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
+   },
+   "screening": {
+    "available": true,
+    "mu_req_per_motion": {
+     "flexion": 0.001,
+     "extension": 0.0092,
+     "LB_right": 0.139,
+     "LB_left": 0.1389,
+     "AR_left": 0.0628,
+     "AR_right": 0.0621
+    },
+    "mu_req_max": 0.139,
+    "governing_motion": "LB_right",
+    "lower_bound": false,
+    "reason_none": null,
+    "tied_class": "[多元]/friction-computability"
+   },
+   "friction_mu03": {
+    "available": true,
+    "verdict": "open",
+    "insertion_process": "process G",
+    "windows": {
+     "extension": {
+      "usable": true,
+      "eval_point": "ROM",
+      "posterior_mm": 0.5159756573229572,
+      "direction": "posterior",
+      "u_h_at_rom_mm": 0.5159797714152861,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     }
+    }
+   },
+   "direct_test": {
+    "available": false,
+    "source_set": null,
+    "per_motion": {}
+   },
+   "repeated_motion": {
+    "source": null,
+    "complete": false,
+    "reason": "no repeated-motion run (only designs that passed the single motion were run)"
+   },
+   "computability": {
+    "screening": true,
+    "screening_coverage_run": false,
+    "friction_single_motion": false,
+    "direct_test": false,
+    "repeated_motion": false
+   },
+   "slip_profile": {
+    "flexion": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "extension": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "expulsion_demand_tied": {
+     "value": 0.139,
+     "mode": "both faces (expulsion)",
+     "status": "ranking only (MURAMP 撤回; MUROOT: not the flexion/extension slip mode)"
+    }
+   },
+   "observation_tags": [
+    "screening ranks lateral bending highest (ranking only)"
+   ],
+   "hypotheses": {
+    "mechanism": [
+     "extension pushes the cage posteriorly (0.52 mm at the evaluation point; limit 0.55 mm): C3 rotates back and the posterior contact unloads"
+    ],
+    "redesign": [
+     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)",
+     "at the same distraction height: stiffer material near the contact faces, higher axial and bending stiffness, less height loss under 100 N (correlations -0.51, -0.45, -0.45, +0.45 with the extension posterior displacement)"
+    ],
+    "basis": "hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated"
+   }
+  },
+  {
+   "design": "p166",
+   "family": "",
+   "d_mm": null,
+   "E_soft": 5.15,
+   "E_hard": 625.0,
+   "theta": 0.34,
+   "min_friction_coefficient": {
+    "value": null,
+    "basis": "not measured: no friction ramp test",
+    "lower_bound": null,
+    "lower_bound_motion": null,
+    "governing_motion": null
+   },
+   "screening_rank": {
+    "value": 0.0971,
+    "basis": "screening (tied estimate, lower bound)",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null,
+    "top_motion": "AR_left",
+    "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
+   },
+   "screening": {
+    "available": true,
+    "mu_req_per_motion": {
+     "flexion": 0.0489,
+     "extension": 0.0052,
+     "LB_right": 0.0855,
+     "LB_left": 0.0483,
+     "AR_left": 0.0971,
+     "AR_right": 0.0906
+    },
+    "mu_req_max": 0.0971,
+    "governing_motion": "AR_left",
+    "lower_bound": true,
+    "reason_none": null,
+    "tied_class": "DESIGN/compression-sustained"
+   },
+   "friction_mu03": {
+    "available": false,
+    "verdict": null,
+    "insertion_process": null,
+    "windows": {}
+   },
+   "direct_test": {
+    "available": false,
+    "source_set": null,
+    "per_motion": {}
+   },
+   "repeated_motion": {
+    "source": null,
+    "complete": false,
+    "reason": "no repeated-motion run (only designs that passed the single motion were run)"
+   },
+   "computability": {
+    "screening": true,
+    "screening_coverage_run": false,
+    "friction_single_motion": false,
+    "direct_test": false,
+    "repeated_motion": false
+   },
+   "slip_profile": {
+    "flexion": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "extension": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "expulsion_demand_tied": {
+     "value": 0.0971,
+     "mode": "both faces (expulsion)",
+     "status": "ranking only (MURAMP 撤回; MUROOT: not the flexion/extension slip mode)"
+    }
+   },
+   "observation_tags": [
+    "screening ranks axial rotation highest (ranking only)"
+   ],
+   "hypotheses": {
+    "mechanism": [],
+    "redesign": [
+     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)"
+    ],
+    "basis": "hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated"
+   }
+  },
+  {
+   "design": "p167",
+   "family": "",
+   "d_mm": null,
+   "E_soft": 5.15,
+   "E_hard": 625.0,
+   "theta": 0.34,
+   "min_friction_coefficient": {
+    "value": null,
+    "basis": "not measured: no friction ramp test",
+    "lower_bound": null,
+    "lower_bound_motion": null,
+    "governing_motion": null
+   },
+   "screening_rank": {
+    "value": 0.1288,
+    "basis": "screening (tied estimate, lower bound)",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null,
+    "top_motion": "LB_left",
+    "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
+   },
+   "screening": {
+    "available": true,
+    "mu_req_per_motion": {
+     "flexion": 0.0514,
+     "extension": 0.005,
+     "LB_right": 0.1018,
+     "LB_left": 0.1288,
+     "AR_left": 0.1081,
+     "AR_right": 0.1002
+    },
+    "mu_req_max": 0.1288,
+    "governing_motion": "LB_left",
+    "lower_bound": true,
+    "reason_none": null,
+    "tied_class": "DESIGN/compression-sustained"
+   },
+   "friction_mu03": {
+    "available": false,
+    "verdict": null,
+    "insertion_process": null,
+    "windows": {}
+   },
+   "direct_test": {
+    "available": false,
+    "source_set": null,
+    "per_motion": {}
+   },
+   "repeated_motion": {
+    "source": null,
+    "complete": false,
+    "reason": "no repeated-motion run (only designs that passed the single motion were run)"
+   },
+   "computability": {
+    "screening": true,
+    "screening_coverage_run": false,
+    "friction_single_motion": false,
+    "direct_test": false,
+    "repeated_motion": false
+   },
+   "slip_profile": {
+    "flexion": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "extension": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "expulsion_demand_tied": {
+     "value": 0.1288,
+     "mode": "both faces (expulsion)",
+     "status": "ranking only (MURAMP 撤回; MUROOT: not the flexion/extension slip mode)"
+    }
+   },
+   "observation_tags": [
+    "screening ranks lateral bending highest (ranking only)"
+   ],
+   "hypotheses": {
+    "mechanism": [],
+    "redesign": [
+     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)"
+    ],
+    "basis": "hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated"
+   }
+  },
+  {
+   "design": "p168",
+   "family": "",
+   "d_mm": null,
+   "E_soft": 5.15,
+   "E_hard": 625.0,
+   "theta": 0.34,
+   "min_friction_coefficient": {
+    "value": null,
+    "basis": "not measured: no friction ramp test",
+    "lower_bound": null,
+    "lower_bound_motion": null,
+    "governing_motion": null
+   },
+   "screening_rank": {
+    "value": 0.0201,
+    "basis": "screening (tied estimate, lower bound)",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null,
+    "top_motion": "LB_right",
+    "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
+   },
+   "screening": {
+    "available": true,
+    "mu_req_per_motion": {
+     "flexion": 0.0192,
+     "extension": null,
+     "LB_right": 0.0201,
+     "LB_left": 0.019,
+     "AR_left": null,
+     "AR_right": 0.0155
+    },
+    "mu_req_max": 0.0201,
+    "governing_motion": "LB_right",
+    "lower_bound": true,
+    "reason_none": null,
+    "tied_class": "DESIGN/compression-sustained"
+   },
+   "friction_mu03": {
+    "available": false,
+    "verdict": null,
+    "insertion_process": null,
+    "windows": {}
+   },
+   "direct_test": {
+    "available": false,
+    "source_set": null,
+    "per_motion": {}
+   },
+   "repeated_motion": {
+    "source": null,
+    "complete": false,
+    "reason": "no repeated-motion run (only designs that passed the single motion were run)"
+   },
+   "computability": {
+    "screening": true,
+    "screening_coverage_run": false,
+    "friction_single_motion": false,
+    "direct_test": false,
+    "repeated_motion": false
+   },
+   "slip_profile": {
+    "flexion": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "extension": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "expulsion_demand_tied": {
+     "value": 0.0201,
+     "mode": "both faces (expulsion)",
+     "status": "ranking only (MURAMP 撤回; MUROOT: not the flexion/extension slip mode)"
+    }
+   },
+   "observation_tags": [
+    "screening ranks lateral bending highest (ranking only)"
+   ],
+   "hypotheses": {
+    "mechanism": [],
+    "redesign": [
+     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)"
+    ],
+    "basis": "hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated"
+   }
+  },
+  {
+   "design": "p169",
+   "family": "",
+   "d_mm": null,
+   "E_soft": 5.15,
+   "E_hard": 625.0,
+   "theta": 0.34,
+   "min_friction_coefficient": {
+    "value": null,
+    "basis": "not measured: no friction ramp test",
+    "lower_bound": null,
+    "lower_bound_motion": null,
+    "governing_motion": null
+   },
+   "screening_rank": {
+    "value": 0.0573,
+    "basis": "screening (tied estimate, lower bound)",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null,
+    "top_motion": "LB_right",
+    "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
+   },
+   "screening": {
+    "available": true,
+    "mu_req_per_motion": {
+     "flexion": null,
+     "extension": null,
+     "LB_right": 0.0573,
+     "LB_left": 0.0477,
+     "AR_left": 0.0424,
+     "AR_right": 0.032
+    },
+    "mu_req_max": 0.0573,
+    "governing_motion": "LB_right",
+    "lower_bound": true,
+    "reason_none": null,
+    "tied_class": "DESIGN/compression-sustained"
+   },
+   "friction_mu03": {
+    "available": false,
+    "verdict": null,
+    "insertion_process": null,
+    "windows": {}
+   },
+   "direct_test": {
+    "available": false,
+    "source_set": null,
+    "per_motion": {}
+   },
+   "repeated_motion": {
+    "source": null,
+    "complete": false,
+    "reason": "no repeated-motion run (only designs that passed the single motion were run)"
+   },
+   "computability": {
+    "screening": true,
+    "screening_coverage_run": false,
+    "friction_single_motion": false,
+    "direct_test": false,
+    "repeated_motion": false
+   },
+   "slip_profile": {
+    "flexion": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "extension": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "expulsion_demand_tied": {
+     "value": 0.0573,
+     "mode": "both faces (expulsion)",
+     "status": "ranking only (MURAMP 撤回; MUROOT: not the flexion/extension slip mode)"
+    }
+   },
+   "observation_tags": [
+    "screening ranks lateral bending highest (ranking only)"
+   ],
+   "hypotheses": {
+    "mechanism": [],
+    "redesign": [
+     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)"
+    ],
+    "basis": "hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated"
+   }
+  },
+  {
+   "design": "p170",
+   "family": "",
+   "d_mm": null,
+   "E_soft": 5.15,
+   "E_hard": 625.0,
+   "theta": 0.34,
+   "min_friction_coefficient": {
+    "value": null,
+    "basis": "not measured: no friction ramp test",
+    "lower_bound": null,
+    "lower_bound_motion": null,
+    "governing_motion": null
+   },
+   "screening_rank": {
+    "value": 0.1245,
+    "basis": "screening (tied estimate)",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null,
+    "top_motion": "LB_left",
+    "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
+   },
+   "screening": {
+    "available": true,
+    "mu_req_per_motion": {
+     "flexion": 0.0189,
+     "extension": 0.0153,
+     "LB_right": 0.1243,
+     "LB_left": 0.1245,
+     "AR_left": 0.0623,
+     "AR_right": 0.061
+    },
+    "mu_req_max": 0.1245,
+    "governing_motion": "LB_left",
+    "lower_bound": false,
+    "reason_none": null,
+    "tied_class": "[觀測]/cycles-not-run"
+   },
+   "friction_mu03": {
+    "available": true,
+    "verdict": "pass",
+    "insertion_process": "process G",
+    "windows": {
+     "extension": {
+      "usable": true,
+      "eval_point": "ROM",
+      "posterior_mm": 0.3504466310299559,
+      "direction": "posterior",
+      "u_h_at_rom_mm": 0.350446632933322,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     },
+     "flexion": {
+      "usable": true,
+      "eval_point": "1.5Nm",
+      "posterior_mm": -0.12804766497665443,
+      "direction": "anterior",
+      "u_h_at_rom_mm": 0.288796471153006,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     }
+    }
+   },
+   "direct_test": {
+    "available": false,
+    "source_set": null,
+    "per_motion": {}
+   },
+   "repeated_motion": {
+    "source": null,
+    "complete": false,
+    "reason": "no repeated-motion run (only designs that passed the single motion were run)"
+   },
+   "computability": {
+    "screening": true,
+    "screening_coverage_run": false,
+    "friction_single_motion": true,
+    "direct_test": false,
+    "repeated_motion": false
+   },
+   "slip_profile": {
+    "flexion": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "extension": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "expulsion_demand_tied": {
+     "value": 0.1245,
+     "mode": "both faces (expulsion)",
+     "status": "ranking only (MURAMP 撤回; MUROOT: not the flexion/extension slip mode)"
+    }
+   },
+   "observation_tags": [
+    "screening ranks lateral bending highest (ranking only)"
+   ],
+   "hypotheses": {
+    "mechanism": [],
+    "redesign": [
+     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)"
+    ],
+    "basis": "hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated"
+   }
+  },
+  {
+   "design": "p171",
+   "family": "",
+   "d_mm": null,
+   "E_soft": 5.15,
+   "E_hard": 625.0,
+   "theta": 0.34,
+   "min_friction_coefficient": {
+    "value": null,
+    "basis": "not measured: no friction ramp test",
+    "lower_bound": null,
+    "lower_bound_motion": null,
+    "governing_motion": null
+   },
+   "screening_rank": {
+    "value": 0.1334,
+    "basis": "screening (tied estimate)",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null,
+    "top_motion": "LB_left",
+    "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
+   },
+   "screening": {
+    "available": true,
+    "mu_req_per_motion": {
+     "flexion": 0.0201,
+     "extension": 0.0165,
+     "LB_right": 0.1331,
+     "LB_left": 0.1334,
+     "AR_left": 0.0746,
+     "AR_right": 0.0742
+    },
+    "mu_req_max": 0.1334,
+    "governing_motion": "LB_left",
+    "lower_bound": false,
+    "reason_none": null,
+    "tied_class": "[觀測]/cycles-not-run"
+   },
+   "friction_mu03": {
+    "available": true,
+    "verdict": "pass",
+    "insertion_process": "process G",
+    "windows": {
+     "extension": {
+      "usable": true,
+      "eval_point": "ROM",
+      "posterior_mm": 0.4427771699360214,
+      "direction": "posterior",
+      "u_h_at_rom_mm": 0.4427771844401367,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     },
+     "flexion": {
+      "usable": true,
+      "eval_point": "1.5Nm",
+      "posterior_mm": -0.16194567525872708,
+      "direction": "anterior",
+      "u_h_at_rom_mm": 0.30315652992946346,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     }
+    }
+   },
+   "direct_test": {
+    "available": false,
+    "source_set": null,
+    "per_motion": {}
+   },
+   "repeated_motion": {
+    "source": null,
+    "complete": false,
+    "reason": "no repeated-motion run (only designs that passed the single motion were run)"
+   },
+   "computability": {
+    "screening": true,
+    "screening_coverage_run": false,
+    "friction_single_motion": true,
+    "direct_test": false,
+    "repeated_motion": false
+   },
+   "slip_profile": {
+    "flexion": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "extension": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "expulsion_demand_tied": {
+     "value": 0.1334,
+     "mode": "both faces (expulsion)",
+     "status": "ranking only (MURAMP 撤回; MUROOT: not the flexion/extension slip mode)"
+    }
+   },
+   "observation_tags": [
+    "screening ranks lateral bending highest (ranking only)"
+   ],
+   "hypotheses": {
+    "mechanism": [
+     "extension pushes the cage posteriorly (0.44 mm at the evaluation point; limit 0.55 mm): C3 rotates back and the posterior contact unloads"
+    ],
+    "redesign": [
+     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)",
+     "at the same distraction height: stiffer material near the contact faces, higher axial and bending stiffness, less height loss under 100 N (correlations -0.51, -0.45, -0.45, +0.45 with the extension posterior displacement)"
+    ],
+    "basis": "hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated"
+   }
+  },
+  {
+   "design": "p172",
+   "family": "",
+   "d_mm": null,
+   "E_soft": 5.15,
+   "E_hard": 625.0,
+   "theta": 0.34,
+   "min_friction_coefficient": {
+    "value": null,
+    "basis": "not measured: no friction ramp test",
+    "lower_bound": null,
+    "lower_bound_motion": null,
+    "governing_motion": null
+   },
+   "screening_rank": {
+    "value": 0.1241,
+    "basis": "screening (tied estimate, lower bound)",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null,
+    "top_motion": "LB_right",
+    "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
+   },
+   "screening": {
+    "available": true,
+    "mu_req_per_motion": {
+     "flexion": 0.0367,
+     "extension": 0.0223,
+     "LB_right": 0.1241,
+     "LB_left": 0.1239,
+     "AR_left": 0.0645,
+     "AR_right": 0.0651
+    },
+    "mu_req_max": 0.1241,
+    "governing_motion": "LB_right",
+    "lower_bound": true,
+    "reason_none": null,
+    "tied_class": "[數值]/unstable-window"
+   },
+   "friction_mu03": {
+    "available": true,
+    "verdict": "pass",
+    "insertion_process": "process G",
+    "windows": {
+     "extension": {
+      "usable": true,
+      "eval_point": "ROM",
+      "posterior_mm": 0.34481845764293934,
+      "direction": "posterior",
+      "u_h_at_rom_mm": 0.34481867850531345,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     },
+     "flexion": {
+      "usable": true,
+      "eval_point": "1.5Nm",
+      "posterior_mm": -0.09104916630748845,
+      "direction": "anterior",
+      "u_h_at_rom_mm": 0.2202189617158034,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     }
+    }
+   },
+   "direct_test": {
+    "available": false,
+    "source_set": null,
+    "per_motion": {}
+   },
+   "repeated_motion": {
+    "source": null,
+    "complete": false,
+    "reason": "no repeated-motion run (only designs that passed the single motion were run)"
+   },
+   "computability": {
+    "screening": true,
+    "screening_coverage_run": false,
+    "friction_single_motion": true,
+    "direct_test": false,
+    "repeated_motion": false
+   },
+   "slip_profile": {
+    "flexion": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "extension": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "expulsion_demand_tied": {
+     "value": 0.1241,
+     "mode": "both faces (expulsion)",
+     "status": "ranking only (MURAMP 撤回; MUROOT: not the flexion/extension slip mode)"
+    }
+   },
+   "observation_tags": [
+    "screening ranks lateral bending highest (ranking only)"
+   ],
+   "hypotheses": {
+    "mechanism": [],
+    "redesign": [
+     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)"
+    ],
+    "basis": "hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated"
+   }
+  },
+  {
+   "design": "p173",
+   "family": "",
+   "d_mm": null,
+   "E_soft": 5.15,
+   "E_hard": 625.0,
+   "theta": 0.34,
+   "min_friction_coefficient": {
+    "value": null,
+    "basis": "not measured: no friction ramp test",
+    "lower_bound": null,
+    "lower_bound_motion": null,
+    "governing_motion": null
+   },
+   "screening_rank": {
+    "value": 0.1306,
+    "basis": "screening (tied estimate, lower bound)",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null,
+    "top_motion": "LB_right",
+    "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
+   },
+   "screening": {
+    "available": true,
+    "mu_req_per_motion": {
+     "flexion": 0.0377,
+     "extension": 0.0193,
+     "LB_right": 0.1306,
+     "LB_left": 0.1305,
+     "AR_left": 0.0786,
+     "AR_right": 0.0798
+    },
+    "mu_req_max": 0.1306,
+    "governing_motion": "LB_right",
+    "lower_bound": true,
+    "reason_none": null,
+    "tied_class": "[數值]/unstable-window"
+   },
+   "friction_mu03": {
+    "available": true,
+    "verdict": "pass",
+    "insertion_process": "process G",
+    "windows": {
+     "extension": {
+      "usable": true,
+      "eval_point": "ROM",
+      "posterior_mm": 0.4195897169632247,
+      "direction": "posterior",
+      "u_h_at_rom_mm": 0.41959000433912386,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     },
+     "flexion": {
+      "usable": true,
+      "eval_point": "1.5Nm",
+      "posterior_mm": -0.11568305578957211,
+      "direction": "anterior",
+      "u_h_at_rom_mm": 0.22075412320343243,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     }
+    }
+   },
+   "direct_test": {
+    "available": false,
+    "source_set": null,
+    "per_motion": {}
+   },
+   "repeated_motion": {
+    "source": null,
+    "complete": false,
+    "reason": "no repeated-motion run (only designs that passed the single motion were run)"
+   },
+   "computability": {
+    "screening": true,
+    "screening_coverage_run": false,
+    "friction_single_motion": true,
+    "direct_test": false,
+    "repeated_motion": false
+   },
+   "slip_profile": {
+    "flexion": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "extension": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "expulsion_demand_tied": {
+     "value": 0.1306,
+     "mode": "both faces (expulsion)",
+     "status": "ranking only (MURAMP 撤回; MUROOT: not the flexion/extension slip mode)"
+    }
+   },
+   "observation_tags": [
+    "screening ranks lateral bending highest (ranking only)"
+   ],
+   "hypotheses": {
+    "mechanism": [
+     "extension pushes the cage posteriorly (0.42 mm at the evaluation point; limit 0.55 mm): C3 rotates back and the posterior contact unloads"
+    ],
+    "redesign": [
+     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)",
+     "at the same distraction height: stiffer material near the contact faces, higher axial and bending stiffness, less height loss under 100 N (correlations -0.51, -0.45, -0.45, +0.45 with the extension posterior displacement)"
+    ],
+    "basis": "hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated"
+   }
+  },
+  {
+   "design": "p174",
+   "family": "",
+   "d_mm": null,
+   "E_soft": 5.15,
+   "E_hard": 625.0,
+   "theta": 0.34,
+   "min_friction_coefficient": {
+    "value": null,
+    "basis": "not measured: no friction ramp test",
+    "lower_bound": null,
+    "lower_bound_motion": null,
+    "governing_motion": null
+   },
+   "screening_rank": {
+    "value": 0.1503,
+    "basis": "screening (tied estimate)",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null,
+    "top_motion": "LB_right",
+    "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
+   },
+   "screening": {
+    "available": true,
+    "mu_req_per_motion": {
+     "flexion": 0.041,
+     "extension": 0.0143,
+     "LB_right": 0.1503,
+     "LB_left": 0.1498,
+     "AR_left": 0.068,
+     "AR_right": 0.0683
+    },
+    "mu_req_max": 0.1503,
+    "governing_motion": "LB_right",
+    "lower_bound": false,
+    "reason_none": null,
+    "tied_class": "DESIGN/dislocation-friction"
+   },
+   "friction_mu03": {
+    "available": true,
+    "verdict": "fail",
+    "insertion_process": "process G",
+    "windows": {
+     "extension": {
+      "usable": true,
+      "eval_point": "ROM",
+      "posterior_mm": 0.5936842032219121,
+      "direction": "posterior",
+      "u_h_at_rom_mm": 0.5936850479322492,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     },
+     "flexion": {
+      "usable": true,
+      "eval_point": "1.5Nm",
+      "posterior_mm": -0.11764445079702084,
+      "direction": "anterior",
+      "u_h_at_rom_mm": 0.2831003865512177,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     }
+    }
+   },
+   "direct_test": {
+    "available": false,
+    "source_set": null,
+    "per_motion": {}
+   },
+   "repeated_motion": {
+    "source": null,
+    "complete": false,
+    "reason": "no repeated-motion run (only designs that passed the single motion were run)"
+   },
+   "computability": {
+    "screening": true,
+    "screening_coverage_run": false,
+    "friction_single_motion": true,
+    "direct_test": false,
+    "repeated_motion": false
+   },
+   "slip_profile": {
+    "flexion": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "extension": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "expulsion_demand_tied": {
+     "value": 0.1503,
+     "mode": "both faces (expulsion)",
+     "status": "ranking only (MURAMP 撤回; MUROOT: not the flexion/extension slip mode)"
+    }
+   },
+   "observation_tags": [
+    "screening ranks lateral bending highest (ranking only)"
+   ],
+   "hypotheses": {
+    "mechanism": [
+     "extension pushes the cage posteriorly (0.59 mm at the evaluation point; limit 0.55 mm): C3 rotates back and the posterior contact unloads"
+    ],
+    "redesign": [
+     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)",
+     "at the same distraction height: stiffer material near the contact faces, higher axial and bending stiffness, less height loss under 100 N (correlations -0.51, -0.45, -0.45, +0.45 with the extension posterior displacement)"
+    ],
+    "basis": "hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated"
+   }
+  },
+  {
+   "design": "p175",
+   "family": "",
+   "d_mm": null,
+   "E_soft": 5.15,
+   "E_hard": 625.0,
+   "theta": 0.34,
+   "min_friction_coefficient": {
+    "value": null,
+    "basis": "not measured: no friction ramp test",
+    "lower_bound": null,
+    "lower_bound_motion": null,
+    "governing_motion": null
+   },
+   "screening_rank": {
+    "value": 0.1477,
+    "basis": "screening (tied estimate)",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null,
+    "top_motion": "LB_right",
+    "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
+   },
+   "screening": {
+    "available": true,
+    "mu_req_per_motion": {
+     "flexion": 0.0405,
+     "extension": 0.0168,
+     "LB_right": 0.1477,
+     "LB_left": 0.1475,
+     "AR_left": 0.0666,
+     "AR_right": 0.0672
+    },
+    "mu_req_max": 0.1477,
+    "governing_motion": "LB_right",
+    "lower_bound": false,
+    "reason_none": null,
+    "tied_class": "DESIGN/dislocation-friction"
+   },
+   "friction_mu03": {
+    "available": true,
+    "verdict": "fail",
+    "insertion_process": "process G",
+    "windows": {
+     "extension": {
+      "usable": true,
+      "eval_point": "ROM",
+      "posterior_mm": 0.6442815576716003,
+      "direction": "posterior",
+      "u_h_at_rom_mm": 0.6442817379625081,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     },
+     "flexion": {
+      "usable": true,
+      "eval_point": "1.5Nm",
+      "posterior_mm": -0.14548569334330078,
+      "direction": "anterior",
+      "u_h_at_rom_mm": 0.2859976896121905,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     }
+    }
+   },
+   "direct_test": {
+    "available": false,
+    "source_set": null,
+    "per_motion": {}
+   },
+   "repeated_motion": {
+    "source": null,
+    "complete": false,
+    "reason": "no repeated-motion run (only designs that passed the single motion were run)"
+   },
+   "computability": {
+    "screening": true,
+    "screening_coverage_run": false,
+    "friction_single_motion": true,
+    "direct_test": false,
+    "repeated_motion": false
+   },
+   "slip_profile": {
+    "flexion": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "extension": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "expulsion_demand_tied": {
+     "value": 0.1477,
+     "mode": "both faces (expulsion)",
+     "status": "ranking only (MURAMP 撤回; MUROOT: not the flexion/extension slip mode)"
+    }
+   },
+   "observation_tags": [
+    "screening ranks lateral bending highest (ranking only)"
+   ],
+   "hypotheses": {
+    "mechanism": [
+     "extension pushes the cage posteriorly (0.64 mm at the evaluation point; limit 0.55 mm): C3 rotates back and the posterior contact unloads"
+    ],
+    "redesign": [
+     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)",
+     "at the same distraction height: stiffer material near the contact faces, higher axial and bending stiffness, less height loss under 100 N (correlations -0.51, -0.45, -0.45, +0.45 with the extension posterior displacement)"
+    ],
+    "basis": "hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated"
+   }
+  },
+  {
+   "design": "p176",
+   "family": "",
+   "d_mm": null,
+   "E_soft": 5.15,
+   "E_hard": 625.0,
+   "theta": 0.34,
+   "min_friction_coefficient": {
+    "value": null,
+    "basis": "not measured: no friction ramp test",
+    "lower_bound": null,
+    "lower_bound_motion": null,
+    "governing_motion": null
+   },
+   "screening_rank": {
+    "value": 0.1477,
+    "basis": "screening (tied estimate)",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null,
+    "top_motion": "LB_right",
+    "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
+   },
+   "screening": {
+    "available": true,
+    "mu_req_per_motion": {
+     "flexion": 0.0406,
+     "extension": 0.0172,
+     "LB_right": 0.1477,
+     "LB_left": 0.1475,
+     "AR_left": 0.0662,
+     "AR_right": 0.0668
+    },
+    "mu_req_max": 0.1477,
+    "governing_motion": "LB_right",
+    "lower_bound": false,
+    "reason_none": null,
+    "tied_class": "[觀測]/friction-not-run"
+   },
+   "friction_mu03": {
+    "available": false,
+    "verdict": null,
+    "insertion_process": null,
+    "windows": {}
+   },
+   "direct_test": {
+    "available": false,
+    "source_set": null,
+    "per_motion": {}
+   },
+   "repeated_motion": {
+    "source": null,
+    "complete": false,
+    "reason": "no repeated-motion run (only designs that passed the single motion were run)"
+   },
+   "computability": {
+    "screening": true,
+    "screening_coverage_run": false,
+    "friction_single_motion": false,
+    "direct_test": false,
+    "repeated_motion": false
+   },
+   "slip_profile": {
+    "flexion": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "extension": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "expulsion_demand_tied": {
+     "value": 0.1477,
+     "mode": "both faces (expulsion)",
+     "status": "ranking only (MURAMP 撤回; MUROOT: not the flexion/extension slip mode)"
+    }
+   },
+   "observation_tags": [
+    "screening ranks lateral bending highest (ranking only)"
+   ],
+   "hypotheses": {
+    "mechanism": [],
+    "redesign": [
+     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)"
+    ],
+    "basis": "hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated"
+   }
+  },
+  {
+   "design": "p177",
+   "family": "",
+   "d_mm": null,
+   "E_soft": 5.15,
+   "E_hard": 625.0,
+   "theta": 0.34,
+   "min_friction_coefficient": {
+    "value": null,
+    "basis": "not measured: no friction ramp test",
+    "lower_bound": null,
+    "lower_bound_motion": null,
+    "governing_motion": null
+   },
+   "screening_rank": {
+    "value": 0.1687,
+    "basis": "screening (tied estimate, lower bound)",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null,
+    "top_motion": "LB_right",
+    "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
+   },
+   "screening": {
+    "available": true,
+    "mu_req_per_motion": {
+     "flexion": 0.0287,
+     "extension": 0.0222,
+     "LB_right": 0.1687,
+     "LB_left": 0.1678,
+     "AR_left": 0.1093,
+     "AR_right": 0.1157
+    },
+    "mu_req_max": 0.1687,
+    "governing_motion": "LB_right",
+    "lower_bound": true,
+    "reason_none": null,
+    "tied_class": "DESIGN/compression-sustained"
+   },
+   "friction_mu03": {
+    "available": true,
+    "verdict": "open",
+    "insertion_process": "process G",
+    "windows": {
+     "extension": {
+      "usable": true,
+      "eval_point": "ROM",
+      "posterior_mm": 0.3552421747073939,
+      "direction": "posterior",
+      "u_h_at_rom_mm": 0.3552421773427901,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     }
+    }
+   },
+   "direct_test": {
+    "available": false,
+    "source_set": null,
+    "per_motion": {}
+   },
+   "repeated_motion": {
+    "source": null,
+    "complete": false,
+    "reason": "no repeated-motion run (only designs that passed the single motion were run)"
+   },
+   "computability": {
+    "screening": true,
+    "screening_coverage_run": false,
+    "friction_single_motion": false,
+    "direct_test": false,
+    "repeated_motion": false
+   },
+   "slip_profile": {
+    "flexion": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "extension": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "expulsion_demand_tied": {
+     "value": 0.1687,
+     "mode": "both faces (expulsion)",
+     "status": "ranking only (MURAMP 撤回; MUROOT: not the flexion/extension slip mode)"
+    }
+   },
+   "observation_tags": [
+    "screening ranks lateral bending highest (ranking only)"
+   ],
+   "hypotheses": {
+    "mechanism": [],
+    "redesign": [
+     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)"
+    ],
+    "basis": "hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated"
+   }
+  },
+  {
+   "design": "p178",
+   "family": "",
+   "d_mm": null,
+   "E_soft": 5.15,
+   "E_hard": 625.0,
+   "theta": 0.34,
+   "min_friction_coefficient": {
+    "value": null,
+    "basis": "not measured: no friction ramp test",
+    "lower_bound": null,
+    "lower_bound_motion": null,
+    "governing_motion": null
+   },
+   "screening_rank": {
+    "value": 0.1752,
+    "basis": "screening (tied estimate, lower bound)",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null,
+    "top_motion": "LB_right",
+    "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
+   },
+   "screening": {
+    "available": true,
+    "mu_req_per_motion": {
+     "flexion": 0.0381,
+     "extension": 0.0377,
+     "LB_right": 0.1752,
+     "LB_left": 0.1745,
+     "AR_left": 0.1152,
+     "AR_right": 0.1161
+    },
+    "mu_req_max": 0.1752,
+    "governing_motion": "LB_right",
+    "lower_bound": true,
+    "reason_none": null,
+    "tied_class": "DESIGN/compression-sustained"
+   },
+   "friction_mu03": {
+    "available": true,
+    "verdict": "open",
+    "insertion_process": "process G",
+    "windows": {
+     "extension": {
+      "usable": true,
+      "eval_point": "ROM",
+      "posterior_mm": 0.430961038708629,
+      "direction": "posterior",
+      "u_h_at_rom_mm": 0.43096141149997774,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     }
+    }
+   },
+   "direct_test": {
+    "available": false,
+    "source_set": null,
+    "per_motion": {}
+   },
+   "repeated_motion": {
+    "source": null,
+    "complete": false,
+    "reason": "no repeated-motion run (only designs that passed the single motion were run)"
+   },
+   "computability": {
+    "screening": true,
+    "screening_coverage_run": false,
+    "friction_single_motion": false,
+    "direct_test": false,
+    "repeated_motion": false
+   },
+   "slip_profile": {
+    "flexion": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "extension": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "expulsion_demand_tied": {
+     "value": 0.1752,
+     "mode": "both faces (expulsion)",
+     "status": "ranking only (MURAMP 撤回; MUROOT: not the flexion/extension slip mode)"
+    }
+   },
+   "observation_tags": [
+    "screening ranks lateral bending highest (ranking only)"
+   ],
+   "hypotheses": {
+    "mechanism": [
+     "extension pushes the cage posteriorly (0.43 mm at the evaluation point; limit 0.55 mm): C3 rotates back and the posterior contact unloads"
+    ],
+    "redesign": [
+     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)",
+     "at the same distraction height: stiffer material near the contact faces, higher axial and bending stiffness, less height loss under 100 N (correlations -0.51, -0.45, -0.45, +0.45 with the extension posterior displacement)"
+    ],
+    "basis": "hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated"
+   }
+  },
+  {
+   "design": "p179",
+   "family": "",
+   "d_mm": null,
+   "E_soft": 5.15,
+   "E_hard": 625.0,
+   "theta": 0.34,
+   "min_friction_coefficient": {
+    "value": null,
+    "basis": "not measured: no friction ramp test",
+    "lower_bound": null,
+    "lower_bound_motion": null,
+    "governing_motion": null
+   },
+   "screening_rank": {
+    "value": 0.1417,
+    "basis": "screening (tied estimate)",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null,
+    "top_motion": "LB_right",
+    "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
+   },
+   "screening": {
+    "available": true,
+    "mu_req_per_motion": {
+     "flexion": 0.0199,
+     "extension": 0.0171,
+     "LB_right": 0.1417,
+     "LB_left": 0.1412,
+     "AR_left": 0.0263,
+     "AR_right": 0.0267
+    },
+    "mu_req_max": 0.1417,
+    "governing_motion": "LB_right",
+    "lower_bound": false,
+    "reason_none": null,
+    "tied_class": "[觀測]/friction-not-run"
+   },
+   "friction_mu03": {
+    "available": false,
+    "verdict": null,
+    "insertion_process": null,
+    "windows": {}
+   },
+   "direct_test": {
+    "available": false,
+    "source_set": null,
+    "per_motion": {}
+   },
+   "repeated_motion": {
+    "source": null,
+    "complete": false,
+    "reason": "no repeated-motion run (only designs that passed the single motion were run)"
+   },
+   "computability": {
+    "screening": true,
+    "screening_coverage_run": false,
+    "friction_single_motion": false,
+    "direct_test": false,
+    "repeated_motion": false
+   },
+   "slip_profile": {
+    "flexion": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "extension": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "expulsion_demand_tied": {
+     "value": 0.1417,
+     "mode": "both faces (expulsion)",
+     "status": "ranking only (MURAMP 撤回; MUROOT: not the flexion/extension slip mode)"
+    }
+   },
+   "observation_tags": [
+    "screening ranks lateral bending highest (ranking only)"
+   ],
+   "hypotheses": {
+    "mechanism": [],
+    "redesign": [
+     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)"
+    ],
+    "basis": "hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated"
+   }
+  },
+  {
+   "design": "p180",
+   "family": "",
+   "d_mm": null,
+   "E_soft": 5.15,
+   "E_hard": 625.0,
+   "theta": 0.34,
+   "min_friction_coefficient": {
+    "value": null,
+    "basis": "not measured: no friction ramp test",
+    "lower_bound": null,
+    "lower_bound_motion": null,
+    "governing_motion": null
+   },
+   "screening_rank": {
+    "value": 0.1618,
+    "basis": "screening (tied estimate, lower bound)",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null,
+    "top_motion": "LB_right",
+    "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
+   },
+   "screening": {
+    "available": true,
+    "mu_req_per_motion": {
+     "flexion": 0.0309,
+     "extension": 0.0226,
+     "LB_right": 0.1618,
+     "LB_left": 0.1611,
+     "AR_left": 0.0872,
+     "AR_right": 0.0862
+    },
+    "mu_req_max": 0.1618,
+    "governing_motion": "LB_right",
+    "lower_bound": true,
+    "reason_none": null,
+    "tied_class": "DESIGN/compression-sustained"
+   },
+   "friction_mu03": {
+    "available": true,
+    "verdict": "open",
+    "insertion_process": "process G",
+    "windows": {
+     "extension": {
+      "usable": true,
+      "eval_point": "ROM",
+      "posterior_mm": 0.40482568086086224,
+      "direction": "posterior",
+      "u_h_at_rom_mm": 0.4048260567654941,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     }
+    }
+   },
+   "direct_test": {
+    "available": false,
+    "source_set": null,
+    "per_motion": {}
+   },
+   "repeated_motion": {
+    "source": null,
+    "complete": false,
+    "reason": "no repeated-motion run (only designs that passed the single motion were run)"
+   },
+   "computability": {
+    "screening": true,
+    "screening_coverage_run": false,
+    "friction_single_motion": false,
+    "direct_test": false,
+    "repeated_motion": false
+   },
+   "slip_profile": {
+    "flexion": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "extension": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "expulsion_demand_tied": {
+     "value": 0.1618,
+     "mode": "both faces (expulsion)",
+     "status": "ranking only (MURAMP 撤回; MUROOT: not the flexion/extension slip mode)"
+    }
+   },
+   "observation_tags": [
+    "screening ranks lateral bending highest (ranking only)"
+   ],
+   "hypotheses": {
+    "mechanism": [
+     "extension pushes the cage posteriorly (0.40 mm at the evaluation point; limit 0.55 mm): C3 rotates back and the posterior contact unloads"
+    ],
+    "redesign": [
+     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)",
+     "at the same distraction height: stiffer material near the contact faces, higher axial and bending stiffness, less height loss under 100 N (correlations -0.51, -0.45, -0.45, +0.45 with the extension posterior displacement)"
+    ],
+    "basis": "hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated"
+   }
+  },
+  {
+   "design": "p181",
+   "family": "",
+   "d_mm": null,
+   "E_soft": 5.15,
+   "E_hard": 625.0,
+   "theta": 0.34,
+   "min_friction_coefficient": {
+    "value": null,
+    "basis": "not measured: no friction ramp test",
+    "lower_bound": null,
+    "lower_bound_motion": null,
+    "governing_motion": null
+   },
+   "screening_rank": {
+    "value": 0.1721,
+    "basis": "screening (tied estimate, lower bound)",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null,
+    "top_motion": "LB_right",
+    "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
+   },
+   "screening": {
+    "available": true,
+    "mu_req_per_motion": {
+     "flexion": 0.0352,
+     "extension": 0.0268,
+     "LB_right": 0.1721,
+     "LB_left": 0.171,
+     "AR_left": 0.0909,
+     "AR_right": 0.0983
+    },
+    "mu_req_max": 0.1721,
+    "governing_motion": "LB_right",
+    "lower_bound": true,
+    "reason_none": null,
+    "tied_class": "DESIGN/compression-sustained"
+   },
+   "friction_mu03": {
+    "available": true,
+    "verdict": "open",
+    "insertion_process": "process G",
+    "windows": {
+     "extension": {
+      "usable": true,
+      "eval_point": "ROM",
+      "posterior_mm": 0.4655355530611279,
+      "direction": "posterior",
+      "u_h_at_rom_mm": 0.4655359241856832,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     }
+    }
+   },
+   "direct_test": {
+    "available": false,
+    "source_set": null,
+    "per_motion": {}
+   },
+   "repeated_motion": {
+    "source": null,
+    "complete": false,
+    "reason": "no repeated-motion run (only designs that passed the single motion were run)"
+   },
+   "computability": {
+    "screening": true,
+    "screening_coverage_run": false,
+    "friction_single_motion": false,
+    "direct_test": false,
+    "repeated_motion": false
+   },
+   "slip_profile": {
+    "flexion": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "extension": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "expulsion_demand_tied": {
+     "value": 0.1721,
+     "mode": "both faces (expulsion)",
+     "status": "ranking only (MURAMP 撤回; MUROOT: not the flexion/extension slip mode)"
+    }
+   },
+   "observation_tags": [
+    "screening ranks lateral bending highest (ranking only)"
+   ],
+   "hypotheses": {
+    "mechanism": [
+     "extension pushes the cage posteriorly (0.47 mm at the evaluation point; limit 0.55 mm): C3 rotates back and the posterior contact unloads"
+    ],
+    "redesign": [
+     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)",
+     "at the same distraction height: stiffer material near the contact faces, higher axial and bending stiffness, less height loss under 100 N (correlations -0.51, -0.45, -0.45, +0.45 with the extension posterior displacement)"
+    ],
+    "basis": "hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated"
+   }
+  },
+  {
+   "design": "p182",
+   "family": "",
+   "d_mm": null,
+   "E_soft": 5.15,
+   "E_hard": 625.0,
+   "theta": 0.34,
+   "min_friction_coefficient": {
+    "value": null,
+    "basis": "not measured: no friction ramp test",
+    "lower_bound": null,
+    "lower_bound_motion": null,
+    "governing_motion": null
+   },
+   "screening_rank": {
+    "value": 0.1462,
+    "basis": "screening (tied estimate, lower bound)",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null,
+    "top_motion": "LB_left",
+    "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
+   },
+   "screening": {
+    "available": true,
+    "mu_req_per_motion": {
+     "flexion": 0.0339,
+     "extension": 0.0308,
+     "LB_right": 0.0778,
+     "LB_left": 0.1462,
+     "AR_left": 0.0335,
+     "AR_right": 0.0409
+    },
+    "mu_req_max": 0.1462,
+    "governing_motion": "LB_left",
+    "lower_bound": true,
+    "reason_none": null,
+    "tied_class": "DESIGN/compression-sustained"
+   },
+   "friction_mu03": {
+    "available": false,
+    "verdict": null,
+    "insertion_process": null,
+    "windows": {}
+   },
+   "direct_test": {
+    "available": false,
+    "source_set": null,
+    "per_motion": {}
+   },
+   "repeated_motion": {
+    "source": null,
+    "complete": false,
+    "reason": "no repeated-motion run (only designs that passed the single motion were run)"
+   },
+   "computability": {
+    "screening": true,
+    "screening_coverage_run": false,
+    "friction_single_motion": false,
+    "direct_test": false,
+    "repeated_motion": false
+   },
+   "slip_profile": {
+    "flexion": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "extension": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "expulsion_demand_tied": {
+     "value": 0.1462,
+     "mode": "both faces (expulsion)",
+     "status": "ranking only (MURAMP 撤回; MUROOT: not the flexion/extension slip mode)"
+    }
+   },
+   "observation_tags": [
+    "screening ranks lateral bending highest (ranking only)"
+   ],
+   "hypotheses": {
+    "mechanism": [],
+    "redesign": [
+     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)"
+    ],
+    "basis": "hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated"
+   }
+  },
+  {
+   "design": "p183",
+   "family": "",
+   "d_mm": null,
+   "E_soft": 5.15,
+   "E_hard": 625.0,
+   "theta": 0.34,
+   "min_friction_coefficient": {
+    "value": null,
+    "basis": "not measured: no friction ramp test",
+    "lower_bound": null,
+    "lower_bound_motion": null,
+    "governing_motion": null
+   },
+   "screening_rank": {
+    "value": 0.1265,
+    "basis": "screening (tied estimate, lower bound)",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null,
+    "top_motion": "LB_left",
+    "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
+   },
+   "screening": {
+    "available": true,
+    "mu_req_per_motion": {
+     "flexion": 0.074,
+     "extension": 0.0215,
+     "LB_right": 0.126,
+     "LB_left": 0.1265,
+     "AR_left": 0.0478,
+     "AR_right": 0.048
+    },
+    "mu_req_max": 0.1265,
+    "governing_motion": "LB_left",
+    "lower_bound": true,
+    "reason_none": null,
+    "tied_class": "DESIGN/compression-peak"
+   },
+   "friction_mu03": {
+    "available": false,
+    "verdict": null,
+    "insertion_process": null,
+    "windows": {}
+   },
+   "direct_test": {
+    "available": false,
+    "source_set": null,
+    "per_motion": {}
+   },
+   "repeated_motion": {
+    "source": null,
+    "complete": false,
+    "reason": "no repeated-motion run (only designs that passed the single motion were run)"
+   },
+   "computability": {
+    "screening": true,
+    "screening_coverage_run": false,
+    "friction_single_motion": false,
+    "direct_test": false,
+    "repeated_motion": false
+   },
+   "slip_profile": {
+    "flexion": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "extension": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "expulsion_demand_tied": {
+     "value": 0.1265,
+     "mode": "both faces (expulsion)",
+     "status": "ranking only (MURAMP 撤回; MUROOT: not the flexion/extension slip mode)"
+    }
+   },
+   "observation_tags": [
+    "screening ranks lateral bending highest (ranking only)"
+   ],
+   "hypotheses": {
+    "mechanism": [],
+    "redesign": [
+     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)"
+    ],
+    "basis": "hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated"
+   }
+  },
+  {
+   "design": "p184",
+   "family": "",
+   "d_mm": null,
+   "E_soft": 5.15,
+   "E_hard": 625.0,
+   "theta": 0.34,
+   "min_friction_coefficient": {
+    "value": null,
+    "basis": "not measured: no friction ramp test",
+    "lower_bound": null,
+    "lower_bound_motion": null,
+    "governing_motion": null
+   },
+   "screening_rank": {
+    "value": 0.1335,
+    "basis": "screening (tied estimate, lower bound)",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null,
+    "top_motion": "LB_left",
+    "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
+   },
+   "screening": {
+    "available": true,
+    "mu_req_per_motion": {
+     "flexion": 0.0771,
+     "extension": 0.0245,
+     "LB_right": 0.1311,
+     "LB_left": 0.1335,
+     "AR_left": 0.0598,
+     "AR_right": 0.0606
+    },
+    "mu_req_max": 0.1335,
+    "governing_motion": "LB_left",
+    "lower_bound": true,
+    "reason_none": null,
+    "tied_class": "DESIGN/compression-peak"
+   },
+   "friction_mu03": {
+    "available": true,
+    "verdict": "fail",
+    "insertion_process": "process G",
+    "windows": {
+     "extension": {
+      "usable": true,
+      "eval_point": "ROM",
+      "posterior_mm": 0.5811343796792279,
+      "direction": "posterior",
+      "u_h_at_rom_mm": 0.5811361489836224,
+      "mu": 0.3,
+      "change_vs_mu035_mm": null,
+      "fallback": null
+     }
+    }
+   },
+   "direct_test": {
+    "available": false,
+    "source_set": null,
+    "per_motion": {}
+   },
+   "repeated_motion": {
+    "source": null,
+    "complete": false,
+    "reason": "no repeated-motion run (only designs that passed the single motion were run)"
+   },
+   "computability": {
+    "screening": true,
+    "screening_coverage_run": false,
+    "friction_single_motion": true,
+    "direct_test": false,
+    "repeated_motion": false
+   },
+   "slip_profile": {
+    "flexion": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "extension": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "expulsion_demand_tied": {
+     "value": 0.1335,
+     "mode": "both faces (expulsion)",
+     "status": "ranking only (MURAMP 撤回; MUROOT: not the flexion/extension slip mode)"
+    }
+   },
+   "observation_tags": [
+    "screening ranks lateral bending highest (ranking only)"
+   ],
+   "hypotheses": {
+    "mechanism": [
+     "extension pushes the cage posteriorly (0.58 mm at the evaluation point; limit 0.55 mm): C3 rotates back and the posterior contact unloads"
+    ],
+    "redesign": [
+     "raise the distraction height (rank correlation with the tied ranking value -0.99 inside a family; a ranking statement, not a friction coefficient)",
+     "at the same distraction height: stiffer material near the contact faces, higher axial and bending stiffness, less height loss under 100 N (correlations -0.51, -0.45, -0.45, +0.45 with the extension posterior displacement)"
+    ],
+    "basis": "hypotheses from the row numbers and docs/DESIGN_PRINCIPLES.md (correlations at the same distraction height, not causes); no redesign was simulated"
+   }
+  },
+  {
+   "design": "p185",
+   "family": "",
+   "d_mm": null,
+   "E_soft": 5.15,
+   "E_hard": 625.0,
+   "theta": 0.34,
+   "min_friction_coefficient": {
+    "value": null,
+    "basis": "not measured: no friction ramp test",
+    "lower_bound": null,
+    "lower_bound_motion": null,
+    "governing_motion": null
+   },
+   "screening_rank": {
+    "value": 0.1337,
+    "basis": "screening (tied estimate)",
+    "direct_lower_bound": null,
+    "below_direct_lower_bound": null,
+    "top_motion": "LB_left",
+    "status": "ranking only (tied estimate; not a minimum friction coefficient; pending item 64 甲')"
+   },
+   "screening": {
+    "available": true,
+    "mu_req_per_motion": {
+     "flexion": 0.077,
+     "extension": 0.025,
+     "LB_right": 0.1332,
+     "LB_left": 0.1337,
+     "AR_left": 0.0598,
+     "AR_right": 0.0607
+    },
+    "mu_req_max": 0.1337,
+    "governing_motion": "LB_left",
+    "lower_bound": false,
+    "reason_none": null,
+    "tied_class": "DESIGN/compression-peak"
+   },
+   "friction_mu03": {
+    "available": false,
+    "verdict": null,
+    "insertion_process": null,
+    "windows": {}
+   },
+   "direct_test": {
+    "available": false,
+    "source_set": null,
+    "per_motion": {}
+   },
+   "repeated_motion": {
+    "source": null,
+    "complete": false,
+    "reason": "no repeated-motion run (only designs that passed the single motion were run)"
+   },
+   "computability": {
+    "screening": true,
+    "screening_coverage_run": false,
+    "friction_single_motion": false,
+    "direct_test": false,
+    "repeated_motion": false
+   },
+   "slip_profile": {
+    "flexion": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "extension": {
+     "read_at": null,
+     "utilisation_top": {
+      "value": null,
+      "mode": "one-face slip at the C3 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_bottom": {
+      "value": null,
+      "mode": "one-face slip at the C4 face",
+      "status": "not validated (SLIPVEC2 rule 3 not passed)"
+     },
+     "utilisation_both": {
+      "value": null,
+      "mode": "both faces (expulsion)",
+      "status": "not validated (SLIPVEC2 rule 2 not passed)"
+     },
+     "slipping_area_top": null,
+     "slipping_area_bottom": null,
+     "contact_area_top": null,
+     "contact_area_bottom": null,
+     "onset_mode": {
+      "value": null,
+      "status": null
+     }
+    },
+    "expulsion_demand_tied": {
+     "value": 0.1337,
+     "mode": "both faces (expulsion)",
+     "status": "ranking only (MURAMP 撤回; MUROOT: not the flexion/extension slip mode)"
+    }
+   },
+   "observation_tags": [
+    "screening ranks lateral bending highest (ranking only)"
    ],
    "hypotheses": {
     "mechanism": [],
