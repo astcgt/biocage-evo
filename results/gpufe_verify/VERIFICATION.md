@@ -241,6 +241,19 @@ miss of this size, and the registered check tests whether it is enough.
   Three of the seven forecasts of this line were wrong (no unsafe settle; no guard exceeded; "passed" at about 0.7). The 15 sealed designs are
   still untouched. Audit: `v2/GPUFE_SCREEN2_CONCLUSION_AUDIT.md`.
 
+**Look at the running slide (`v2/GPUFE_SLIDE_PREREGISTRATION.md`, registered and read 2026-12-26): NOT PASSED; no visible effect.**
+- Question: in the extension window of p003, does a smaller increment in the slide or another friction anchor remove the under-read? Eight runs
+  from the stored state of the registered full run at t 3.5 (the resumed base equals the full run within 0.0002 mm), each one job of the shared
+  scheduler. The design was chosen after its answer was known: this is a look for a cause, not a test.
+- Posterior displacement at the range-of-motion point: base 0.368 mm; must points every 0.001, 0.0005, 0.00025 from t 3.60: 0.358, 0.365,
+  0.379 mm; anchor `return_map_law`: 0.368 mm; both: 0.360 mm; FEBio 0.813 mm. No setting moves the read-out by more than 0.011 mm (below the
+  expanded uncertainty 0.031 mm of the platform); the under-read stays 0.433 to 0.454 mm. The control design p038 moved 0.0004 mm.
+- By the rule frozen in the registration the screen line ends here: no further setting is tried on this question, no new screen rule, the 15
+  sealed designs untouched. The cause of the under-read is not known. Not said: that the cause is not the time discretisation or the anchor
+  (three increment sizes and one anchor, from t 3.5 on only), or that FEBio's slide speed is right (no FEBio run was made). Two of the seven
+  forecasts of this line were wrong (a rising series with smaller increments; an under-read between 0.15 and 0.40 mm at the finest increment).
+  Audit: `v2/GPUFE_SLIDE_CONCLUSION_AUDIT.md`.
+
 **What this section does not say.** It does not say that any item of the plan has passed or changed its state. Development numbers are not used to
 rank a design or to give a verdict.
 
