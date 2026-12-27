@@ -157,7 +157,7 @@ row with the earliest committed version of the plan); the wording "below the dec
 
 **Later work (not started; only a new decision of the PI starts it).** Items V5, V6, V10, V12, V13, V14, V16, V18, V20, V21, V23 were not finished and stay as possible later work that only a new decision of the PI starts. The nearest step would be a registered check of a sub-stepped first increment of the release step, with FEBio's own dependence on that increment measured beside it.
 
-## After the closing: reopened work (2026-12-24 and 2026-12-25; development, and two registered checks that are running)
+## After the closing: reopened work (2026-12-24 to 2026-12-28; development and registered checks; the two screen checks and the look at the slide ended NOT PASSED; the PI closed the screen line on 2026-12-28)
 
 This section adds to the record. It changes nothing above it: the status file, the count sentence, the closing sentence and the state of every
 item are as they were on 2026-12-24. The solver is not verified. Restriction R04 stays.
