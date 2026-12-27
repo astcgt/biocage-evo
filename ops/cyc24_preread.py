@@ -23,10 +23,12 @@ Short re-read of that audit (item D-20261228-19), third part. A cut leg whose lo
 leg the registration itself says does not count: neither the read nor a list of files can tell "never counted" from "emptied afterwards".
 So for every started leg that is not a gated leg the check now calls the read program's own leg_mechanism (it reads the leg's records and
 logs; its copy of the C3 log goes to a temporary folder outside the project) and looks whether the leg's logs hold anything. A leg the read
-would NOT count (a mechanism check fails, a log is empty, a file is absent) makes the answer NOT OK until a person has looked and has
-written the reason into human_study/al_v2/gap_1208/cyc24_preread_ack_<design>_<leg>.txt (40 characters or more): then the leg is printed
-as LOOKED AT with the first line of that file and no longer counts. A start mark that is gone cannot be acknowledged (put it back from
-the lane log's start line). Nothing of run A or of a gated leg can be acknowledged.
+would NOT count because a mechanism check fails or a log is empty makes the answer NOT OK until a person has looked and has written the
+reason into human_study/al_v2/gap_1208/cyc24_preread_ack_<design>_<leg>.txt (40 characters or more): then the leg is printed as LOOKED AT
+with the first line of that file and those lines no longer count. An ABSENT file of a started leg can NOT be acknowledged (same day, before
+any use: a written note must not clear the very case of item D-20261228-12, a deleted file that turns "over the limit" into a pass; it
+stays NOT OK until the file is back or the read program itself gives at most 沒有答案 for it, pending item 109). The same holds for a
+start mark that is gone (put it back from the lane log's start line) and for everything of run A or of a gated leg.
 Call it on the day of the read, BEFORE `python3 ops/cyc24_read.py`; go on only when it prints PREREAD OK.
 main(root) is for the property test (a stand-in tree; the registered program's own short list, which knows no root, is left out there).
 usage: python3 ops/cyc24_preread.py        exit 0 = every input is there, exit 1 = something is absent (listed)
@@ -126,17 +128,16 @@ def main(root=None):
                 for f in sm: print(f"   started leg {l}: start mark absent"); print('      ABSENT', os.path.relpath(f, P))
                 bad += len(sm); continue
             mark = [f for f in sm if os.path.basename(f).startswith('started_at_')]; sm = [f for f in sm if f not in mark]
-            look = ['absent: ' + os.path.relpath(f, P) for f in sm]
-            look += ['empty: ' + os.path.relpath(f, P) for f in sf if os.path.basename(f) in R.LOGS + ('case.log',) and os.path.isfile(f) and os.path.getsize(f) == 0]
-            try: look += ['mechanism check fails: ' + c for c, v in (R.leg_mechanism(p, l, root).get('checks') or {}).items() if not v]
+            look = ['empty: ' + os.path.relpath(f, P) for f in sf if os.path.basename(f) in R.LOGS + ('case.log',) and os.path.isfile(f) and os.path.getsize(f) == 0]
+            try: look += ['mechanism check fails: ' + c for c, v in (R.leg_mechanism(p, l, root).get('checks') or {}).items() if not v] if not sm else []   # with a file absent the checks fail for that reason: the absent file is the line
             except Exception as e: look.append('mechanism could not be evaluated: %s: %s' % (type(e).__name__, str(e)[:120]))
             ack = os.path.join(P, 'human_study/al_v2/gap_1208/cyc24_preread_ack_%s_%s.txt' % (p, l)); note = open(ack, errors='ignore').read().strip() if os.path.isfile(ack) else ''
             seen = bool(look) and len(note) >= 40
-            print(f"   started leg {l} that is not a gated leg: {len(sf)} files the read takes from it; the read would count it: {not look}"
+            print(f"   started leg {l} that is not a gated leg: {len(sf)} files the read takes from it, absent {len(sm)}; the read would count it: {not look and not sm}"
                   + (f"; LOOKED AT ({os.path.relpath(ack, P)}): {note.splitlines()[0][:120]}" if seen else ''))
-            for f in mark: print('      ABSENT', os.path.relpath(f, P))
+            for f in mark + sm: print('      ABSENT', os.path.relpath(f, P))
             for x in look: print('      ' + ('(looked at) ' if seen else 'LOOK ') + x)
-            bad += len(mark) + (0 if seen else len(look))
+            bad += len(mark) + len(sm) + (0 if seen else len(look))
     print('PREREAD OK' if not bad else f'PREREAD NOT OK ({bad})'); return 1 if bad else 0
 
 
