@@ -29,7 +29,7 @@ import numpy as np
 
 EVO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(EVO, 'ops'))
-RULE = '2026-12-28e'
+RULE = '2026-12-28f'
 INFORMED_KIND = 'lay_medium_one_lesson'
 CROWDED_MIN, CROWDED_SHARE = 3, 1.0 / 3.0            # a tag is "crowded" when at least 3 ideas and at least one third of the tagged ideas of the real batches carry it
 LINE_TYPES = ('confirmed', 'refuted', 'untried', 'rule', 'crowded')      # the types take turns in this order; inside a type the order is drawn by the seed of the batch that takes the table
@@ -126,7 +126,8 @@ def card_certain(c, T):
     "the design needs LESS" only when the design's value is exact. certain: True | False | None (inconclusive card, or no number)."""
     tr = lambda p: str((T.get(p) or {}).get('lower_bound', '')).strip().lower() in ('true', '1'); nr = lambda p: sorted(k[len('reached_'):] for k, v in (T.get(p) or {}).items() if k.startswith('reached_') and str(v).strip().lower() == 'false')
     lbd = bool(c['lower_bound']) if c.get('lower_bound') is not None else tr(c.get('case')); lbt = bool(c['lower_bound_twin']) if c.get('lower_bound_twin') is not None else tr(c.get('twin_case')); d = c.get('difference')
-    known = (c.get('lower_bound') is not None and c.get('lower_bound_twin') is not None) or (c.get('case') in T and c.get('twin_case') in T)      # no mark to read = not decided
+    cell = lambda p: str((T.get(p) or {}).get('lower_bound', '')).strip().lower() in ('true', '1', 'false', '0')
+    known = (c.get('lower_bound') is not None and c.get('lower_bound_twin') is not None) or (cell(c.get('case')) and cell(c.get('twin_case')))      # no mark to read = not decided; a row without the column, or an empty cell, is no mark (amendment 2026-12-28f)
     certain = None if (d is None or c.get('outcome') not in ('confirmed', 'refuted')) else (False if not known else (not lbt if d > 0 else not lbd))
     st = lambda p: (str((T.get(p) or {}).get('source') or '').split('/')[0] or None); sd, s2 = st(c.get('case')), st(c.get('twin_case'))      # the screening set a case's row comes from (first part of the source column); the pre-registration asks for the same screening pass for design and twin
     return dict(lower_bound=lbd, lower_bound_twin=lbt, windows_not_reached=nr(c.get('case')), windows_not_reached_twin=nr(c.get('twin_case')), certain=certain, lower_bound_marks_found=bool(known),
@@ -248,7 +249,7 @@ def table(batches):
                         'archive rules are correlations inside a family', 'a batch without a score marker gives process facts only', 'the screening set of design and twin is listed with every card (the pre-registration asks for the same screening pass; the noise floor was not set from differences between retarget passes); a card whose sets differ still gives a lesson line when its sign is decided',
                         'a card whose difference is not decided because a value is a lower bound (a window of the case did not reach its evaluation moment) is listed with a mark and gives no lesson line; the mark is computed here from the table the score read, the stored score is not changed',
                         '"never tried" is counted by the tag of the idea; a tag that only a rewritten specification carries is named beside the list',
-                        'no language model wrote or judged a row of this table; the mechanism tag of an idea is the label a blind tagger process gave it'])
+                        'the sentence patterns, the choice and the order of the lines are set by code; two things in them come from language models: the mechanism sentence quoted in a card line was written by an ideator process, and the mechanism tag of an idea (on which the lines "never tried" and "crowded" rest) was given by a blind tagger process', 'a card that predicted another direction than "lower" gives no lesson line'])
 
 
 def lines(T):
@@ -257,6 +258,7 @@ def lines(T):
     for c in T['cards']:
         m = c.get('mechanism_one_sentence')
         if not m or c.get('outcome') not in ('confirmed', 'refuted') or c.get('certain') is not True: continue
+        if c.get('predicted_direction') != 'lower': continue      # amendment 2026-12-28f: the two sentences below say "needed less friction"; a card that predicted another direction gets no line until a sentence is written for it
         mark = '（這是暫定結果，之後可能更正。）' if c['score'] == 'provisional' else ''
         if c['outcome'] == 'confirmed':
             add('confirmed', f'電腦模擬已經做過一組對照實驗：同一個支架做兩份，一份有、一份沒有下面這個設計。結果「有」的那一份明顯比較不需要靠摩擦力就能留在原位，也就是這個道理在模擬裡是有用的。{mark}'
@@ -334,7 +336,7 @@ def page(T, L):
     Z += ['', f"## 舊設計的規律（{A.get('file')}，{A.get('date')} 產生）", ''] + ([f"- 同一撐高量下，{r['feature_zh']}越大，{r['target_zh']}越{'小' if (r['rho_at_same_height'] or 0) < 0 else '大'}（等級相關 {r['rho_at_same_height']}，90 % 區間 {r['ci90']}；各家族 {r['by_family']}）" for r in A['rules']] or ['- 沒有規律達到門檻。'])
     Z += ['', '## 快速估計器', '', f"- 最新的驗證檔：{S.get('file')}（{S.get('date')}，{S.get('rows_with_genes')} 筆、{S.get('n_groups')} 組設計；{len(S.get('left_out_no_genes') or [])} 個案例因為沒有基因向量而沒有放進去）。沒有基因向量的設計不在估計器裡：點子鏈與隨機對照的文法設計教不到它，它們的結果只經由這張表傳到下一輪。"] + [f"- 批次 {b}：{v['cases']} 個案例裡有 {v['left_out']} 個不在估計器裡。" for b, v in (S.get('batches') or {}).items()] + ['',
           '## 限制', '', '- 一張實驗卡的結果只來自一組對照（設計對上對照設計），而且是鬆配合高度下的黏合篩選。', '- 暫定計分可能更正：相關的列與句子都有標記。', '- 舊設計的規律是同一家族內的相關，不是因果。',
-          '- 沒有計分標記的批次只提供流程事實。', '- 每張實驗卡都列出設計與對照設計各自來自哪一批篩選（預先註冊要求同一次篩選；門檻不是從兩次重新瞄準之間的差訂出來的）；兩邊不同批的卡，只要差值方向有定論，仍然產生線索。', '- 有一個值是下限值（該案例有視窗沒有到達評估點）而使差值方向沒有定論的實驗卡會標出來，而且不產生線索；這個標記是本程式從計分所讀的表算出來的，已存的計分不改。', '- 「還沒有人提過」是照點子的標籤算的；只出現在改寫後規格上的標籤列在名單旁邊。', '- 這張表沒有任何一列是語言模型寫的或判的；點子的機制標籤是一個看不到作者的標籤程序給的。']
+          '- 沒有計分標記的批次只提供流程事實。', '- 每張實驗卡都列出設計與對照設計各自來自哪一批篩選（預先註冊要求同一次篩選；門檻不是從兩次重新瞄準之間的差訂出來的）；兩邊不同批的卡，只要差值方向有定論，仍然產生線索。', '- 有一個值是下限值（該案例有視窗沒有到達評估點）而使差值方向沒有定論的實驗卡會標出來，而且不產生線索；這個標記是本程式從計分所讀的表算出來的，已存的計分不改。', '- 「還沒有人提過」是照點子的標籤算的；只出現在改寫後規格上的標籤列在名單旁邊。', '- 句型、哪些句子進課本、句子的順序都由程式決定；句子裡有兩樣東西來自語言模型：實驗卡線索句裡引用的那一句機制說明是發想者寫的，點子的機制標籤（「沒有人提過」與「太擠」兩類句子的依據）是一個看不到作者的標籤程序判的。', '- 預測方向不是「比較低」的實驗卡不產生線索。']
     return '\n'.join(E + Z) + '\n'
 
 
@@ -358,6 +360,7 @@ def take(batch, name):
     if K['table_sha256'] != sha_file(os.path.join(d, 'lessons.json')): sys.exit('refused: lessons.json is not the file lines.json was made from')
     if K.get('test') and not C.get('test'): sys.exit('refused: a TEST lessons table (it holds a test batch) cannot be taken by a real batch')
     if batch in T['batches']: sys.exit('refused: a batch cannot take a table that was made from itself')
+    if T.get('rule') != RULE: sys.exit(f"refused: the lessons table {name} was made under rule {T.get('rule')}; the rule in force is {RULE}. Make a new table under the rule in force (a table is written once and an old one is not taken; amendment 2026-12-28f)")
     order = line_order(K['lines'], C['arm_B']['seed'])
     rec = dict(rule=RULE, taken=now(), batch=batch, name=name, lessons=os.path.relpath(os.path.join(d, 'lessons.json'), EVO), lessons_sha256=K['table_sha256'], page=os.path.relpath(os.path.join(d, 'lessons.md'), EVO),
                page_sha256=sha_file(os.path.join(d, 'lessons.md')), lines_sha256=sha_file(os.path.join(d, 'lines.json')), provisional=bool(K.get('provisional')), test=bool(K.get('test')), order_seed=C['arm_B']['seed'], lines=order,
@@ -388,7 +391,7 @@ def after_score(batch, tick=300):
 # ---- self-test on made-up batches ----------------------------------------------------------------------------------------------------------
 def selftest():
     import tempfile, shutil, subprocess, r2_ideation as I
-    global EVO
+    global EVO, RULE
     keep = EVO; tmp = tempfile.mkdtemp(prefix='r2_learn_'); c = {}
     try:
         EVO = tmp
@@ -444,6 +447,10 @@ def selftest():
         c['a_lower_bound_on_the_side_that_only_strengthens_the_difference_keeps_the_line'] = [x['certain'] for x in Tq['cards']] == [True, True, None] and any(x['type'] == 'refuted' for x in Lq) and Tq['cards'][1]['lower_bound'] and not Tq['cards'][1]['lower_bound_twin']
         c['the_estimator_rows_of_a_batch_are_counted'] = Ts['estimator']['batches'] == dict(m1=dict(cases=2, left_out=1)) and 'batch m1: 1 of its 2 cases' in page(Ts, Ls)
         wr(exact[:2]); Tn = table(['m1']); c['a_card_without_a_lower_bound_mark_to_read_is_not_decided'] = [x['certain'] for x in Tn['cards']] == [True, False, None] and not Tn['cards'][1]['lower_bound_marks_found']
+        wr(exact[:2] + [('p903', 0.14, '', 'True'), ('p904', 0.12, '', 'True')]); Tb = table(['m1'])
+        c['an_empty_lower_bound_cell_is_no_mark_and_the_card_is_not_decided'] = Tb['cards'][1]['certain'] is False and not Tb['cards'][1]['lower_bound_marks_found'] and not any(x['type'] == 'refuted' for x in lines(Tb))
+        import copy; Th = copy.deepcopy(T2); [x.update(predicted_direction='higher') for x in Th['cards']]
+        c['a_card_that_predicted_another_direction_than_lower_gives_no_line'] = not any(x['type'] in ('confirmed', 'refuted') for x in lines(Th)) and any(x['type'] in ('confirmed', 'refuted') for x in lines(T2))
         wr(exact); os.remove(os.path.join(EVO, 'results/surrogate/validation_2099-01-01.json'))
         txt = ''.join(x['text'] for x in L2)
         c['no_line_gives_an_order'] = not any(w in txt + ''.join(x['text'] for x in lines(T0)) for w in ('請你提出', '請不要', '不要重複', '必須', '你一定要'))
@@ -464,6 +471,9 @@ def selftest():
         dump(dict(idea_id='I-01'), os.path.join(bdir('n2'), 'B/ideas/I-01.meta.json')); c['no_take_after_the_first_ideator_started'] = refused(take, 'n2', 'with_test')
         c['a_batch_cannot_take_a_table_made_from_itself'] = refused(take, 'm2', 'with_test')
         c['a_lessons_table_is_written_once'] = refused(lessons, 'real_m1', ['m1'])
+        batch('n3', [], rnd=2); keep_rule = RULE
+        try: RULE = 'a-later-rule'; c['a_table_made_under_another_rule_is_not_taken'] = refused(take, 'n3', 'real_m1') and not os.path.exists(os.path.join(bdir('n3'), 'learn/lessons_taken.json'))
+        finally: RULE = keep_rule
         pg = open(os.path.join(EVO, 'results/round2/learn/real_m1/lessons.md')).read(); c['the_page_has_both_languages_and_both_card_outcomes'] = '# Lessons table' in pg and '# 課本表' in pg and '**refuted**' in pg and '**被推翻**' in pg and 'a ramp primitive' in pg
         c['the_tag_list_is_the_taxonomy_of_the_ideation_program'] = TAGS == I.TAGS and set(TAG_ZH) == set(TAGS)
         K = dict(name=INFORMED_KIND); c['the_informed_kind_is_a_kind_of_the_ideation_program'] = any(k['name'] == INFORMED_KIND and k.get('lesson') for k in I.IDEATOR_KINDS) and sum(1 for k in I.IDEATOR_KINDS if not k.get('lesson')) == 3

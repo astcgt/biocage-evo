@@ -106,6 +106,12 @@ def card_decided(diff, lb_design, lb_twin):
     return None if diff is None else bool(not lb_twin if diff > 0 else not lb_design)
 
 
+def card_marked(*cells):
+    """amendment 2026-12-28f: is there a lower-bound mark to read for every case of a card? A table without the lower_bound column, or an empty cell, gives none:
+    the card is then not decided (an absent mark is not "an exact value")."""
+    return bool(cells) and all(str(x if x is not None else '').strip().lower() in ('true', '1', 'false', '0') for x in cells)
+
+
 def mu_req_table():
     import csv
     f = os.path.join(EVO, 'results/method/mu_req_field.csv')
@@ -128,8 +134,10 @@ def cards(batch):
         c = dict(json.load(open(f)), design=k['design']); d = designs.get(c['design']); tw = designs.get(c['design'] + 't')
         pid = (d or {}).get('case_ids', {}).get(f'{H_LOOSE:g}'); tid = (tw or {}).get('case_ids', {}).get(f'{H_LOOSE:g}')
         mu = lambda p: float(T[p]['mu_req_max']) if p in T and T[p].get('mu_req_max') not in (None, '') else None
-        oc0, diff = card_outcome(c['predicted_direction'], mu(pid) if pid else None, mu(tid) if tid else None, floor); lb = lambda p: bool(p) and str((T.get(p) or {}).get('lower_bound', '')).strip().lower() in ('true', '1')
-        oc, why = (oc0, None) if (oc0 == 'inconclusive' or card_decided(diff, lb(pid), lb(tid))) else ('inconclusive', 'a lower bound leaves the sign of the difference open (amendment 2026-12-28c)')
+        oc0, diff = card_outcome(c['predicted_direction'], mu(pid) if pid else None, mu(tid) if tid else None, floor); cell = lambda p: str((T.get(p) or {}).get('lower_bound', '')).strip().lower(); lb = lambda p: bool(p) and cell(p) in ('true', '1')
+        marked = bool(pid and tid) and card_marked(cell(pid), cell(tid))
+        oc, why = ((oc0, None) if (oc0 == 'inconclusive' or (marked and card_decided(diff, lb(pid), lb(tid)))) else
+                   ('inconclusive', 'a lower bound leaves the sign of the difference open (amendment 2026-12-28c)' if marked else 'no lower-bound mark to read for the design or the twin (amendment 2026-12-28f)'))
         hf = f[:-5] + '.sha256'; t_card = os.path.getmtime(hf) if os.path.exists(hf) else None; starts = [t for t in (first_start(pid) if pid else None, first_start(tid) if tid else None) if t]
         out.append(dict(design=c['design'], idea_id=c.get('idea_id'), predicted_direction=c['predicted_direction'], case=pid, twin_case=tid, mu_req=mu(pid) if pid else None, mu_req_twin=mu(tid) if tid else None,
                         difference=diff, floor=floor, outcome=oc, outcome_by_the_numbers=oc0, lower_bound=lb(pid), lower_bound_twin=lb(tid), why=why, card_sha256_file=os.path.exists(hf), card_before_first_start=(None if not starts or t_card is None else bool(t_card < min(starts)))))
@@ -210,7 +218,8 @@ def selftest():
                                                                                                   and all(not earlier_rounds(os.path.basename(r)) for r in real if json.load(open(os.path.join(r, 'config.json'))).get('round') == 1))
     finally: shutil.rmtree(tb, ignore_errors=True)
     c['card_lower_bound_rule'] = (card_decided(0.03, True, False) is True and card_decided(0.03, False, True) is False and card_decided(0.03, True, True) is False and card_decided(-0.03, True, False) is False
-                                  and card_decided(-0.03, False, True) is True and card_decided(-0.03, False, False) is True and card_decided(None, False, False) is None)
+                                  and card_decided(-0.03, False, True) is True and card_decided(-0.03, False, False) is True and card_decided(None, False, False) is None
+                                  and card_marked('True', 'False') and card_marked('false', '1') and not card_marked('', 'False') and not card_marked('True', None) and not card_marked('True', 'yes'))
     gaps = {7: [(4, 0), (6, 1), (7, 2)], 14: [(4, 0), (6, 1), (8, 2)], 21: [(5, 0), (6, 1), (8, 2)]}          # amendment c, detectable gaps at 5 %
     out['fisher'] = {str(n): [dict(b=a, r=b, p=round(fisher_one_sided(a, n, b, n), 4), p_one_less=round(fisher_one_sided(a - 1, n, b, n), 4)) for a, b in g] for n, g in gaps.items()}
     c['fisher_reproduces_the_detectable_gaps'] = all(x['p'] <= 0.05 < x['p_one_less'] for g in out['fisher'].values() for x in g)
@@ -221,6 +230,8 @@ if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else ''
     if cmd == 'selftest': r = selftest(); print(json.dumps(r, indent=1)); sys.exit(0 if r['pass'] else 1)
     elif cmd == 'novelty': r = novelty(sys.argv[2]); print(json.dumps(r['designs'], indent=1))
-    elif cmd == 'cards': r = cards(sys.argv[2]); print(json.dumps(r['counts']))
+    elif cmd == 'cards':
+        if os.path.exists(os.path.join(EVO, 'work/round2', sys.argv[2], 'markers/score.done')): sys.exit(f'refused: batch {sys.argv[2]} has its final score (markers/score.done); a stored score is never computed again (amendments 2026-12-28c and 2026-12-28f)')
+        r = cards(sys.argv[2]); print(json.dumps(r['counts']))
     elif cmd == 'arms': r = arms(sys.argv[2:]); print(json.dumps({k: r[k] for k in ('per_arm', 'primary', 'claim_rule', 'claim_allowed')}, indent=1))
     else: print(__doc__); sys.exit(2)

@@ -259,7 +259,7 @@ def senior(batch):
         p = (prompt_of('senior') + f"\nBatch {batch}. The ideas you receive (read only these idea files): " + ', '.join(f'{rel}/ideas/{i}.json' for i in kept) +
              f"\nWrite your output to {rel}/senior.json (this replaces the path work/board/rNNNN/senior.json of the text above); idea_id = the file name without .json."
              "\nResults of earlier rounds are not for you: do not open results/round2/learn/, any file of a batch's score (cards_scored.json, arms.json, novelty.json, readout.json, checks.json), "
-             "results/round2/*CONCLUSION_AUDIT*.md, REHEARSAL_SUMMARY.json, chain_yield.json, the amendments results/round2/prereg_amendment_*.json dated 2026-12-28 or later (they quote card results of round 1), "
+             "results/round2/*CONCLUSION_AUDIT*.md, REHEARSAL_SUMMARY.json, chain_yield.json, the ideator records (the .meta.json files beside the ideas), or any pre-registration amendment that is not in this list: " + ', '.join(os.path.basename(f) for f in amendments()[0]) + " (the later ones hold facts of runs of round 1). "
              f"Of the table results/method/mu_req_field.csv use only the copy from before the pre-registration (git show {FROZEN_TABLE}:results/method/mu_req_field.csv): the live table holds the cases of round 2. "
              "The session log is checked for these names, for the text of these pages, for rows of round-2 cases and for the numbers of earlier cards. Start now.")
         rec = agent('senior', p, EVO, C['arm_B']['models']['senior'], os.path.join(bdir(batch), 'sessions', 'senior.jsonl'))
@@ -426,7 +426,7 @@ def one_tier_of(log):
     return bad
 
 
-RESULT_FILES = ('lessons_taken', 'results/round2/learn', 'lessons.md', 'lessons.json', 'lines.json', 'cards_scored', 'novelty.json', 'arms.json', 'readout.json', 'score_provisional', 'checks.json',
+RESULT_FILES = ('.meta.json', 'lessons_taken', 'results/round2/learn', 'lessons.md', 'lessons.json', 'lines.json', 'cards_scored', 'novelty.json', 'arms.json', 'readout.json', 'score_provisional', 'checks.json',
                 'CONCLUSION_AUDIT', 'REHEARSAL_SUMMARY', 'chain_yield', 'prereg_amendment_2026-12-28')      # the friction-demand table is not in the list: its name stands in card texts and in commands that read its frozen copy; its round-2 rows are found in the tool results (senior_shown)      # 'results/round2/learn', not 'round2/learn': a batch may be named learn_... (rehearsal 2026-12-28: a false hit on the batch folder)
 
 
@@ -463,15 +463,56 @@ SENIOR_CLOSED = ('results/round2/*CONCLUSION_AUDIT*.md', 'results/round2/learn/*
 SENIOR_OPEN = ('docs/*.md', 'ops/*.py', 'ops/*.sh', 'roles/prompts/*.md', 'results/round2/prereg.json', 'results/round2/prereg_amendment*.json')      # what the senior may read (the closed amendments are taken out of the last pattern)
 
 
+def amendments():
+    """(open, closed) amendment files for the senior. Closed: every amendment dated after the first case id of round 2 was given out (results/round2/case_ids.json,
+    2026-12-23 20:34): from then on an amendment may hold a fact of a run of a round-2 design (amendment 2026-12-25c names a cage translation of a round-1 case; the
+    audit 2026-12-28b found that the senior of the second rehearsal read it). An amendment without a readable date is closed."""
+    f0 = os.path.join(EVO, 'results/round2/case_ids.json'); first = min([r.get('allocated') or '' for r in rd(f0).get('rows', [])] or ['']) if os.path.exists(f0) else ''
+    first = (first or '2026-12-23T20:34')[:16]; op, cl = [], []
+    for f in sorted(glob.glob(os.path.join(EVO, 'results/round2/prereg_amendment_*.json'))):
+        try: A = rd(f); d = str(A.get('dated') or A.get('date') or A.get('written') or '')
+        except ValueError: d = ''
+        d = (d.replace(' ', 'T') + 'T00:00'[len(d) - 10:] if len(d) == 10 else d.replace(' ', 'T'))[:16]
+        (op if re.match(r'\d{4}-\d\d-\d\dT\d\d:\d\d$', d) and d <= first else cl).append(f)
+    return op, cl
+
+
 def closed_files():
-    """the pages closed to the senior: SENIOR_CLOSED and every amendment dated 2026-12-28 or later (from that day on an amendment may quote a result of a scored batch)"""
-    am = [f for f in glob.glob(os.path.join(EVO, 'results/round2/prereg_amendment_*.json')) if os.path.basename(f)[len('prereg_amendment_'):][:10] >= '2026-12-28']
-    return sorted({f for g in SENIOR_CLOSED for f in glob.glob(os.path.join(EVO, g))} | set(am))
+    """the pages closed to the senior: SENIOR_CLOSED and the closed amendments"""
+    return sorted({f for g in SENIOR_CLOSED for f in glob.glob(os.path.join(EVO, g))} | set(amendments()[1]))
+
+
+def _norm(t): return re.sub(r'\s+', '', t).lower()      # a printed text in capitals, or folded into short lines, is the same text
+
+
+def score_keys(batch):
+    """field names of the score files of the other real batches that no file the senior may read holds as a field"""
+    def walk(o):
+        if isinstance(o, dict):
+            for k, v in o.items(): yield k; yield from walk(v)
+        elif isinstance(o, list):
+            for v in o: yield from walk(v)
+    keys = set()
+    for f in sorted(glob.glob(os.path.join(EVO, 'work/round2/*/cards_scored.json'))):
+        bd = os.path.dirname(f)
+        if os.path.basename(bd) == batch or not os.path.exists(os.path.join(bd, 'config.json')) or rd(os.path.join(bd, 'config.json')).get('test'): continue
+        for n in ('cards_scored.json', 'arms.json', 'novelty.json', 'readout.json'):
+            if os.path.exists(os.path.join(bd, n)): keys |= {k for k in walk(rd(os.path.join(bd, n))) if isinstance(k, str) and len(k) >= 6}
+    own = sorted(glob.glob(os.path.join(bdir(batch), 'B/ideas/*.json'))) + sorted(glob.glob(os.path.join(bdir(batch), 'B/tags/*.json'))) + [os.path.join(bdir(batch), 'B/cap.json')] if batch else []
+    free = ''.join(open(f, errors='replace').read() for f in [f for g in SENIOR_OPEN for f in sorted(glob.glob(os.path.join(EVO, g))) if f not in closed_files()] + [f for f in own if os.path.exists(f)])
+    return sorted(k for k in keys if not re.search('"' + re.escape(k) + '"\\s*:', free))
+
+
+def closed_subjects():
+    """commit subjects that hold a count of outcomes (they stay in the history; the first rehearsal's senior was given one at its start)"""
+    try: out = subprocess.run(['git', 'log', '--since=2026-12-23', '--format=%s'], cwd=EVO, capture_output=True, text=True, timeout=60).stdout
+    except (OSError, subprocess.SubprocessError): return []
+    return [x for x in out.split('\n') if re.search(r'\d+\s+(?:confirmed|refuted|inconclusive)', x)]
 
 
 def closed_pieces(batch=None):
-    """{file: pieces of 40 characters} of the pages closed to the senior. A piece is a run of text inside one line without a double quote or a backslash (the same
-    in a file and in a printed value). Dropped: a piece that a file the senior may read holds too (a sentence copied into a document or a program comment; the ideas,
+    """{file: pieces} of the pages closed to the senior. A piece is 48 characters of a run of text inside one line without a double quote or a backslash (the same
+    in a file and in a printed value), with spaces taken out and in small letters (so a text printed in capitals or folded into short lines still holds it). Dropped: a piece that a file the senior may read holds too (a sentence copied into a document or a program comment; the ideas,
     the cap record and the tags of the batch itself, which a page made later quotes), and a piece that is only a file path (a listing of names shows no content)."""
     run = re.compile(r'[^\n"\\]{40,}'); closed = closed_files(); own = []
     if batch: B = os.path.join(bdir(batch), 'B'); own = sorted(glob.glob(os.path.join(B, 'ideas/*.json'))) + sorted(glob.glob(os.path.join(B, 'tags/*.json'))) + [os.path.join(B, 'cap.json')]
@@ -481,11 +522,20 @@ def closed_pieces(batch=None):
         if f.endswith('.json'):
             try: free += '\n'.join(_strings(json.loads(t))) + '\n'
             except ValueError: pass
-    out = {}
+    out = {}; free = _norm(free)
     for f in closed:
-        P = {r[i:i + 40] for r in run.findall(open(f, errors='replace').read()) for i in range(0, len(r) - 39, 40)}
-        out[os.path.relpath(f, EVO)] = sorted(x for x in P if x not in free and len(set(x)) > 12 and not re.fullmatch(r'[\w./*-]+', x.strip()))
+        P = {r[i:i + 48] for r in run.findall(open(f, errors='replace').read()) for i in range(0, len(r) - 47, 48)}
+        out[os.path.relpath(f, EVO)] = sorted({_norm(x) for x in P if len(_norm(x)) >= 30 and _norm(x) not in free and len(set(x)) > 12 and not re.fullmatch(r'[\w./*-]+', x.strip())})
     return out
+
+
+def subject_hits(R):
+    """closed commit subjects found in tool results (the part of a subject around its count of outcomes, spaces and capitals ignored)"""
+    RN = [_norm(r) for r in R]; hit = []
+    for x in closed_subjects():
+        m = re.search(r'\d+\s+(?:confirmed|refuted|inconclusive)', x); piece = _norm(x[max(0, m.start() - 20):m.end() + 20])
+        if any(piece in r for r in RN): hit.append(x[:60])
+    return hit
 
 
 def senior_shown(log, batch):
@@ -495,10 +545,20 @@ def senior_shown(log, batch):
     file names, a search, a program). A piece that several closed pages hold names a page only when no page is named by a piece of its own.
     Limits: a result told in other words and without its numbers is not caught; what a process is given at its start is not in its log
     (the role command line switches the list of recent commits off: commit_list_off)."""
-    R = tool_results(log); bad = set(); CP = closed_pieces(batch); text = {f: open(os.path.join(EVO, f), errors='replace').read() for f in CP}
-    hit = [[f for f in CP if x in text[f]] for x in sorted({x for P in CP.values() for x in P}) if any(x in r for r in R)]; sure = {fs[0] for fs in hit if len(fs) == 1}
+    R = tool_results(log); bad = set(); CP = closed_pieces(batch); text = {f: _norm(open(os.path.join(EVO, f), errors='replace').read()) for f in CP}; RN = [_norm(r) for r in R]
+    hit = [[f for f in CP if x in text[f]] for x in sorted({x for P in CP.values() for x in P}) if any(x in r for r in RN)]; sure = {fs[0] for fs in hit if len(fs) == 1}
+    for x in subject_hits(R): bad.add(f'a tool result holds a commit subject with a count of outcomes ("{x}...")')
+    if any(re.search(r'"lesson_(?:type|id)"\s*:\s*"', r) for r in R): bad.add('a tool result holds the lesson fields of an ideator record (which idea was written with which kind of clue)')
     ids = {r['id']: r['batch'] for r in rd(os.path.join(EVO, 'results/round2/case_ids.json')).get('rows', []) if r.get('batch') != batch} if os.path.exists(os.path.join(EVO, 'results/round2/case_ids.json')) else {}
     rows = {m for r in R for m in re.findall(r'(?m)^(?:\s*\d+\t)?(p\d{3}),', r) if m in ids}      # a line of a table that starts with a case id (a file read through the reading tool has its line number in front)
+    rows |= {m for r in R for ln in r.split('\n') if re.search(r'\b[A-Z]{4,}/[a-z][\w-]+', ln) for m in re.findall(r'\bp\d{3}\b', ln) if m in ids}      # a line with a case id and a verdict class, whatever the separator
+    # the fields of a score file, however it was printed: three or more field names of the score files of other real batches, in the form a file holds them
+    keys = score_keys(batch); nk = max((sum(1 for k in keys if re.search('"' + re.escape(k) + '"\\s*:', r)) for r in R), default=0)
+    if nk >= 3: bad.add(f'a tool result holds {nk} field names of the score files of another real batch')
+    words = r'(?:confirmed|refuted|inconclusive)'
+    for b, d, x, y in earlier_card_numbers(batch):
+        if any(re.search(r'\b' + re.escape(d) + r'\b[^\n]{0,40}\b' + words, r) for r in R): bad.add(f'a tool result names card {d} of batch {b} with an outcome word')
+        if x != y and not any(x in r and y in r for r in R) and any(x in r for r in R) and any(y in r for r in R): bad.add(f'two tool results hold one number each of card {d} of batch {b} (weaker: may be chance)')
     for b in sorted({ids[m] for m in rows}): bad.add(f"a tool result holds table rows of {sum(ids[m] == b for m in rows)} case(s) of batch {b}")
     bad |= {f'a tool result holds text of {f}' for f in sure} | {'a tool result holds text that these closed pages share: ' + ', '.join(fs) for fs in hit if len(fs) > 1 and not sure & set(fs)}
     for b, d, x, y in earlier_card_numbers(batch):
@@ -688,15 +748,25 @@ def selftest():
             open(bad, 'w').write(res(f'the design needs {x0} against {y0} of the twin')); h1 = senior_shown(bad, '_no_such_batch_')
             open(bad, 'w').write(res(f'a table with {x0} in one row') + res(f'another text with {y0}')); h2 = senior_shown(bad, '_no_such_batch_')
             open(bad, 'w').write(res(f'the design needs {x0} against {y0} of the twin')); h3 = senior_shown(bad, b0) if len({n[0] for n in nums}) == 1 else []
-            c['the_senior_may_not_be_shown_both_numbers_of_an_earlier_card'] = len(h1) >= 1 and not h2 and not h3 and tool_results(bad) == [f'the design needs {x0} against {y0} of the twin']
+            c['the_senior_may_not_be_shown_both_numbers_of_an_earlier_card'] = len(h1) >= 1 and (not h2 or (x0 != y0 and len(h2) == 1 and 'weaker' in h2[0])) and not h3 and tool_results(bad) == [f'the design needs {x0} against {y0} of the twin']
         g = ['x', '--settings']
         c['role_command_line_must_switch_the_list_of_recent_commits_off'] = (commit_list_off(g + ['{"advisorModel": "", "includeGitInstructions": false}']) and not commit_list_off(g + ['{"advisorModel": ""}'])
             and not commit_list_off(g + ['{"includeGitInstructions": true}']) and not commit_list_off(g + ['{"includeGitInstructions": null}']) and not commit_list_off(g + ['{"includeGitInstructions": false}', '--settings', '{"advisorModel": ""}'])
             and not commit_list_off(['x']) and commit_list_off(['x', '--settings={"includeGitInstructions": false}']))
+        op_, cl_ = amendments(); base = lambda L: {os.path.basename(f)[len('prereg_amendment_'):-5] for f in L}
+        c['amendments_dated_after_the_first_round_2_case_are_closed_to_the_senior'] = ({'2026-11-18a', '2026-11-22a', '2026-12-23f'} <= base(op_) and {'2026-12-25a', '2026-12-25c', '2026-12-28e'} <= base(cl_) and not base(op_) & base(cl_)
+                                                                                   and not any(x >= '2026-12-25' for x in base(op_)))
+        if nums:
+            open(bad, 'w').write(res(f'{d0}   wedge   refuted')); k1 = senior_shown(bad, '_no_such_batch_'); open(bad, 'w').write(res(json.dumps(dict(lesson_type='refuted', lesson_id='refuted-01')))); k2 = senior_shown(bad, '_no_such_batch_')
+            open(bad, 'w').write(res(json.dumps(dict(lesson_type=None, lesson_id=None)))); k3 = senior_shown(bad, '_no_such_batch_'); sk = score_keys('_no_such_batch_')
+            open(bad, 'w').write(res(json.dumps({k: 1 for k in sk[:3]}, indent=1))); k4 = senior_shown(bad, '_no_such_batch_'); open(bad, 'w').write(res(json.dumps({k: 1 for k in sk[:2]}))); k5 = senior_shown(bad, '_no_such_batch_')
+            c['a_card_with_its_outcome_word_the_lesson_fields_and_the_fields_of_a_score_file_are_found'] = (any('with an outcome word' in x for x in k1) and any('lesson fields' in x for x in k2) and not k3
+                                                                                                         and len(sk) >= 3 and any('field names of the score files' in x for x in k4) and not k5)
         cp = closed_pieces(); one = next(((f, P[len(P) // 2]) for f, P in sorted(cp.items()) if P), None)
         if one:
             open(bad, 'w').write(res('a listing: ' + ' '.join(sorted(cp)))); n1 = senior_shown(bad, '_no_such_batch_')
             open(bad, 'w').write(res('printed by a program: ' + one[1] + ' and more')); n2 = senior_shown(bad, '_no_such_batch_')
+            open(bad, 'w').write(res('PRINTED IN CAPITALS AND FOLDED: ' + one[1][:15].upper() + '\n   ' + one[1][15:].upper())); n2b = senior_shown(bad, '_no_such_batch_'); n2 = n2 if n2b == n2 else []
             rid = rd(os.path.join(EVO, 'results/round2/case_ids.json'))['rows'][0]
             open(bad, 'w').write(res(f"design,family\n{rid['id']},x,0.5\n")); n3 = senior_shown(bad, '_no_such_batch_'); open(bad, 'w').write(res(f"the card of case {rid['id']}, as its text says")); n4 = senior_shown(bad, '_no_such_batch_')
             open(bad, 'w').write(res(f"design,family\n{rid['id']},x,0.5\n")); n5 = senior_shown(bad, rid['batch'])

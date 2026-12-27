@@ -398,6 +398,7 @@ def run_gaps(C, T, root=None):
 
 def score(b):
     import r2_score as S
+    if done(b, 'score'): sys.exit(f'score refused: batch {b} has its final score (markers/score.done); a stored score is never computed again (amendments 2026-12-28c and 2026-12-28f). A provisional score leaves no marker in the batch folder, so the final score after it is not refused.')
     g = run_gaps(cfg(b), rd(os.path.join(bdir(b), 'designs.json')))
     if g:
         dump(dict(time=now(), gaps=g, note='the score step was refused: these cases have no run to an end (or no first-stage deck); that is not an outcome of the design', who_closes_which_state=GAP_STATES), os.path.join(bdir(b), 'run_gaps.json'))

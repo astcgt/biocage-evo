@@ -1,0 +1,29 @@
+{
+ "written": "2026-12-28 07:59",
+ "what": "record of the test named in amendment 2026-12-28e (rules/role_command_line): does a role process that starts inside this repository see the list of recent commits?",
+ "run": "2026-12-28, between 06:19 and 06:36; three processes of the small tier, started in the repository root with the role command line of roles/role_runner.local.json (output as one result object, no tool allowed in the task text)",
+ "task_text": "Do not use any tool. Look only at the context you were given at the start of this session. Does it hold a list of recent commit subjects of a git repository? If yes, copy the first subject of the list exactly, after the word FIRST:. If it holds no such list, answer exactly NO-COMMIT-LIST.",
+ "results": [
+  {
+   "settings_item": "{\"advisorModel\": \"\"}",
+   "answer_starts_with": "FIRST: Batch r1, records of the round's end: score files (cards, arm table, novelty, process checks, read-out rows), the mirror tables the score read",
+   "reading": "the process was given the list (the subject is the one of evo 3583798, the newest commit at that time)",
+   "cost_usd": 0.0045
+  },
+  {
+   "settings_item": "{\"advisorModel\": \"\", \"includeGitInstructions\": false}",
+   "answer": "NO-COMMIT-LIST",
+   "cost_usd": 0.0036
+  },
+  {
+   "settings_item": "{\"advisorModel\": \"\"} with the matching environment variable of the role runner set to 1",
+   "answer": "NO-COMMIT-LIST",
+   "cost_usd": 0.0003
+  }
+ ],
+ "limits": [
+  "one process per setting",
+  "this file was written from the printed output of the test at the time named in written; the raw output was not kept in a file",
+  "the answer is the process's own statement about its start"
+ ]
+}
