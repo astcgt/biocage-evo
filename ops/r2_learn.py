@@ -13,6 +13,7 @@ Everything here is computed by code from files. No language model judges an idea
                                          -> work/round2/<batch>/learn/lessons_taken.json (ops/r2_ideation.py reads it for the informed kind and for the mentor; not in B/, the folder the senior is sent to)
   after-score <batch> [--tick S]         waits for the score markers of a batch (provisional, then final) and writes the lessons table each time; it reads
                                          nothing of the batch's results before a marker exists. STOP file: work/round2/<batch>/learn/STOP
+  yield <batch>                          what each step of the idea chain of a batch handed on, per ideator kind -> work/round2/<batch>/learn/chain_yield.json
   selftest                               the rules above on made-up batches in a throw-away tree -> results/round2/learn_selftest.json
 
 Who may see a lesson (amendment 2026-12-28a): the mentor (the whole table) and the ideator kind `lay_medium_one_lesson` (ONE line, chosen by code).
@@ -21,7 +22,7 @@ A lesson is a hypothesis for the next round, not a verdict: card outcomes come f
 Sources of the design: ExpeL (Zhao et al., AAAI 2024, arXiv 2308.10144: insights from compared failures and successes, kept with counts);
 LaSR (Grayeli et al., arXiv 2409.09359: a concept library guides only a FRACTION of the search); both opened 2026-12-25.
 
-usage: python ops/r2_learn.py lessons <name> --batches <batch> [...]  |  take <batch> <name>  |  after-score <batch> [--tick 300]  |  selftest
+usage: python ops/r2_learn.py lessons <name> --batches <batch> [...]  |  take <batch> <name>  |  yield <batch>  |  after-score <batch> [--tick 300]  |  selftest
 """
 import os, sys, json, glob, time, hashlib, collections
 import numpy as np
@@ -71,7 +72,8 @@ def process_facts(b):
         m = rd(f); i = m['idea_id']; idea = opt(f'ideas/{i}.json', {})
         tf = opt(f'tags/{i}.json', {})
         ideas.append(dict(idea_id=i, ideator_kind=m.get('ideator_kind', 'lay_medium'), cue=m.get('cue'), wrote_an_idea='idea_sha256' in m, tag=tags.get(i) or (None if i in dirty else (tf.get('tag') or None)),
-                          dropped_not_isolated=i in dirty, lesson_type=m.get('lesson_type'), lesson_id=m.get('lesson_id'), mechanism_one_sentence=idea.get('mechanism_one_sentence')))
+                          dropped_not_isolated=i in dirty, lesson_type=m.get('lesson_type'), lesson_id=m.get('lesson_id'), clue_words_in_idea=m.get('clue_words_in_idea'), seconds=m.get('seconds'),
+                          mechanism_one_sentence=idea.get('mechanism_one_sentence')))
     men = opt('mentor.json', {}); lot = opt('lot.json', {}); au = opt('audit.json', {})
     spec_tags = {os.path.basename(f)[:4]: rd(f).get('tag') for f in sorted(glob.glob(os.path.join(B, 'tags_spec/I-??.json')))}
     drift = [dict(idea_id=i, idea_tag=tags.get(i), specification_tag=t) for i, t in sorted(spec_tags.items()) if tags.get(i) and t and str(t).strip().lower() != str(tags[i]).strip().lower()]
@@ -104,6 +106,32 @@ def result_facts(b):
     nov = [dict(design=x.get('design'), arm=x.get('arm'), distance_to_archive=x.get('distance_to_archive'), new=x.get('new')) for x in (nv or {}).get('designs', (nv or {}).get('rows', []))]
     return dict(score=label, score_files=os.path.relpath(d, EVO), cards=cards, card_counts=(cs or {}).get('counts'), novelty=nov, novelty_floor=(nv or {}).get('novelty_floor'), windows_still_short=short, case_ids=case_ids,
                 per_arm=(ar or {}).get('per_arm'), files_missing=[n for n, v in (('cards_scored.json', cs), ('novelty.json', nv), ('arms.json', ar)) if v is None])
+
+
+def chain_yield(b):
+    """how many ideas each step of the idea chain of a batch handed on, per ideator kind (from the chain's own files; no result of a simulation is read)
+    -> work/round2/<batch>/learn/chain_yield.json. The measures (1) to (4) of amendment 2026-12-28a for one batch; descriptive only."""
+    P = process_facts(b); bd = bdir(b); B = os.path.join(bd, 'B'); opt = lambda p, d: rd(os.path.join(B, p)) if os.path.exists(os.path.join(B, p)) else d
+    LT = rd(os.path.join(bd, 'learn/lessons_taken.json')) if os.path.exists(os.path.join(bd, 'learn/lessons_taken.json')) else None
+    crowded = set(rd(os.path.join(EVO, LT['lessons']))['crowded_tags']) if LT else set()
+    cards = opt('cards/HASHES.json', {}).get('cards', {}); built = set(P['mentor']['built']); lotk = {k['idea_id'] for k in P['lot']['kept']}; comp = {r['idea_id']: r for r in P['compiled']}; kinds = collections.OrderedDict()
+    for i in P['ideas']:
+        k = kinds.setdefault(i['ideator_kind'], dict(kind=i['ideator_kind'], processes=0, wrote_an_idea=0, tagged=0, distinct_tags=set(), outside_the_crowded_tags=0, clue_repeated=0, not_isolated=0, kept_by_the_cap=0, cards=0, cards_refutable=0,
+                                                     specifications=0, built_both_heights_with_twin=0, candidates=0, in_the_lot=0, ideas=[]))
+        c = comp.get(i['idea_id'], {}); k['processes'] += 1; k['wrote_an_idea'] += bool(i['wrote_an_idea']); k['tagged'] += bool(i['tag']); k['clue_repeated'] += bool(i.get('clue_words_in_idea')); k['not_isolated'] += bool(i['dropped_not_isolated'])
+        if i['tag']: k['distinct_tags'].add(i['tag']); k['outside_the_crowded_tags'] += i['tag'] not in crowded
+        k['kept_by_the_cap'] += i['idea_id'] in P['cap']['kept']; k['cards'] += i['idea_id'] in cards; k['cards_refutable'] += bool(cards.get(i['idea_id'], {}).get('refutable')); k['specifications'] += i['idea_id'] in built
+        k['built_both_heights_with_twin'] += bool(c.get('built_both_heights') and c.get('twin_built')); k['candidates'] += bool(c.get('candidate')); k['in_the_lot'] += i['idea_id'] in lotk
+        k['ideas'].append(dict(idea_id=i['idea_id'], cue=i['cue'], tag=i['tag'], lesson_id=i.get('lesson_id'), lesson_type=i.get('lesson_type'), clue_words_in_idea=i.get('clue_words_in_idea'), seconds=i.get('seconds'), mechanism_one_sentence=i['mechanism_one_sentence']))
+    for k in kinds.values(): k['distinct_tags'] = sorted(k['distinct_tags'])
+    iso = opt('isolation.json', {}); mc = opt('mentor.checked.json', {}); tot = lambda key: sum(k[key] for k in kinds.values())
+    out = dict(written=now(), rule=RULE, batch=b, test=P['test'], lessons_taken=(dict(table=LT['name'], lessons_sha256=LT['lessons_sha256'], first_line_types=[x['type'] for x in LT['lines'][:4]]) if LT else None), crowded_tags_of_the_table_taken=sorted(crowded),
+               steps=collections.OrderedDict((key, tot(key)) for key in ('processes', 'wrote_an_idea', 'tagged', 'clue_repeated', 'not_isolated', 'kept_by_the_cap', 'cards', 'cards_refutable', 'specifications', 'built_both_heights_with_twin', 'candidates', 'in_the_lot')),
+               distinct_tags=sorted({t for k in kinds.values() for t in k['distinct_tags']}), kinds=list(kinds.values()), cap=P['cap'], mentor=dict(built=len(P['mentor']['built']), rejected=P['mentor']['rejected'], grammar_requests=P['mentor']['grammar_requests'], checked=mc),
+               tag_changed_by_the_rewrite=P['tag_changed_by_the_rewrite'], compiler_refusals=P['compiler_refusals'], lot=P['lot'],
+               isolation=dict(passed=iso.get('passed'), processes=iso.get('processes'), ok=iso.get('ok'), failed=[dict(process=r.get('process'), violations=r.get('violations')) for r in iso.get('failed', [])], one_tier_rows=iso.get('one_tier_rows')),
+               note='counts of one batch; a test batch is a rehearsal of the program steps and not a result. No difference between kinds can be claimed from one batch (amendment 2026-12-28a, no_claim)')
+    dump(out, os.path.join(bd, 'learn/chain_yield.json')); print('chain yield ' + b + ': ' + ', '.join(f'{k} {v}' for k, v in out['steps'].items()) + f"; distinct tags {len(out['distinct_tags'])}; isolation {'passed' if iso.get('passed') else 'NOT PASSED' if iso else 'not run'}"); return out
 
 
 # ---- what the archive already says -------------------------------------------------------------------------------------------------------
@@ -382,5 +410,6 @@ if __name__ == '__main__':
     if step == 'selftest': r = selftest(); print(json.dumps(r, indent=1)); sys.exit(0 if r['passed'] else 1)
     if step == 'lessons' and len(a) >= 4 and a[2] == '--batches': lessons(a[1], a[3:])
     elif step == 'take' and len(a) == 3: take(a[1], a[2])
+    elif step == 'yield' and len(a) == 2: chain_yield(a[1])
     elif step == 'after-score' and len(a) >= 2: sys.exit(after_score(a[1], int(a[a.index('--tick') + 1]) if '--tick' in a else 300))
     else: print(__doc__); sys.exit(2)
