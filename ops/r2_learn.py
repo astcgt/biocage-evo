@@ -1,5 +1,5 @@
 """Round-closing step of the design evolution, round 2: what a round hands to the next round
-(PI 2026-12-25 22:53; docs/ROUND2_ARCHITECTURE.md parts A, C and C6; results/round2/prereg_amendment_2026-12-28a.json).
+(PI 2026-12-25 22:53; docs/ROUND2_ARCHITECTURE.md parts A, C and C6; results/round2/prereg_amendment_2026-12-28a.json, corrected by prereg_amendment_2026-12-28b.json).
 
 Everything here is computed by code from files. No language model judges an idea, a concept or a design, and none writes a lesson.
 
@@ -10,7 +10,7 @@ Everything here is computed by code from files. No language model judges an idea
        result facts (only with a score)  card outcomes (design against ablation twin), novelty, the arm table. A batch WITHOUT a score marker gives no
                                          result fact: its result files are not opened. A provisional score is marked as such in every row and line.
   take <batch> <name>                    a batch takes ONE lessons table before its first ideator starts: path + SHA-256 + the order of the lesson lines
-                                         -> work/round2/<batch>/B/lessons_taken.json (ops/r2_ideation.py reads it for the informed kind and for the mentor)
+                                         -> work/round2/<batch>/learn/lessons_taken.json (ops/r2_ideation.py reads it for the informed kind and for the mentor; not in B/, the folder the senior is sent to)
   after-score <batch> [--tick S]         waits for the score markers of a batch (provisional, then final) and writes the lessons table each time; it reads
                                          nothing of the batch's results before a marker exists. STOP file: work/round2/<batch>/learn/STOP
   selftest                               the rules above on made-up batches in a throw-away tree -> results/round2/learn_selftest.json
@@ -28,7 +28,7 @@ import numpy as np
 
 EVO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(EVO, 'ops'))
-RULE = '2026-12-28a'
+RULE = '2026-12-28b'
 INFORMED_KIND = 'lay_medium_one_lesson'
 CROWDED_MIN, CROWDED_SHARE = 3, 1.0 / 3.0            # a tag is "crowded" when at least 3 ideas and at least one third of the tagged ideas of the real batches carry it
 LINE_TYPES = ('confirmed', 'refuted', 'untried', 'rule', 'crowded')      # the types take turns in this order; inside a type the order is drawn by the seed of the batch that takes the table
@@ -82,7 +82,7 @@ def process_facts(b):
                 if not v.get('built'): refused.append(dict(idea_id=r['idea_id'], part=part, height=h, message=str(v.get('failed'))[:300]))
     return dict(batch=b, round=C.get('round'), test=bool(C.get('test')), created=C.get('created'), n_naive=A.get('n_naive'), per_tag_cap=A.get('per_tag_cap'),
                 ideator_kinds=[k['name'] for k in (A.get('ideator_kinds') or [dict(name='lay_medium')])], ideas=ideas,
-                cap=dict(kept=cap.get('kept', []), over_cap=cap.get('over_cap', []), no_tag=cap.get('no_tag', []), dropped_not_isolated=sorted(dirty)),
+                cap=dict(kept=cap.get('kept', []), over_cap=cap.get('over_cap', []), no_tag=cap.get('no_tag', []), dropped_not_isolated=sorted(dirty), dropped_clue_in_the_idea=cap.get('dropped_clue_in_the_idea', [])),
                 mentor=dict(built=[x.get('idea_id') for x in men.get('built', [])], rejected=[dict(idea_id=x.get('idea_id'), rule=x.get('rule'), evidence=str(x.get('evidence', ''))[:300]) for x in men.get('rejected', [])],
                             grammar_requests=[str(g)[:300] for g in men.get('grammar_requests', [])]),
                 tag_changed_by_the_rewrite=drift, compiler_refusals=refused,
@@ -97,10 +97,12 @@ def result_facts(b):
     if label is None: return dict(score=None, why='no score marker: the results of this batch are not read')
     opt = lambda p: rd(os.path.join(d, p)) if os.path.exists(os.path.join(d, p)) else None
     cs, nv, ar = opt('cards_scored.json'), opt('novelty.json'), opt('arms.json')
-    cards = [dict(design=c.get('design'), idea_id=c.get('idea_id'), predicted_direction=c.get('predicted_direction'), mu_req=c.get('mu_req'), mu_req_twin=c.get('mu_req_twin'),
-                  difference=c.get('difference'), floor=c.get('floor'), outcome=c.get('outcome'), why=c.get('why')) for c in (cs or {}).get('cards', [])]
+    short = (opt('retarget/final.json') or {}).get('still_short', []); short_cases = {x.get('case') for x in short}      # windows still short of the target after the last retarget pass: their numbers are lower bounds
+    cards = [dict(design=c.get('design'), idea_id=c.get('idea_id'), predicted_direction=c.get('predicted_direction'), case=c.get('case'), twin_case=c.get('twin_case'), mu_req=c.get('mu_req'), mu_req_twin=c.get('mu_req_twin'),
+                  difference=c.get('difference'), floor=c.get('floor'), outcome=c.get('outcome'), why=c.get('why'), short_window=bool({c.get('case'), c.get('twin_case')} & short_cases)) for c in (cs or {}).get('cards', [])]
+    ds = (opt('designs.json') or {}).get('designs', []); case_ids = sorted(v for x in ds for v in (x.get('case_ids') or {}).values())
     nov = [dict(design=x.get('design'), arm=x.get('arm'), distance_to_archive=x.get('distance_to_archive'), new=x.get('new')) for x in (nv or {}).get('designs', (nv or {}).get('rows', []))]
-    return dict(score=label, score_files=os.path.relpath(d, EVO), cards=cards, card_counts=(cs or {}).get('counts'), novelty=nov, novelty_floor=(nv or {}).get('novelty_floor'),
+    return dict(score=label, score_files=os.path.relpath(d, EVO), cards=cards, card_counts=(cs or {}).get('counts'), novelty=nov, novelty_floor=(nv or {}).get('novelty_floor'), windows_still_short=short, case_ids=case_ids,
                 per_arm=(ar or {}).get('per_arm'), files_missing=[n for n, v in (('cards_scored.json', cs), ('novelty.json', nv), ('arms.json', ar)) if v is None])
 
 
@@ -125,8 +127,9 @@ def estimator_state():
     (drop of the grouped validation error after the round's rows are added) needs the round's rows in the tables the estimator reads."""
     fs = sorted(glob.glob(os.path.join(EVO, 'results/surrogate/validation_*.json')))
     if not fs: return dict(file=None)
-    V = rd(fs[-1]); return dict(file=os.path.relpath(fs[-1], EVO), date=V.get('date'), rows_with_genes=V.get('rows_with_genes'), n_groups=V.get('n_groups_all'),
-                                note='fitted on the live archive tables; a batch whose rows are only in the mirror is not in it')
+    V = rd(fs[-1]); ex = V.get('rows_excluded_no_genes'); ex = ex.get('excluded', []) if isinstance(ex, dict) else (ex if isinstance(ex, list) else [])
+    return dict(file=os.path.relpath(fs[-1], EVO), date=V.get('date'), rows_with_genes=V.get('rows_with_genes'), n_groups=V.get('n_groups_all'), left_out_no_genes=sorted(ex),
+                note='a design without a gene vector is left out of the estimator: the grammar designs of the idea chain and of the random control do not teach it; their results reach the next round by this table only')
 
 
 # ---- the table ----------------------------------------------------------------------------------------------------------------------------
@@ -148,6 +151,9 @@ def table(batches):
     tagged = sum(t['ideas_in_real_batches'] for t in per_tag.values())
     crowded = [t['tag'] for t in per_tag.values() if t['ideas_in_real_batches'] >= CROWDED_MIN and tagged and t['ideas_in_real_batches'] / tagged >= CROWDED_SHARE]
     untried = [t for t in TAGS if t not in per_tag]
+    spec_only = sorted({d['specification_tag'] for p in P for d in p['tag_changed_by_the_rewrite'] if d.get('specification_tag') in untried})      # no idea carries the tag, but a rewritten specification does; no design with it was simulated
+    est = estimator_state(); left = set(est.get('left_out_no_genes') or [])
+    est['batches'] = {b: dict(cases=len(R[b]['case_ids']), left_out=len(left & set(R[b]['case_ids']))) for b in batches if R[b].get('score') and R[b].get('case_ids')}
     cards = []
     for p in P:
         res = R[p['batch']]
@@ -158,14 +164,15 @@ def table(batches):
     greq = collections.Counter(g for p in P for g in p['mentor']['grammar_requests'])
     return dict(rule=RULE, written=now(), batches=list(batches), test=any(p['test'] for p in P), provisional=any(R[b].get('score') == 'provisional' for b in batches),
                 scores={b: R[b].get('score') for b in batches}, tagged_ideas_in_real_batches=tagged,
-                per_tag=list(per_tag.values()), crowded_tags=crowded, untried_tags=untried, cards=cards,
+                per_tag=list(per_tag.values()), crowded_tags=crowded, untried_tags=untried, untried_but_named_by_a_rewritten_specification=spec_only, cards=cards,
                 tag_changed_by_the_rewrite=[dict(d, batch=p['batch']) for p in P for d in p['tag_changed_by_the_rewrite']],
                 mentor_rejections=[dict(r, batch=p['batch']) for p in P for r in p['mentor']['rejected']], compiler_refusals=[dict(r, batch=p['batch']) for p in P for r in p['compiler_refusals']],
                 not_candidates=[dict(idea_id=i, why=w, batch=p['batch']) for p in P for i, w in p['lot']['not_candidates'].items()],
-                grammar_requests=[dict(request=g, times=n) for g, n in greq.most_common()], archive_rules=archive_rules(), estimator=estimator_state(),
+                grammar_requests=[dict(request=g, times=n) for g, n in greq.most_common()], archive_rules=archive_rules(), estimator=est,
                 process=P, results=R,
                 limits=['a card outcome rests on one pair (design against twin) from tied screening at the loosened height', 'a provisional score may change: its rows and lines carry the mark',
-                        'archive rules are correlations inside a family', 'a batch without a score marker gives process facts only',
+                        'archive rules are correlations inside a family', 'a batch without a score marker gives process facts only', 'a card with a window still short of the target after the last retarget pass (a lower bound) is listed with a mark and gives no lesson line',
+                        '"never tried" is counted by the tag of the idea; a tag that only a rewritten specification carries is named beside the list',
                         'no language model wrote or judged a row of this table; the mechanism tag of an idea is the label a blind tagger process gave it'])
 
 
@@ -174,18 +181,18 @@ def lines(T):
     L = []; add = lambda typ, zh, en, src: L.append(dict(id=f'{typ}-{sum(1 for x in L if x["type"] == typ) + 1:02d}', type=typ, text=zh, english=en, source=src, provisional=bool(src.get('score') == 'provisional')))
     for c in T['cards']:
         m = c.get('mechanism_one_sentence')
-        if not m or c.get('outcome') not in ('confirmed', 'refuted'): continue
+        if not m or c.get('outcome') not in ('confirmed', 'refuted') or c.get('short_window'): continue
         mark = '（這是暫定結果，之後可能更正。）' if c['score'] == 'provisional' else ''
         if c['outcome'] == 'confirmed':
             add('confirmed', f'電腦模擬已經做過一組對照實驗：同一個支架做兩份，一份有、一份沒有下面這個設計。結果「有」的那一份明顯比較不需要靠摩擦力就能留在原位，也就是這個道理在模擬裡是有用的。{mark}'
-                             f'那個設計的道理是：「{m}」。你可以把同樣的道理用到完全不同的形狀上，但不要重複同一個設計。',
+                             f'那個設計的道理是：「{m}」。同樣的道理也許可以用到完全不同的形狀上。',
                 'a card was confirmed: the design needed less friction than its ablation twin; the mechanism sentence of the idea is quoted', dict(batch=c['batch'], idea_id=c['idea_id'], score=c['score']))
         else:
             add('refuted', f'電腦模擬已經做過一組對照實驗：同一個支架做兩份，一份有、一份沒有下面這個設計。結果兩份幾乎一樣，或者「有」的那一份反而更差，也就是這個道理在模擬裡沒有發揮作用。{mark}'
-                           f'那個設計的道理是：「{m}」。請不要再走同一條路；可以想想它為什麼沒用，或者反過來做會怎樣。',
+                           f'那個設計的道理是：「{m}」。可以想想它為什麼沒用，或者反過來做會怎樣。',
                 'a card was refuted: the design did not need less friction than its ablation twin; the mechanism sentence of the idea is quoted', dict(batch=c['batch'], idea_id=c['idea_id'], score=c['score']))
     for t in T['untried_tags']:
-        add('untried', f'到目前為止，沒有任何一位發想者試過這個方向：{tag_zh(t)}。它不一定行得通，你也不一定要用；如果它讓你想到什麼，可以從這裡出發。',
+        add('untried', f'到目前為止，沒有任何一位發想者提過這個方向：{tag_zh(t)}。它不一定行得通，你也不一定要用；如果它讓你想到什麼，可以從這裡出發。',
             f'no idea of any batch carries the tag "{t}"', dict(tag=t))
     for r in T['archive_rules']['rules']:
         d = '小' if (r['rho_at_same_height'] or 0) < 0 else '大'
@@ -193,7 +200,7 @@ def lines(T):
             f'archive rule: {r["feature"]} against {r["target"]}, rank correlation at the same height {r["rho_at_same_height"]}', dict(file=T['archive_rules']['file'], target=r['target'], feature=r['feature']))
     for t in T['crowded_tags']:
         n = next(x['ideas_in_real_batches'] for x in T['per_tag'] if x['tag'] == t)
-        add('crowded', f'在你之前已經有 {T["tagged_ideas_in_real_batches"]} 位發想者各自提過點子，其中 {n} 位想到的是同一類做法：{tag_zh(t)}。這一類已經有人在試了，請你提出不屬於這一類的做法。',
+        add('crowded', f'在你之前已經有 {T["tagged_ideas_in_real_batches"]} 位發想者各自提過點子，其中 {n} 位想到的是同一類做法：{tag_zh(t)}。這一類已經有很多人在試了；不屬於這一類的做法還很少。',
             f'{n} of {T["tagged_ideas_in_real_batches"]} tagged ideas of the real batches carry the tag "{t}"', dict(tag=t))
     return L
 
@@ -219,31 +226,31 @@ def page(T, L):
          'Every row is a fact from a file. A lesson is a hypothesis for the next round, not a verdict. "Similar ideas failed" is still no reason to reject an idea (mentor rule 2).', '',
          '## Mechanisms tried', '', '| mechanism tag | ideas | kept by the cap | built by the mentor | in the lot | cards confirmed / refuted / inconclusive |', '|---|---|---|---|---|---|'] + [tr(t) for t in T['per_tag']] + ['',
          'Crowded (at least 3 ideas and one third of the tagged ideas of the real batches): ' + (', '.join(T['crowded_tags']) or 'none') + '.',
-         'Never tried (tags of the taxonomy without an idea): ' + (', '.join(T['untried_tags']) or 'none') + '.', '', '## Card outcomes (design against its ablation twin, required friction at the loosened height)', '']
-    E += [f"- {c['batch']} {c['design']} (idea {c['idea_id']}, tag {c['tag']}): **{c['outcome']}**{sc(c['score'])}; required friction {c['mu_req']} against twin {c['mu_req_twin']}, difference {c['difference']}, floor {c['floor']}. Mechanism: {c['mechanism_one_sentence']}" for c in T['cards']] or ['- none (no batch of this table has a score).']
+         'Never tried (tags of the taxonomy without an idea): ' + (', '.join(T['untried_tags']) or 'none') + '.' + (' Of these, a rewritten specification carries: ' + ', '.join(T['untried_but_named_by_a_rewritten_specification']) + ' (see "Where the chain lost ideas"); no design with these tags was simulated.' if T['untried_but_named_by_a_rewritten_specification'] else ''), '', '## Card outcomes (design against its ablation twin, required friction at the loosened height)', '']
+    E += [f"- {c['batch']} {c['design']} (idea {c['idea_id']}, tag {c['tag']}): **{c['outcome']}**{sc(c['score'])}; required friction {c['mu_req']} against twin {c['mu_req_twin']}, difference {c['difference']}, floor {c['floor']}.{' WINDOW STILL SHORT (a lower bound): no lesson line.' if c.get('short_window') else ''} Mechanism: {c['mechanism_one_sentence']}" for c in T['cards']] or ['- none (no batch of this table has a score).']
     E += ['', '## Where the chain lost ideas', ''] + [f"- {d['batch']} {d['idea_id']}: the tag changed in the rewrite ({d['idea_tag']} -> {d['specification_tag']}); the design was not a candidate of the lot." for d in T['tag_changed_by_the_rewrite']]
     E += [f"- {r['batch']} {r['idea_id']}: rejected by the mentor, rule {r['rule']}: {r['evidence']}" for r in T['mentor_rejections']] + [f"- {r['batch']} {r['idea_id']} ({r['part']}, height {r['height']}): did not build: {r['message']}" for r in T['compiler_refusals']]
     if not (T['tag_changed_by_the_rewrite'] or T['mentor_rejections'] or T['compiler_refusals']): E.append('- nothing recorded.')
     E += ['', '## Grammar requests (what the Design Grammar could not express)', ''] + ([f"- ({g['times']}x) {g['request']}" for g in T['grammar_requests']] or ['- none.'])
     A = T['archive_rules']; E += ['', f"## Rules of the archive ({A.get('file')}, generated {A.get('date')})", '']
     E += [f"- {r['feature']} against {r['target']}: rank correlation at the same height {r['rho_at_same_height']} (90 % interval {r['ci90']}); by family {r['by_family']}" for r in A['rules']] or ['- no rule passes the threshold.']
-    S = T['estimator']; E += ['', '## Quick estimator', '', f"- newest validation file: {S.get('file')} (date {S.get('date')}, {S.get('rows_with_genes')} rows, {S.get('n_groups')} design groups). {S.get('note', '')}", '',
+    S = T['estimator']; E += ['', '## Quick estimator', '', f"- newest validation file: {S.get('file')} (date {S.get('date')}, {S.get('rows_with_genes')} rows, {S.get('n_groups')} design groups; {len(S.get('left_out_no_genes') or [])} cases left out for want of a gene vector). {S.get('note', '')}"] + [f"- batch {b}: {v['left_out']} of its {v['cases']} cases are left out of the estimator." for b, v in (S.get('batches') or {}).items()] + ['',
                                '## Limits', ''] + [f'- {x}' for x in T['limits']]
     Z = ['', '---', '', f"# 課本表 `{T.get('name', '')}`（{T['written']} 自動產生；不要手改）", '',
          f"由 `ops/r2_learn.py` 從批次 {'、'.join(T['batches'])} 的檔案算出。規則：修訂 {RULE}。" + ('**測試用的表：裡面有測試批次，正式批次不可以取用。**' if T['test'] else '') + ('**裡面有暫定計分。**' if T['provisional'] else ''),
          '每一列都是檔案裡的事實。課本裡的每一條都是下一輪要檢驗的假設，不是判決。「類似的點子失敗過」仍然不是退回點子的理由（指導者規則 2）。', '',
          '## 試過的機制', '', '| 機制標籤 | 點子數 | 通過同類上限 | 指導者寫成規格 | 進入抽籤名單 | 實驗卡 成立／被推翻／沒有結論 |', '|---|---|---|---|---|---|'] + [tr(t) for t in T['per_tag']] + ['',
          '太擠的機制（正式批次裡至少 3 個點子、且佔有標籤點子的三分之一以上）：' + ('、'.join(T['crowded_tags']) or '無') + '。',
-         '還沒有人試過的機制（分類表裡沒有任何點子的標籤）：' + ('、'.join(T['untried_tags']) or '無') + '。', '', '## 實驗卡結果（設計對上拿掉機制的對照設計，鬆配合高度下的所需摩擦係數）', '']
-    Z += [f"- {c['batch']} {c['design']}（點子 {c['idea_id']}，標籤 {c['tag']}）：**{cz.get(c['outcome'], c['outcome'])}**{'（暫定）' if c['score'] == 'provisional' else ''}；所需摩擦係數 {c['mu_req']}，對照設計 {c['mu_req_twin']}，差 {c['difference']}，門檻 {c['floor']}。機制：{c['mechanism_one_sentence']}" for c in T['cards']] or ['- 無（這張表裡沒有已計分的批次）。']
+         '還沒有人提過的機制（分類表裡沒有任何點子的標籤）：' + ('、'.join(T['untried_tags']) or '無') + '。' + ('其中有改寫後的規格帶著這些標籤：' + '、'.join(T['untried_but_named_by_a_rewritten_specification']) + '（見「點子在哪一步被擋下」）；帶這些標籤的設計都沒有模擬過。' if T['untried_but_named_by_a_rewritten_specification'] else ''), '', '## 實驗卡結果（設計對上拿掉機制的對照設計，鬆配合高度下的所需摩擦係數）', '']
+    Z += [f"- {c['batch']} {c['design']}（點子 {c['idea_id']}，標籤 {c['tag']}）：**{cz.get(c['outcome'], c['outcome'])}**{'（暫定）' if c['score'] == 'provisional' else ''}；所需摩擦係數 {c['mu_req']}，對照設計 {c['mu_req_twin']}，差 {c['difference']}，門檻 {c['floor']}。{'視窗沒有跑到目標（下限值）：不產生線索。' if c.get('short_window') else ''}機制：{c['mechanism_one_sentence']}" for c in T['cards']] or ['- 無（這張表裡沒有已計分的批次）。']
     Z += ['', '## 點子在哪一步被擋下', ''] + [f"- {d['batch']} {d['idea_id']}：改寫後標籤變了（{d['idea_tag']} -> {d['specification_tag']}），沒有進入抽籤名單。" for d in T['tag_changed_by_the_rewrite']]
     Z += [f"- {r['batch']} {r['idea_id']}：被指導者退回，規則 {r['rule']}：{r['evidence']}" for r in T['mentor_rejections']] + [f"- {r['batch']} {r['idea_id']}（{'對照設計' if r['part'] == 'twin' else '設計'}，撐高 {r['height']}）：沒有建成：{r['message']}" for r in T['compiler_refusals']]
     if not (T['tag_changed_by_the_rewrite'] or T['mentor_rejections'] or T['compiler_refusals']): Z.append('- 沒有紀錄。')
     Z += ['', '## 設計文法的擴充要求（文法還表達不了的東西）', ''] + ([f"- （{g['times']} 次）{g['request']}" for g in T['grammar_requests']] or ['- 無。'])
     Z += ['', f"## 舊設計的規律（{A.get('file')}，{A.get('date')} 產生）", ''] + ([f"- 同一撐高量下，{r['feature_zh']}越大，{r['target_zh']}越{'小' if (r['rho_at_same_height'] or 0) < 0 else '大'}（等級相關 {r['rho_at_same_height']}，90 % 區間 {r['ci90']}；各家族 {r['by_family']}）" for r in A['rules']] or ['- 沒有規律達到門檻。'])
-    Z += ['', '## 快速估計器', '', f"- 最新的驗證檔：{S.get('file')}（{S.get('date')}，{S.get('rows_with_genes')} 筆、{S.get('n_groups')} 組設計）。它是用正式的舊設計表配出來的；資料只在影本裡的批次不在其中。", '',
+    Z += ['', '## 快速估計器', '', f"- 最新的驗證檔：{S.get('file')}（{S.get('date')}，{S.get('rows_with_genes')} 筆、{S.get('n_groups')} 組設計；{len(S.get('left_out_no_genes') or [])} 個案例因為沒有基因向量而沒有放進去）。沒有基因向量的設計不在估計器裡：點子鏈與隨機對照的文法設計教不到它，它們的結果只經由這張表傳到下一輪。"] + [f"- 批次 {b}：{v['cases']} 個案例裡有 {v['left_out']} 個不在估計器裡。" for b, v in (S.get('batches') or {}).items()] + ['',
           '## 限制', '', '- 一張實驗卡的結果只來自一組對照（設計對上對照設計），而且是鬆配合高度下的黏合篩選。', '- 暫定計分可能更正：相關的列與句子都有標記。', '- 舊設計的規律是同一家族內的相關，不是因果。',
-          '- 沒有計分標記的批次只提供流程事實。', '- 這張表沒有任何一列是語言模型寫的或判的；點子的機制標籤是一個看不到作者的標籤程序給的。']
+          '- 沒有計分標記的批次只提供流程事實。', '- 最後一輪補跑之後視窗仍然沒有跑到目標的實驗卡（下限值）會標出來，而且不產生線索。', '- 「還沒有人提過」是照點子的標籤算的；只出現在改寫後規格上的標籤列在名單旁邊。', '- 這張表沒有任何一列是語言模型寫的或判的；點子的機制標籤是一個看不到作者的標籤程序給的。']
     return '\n'.join(E + Z) + '\n'
 
 
@@ -258,7 +265,7 @@ def lessons(name, batches):
 
 
 def take(batch, name):
-    bd = bdir(batch); B = os.path.join(bd, 'B'); out = os.path.join(B, 'lessons_taken.json'); d = os.path.join(EVO, 'results/round2/learn', name)
+    bd = bdir(batch); B = os.path.join(bd, 'B'); out = os.path.join(bd, 'learn', 'lessons_taken.json'); d = os.path.join(EVO, 'results/round2/learn', name)
     C = rd(os.path.join(bd, 'config.json'))
     if os.path.exists(out): sys.exit(f'{os.path.relpath(out, EVO)} exists: a batch takes a lessons table once')
     if glob.glob(os.path.join(B, 'ideas/I-*.meta.json')): sys.exit('refused: an ideator of this batch has already started; the lessons table is taken BEFORE the first ideator')
@@ -317,7 +324,7 @@ def selftest():
         batch('m1', [W, W, W, 'curvature interlock', W, 'suction or sealing'], lot=['I-01', 'I-02', 'I-04'], spec={'I-04': 'conforming seat'}, greq=['a ramp primitive'])
         batch('m2', [W, 'conforming seat', 'new: magnet pair'], test=True, rnd=2)
         cs = dict(cards=[dict(design='B-01', idea_id='I-01', predicted_direction='lower', mu_req=0.10, mu_req_twin=0.14, difference=-0.04, floor=0.006, outcome='confirmed'),
-                         dict(design='B-02', idea_id='I-02', predicted_direction='lower', mu_req=0.12, mu_req_twin=0.12, difference=0.0, floor=0.006, outcome='refuted'),
+                         dict(design='B-02', idea_id='I-02', predicted_direction='lower', case='p903', twin_case='p904', mu_req=0.12, mu_req_twin=0.12, difference=0.0, floor=0.006, outcome='refuted'),
                          dict(design='B-03', idea_id='I-04', predicted_direction='lower', mu_req=None, mu_req_twin=0.2, difference=None, floor=0.006, outcome='inconclusive')], counts=dict(confirmed=1, refuted=1, inconclusive=1))
         dump(cs, os.path.join(bdir('m1'), 'cards_scored.json')); dump(dict(designs=[dict(design='B-01', arm='B', distance_to_archive=3.2, new=True)], novelty_floor=1.9), os.path.join(bdir('m1'), 'novelty.json'))
         T0 = table(['m1'])
@@ -330,7 +337,16 @@ def selftest():
         open(os.path.join(bdir('m1'), 'finish/score_final.done'), 'w').write('t\n'); T2 = table(['m1']); L2 = lines(T2); per = {t['tag']: t for t in T2['per_tag']}
         c['a_final_score_replaces_the_provisional_one'] = not T2['provisional'] and len(T2['cards']) == 3 and per[W]['cards'] == dict(confirmed=1, refuted=1, inconclusive=0) and per['curvature interlock']['cards']['inconclusive'] == 1
         c['refuted_and_confirmed_cards_both_become_lines_inconclusive_ones_do_not'] = collections.Counter(x['type'] for x in L2)['confirmed'] == 1 and collections.Counter(x['type'] for x in L2)['refuted'] == 1 and not any('I-04' in json.dumps(x['source']) and x['type'] in ('confirmed', 'refuted') for x in L2)
+        c['a_tag_named_only_by_a_rewritten_specification_is_listed_beside_the_never_tried_tags'] = T2['untried_but_named_by_a_rewritten_specification'] == ['conforming seat'] and 'conforming seat' in T2['untried_tags']
+        dump(dict(still_short=[dict(design='B-02t', case='p904', windows=['extension'])]), os.path.join(bdir('m1'), 'retarget/final.json'))
+        dump(dict(designs=[dict(design='B-02', case_ids={'0.5': 'p903'}), dict(design='B-02t', case_ids={'0.5': 'p904'})]), os.path.join(bdir('m1'), 'designs.json'))
+        dump(dict(date='2099-01-01', rows_with_genes=5, n_groups_all=4, rows_excluded_no_genes=dict(excluded=['p904', 'p999'])), os.path.join(EVO, 'results/surrogate/validation_2099-01-01.json'))
+        Ts = table(['m1']); Ls = lines(Ts)
+        c['a_card_with_a_window_still_short_is_marked_and_gives_no_line'] = [x['short_window'] for x in Ts['cards']] == [False, True, False] and not any(x['type'] == 'refuted' for x in Ls) and any(x['type'] == 'confirmed' for x in Ls) and 'WINDOW STILL SHORT' in page(Ts, Ls)
+        c['the_estimator_rows_of_a_batch_are_counted'] = Ts['estimator']['batches'] == dict(m1=dict(cases=2, left_out=1)) and 'batch m1: 1 of its 2 cases' in page(Ts, Ls)
+        os.remove(os.path.join(bdir('m1'), 'retarget/final.json')); os.remove(os.path.join(EVO, 'results/surrogate/validation_2099-01-01.json'))
         txt = ''.join(x['text'] for x in L2)
+        c['no_line_gives_an_order'] = not any(w in txt + ''.join(x['text'] for x in lines(T0)) for w in ('請你提出', '請不要', '不要重複', '必須', '你一定要'))
         c['a_lesson_line_names_no_design_and_no_number_of_a_design'] = not any(s in txt for s in ('B-01', 'B-02', 'I-01', 'I-02', '0.10', '0.14', '0.12', '-0.04'))
         T3 = table(['m1', 'm2']); c['a_test_batch_marks_the_table_and_does_not_count_for_crowded'] = T3['test'] and T3['tagged_ideas_in_real_batches'] == 6 and 'conforming seat' not in T3['untried_tags'] and any(t['tag'] == 'new: magnet pair' and not t['in_taxonomy'] for t in T3['per_tag'])
         o1, o2 = line_order(L2, 7), line_order(L2, 7); o3 = line_order(L2, 8)
@@ -340,7 +356,7 @@ def selftest():
         def refused(f, *a):
             try: f(*a); return False
             except SystemExit: return True
-        c['a_real_batch_cannot_take_a_test_table'] = refused(take, 'n1', 'with_test') and not os.path.exists(os.path.join(bdir('n1'), 'B/lessons_taken.json'))
+        c['a_real_batch_cannot_take_a_test_table'] = refused(take, 'n1', 'with_test') and not os.path.exists(os.path.join(bdir('n1'), 'learn/lessons_taken.json'))
         r = take('n1', 'real_m1'); c['take_records_the_hashes_and_the_line_order'] = r['lessons_sha256'] == sha_file(os.path.join(EVO, 'results/round2/learn/real_m1/lessons.json')) and len(r['lines']) == len(L2) and r['page_sha256'] == sha_file(os.path.join(EVO, r['page']))
         c['a_batch_takes_a_table_once'] = refused(take, 'n1', 'real_m1')
         dump(dict(idea_id='I-01'), os.path.join(bdir('n2'), 'B/ideas/I-01.meta.json')); c['no_take_after_the_first_ideator_started'] = refused(take, 'n2', 'with_test')

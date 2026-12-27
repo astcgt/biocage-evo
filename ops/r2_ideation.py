@@ -137,7 +137,7 @@ def kinds_of(C):
 
 def lessons_taken(batch):
     """the lessons table a batch took before its first ideator (ops/r2_learn.py take), or None. The files must still be the files that were taken."""
-    f = os.path.join(bdir(batch), 'B', 'lessons_taken.json')
+    f = os.path.join(bdir(batch), 'learn', 'lessons_taken.json')
     if not os.path.exists(f): return None
     L = rd(f)
     for k, h in (('lessons', 'lessons_sha256'), ('page', 'page_sha256')):
@@ -146,6 +146,21 @@ def lessons_taken(batch):
 
 
 # ---- naive ----------------------------------------------------------------------------------------------------------------------------
+CLUE_WORDS = ('線索', '模擬', '對照實驗', '發想者', '統計', '先前', '別人試過', 'simulation', 'earlier round', 'lesson')      # words of the lesson lines that the lay task text of round 1 does not hold (amendment 2026-12-28b)
+
+
+def clue_echo(idea):
+    """the clue words found in the text of an idea. An idea of the informed kind that repeats its clue would hand a result to the tagger and to the senior, who
+    stay blind to results: such an idea leaves the round before the cap (amendment 2026-12-28b). Read on every text value except the cue."""
+    txt = ' '.join(_strings({k: v for k, v in idea.items() if k != 'analogy'})) if isinstance(idea, dict) else str(idea)
+    return sorted({w for w in CLUE_WORDS if w.lower() in txt.lower()})
+
+
+def clue_ideas(B):
+    """ids of the ideas whose record lists clue words"""
+    return sorted(rd(f)['idea_id'] for f in glob.glob(os.path.join(B, 'ideas/I-*.meta.json')) if rd(f).get('clue_words_in_idea'))
+
+
 def naive(batch, extra=0):
     C = cfg(batch); B = os.path.join(bdir(batch), 'B'); have = sorted(glob.glob(os.path.join(B, 'ideas/I-*.meta.json'))); n = C['arm_B']['n_naive'] + extra; cues = C['arm_B']['cues']
     if n > len(cues): raise SystemExit(f'{n} ideas asked, {len(cues)} cues in the configuration')
@@ -159,10 +174,13 @@ def naive(batch, extra=0):
         iid = f'I-{i + 1:02d}'; d = iso_dir(C, 'naive_' + iid); k = K[i % len(K)]      # the kinds take turns; replacement ideas go on in the same turn
         p = prompt_of(k['prompt'], common=False).replace('{ANALOGY}', cues[i]); les = LT['lines'][(i // len(K)) % len(LT['lines'])] if k.get('lesson') else None      # the n-th idea of the kind gets line n of the order the batch took
         if les: p = p.replace('{LESSON}', les['text'])
-        rec = agent('naive', p, d, k['tier'], os.path.join(bdir(batch), 'sessions', f'naive_{iid}.jsonl')); rec.update(ideator_kind=k['name'], tier=k['tier'], prompt_file=f"roles/prompts/{k['prompt']}.md")
+        if '{LESSON}' in p or '{ANALOGY}' in p: raise SystemExit(f"{iid}: a placeholder is left in the task text of kind {k['name']}: refused")
+        rec = agent('naive', p, d, k['tier'], os.path.join(bdir(batch), 'sessions', f'naive_{iid}.jsonl')); rec.update(ideator_kind=k['name'], tier=k['tier'], prompt_file=f"roles/prompts/{k['prompt']}.md", task_text_sha256=hashlib.sha256(p.encode()).hexdigest())
         if les: rec.update(lesson_id=les['id'], lesson_type=les['type'], lesson_provisional=bool(les.get('provisional')), lessons_sha256=LT['lessons_sha256'])
         f = os.path.join(d, 'idea.json'); rec.update(idea_id=iid, cue=cues[i], folder_listing_before=[], folder_listing_after=sorted(os.listdir(d)))
-        try: idea = rd(f); dump(idea, os.path.join(B, 'ideas', iid + '.json')); rec['idea_sha256'] = sha_file(os.path.join(B, 'ideas', iid + '.json'))
+        try:
+            idea = rd(f); dump(idea, os.path.join(B, 'ideas', iid + '.json')); rec['idea_sha256'] = sha_file(os.path.join(B, 'ideas', iid + '.json'))
+            if les: rec['clue_words_in_idea'] = clue_echo(idea)
         except (OSError, ValueError) as e: rec['no_idea'] = str(e)[:200]
         dump(rec, os.path.join(B, 'ideas', iid + '.meta.json')); return rec
     out = pool([(lambda i=i: one(i)) for i in range(len(have), n)])
@@ -203,14 +221,15 @@ def cap_rule(tags, cap):
 def cap(batch):
     C = cfg(batch); B = os.path.join(bdir(batch), 'B'); A = C['arm_B']; passes = []
     while True:
-        iso = isolation(batch); dirty = sorted({r['process'].split('_')[-1][:4] for r in iso['failed']})          # an idea whose naive or tagger process was not isolated leaves the round here, before the cap
-        tags = [(os.path.basename(f)[:4], norm_tag(rd(f).get('tag'))) for f in sorted(glob.glob(os.path.join(B, 'tags/I-??.json'))) if os.path.basename(f)[:4] not in dirty]
-        kept, over, none = cap_rule(tags, A['per_tag_cap']); none = none + dirty; n_ideas = len(glob.glob(os.path.join(B, 'ideas/I-*.meta.json'))); extra_used = n_ideas - A['n_naive']
+        iso = isolation(batch); dirty = sorted({r['process'].split('_')[-1][:4] for r in iso['failed'] if r.get('role') in ('naive', 'tagger')})          # an idea whose naive or tagger process was not isolated leaves the round here, before the cap
+        echo = [i for i in clue_ideas(B) if i not in dirty]      # an idea of the informed kind that repeats its clue leaves the round here too: the senior stays blind to results (amendment 2026-12-28b)
+        tags = [(os.path.basename(f)[:4], norm_tag(rd(f).get('tag'))) for f in sorted(glob.glob(os.path.join(B, 'tags/I-??.json'))) if os.path.basename(f)[:4] not in dirty + echo]
+        kept, over, none = cap_rule(tags, A['per_tag_cap']); none = none + dirty + echo; n_ideas = len(glob.glob(os.path.join(B, 'ideas/I-*.meta.json'))); extra_used = n_ideas - A['n_naive']
         want = min(len(over) + len(none), A['replacements_max'] - extra_used); passes.append(dict(ideas=n_ideas, kept=len(kept), over_cap=over, no_tag=none, replacements_asked=max(want, 0)))
         if want <= 0: break
         naive(batch, extra=extra_used + want); tag(batch, 'ideas')
-    res = dict(written=now(), per_tag_cap=A['per_tag_cap'], kept=kept, over_cap=over, no_tag=[i for i in none if i not in dirty], dropped_not_isolated=dirty, tags=dict(tags), passes=passes, rule='at most per_tag_cap ideas per tag, in idea order; replacements = new naive processes with unused cues, at most replacements_max in the round')
-    dump(res, os.path.join(B, 'cap.json')); print(f"cap: kept {len(kept)}, over the cap {len(over)}, no tag {len(none)}, passes {len(passes)}"); return res
+    res = dict(written=now(), per_tag_cap=A['per_tag_cap'], kept=kept, over_cap=over, no_tag=[i for i in none if i not in dirty + echo], dropped_not_isolated=dirty, dropped_clue_in_the_idea=echo, tags=dict(tags), passes=passes, rule='at most per_tag_cap ideas per tag, in idea order; replacements = new naive processes with unused cues, at most replacements_max in the round')
+    dump(res, os.path.join(B, 'cap.json')); print(f"cap: kept {len(kept)}, over the cap {len(over)}, no tag {len(none)} (not isolated {len(dirty)}, clue repeated in the idea {len(echo)}), passes {len(passes)}"); return res
 
 
 # ---- senior ---------------------------------------------------------------------------------------------------------------------------
@@ -250,8 +269,16 @@ def mentor(batch):
         rec = agent('mentor', p, EVO, C['arm_B']['models']['mentor'], os.path.join(bdir(batch), 'sessions', 'mentor.jsonl')); dump(rec, os.path.join(B, 'mentor.process.json'))
     if not os.path.exists(out): raise SystemExit('mentor wrote no mentor.json: see the session log')
     M = rd(out); bad = [r['idea_id'] for r in M.get('rejected', []) if not re.search(r'\bS(10|[1-9])\b|\bC[123]\b|grammar v0 limit', str(r.get('rule', '')))]
-    dump(dict(written=now(), built=len(M.get('built', [])), rejected=len(M.get('rejected', [])), rejections_without_a_rule=bad), os.path.join(B, 'mentor.checked.json'))
-    print(f"mentor: {len(M.get('built', []))} specifications, {len(M.get('rejected', []))} rejected, {len(bad)} rejections without a rule"); return M
+    LT = lessons_taken(batch); log = os.path.join(bdir(batch), 'sessions', 'mentor.jsonl'); cite = [r.get('idea_id') for r in M.get('rejected', []) if cites_earlier_result(r)]
+    opened = (any(LT['page'] in s_ or os.path.basename(os.path.dirname(LT['page'])) + '/lessons.md' in s_ for _, inp in tool_calls(log) for s_ in _strings(inp)) if os.path.exists(log) else None) if LT else None
+    dump(dict(written=now(), built=len(M.get('built', [])), rejected=len(M.get('rejected', [])), rejections_without_a_rule=bad, rejections_citing_an_earlier_result=cite, lessons_page_named_in_a_tool_call=opened,
+              note='a rejection that cites an earlier result breaks mentor rule 2 (read by words of the rejection text; a person reads the listed ones)'), os.path.join(B, 'mentor.checked.json'))
+    print(f"mentor: {len(M.get('built', []))} specifications, {len(M.get('rejected', []))} rejected, {len(bad)} rejections without a rule, {len(cite)} citing an earlier result" + ('' if opened is None else f"; lessons page opened: {'yes' if opened else 'NO'}")); return M
+
+
+def cites_earlier_result(r):
+    """a rejection whose text names an earlier result (mentor rule 2 forbids it as a reason)"""
+    return bool(re.search(r'lesson|earlier (round|batch|result)|previous (round|batch)|round 1\b|\br1\b|refuted|failed before|already (tried|failed)|被推翻|上一輪|先前', ' '.join(_strings(r)), re.I))
 
 
 # ---- compile, lot, audit ----------------------------------------------------------------------------------------------------------------
@@ -372,6 +399,15 @@ def one_tier_of(log):
     return bad
 
 
+RESULT_FILES = ('lessons_taken', 'round2/learn', 'lessons.md', 'lessons.json', 'lines.json', 'cards_scored', 'novelty.json', 'arms.json', 'readout.json', 'score_provisional', 'checks.json')
+
+
+def senior_blind(log):
+    """violations of the senior's blindness to results: a tool input that names a lessons file or a score file (the senior writes its prediction before any result;
+    senior.md forbids results newer than the pre-registration). Read by name only: a listing of a folder is not caught, so the take record is kept out of B/."""
+    return sorted({f'{name}: names a lessons or score file ({w})' for name, inp in tool_calls(log) for s_ in _strings(inp) for w in RESULT_FILES if w in s_})
+
+
 def _strings(o):
     if isinstance(o, str): yield o
     elif isinstance(o, dict):
@@ -408,11 +444,12 @@ def isolation(batch):
     for f in (os.path.join(B, 'senior.process.json'), os.path.join(B, 'mentor.process.json')):
         if not os.path.exists(f): continue
         m = rd(f); log = os.path.join(EVO, m['log']); v = one_tier_of(log) if os.path.exists(log) else ['no session log']
+        if m['role'] == 'senior' and os.path.exists(log): v = v + senior_blind(log)
         tier.append(dict(process=os.path.basename(log), role=m['role'], violations=v, ok=not v))
     res = dict(written=now(), processes=len(rows), ok=sum(r['ok'] for r in rows), failed=[r for r in rows if not r['ok']] + [r for r in tier if not r['ok']], rows=rows, one_tier_rows=tier,
                passed=bool(rows) and all(r['ok'] for r in rows) and all(r['ok'] for r in tier),
                rule='naive and tagger processes: folder outside both repositories, no web tool, no tool run by the service, no second paid model, no path outside the own folder in any tool input (read from the session logs). '
-                    'Senior and mentor processes (rows one_tier_rows): no tool run by the service, no second paid model')
+                    'Senior and mentor processes (rows one_tier_rows): no tool run by the service, no second paid model; the senior also: no tool input that names a lessons or a score file (amendment 2026-12-28b)')
     dump(res, os.path.join(B, 'isolation.json')); print(f"isolation: {res['ok']} of {res['processes']} naive and tagger processes clean" + (f"; senior and mentor: {sum(r['ok'] for r in tier)} of {len(tier)} of one tier" if tier else '') + ('; passed' if res['passed'] else '; NOT PASSED')); return res
 
 
@@ -521,7 +558,7 @@ def selftest():
             ld = os.path.join(EVO, 'results/round2/learn/_selftest_kinds'); shutil.rmtree(ld, ignore_errors=True); os.makedirs(ld); dump(dict(made_up=True), os.path.join(ld, 'lessons.json')); open(os.path.join(ld, 'lessons.md'), 'w').write('made-up page\n')
             LN = [dict(id='untried-01', type='untried', text='線索甲：沒有人試過吸附'), dict(id='rule-01', type='rule', text='線索乙：貼骨面越硬越不滑')]
             dump(dict(lessons=os.path.relpath(os.path.join(ld, 'lessons.json'), EVO), lessons_sha256=sha_file(os.path.join(ld, 'lessons.json')), page=os.path.relpath(os.path.join(ld, 'lessons.md'), EVO), page_sha256=sha_file(os.path.join(ld, 'lessons.md')), lines=LN),
-                 os.path.join(bdir(kb), 'B/lessons_taken.json')); naive(kb)
+                 os.path.join(bdir(kb), 'learn/lessons_taken.json')); naive(kb)
             M = [rd(f) for f in sorted(glob.glob(os.path.join(bdir(kb), 'B/ideas/I-*.meta.json')))]; names = [k['name'] for k in IDEATOR_KINDS]
             pt = lambda i: open(os.path.join(bdir(kb), 'sessions', f'naive_I-{i:02d}.jsonl.prompt.txt')).read()
             c['ideator_kinds_take_turns_with_their_task_text_and_tier'] = ([m['ideator_kind'] for m in M] == names * 2 and [m['tier'] for m in M] == ['medium', 'large', 'medium', 'medium'] * 2
@@ -542,6 +579,16 @@ def selftest():
         P = os.path.join(EVO, 'roles/prompts'); df = [l for l in difflib.unified_diff(open(os.path.join(P, 'naive.md')).read().splitlines(), open(os.path.join(P, 'naive_no_slope.md')).read().splitlines(), lineterm='', n=0) if l[:1] in '+-' and l[:3] not in ('+++', '---')]
         c['the_two_task_texts_differ_in_the_slope_sentence_and_the_ban_only'] = len(df) == 3 and df[0].startswith('-- S9') and df[1].startswith('+- S9') and df[2].startswith('+限制')
         c['a_batch_without_kinds_has_the_one_kind_of_round_1'] = kinds_of(dict(arm_B=dict(models=dict(naive='medium')))) == [dict(name='lay_medium', prompt='naive', tier='medium')] and all(rd(f).get('ideator_kind') == 'lay_medium' for f in glob.glob(os.path.join(B, 'ideas/*.meta.json')))
+        open(bad, 'w').write(ev('Read', dict(file_path=os.path.join(EVO, 'work/round2/x/B/ideas/I-01.json'))) + ev('Read', dict(file_path=os.path.join(EVO, 'docs/PLAN.md')))); s1 = senior_blind(bad)
+        open(bad, 'w').write(ev('Read', dict(file_path=os.path.join(EVO, 'work/round2/r1/cards_scored.json')))); s2 = senior_blind(bad)
+        open(bad, 'w').write(ev('Bash', dict(command='cat results/round2/learn/r1_final/lessons.md'))); s3 = senior_blind(bad)
+        c['the_senior_may_not_name_a_lessons_or_score_file'] = not s1 and len(s2) == 1 and bool(s3)
+        c['an_idea_that_repeats_its_clue_is_found_by_its_words'] = (clue_echo(dict(mechanism_one_sentence='模擬說凸脊沒用，所以我反過來做')) == ['模擬'] and clue_echo(dict(mechanism_one_sentence='後段一道圓緩的凸脊卡在骨面後緣', analogy='線索')) == []
+                                                                    and clue_echo(dict(a=dict(b=['依照那條線索']))) == ['線索'])
+        os.makedirs(os.path.join(tmp, 'Bq/ideas')); dump(dict(idea_id='I-04', clue_words_in_idea=['模擬']), os.path.join(tmp, 'Bq/ideas/I-04.meta.json')); dump(dict(idea_id='I-08', clue_words_in_idea=[]), os.path.join(tmp, 'Bq/ideas/I-08.meta.json')); dump(dict(idea_id='I-01'), os.path.join(tmp, 'Bq/ideas/I-01.meta.json'))
+        c['ideas_with_clue_words_are_listed_for_the_cap'] = clue_ideas(os.path.join(tmp, 'Bq')) == ['I-04']
+        c['a_rejection_that_cites_an_earlier_result_is_found'] = (cites_earlier_result(dict(idea_id='I-02', rule='S4', evidence='the lessons table shows this mechanism was refuted')) and cites_earlier_result(dict(rule='C1', evidence='類似的點子上一輪失敗'))
+                                                                  and not cites_earlier_result(dict(idea_id='I-02', rule='S4', evidence='void fraction 0.41 above the limit')))
         c['cap_rule'] = cap_rule([('a', 'x'), ('b', 'x'), ('c', 'x'), ('d', 'y'), ('e', '')], 2) == (['a', 'b', 'd'], ['c'], ['e'])
     finally:
         shutil.rmtree(tmp, ignore_errors=True); os.environ.pop('R2_AGENT_STUB', None)
