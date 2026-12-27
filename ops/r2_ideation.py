@@ -35,9 +35,12 @@ ROLE_TIER = dict(naive='medium', tagger='small', senior='large', mentor='large')
 MAX_ALIVE = 3                                     # PI 2026-12-07: at most 3 role processes alive
 # Ideator kinds (PI 2026-12-23, pending item 87: from round 2 on arm B asks the same number of ideas of each kind; round-2 amendment 2026-12-23d). Round 1 had the
 # first kind only: 13 of its 18 ideas got one mechanism tag. The kinds take turns over the idea numbers; the cue order is drawn apart from it, by the seed.
+# Fourth kind (PI 2026-12-25 22:53, amendment 2026-12-28a): the task text of round 1 plus ONE lesson line of earlier rounds, chosen by code (ops/r2_learn.py). The
+# first three kinds stay ignorant and their task texts are not changed: they are the control for what a lesson does to the ideas.
 IDEATOR_KINDS = [dict(name='lay_medium', prompt='naive', tier='medium', what='the ideator of round 1: lay task text, medium model'),
                  dict(name='lay_large', prompt='naive', tier='large', what='the same task text, large model'),
-                 dict(name='lay_medium_no_slope', prompt='naive_no_slope', tier='medium', what='task text without the sentence on the wedge shape of the disc space and with a ban on fixation by the slope of the endplate hollow, medium model')]
+                 dict(name='lay_medium_no_slope', prompt='naive_no_slope', tier='medium', what='task text without the sentence on the wedge shape of the disc space and with a ban on fixation by the slope of the endplate hollow, medium model'),
+                 dict(name='lay_medium_one_lesson', prompt='naive_lesson', tier='medium', lesson=True, what='the task text of round 1 plus one lesson line of earlier rounds (a fact of the lessons table the batch took, in lay words, chosen by code), medium model')]
 CUES = ['a door wedge', 'a wall plug (expansion anchor)', 'a climbing cam', 'a suction cup', 'a zip tie', 'a bottle cork', 'a dovetail drawer joint', 'a tent peg',
         'a snow shoe', 'a jar lid', 'a bookend', 'a clothes peg', 'an egg carton', 'a keystone in an arch', 'a rubber door stop', 'a finger trap toy', 'a toggle bolt',
         'a shoe insole', 'a sandbag', 'a stone in a rock crevice', 'an umbrella', 'a snap button']
@@ -132,16 +135,32 @@ def kinds_of(C):
     return C['arm_B'].get('ideator_kinds') or [dict(name='lay_medium', prompt='naive', tier=C['arm_B']['models']['naive'])]
 
 
+def lessons_taken(batch):
+    """the lessons table a batch took before its first ideator (ops/r2_learn.py take), or None. The files must still be the files that were taken."""
+    f = os.path.join(bdir(batch), 'B', 'lessons_taken.json')
+    if not os.path.exists(f): return None
+    L = rd(f)
+    for k, h in (('lessons', 'lessons_sha256'), ('page', 'page_sha256')):
+        if not os.path.exists(os.path.join(EVO, L[k])) or sha_file(os.path.join(EVO, L[k])) != L[h]: raise SystemExit(f"{L[k]} is not the file batch {batch} took (missing, or its SHA-256 differs): refused")
+    return L
+
+
 # ---- naive ----------------------------------------------------------------------------------------------------------------------------
 def naive(batch, extra=0):
     C = cfg(batch); B = os.path.join(bdir(batch), 'B'); have = sorted(glob.glob(os.path.join(B, 'ideas/I-*.meta.json'))); n = C['arm_B']['n_naive'] + extra; cues = C['arm_B']['cues']
     if n > len(cues): raise SystemExit(f'{n} ideas asked, {len(cues)} cues in the configuration')
     K = kinds_of(C)
     if C['arm_B']['n_naive'] % len(K): raise SystemExit(f"n_naive {C['arm_B']['n_naive']} is not a multiple of the {len(K)} ideator kinds: every kind gets the same number of ideas")
+    LT = lessons_taken(batch) if any(k.get('lesson') for k in K) else None      # only a kind marked `lesson` ever sees a line; the other kinds get their task text as before
+    if any(k.get('lesson') for k in K) and not (LT and LT.get('lines')):
+        raise SystemExit(f"batch {batch} has an ideator kind that gets a lesson line, and no lessons table with lines was taken: run `python ops/r2_learn.py take {batch} <name>` before the first ideator")
 
     def one(i):
         iid = f'I-{i + 1:02d}'; d = iso_dir(C, 'naive_' + iid); k = K[i % len(K)]      # the kinds take turns; replacement ideas go on in the same turn
-        rec = agent('naive', prompt_of(k['prompt'], common=False).replace('{ANALOGY}', cues[i]), d, k['tier'], os.path.join(bdir(batch), 'sessions', f'naive_{iid}.jsonl')); rec.update(ideator_kind=k['name'], tier=k['tier'], prompt_file=f"roles/prompts/{k['prompt']}.md")
+        p = prompt_of(k['prompt'], common=False).replace('{ANALOGY}', cues[i]); les = LT['lines'][(i // len(K)) % len(LT['lines'])] if k.get('lesson') else None      # the n-th idea of the kind gets line n of the order the batch took
+        if les: p = p.replace('{LESSON}', les['text'])
+        rec = agent('naive', p, d, k['tier'], os.path.join(bdir(batch), 'sessions', f'naive_{iid}.jsonl')); rec.update(ideator_kind=k['name'], tier=k['tier'], prompt_file=f"roles/prompts/{k['prompt']}.md")
+        if les: rec.update(lesson_id=les['id'], lesson_type=les['type'], lesson_provisional=bool(les.get('provisional')), lessons_sha256=LT['lessons_sha256'])
         f = os.path.join(d, 'idea.json'); rec.update(idea_id=iid, cue=cues[i], folder_listing_before=[], folder_listing_after=sorted(os.listdir(d)))
         try: idea = rd(f); dump(idea, os.path.join(B, 'ideas', iid + '.json')); rec['idea_sha256'] = sha_file(os.path.join(B, 'ideas', iid + '.json'))
         except (OSError, ValueError) as e: rec['no_idea'] = str(e)[:200]
@@ -224,6 +243,10 @@ def mentor(batch):
              f"\nYour own folder: {rel}/mentor/. Write the specification of idea I-NN as {rel}/mentor/I-NN.spec.json and its ablation twin as {rel}/mentor/I-NNt.spec.json "
              f"(base_mesh: human_study/al/meshes/cage_A_{C['base_family']}_d0.800.npz; code compiles both heights afterwards). Write your output to {rel}/mentor.json "
              "(this replaces the path work/board/rNNNN/mentor.json of the text above). Start now.")
+        LT = lessons_taken(batch)
+        if LT: p = p[:-len(' Start now.')] + (f"\nLessons table of earlier rounds: {LT['page']} (computed by code from files: which mechanisms were tried, which experiment cards were confirmed or refuted, "
+                                             "where the chain lost ideas, what the grammar could not express). Read it before you write. Use it to build specifications that keep their mechanism and pass the compiler. "
+                                             "Rule 2 stands: an earlier failure of a similar idea is NOT a reason to reject an idea. Start now.")
         rec = agent('mentor', p, EVO, C['arm_B']['models']['mentor'], os.path.join(bdir(batch), 'sessions', 'mentor.jsonl')); dump(rec, os.path.join(B, 'mentor.process.json'))
     if not os.path.exists(out): raise SystemExit('mentor wrote no mentor.json: see the session log')
     M = rd(out); bad = [r['idea_id'] for r in M.get('rejected', []) if not re.search(r'\bS(10|[1-9])\b|\bC[123]\b|grammar v0 limit', str(r.get('rule', '')))]
@@ -418,6 +441,7 @@ def kinds_table(batch):
     for f in sorted(glob.glob(os.path.join(B, 'ideas/I-*.meta.json'))):
         m = rd(f); t = T.setdefault(m.get('ideator_kind', 'lay_medium'), dict(ideas=0, wrote_an_idea=0, tags={}, kept_by_the_cap=0, designs_in_the_lot=0)); i = m['idea_id']
         t['ideas'] += 1; t['wrote_an_idea'] += 'idea_sha256' in m; t['kept_by_the_cap'] += i in kept; t['designs_in_the_lot'] += i in lot_
+        if m.get('lesson_type'): t.setdefault('lesson_lines', []).append(dict(idea_id=i, lesson_id=m.get('lesson_id'), lesson_type=m['lesson_type'], tag=tags.get(i)))
         if i in tags: t['tags'][tags[i] or '(no tag)'] = t['tags'].get(tags[i] or '(no tag)', 0) + 1
     out = dict(batch=batch, written=now(), kinds=[dict(k, **T.get(k['name'], {})) for k in kinds_of(C)], note='descriptive: counts per ideator kind; no claim on a difference between kinds is registered')
     dump(out, os.path.join(B, 'ideator_kinds.json')); return out
@@ -491,16 +515,30 @@ def selftest():
         import difflib
         kb = '_selftest_kinds'; shutil.rmtree(bdir(kb), ignore_errors=True)
         try:
-            dump(dict(batch=kb, arm_B=dict(n_naive=6, cues=CUES, iso_root=tmp, ideator_kinds=IDEATOR_KINDS, models=dict(naive='-'))), os.path.join(bdir(kb), 'config.json')); naive(kb)
+            dump(dict(batch=kb, arm_B=dict(n_naive=8, cues=CUES, iso_root=tmp, ideator_kinds=IDEATOR_KINDS, models=dict(naive='-'))), os.path.join(bdir(kb), 'config.json'))
+            try: naive(kb); c['a_kind_with_a_lesson_line_needs_a_lessons_table_taken_before'] = False
+            except SystemExit: c['a_kind_with_a_lesson_line_needs_a_lessons_table_taken_before'] = not glob.glob(os.path.join(bdir(kb), 'B/ideas/*'))
+            ld = os.path.join(EVO, 'results/round2/learn/_selftest_kinds'); shutil.rmtree(ld, ignore_errors=True); os.makedirs(ld); dump(dict(made_up=True), os.path.join(ld, 'lessons.json')); open(os.path.join(ld, 'lessons.md'), 'w').write('made-up page\n')
+            LN = [dict(id='untried-01', type='untried', text='線索甲：沒有人試過吸附'), dict(id='rule-01', type='rule', text='線索乙：貼骨面越硬越不滑')]
+            dump(dict(lessons=os.path.relpath(os.path.join(ld, 'lessons.json'), EVO), lessons_sha256=sha_file(os.path.join(ld, 'lessons.json')), page=os.path.relpath(os.path.join(ld, 'lessons.md'), EVO), page_sha256=sha_file(os.path.join(ld, 'lessons.md')), lines=LN),
+                 os.path.join(bdir(kb), 'B/lessons_taken.json')); naive(kb)
             M = [rd(f) for f in sorted(glob.glob(os.path.join(bdir(kb), 'B/ideas/I-*.meta.json')))]; names = [k['name'] for k in IDEATOR_KINDS]
             pt = lambda i: open(os.path.join(bdir(kb), 'sessions', f'naive_I-{i:02d}.jsonl.prompt.txt')).read()
-            c['ideator_kinds_take_turns_with_their_task_text_and_tier'] = ([m['ideator_kind'] for m in M] == names * 2 and [m['tier'] for m in M] == ['medium', 'large', 'medium'] * 2
+            c['ideator_kinds_take_turns_with_their_task_text_and_tier'] = ([m['ideator_kind'] for m in M] == names * 2 and [m['tier'] for m in M] == ['medium', 'large', 'medium', 'medium'] * 2
                                                                            and '前窄後寬' in pt(1) and '前窄後寬' in pt(2) and '前窄後寬' not in pt(3) and '不可以靠骨頭表面凹窩的坡度' in pt(3) and '不可以靠骨頭表面凹窩的坡度' not in pt(1))
+            c['only_the_informed_kind_sees_a_lesson_line_and_each_of_its_ideas_another_one'] = ('線索甲' in pt(4) and '線索乙' in pt(8) and '線索乙' not in pt(4) and '{LESSON}' not in pt(4) and not any('線索' in pt(i) for i in (1, 2, 3, 5, 6, 7))
+                                                                                             and [m.get('lesson_id') for m in M] == [None, None, None, 'untried-01', None, None, None, 'rule-01'] and M[3]['lessons_sha256'] == sha_file(os.path.join(ld, 'lessons.json')))
+            dump(dict(changed=True), os.path.join(ld, 'lessons.json'))
+            try: lessons_taken(kb); c['a_lessons_table_changed_after_it_was_taken_is_refused'] = False
+            except SystemExit: c['a_lessons_table_changed_after_it_was_taken_is_refused'] = True
             t = kinds_table(kb); c['table_per_ideator_kind'] = [(k['name'], k['ideas']) for k in t['kinds']] == [(n, 2) for n in names]
-            Cq = rd(os.path.join(bdir(kb), 'config.json')); Cq['arm_B']['n_naive'] = 7; dump(Cq, os.path.join(bdir(kb), 'config.json'))
+            Cq = rd(os.path.join(bdir(kb), 'config.json')); Cq['arm_B']['n_naive'] = 9; dump(Cq, os.path.join(bdir(kb), 'config.json'))
             try: naive(kb); c['unequal_number_of_ideas_per_kind_refused'] = False
             except SystemExit: c['unequal_number_of_ideas_per_kind_refused'] = True
-        finally: shutil.rmtree(bdir(kb), ignore_errors=True)
+        finally: shutil.rmtree(bdir(kb), ignore_errors=True); shutil.rmtree(os.path.join(EVO, 'results/round2/learn/_selftest_kinds'), ignore_errors=True)
+        P = os.path.join(EVO, 'roles/prompts'); dl = [l for l in difflib.unified_diff(open(os.path.join(P, 'naive.md')).read().splitlines(), open(os.path.join(P, 'naive_lesson.md')).read().splitlines(), lineterm='', n=0) if l[:1] in '+-' and l[:3] not in ('+++', '---')]
+        c['the_task_text_of_the_informed_kind_is_the_text_of_round_1_plus_the_lesson_lines'] = len(dl) == 4 and all(l.startswith('+') for l in dl) and sum('{LESSON}' in l for l in dl) == 1
+        c['three_kinds_stay_ignorant'] = [bool(k.get('lesson')) for k in IDEATOR_KINDS] == [False, False, False, True] and all('{LESSON}' not in open(os.path.join(P, k['prompt'] + '.md')).read() for k in IDEATOR_KINDS[:3])
         P = os.path.join(EVO, 'roles/prompts'); df = [l for l in difflib.unified_diff(open(os.path.join(P, 'naive.md')).read().splitlines(), open(os.path.join(P, 'naive_no_slope.md')).read().splitlines(), lineterm='', n=0) if l[:1] in '+-' and l[:3] not in ('+++', '---')]
         c['the_two_task_texts_differ_in_the_slope_sentence_and_the_ban_only'] = len(df) == 3 and df[0].startswith('-- S9') and df[1].startswith('+- S9') and df[2].startswith('+限制')
         c['a_batch_without_kinds_has_the_one_kind_of_round_1'] = kinds_of(dict(arm_B=dict(models=dict(naive='medium')))) == [dict(name='lay_medium', prompt='naive', tier='medium')] and all(rd(f).get('ideator_kind') == 'lay_medium' for f in glob.glob(os.path.join(B, 'ideas/*.meta.json')))

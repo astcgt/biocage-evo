@@ -1,0 +1,115 @@
+{
+ "amends": [
+  "results/round2/prereg.json",
+  "results/round2/prereg_amendment_2026-11-18a.json",
+  "results/round2/prereg_amendment_2026-11-18b.json",
+  "results/round2/prereg_amendment_2026-11-18c.json",
+  "results/round2/prereg_amendment_2026-11-22a.json",
+  "results/round2/prereg_amendment_2026-12-23a.json",
+  "results/round2/prereg_amendment_2026-12-23b.json",
+  "results/round2/prereg_amendment_2026-12-23c.json",
+  "results/round2/prereg_amendment_2026-12-23d.json",
+  "results/round2/prereg_amendment_2026-12-23e.json",
+  "results/round2/prereg_amendment_2026-12-23f.json",
+  "results/round2/prereg_amendment_2026-12-25a.json",
+  "results/round2/prereg_amendment_2026-12-25b.json",
+  "results/round2/prereg_amendment_2026-12-25c.json",
+  "results/round2/prereg_amendment_2026-12-25d.json",
+  "results/round2/prereg_amendment_2026-12-25e.json"
+ ],
+ "amends_sha256": [
+  "4359a4f751d394aab7cb00af0f38aae3d000cabfc32f598e4a12a4bd3a7ae432",
+  "b4bf9957138a685a38f295c4acb95eeda318aaa84d40ae6a12a8ca3e2e4dbeda",
+  "075ab977ecf418abbb270aea8bff4060fbaa7be1fa78c560eff4191be01c6da0",
+  "e8be3881274a0f7d5fed5af064350936882d44afb90748d6fbc82868faddbacc",
+  "15bacb6eafe937e095304bfc959839e210b5645bfdec3c2263d8bed6e7463f44",
+  "0049ffaed7b04c727022fc3bc753822547c0be8f2a74a518dd4e1a89b8927887",
+  "f965014701cf5efd48c68c00c619ebc41c793d4d628525d69f09253f24a72ba7",
+  "7393614dd5a60f43ab1e577cea21c675c9e2d87a6400226b26bef10ad62cc13b",
+  "5bb87ef81db48ff0bd7b105be38ec3644af9e66b95f053c862f8e4c0614cddef",
+  "6ebd5cc9fc4d55ae15b0e8f0350d63ad758c29f1e563f8182550adc36e557e09",
+  "d667233b3cef4a8c805d8dbd11aedf0c2457e05df000414d17cbe88522e571ad",
+  "2559fe65d75efe490d6f308788fd934c8213d0403109694d6951bae60fd39ce2",
+  "7eabb26f14f1437ec721e8d677cde6b69ba311d8c41eae5d03a2d5e99bbddf13",
+  "c348088165e41301dc243c4f9dfec5f7b75493316dab1aff69c06cb27905cfa2",
+  "2d1c1d0bc570bd480ac46935edfe9cd74c012b18333700119f60d7dc443aa172",
+  "ad6c2b065d6fa82c5875ae749e902a056f9ace54e828721468ab4a1fd6ebc8b5"
+ ],
+ "dated": "2026-12-28 05:24",
+ "status": "written before any batch of round 2 exists (no ideator of a round-2 batch has run). Batch r1 is not changed by it. Order of events, said plainly: the programs of this amendment (ops/r2_learn.py, the fourth kind in ops/r2_ideation.py, the task text naive_lesson.md) were written on 2026-12-25 between 23:03 and 23:11; the final score of r1 was taken by the tail program on 2026-12-26 08:22 with no session; the session of this line stood still from 2026-12-25 23:12 to 2026-12-28 05:22; it read the card outcomes and the arm table of r1 at 2026-12-28 05:23, and wrote this file one minute later. So this file is written AFTER the r1 score was seen. The rules in it are the rules of the programs as they stood on 2026-12-25; after the read only the date in the rule label was changed. This order cannot be proven by a commit, because the programs were not committed before the break; the record of the self-test of that evening (time 2026-12-25T23:11:43) was overwritten by the run of today.",
+ "reason": "PI 2026-12-25 about 22:53: 「繼續完成到可以很順利提出新穎想法 並由前面的結果主動學習或抽取概念」. Read by this line as: the idea chain (architecture part B) must run smoothly, and a round must hand what it found to the next round (parts A, C and C6). Until now the steps of ops/r2_round.py ended at `score` and `check`: nothing of a round reached the next one except through the tables the quick estimator reads.",
+ "lessons_table": {
+  "program": "ops/r2_learn.py lessons <name> --batches <batch> [...]",
+  "what": "one table per name under results/round2/learn/<name>/: lessons.json (the table), lessons.md (a page in two languages for the mentor), lines.json (the lesson lines for the informed ideator kind). Written once; a second write under the same name is refused.",
+  "computed_by_code_only": "every row comes from a file of a batch, from the newest rules file of ops/principles.py or from the newest validation file of the quick estimator. No language model writes or judges a row, a line or a status.",
+  "process_facts": "always read: ideas per ideator kind and cue, mechanism tags, the per-tag cap, isolation drops, mentor rejections with their rule, specifications whose tag changed in the rewrite, specifications that did not build, grammar requests, the lot, the audit lane",
+  "result_facts": "read ONLY when the batch has a score marker (markers/score.done or finish/score_final.done; finish/score_provisional.done for a provisional score, read from score_provisional/ and marked in every row and line): card outcomes design against twin, novelty, the arm table. A batch without a marker gives no result fact and its result files are not opened.",
+  "refuted_and_inconclusive_are_kept": "the table lists confirmed, refuted and inconclusive cards alike; a table of successes only would pull the next ideas toward one mechanism",
+  "crowded_tag": "a mechanism tag carried by at least 3 ideas and at least one third of the tagged ideas of the real (non-test) batches of the table",
+  "untried_tag": "a tag of the taxonomy of ops/r2_ideation.py that no idea of the table carries",
+  "test_tables": "a table that holds a test batch is marked and cannot be taken by a real batch"
+ },
+ "who_sees_a_lesson": {
+  "mentor": "the whole page (lessons.md). Its task text is not changed; one sentence with the path is added to its start line by code. Mentor rule 2 stands: an earlier failure of a similar idea is not a reason to reject an idea.",
+  "informed_ideator_kind": "ONE lesson line per idea, in the task text, chosen by code (below). The process stays isolated as every ideator: empty folder outside the repositories, no web tool, one tier.",
+  "not_the_three_ignorant_kinds": "lay_medium, lay_large and lay_medium_no_slope keep their task texts unchanged and see no lesson: they are the control for what a lesson does to the ideas",
+  "not_the_tagger": "it sees one text and nothing else, as before",
+  "not_the_senior": "its task text forbids every result newer than the pre-registration; it writes the cards blind to earlier outcomes, as before"
+ },
+ "fourth_ideator_kind": {
+  "name": "lay_medium_one_lesson",
+  "tier": "medium",
+  "task_text": "roles/prompts/naive_lesson.md = the task text of round 1 plus three lines that hold the lesson line",
+  "ideas_per_round": "from the next batch on: 4 kinds x 5 ideas = 20 ideas (amendment 2026-12-23d had 3 kinds x 5 = 15). lot_n 7, per_tag_cap 2, min_new 3 and replacements_max 4 are not changed. The kinds take turns over the idea numbers as before.",
+  "share_of_guided_ideas": "one kind of four. Precedent: a concept library that guides only a fraction of the search (LaSR, Grayeli et al., arXiv 2409.09359: the guided operation replaces the ordinary one with a fixed probability; without the library convergence was slower; the authors state that learnt concepts are not guaranteed to be correct). Our fraction is set by the count of kinds, not tuned.",
+  "lesson_lines": "code templates over the table, in lay Chinese as the task text, with no design id and no number of a design. Five types: confirmed (a confirmed card: the mechanism sentence of that idea is quoted), refuted (a refuted card, the same way), untried (a tag nobody tried), rule (a rule of the archive), crowded (a crowded tag, with the two counts of ideas). An inconclusive card gives no line.",
+  "line_order": "the types take turns in the order confirmed, refuted, untried, rule, crowded; inside a type the order is drawn with the seed of the batch that takes the table. The n-th idea of the kind gets line n (it starts again after the last line). The line id and type are stored in the record of the idea.",
+  "a_provisional_line": "carries a sentence that says so"
+ },
+ "taking_a_table": {
+  "rule": "a batch takes ONE lessons table before its first ideator starts: `python ops/r2_learn.py take <batch> <name>` writes work/round2/<batch>/B/lessons_taken.json with the path, the SHA-256 of the table and of the page, and the line order. Refused: a second take, a take after an ideator record exists, a test table for a real batch, a table made from the batch itself.",
+  "enforced": "ops/r2_ideation.py refuses to start the ideators of a batch that has the informed kind and no taken table with lines, and refuses when a taken file no longer has its SHA-256"
+ },
+ "measures_fixed_in_advance": {
+  "what_counts_as_learning": "descriptive only, per ideator kind and per lesson type (file B/ideator_kinds.json, key lesson_lines for the informed kind): (1) number of distinct mechanism tags; (2) share of ideas whose tag is not a crowded tag of the table taken; (3) ideas kept by the cap; (4) designs in the lot and designs beyond the novelty floor; (5) card outcomes after the score. For the quick estimator: the drop of the grouped validation error after the rows of the round are in its tables (architecture part E, \"surrogate learning gain\"), read from the validation files before and after.",
+  "no_claim": "round 1 gives four card pairs and no design of class PASS, and a round gives 5 ideas per kind. No difference between kinds, and no effect of a lesson, can be claimed from one round; the registered comparison stays arm B (all kinds together) against arm R with its claim rule of 14 designs per arm.",
+  "arm_B_changes": "from the next batch on arm B contains ideas of an ideator that saw one lesson line. The comparison B against R then tests the idea chain as it runs, lessons included; the three ignorant kinds stay inside it as its control."
+ },
+ "after_the_score": {
+  "program": "ops/r2_learn.py after-score <batch>: waits for the score markers of a batch and writes the lessons table at each (provisional, then final); it opens no result file before a marker exists. It needs no session.",
+  "owed_with_a_session": "the estimator gain is read from the validation files of ops/surrogate_fit.py; ops/principles.py is run again by a session after the round (it writes a tracked page)"
+ },
+ "literature": {
+  "opened_2026_12_25": [
+   "ExpeL: LLM Agents Are Experiential Learners (Zhao, Huang, Xu, Lin, Liu, Huang; AAAI 2024; arXiv 2308.10144): insights are drawn from a failed and a successful trajectory of the same task and kept in a list with counts (ADD, EDIT, UPVOTE, DOWNVOTE); here the pair is the design and its ablation twin, and the count is kept by code",
+   "Symbolic Regression with a Learned Concept Library (Grayeli, Sehgal, Costilla-Reyes, Cranmer, Chaudhuri; arXiv 2409.09359): concepts are abstracted from the best and the worst hypotheses and guide a fraction of the search"
+  ],
+  "search_summaries_only_not_re_verified": [
+   "Dolphin, arXiv 2501.03916 (results fed back into idea generation)",
+   "LLM-AutoSciLab, arXiv 2605.24043",
+   "Bayesian Model Discovery with Language Models, arXiv 2610.25747"
+  ]
+ },
+ "choices_of_this_line_not_signed_by_the_PI": [
+  "a fourth ideator kind: the PI decided three kinds (pending item 87); the fourth follows from this line's reading of the PI's words of 2026-12-25 22:53 and costs about 5 more medium-tier processes per round",
+  "the mentor sees the lessons, the senior does not",
+  "lesson lines are code templates and no language model abstracts concepts: the concepts of this step are the mechanism tags a blind tagger gave, the card outcomes and the rules of the archive. A role that proposes new features in words for code to score (architecture C6) is not built here.",
+  "the thresholds of a crowded tag (3 ideas and one third)",
+  "the order of the line types",
+  "the five line types and their wording"
+ ],
+ "known_limits": [
+  "a card outcome rests on one pair from tied screening at the loosened height; a line built on it can be wrong",
+  "a line quotes the mechanism sentence of an earlier idea: the informed ideator may copy it; the per-tag cap and the descriptor distance are the guards, as for every idea",
+  "the tag of an idea is the label of a small model; a wrong tag makes a wrong crowded or untried line",
+  "the informed kind differs from lay_medium in the lesson lines only, but the lines differ from idea to idea: with 5 ideas a round, the kind is a mix of line types and no single type can be judged",
+  "docs/DESIGN_PRINCIPLES.md was last generated on 2026-11-18; until ops/principles.py is run again the rule lines are the rules of that day"
+ ],
+ "not_changed": [
+  "prereg.json: metrics, claim rule, card rule, noise floor, novelty scale and floor",
+  "the task texts of the three ignorant kinds, of the tagger, the senior and the mentor",
+  "the one-tier rule (amendment 2026-12-25d) and the isolation rule",
+  "batch r1 and every file under work/round2/r1",
+  "ops/r2_score.py, ops/r2_round.py, ops/r2_chain_mirror.py, ops/r2_finish.py, ops/descriptors.py"
+ ]
+}
