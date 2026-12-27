@@ -83,7 +83,7 @@ def init(b, rnd, test=False, over=None):
                         models=dict(I.ROLE_TIER)),      # tier label of each role's model; the model name of a tier is in the local file roles/role_runner.local.json (not tracked)
              lanes=dict(max_alive=5, gpu_order=GPU_ORDER, gpu_never=GPU_NEVER),
              not_fixed_by_the_preregistration=['models of the roles', 'analogy cues and their order', 'seeds (2000 + round number)', 'material genes of grammar designs', 'base family of the lattice (axial_mix)'])
-    if int(rnd) >= 2: C['arm_B'].update(ideator_kinds=I.IDEATOR_KINDS, n_naive=5 * len(I.IDEATOR_KINDS))      # PI 2026-12-23 item 87, amendment 2026-12-23d: three kinds of ideator, 5 ideas each; round 1 had the first kind only
+    if int(rnd) >= 2: C['arm_B'].update(ideator_kinds=I.IDEATOR_KINDS, n_naive=5 * len(I.IDEATOR_KINDS))      # PI 2026-12-23 item 87, amendment 2026-12-23d: three kinds of ideator, 5 ideas each; amendment 2026-12-28a: a fourth kind (one lesson line), 20 ideas; round 1 had the first kind only
     C['sets']['window'] = C['sets']['insertion'] + 'rN'; C.update(over or {}); dump(C, f); mark(b, 'init', config_sha256=sha_file(f)); print(f'configured {rel(f)}'); return C
 
 
@@ -537,7 +537,7 @@ def selftest():
         lsd = lambda ids: lane_state(Cg, dict(kind='design', case_ids=dict(enumerate(ids))), R)
         c['lane_state_tells_a_refused_start_from_a_start'] = lsd(['p901'])['tied'] == 'todo' and lsd(['p902', 'p903'])['friction'] == 'ended' and lsd(['p904', 'p906'])['friction'] == 'partly' and lsd(['p907'])['tied'] == 'ended' \
             and lane_plan(lsd(['p904', 'p906']), lane_rest(Cg, dict(kind='design', case_ids={0: 'p904', 1: 'p906'}), None, R))[1] == ['friction']
-        c['a_batch_of_round_2_gets_the_three_ideator_kinds'] = 'ideator_kinds' not in C['arm_B'] and (lambda C2: [k['name'] for k in C2['arm_B']['ideator_kinds']] == [k['name'] for k in I.IDEATOR_KINDS] and C2['arm_B']['n_naive'] == 15)(init(b + '_k', 2, test=True))
+        c['a_batch_of_round_2_gets_five_ideas_of_every_ideator_kind'] = 'ideator_kinds' not in C['arm_B'] and (lambda C2: [k['name'] for k in C2['arm_B']['ideator_kinds']] == [k['name'] for k in I.IDEATOR_KINDS] and C2['arm_B']['n_naive'] == 5 * len(I.IDEATOR_KINDS) == 20)(init(b + '_k', 2, test=True))      # four kinds since amendment 2026-12-28a (three before)
         shutil.rmtree(bdir(b + '_k'), ignore_errors=True)
         keepg = run_gaps
         try:

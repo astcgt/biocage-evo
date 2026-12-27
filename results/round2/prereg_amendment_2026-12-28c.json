@@ -1,0 +1,69 @@
+{
+ "amends": [
+  "results/round2/prereg.json",
+  "results/round2/prereg_amendment_2026-11-18a.json",
+  "results/round2/prereg_amendment_2026-11-18b.json",
+  "results/round2/prereg_amendment_2026-11-18c.json",
+  "results/round2/prereg_amendment_2026-11-22a.json",
+  "results/round2/prereg_amendment_2026-12-23a.json",
+  "results/round2/prereg_amendment_2026-12-23b.json",
+  "results/round2/prereg_amendment_2026-12-23c.json",
+  "results/round2/prereg_amendment_2026-12-23d.json",
+  "results/round2/prereg_amendment_2026-12-23e.json",
+  "results/round2/prereg_amendment_2026-12-23f.json",
+  "results/round2/prereg_amendment_2026-12-25a.json",
+  "results/round2/prereg_amendment_2026-12-25b.json",
+  "results/round2/prereg_amendment_2026-12-25c.json",
+  "results/round2/prereg_amendment_2026-12-25d.json",
+  "results/round2/prereg_amendment_2026-12-25e.json",
+  "results/round2/prereg_amendment_2026-12-28a.json",
+  "results/round2/prereg_amendment_2026-12-28b.json"
+ ],
+ "amends_sha256": {
+  "results/round2/prereg.json": "4359a4f751d394aab7cb00af0f38aae3d000cabfc32f598e4a12a4bd3a7ae432",
+  "results/round2/prereg_amendment_2026-11-18a.json": "b4bf9957138a685a38f295c4acb95eeda318aaa84d40ae6a12a8ca3e2e4dbeda",
+  "results/round2/prereg_amendment_2026-11-18b.json": "075ab977ecf418abbb270aea8bff4060fbaa7be1fa78c560eff4191be01c6da0",
+  "results/round2/prereg_amendment_2026-11-18c.json": "e8be3881274a0f7d5fed5af064350936882d44afb90748d6fbc82868faddbacc",
+  "results/round2/prereg_amendment_2026-11-22a.json": "15bacb6eafe937e095304bfc959839e210b5645bfdec3c2263d8bed6e7463f44",
+  "results/round2/prereg_amendment_2026-12-23a.json": "0049ffaed7b04c727022fc3bc753822547c0be8f2a74a518dd4e1a89b8927887",
+  "results/round2/prereg_amendment_2026-12-23b.json": "f965014701cf5efd48c68c00c619ebc41c793d4d628525d69f09253f24a72ba7",
+  "results/round2/prereg_amendment_2026-12-23c.json": "7393614dd5a60f43ab1e577cea21c675c9e2d87a6400226b26bef10ad62cc13b",
+  "results/round2/prereg_amendment_2026-12-23d.json": "5bb87ef81db48ff0bd7b105be38ec3644af9e66b95f053c862f8e4c0614cddef",
+  "results/round2/prereg_amendment_2026-12-23e.json": "6ebd5cc9fc4d55ae15b0e8f0350d63ad758c29f1e563f8182550adc36e557e09",
+  "results/round2/prereg_amendment_2026-12-23f.json": "d667233b3cef4a8c805d8dbd11aedf0c2457e05df000414d17cbe88522e571ad",
+  "results/round2/prereg_amendment_2026-12-25a.json": "2559fe65d75efe490d6f308788fd934c8213d0403109694d6951bae60fd39ce2",
+  "results/round2/prereg_amendment_2026-12-25b.json": "7eabb26f14f1437ec721e8d677cde6b69ba311d8c41eae5d03a2d5e99bbddf13",
+  "results/round2/prereg_amendment_2026-12-25c.json": "c348088165e41301dc243c4f9dfec5f7b75493316dab1aff69c06cb27905cfa2",
+  "results/round2/prereg_amendment_2026-12-25d.json": "2d1c1d0bc570bd480ac46935edfe9cd74c012b18333700119f60d7dc443aa172",
+  "results/round2/prereg_amendment_2026-12-25e.json": "ad6c2b065d6fa82c5875ae749e902a056f9ace54e828721468ab4a1fd6ebc8b5",
+  "results/round2/prereg_amendment_2026-12-28a.json": "21af37907add75805e109213f23a961c6c41006f9d09df535fa486fe58d30469",
+  "results/round2/prereg_amendment_2026-12-28b.json": "c8a1f9374c444505c0dc5661d2cf65d09e562277809e4bb1eb610c28a7e12283"
+ },
+ "dated": "2026-12-28 05:51",
+ "status": "written before any batch of round 2 exists; no real batch has taken a lessons table. Written while the rehearsal batch learn_reh_1228 (a test batch) runs; nothing of that batch is read for this file. It comes from the cross-check of the r1 card numbers against the official table, done for the conclusion audit of r1 on 2026-12-28.",
+ "finding": "the official required-friction table marks a case as a LOWER BOUND when one of its six windows did not reach its evaluation moment (ops/mu_req_field.py). Four of the eight card cases of r1 carry the mark: p178 (B-02), p181 (B-03), p182 (twin of B-03), p184 (B-04). The score program of r1 compared the numbers as they stand. For B-02 the mark changes nothing: the design needs at least 0.1752 against an exact 0.1417 of the twin, so 'refuted' is decided. For B-03 both values are lower bounds (design at least 0.1721, twin at least 0.1462; the twin reached its evaluation moment in one window of six): 'the design needs more than the twin' is NOT decided. For B-04 the stored outcome is inconclusive and stays so.",
+ "correction_of_amendment_2026_12_28b": "amendment 2026-12-28b read the short windows from work/round2/<batch>/retarget/final.json and said no line of r1 falls away. That file lists only the cases the retarget passes still aimed at (2 cases); it is the wrong source for a lower bound. The right source is the lower_bound column of the table the score read. Under the corrected rule the line made from card B-03 falls away.",
+ "rules": {
+  "lessons_table": "a card of outcome confirmed or refuted gives a lesson line only when the sign of its difference is decided: 'more than the twin' needs an exact twin value, 'less than the twin' an exact design value; a card whose lower-bound marks cannot be read is not decided. The mark is computed by ops/r2_learn.py from the table the score read (the mirror of the batch when there is one, else the official table). The page lists every card with the outcome of the score, both marks and the windows not reached, and says how many cards are not decided.",
+  "score_program_from_the_next_batch": "ops/r2_score.py: a card whose difference is beyond the floor but not decided because of a lower bound is scored INCONCLUSIVE (fields outcome_by_the_numbers, lower_bound, lower_bound_twin, why). This reads the registered outcome 'inconclusive: inside the floor or a run not computable' as covering a comparison that a lower bound leaves open. In force from the batch after r1.",
+  "r1_score_not_changed": "the stored score of r1 (work/round2/r1/cards_scored.json: 0 confirmed, 2 refuted, 2 inconclusive) is not computed again. Reports of r1 give both counts: by the score as registered 0 / 2 / 2; with lower bounds respected 0 confirmed, 1 refuted (B-02), 3 not decided or inconclusive.",
+  "novelty_baseline": "the baseline archive of the distance rule stays the frozen one of the pre-registration (149 designs, 101 meshes). The official table took in the round-2 cases on 2026-12-26; ops/r2_score.py leaves the rows of round-2 case ids (results/round2/case_ids.json) out of the baseline. The set of baseline meshes and the novelty floor are unchanged (self-test).",
+  "novelty_against_earlier_rounds": "from the batch after r1 a design is NEW only when it is also farther than the floor from every compiled design (arms R, B, audit lane; mesh at the reference height) of the real batches of EARLIER rounds. Reason: the registered rule compares with the archive and with earlier designs of the same round only, so a copy of a round-1 grammar design would count as new in round 2. Stricter than the registered rule; it cannot raise a count of new designs."
+ },
+ "what_happened_to_table_r1_b": "table r1_b (rule 2026-12-28b) holds the line refuted-02 made from card B-03. The rehearsal batch learn_reh_1228 took r1_b before this finding, and its idea I-04 got that line. It is a test batch: nothing of it is simulated and no idea of it enters a real batch. r1_b and r1_final stay as written and are not taken by a real batch.",
+ "also_corrected": "the self-test of ops/r2_round.py expected three ideator kinds and 15 ideas and failed since commit fbf84b6 (four kinds, 20 ideas); the check now reads the kinds table. Found on 2026-12-28 because only the self-tests of the changed programs had been run at that commit.",
+ "limits": [
+  "in 3 of the 4 card pairs of r1 the governing windows of design and twin come from different retarget passes (source column of the table: B-02 split_c against split, B-03 split_b against split_c, B-04 split_b against split_c). The pre-registration asks for the same screening pass; the noise floor of 0.006 was set from differences between pass types of the archive, not between retarget passes. Not corrected here; listed with every card result.",
+  "a lower-bound mark says only that the true value is not below the number. On the one window both B-03 cases reached (left lateral bending) the design reads 0.171 against 0.1462; this is a description, not a card outcome."
+ ],
+ "choices_of_this_line_not_signed_by_the_PI": [
+  "a card not decided because of a lower bound is scored inconclusive from the next batch on (alternative: a further retarget pass until every window reaches its evaluation moment; costs runs)",
+  "designs of earlier rounds count as seen in the novelty rule"
+ ],
+ "not_changed": [
+  "the stored score, cards and arm table of r1",
+  "the noise floor",
+  "the claim rule of arm B against arm R",
+  "restriction R04"
+ ]
+}
