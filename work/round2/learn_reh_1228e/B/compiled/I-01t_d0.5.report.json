@@ -1,0 +1,60 @@
+{
+ "name": "I-01t",
+ "spec_sha256": "a8ed62e949140d5e68ddba33e80a2bc7f671566ea1f307cc6425a2347b2a38bd",
+ "built": true,
+ "checks": {
+  "S3_one_part": {
+   "ok": true,
+   "islands_removed": 0,
+   "changed_fraction": 0.0
+  },
+  "S4_void": {
+   "ok": true,
+   "void_fraction_through_both_endplates": 0.5257,
+   "void_face_fraction_top": 0.5071,
+   "void_face_fraction_bottom": 0.5071,
+   "min_face_fraction_provisional": 0.25,
+   "void_fraction_volume": 0.532,
+   "void_fraction_projected": 0.5071,
+   "void_regions_touching_both_endplates": 1
+  },
+  "S5_min_feature": {
+   "ok": true,
+   "thin_elements": 12,
+   "fraction": 0.0005,
+   "tolerance": 0.02
+  },
+  "S5_overhang": {
+   "ok": true,
+   "unsupported_elements": 0,
+   "bridged_elements": 0,
+   "max_bridge_mm": 2.0,
+   "fraction": 0.0,
+   "tolerance": 0.005
+  },
+  "C1_touches_both_endplates": {
+   "ok": true,
+   "top_columns": 1055,
+   "bottom_columns": 1055
+  },
+  "C2_no_contact_over_void": {
+   "ok": true,
+   "quads": 0
+  },
+  "C3_recessed_columns": {
+   "ok": true,
+   "warning": true,
+   "columns": 84
+  },
+  "repair_limit": {
+   "ok": true,
+   "limit": 0.02
+  }
+ },
+ "log": [],
+ "n_solid": 25789,
+ "mean_phi": 1.0,
+ "hard_fraction": 1.0,
+ "mechanism": "Ablation twin of I-01: same outline, window, ridge, side landings, grooves and contact faces; the pads are hard, so the frame bears on bone everywhere it touches, with no choice of landing site.",
+ "source": "arm B, idea I-01"
+}

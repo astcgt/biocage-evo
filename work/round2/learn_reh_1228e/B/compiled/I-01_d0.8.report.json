@@ -1,0 +1,60 @@
+{
+ "name": "I-01",
+ "spec_sha256": "801c057091ddea869d4c882dca1dd5eb5b825d8c164b5e4a1af39f3e2d8e3a52",
+ "built": true,
+ "checks": {
+  "S3_one_part": {
+   "ok": true,
+   "islands_removed": 0,
+   "changed_fraction": 0.0
+  },
+  "S4_void": {
+   "ok": true,
+   "void_fraction_through_both_endplates": 0.5245,
+   "void_face_fraction_top": 0.5071,
+   "void_face_fraction_bottom": 0.5071,
+   "min_face_fraction_provisional": 0.25,
+   "void_fraction_volume": 0.5304,
+   "void_fraction_projected": 0.5071,
+   "void_regions_touching_both_endplates": 1
+  },
+  "S5_min_feature": {
+   "ok": true,
+   "thin_elements": 12,
+   "fraction": 0.0004,
+   "tolerance": 0.02
+  },
+  "S5_overhang": {
+   "ok": true,
+   "unsupported_elements": 0,
+   "bridged_elements": 0,
+   "max_bridge_mm": 2.0,
+   "fraction": 0.0,
+   "tolerance": 0.005
+  },
+  "C1_touches_both_endplates": {
+   "ok": true,
+   "top_columns": 1055,
+   "bottom_columns": 1055
+  },
+  "C2_no_contact_over_void": {
+   "ok": true,
+   "quads": 0
+  },
+  "C3_recessed_columns": {
+   "ok": true,
+   "warning": true,
+   "columns": 84
+  },
+  "repair_limit": {
+   "ok": true,
+   "limit": 0.02
+  }
+ },
+ "log": [],
+ "n_solid": 28067,
+ "mean_phi": 0.8132,
+ "hard_fraction": 0.8132,
+ "mechanism": "它靠「挑落腳點」不滑出：硬料只在上下骨面往後收窄（或至少平行）的地方承重，往後張開的斜面只讓很軟的材料輕碰或留空，使各接觸面法向力的前後分量合起來指向前方或接近零，不必靠摩擦去抵抗往後的推擠。",
+ "source": "arm B, idea I-01"
+}

@@ -1,0 +1,62 @@
+{
+ "name": "I-02",
+ "spec_sha256": "b4adfa69d5a1857113b8e095e423cf85c9fb891c7544613dd63dbe010585248a",
+ "built": true,
+ "checks": {
+  "S3_one_part": {
+   "ok": true,
+   "islands_removed": 0,
+   "changed_fraction": 0.0
+  },
+  "S4_void": {
+   "ok": true,
+   "void_fraction_through_both_endplates": 0.5035,
+   "void_face_fraction_top": 0.476,
+   "void_face_fraction_bottom": 0.4206,
+   "min_face_fraction_provisional": 0.25,
+   "void_fraction_volume": 0.5035,
+   "void_fraction_projected": 0.4102,
+   "void_regions_touching_both_endplates": 1
+  },
+  "S5_min_feature": {
+   "ok": true,
+   "thin_elements": 71,
+   "fraction": 0.0027,
+   "tolerance": 0.02
+  },
+  "S5_overhang": {
+   "ok": true,
+   "unsupported_elements": 71,
+   "bridged_elements": 0,
+   "max_bridge_mm": 2.0,
+   "fraction": 0.0027,
+   "tolerance": 0.005
+  },
+  "C1_touches_both_endplates": {
+   "ok": true,
+   "top_columns": 1211,
+   "bottom_columns": 1339
+  },
+  "C2_no_contact_over_void": {
+   "ok": true,
+   "quads": 0
+  },
+  "C3_recessed_columns": {
+   "ok": true,
+   "warning": true,
+   "columns": 152
+  },
+  "repair_limit": {
+   "ok": true,
+   "limit": 0.02
+  }
+ },
+ "log": [
+  "anterior node set rebuilt from the anterior-most cage nodes"
+ ],
+ "n_solid": 26208,
+ "mean_phi": 0.5103,
+ "hard_fraction": 0.5103,
+ "mechanism": "把「脖子的動作」和「抓住骨頭」拆開：上硬片只跟上骨走、下硬片只跟下骨走，前彎後仰、側彎、轉動造成的錯動都由中間的軟層歪斜吃掉，所以骨頭表面的摩擦力不必再花在抵抗脖子動作上，可以全部留著擋住斜坡往後的推力，也就不會每動一次就往後滑一小步。",
+ "source": "arm B, idea I-02"
+}

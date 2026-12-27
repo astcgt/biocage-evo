@@ -1,0 +1,75 @@
+{
+ "role": "senior",
+ "round": "learn_reh_1228e",
+ "cards": [
+  {
+   "idea_id": "I-01",
+   "hypothesis": "If the cage holds because hard material carries load only at chosen landing sites, then at the loosened height (0.5 mm) the mu_req of the design (largest of the six windows, tied screening) is lower than that of its ablation twin by more than 0.006. Premise measured on the loosened lattice: no part of the usable footprint narrows toward the cord by more than 0.035 mm per mm (2 degrees); 99 % opens by more than that and 1 % is near parallel, so there is no narrowing slope for the ridge to sit on. What can be tested is landing on the least-opening bone: the gap opens by 0.066 mm per mm at the posterior rim (x < -3 mm) and 0.063 at the side arms with x >= 1 mm, against 0.445 at the anterior beam (work/agents/senior/sites_learn_reh_1228e.txt). Secondary, not deciding: mu_req of the extension and flexion windows for design and twin; posterior translation in extension for the design alone.",
+   "ablation_twin": "The same specification with one change: every soft pad element that lies between the hard frame and an endplate becomes hard (phi = 1.0; delete the phi rule that makes the pads soft). The frame then bears on bone everywhere it touches, with no choice of landing site. Keep identical: the solid region element for element (window, pad grooves, ridge, side beams, lowered beams), both contact faces, base mesh, fabrication mode, materials. For this to be a one-change twin the design must have soft pads, not empty space, over the areas it does not want to load. Known side effect of the change: the twin has more hard material and is stiffer in height.",
+   "primary_readout": "mu_req",
+   "predicted_direction": "lower",
+   "refutation": "mu_req(design) - mu_req(twin) > +0.006 refutes the mechanism. A difference below -0.006 confirms it. Inside +/-0.006, or a run that is not computable, is inconclusive.",
+   "learnt_if_confirmed": "Where the hard material meets the bone changes the friction the cage needs, even on a disc space that opens toward the cord everywhere: loading the least-opening bone is enough, a narrowing slope is not required.",
+   "learnt_if_refuted": "Concentrating the load on a few hard landings needs more friction than spreading it over a fully hard frame, so choosing landing sites by the front-to-back slope does not give fixation on this bone."
+  },
+  {
+   "idea_id": "I-02",
+   "hypothesis": "If the soft middle layer takes up the neck motion so that the grip on the bone is not spent on it, then at the loosened height (0.5 mm) the mu_req of the design (largest of the six windows, tied screening) is lower than that of its ablation twin by more than 0.006. Scope: mu_req adds the forces of both bone faces, so the equal and opposite shear that neck motion puts on the top and bottom faces cancels in it (synthetic check: 0.0000 for opposite shear, 0.1000 for same-sense shear of 0.10; work/agents/senior/readout_blind_learn_reh_1228e.txt). The card therefore tests whether the soft layer lowers the net push and twist left on the cage when the segment moves, not the shear on each face. Secondary, not deciding: mu_req of each window for design and twin; required interface shear and translation in flexion for the design alone.",
+   "ablation_twin": "The same specification with one change: the soft strip between the upper and lower hard plates becomes hard (phi = 1.0; delete the phi rule of the strip), so the two plates can no longer shift against each other. Keep identical: the solid region element for element (U outline, both plates, fence, the 0.4 mm clearance above the fence, the two S-shaped bands, central void), both contact faces, base mesh, fabrication mode, materials. Known side effect of the change: the twin is also stiffer in height, so the card cannot separate sideways softness from height softness. The fence never carries load in either model, because the case builder defines cage contact only at the two bone faces (h14_build_case.py:297-324).",
+   "primary_readout": "mu_req",
+   "predicted_direction": "lower",
+   "refutation": "mu_req(design) - mu_req(twin) > +0.006 refutes the mechanism in the scope above. A difference below -0.006 confirms it. Inside +/-0.006, or a run that is not computable, is inconclusive.",
+   "learnt_if_confirmed": "A soft layer between two hard plates lowers the net push and twist that friction must hold while the neck moves, so softness inside the cage helps fixation without any change at the bone faces.",
+   "learnt_if_refuted": "The soft layer raises the net push or twist on the cage, for example by letting the plates tilt and move the pressure to steeper bone, so uncoupling the two plates costs whole-cage fixation whatever it saves in shear on each face."
+  },
+  {
+   "idea_id": "I-03",
+   "hypothesis": "If the central pivot and the soft spring columns keep both plates lying flat and pressed on the bone in every posture, then at the loosened height (0.5 mm) the mu_req of the design (largest of the six windows, tied screening) is lower than that of its ablation twin by more than 0.006. Scope: the extra spring preload (free height about 6 mm) cannot be represented, because nothing can stick out beyond the endplates in the grammar (docs/DESIGN_GRAMMAR.md, 'What v0 cannot do') and the cage springs back to its design height, which is the gap. The card tests self-levelling on springy columns, not a stronger push-apart force. Secondary, not deciding: mu_req of each window for design and twin; posterior translation in extension and translation in flexion for the design alone.",
+   "ablation_twin": "The same specification with one change: the four soft spring columns become hard (phi = 1.0; delete the phi rule of the columns), so the plates can no longer tilt about the pivot or follow the bone. Keep identical: the solid region element for element (both U-shaped plates, pivot ridges and their clearance, corner stops, column positions and mushroom ends, central void), the thin soft friction dots on both bone faces (they stay soft), base mesh, fabrication mode, materials. If the design joins the pivot ridge to the upper plate, the twin does so in the same way. Known side effect of the change: the twin is also stiffer in height. A clearance at the pivot or the corner stops never closes in either model, because the case builder defines cage contact only at the two bone faces (h14_build_case.py:297-324).",
+   "primary_readout": "mu_req",
+   "predicted_direction": "lower",
+   "refutation": "mu_req(design) - mu_req(twin) > +0.006 refutes the mechanism in the scope above. A difference below -0.006 confirms it. Inside +/-0.006, or a run that is not computable, is inconclusive.",
+   "learnt_if_confirmed": "Plates that can level themselves on springy columns need less friction than the same plates on rigid columns, at equal height and without extra preload.",
+   "learnt_if_refuted": "Letting the plates follow the bone needs more friction than holding them rigid, so self-levelling alone does not fix the cage; any benefit of this idea would have to come from the extra preload, which this card does not test."
+  },
+  {
+   "idea_id": "I-04",
+   "hypothesis": "If the backward lean of the soft fins makes compression push the hard base forward against the backward squeeze, then at the loosened height (0.5 mm) the mu_req of the design (largest of the six windows, tied screening) is lower than that of its ablation twin by more than 0.006. Scope: both bone faces are glued in the tied run, so step-by-step crawling cannot occur and is NOT tested. The forward push on the base and the opposite push at the fin tips also cancel in mu_req, which adds both faces (synthetic check: 0.0000 for opposite shear; work/agents/senior/readout_blind_learn_reh_1228e.txt). The card tests only the static part: whether the lean moves the pressure to bone that pushes the cage less. Secondary, not deciding: mu_req of the extension and flexion windows for design and twin; posterior translation in extension for the design alone.",
+   "ablation_twin": "The same specification with one change: the lean angle of the fins is 0 degrees (upright) instead of 30-40 degrees backward. Turn each fin about its tip: the tip keeps the same contact patch on the upper endplate and the root, with its shallow groove, moves to directly below the tip. Shift the fin layers in x only, so every layer keeps its number of solid elements and the fin volume is unchanged. Place the fin rows so that the root lies on the solid base in both designs. Keep identical: fin width, number, spacing, height and softness, hard base with its thickened anterior edge, hard posts and their soft caps, central window, both contact faces, base mesh, fabrication mode, materials. The grammar has no leaning primitive: build both from the same custom function with the lean angle as the only number that differs.",
+   "primary_readout": "mu_req",
+   "predicted_direction": "lower",
+   "refutation": "mu_req(design) - mu_req(twin) > +0.006 refutes the static part of the mechanism. A difference below -0.006 confirms it. Inside +/-0.006, or a run that is not computable, is inconclusive. No outcome of this card proves or disproves crawling under repeated motion.",
+   "learnt_if_confirmed": "Leaning the fins backward lowers the friction the cage needs under a single load, before any crawling, so fin direction is a useful design variable by itself.",
+   "learnt_if_refuted": "Leaning the fins backward raises the friction the cage needs under a single load, so the lean has a static cost that any forward crawling would first have to pay back."
+  }
+ ],
+ "notes": [
+  {
+   "severity": "major",
+   "about": "all four cards",
+   "text": "mu_req is the largest of six windows. In the pre-registration table (commit 104597a) lateral bending governs all 17 computable designs lower than 0.65 mm (median of the maximum 0.138; extension median 0.0143, flexion 0.0225). All four ideas argue about front-to-back slip, so an effect that exists only in extension or flexion can leave the deciding number unchanged and the card inconclusive.",
+   "evidence": "work/agents/senior/governing_learn_reh_1228e.py and .txt"
+  },
+  {
+   "severity": "major",
+   "about": "I-02, I-04",
+   "text": "The deciding number cannot see equal and opposite shear on the two bone faces, which is where these two mechanisms act most directly.",
+   "evidence": "methods/e04_dislocation.py:156-169 (sum over both faces); work/agents/senior/readout_blind_learn_reh_1228e.py and .txt"
+  },
+  {
+   "severity": "major",
+   "about": "I-01",
+   "text": "The narrowing bone slope the idea asks for does not exist on this lattice inside the 1 mm inset (no column narrows by more than 2 degrees). The card is written for the least-opening bone instead.",
+   "evidence": "work/agents/senior/sites_learn_reh_1228e.py and .txt"
+  }
+ ],
+ "change_requests": [
+  {
+   "owner": "integrator",
+   "request": "For the cards I-02 and I-04, also report the friction demand of each bone face separately (mu_scaled, top and bottom) for design and twin from the same tied runs, as a secondary value that does not decide the card.",
+   "reason": "mu_req adds both faces and is blind to opposite shear on them; the per-face value is not.",
+   "evidence": "methods/e03_mu_req.py computes it per face from a tied run (face_mu, main); work/agents/senior/readout_blind_learn_reh_1228e.txt. Unverified: whether e03 runs unchanged on the round-2 tied case folders."
+  }
+ ],
+ "summary_zh": "這一批收到四個點子，每個點子各寫了一張「可以被推翻」的實驗卡，全部在模擬之前寫好。每張卡都拿原設計和「對照設計」比較；對照設計只拿掉該點子的關鍵做法，其他完全相同。比較的數字是「支架不滑出所需的最小摩擦係數」，在比自然椎間隙高 0.5 毫米的放鬆高度下計算。四張卡都預測原設計比較低：低超過 0.006 算證實，高超過 0.006 算推翻，差距在 0.006 以內或算不出來就是沒有結論。\n\n四個對照設計：\n1. 點子一（卡在石縫裡的石頭）：把軟墊全部改成硬料，支架碰到骨頭的地方就全部承重，不再挑落腳點。\n2. 點子二（鞋墊）：把上下硬片之間的軟條改成硬料，上下硬片不能再互相錯動。\n3. 點子三（反向曬衣夾）：把四根軟彈簧柱改成硬料，上下硬板不能再自己轉到貼平骨面。\n4. 點子四（向後斜的軟鰭片）：把鰭片改成直立，鰭尖碰到上骨的位置不變。\n\n看結果前要先知道的四個限制：\n一、點子一需要一段「往後收窄」的骨面，但量測這位病人的骨面後，可用範圍內沒有任何地方往後收窄超過 2 度，99% 都是往後張開。所以點子一的實驗卡改為檢驗「落在張開最少的骨面」有沒有用。\n二、過去放鬆高度附近的 17 個設計，所需摩擦係數的最大值全部出現在側彎。這四個點子談的都是前後滑動，所以有可能前後方向有改善，但判定用的數字沒有變化，結果變成沒有結論。\n三、判定用的數字會把上下兩個骨面的力加在一起，上下大小相同、方向相反的錯動力會互相抵消。點子二和點子四最直接的作用就在這種力上，所以判定用的數字只看得到一部分效果。已提出變更請求，請整合者另外列出上、下骨面各自的數字當參考，不影響判定。\n四、有兩件事目前的模型做不到，因此沒有檢驗：點子三靠額外撐開高度產生的彈簧預壓力，以及點子四隨頸部反覆活動一點一點往前爬的效果。這兩張卡不論結果如何，都不能拿來說這兩件事成立或不成立。"
+}

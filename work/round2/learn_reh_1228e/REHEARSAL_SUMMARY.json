@@ -1,0 +1,71 @@
+{
+ "written": "2026-12-28T07:07:24",
+ "what": "second, short rehearsal of the learning step with the real role programs (amendment 2026-12-28e, section second_rehearsal): a test batch of round 2 took the lessons table r1_e by hash, then the whole idea chain ran in one tmux session with no session input (ops/r2_idea_chain.sh). Not a round, not a result: nothing is simulated, no idea of this batch enters a real batch.",
+ "run": {
+  "started": "2026-12-28 06:40:39",
+  "ended": "2026-12-28 07:06:13",
+  "minutes": 26,
+  "role_processes": {
+   "naive": 4,
+   "tagger": 8,
+   "senior": 1,
+   "mentor": 1
+  },
+  "max_alive": 3,
+  "cost_usd": {
+   "total": 8.01,
+   "naive": 1.1,
+   "tagger": 0.06,
+   "senior": 2.14,
+   "mentor": 4.71,
+   "source": "result lines of the session logs (not tracked)"
+  }
+ },
+ "steps": {
+  "processes": 4,
+  "wrote_an_idea": 4,
+  "tagged": 4,
+  "clue_repeated": 0,
+  "not_isolated": 0,
+  "kept_by_the_cap": 4,
+  "cards": 4,
+  "cards_refutable": 4,
+  "specifications": 4,
+  "built_both_heights_with_twin": 4,
+  "candidates": 2,
+  "in_the_lot": 2
+ },
+ "distinct_tags": [
+  "directional compliance",
+  "elastic expansion preload",
+  "posterior lip or hook",
+  "wedge self-locking"
+ ],
+ "checks_named_in_the_amendment": {
+  "the chain ends without an input from a session": "met: learn/chain_events.log, START chain 06:40:39, END 07:06:13",
+  "the checks on the senior's session log give 0 findings, and the senior's own output names no result of an earlier batch": "met: B/senior.process.json shown_earlier_results = [] (35 tool calls, 35 tool results, 159136 characters). A search by hand of the same results for the card numbers, case ids and outcome words of batch r1 found only: definitions of the pre-registration, stand-in values in the self-test source of ops/r2_learn.py, the senior's own start text in ops/r2_ideation.py, file names in a listing, and one process fact of an amendment of 2026-12-25 (which windows of pair B-02 were in retarget pass b). The senior took the friction-demand table from commit 104597a as its start text says. Its notes and its summary name no outcome of an earlier batch.",
+  "every role process is of one tier and the naive and tagger processes are clean": "met: B/isolation.json passed, 12 of 12 naive and tagger processes, senior and mentor 2 of 2",
+  "the mentor opened the page of r1_e": "met: B/mentor.checked.json lessons_page_named_in_a_tool_call = true; 4 specifications, 0 rejections, 0 rejections citing an earlier result, 6 grammar requests",
+  "the count per step is written": "met: learn/chain_yield.json"
+ },
+ "informed_kind": {
+  "idea": "I-04",
+  "cue": "a bookend",
+  "clue": "refuted-01 (the one decided card of r1)",
+  "tag": "directional compliance",
+  "clue_words_in_idea": 0,
+  "in_the_lot": true,
+  "note": "one idea: no claim about the effect of a lesson in either direction"
+ },
+ "lost_in_the_chain": "2 of 4 specifications changed their mechanism tag in the mentor's rewrite (I-01 posterior lip or hook -> wedge self-locking; I-02 wedge self-locking -> directional compliance) and were not candidates of the lot. First rehearsal: 1 of 7; r1: 2 of 6.",
+ "notes_of_the_senior_not_verified_by_this_line": [
+  "the required friction is the largest of six windows, and in the table of the pre-registration lateral bending governs every computable design lower than 0.65 mm: an effect on front-to-back slip can leave the deciding number unchanged",
+  "the deciding number adds the shear of both bone faces: equal and opposite shear on the two faces is not seen (change request: report the value per face as a secondary read-out)"
+ ],
+ "limits": [
+  "4 ideas, one per kind: a test of the program steps and of the senior's blindness, not of the quality of ideas",
+  "the checks read what the senior's tools gave back; a result told in other words and without numbers would not be caught",
+  "the settings key that keeps the list of recent commits out of a role process is checked on the command line, not on the process (tested apart with three small-tier processes)",
+  "the senior searches the program folder: it saw stand-in card rows of a self-test (made-up values)"
+ ]
+}

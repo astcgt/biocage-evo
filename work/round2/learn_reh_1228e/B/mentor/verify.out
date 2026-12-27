@@ -1,0 +1,68 @@
+===== height 0.800, K 25
+I-01 vs twin: solid elements 28067 / 28067, solid differs 0, material differs 5244, contact columns that differ top/bottom 0 0, contact material that differs top/bottom 836 836
+   I-01: hard parts 1 [22823], contact mm2 top 42.2 (hard 8.8), bottom 42.2 (hard 8.8), soft share of solid 0.19
+   I-01t: hard parts 1 [28067], contact mm2 top 42.2 (hard 42.2), bottom 42.2 (hard 42.2), soft share of solid 0.00
+I-02 vs twin: solid elements 28390 / 28390, solid differs 0, material differs 14304, contact columns that differ top/bottom 0 0, contact material that differs top/bottom 0 0
+   I-02: hard parts 1 [14086], contact mm2 top 48.4 (hard 48.4), bottom 53.6 (hard 53.6), soft share of solid 0.50
+   I-02t: hard parts 1 [28390], contact mm2 top 48.4 (hard 48.4), bottom 53.6 (hard 53.6), soft share of solid 0.00
+I-03 vs twin: solid elements 21317 / 21317, solid differs 0, material differs 6404, contact columns that differ top/bottom 0 0, contact material that differs top/bottom 0 0
+   I-03: hard parts 1 [13001], contact mm2 top 46.4 (hard 31.3), bottom 46.4 (hard 31.3), soft share of solid 0.39
+   I-03t: hard parts 1 [19405], contact mm2 top 46.4 (hard 31.3), bottom 46.4 (hard 31.3), soft share of solid 0.09
+I-04 vs twin: solid elements 29308 / 29308, solid differs 2082, material differs 1209, contact columns that differ top/bottom 0 0, contact material that differs top/bottom 0 0
+   I-04: hard parts 1 [25311], contact mm2 top 16.0 (hard 0.0), bottom 59.2 (hard 59.2), soft share of solid 0.14
+   I-04t: hard parts 1 [25374], contact mm2 top 16.0 (hard 0.0), bottom 59.2 (hard 59.2), soft share of solid 0.13
+I-01 landings of I-01: all hard contact 8.76 mm2 opens -0.021 per mm; rear x<-2.5: 3.84 mm2 +0.032; front corners: 4.56 mm2 -0.069, narrowing share 57%
+I-01 landings of I-01t: all hard contact 42.20 mm2 opens +0.082 per mm; rear x<-2.5: 17.36 mm2 +0.078; front corners: 6.36 mm2 -0.040, narrowing share 45%
+I-01 hand estimate: landings 1093 N/mm, pads 110 N/mm (0.8 mm on both faces, free sides) -> landings carry 91%, mean pressure on them 10 MPa at 100 N
+I-02: fence 3347 elements, nodes shared with strip 0, with the upper plate 0; bands 204 elements, nodes shared with strip 0; clearance above the fence 0.41..0.72 mm; hard parts 1, without the bands 2 [8922, 4960]
+      shared fence-strip nodes at (x, y, z) []
+I-02 strip: mid section 32.8 mm2, mean height 3.44 mm, front (x>2) 2.78, rear (x<-2) 4.02; hand estimate: sideways GA/h 17 N/mm (idea asks < 34), height EA/h without shape factor 50 N/mm -> 1.19 mm at 100 N, 1.48 mm at 150 N (neo-Hookean, free sides); twin sideways 2293 N/mm
+I-03: hard parts 1, without the pivots 2 [6141, 5054]; pivot neck both sides 3.12 mm2 -> 32 MPa at 100 N, 373 MPa at 1164 N if it carries all; stops share nodes with the upper plate 0, with the columns 0; ridge with the columns 0
+I-03 columns: rear pair 5.8 mm2 x 2.72 mm free, front pair 4.5 mm2 x 1.97 mm free, printing pillar 0.40 mm2; hand estimate height stiffness of the four columns 23 N/mm (pillar 0.8)
+I-04: fin elements per layer from the top [400, 395, 400, 387, 394, 396, 394, 400, 346], contact 16.0 mm2; hard parts 1
+      tip x -3.28 root x -2.46, lean of the free part 32 deg, columns per free layer 106-110, root columns on hard base 100%
+      tip x -1.88 root x -1.04, lean of the free part 33 deg, columns per free layer 96-100, root columns on hard base 100%
+      tip x +1.12 root x +1.87, lean of the free part 33 deg, columns per free layer 96-100, root columns on hard base 100%
+      tip x +2.52 root x +3.42, lean of the free part 34 deg, columns per free layer 80-90, root columns on hard base 100%
+      nodes shared by posts or ramp above the base and fins: 0; highest hard point 0.88 mm below the upper bone
+I-04t: fin elements per layer from the top [400, 400, 400, 400, 400, 400, 400, 400, 334], contact 16.0 mm2; hard parts 1
+      tip x -3.28 root x -3.25, lean of the free part 0 deg, columns per free layer 110-110, root columns on hard base 100%
+      tip x -1.88 root x -1.85, lean of the free part 0 deg, columns per free layer 100-100, root columns on hard base 100%
+      tip x +1.12 root x +1.18, lean of the free part 0 deg, columns per free layer 100-100, root columns on hard base 100%
+      tip x +2.52 root x +2.52, lean of the free part 0 deg, columns per free layer 90-90, root columns on hard base 100%
+      nodes shared by posts or ramp above the base and fins: 0; highest hard point 0.88 mm below the upper bone
+I-04 hand estimate (small bending, tip and root held): all fins 13 N/mm leaning, 60 N/mm upright -> leaning: 7.5 mm at 100 N, more than the free height, so the fins fold; upright 0.70 mm (neo-Hookean); free fin height 1.4 mm, posts end 1.0 mm below the bone
+===== height 0.500, K 23
+I-01 vs twin: solid elements 25789 / 25789, solid differs 0, material differs 5154, contact columns that differ top/bottom 0 0, contact material that differs top/bottom 836 836
+   I-01: hard parts 1 [20635], contact mm2 top 42.2 (hard 8.8), bottom 42.2 (hard 8.8), soft share of solid 0.20
+   I-01t: hard parts 1 [25789], contact mm2 top 42.2 (hard 42.2), bottom 42.2 (hard 42.2), soft share of solid 0.00
+I-02 vs twin: solid elements 26208 / 26208, solid differs 0, material differs 12833, contact columns that differ top/bottom 0 0, contact material that differs top/bottom 0 0
+   I-02: hard parts 1 [13375], contact mm2 top 48.4 (hard 48.4), bottom 53.6 (hard 53.6), soft share of solid 0.49
+   I-02t: hard parts 1 [26208], contact mm2 top 48.4 (hard 48.4), bottom 53.6 (hard 53.6), soft share of solid 0.00
+I-03 vs twin: solid elements 20096 / 20096, solid differs 0, material differs 5888, contact columns that differ top/bottom 0 0, contact material that differs top/bottom 0 0
+   I-03: hard parts 1 [12316], contact mm2 top 46.4 (hard 31.3), bottom 46.4 (hard 31.3), soft share of solid 0.39
+   I-03t: hard parts 1 [18204], contact mm2 top 46.4 (hard 31.3), bottom 46.4 (hard 31.3), soft share of solid 0.09
+I-04 vs twin: solid elements 26462 / 26441, solid differs 2051, material differs 1177, contact columns that differ top/bottom 0 0, contact material that differs top/bottom 0 0
+   I-04: hard parts 1 [22537], contact mm2 top 16.0 (hard 0.0), bottom 59.2 (hard 59.2), soft share of solid 0.15
+   I-04t: hard parts 1 [22572], contact mm2 top 16.0 (hard 0.0), bottom 59.2 (hard 59.2), soft share of solid 0.15
+I-01 landings of I-01: all hard contact 8.76 mm2 opens -0.021 per mm; rear x<-2.5: 3.84 mm2 +0.032; front corners: 4.56 mm2 -0.069, narrowing share 57%
+I-01 landings of I-01t: all hard contact 42.20 mm2 opens +0.082 per mm; rear x<-2.5: 17.36 mm2 +0.078; front corners: 6.36 mm2 -0.040, narrowing share 45%
+I-01 hand estimate: landings 1163 N/mm, pads 110 N/mm (0.8 mm on both faces, free sides) -> landings carry 91%, mean pressure on them 10 MPa at 100 N
+I-02: fence 2905 elements, nodes shared with strip 0, with the upper plate 0; bands 176 elements, nodes shared with strip 0; clearance above the fence 0.41..0.72 mm; hard parts 1, without the bands 2 [8350, 4849]
+      shared fence-strip nodes at (x, y, z) []
+I-02 strip: mid section 32.8 mm2, mean height 3.14 mm, front (x>2) 2.48, rear (x<-2) 3.72; hand estimate: sideways GA/h 19 N/mm (idea asks < 34), height EA/h without shape factor 55 N/mm -> 1.09 mm at 100 N, 1.36 mm at 150 N (neo-Hookean, free sides); twin sideways 2510 N/mm
+I-03: hard parts 1, without the pivots 2 [5880, 4970]; pivot neck both sides 3.12 mm2 -> 32 MPa at 100 N, 373 MPa at 1164 N if it carries all; stops share nodes with the upper plate 0, with the columns 0; ridge with the columns 0
+I-03 columns: rear pair 5.8 mm2 x 2.43 mm free, front pair 4.5 mm2 x 1.67 mm free, printing pillar 0.40 mm2; hand estimate height stiffness of the four columns 27 N/mm (pillar 0.9)
+I-04: fin elements per layer from the top [400, 396, 400, 394, 396, 396, 392, 400, 328], contact 16.0 mm2; hard parts 1
+      tip x -3.28 root x -2.46, lean of the free part 33 deg, columns per free layer 106-110, root columns on hard base 100%
+      tip x -1.88 root x -1.03, lean of the free part 34 deg, columns per free layer 96-100, root columns on hard base 100%
+      tip x +1.12 root x +1.76, lean of the free part 33 deg, columns per free layer 94-100, root columns on hard base 100%
+      tip x +2.52 root x +3.53, lean of the free part 34 deg, columns per free layer 84-90, root columns on hard base 100%
+      nodes shared by posts or ramp above the base and fins: 0; highest hard point 0.88 mm below the upper bone
+I-04t: fin elements per layer from the top [400, 400, 400, 400, 400, 400, 400, 400, 306], contact 16.0 mm2; hard parts 1
+      tip x -3.28 root x -3.25, lean of the free part 0 deg, columns per free layer 110-110, root columns on hard base 100%
+      tip x -1.88 root x -1.85, lean of the free part 0 deg, columns per free layer 100-100, root columns on hard base 100%
+      tip x +1.12 root x +1.32, lean of the free part 0 deg, columns per free layer 100-100, root columns on hard base 100%
+      tip x +2.52 root x +2.52, lean of the free part 0 deg, columns per free layer 90-90, root columns on hard base 100%
+      nodes shared by posts or ramp above the base and fins: 0; highest hard point 0.88 mm below the upper bone
+I-04 hand estimate (small bending, tip and root held): all fins 13 N/mm leaning, 60 N/mm upright -> leaning: 7.5 mm at 100 N, more than the free height, so the fins fold; upright 0.70 mm (neo-Hookean); free fin height 1.4 mm, posts end 1.0 mm below the bone

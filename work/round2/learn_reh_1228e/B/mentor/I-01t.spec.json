@@ -1,0 +1,89 @@
+{
+ "name": "I-01t",
+ "base_mesh": "human_study/al/meshes/cage_A_axial_mix_d0.800.npz",
+ "fabrication": "interleave",
+ "solid": {
+  "op": "subtract",
+  "a": {
+   "op": "union",
+   "of": [
+    {
+     "op": "ring",
+     "outer": 0.0,
+     "inner": 1.4
+    },
+    {
+     "op": "band",
+     "axis": "x",
+     "lo": -9.0,
+     "hi": -2.58
+    }
+   ]
+  },
+  "b": {
+   "op": "intersect",
+   "of": [
+    {
+     "op": "union",
+     "of": [
+      {
+       "op": "intersect",
+       "of": [
+        {
+         "op": "band",
+         "axis": "x",
+         "lo": -1.98,
+         "hi": 0.42
+        },
+        {
+         "op": "union",
+         "of": [
+          {
+           "op": "band",
+           "axis": "y",
+           "lo": 4.8,
+           "hi": 5.2
+          },
+          {
+           "op": "band",
+           "axis": "y",
+           "lo": -5.2,
+           "hi": -4.8
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "op": "intersect",
+       "of": [
+        {
+         "op": "band",
+         "axis": "x",
+         "lo": 4.02,
+         "hi": 4.42
+        },
+        {
+         "op": "band",
+         "axis": "y",
+         "lo": -1.8,
+         "hi": 1.8
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "op": "face",
+     "side": "both",
+     "lo": 0.0,
+     "hi": 0.4
+    }
+   ]
+  }
+ },
+ "phi": [],
+ "mechanism": "Ablation twin of I-01: same outline, window, ridge, side landings, grooves and contact faces; the pads are hard, so the frame bears on bone everywhere it touches, with no choice of landing site.",
+ "realisation": "Closed hard frame with one large window. Only three places are hard from bone to bone: a hard ridge across the rear beam, behind the deepest part of the hollow, where the gap is nearly parallel, and one hard landing on each side beam near the front corner, where the gap narrows towards the rear. Everywhere else the hard frame is lowered by 0.8 mm and carries a soft pad with a straight groove, seated in a shallow hard recess.",
+ "source": "arm B, idea I-01"
+}

@@ -1,0 +1,62 @@
+{
+ "name": "I-03t",
+ "spec_sha256": "125e8dd46ea6764d2aba6e097009119fcc52697558822cbf8841b8484b74a140",
+ "built": true,
+ "checks": {
+  "S3_one_part": {
+   "ok": true,
+   "islands_removed": 0,
+   "changed_fraction": 0.0
+  },
+  "S4_void": {
+   "ok": true,
+   "void_fraction_through_both_endplates": 0.6199,
+   "void_face_fraction_top": 0.4981,
+   "void_face_fraction_bottom": 0.4981,
+   "min_face_fraction_provisional": 0.25,
+   "void_fraction_volume": 0.6199,
+   "void_fraction_projected": 0.4981,
+   "void_regions_touching_both_endplates": 1
+  },
+  "S5_min_feature": {
+   "ok": true,
+   "thin_elements": 27,
+   "fraction": 0.0013,
+   "tolerance": 0.02
+  },
+  "S5_overhang": {
+   "ok": true,
+   "unsupported_elements": 52,
+   "bridged_elements": 274,
+   "max_bridge_mm": 2.0,
+   "fraction": 0.0026,
+   "tolerance": 0.005
+  },
+  "C1_touches_both_endplates": {
+   "ok": true,
+   "top_columns": 1160,
+   "bottom_columns": 1160
+  },
+  "C2_no_contact_over_void": {
+   "ok": true,
+   "quads": 0
+  },
+  "C3_recessed_columns": {
+   "ok": true,
+   "warning": false,
+   "columns": 0
+  },
+  "repair_limit": {
+   "ok": true,
+   "limit": 0.02
+  }
+ },
+ "log": [
+  "anterior node set rebuilt from the anterior-most cage nodes"
+ ],
+ "n_solid": 20096,
+ "mean_phi": 0.9059,
+ "hard_fraction": 0.9059,
+ "mechanism": "Ablation twin of I-03: same plates, pivots, stops, friction dots, columns, mushroom ends and printing support; the four spring columns are hard, so the plates cannot tilt about the pivots or follow the bone.",
+ "source": "arm B, idea I-03"
+}

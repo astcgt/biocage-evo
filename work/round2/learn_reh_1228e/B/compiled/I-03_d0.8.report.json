@@ -1,0 +1,62 @@
+{
+ "name": "I-03",
+ "spec_sha256": "59c092a6dcbade16d2199402fea05429eef344e9ccdf130343a78385701a637f",
+ "built": true,
+ "checks": {
+  "S3_one_part": {
+   "ok": true,
+   "islands_removed": 0,
+   "changed_fraction": 0.0
+  },
+  "S4_void": {
+   "ok": true,
+   "void_fraction_through_both_endplates": 0.6296,
+   "void_face_fraction_top": 0.4981,
+   "void_face_fraction_bottom": 0.4981,
+   "min_face_fraction_provisional": 0.25,
+   "void_fraction_volume": 0.6296,
+   "void_fraction_projected": 0.4981,
+   "void_regions_touching_both_endplates": 1
+  },
+  "S5_min_feature": {
+   "ok": true,
+   "thin_elements": 10,
+   "fraction": 0.0005,
+   "tolerance": 0.02
+  },
+  "S5_overhang": {
+   "ok": true,
+   "unsupported_elements": 52,
+   "bridged_elements": 274,
+   "max_bridge_mm": 2.0,
+   "fraction": 0.0024,
+   "tolerance": 0.005
+  },
+  "C1_touches_both_endplates": {
+   "ok": true,
+   "top_columns": 1160,
+   "bottom_columns": 1160
+  },
+  "C2_no_contact_over_void": {
+   "ok": true,
+   "quads": 0
+  },
+  "C3_recessed_columns": {
+   "ok": true,
+   "warning": false,
+   "columns": 0
+  },
+  "repair_limit": {
+   "ok": true,
+   "limit": 0.02
+  }
+ },
+ "log": [
+  "anterior node set rebuilt from the anterior-most cage nodes"
+ ],
+ "n_solid": 21317,
+ "mean_phi": 0.6099,
+ "hard_fraction": 0.6099,
+ "mechanism": "像倒過來的曬衣夾：中央支點讓上下兩片硬板自己轉到和骨面貼平，彈簧讓它們在任何姿勢都不離開骨頭，於是整個接觸面一直有正向力和摩擦力，想把它往外推的剪力贏不過摩擦（不靠斜面卡住）。",
+ "source": "arm B, idea I-03"
+}

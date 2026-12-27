@@ -1,0 +1,60 @@
+{
+ "name": "I-04",
+ "spec_sha256": "9b225421d2c9b5075c749aaeed6d6944d4f85cb89545282aabab74068c8eab35",
+ "built": true,
+ "checks": {
+  "S3_one_part": {
+   "ok": true,
+   "islands_removed": 0,
+   "changed_fraction": 0.0
+  },
+  "S4_void": {
+   "ok": true,
+   "void_fraction_through_both_endplates": 0.5355,
+   "void_face_fraction_top": 0.8269,
+   "void_face_fraction_bottom": 0.36,
+   "min_face_fraction_provisional": 0.25,
+   "void_fraction_volume": 0.5355,
+   "void_fraction_projected": 0.36,
+   "void_regions_touching_both_endplates": 1
+  },
+  "S5_min_feature": {
+   "ok": true,
+   "thin_elements": 21,
+   "fraction": 0.0008,
+   "tolerance": 0.02
+  },
+  "S5_overhang": {
+   "ok": true,
+   "unsupported_elements": 0,
+   "bridged_elements": 0,
+   "max_bridge_mm": 2.0,
+   "fraction": 0.0,
+   "tolerance": 0.005
+  },
+  "C1_touches_both_endplates": {
+   "ok": true,
+   "top_columns": 400,
+   "bottom_columns": 1479
+  },
+  "C2_no_contact_over_void": {
+   "ok": true,
+   "quads": 0
+  },
+  "C3_recessed_columns": {
+   "ok": true,
+   "warning": true,
+   "columns": 1079
+  },
+  "repair_limit": {
+   "ok": true,
+   "limit": 0.02
+  }
+ },
+ "log": [],
+ "n_solid": 26462,
+ "mean_phi": 0.8517,
+ "hard_fraction": 0.8517,
+ "mechanism": "頂面一排向後斜的軟鰭片在每次受壓時被壓得更斜、把硬底座往前頂，放鬆時鰭尖才滑回原位，於是頸部的日常活動讓支架一點一點往前爬來抵銷往後的擠出，爬到硬底座前緣的矮坡頂住下骨面凹窩前坡就停。",
+ "source": "arm B, idea I-04"
+}
