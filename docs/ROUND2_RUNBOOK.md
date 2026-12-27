@@ -2,6 +2,7 @@
 
 Written 2026-12-23. Design of the round: `docs/ROUND2_ARCHITECTURE.md`. Frozen rules: `results/round2/prereg.json` and its amendments.
 This file says which command does which step, what each step writes, and what is not built yet.
+Updated 2026-12-28: section 7 (closing a round). Batch r1 ran from 2026-12-23 and was scored on 2026-12-26; sentences below that say round 1 has not started give the state of 2026-12-23.
 
 Picture: a round is a production line with stations. A design enters as a description. Station by station it becomes
 a mesh, an input deck, a solver run and a read-out record. Every station is a program. No station is a language model, except the
@@ -103,12 +104,52 @@ sets to the verdict chain's set lists (`results/round2/chain_set_lines_prepared.
 - The four sets of a round (`pilot_mu03_r2G`, `pilot_mu03_r2GrN`, `r2_tied_prerun`, `r2_tied_split`) have their settings classes in the platform's `human_study/current_settings.json` (registered 2026-12-11; the two friction classes are exact copies of `pilot_mu03G` and `pilot_mu03GrN`, checked 2026-12-23). The set-list lines of the read-out programs are prepared and not applied (`results/round2/chain_set_lines_prepared.txt`): they are needed before `read` and `score`, not before a run.
 - The read step of the driver was run on three real windows after its correction (p913 extension; p901 extension and flexion as development reads). `pump --go`, `gpufe --go` and `score` have run on stand-in data only.
 
+## 7. Closing a round: what the next round learns (added 2026-12-28)
+
+Picture: a class keeps one notebook. After every exam a clerk writes down which answers were tried, which were marked
+wrong, and which chapters nobody opened. The clerk is a program. It copies facts from files and has no opinion. The next
+teacher (the mentor) reads the whole notebook. One student in four gets ONE line of it. The other three get nothing, so the
+round still shows what an unprompted student thinks of.
+
+| Step | Command | Writes |
+|---|---|---|
+| Design rules again (CPU job) | `python ops/principles.py <date>` | `results/principles/features_<date>.json`, `docs/DESIGN_PRINCIPLES.md` |
+| Lessons table of scored batches | `python ops/r2_learn.py lessons <name> --batches <b1> [<b2> ...]` | `results/round2/learn/<name>/lessons.json`, `lessons.md` (the mentor's page), `lines.json` (one line per fact) |
+| The same after a score, with no session | `python ops/r2_learn.py after-score <batch>` | tables `<batch>_provisional` and `<batch>_final` |
+| The next batch takes one table | `python ops/r2_learn.py take <batch> <name>` (before its first ideator) | `work/round2/<batch>/learn/lessons_taken.json` (paths, SHA-256, order of the lines) |
+| Idea chain with no session | `tmux new -d -s r2chain_<batch> "bash ops/r2_idea_chain.sh <batch> <name>"` | `learn/chain_events.log`, files of arm B, `learn/chain_yield.json` |
+| Count per step | `python ops/r2_learn.py yield <batch>` | `learn/chain_yield.json` (ideas, tags, cards, specifications, lot, per ideator kind) |
+
+Order for a new round: design rules, lessons table, `ops/r2_round.py init <batch> --round N`, the idea chain script (it
+takes the table first), arms A and R, then `merge` and the stations of section 1.
+
+Rules the programs enforce (amendments `results/round2/prereg_amendment_2026-12-28a.json`, `-28b`, `-28c`):
+
+- No language model writes or judges a lesson. A lesson is a fact of a file put into a fixed sentence.
+- A batch without a score marker gives process facts only (tags, cap, rejections, compiler refusals). Its result files are not opened.
+- A card gives a lesson line only when its difference is decided. A value marked as a lower bound in the required-friction table can leave the sign open. Such a card is listed as not decided and gives no line.
+- A table is written once. A batch takes one table, once, before its first ideator. The ideation program checks the SHA-256 at every start.
+- A test table cannot be taken by a real batch. A batch cannot take a table made from itself.
+- Who sees a lesson: the mentor (the page) and the ideator kind `lay_medium_one_lesson` (one line per idea, order fixed by the seed). The three other ideator kinds, the tagger and the senior see none.
+- An idea of the informed kind that repeats its clue (word list `CLUE_WORDS`) leaves the round before the cap. The isolation step fails a senior whose tool input names a lessons or score file. The mentor step lists rejections that cite an earlier result (mentor rule 2 forbids that reason).
+- From the batch after r1 the score program counts a design near a design of an earlier round as not new, and scores a card that rests on a lower bound as inconclusive.
+
+Limits:
+
+- The quick estimator does not learn from grammar designs. They have no gene vector, so the estimator leaves them out (r1: all 26 cases of arms R and B). Results of the idea chain reach the next round through the lessons table only.
+- The design rules are correlations inside a family at the same height. They are hypotheses.
+- A card outcome rests on one pair from tied screening at the loosened height.
+- The word lists catch a clue that is repeated with a listed word. A result told in other words is not caught.
+- No role that proposes new design parameters from results exists yet (architecture part C6). The rules come from `ops/principles.py` only.
+- One round gives 5 ideas per kind. No effect of a lesson can be claimed from it.
+
 ---
 
 # 第二輪操作手冊：一個設計點子怎麼走到讀數，兩種求解器都走得通
 
 寫於 2026-12-23。這一輪的設計在 `docs/ROUND2_ARCHITECTURE.md`。凍結的規則在 `results/round2/prereg.json` 與它的修訂。
 本檔說明每一步由哪個指令做、每一步寫出什麼、哪些還沒做。
+2026-12-28 更新：新增第 7 節（一輪結束之後）。批次 r1 從 2026-12-23 開始跑，2026-12-26 計分；下文寫「第一輪還沒開始」的句子是 2026-12-23 的狀態。
 
 比喻：一輪就像一條有工作站的生產線。設計以一段描述進來，一站一站變成網格、輸入檔、求解器運算、讀數紀錄。
 每一站都是程式。只有寫點子、實驗卡、規格的四個角色是語言模型。角色寫的東西由程式裁判計分。
@@ -208,3 +249,41 @@ python ops/r2_round.py read r1 && python ops/r2_round.py score r1 && python ops/
 - 發想者的種類（PI 2026-12-23，待決第 87 題；修訂 `results/round2/prereg_amendment_2026-12-23d.json`）。第一輪只有一種發想者，18 個點子裡 13 個被貼上同一個機制標籤。第二輪起每批要 15 個點子，三種發想者各 5 個、輪流出場：`lay_medium`（第一輪那一種）、`lay_large`（同一份題目說明、大型模型）、`lay_medium_no_slope`（`roles/prompts/naive_no_slope.md`：題目說明拿掉「椎間盤空間是楔形」那一句，並加一行禁止用骨面凹窩的坡度防滑）。每個標籤最多留 2 個、抽籤規則、B 臂對 R 臂的比較都不變。`B/ideator_kinds.json` 是每一種的統計表；它只是描述，沒有註冊任何「種類之間」的比較。同一份修訂也記下：負責人已在更正後的數字上決定 120 分鐘上限。`r2_round.py init` 會把種類與 `n_naive` 15 寫進第二輪以後的批次設定。
 - 一輪要用的四個集合（`pilot_mu03_r2G`、`pilot_mu03_r2GrN`、`r2_tied_prerun`、`r2_tied_split`）在平台的 `human_study/current_settings.json` 已有設定類別（2026-12-11 登記；兩個摩擦類別與 `pilot_mu03G`、`pilot_mu03GrN` 完全相同，2026-12-23 查過）。讀數程式的集合清單那幾行已備好、還沒套用（`results/round2/chain_set_lines_prepared.txt`）：它們在 `read` 與 `score` 之前要套用，跑運算之前不需要。
 - 驅動程式的讀數步驟在修正之後跑過三個真的窗口（p913 伸展；p901 伸展與屈曲，屬開發性質的讀出）。`pump --go`、`gpufe --go`、`score` 只在替身資料上跑過。
+
+## 7. 一輪結束之後：下一輪學到什麼（2026-12-28 新增）
+
+比喻：一個班級共用一本筆記。每次考完，由一位書記把「哪些答案有人試過、哪些被判錯、哪些章節沒有人翻過」抄下來。
+書記是程式，只從檔案抄事實，沒有意見。下一任老師（指導者 mentor）看整本筆記。四個學生裡只有一個拿到筆記裡的「一行」。
+另外三個什麼都不拿，所以這一輪仍然看得到沒有提示的學生會想到什麼。
+
+| 步驟 | 指令 | 寫出 |
+|---|---|---|
+| 重新計算設計規律（CPU 工作） | `python ops/principles.py <日期>` | `results/principles/features_<日期>.json`、`docs/DESIGN_PRINCIPLES.md` |
+| 已計分批次的課本表 | `python ops/r2_learn.py lessons <名稱> --batches <b1> [<b2> ...]` | `results/round2/learn/<名稱>/lessons.json`、`lessons.md`（給指導者的頁面）、`lines.json`（一個事實一行） |
+| 計分之後自動做同一件事（不需要對話） | `python ops/r2_learn.py after-score <批次>` | 課本表 `<批次>_provisional` 與 `<批次>_final` |
+| 下一個批次取用一張表 | `python ops/r2_learn.py take <批次> <名稱>`（在第一個發想者之前） | `work/round2/<批次>/learn/lessons_taken.json`（路徑、SHA-256、線索的順序） |
+| 點子鏈（不需要對話） | `tmux new -d -s r2chain_<批次> "bash ops/r2_idea_chain.sh <批次> <名稱>"` | `learn/chain_events.log`、B 手臂的檔案、`learn/chain_yield.json` |
+| 每一步的數量 | `python ops/r2_learn.py yield <批次>` | `learn/chain_yield.json`（點子、標籤、實驗卡、規格、抽籤，按發想者種類分列） |
+
+新一輪的順序：設計規律、課本表、`ops/r2_round.py init <批次> --round N`、點子鏈腳本（它會先取用課本表）、A 與 R 手臂，
+然後是 `merge` 與第 1 節的各站。
+
+程式會執行的規則（修訂 `results/round2/prereg_amendment_2026-12-28a.json`、`-28b`、`-28c`）：
+
+- 沒有任何語言模型寫課本或評課本。一條課本是檔案裡的一個事實，套進固定的句子。
+- 沒有計分標記的批次只提供流程事實（標籤、同類上限、退回、編譯器拒絕）。它的結果檔不會被打開。
+- 實驗卡的差值有定論，才會變成線索。所需摩擦係數表裡標成下限值的數字，可能讓差值的方向沒有定論；這種卡會列為「沒有定論」，不產生線索。
+- 一張表只寫一次。一個批次只取用一張表、只取一次，而且在第一個發想者之前。點子程式每次啟動都核對 SHA-256。
+- 測試用的表不能給正式批次取用。批次不能取用由它自己做出來的表。
+- 誰看得到課本：指導者（整頁）與發想者種類 `lay_medium_one_lesson`（每個點子一行，順序由種子決定）。另外三種發想者、標籤者 tagger、資深者 senior 都看不到。
+- 知情種類的點子如果把線索重述出來（詞表 `CLUE_WORDS`），會在同類上限之前離開這一輪。隔離檢查會把「工具輸入裡出現課本檔或計分檔名稱」的資深者判為沒過。指導者步驟會列出引用先前結果的退回（指導者規則 2 不允許用這個理由）。
+- 從 r1 之後的批次起，計分程式把「離先前輪次的設計太近」的設計算成不新穎，並把建立在下限值上的實驗卡判成沒有結論。
+
+限制：
+
+- 快速估計器學不到文法設計。文法設計沒有基因向量，估計器會把它們排除（r1：R 與 B 手臂的 26 個案例全部排除）。點子鏈的結果只經由課本表傳到下一輪。
+- 設計規律是同一家族、同一撐高量下的相關，是假設，不是因果。
+- 一張實驗卡的結果只來自一組對照，而且是鬆配合高度下的黏合篩選。
+- 詞表只抓得到用了表內字詞的重述；換句話說出來的結果抓不到。
+- 「從結果提出新設計參數」的角色還沒有做（架構 C6）。規律只來自 `ops/principles.py`。
+- 一輪每種發想者只有 5 個點子，不能據此宣稱課本有沒有效果。

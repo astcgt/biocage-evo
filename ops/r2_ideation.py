@@ -399,7 +399,7 @@ def one_tier_of(log):
     return bad
 
 
-RESULT_FILES = ('lessons_taken', 'round2/learn', 'lessons.md', 'lessons.json', 'lines.json', 'cards_scored', 'novelty.json', 'arms.json', 'readout.json', 'score_provisional', 'checks.json')
+RESULT_FILES = ('lessons_taken', 'results/round2/learn', 'lessons.md', 'lessons.json', 'lines.json', 'cards_scored', 'novelty.json', 'arms.json', 'readout.json', 'score_provisional', 'checks.json')      # 'results/round2/learn', not 'round2/learn': a batch may be named learn_... (rehearsal 2026-12-28: a false hit on the batch folder)
 
 
 def senior_blind(log):
@@ -582,7 +582,8 @@ def selftest():
         open(bad, 'w').write(ev('Read', dict(file_path=os.path.join(EVO, 'work/round2/x/B/ideas/I-01.json'))) + ev('Read', dict(file_path=os.path.join(EVO, 'docs/PLAN.md')))); s1 = senior_blind(bad)
         open(bad, 'w').write(ev('Read', dict(file_path=os.path.join(EVO, 'work/round2/r1/cards_scored.json')))); s2 = senior_blind(bad)
         open(bad, 'w').write(ev('Bash', dict(command='cat results/round2/learn/r1_final/lessons.md'))); s3 = senior_blind(bad)
-        c['the_senior_may_not_name_a_lessons_or_score_file'] = not s1 and len(s2) == 1 and bool(s3)
+        open(bad, 'w').write(ev('Bash', dict(command='ls -R work/round2/learn_reh_1228 | head -50; cat work/round2/learn_reh_1228/B/ideas/I-01.json'))); s4 = senior_blind(bad)
+        c['the_senior_may_not_name_a_lessons_or_score_file'] = not s1 and len(s2) == 1 and bool(s3) and not s4
         c['an_idea_that_repeats_its_clue_is_found_by_its_words'] = (clue_echo(dict(mechanism_one_sentence='模擬說凸脊沒用，所以我反過來做')) == ['模擬'] and clue_echo(dict(mechanism_one_sentence='後段一道圓緩的凸脊卡在骨面後緣', analogy='線索')) == []
                                                                     and clue_echo(dict(a=dict(b=['依照那條線索']))) == ['線索'])
         os.makedirs(os.path.join(tmp, 'Bq/ideas')); dump(dict(idea_id='I-04', clue_words_in_idea=['模擬']), os.path.join(tmp, 'Bq/ideas/I-04.meta.json')); dump(dict(idea_id='I-08', clue_words_in_idea=[]), os.path.join(tmp, 'Bq/ideas/I-08.meta.json')); dump(dict(idea_id='I-01'), os.path.join(tmp, 'Bq/ideas/I-01.meta.json'))

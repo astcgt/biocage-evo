@@ -245,6 +245,12 @@ The gene d is the cage's height above the natural disc space (撐高量), not th
 ## Batch per round as of 2026-11-18 12:47 [rev 6]
 A 10 runs (4 new designs x 2 heights + 2 replicates), B <= 7 designs x 2 heights + 7 ablation twins (tied, loosened height), R 7 designs x 2 heights, audit lane 1 design x 2 heights; 14 naive ideas per round. This replaces every earlier batch figure in this document (20 / 5 / 5 and '10 seed ideas'). Pre-registration: results/round2/prereg.json + amendments a, b, c.
 
+## I. Round-closing step: lessons for the next round [rev 7, 2026-12-28; PI 2026-12-25 22:53]
+Programs: `ops/r2_learn.py` (lessons table, take by hash, count per step), `ops/r2_idea_chain.sh` (idea chain with no session), fourth ideator kind in `ops/r2_ideation.py`. Amendments 2026-12-28a, b, c. Commands and limits: `docs/ROUND2_RUNBOOK.md` section 7.
+What reaches the next round, and by which road: (1) part A, quick estimator: the rows of arm A (designs with a gene vector) through the official tables and the validation of `ops/surrogate_fit.py`; grammar designs do not reach it. (2) Part C, design rules: `ops/principles.py` computed again on the tables of the day. (3) Part B, idea chain: the lessons table, computed by code from the files of scored batches (mechanism tags tried, crowded and never proposed; card outcomes with their lower-bound marks; where the chain lost ideas; grammar requests). The mentor reads the whole page. One ideator kind in four gets one line. The naive ignorance of the other three kinds stays the registered treatment. The senior stays blind to results.
+Not built: the role of part C6 that proposes new design parameters from results. Sources: ExpeL (Zhao et al., AAAI 2024, arXiv 2308.10144), LaSR (Grayeli et al., arXiv 2409.09359).
+中文：一輪結束後交給下一輪的東西有三條路。(1) 快速估計器（A 部分）：只有 A 手臂的資料（有基因向量的設計）經由正式表與估計器驗證進去，文法設計進不去。(2) 設計規律（C 部分）：`ops/principles.py` 用當天的表重算。(3) 點子鏈（B 部分）：課本表，由程式從已計分批次的檔案算出（試過的機制標籤、太擠的與沒人提過的標籤、實驗卡結果與下限值標記、點子在哪一步被擋下、文法擴充要求）。指導者讀整頁；四種發想者裡只有一種拿到一行；另外三種維持註冊的「不知情」處理；資深者看不到結果。還沒有做的：C6 裡「從結果提出新設計參數」的角色。指令與限制見 `docs/ROUND2_RUNBOOK.md` 第 7 節。
+
 ## H. Timeline [rev 2]
 Week 1: C (incl. C6 descriptors) + A1-A4 grouped validation + Design Grammar v0 and Geometry Compiler with its acceptance test
 (no GPU except the 2 acceptance designs). Week 2: round 1 = A 20 (4 exploration + 2 replicates inside) + B 5 (+ 5 ablation
