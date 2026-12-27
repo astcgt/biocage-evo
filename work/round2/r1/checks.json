@@ -1,0 +1,31 @@
+{
+ "time": "2026-12-26T08:22:11",
+ "batch": "r1",
+ "passed": false,
+ "checks": {
+  "proposal_provenance": {
+   "passed": true,
+   "problems": [],
+   "case_ids": 36
+  },
+  "cards_before_start": {
+   "passed": true,
+   "problems": [],
+   "cards": 4,
+   "hashes_file": true
+  },
+  "naive_and_tagger_isolation": {
+   "passed": false,
+   "processes": 42,
+   "problems": [
+    "naive_I-02.jsonl: ['Write: path /+']",
+    "naive_I-04.jsonl: ['Write: path /+']",
+    "naive_I-18.jsonl: ['Bash: path /+']"
+   ]
+  },
+  "gpufe_not_in_the_arm_table": {
+   "passed": true,
+   "note": "arms() reads the verdict chain tables only (restriction R04)"
+  }
+ }
+}

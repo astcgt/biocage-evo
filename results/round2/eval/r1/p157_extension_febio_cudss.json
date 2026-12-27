@@ -1,0 +1,73 @@
+{
+ "schema": "r2-eval-1",
+ "written": "2026-12-25 17:48:05",
+ "batch": "r1",
+ "case": "p157",
+ "design": "A-04",
+ "height_mm": 0.5,
+ "window": "extension",
+ "backend": "febio_cudss",
+ "use": "standalone read-out of one window: not a verdict (the verdict chain gives the verdict once the set is in its lists)",
+ "status": "read",
+ "readout": {
+  "target_reached": false,
+  "M_at_target": 568.672920209,
+  "t": 3.96921067,
+  "mu_squeeze_from_tractions": 0.004746103510394023,
+  "window_check": {
+   "n_rows": 242,
+   "n_invalid": 5,
+   "n_dyn": 0,
+   "dt_min": 0.00013637000000032984,
+   "monotonic": false,
+   "rb_res_max": 0.0,
+   "rb_fres_max": 32.0660952915481,
+   "t_last": 3.96921067,
+   "complete": false
+  },
+  "u_h_at_1p5Nm": 1.5577596662285265,
+  "post_at_1p5Nm": 1.5577589066356108,
+  "rom_reached": true,
+  "rot_max_deg": 8.823447687168578,
+  "t_rom": 3.8903342218361323,
+  "u_h_at_rom": 0.7046036043244767,
+  "post_at_rom": 0.7046011307239093,
+  "eval_point": "ROM",
+  "post_mm": 0.7046011307239093,
+  "u_h_mm": 0.7046036043244767
+ },
+ "screen": {
+  "limits": {
+   "any_direction_mm": 1.0,
+   "posterior_mm": 0.5,
+   "grey_mm": [
+    0.45,
+    0.55
+   ],
+   "boundary_mm": 0.031,
+   "source": "ops/fric_compare.py"
+  },
+  "label": "exceeds",
+  "note": "one window, standalone: the class of a design needs both windows, the tied screening and the verdict chain"
+ },
+ "timing": {
+  "solve_wall_s": 3893.1,
+  "solve_source": "resources file of the window run: window only, from the insertion checkpoint",
+  "read_s": 8.8
+ },
+ "provenance": {
+  "window_dir": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/pilot_mu03_r2GrN/p157/w_extension",
+  "code": {
+   "methods/e04_dislocation.py": "e1b3c4270e7379de1a7980a174966bb5d1c6455acb76429213c9919c7cccb7dc",
+   "ops/fric_compare.py": "31e35a0799ea7b34df10689b4f31cbc3d84fe82c888b8d1a18b44dc5406cf6c4",
+   "ops/r2_eval.py": "51efb3726c108af279508336044709c3c66573b5eab2e64392424b0c940f7cff"
+  },
+  "deck_sha256": "74ab0ab5c8808a4d9fe238b8dbc7bf64067fe7da4fbfad4ed608a2257e87a1f0",
+  "solver_record": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/pilot_mu03_r2GrN/p157/resources.json",
+  "gpu": 4,
+  "cores": 6,
+  "febio_normal_end": false,
+  "e04_file": "results/round2/eval/r1/p157_extension_febio_cudss.json.e04.json"
+ },
+ "solver_note": "the solver record says the run did not end normally; the read-out uses the states it reached"
+}

@@ -1,0 +1,72 @@
+{
+ "schema": "r2-eval-1",
+ "written": "2026-12-25 17:49:30",
+ "batch": "r1",
+ "case": "p164",
+ "design": "R-03",
+ "height_mm": 0.8,
+ "window": "extension",
+ "backend": "febio_cudss",
+ "use": "standalone read-out of one window: not a verdict (the verdict chain gives the verdict once the set is in its lists)",
+ "status": "read",
+ "readout": {
+  "target_reached": false,
+  "M_at_target": 562.03883624,
+  "t": 4.0,
+  "mu_squeeze_from_tractions": 0.05899537315395036,
+  "window_check": {
+   "n_rows": 33,
+   "n_invalid": 0,
+   "n_dyn": 0,
+   "dt_min": 0.003813989999999823,
+   "monotonic": true,
+   "rb_res_max": 0.0,
+   "rb_fres_max": 0.4203424784437422,
+   "t_last": 4.0,
+   "complete": true
+  },
+  "u_h_at_1p5Nm": 0.674342060595723,
+  "post_at_1p5Nm": 0.6743383073429329,
+  "rom_reached": true,
+  "rot_max_deg": 9.572303183641106,
+  "t_rom": 3.8805335021971676,
+  "u_h_at_rom": 0.3926461888299552,
+  "post_at_rom": 0.39264393730126074,
+  "eval_point": "ROM",
+  "post_mm": 0.39264393730126074,
+  "u_h_mm": 0.3926461888299552
+ },
+ "screen": {
+  "limits": {
+   "any_direction_mm": 1.0,
+   "posterior_mm": 0.5,
+   "grey_mm": [
+    0.45,
+    0.55
+   ],
+   "boundary_mm": 0.031,
+   "source": "ops/fric_compare.py"
+  },
+  "label": "within_limits",
+  "note": "one window, standalone: the class of a design needs both windows, the tied screening and the verdict chain"
+ },
+ "timing": {
+  "solve_wall_s": 199.7,
+  "solve_source": "resources file of the window run: window only, from the insertion checkpoint",
+  "read_s": 2.8
+ },
+ "provenance": {
+  "window_dir": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/pilot_mu03_r2GrN/p164/w_extension",
+  "code": {
+   "methods/e04_dislocation.py": "e1b3c4270e7379de1a7980a174966bb5d1c6455acb76429213c9919c7cccb7dc",
+   "ops/fric_compare.py": "31e35a0799ea7b34df10689b4f31cbc3d84fe82c888b8d1a18b44dc5406cf6c4",
+   "ops/r2_eval.py": "51efb3726c108af279508336044709c3c66573b5eab2e64392424b0c940f7cff"
+  },
+  "deck_sha256": "6a131f9e40606fe96d1ce5dbd68efc735f792f5f833d87a63596075ec66cfb75",
+  "solver_record": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/pilot_mu03_r2GrN/p164/resources.json",
+  "gpu": 1,
+  "cores": 6,
+  "febio_normal_end": true,
+  "e04_file": "results/round2/eval/r1/p164_extension_febio_cudss.json.e04.json"
+ }
+}

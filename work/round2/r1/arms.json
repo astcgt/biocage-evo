@@ -1,0 +1,219 @@
+{
+ "written": "2026-12-26 08:22",
+ "batches": [
+  "r1"
+ ],
+ "per_arm": {
+  "A": {
+   "proposed": 4,
+   "built": 4,
+   "valid": 3,
+   "valid_novel": 0,
+   "passing": 0,
+   "passing_novel": 0,
+   "holds_when_loosened": 0,
+   "pass_and_holds": 0
+  },
+  "B": {
+   "proposed": 4,
+   "built": 4,
+   "valid": 1,
+   "valid_novel": 1,
+   "passing": 0,
+   "passing_novel": 0,
+   "holds_when_loosened": 0,
+   "pass_and_holds": 0
+  },
+  "R": {
+   "proposed": 7,
+   "built": 7,
+   "valid": 2,
+   "valid_novel": 2,
+   "passing": 0,
+   "passing_novel": 0,
+   "holds_when_loosened": 2,
+   "pass_and_holds": 0
+  }
+ },
+ "designs": [
+  {
+   "batch": "r1",
+   "arm": "A",
+   "design": "A-01",
+   "built": true,
+   "valid": true,
+   "new": null,
+   "final_class": "GREY/friction-posterior-0.45-0.55",
+   "passing": false,
+   "holds_when_loosened": false
+  },
+  {
+   "batch": "r1",
+   "arm": "A",
+   "design": "A-02",
+   "built": true,
+   "valid": true,
+   "new": null,
+   "final_class": "DESIGN/compression-under-friction",
+   "passing": false,
+   "holds_when_loosened": false
+  },
+  {
+   "batch": "r1",
+   "arm": "A",
+   "design": "A-03",
+   "built": true,
+   "valid": true,
+   "new": null,
+   "final_class": "[\u89c0\u6e2c]/cycles-not-run",
+   "passing": false,
+   "holds_when_loosened": false
+  },
+  {
+   "batch": "r1",
+   "arm": "A",
+   "design": "A-04",
+   "built": true,
+   "valid": false,
+   "new": null,
+   "final_class": "DESIGN/compression-under-friction",
+   "passing": false,
+   "holds_when_loosened": false
+  },
+  {
+   "batch": "r1",
+   "arm": "R",
+   "design": "R-01",
+   "built": true,
+   "valid": false,
+   "new": true,
+   "final_class": "DESIGN/compression-peak",
+   "passing": false,
+   "holds_when_loosened": false
+  },
+  {
+   "batch": "r1",
+   "arm": "R",
+   "design": "R-02",
+   "built": true,
+   "valid": false,
+   "new": true,
+   "final_class": "[\u6578\u503c]/unstable-window",
+   "passing": false,
+   "holds_when_loosened": false
+  },
+  {
+   "batch": "r1",
+   "arm": "R",
+   "design": "R-03",
+   "built": true,
+   "valid": false,
+   "new": true,
+   "final_class": "[\u89c0\u6e2c]/integrity",
+   "passing": false,
+   "holds_when_loosened": false
+  },
+  {
+   "batch": "r1",
+   "arm": "R",
+   "design": "R-04",
+   "built": true,
+   "valid": false,
+   "new": true,
+   "final_class": "DESIGN/compression-sustained",
+   "passing": false,
+   "holds_when_loosened": false
+  },
+  {
+   "batch": "r1",
+   "arm": "R",
+   "design": "R-05",
+   "built": true,
+   "valid": false,
+   "new": true,
+   "final_class": "DESIGN/compression-sustained",
+   "passing": false,
+   "holds_when_loosened": false
+  },
+  {
+   "batch": "r1",
+   "arm": "R",
+   "design": "R-06",
+   "built": true,
+   "valid": true,
+   "new": true,
+   "final_class": "[\u89c0\u6e2c]/cycles-not-run",
+   "passing": false,
+   "holds_when_loosened": true
+  },
+  {
+   "batch": "r1",
+   "arm": "R",
+   "design": "R-07",
+   "built": true,
+   "valid": true,
+   "new": true,
+   "final_class": "[\u6578\u503c]/unstable-window",
+   "passing": false,
+   "holds_when_loosened": true
+  },
+  {
+   "batch": "r1",
+   "arm": "B",
+   "design": "B-01",
+   "built": true,
+   "valid": true,
+   "new": true,
+   "final_class": "DESIGN/dislocation-friction",
+   "passing": false,
+   "holds_when_loosened": false
+  },
+  {
+   "batch": "r1",
+   "arm": "B",
+   "design": "B-02",
+   "built": true,
+   "valid": false,
+   "new": true,
+   "final_class": "DESIGN/compression-sustained",
+   "passing": false,
+   "holds_when_loosened": false
+  },
+  {
+   "batch": "r1",
+   "arm": "B",
+   "design": "B-03",
+   "built": true,
+   "valid": false,
+   "new": true,
+   "final_class": "DESIGN/compression-sustained",
+   "passing": false,
+   "holds_when_loosened": false
+  },
+  {
+   "batch": "r1",
+   "arm": "B",
+   "design": "B-04",
+   "built": true,
+   "valid": false,
+   "new": true,
+   "final_class": "DESIGN/compression-peak",
+   "passing": false,
+   "holds_when_loosened": false
+  }
+ ],
+ "primary": {
+  "metric": "passing-novel designs per design proposed, B against R",
+  "B": "0 of 4",
+  "R": "0 of 7",
+  "p_one_sided_fisher": 1.0
+ },
+ "claim_rule": "no claim of an advantage before 14 designs per arm (2 rounds); round 1 is reported descriptively (amendment c)",
+ "claim_allowed": false,
+ "not_computed_here": [
+  "per GPU-hour values (need the resource files of the runs)",
+  "archive cells",
+  "hypervolume gain",
+  "mechanism tags with a passing design (work/round2/<batch>/B/tags.json x passing)"
+ ]
+}

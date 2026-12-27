@@ -1,0 +1,71 @@
+{
+ "schema": "r2-eval-1",
+ "written": "2026-12-25 17:52:35",
+ "batch": "r1",
+ "case": "p181",
+ "design": "B-03",
+ "height_mm": 0.5,
+ "window": "flexion",
+ "backend": "febio_cudss",
+ "use": "standalone read-out of one window: not a verdict (the verdict chain gives the verdict once the set is in its lists)",
+ "status": "no_evaluation_point",
+ "readout": {
+  "target_reached": false,
+  "M_at_target": -228.741284504,
+  "t": 3.55,
+  "mu_squeeze_from_tractions": 0.024348508471818756,
+  "window_check": {
+   "n_rows": 1,
+   "n_invalid": 0,
+   "n_dyn": 0,
+   "dt_min": 0.04999999999999982,
+   "monotonic": true,
+   "rb_res_max": 0.0,
+   "rb_fres_max": 3.477370368932978,
+   "t_last": 3.55,
+   "complete": false
+  },
+  "u_h_at_1p5Nm": 0.03628954692056546,
+  "post_at_1p5Nm": -0.036218362030187336,
+  "rom_reached": false,
+  "rot_max_deg": 1.5249745176466547,
+  "u_h_at_rom": 0.036289546920565456,
+  "post_at_rom": -0.036218362030187336,
+  "eval_point": null,
+  "post_mm": null,
+  "u_h_mm": null
+ },
+ "screen": {
+  "limits": {
+   "any_direction_mm": 1.0,
+   "posterior_mm": 0.5,
+   "grey_mm": [
+    0.45,
+    0.55
+   ],
+   "boundary_mm": 0.031,
+   "source": "ops/fric_compare.py"
+  },
+  "label": "no_evaluation_point"
+ },
+ "timing": {
+  "solve_wall_s": 53.0,
+  "solve_source": "resources file of the window run: window only, from the insertion checkpoint",
+  "read_s": 3.6
+ },
+ "provenance": {
+  "window_dir": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/pilot_mu03_r2GrN/p181/w_flexion",
+  "code": {
+   "methods/e04_dislocation.py": "e1b3c4270e7379de1a7980a174966bb5d1c6455acb76429213c9919c7cccb7dc",
+   "ops/fric_compare.py": "31e35a0799ea7b34df10689b4f31cbc3d84fe82c888b8d1a18b44dc5406cf6c4",
+   "ops/r2_eval.py": "51efb3726c108af279508336044709c3c66573b5eab2e64392424b0c940f7cff"
+  },
+  "deck_sha256": "b53648256224c960df572288ec4182ec0facf0a21721d012e85a154a42494afa",
+  "solver_record": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/pilot_mu03_r2GrN/p181/resources_flexion.json",
+  "gpu": 5,
+  "cores": 6,
+  "febio_normal_end": false,
+  "e04_file": "results/round2/eval/r1/p181_flexion_febio_cudss.json.e04.json"
+ },
+ "solver_note": "the solver record says the run did not end normally; the read-out uses the states it reached"
+}

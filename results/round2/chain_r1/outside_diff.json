@@ -1,0 +1,899 @@
+{
+ "time": "2026-12-26 08:20:47",
+ "batch": "r1",
+ "rule": "2026-12-25e",
+ "shared_signature": {
+  "p086": "p159",
+  "p100": "p159",
+  "p122": "p158",
+  "p142": "p159"
+ },
+ "tables": {
+  "results/method/fric/verdicts.json": {
+   "designs_outside": 75,
+   "designs_of_the_batch_in_the_mirror": 26,
+   "differing": [],
+   "header_record_differs": [
+    {
+     "field": "generated",
+     "live": "2026-12-23 12:17",
+     "mirror": "2026-12-26 08:04"
+    }
+   ],
+   "top_level_differs": []
+  },
+  "results/method/fric/compare.json": {
+   "designs_outside": 75,
+   "designs_of_the_batch_in_the_mirror": 29,
+   "differing": [
+    {
+     "design": "p086",
+     "fields": [
+      "(record)"
+     ],
+     "cause": "shares its design signature with p159 of the batch (pooled by ops/collect_split.py)"
+    },
+    {
+     "design": "p100",
+     "fields": [
+      "(record)"
+     ],
+     "cause": "shares its design signature with p159 of the batch (pooled by ops/collect_split.py)"
+    },
+    {
+     "design": "p122",
+     "fields": [
+      "(record)"
+     ],
+     "cause": "shares its design signature with p158 of the batch (pooled by ops/collect_split.py)"
+    },
+    {
+     "design": "p142",
+     "fields": [
+      "(record)"
+     ],
+     "cause": "shares its design signature with p159 of the batch (pooled by ops/collect_split.py)"
+    }
+   ],
+   "header_record_differs": [],
+   "top_level_differs": []
+  },
+  "results/method/fric/e07_verdicts.json": {
+   "designs_outside": 75,
+   "designs_of_the_batch_in_the_mirror": 26,
+   "differing": [],
+   "header_record_differs": [],
+   "top_level_differs": []
+  },
+  "results/method/fric/compression_under_friction.json": {
+   "designs_outside": 75,
+   "designs_of_the_batch_in_the_mirror": 26,
+   "differing": [
+    {
+     "design": "p086",
+     "fields": [
+      "peak_tied"
+     ],
+     "cause": "shares its design signature with p159 of the batch (pooled by ops/collect_split.py)"
+    },
+    {
+     "design": "p100",
+     "fields": [
+      "peak_tied"
+     ],
+     "cause": "shares its design signature with p159 of the batch (pooled by ops/collect_split.py)"
+    },
+    {
+     "design": "p122",
+     "fields": [
+      "peak_tied",
+      "sustained_tied"
+     ],
+     "cause": "shares its design signature with p158 of the batch (pooled by ops/collect_split.py)"
+    },
+    {
+     "design": "p142",
+     "fields": [
+      "peak_tied"
+     ],
+     "cause": "shares its design signature with p159 of the batch (pooled by ops/collect_split.py)"
+    }
+   ],
+   "header_record_differs": [],
+   "top_level_differs": [
+    {
+     "key": "all_designs_not_holding",
+     "cause": "rows of the batch only",
+     "outside_designs_only_in_the_mirror_value": [],
+     "outside_designs_only_in_the_live_value": []
+    },
+    {
+     "key": "false_fail_candidates",
+     "cause": "a count or a statistic over all designs, or a list cut by one",
+     "outside_designs_only_in_the_mirror_value": [
+      "p013",
+      "p037"
+     ],
+     "outside_designs_only_in_the_live_value": []
+    },
+    {
+     "key": "friction_minus_tied",
+     "cause": "a count or a statistic over all designs, or a list cut by one",
+     "outside_designs_only_in_the_mirror_value": [],
+     "outside_designs_only_in_the_live_value": []
+    },
+    {
+     "key": "n_designs",
+     "cause": "a count or a statistic over all designs, or a list cut by one",
+     "outside_designs_only_in_the_mirror_value": [],
+     "outside_designs_only_in_the_live_value": []
+    },
+    {
+     "key": "n_errors",
+     "cause": "a count or a statistic over all designs, or a list cut by one",
+     "outside_designs_only_in_the_mirror_value": [],
+     "outside_designs_only_in_the_live_value": []
+    },
+    {
+     "key": "n_windows",
+     "cause": "a count or a statistic over all designs, or a list cut by one",
+     "outside_designs_only_in_the_mirror_value": [],
+     "outside_designs_only_in_the_live_value": []
+    },
+    {
+     "key": "time",
+     "cause": "a count or a statistic over all designs, or a list cut by one",
+     "outside_designs_only_in_the_mirror_value": [],
+     "outside_designs_only_in_the_live_value": []
+    },
+    {
+     "key": "windows",
+     "cause": "rows of the batch only",
+     "outside_designs_only_in_the_mirror_value": [],
+     "outside_designs_only_in_the_live_value": []
+    }
+   ]
+  },
+  "results/method/split/best_by_design_merged.json": {
+   "designs_outside": 94,
+   "designs_of_the_batch_in_the_mirror": 36,
+   "differing": [
+    {
+     "design": "p086",
+     "fields": [
+      "AR_left",
+      "AR_right",
+      "LB_left",
+      "LB_right",
+      "extension",
+      "flexion"
+     ],
+     "cause": "shares its design signature with p159 of the batch (pooled by ops/collect_split.py)"
+    },
+    {
+     "design": "p100",
+     "fields": [
+      "AR_left",
+      "AR_right",
+      "LB_left",
+      "LB_right",
+      "extension",
+      "flexion"
+     ],
+     "cause": "shares its design signature with p159 of the batch (pooled by ops/collect_split.py)"
+    },
+    {
+     "design": "p122",
+     "fields": [
+      "AR_left",
+      "AR_right",
+      "LB_left",
+      "LB_right",
+      "extension",
+      "flexion"
+     ],
+     "cause": "shares its design signature with p158 of the batch (pooled by ops/collect_split.py)"
+    },
+    {
+     "design": "p142",
+     "fields": [
+      "AR_left",
+      "AR_right",
+      "LB_left",
+      "LB_right",
+      "extension",
+      "flexion"
+     ],
+     "cause": "shares its design signature with p159 of the batch (pooled by ops/collect_split.py)"
+    }
+   ],
+   "header_record_differs": [],
+   "top_level_differs": []
+  },
+  "results/method/split/comp_by_design_merged.json": {
+   "designs_outside": 149,
+   "designs_of_the_batch_in_the_mirror": 36,
+   "differing": [
+    {
+     "design": "p086",
+     "fields": [
+      "compression_under_friction",
+      "duplicates",
+      "source",
+      "windows"
+     ],
+     "cause": "shares its design signature with p159 of the batch (pooled by ops/collect_split.py)"
+    },
+    {
+     "design": "p100",
+     "fields": [
+      "compression_under_friction",
+      "duplicates",
+      "source",
+      "windows"
+     ],
+     "cause": "shares its design signature with p159 of the batch (pooled by ops/collect_split.py)"
+    },
+    {
+     "design": "p122",
+     "fields": [
+      "compression_under_friction",
+      "duplicates",
+      "friction_check",
+      "gates",
+      "reason",
+      "shear_check",
+      "source",
+      "sustained",
+      "windows"
+     ],
+     "cause": "shares its design signature with p158 of the batch (pooled by ops/collect_split.py)"
+    },
+    {
+     "design": "p142",
+     "fields": [
+      "compression_under_friction",
+      "duplicates",
+      "source",
+      "windows"
+     ],
+     "cause": "shares its design signature with p159 of the batch (pooled by ops/collect_split.py)"
+    }
+   ],
+   "header_record_differs": [],
+   "top_level_differs": []
+  },
+  "results/method/split/verdict_classes_merged.json": {
+   "designs_outside": 149,
+   "designs_of_the_batch_in_the_mirror": 36,
+   "differing": [],
+   "header_record_differs": [],
+   "top_level_differs": [
+    {
+     "key": "friction_check_exceeded",
+     "cause": "rows of the batch only",
+     "outside_designs_only_in_the_mirror_value": [],
+     "outside_designs_only_in_the_live_value": []
+    },
+    {
+     "key": "friction_grey",
+     "cause": "rows of the batch only",
+     "outside_designs_only_in_the_mirror_value": [],
+     "outside_designs_only_in_the_live_value": []
+    },
+    {
+     "key": "shear_check_exceeded",
+     "cause": "rows of the batch only",
+     "outside_designs_only_in_the_mirror_value": [],
+     "outside_designs_only_in_the_live_value": []
+    },
+    {
+     "key": "shear_ranking",
+     "cause": "rows of the batch only",
+     "outside_designs_only_in_the_mirror_value": [],
+     "outside_designs_only_in_the_live_value": []
+    }
+   ]
+  },
+  "results/method/mu_req_field.csv": {
+   "designs_outside": 149,
+   "designs_of_the_batch_in_the_mirror": 36,
+   "differing": [
+    {
+     "design": "p002",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p014",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p026",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p036",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p038",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p039",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p050",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p051",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p052",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p060",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p061",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p062",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p063",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p064",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p065",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p066",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p067",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p068",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p071",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p072",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p074",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p075",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p076",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p077",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p078",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p079",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p081",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p082",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p083",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p084",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p086",
+     "fields": [
+      "mu_req_AR_left",
+      "mu_req_LB_right",
+      "mu_req_extension",
+      "shear_rank",
+      "source"
+     ],
+     "cause": "shares its design signature with p159 of the batch (pooled by ops/collect_split.py)"
+    },
+    {
+     "design": "p088",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p092",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p093",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p094",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p095",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p097",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p100",
+     "fields": [
+      "mu_req_AR_left",
+      "mu_req_LB_right",
+      "mu_req_extension",
+      "shear_rank",
+      "source"
+     ],
+     "cause": "shares its design signature with p159 of the batch (pooled by ops/collect_split.py)"
+    },
+    {
+     "design": "p101",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p102",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p104",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p105",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p109",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p110",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p111",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p112",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p113",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p114",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p115",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p116",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p117",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p120",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p121",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p122",
+     "fields": [
+      "mu_req_AR_left",
+      "mu_req_AR_right",
+      "mu_req_LB_left",
+      "mu_req_LB_right",
+      "mu_req_extension",
+      "mu_req_flexion",
+      "mu_req_max",
+      "ratio_to_mu_real",
+      "shear_rank",
+      "source"
+     ],
+     "cause": "shares its design signature with p158 of the batch (pooled by ops/collect_split.py)"
+    },
+    {
+     "design": "p124",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p125",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p127",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p128",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p129",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p130",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p131",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p132",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p133",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p135",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p139",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p140",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p142",
+     "fields": [
+      "mu_req_AR_left",
+      "mu_req_LB_right",
+      "mu_req_extension",
+      "shear_rank",
+      "source"
+     ],
+     "cause": "shares its design signature with p159 of the batch (pooled by ops/collect_split.py)"
+    },
+    {
+     "design": "p143",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p145",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p146",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p148",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    },
+    {
+     "design": "p149",
+     "fields": [
+      "shear_rank"
+     ],
+     "cause": "a rank over all designs, or an hp_ column that the batch added"
+    }
+   ],
+   "header_record_differs": [],
+   "top_level_differs": []
+  },
+  "results/method/slipout/slipout_sheet.json": {
+   "designs_outside": 149,
+   "designs_of_the_batch_in_the_mirror": 36,
+   "differing": [
+    {
+     "design": "p086",
+     "fields": [
+      "screening"
+     ],
+     "cause": "shares its design signature with p159 of the batch (pooled by ops/collect_split.py)"
+    },
+    {
+     "design": "p100",
+     "fields": [
+      "screening"
+     ],
+     "cause": "shares its design signature with p159 of the batch (pooled by ops/collect_split.py)"
+    },
+    {
+     "design": "p122",
+     "fields": [
+      "screening",
+      "screening_rank",
+      "slip_profile"
+     ],
+     "cause": "shares its design signature with p158 of the batch (pooled by ops/collect_split.py)"
+    },
+    {
+     "design": "p142",
+     "fields": [
+      "screening"
+     ],
+     "cause": "shares its design signature with p159 of the batch (pooled by ops/collect_split.py)"
+    }
+   ],
+   "header_record_differs": [
+    {
+     "field": "counts",
+     "live": "{'screening': 94, 'screening_coverage_run': 43, 'friction_single_motion': 73, 'direct_test': 0, 'repeated_motion': 10}",
+     "mirror": "{'screening': 130, 'screening_coverage_run': 43, 'friction_single_motion': 92, 'direct_test': 0, 'repeated_motion': 10}"
+    },
+    {
+     "field": "generated",
+     "live": "2026-12-24 00:51",
+     "mirror": "2026-12-26 08:20"
+    },
+    {
+     "field": "n",
+     "live": "149",
+     "mirror": "185"
+    }
+   ],
+   "top_level_differs": []
+  }
+ },
+ "passed": true,
+ "not_explained": [],
+ "tables_sha256_mirror": {
+  "results/method/fric/verdicts.json": "d260b89db84c6000e42b7a4c06b04dcf4748e476d529b620c24aeeac5ed41cf7",
+  "results/method/fric/compare.json": "1bca26df165770fa7c0ab28487b9e4e2bb9fbebd60aacf0db9ee9083fa92dd8e",
+  "results/method/fric/e07_verdicts.json": "33dfc1e1677356f46e080c2fa0a0e23a9802f1729e625f977a7c0edda4604244",
+  "results/method/fric/compression_under_friction.json": "e9abc24650fd5d07cbf64017ee69970be29e936d3582a9cc1cbfc122485dcf55",
+  "results/method/split/best_by_design_merged.json": "43459129b6330e1f6cd8112b17750946e60bcffba94f867d4db43c4b03295680",
+  "results/method/split/comp_by_design_merged.json": "d2f47ea0b93e4a7328186ca1e1c660cfe78755c7c5306a6f0387f5f671b175b2",
+  "results/method/split/verdict_classes_merged.json": "a2753e74fdfab640e0347b778e842f2b59a774b54b4f758998deec9d58bb15a3",
+  "results/method/mu_req_field.csv": "8aadd58942536a5253e3f62b959fadffd69a00cd2cdfddab647d628f4dc4d2ec",
+  "results/method/slipout/slipout_sheet.json": "537cd72b5d84e4bf62a6f352e14f28d630139064453927a7a4826d1de09d9345"
+ }
+}

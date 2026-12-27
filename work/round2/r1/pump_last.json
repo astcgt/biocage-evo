@@ -1,0 +1,27 @@
+{
+ "time": "2026-12-25T01:04:29",
+ "go": true,
+ "alive": [
+  "r2f_pilot_mu03_r2G_p170",
+  "r2f_pilot_mu03_r2G_p172",
+  "r2t_r2_tied_prerun_p185"
+ ],
+ "cores_in_use": 29,
+ "plan": [
+  {
+   "design": "B-04",
+   "arm": "B",
+   "lane": "friction",
+   "threads": 6,
+   "gpu": 1,
+   "lane_command": "bash /raid/jupyter-alz.ee09/projects/claude-work/biocage-evo/ops/r2_start.sh r2f_pilot_mu03_r2G_p183 6 febio bash /raid/jupyter-alz.ee09/projects/claude-work/biocage-evo/ops/r2_lane.sh fric 1 pilot_mu03_r2G p183 p184",
+   "started": true,
+   "output": [
+    "已排入 biocage/hold_r2f_pilot_mu03_r2G_p183（cpu，id 75315aef，日誌 /raid/jupyter-alz.ee09/.local/state/gpusched/logs/biocage/hold_r2f_pilot_mu03_r2G_p183_75315aef.log）",
+    "started tmux session r2f_pilot_mu03_r2G_p183 (6 threads, placeholder hold_r2f_pilot_mu03_r2G_p183): bash /raid/jupyter-alz.ee09/projects/claude-work/biocage-evo/ops/r2_lane.sh fric 1 pilot_mu03_r2G p183 p184"
+   ],
+   "command": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/scripts/5_compute/h63_new_design_runner.py launch /raid/jupyter-alz.ee09/projects/claude-work/biocage-evo/work/round2/r1/designs/B-04.design.json --set pilot_mu03_r2G --gpu 1"
+  }
+ ],
+ "lanes_not_started_yet": 0
+}
