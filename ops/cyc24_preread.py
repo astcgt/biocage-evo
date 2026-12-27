@@ -19,6 +19,14 @@ nothing" or "computed nothing": a peak over the limit would no longer stand agai
 files and its start mark (a leg counts as started when its start mark is there or the lane log holds its start line); an absent one counts. A leg that truly left no log shows here as ABSENT too: then a person has to look and to write down why
 before the read; this program does not decide it. (2) PREREAD OK was printed while lanes were still running: "OK" said only that the
 listed files are there. Now both lanes must have their done line (CYC24 LANE DONE) in the lane logs, or the answer is NOT OK.
+Short re-read of that audit (item D-20261228-19), third part. A cut leg whose logs were emptied, or whose start file was changed, is a
+leg the registration itself says does not count: neither the read nor a list of files can tell "never counted" from "emptied afterwards".
+So for every started leg that is not a gated leg the check now calls the read program's own leg_mechanism (it reads the leg's records and
+logs; its copy of the C3 log goes to a temporary folder outside the project) and looks whether the leg's logs hold anything. A leg the read
+would NOT count (a mechanism check fails, a log is empty, a file is absent) makes the answer NOT OK until a person has looked and has
+written the reason into human_study/al_v2/gap_1208/cyc24_preread_ack_<design>_<leg>.txt (40 characters or more): then the leg is printed
+as LOOKED AT with the first line of that file and no longer counts. A start mark that is gone cannot be acknowledged (put it back from
+the lane log's start line). Nothing of run A or of a gated leg can be acknowledged.
 Call it on the day of the read, BEFORE `python3 ops/cyc24_read.py`; go on only when it prints PREREAD OK.
 main(root) is for the property test (a stand-in tree; the registered program's own short list, which knows no root, is left out there).
 usage: python3 ops/cyc24_preread.py        exit 0 = every input is there, exit 1 = something is absent (listed)
@@ -114,9 +122,21 @@ def main(root=None):
             bad += len(lm) + len(diff)
         for l, sf in started(p, root):
             sm = [f for f in sf if not os.path.exists(f)]
-            if len(sf) > 1 or sm: print(f"   started leg {l}" + (" that is not a gated leg" if len(sf) > 1 else "") + f": {len(sf)} files the read takes from it, absent {len(sm)}")
-            for f in sm: print('      ABSENT', os.path.relpath(f, P))
-            bad += len(sm)
+            if len(sf) == 1:                                    # a gated leg: only its start mark is asked for here
+                for f in sm: print(f"   started leg {l}: start mark absent"); print('      ABSENT', os.path.relpath(f, P))
+                bad += len(sm); continue
+            mark = [f for f in sm if os.path.basename(f).startswith('started_at_')]; sm = [f for f in sm if f not in mark]
+            look = ['absent: ' + os.path.relpath(f, P) for f in sm]
+            look += ['empty: ' + os.path.relpath(f, P) for f in sf if os.path.basename(f) in R.LOGS + ('case.log',) and os.path.isfile(f) and os.path.getsize(f) == 0]
+            try: look += ['mechanism check fails: ' + c for c, v in (R.leg_mechanism(p, l, root).get('checks') or {}).items() if not v]
+            except Exception as e: look.append('mechanism could not be evaluated: %s: %s' % (type(e).__name__, str(e)[:120]))
+            ack = os.path.join(P, 'human_study/al_v2/gap_1208/cyc24_preread_ack_%s_%s.txt' % (p, l)); note = open(ack, errors='ignore').read().strip() if os.path.isfile(ack) else ''
+            seen = bool(look) and len(note) >= 40
+            print(f"   started leg {l} that is not a gated leg: {len(sf)} files the read takes from it; the read would count it: {not look}"
+                  + (f"; LOOKED AT ({os.path.relpath(ack, P)}): {note.splitlines()[0][:120]}" if seen else ''))
+            for f in mark: print('      ABSENT', os.path.relpath(f, P))
+            for x in look: print('      ' + ('(looked at) ' if seen else 'LOOK ') + x)
+            bad += len(mark) + (0 if seen else len(look))
     print('PREREAD OK' if not bad else f'PREREAD NOT OK ({bad})'); return 1 if bad else 0
 
 
