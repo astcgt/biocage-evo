@@ -1,0 +1,702 @@
+{
+ "study": "ARVAR",
+ "variant": {
+  "facet_E": 30.0,
+  "facet_contact": {
+   "laugon": 0,
+   "two_pass": 0
+  }
+ },
+ "windows": {
+  "p094/AR_left": {
+   "outcome": "no_slip_down_to",
+   "kind": "solver_stopped",
+   "x": 0.0938236665000001,
+   "hold_reached_valid": true,
+   "reading_band": {
+    "top": 0.09954822872588678,
+    "mid": null,
+    "bottom": null,
+    "mu_last": 0.0938236665000001
+   },
+   "window_run": {
+    "started": true,
+    "end_record": true,
+    "time_cap": false,
+    "interrupted_mark": false,
+    "budget_skip": false,
+    "never_started": false,
+    "drops": 0,
+    "stick_memory": true
+   },
+   "window": {
+    "window_dir": "pilot_arvarr/p094/w_AR_left",
+    "window": "AR_left",
+    "ended": "ERROR",
+    "watchdog": false,
+    "mu0": 0.3,
+    "mu_tail": [
+     [
+      3.9,
+      1.0
+     ],
+     [
+      4.9,
+      0.1
+     ]
+    ],
+    "hold": {
+     "ramp": 0.4,
+     "frac": 0.8,
+     "T": 1.0
+    },
+    "theta_target_rad": 0.09048,
+    "onset_mm": 0.1,
+    "n_states": 403,
+    "t_end": 4.66361605,
+    "hold_reached": true,
+    "t_hold_state": 3.90098635,
+    "theta_hold_rad": 0.0905417402371,
+    "theta_drift_rad": 0.0,
+    "posterior_mm_at_hold": 0.16140514020040983,
+    "inplane_mm_at_hold": 0.16202488837503395,
+    "mu_end": 0.0938236665000001,
+    "d_end_mm": 0.07960728553419821,
+    "posterior_mm_end": 0.24066824147461457,
+    "inplane_mm_end": 0.24076325237353352,
+    "d_max_mm": 0.08199881988867466,
+    "mu_onset": null,
+    "mu_limit": null,
+    "limit_kind": null,
+    "theta_rel_hold_rad": 0.08482499999996,
+    "status": "stopped_unresolved",
+    "resolved": false
+   },
+   "wall_s": 4339.2
+  },
+  "p094/AR_right": {
+   "outcome": "no_slip_down_to",
+   "kind": "solver_stopped",
+   "x": 0.09264447930000014,
+   "hold_reached_valid": true,
+   "reading_band": {
+    "top": 0.0983653829153753,
+    "mid": null,
+    "bottom": null,
+    "mu_last": 0.09264447930000014
+   },
+   "window_run": {
+    "started": true,
+    "end_record": true,
+    "time_cap": false,
+    "interrupted_mark": false,
+    "budget_skip": false,
+    "never_started": false,
+    "drops": 0,
+    "stick_memory": true
+   },
+   "window": {
+    "window_dir": "pilot_arvarr/p094/w_AR_right",
+    "window": "AR_right",
+    "ended": "ERROR",
+    "watchdog": false,
+    "mu0": 0.3,
+    "mu_tail": [
+     [
+      3.9,
+      1.0
+     ],
+     [
+      4.9,
+      0.1
+     ]
+    ],
+    "hold": {
+     "ramp": 0.4,
+     "frac": 0.8,
+     "T": 1.0
+    },
+    "theta_target_rad": -0.09072000000000001,
+    "onset_mm": 0.1,
+    "n_states": 460,
+    "t_end": 4.66798341,
+    "hold_reached": true,
+    "t_hold_state": 3.90043725,
+    "theta_hold_rad": -0.0906582597629,
+    "theta_drift_rad": 0.0,
+    "posterior_mm_at_hold": 0.15306460359088736,
+    "inplane_mm_at_hold": 0.1536459327310533,
+    "mu_end": 0.09264447930000014,
+    "d_end_mm": 0.07932072453726798,
+    "posterior_mm_end": 0.23210565652720094,
+    "inplane_mm_end": 0.23220227669961835,
+    "d_max_mm": 0.08145452624113038,
+    "mu_onset": null,
+    "mu_limit": null,
+    "limit_kind": null,
+    "theta_rel_hold_rad": -0.08505000000004,
+    "status": "stopped_unresolved",
+    "resolved": false
+   },
+   "wall_s": 4651.2
+  },
+  "p094/flexion": {
+   "outcome": "slip_reading",
+   "kind": "onset",
+   "x": 0.19686844505128331,
+   "hold_reached_valid": true,
+   "reading_band": {
+    "top": 0.2136271068650334,
+    "mid": 0.19686844505128331,
+    "bottom": 0.1902423804567309,
+    "mu_last": 0.0453905346000002
+   },
+   "window_run": {
+    "started": true,
+    "end_record": true,
+    "time_cap": false,
+    "interrupted_mark": false,
+    "budget_skip": false,
+    "never_started": false,
+    "drops": 0,
+    "stick_memory": true
+   },
+   "window": {
+    "window_dir": "pilot_arvarr/p094/w_flexion",
+    "window": "flexion",
+    "ended": "ERROR",
+    "watchdog": false,
+    "mu0": 0.3,
+    "mu_tail": [
+     [
+      3.9,
+      1.0
+     ],
+     [
+      4.9,
+      0.1
+     ]
+    ],
+    "hold": {
+     "ramp": 0.4,
+     "frac": 0.8,
+     "T": 1.0
+    },
+    "theta_target_rad": 0.1008,
+    "onset_mm": 0.1,
+    "n_states": 2264,
+    "t_end": 4.84299802,
+    "hold_reached": true,
+    "t_hold_state": 3.90000663,
+    "theta_hold_rad": 0.0924317394743,
+    "theta_drift_rad": 0.0,
+    "posterior_mm_at_hold": -0.30455579017644024,
+    "inplane_mm_at_hold": 0.30455589235138475,
+    "mu_end": 0.0453905346000002,
+    "d_end_mm": 1.0122273480905202,
+    "posterior_mm_end": 0.7076676460148823,
+    "inplane_mm_end": 0.7076742774750311,
+    "d_max_mm": 1.0122273480905202,
+    "mu_onset": 0.19686844505128331,
+    "t_onset_state": 4.28212863,
+    "onset_direction_xy": [
+     -0.9999584292010105,
+     -0.009118106703012292
+    ],
+    "onset_axis": "posterior",
+    "mu_limit": 0.053804209006445176,
+    "limit_kind": "posterior",
+    "theta_rel_hold_rad": 0.09450000000004,
+    "status": "onset",
+    "resolved": true
+   },
+   "wall_s": 20608.5
+  },
+  "p110/AR_left": {
+   "outcome": "slip_reading",
+   "kind": "onset",
+   "x": 0.03258693172561139,
+   "hold_reached_valid": true,
+   "reading_band": {
+    "top": 0.08309113629323865,
+    "mid": 0.03258693172561139,
+    "bottom": null,
+    "mu_last": 0.029999999999999992
+   },
+   "window_run": {
+    "started": true,
+    "end_record": true,
+    "time_cap": false,
+    "interrupted_mark": false,
+    "budget_skip": false,
+    "never_started": false,
+    "drops": 0,
+    "stick_memory": true
+   },
+   "window": {
+    "window_dir": "pilot_arvarr/p110/w_AR_left",
+    "window": "AR_left",
+    "ended": "NORMAL",
+    "watchdog": false,
+    "mu0": 0.3,
+    "mu_tail": [
+     [
+      3.9,
+      1.0
+     ],
+     [
+      4.9,
+      0.1
+     ]
+    ],
+    "hold": {
+     "ramp": 0.4,
+     "frac": 0.8,
+     "T": 1.0
+    },
+    "theta_target_rad": 0.09048,
+    "onset_mm": 0.1,
+    "n_states": 458,
+    "t_end": 4.9,
+    "hold_reached": true,
+    "t_hold_state": 3.9004368,
+    "theta_hold_rad": 0.0905451569653,
+    "theta_drift_rad": 0.0,
+    "posterior_mm_at_hold": 0.15451307722569566,
+    "inplane_mm_at_hold": 0.15506222483073062,
+    "mu_end": 0.029999999999999992,
+    "d_end_mm": 0.1029356798192925,
+    "posterior_mm_end": 0.25698106357602474,
+    "inplane_mm_end": 0.2570014520543715,
+    "d_max_mm": 0.1029356798192925,
+    "mu_onset": 0.03258693172561139,
+    "t_onset_state": 4.9,
+    "onset_direction_xy": [
+     -0.9954564494081697,
+     0.0952179464790134
+    ],
+    "onset_axis": "posterior",
+    "mu_limit": null,
+    "limit_kind": null,
+    "theta_rel_hold_rad": 0.08482499999998999,
+    "status": "onset",
+    "resolved": true
+   },
+   "wall_s": 3187.3
+  },
+  "p110/AR_right": {
+   "outcome": "no_slip_down_to",
+   "kind": "ramp_end",
+   "x": 0.029999999999999992,
+   "hold_reached_valid": true,
+   "reading_band": {
+    "top": 0.07752027377923405,
+    "mid": null,
+    "bottom": null,
+    "mu_last": 0.029999999999999992
+   },
+   "window_run": {
+    "started": true,
+    "end_record": true,
+    "time_cap": false,
+    "interrupted_mark": false,
+    "budget_skip": false,
+    "never_started": false,
+    "drops": 0,
+    "stick_memory": true
+   },
+   "window": {
+    "window_dir": "pilot_arvarr/p110/w_AR_right",
+    "window": "AR_right",
+    "ended": "NORMAL",
+    "watchdog": false,
+    "mu0": 0.3,
+    "mu_tail": [
+     [
+      3.9,
+      1.0
+     ],
+     [
+      4.9,
+      0.1
+     ]
+    ],
+    "hold": {
+     "ramp": 0.4,
+     "frac": 0.8,
+     "T": 1.0
+    },
+    "theta_target_rad": -0.09072000000000001,
+    "onset_mm": 0.1,
+    "n_states": 472,
+    "t_end": 4.9,
+    "hold_reached": true,
+    "t_hold_state": 3.90065007,
+    "theta_hold_rad": -0.0906548430347,
+    "theta_drift_rad": 0.0,
+    "posterior_mm_at_hold": 0.14888157064978844,
+    "inplane_mm_at_hold": 0.14945769607413653,
+    "mu_end": 0.029999999999999992,
+    "d_end_mm": 0.09648912569680257,
+    "posterior_mm_end": 0.24486937626257496,
+    "inplane_mm_end": 0.24489144040110075,
+    "d_max_mm": 0.09648912569680257,
+    "mu_onset": null,
+    "mu_limit": null,
+    "limit_kind": null,
+    "theta_rel_hold_rad": -0.08505000000001,
+    "status": "no_onset_to_end",
+    "resolved": true
+   },
+   "wall_s": 3307.0
+  },
+  "p036/AR_left": {
+   "outcome": "slip_reading",
+   "kind": "onset",
+   "x": 0.06671458187352533,
+   "hold_reached_valid": true,
+   "reading_band": {
+    "top": 0.13141033203740102,
+    "mid": 0.06671458187352533,
+    "bottom": 0.035182696274970664,
+    "mu_last": 0.029999999999999992
+   },
+   "window_run": {
+    "started": true,
+    "end_record": true,
+    "time_cap": false,
+    "interrupted_mark": false,
+    "budget_skip": false,
+    "never_started": false,
+    "drops": 0,
+    "stick_memory": true
+   },
+   "window": {
+    "window_dir": "pilot_arvarr/p036/w_AR_left",
+    "window": "AR_left",
+    "ended": "NORMAL",
+    "watchdog": false,
+    "mu0": 0.3,
+    "mu_tail": [
+     [
+      3.9,
+      1.0
+     ],
+     [
+      4.9,
+      0.1
+     ]
+    ],
+    "hold": {
+     "ramp": 0.4,
+     "frac": 0.8,
+     "T": 1.0
+    },
+    "theta_target_rad": 0.09048,
+    "onset_mm": 0.1,
+    "n_states": 289,
+    "t_end": 4.9,
+    "hold_reached": true,
+    "t_hold_state": 3.90070393,
+    "theta_hold_rad": 0.0905379393856,
+    "theta_drift_rad": 0.0,
+    "posterior_mm_at_hold": 0.10934649382450395,
+    "inplane_mm_at_hold": 0.11131052650383459,
+    "mu_end": 0.029999999999999992,
+    "d_end_mm": 0.1409948772963346,
+    "posterior_mm_end": 0.24790518802822684,
+    "inplane_mm_end": 0.24796139023591512,
+    "d_max_mm": 0.1409948772963346,
+    "mu_onset": 0.06671458187352533,
+    "t_onset_state": 4.76488281,
+    "onset_direction_xy": [
+     -0.9778321568943132,
+     -0.20939024080270632
+    ],
+    "onset_axis": "posterior",
+    "mu_limit": null,
+    "limit_kind": null,
+    "theta_rel_hold_rad": 0.08482500000005,
+    "status": "onset",
+    "resolved": true
+   },
+   "wall_s": 2442.8
+  },
+  "p036/AR_right": {
+   "outcome": "slip_reading",
+   "kind": "onset",
+   "x": 0.058522605361514914,
+   "hold_reached_valid": true,
+   "reading_band": {
+    "top": 0.11873678541072923,
+    "mid": 0.058522605361514914,
+    "bottom": 0.032231835076440396,
+    "mu_last": 0.029999999999999992
+   },
+   "window_run": {
+    "started": true,
+    "end_record": true,
+    "time_cap": false,
+    "interrupted_mark": false,
+    "budget_skip": false,
+    "never_started": false,
+    "drops": 0,
+    "stick_memory": true
+   },
+   "window": {
+    "window_dir": "pilot_arvarr/p036/w_AR_right",
+    "window": "AR_right",
+    "ended": "NORMAL",
+    "watchdog": false,
+    "mu0": 0.3,
+    "mu_tail": [
+     [
+      3.9,
+      1.0
+     ],
+     [
+      4.9,
+      0.1
+     ]
+    ],
+    "hold": {
+     "ramp": 0.4,
+     "frac": 0.8,
+     "T": 1.0
+    },
+    "theta_target_rad": -0.09072000000000001,
+    "onset_mm": 0.1,
+    "n_states": 221,
+    "t_end": 4.9,
+    "hold_reached": true,
+    "t_hold_state": 3.90055755,
+    "theta_hold_rad": -0.0906620606144,
+    "theta_drift_rad": 0.0,
+    "posterior_mm_at_hold": 0.11278262286272764,
+    "inplane_mm_at_hold": 0.11404335937142494,
+    "mu_end": 0.029999999999999992,
+    "d_end_mm": 0.13520133814230983,
+    "posterior_mm_end": 0.24583663328315514,
+    "inplane_mm_end": 0.2459388533805343,
+    "d_max_mm": 0.13520133814230983,
+    "mu_onset": 0.058522605361514914,
+    "t_onset_state": 4.81279036,
+    "onset_direction_xy": [
+     -0.9813793656407518,
+     0.19207951659288272
+    ],
+    "onset_axis": "posterior",
+    "mu_limit": null,
+    "limit_kind": null,
+    "theta_rel_hold_rad": -0.08504999999995,
+    "status": "onset",
+    "resolved": true
+   },
+   "wall_s": 1834.0
+  }
+ },
+ "insertions": {
+  "p094": {
+   "facts": {
+    "started": true,
+    "capped": false,
+    "budget_skip": false,
+    "end_record": true,
+    "reached": true,
+    "error_end": false
+   },
+   "state": "reached",
+   "gate_vs_official_insertion": {
+    "passed": true,
+    "diff_mm": [
+     -1.5719068933635035e-05,
+     1.9303675892630684e-06,
+     -7.256903187872338e-06
+    ],
+    "t_new": 3.5,
+    "t_stored": 3.5,
+    "normal_new": true,
+    "normal_stored": true,
+    "tol_mm": 0.031
+   },
+   "gate_vs_ardiag_C_insertion": {
+    "passed": true,
+    "diff_mm": [
+     -1.6947853600183388e-06,
+     5.21956188393183e-06,
+     -3.1758861488845325e-06
+    ],
+    "t_new": 3.5,
+    "t_stored": 3.5,
+    "normal_new": true,
+    "normal_stored": true,
+    "tol_mm": 0.031
+   },
+   "wall_s": 790.5
+  },
+  "p110": {
+   "facts": {
+    "started": true,
+    "capped": false,
+    "budget_skip": false,
+    "end_record": true,
+    "reached": true,
+    "error_end": false
+   },
+   "state": "reached",
+   "gate_vs_official_insertion": {
+    "passed": true,
+    "diff_mm": [
+     -1.9779947257120116e-05,
+     -6.37431148838488e-07,
+     -4.819724056113334e-06
+    ],
+    "t_new": 3.5,
+    "t_stored": 3.5,
+    "normal_new": true,
+    "normal_stored": true,
+    "tol_mm": 0.031
+   },
+   "gate_vs_ardiag_C_insertion": null,
+   "wall_s": 777.8
+  },
+  "p036": {
+   "facts": {
+    "started": true,
+    "capped": false,
+    "budget_skip": false,
+    "end_record": true,
+    "reached": true,
+    "error_end": false
+   },
+   "state": "reached",
+   "gate_vs_official_insertion": {
+    "passed": true,
+    "diff_mm": [
+     2.1721894281283294e-05,
+     -8.088235207780805e-06,
+     -4.1146535351734015e-06
+    ],
+    "t_new": 3.5,
+    "t_stored": 3.5,
+    "normal_new": true,
+    "normal_stored": true,
+    "tol_mm": 0.031
+   },
+   "gate_vs_ardiag_C_insertion": null,
+   "wall_s": 1658.2
+  }
+ },
+ "verdict": "通過",
+ "tally": {
+  "counts": {
+   "no_slip_down_to": 3,
+   "slip_reading": 3
+  },
+  "answered_in_hold": 6,
+  "hold_reached_valid": 6,
+  "no_slip_reading_in_any_window": false
+ },
+ "p094_in_variant": {
+  "flexion": {
+   "outcome": "slip_reading",
+   "kind": "onset",
+   "x": 0.19686844505128331,
+   "hold_reached_valid": true,
+   "reading_band": {
+    "top": 0.2136271068650334,
+    "mid": 0.19686844505128331,
+    "bottom": 0.1902423804567309,
+    "mu_last": 0.0453905346000002
+   }
+  },
+  "stored_official_flexion": {
+   "mu_onset": 0.20553506540597632,
+   "reading_band": {
+    "top": 0.2205829499818571,
+    "mid": 0.20553506540597632,
+    "bottom": 0.19188083189348426,
+    "mu_last": 0.030811298700000045
+   }
+  },
+  "calibration": {
+   "available": true,
+   "shift": -0.008666620354693011,
+   "moved": false
+  },
+  "order": {
+   "AR_left": "flexion_first",
+   "AR_right": "flexion_first"
+  }
+ },
+ "repeat_of_ardiag_C": {
+  "stored": {
+   "status": "stopped_unresolved",
+   "t_end": 4.66491833,
+   "mu_end": 0.09347205090000009,
+   "d_end_mm": 0.07916239568763656,
+   "ended": "ERROR"
+  },
+  "now": {
+   "status": "stopped_unresolved",
+   "t_end": 4.66361605,
+   "mu_end": 0.0938236665000001,
+   "d_end_mm": 0.07960728553419821,
+   "ended": "ERROR"
+  }
+ },
+ "cross_model_side_table": {
+  "note": "two different models side by side; the pre-registration allows no conclusion from this table",
+  "designs": {
+   "p094": {
+    "official_lower_bound": 0.20553506540597632,
+    "official_lower_bound_motion": "flexion",
+    "variant_rotation": {
+     "AR_left": {
+      "outcome": "no_slip_down_to",
+      "kind": "solver_stopped",
+      "x": 0.0938236665000001
+     },
+     "AR_right": {
+      "outcome": "no_slip_down_to",
+      "kind": "solver_stopped",
+      "x": 0.09264447930000014
+     }
+    }
+   },
+   "p110": {
+    "official_lower_bound": 0.20815066331819826,
+    "official_lower_bound_motion": "flexion",
+    "variant_rotation": {
+     "AR_left": {
+      "outcome": "slip_reading",
+      "kind": "onset",
+      "x": 0.03258693172561139
+     },
+     "AR_right": {
+      "outcome": "no_slip_down_to",
+      "kind": "ramp_end",
+      "x": 0.029999999999999992
+     }
+    }
+   },
+   "p036": {
+    "official_lower_bound": 0.167163475365894,
+    "official_lower_bound_motion": "LB_left",
+    "variant_rotation": {
+     "AR_left": {
+      "outcome": "slip_reading",
+      "kind": "onset",
+      "x": 0.06671458187352533
+     },
+     "AR_right": {
+      "outcome": "slip_reading",
+      "kind": "onset",
+      "x": 0.058522605361514914
+     }
+    }
+   }
+  }
+ },
+ "gpu_seconds": 43596.50000000001
+}
