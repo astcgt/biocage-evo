@@ -12,25 +12,33 @@ reads the leg's records and its C3 rotation log, nothing of the cage) against th
 an ended leg that was moved or deleted to free disk space shows here, before the one read. A segment without a used leg is named, not
 counted (the read program treats it by its own registered rules), unless the lane's gate record or done mark of a leg of that segment is
 there: then the end record of that leg is gone and it counts as absent.
+Layer-B audit 2026-12-28a (same day), two more parts. (1) A leg that was started and is not the gated leg of its segment (cut from
+outside, time cap, error end, gate not met) is read by the read program too (amendment 2: launch record, stderr log, FEBio log, the file
+it started from, its three logs), and its peaks can stand against a pass. With those files absent the read takes the leg as "counts for
+nothing" or "computed nothing": a peak over the limit would no longer stand against a pass. Every started leg is listed now with these
+files and its start mark (a leg counts as started when its start mark is there or the lane log holds its start line); an absent one counts. A leg that truly left no log shows here as ABSENT too: then a person has to look and to write down why
+before the read; this program does not decide it. (2) PREREAD OK was printed while lanes were still running: "OK" said only that the
+listed files are there. Now both lanes must have their done line (CYC24 LANE DONE) in the lane logs, or the answer is NOT OK.
 Call it on the day of the read, BEFORE `python3 ops/cyc24_read.py`; go on only when it prints PREREAD OK.
+main(root) is for the property test (a stand-in tree; the registered program's own short list, which knows no root, is left out there).
 usage: python3 ops/cyc24_preread.py        exit 0 = every input is there, exit 1 = something is absent (listed)
 """
-import json, os, sys
+import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cyc24_read as R
 
 
-def need(p):
-    cd, src, _ = R.paths(p)
+def need(p, root=None):
+    cd, src, _ = R.paths(p, root)
     files = [cd, os.path.join(cd, 'relay_legs.json')] + [os.path.join(src, 'w_flexion', g) for g in R.LOGS] + list(R.stored_records(p))
     files += [os.path.join(src, g) for g in R.LOGS] + [os.path.join(src, 'launch.json'), os.path.join(cd, 'w_flexion', 'physio_schedule.json'), os.path.join(cd, 'w_S1', 'case.json')]
     files += [os.path.join(src, 'w_flexion', 'physio_schedule.json')]          # D-20261226-184: e10_cycles.main(<run A>/w_flexion) opens it first
     return cd, src, files
 
 
-def legs(p):
+def legs(p, root=None):
     """per segment: (segment, used leg or None, files of the leg the read needs, lines of a gate that no longer equals the lane's record)"""
-    cd, src, _ = R.paths(p); out = []
+    cd, src, _ = R.paths(p, root); out = []
     for k in range(1, R.NSEG + 1):
         l = R.used_leg(cd, k)
         # an end record that is gone hides its leg from used_leg: the lane's own marks of an ended leg (gate record, done mark) ask for it
@@ -41,7 +49,7 @@ def legs(p):
         files = [os.path.join(cd, 'resources_%s.json' % l), os.path.join(cd, 'launch_%s.json' % l), os.path.join(cd, 'gate_%s.json' % l),
                  os.path.join(w, 'leg_end.dmp')] + [os.path.join(w, g) for g in R.LOGS] + lost
         diff = []; st = R.jload(os.path.join(cd, 'gate_%s.json' % l))
-        try: now = R.gate_leg(p, l, write=False)
+        try: now = R.gate_leg(p, l, root, write=False)
         except Exception as e: now = None; diff.append('gate could not be evaluated: %s: %s' % (type(e).__name__, str(e)[:120]))
         if now is not None and st is not None:
             if bool(now.get('ok')) != bool(st.get('ok')): diff.append('gate ok now %s, lane record %s' % (now.get('ok'), st.get('ok')))
@@ -51,27 +59,64 @@ def legs(p):
     return out
 
 
-def main():
-    bad = 0
+def lane_log(p, root=None): return os.path.join(root or R.P, 'human_study/al_v2/gap_1208/lane_cyc24_%s.log' % p)
+
+
+def lane_lines(p, root=None):
+    f = lane_log(p, root)
+    return [x for x in open(f, errors='ignore')] if os.path.isfile(f) else []
+
+
+def started(p, root=None):
+    """every started leg that is not the gated used leg of its segment: (leg, files the read program takes from it).
+    Started = the start mark started_at_<leg> is there OR the lane log has the start line of the leg ("leg <leg> start on GPU"): the read
+    program looks at the start mark alone, so a start mark that is gone would hide the leg from the read; here it counts as absent."""
+    cd, src, _ = R.paths(p, root); rec = R.jload(os.path.join(cd, 'relay_legs.json')) or {}; out = []
+    logged = set(re.findall(r'leg (S\db?) start on GPU', ''.join(lane_lines(p, root))))
+    for k in range(1, R.NSEG + 1):
+        u = R.used_leg(cd, k); g = R.jload(os.path.join(cd, 'gate_%s.json' % u)) if u else None
+        for l in ('S%d' % k, 'S%db' % k):
+            mark = os.path.join(cd, 'started_at_' + l)
+            if not (os.path.exists(mark) or l in logged): continue
+            if l == u and g and g.get('ok'): out.append((l, [mark])); continue          # the gated leg: its files are in legs(); only its start mark here
+            w = os.path.join(cd, 'w_' + l); L = (rec.get('legs') or {}).get(l) or {}
+            files = [mark, os.path.join(cd, 'launch_%s.json' % l)] + [os.path.join(w, x) for x in R.LOGS]
+            if not os.path.isfile(os.path.join(cd, 'resources_%s.json' % l)):
+                files += [os.path.join(cd, 'stderr_%s.log' % l), os.path.join(w, 'case.log'), os.path.normpath(os.path.join(w, L.get('archive') or 'no archive recorded'))]
+            out.append((l, files))
+    return out
+
+
+def lane_done(p, root=None): return any(('CYC24 LANE DONE %s' % p) in x for x in lane_lines(p, root))
+
+
+def main(root=None):
+    bad = 0; P = root or R.P
     for p in R.DESIGNS:
-        cd, src, files = need(p); miss = [f for f in files if not os.path.exists(f)]
-        listed = set(R.inputs_missing(p)); miss += [f for f in listed if f not in miss]
+        if not lane_done(p, root): print(f"{p}: the lane has no done line (CYC24 LANE DONE {p}) in its log: the read is not allowed yet"); bad += 1
+        cd, src, files = need(p, root); miss = [f for f in files if not os.path.exists(f)]
+        listed = set(R.inputs_missing(p)) if root is None else set(); miss += [f for f in listed if f not in miss]
         cj = os.path.join(cd, 'w_S1', 'case.json'); rs = None
         if os.path.exists(cj): rs = (json.load(open(cj)).get('params') or {}).get('restart_source')
-        ok_rs = bool(rs) and os.path.realpath(os.path.join(R.P, rs)) == os.path.realpath(src)
+        ok_rs = bool(rs) and os.path.realpath(os.path.join(P, rs)) == os.path.realpath(src)
         print(f"{p}: {len(files)} inputs, absent {len(miss)}; w_S1 restart source is run A: {ok_rs}")
-        for f in miss: print('   ABSENT', os.path.relpath(f, R.P))
+        for f in miss: print('   ABSENT', os.path.relpath(f, P))
         bad += len(miss) + (0 if ok_rs else 1)
-        for k, l, lf, diff in legs(p):
+        for k, l, lf, diff in legs(p, root):
             if not l:
                 print(f"   segment {k}: no used leg (no end record of S{k} or S{k}b)" + ('; not counted here' if not lf else '; the lane marked an ended leg, its end record is absent'))
-                for f in lf: print('      ABSENT', os.path.relpath(f, R.P))
+                for f in lf: print('      ABSENT', os.path.relpath(f, P))
                 bad += len(lf); continue
             lm = [f for f in lf if not os.path.exists(f)]
             print(f"   segment {k}, leg {l}: {len(lf)} files, absent {len(lm)}; gate evaluated again equals the lane's record: {not diff and not lm}")
-            for f in lm: print('      ABSENT', os.path.relpath(f, R.P))
+            for f in lm: print('      ABSENT', os.path.relpath(f, P))
             for d in diff: print('      GATE', d)
             bad += len(lm) + len(diff)
+        for l, sf in started(p, root):
+            sm = [f for f in sf if not os.path.exists(f)]
+            if len(sf) > 1 or sm: print(f"   started leg {l}" + (" that is not a gated leg" if len(sf) > 1 else "") + f": {len(sf)} files the read takes from it, absent {len(sm)}")
+            for f in sm: print('      ABSENT', os.path.relpath(f, P))
+            bad += len(sm)
     print('PREREAD OK' if not bad else f'PREREAD NOT OK ({bad})'); return 1 if bad else 0
 
 
