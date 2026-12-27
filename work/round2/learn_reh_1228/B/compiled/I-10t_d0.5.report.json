@@ -1,0 +1,60 @@
+{
+ "name": "I-10t",
+ "spec_sha256": "d846591463bbcecad2c0b1940eaf8b0105a97d3820b23407bfc9f4189b309612",
+ "built": true,
+ "checks": {
+  "S3_one_part": {
+   "ok": true,
+   "islands_removed": 0,
+   "changed_fraction": 0.0
+  },
+  "S4_void": {
+   "ok": true,
+   "void_fraction_through_both_endplates": 0.5351,
+   "void_face_fraction_top": 0.537,
+   "void_face_fraction_bottom": 0.5162,
+   "min_face_fraction_provisional": 0.25,
+   "void_fraction_volume": 0.5374,
+   "void_fraction_projected": 0.3085,
+   "void_regions_touching_both_endplates": 1
+  },
+  "S5_min_feature": {
+   "ok": true,
+   "thin_elements": 61,
+   "fraction": 0.0024,
+   "tolerance": 0.02
+  },
+  "S5_overhang": {
+   "ok": true,
+   "unsupported_elements": 51,
+   "bridged_elements": 577,
+   "max_bridge_mm": 2.0,
+   "fraction": 0.002,
+   "tolerance": 0.005
+  },
+  "C1_touches_both_endplates": {
+   "ok": true,
+   "top_columns": 1070,
+   "bottom_columns": 1118
+  },
+  "C2_no_contact_over_void": {
+   "ok": true,
+   "quads": 0
+  },
+  "C3_recessed_columns": {
+   "ok": true,
+   "warning": true,
+   "columns": 528
+  },
+  "repair_limit": {
+   "ok": true,
+   "limit": 0.02
+  }
+ },
+ "log": [],
+ "n_solid": 25788,
+ "mean_phi": 0.8357,
+ "hard_fraction": 0.8357,
+ "mechanism": "Ablation twin of I-10: same plates, jaw, handle, soft strip, stops, window and printing supports; both pivots, of the same size and shape, stand in the middle between the front and rear contact lines, so the lever ratio is 1:1.",
+ "source": "arm B, idea I-10"
+}

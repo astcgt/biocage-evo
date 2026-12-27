@@ -1,0 +1,60 @@
+{
+ "name": "I-03t",
+ "spec_sha256": "319e76dabf27f9964b1396d3c7bcd9a4df2ccec28c702b165a23f47c5fc62be1",
+ "built": true,
+ "checks": {
+  "S3_one_part": {
+   "ok": true,
+   "islands_removed": 0,
+   "changed_fraction": 0.0
+  },
+  "S4_void": {
+   "ok": true,
+   "void_fraction_through_both_endplates": 0.5402,
+   "void_face_fraction_top": 0.6019,
+   "void_face_fraction_bottom": 0.6019,
+   "min_face_fraction_provisional": 0.25,
+   "void_fraction_volume": 0.5685,
+   "void_fraction_projected": 0.3695,
+   "void_regions_touching_both_endplates": 2
+  },
+  "S5_min_feature": {
+   "ok": true,
+   "thin_elements": 81,
+   "fraction": 0.0034,
+   "tolerance": 0.02
+  },
+  "S5_overhang": {
+   "ok": true,
+   "unsupported_elements": 62,
+   "bridged_elements": 474,
+   "max_bridge_mm": 2.0,
+   "fraction": 0.0026,
+   "tolerance": 0.005
+  },
+  "C1_touches_both_endplates": {
+   "ok": true,
+   "top_columns": 720,
+   "bottom_columns": 720
+  },
+  "C2_no_contact_over_void": {
+   "ok": true,
+   "quads": 0
+  },
+  "C3_recessed_columns": {
+   "ok": true,
+   "warning": true,
+   "columns": 737
+  },
+  "repair_limit": {
+   "ok": true,
+   "limit": 0.02
+  }
+ },
+ "log": [],
+ "n_solid": 23659,
+ "mean_phi": 0.6714,
+ "hard_fraction": 0.6714,
+ "mechanism": "Ablation twin of I-03: same ring, posts, window, hard stop, number, thickness and height of fins and the same tip patches; all fins stand upright, root and slot directly under or over the tip.",
+ "source": "arm B, idea I-03"
+}

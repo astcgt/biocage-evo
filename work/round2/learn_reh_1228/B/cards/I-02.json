@@ -1,0 +1,17 @@
+{
+ "idea_id": "I-02",
+ "hypothesis": "If the outward-leaning struts turn a push on the base into extra normal force (M), then mu_req of the design is lower than that of its twin with upright struts by more than 0.006.",
+ "ablation_twin": "Same base frame, shoes (same size, same place on the C3 face), soft joints, soft sleeves and materials. ONE change: all four struts stand upright (lean 0 deg), each strut foot directly under its shoe. Move only the foot and the strut body; keep strut thickness and height.",
+ "primary_readout": "mu_req",
+ "predicted_direction": "lower",
+ "refutation": "M is refuted if the upright struts need less friction than the leaning ones. mu_req(design) - mu_req(twin) > +0.006 refutes M; < -0.006 confirms M; |difference| <= 0.006, or a run not computable, is inconclusive and may not be reported as support. mu_req = the maximum over the windows of the tied screening at the 0.5 mm height, design and twin through the same screening pass.",
+ "learnt_if_confirmed": "Outward strut lean lowers the friction needed, so lean angle is a usable design variable.",
+ "learnt_if_refuted": "Outward lean does not tighten the cage in this segment; any benefit of the idea comes from the shoes, base or soft joints.",
+ "premise_and_limits": "Resolution: a strut about 2.5 mm high at 6 deg is offset by 1.3 lattice columns of 0.2 mm (work/agents/senior/sites_reh_1228.txt). The mentor should state the realised lean of every strut; if it rounds to 0 the card is void. In the tied run the faces are glued, so real locking is not seen, only a change of normal force and shear. Own reasoning, not simulated: front and rear struts lean in opposite directions, so a push loads one pair and unloads the other, and the gain in total normal force may largely cancel; an inconclusive outcome is a real risk. In all 15 archive designs at 0.5 mm with a value, lateral bending sets mu_req (median 0.138, against 0.022 flexion and 0.014 extension; work/agents/senior/geom_slope.out, frozen baseline table), so the sideways part of the lean matters most for the primary read-out.",
+ "secondary_readouts_not_deciding": [
+  "mu_req of the extension and flexion windows alone, design and twin (same tied runs, no extra cost)",
+  "posterior translation in extension (design only)",
+  "translation in flexion (design only)",
+  "required interface shear (design only)"
+ ]
+}

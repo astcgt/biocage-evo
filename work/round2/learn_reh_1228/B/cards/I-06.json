@@ -1,0 +1,17 @@
+{
+ "idea_id": "I-06",
+ "hypothesis": "If hard rear feet and soft front pads steer the load to the rear and so reduce the backward push (M), then mu_req of the design is lower than that of its twin with equally stiff front and rear by more than 0.006.",
+ "ablation_twin": "Same ring, feet, cups, pad outlines, window and materials. ONE change (material only): the front pads become hard except for the outermost 0.4 mm soft film, i.e. the same build as the rear feet, so the load is no longer steered by stiffness.",
+ "primary_readout": "mu_req",
+ "predicted_direction": "lower",
+ "refutation": "M is refuted if the twin with stiff front pads needs less friction. mu_req(design) - mu_req(twin) > +0.006 refutes M; < -0.006 confirms M; |difference| <= 0.006, or a run not computable, is inconclusive and may not be reported as support. mu_req = the maximum over the windows of the tied screening at the 0.5 mm height, design and twin through the same screening pass.",
+ "learnt_if_confirmed": "Steering the load to the rear by stiffness lowers the friction needed, independent of any locking slope.",
+ "learnt_if_refuted": "Steering the load to the rear does not help; equal stiffness front and rear holds better.",
+ "premise_and_limits": "In the lattice the two bone faces together push the cage backward: only 7.3 % of the columns in the rear third push it forward (C3 face alone 46 %, C4 face alone 1 %; work/agents/senior/sites_reh_1228.txt). The idea names its own premise test (a rear slope that pushes forward under the feet): on this lattice it fails for the two faces together (net -0.050 under the rear feet, 7 % of the columns forward) and holds only weakly on C3 (+0.013). Expected geometric contrast is small: -0.055 at an 80 % rear share against -0.059 for equal stiffness, i.e. about 0.004, below the floor of 0.006 (work/agents/senior/sites_reh_1228.txt); an inconclusive outcome is likely unless the shift of load under bending adds to it. The mentor should state the realised place of the front pads and the net slope under them. In all 15 archive designs at 0.5 mm with a value, lateral bending sets mu_req (median 0.138, against 0.022 flexion and 0.014 extension; work/agents/senior/geom_slope.out, frozen baseline table), while M acts front to back.",
+ "secondary_readouts_not_deciding": [
+  "mu_req of the extension and flexion windows alone, design and twin (same tied runs, no extra cost)",
+  "posterior translation in extension (design only)",
+  "translation in flexion (design only)",
+  "required interface shear (design only)"
+ ]
+}

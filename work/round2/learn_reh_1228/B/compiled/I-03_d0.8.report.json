@@ -1,0 +1,60 @@
+{
+ "name": "I-03",
+ "spec_sha256": "0aebaae756c084e3242de5b483c17e2ce60268430cf6294c2fbe6ecf251a8438",
+ "built": true,
+ "checks": {
+  "S3_one_part": {
+   "ok": true,
+   "islands_removed": 0,
+   "changed_fraction": 0.0
+  },
+  "S4_void": {
+   "ok": true,
+   "void_fraction_through_both_endplates": 0.5375,
+   "void_face_fraction_top": 0.6019,
+   "void_face_fraction_bottom": 0.6019,
+   "min_face_fraction_provisional": 0.25,
+   "void_fraction_volume": 0.5671,
+   "void_fraction_projected": 0.3687,
+   "void_regions_touching_both_endplates": 2
+  },
+  "S5_min_feature": {
+   "ok": true,
+   "thin_elements": 123,
+   "fraction": 0.0048,
+   "tolerance": 0.02
+  },
+  "S5_overhang": {
+   "ok": true,
+   "unsupported_elements": 85,
+   "bridged_elements": 436,
+   "max_bridge_mm": 2.0,
+   "fraction": 0.0033,
+   "tolerance": 0.005
+  },
+  "C1_touches_both_endplates": {
+   "ok": true,
+   "top_columns": 720,
+   "bottom_columns": 720
+  },
+  "C2_no_contact_over_void": {
+   "ok": true,
+   "quads": 0
+  },
+  "C3_recessed_columns": {
+   "ok": true,
+   "warning": true,
+   "columns": 739
+  },
+  "repair_limit": {
+   "ok": true,
+   "limit": 0.02
+  }
+ },
+ "log": [],
+ "n_solid": 25809,
+ "mean_phi": 0.6664,
+ "hard_fraction": 0.6664,
+ "mechanism": "上下面的軟斜鰭鰭尖朝向要防的滑動方向，支架往那邊滑時鰭尖被拖住、鰭身想撐直而頂緊骨面（方向性摩擦，撐緊的力來自韌帶被拉開的反力與骨面細微粗糙），與骨面整體坡度無關。",
+ "source": "arm B, idea I-03"
+}

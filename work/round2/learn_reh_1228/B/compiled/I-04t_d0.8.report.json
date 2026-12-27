@@ -1,0 +1,60 @@
+{
+ "name": "I-04t",
+ "spec_sha256": "6097db71e0b2813ab564498619d2cf639e0b8b724fe6d6d6cb7c5190037c6b16",
+ "built": true,
+ "checks": {
+  "S3_one_part": {
+   "ok": true,
+   "islands_removed": 0,
+   "changed_fraction": 0.0
+  },
+  "S4_void": {
+   "ok": true,
+   "void_fraction_through_both_endplates": 0.5076,
+   "void_face_fraction_top": 0.4786,
+   "void_face_fraction_bottom": 0.4786,
+   "min_face_fraction_provisional": 0.25,
+   "void_fraction_volume": 0.5076,
+   "void_fraction_projected": 0.4786,
+   "void_regions_touching_both_endplates": 1
+  },
+  "S5_min_feature": {
+   "ok": true,
+   "thin_elements": 0,
+   "fraction": 0.0,
+   "tolerance": 0.02
+  },
+  "S5_overhang": {
+   "ok": true,
+   "unsupported_elements": 0,
+   "bridged_elements": 0,
+   "max_bridge_mm": 2.0,
+   "fraction": 0.0,
+   "tolerance": 0.005
+  },
+  "C1_touches_both_endplates": {
+   "ok": true,
+   "top_columns": 1205,
+   "bottom_columns": 1205
+  },
+  "C2_no_contact_over_void": {
+   "ok": true,
+   "quads": 0
+  },
+  "C3_recessed_columns": {
+   "ok": true,
+   "warning": false,
+   "columns": 0
+  },
+  "repair_limit": {
+   "ok": true,
+   "limit": 0.02
+  }
+ },
+ "log": [],
+ "n_solid": 30125,
+ "mean_phi": 0.8672,
+ "hard_fraction": 0.8672,
+ "mechanism": "Ablation twin of I-04: same outline, ribs, hem, window and rear pads; the cover of the front head and the ribs is hard, so the front bears on both bones like the rear pads.",
+ "source": "arm B, idea I-04"
+}

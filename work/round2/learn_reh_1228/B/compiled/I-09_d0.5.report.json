@@ -1,0 +1,60 @@
+{
+ "name": "I-09",
+ "spec_sha256": "da371e1259c01c022027c423e9827e036375b77686367d57057d86710a3e2305",
+ "built": true,
+ "checks": {
+  "S3_one_part": {
+   "ok": true,
+   "islands_removed": 0,
+   "changed_fraction": 0.0
+  },
+  "S4_void": {
+   "ok": true,
+   "void_fraction_through_both_endplates": 0.5254,
+   "void_face_fraction_top": 0.7646,
+   "void_face_fraction_bottom": 0.7334,
+   "min_face_fraction_provisional": 0.25,
+   "void_fraction_volume": 0.5254,
+   "void_fraction_projected": 0.4344,
+   "void_regions_touching_both_endplates": 1
+  },
+  "S5_min_feature": {
+   "ok": true,
+   "thin_elements": 36,
+   "fraction": 0.0014,
+   "tolerance": 0.02
+  },
+  "S5_overhang": {
+   "ok": true,
+   "unsupported_elements": 40,
+   "bridged_elements": 218,
+   "max_bridge_mm": 2.0,
+   "fraction": 0.0015,
+   "tolerance": 0.005
+  },
+  "C1_touches_both_endplates": {
+   "ok": true,
+   "top_columns": 544,
+   "bottom_columns": 616
+  },
+  "C2_no_contact_over_void": {
+   "ok": true,
+   "quads": 0
+  },
+  "C3_recessed_columns": {
+   "ok": true,
+   "warning": true,
+   "columns": 763
+  },
+  "repair_limit": {
+   "ok": true,
+   "limit": 0.02
+  }
+ },
+ "log": [],
+ "n_solid": 26373,
+ "mean_phi": 0.7323,
+ "hard_fraction": 0.7323,
+ "mechanism": "上下表面是一排尖端朝後（朝脊髓）傾斜的鈍頭軟鰭片，支架一想往後滑，鰭片就被骨面拖著往直立方向撐起、頂得更緊並勾住骨面的粗糙起伏（像滑雪板的止滑皮），讓往後的阻力大於往前。",
+ "source": "arm B, idea I-09"
+}

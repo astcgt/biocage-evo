@@ -1,0 +1,17 @@
+{
+ "idea_id": "I-09",
+ "hypothesis": "If soft fins that all lean backward act as a one-way brake by straightening under a backward push (M), then mu_req of the design is lower than that of its twin with upright fins by more than 0.006.",
+ "ablation_twin": "Same frame, side rails, window and materials; same number, thickness and height of fins, with every fin tip on the same patch of bone. ONE change: the fins stand upright (lean 0 deg): the root and its slot move directly under / over the tip.",
+ "primary_readout": "mu_req",
+ "predicted_direction": "lower",
+ "refutation": "M is refuted if the upright fins need less friction than the backward-leaning ones. mu_req(design) - mu_req(twin) > +0.006 refutes M; < -0.006 confirms M; |difference| <= 0.006, or a run not computable, is inconclusive and may not be reported as support. mu_req = the maximum over the windows of the tied screening at the 0.5 mm height, design and twin through the same screening pass.",
+ "learnt_if_confirmed": "A uniform backward lean lowers the friction needed, although it can only act against backward motion.",
+ "learnt_if_refuted": "A uniform backward lean gives no net holding force in this segment, or costs more in other directions than it gains backward.",
+ "premise_and_limits": "Literature: Lee, Fearing & Komvopoulos 2008, Appl. Phys. Lett. 93:191910, doi 10.1063/1.3006334 (full text read; stiff polypropylene microfibres at 45 deg on glass): pushed in the direction that straightens the fibres, they gave a high normal force and a friction coefficient of 1.1 when the gap was held fixed, but only 0.1 N/cm2 of shear with no applied normal force. So M needs a gap that is held; no value for soft PLCL fins on an endplate was found. Resolution: a 0.5 mm fin at 30 deg is offset by 1.4 columns, a 1.0 mm fin by 2.9 (work/agents/senior/sites_reh_1228.txt); the mentor should state the realised lean. The tied run has glued tips, so hooking on roughness and the difference between backward and forward sliding are not modelled. In all 15 archive designs at 0.5 mm with a value, lateral bending sets mu_req (median 0.138, against 0.022 flexion and 0.014 extension; work/agents/senior/geom_slope.out, frozen baseline table), and a front-to-back lean does not act there, so an inconclusive primary outcome is likely; the extension and flexion windows show the effect if there is one. Same change as in I-03; here all fins lean one way, so no row works against another.",
+ "secondary_readouts_not_deciding": [
+  "mu_req of the extension and flexion windows alone, design and twin (same tied runs, no extra cost)",
+  "posterior translation in extension (design only)",
+  "translation in flexion (design only)",
+  "required interface shear (design only)"
+ ]
+}

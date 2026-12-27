@@ -1,0 +1,17 @@
+{
+ "idea_id": "I-10",
+ "hypothesis": "If the pivot placed towards the rear forces twice the front load onto the rear jaw and so reduces the backward push (M), then mu_req of the design is lower than that of its twin with a centred pivot by more than 0.006.",
+ "ablation_twin": "Same arms, jaw, handle, soft spring strip, overload stop, window and materials; pivots of the same size and shape. ONE change: both pivots move forward to the middle between the front and rear contact lines (lever ratio 1:1 instead of 2:1), about 1.1 mm on this lattice, from x about -0.8 to +0.3 mm relative to the footprint centre. The mentor should recompute both positions from the realised contact lines.",
+ "primary_readout": "mu_req",
+ "predicted_direction": "lower",
+ "refutation": "M is refuted if the twin with the centred pivot needs less friction. mu_req(design) - mu_req(twin) > +0.006 refutes M; < -0.006 confirms M; |difference| <= 0.006, or a run not computable, is inconclusive and may not be reported as support. mu_req = the maximum over the windows of the tied screening at the 0.5 mm height, design and twin through the same screening pass.",
+ "learnt_if_confirmed": "Pivot position controls the friction needed through the front / rear load share: the lever is a usable design variable.",
+ "learnt_if_refuted": "The rearward pivot does not help; load share is not set by the lever here, or a rear share is not favourable.",
+ "premise_and_limits": "In the lattice the two bone faces together push the cage backward: only 7.3 % of the columns in the rear third push it forward (C3 face alone 46 %, C4 face alone 1 %; work/agents/senior/sites_reh_1228.txt). The idea needs a rear slope that pushes forward; under the jaw the net value is -0.043 (C3 +0.017, C4 -0.103), so cancelling the front push is not possible here, only reducing it: -0.063 at a 2/3 rear share against -0.073 at 1/2, about 0.010 if the lever works fully (work/agents/senior/sites_reh_1228.txt). Locking the lever by a hard front strip was considered as the twin and not used: it changes front stiffness as well as the lever ratio. The 0.1 mm recess of the arms is below the 0.2 mm lattice, and a recessed middle gets no contact surface in grammar v0, so 'the middle takes over at high load' is not modelled. In all 15 archive designs at 0.5 mm with a value, lateral bending sets mu_req (median 0.138, against 0.022 flexion and 0.014 extension; work/agents/senior/geom_slope.out, frozen baseline table), while M acts front to back.",
+ "secondary_readouts_not_deciding": [
+  "mu_req of the extension and flexion windows alone, design and twin (same tied runs, no extra cost)",
+  "posterior translation in extension (design only)",
+  "translation in flexion (design only)",
+  "required interface shear (design only)"
+ ]
+}

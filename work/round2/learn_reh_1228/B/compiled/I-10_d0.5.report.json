@@ -1,0 +1,60 @@
+{
+ "name": "I-10",
+ "spec_sha256": "9b0c8cdfda998e0c3b5d6c00b47bc409c165f1c1ff0156c3018c5e68055dd47a",
+ "built": true,
+ "checks": {
+  "S3_one_part": {
+   "ok": true,
+   "islands_removed": 0,
+   "changed_fraction": 0.0
+  },
+  "S4_void": {
+   "ok": true,
+   "void_fraction_through_both_endplates": 0.5324,
+   "void_face_fraction_top": 0.537,
+   "void_face_fraction_bottom": 0.5162,
+   "min_face_fraction_provisional": 0.25,
+   "void_fraction_volume": 0.5347,
+   "void_fraction_projected": 0.3085,
+   "void_regions_touching_both_endplates": 1
+  },
+  "S5_min_feature": {
+   "ok": true,
+   "thin_elements": 60,
+   "fraction": 0.0023,
+   "tolerance": 0.02
+  },
+  "S5_overhang": {
+   "ok": true,
+   "unsupported_elements": 62,
+   "bridged_elements": 619,
+   "max_bridge_mm": 2.0,
+   "fraction": 0.0024,
+   "tolerance": 0.005
+  },
+  "C1_touches_both_endplates": {
+   "ok": true,
+   "top_columns": 1070,
+   "bottom_columns": 1118
+  },
+  "C2_no_contact_over_void": {
+   "ok": true,
+   "quads": 0
+  },
+  "C3_recessed_columns": {
+   "ok": true,
+   "warning": true,
+   "columns": 528
+  },
+  "repair_limit": {
+   "ok": true,
+   "limit": 0.02
+  }
+ },
+ "log": [],
+ "n_solid": 25840,
+ "mean_phi": 0.8369,
+ "hard_fraction": 0.8369,
+ "mechanism": "靠槓桿的力量分配，而不只靠摩擦：支點偏後（前力臂:後力臂＝2:1），骨頭壓前端 1 份力，後夾嘴就必定以 2 份力頂住骨頭後半部往內收的斜面，斜面反推支架向前，抵銷前端被往後擠的力；夾得越用力，兩邊同比例變大，所以抵銷不會因為用力或前彎而失效（條件：後斜面角度的正切 ≥ 前斜面角度正切的一半，例如前面 5 度時後面約需 2.5 度；不足的部分才由摩擦力補）。",
+ "source": "arm B, idea I-10"
+}

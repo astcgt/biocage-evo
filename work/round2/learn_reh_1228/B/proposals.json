@@ -1,0 +1,88 @@
+{
+ "meta": {
+  "arm": "B + audit lane",
+  "batch": "learn_reh_1228",
+  "created": "2026-12-28T06:12:43",
+  "lot": "work/round2/learn_reh_1228/B/lot.json"
+ },
+ "proposals": [
+  {
+   "id": "B-01",
+   "arm": "B",
+   "kind": "design",
+   "source": "ideation chain",
+   "why": "idea I-02 (tag: wedge self-locking): 靠「斜撐自鎖」：支架一被往後推，後排往後上方斜的短撐塊就想站直、把上下骨頭頂得更緊，所以摩擦力跟著推力一起變大；只要撐塊的斜角加上骨面斜度小於摩擦角（手算約 9 度，對應摩擦係數約 0.16），推力再大也只會越卡越緊，不必靠事先夾得很緊。",
+   "idea_id": "I-02",
+   "mechanism_tag": "wedge self-locking",
+   "spec_file": "/raid/jupyter-alz.ee09/projects/claude-work/biocage-evo/work/round2/learn_reh_1228/B/mentor/I-02.spec.json",
+   "base_family": "axial_mix",
+   "runs": [
+    {
+     "height_mm": 0.8,
+     "role": "reference: the verdict is read here"
+    },
+    {
+     "height_mm": 0.5,
+     "role": "loosened: fixation without relying on the squeeze force"
+    }
+   ]
+  },
+  {
+   "id": "B-01t",
+   "arm": "B",
+   "kind": "twin",
+   "twin_of": "B-01",
+   "source": "ablation twin",
+   "why": "twin of B-01 as the card of idea I-02 describes it",
+   "idea_id": "I-02",
+   "spec_file": "/raid/jupyter-alz.ee09/projects/claude-work/biocage-evo/work/round2/learn_reh_1228/B/mentor/I-02t.spec.json",
+   "base_family": "axial_mix",
+   "runs": [
+    {
+     "height_mm": 0.5,
+     "role": "ablation twin: tied screening at the loosened height only"
+    }
+   ],
+   "single_height_reason": "ablation twin of an experiment card: tied screening at the loosened height only (pre-registration amendment a)"
+  },
+  {
+   "id": "B-02",
+   "arm": "B",
+   "kind": "design",
+   "source": "ideation chain",
+   "why": "idea I-09 (tag: directional compliance): 上下表面是一排尖端朝後（朝脊髓）傾斜的鈍頭軟鰭片，支架一想往後滑，鰭片就被骨面拖著往直立方向撐起、頂得更緊並勾住骨面的粗糙起伏（像滑雪板的止滑皮），讓往後的阻力大於往前。",
+   "idea_id": "I-09",
+   "mechanism_tag": "directional compliance",
+   "spec_file": "/raid/jupyter-alz.ee09/projects/claude-work/biocage-evo/work/round2/learn_reh_1228/B/mentor/I-09.spec.json",
+   "base_family": "axial_mix",
+   "runs": [
+    {
+     "height_mm": 0.8,
+     "role": "reference: the verdict is read here"
+    },
+    {
+     "height_mm": 0.5,
+     "role": "loosened: fixation without relying on the squeeze force"
+    }
+   ]
+  },
+  {
+   "id": "B-02t",
+   "arm": "B",
+   "kind": "twin",
+   "twin_of": "B-02",
+   "source": "ablation twin",
+   "why": "twin of B-02 as the card of idea I-09 describes it",
+   "idea_id": "I-09",
+   "spec_file": "/raid/jupyter-alz.ee09/projects/claude-work/biocage-evo/work/round2/learn_reh_1228/B/mentor/I-09t.spec.json",
+   "base_family": "axial_mix",
+   "runs": [
+    {
+     "height_mm": 0.5,
+     "role": "ablation twin: tied screening at the loosened height only"
+    }
+   ],
+   "single_height_reason": "ablation twin of an experiment card: tied screening at the loosened height only (pre-registration amendment a)"
+  }
+ ]
+}

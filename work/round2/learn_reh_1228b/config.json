@@ -1,0 +1,121 @@
+{
+ "batch": "learn_reh_1228b",
+ "round": 3,
+ "created": "2026-12-28T06:13:19",
+ "test": true,
+ "heights": {
+  "reference": 0.8,
+  "loosened": 0.5
+ },
+ "sets": {
+  "insertion": "pilot_mu03_r2G",
+  "tied_prerun": "r2_tied_prerun",
+  "tied_split": "r2_tied_split",
+  "window": "pilot_mu03_r2GrN"
+ },
+ "windows": "extension flexion",
+ "base_family": "axial_mix",
+ "grammar_genes": {
+  "E_hard": 625.0,
+  "E_soft": 5.25,
+  "theta": 0.335,
+  "rule": "medians of the baseline archive (149 designs); the same for every grammar design",
+  "decided_by": "implementer; signed by the PI 2026-12-23 (platform pending item 85 (b))"
+ },
+ "arm_A": {
+  "n_candidates": 4000,
+  "seed": 3
+ },
+ "arm_R": {
+  "n": 7,
+  "seed": 2003
+ },
+ "arm_B": {
+  "n_naive": 8,
+  "lot_n": 2,
+  "min_new": 1,
+  "per_tag_cap": 2,
+  "replacements_max": 2,
+  "seed": 2003,
+  "cues": [
+   "a bookend",
+   "a door wedge",
+   "a finger trap toy",
+   "an umbrella",
+   "a rubber door stop",
+   "a suction cup",
+   "a wall plug (expansion anchor)",
+   "a tent peg",
+   "a dovetail drawer joint",
+   "an egg carton",
+   "a keystone in an arch",
+   "a jar lid",
+   "a shoe insole",
+   "a bottle cork",
+   "a clothes peg",
+   "a climbing cam",
+   "a zip tie",
+   "a stone in a rock crevice",
+   "a toggle bolt",
+   "a snap button",
+   "a sandbag",
+   "a snow shoe"
+  ],
+  "iso_root": "/raid/jupyter-alz.ee09/projects/claude-work/r2_isolation",
+  "models": {
+   "naive": "medium",
+   "tagger": "small",
+   "senior": "large",
+   "mentor": "large"
+  },
+  "ideator_kinds": [
+   {
+    "name": "lay_medium",
+    "prompt": "naive",
+    "tier": "medium",
+    "what": "the ideator of round 1: lay task text, medium model"
+   },
+   {
+    "name": "lay_large",
+    "prompt": "naive",
+    "tier": "large",
+    "what": "the same task text, large model"
+   },
+   {
+    "name": "lay_medium_no_slope",
+    "prompt": "naive_no_slope",
+    "tier": "medium",
+    "what": "task text without the sentence on the wedge shape of the disc space and with a ban on fixation by the slope of the endplate hollow, medium model"
+   },
+   {
+    "name": "lay_medium_one_lesson",
+    "prompt": "naive_lesson",
+    "tier": "medium",
+    "lesson": true,
+    "what": "the task text of round 1 plus one lesson line of earlier rounds (a fact of the lessons table the batch took, in lay words, chosen by code), medium model"
+   }
+  ]
+ },
+ "lanes": {
+  "max_alive": 5,
+  "gpu_order": [
+   3,
+   5,
+   4,
+   1,
+   6
+  ],
+  "gpu_never": [
+   0,
+   2
+  ]
+ },
+ "not_fixed_by_the_preregistration": [
+  "models of the roles",
+  "analogy cues and their order",
+  "seeds (2000 + round number)",
+  "material genes of grammar designs",
+  "base family of the lattice (axial_mix)"
+ ],
+ "rehearsal": "second step of the rehearsal of the learning step: this test batch only TAKES the table that holds the first test batch; no role process is started for it"
+}

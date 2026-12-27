@@ -1,0 +1,60 @@
+{
+ "name": "I-01",
+ "spec_sha256": "85cedd51efd70753f5ac32c528a69f1a4df667a2ed00a72d62784ac646f55a2e",
+ "built": true,
+ "checks": {
+  "S3_one_part": {
+   "ok": true,
+   "islands_removed": 0,
+   "changed_fraction": 0.0
+  },
+  "S4_void": {
+   "ok": true,
+   "void_fraction_through_both_endplates": 0.5848,
+   "void_face_fraction_top": 0.7261,
+   "void_face_fraction_bottom": 0.7261,
+   "min_face_fraction_provisional": 0.25,
+   "void_fraction_volume": 0.5848,
+   "void_fraction_projected": 0.508,
+   "void_regions_touching_both_endplates": 1
+  },
+  "S5_min_feature": {
+   "ok": true,
+   "thin_elements": 0,
+   "fraction": 0.0,
+   "tolerance": 0.02
+  },
+  "S5_overhang": {
+   "ok": true,
+   "unsupported_elements": 28,
+   "bridged_elements": 0,
+   "max_bridge_mm": 2.0,
+   "fraction": 0.0011,
+   "tolerance": 0.005
+  },
+  "C1_touches_both_endplates": {
+   "ok": true,
+   "top_columns": 633,
+   "bottom_columns": 633
+  },
+  "C2_no_contact_over_void": {
+   "ok": true,
+   "quads": 0
+  },
+  "C3_recessed_columns": {
+   "ok": true,
+   "warning": true,
+   "columns": 504
+  },
+  "repair_limit": {
+   "ok": true,
+   "limit": 0.02
+  }
+ },
+ "log": [],
+ "n_solid": 26097,
+ "mean_phi": 0.7873,
+ "hard_fraction": 0.7873,
+ "mechanism": "軟墊像沙包肚子一樣鼓進上下骨面的淺凹裡，支架要往後滑就得先爬出凹坑、把兩節頸椎頂開，肌肉與韌帶的夾緊力因此變成擋住它的力，不再只靠摩擦（前提是骨面真的有凹）。",
+ "source": "arm B, idea I-01"
+}

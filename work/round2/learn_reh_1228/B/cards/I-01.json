@@ -1,0 +1,17 @@
+{
+ "idea_id": "I-01",
+ "hypothesis": "If the soft bellies that bulge into the bone hollows are what holds the cage (M), then mu_req of the design is lower than that of its twin with hard bellies by more than 0.006.",
+ "ablation_twin": "Same horseshoe frame, grooves, window, outline and contact faces. ONE change (material only): the soft filling of the upper and lower grooves, up to the bone face, becomes the hard material of the frame, so it cannot bulge or spread.",
+ "primary_readout": "mu_req",
+ "predicted_direction": "lower",
+ "refutation": "M is refuted if the twin with hard bellies needs less friction. mu_req(design) - mu_req(twin) > +0.006 refutes M; < -0.006 confirms M; |difference| <= 0.006, or a run not computable, is inconclusive and may not be reported as support. mu_req = the maximum over the windows of the tied screening at the 0.5 mm height, design and twin through the same screening pass.",
+ "learnt_if_confirmed": "A soft, deformable seat in the hollow lowers the friction needed; thickness and softness of the belly are worth a parameter study.",
+ "learnt_if_refuted": "Softness of the seat does not help fixation; a hard face that follows the bone holds better.",
+ "premise_and_limits": "The card tests the deforming belly, NOT the climb out of a hollow: grammar v0 faces always follow the endplate, so design and twin are both seated. A twin that leaves the hollow unfilled was considered and not used: inside the horseshoe 99 % of the C4 columns lie more than one 0.2 mm layer deep in the hollow, so that twin would lose nearly all its C4 contact (work/agents/senior/sites_reh_1228.txt). The hollow has no rear wall under the horseshoe (3 % of the columns push forward, mean -0.097) but does push back sideways (mean +0.107 toward the midline). Do not word a confirmation as 'the cage must climb out backward'. The take-over by the hard frame cannot be modelled: a recessed hard face has no contact surface.",
+ "secondary_readouts_not_deciding": [
+  "mu_req of the extension and flexion windows alone, design and twin (same tied runs, no extra cost)",
+  "posterior translation in extension (design only)",
+  "translation in flexion (design only)",
+  "required interface shear (design only)"
+ ]
+}

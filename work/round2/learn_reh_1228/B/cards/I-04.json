@@ -1,0 +1,17 @@
+{
+ "idea_id": "I-04",
+ "hypothesis": "If letting the hard material bear only on the two rear pads, with the front yielding, makes the squeeze push the cage less backward (M), then mu_req of the design is lower than that of its twin that also bears hard at the front by more than 0.006.",
+ "ablation_twin": "Same outline, ribs, membrane, window, rear pads and materials. ONE change (material only): the soft cover (about 0.5 mm) on the upper and lower faces of the front head and front ribs becomes hard, so the front bears on both bones like the rear pads.",
+ "primary_readout": "mu_req",
+ "predicted_direction": "lower",
+ "refutation": "M is refuted if the twin with hard front bearing needs less friction. mu_req(design) - mu_req(twin) > +0.006 refutes M; < -0.006 confirms M; |difference| <= 0.006, or a run not computable, is inconclusive and may not be reported as support. mu_req = the maximum over the windows of the tied screening at the 0.5 mm height, design and twin through the same screening pass.",
+ "learnt_if_confirmed": "Keeping hard bearing off the steep front slope lowers the friction needed: the place of hard bearing is a fixation lever.",
+ "learnt_if_refuted": "Keeping hard bearing off the front does not help; the longer front-to-back support of the twin matters more.",
+ "premise_and_limits": "In the lattice the two bone faces together push the cage backward: only 7.3 % of the columns in the rear third push it forward (C3 face alone 46 %, C4 face alone 1 %; work/agents/senior/sites_reh_1228.txt). So the forward push the idea expects is absent under its pads (net -0.060); C3 alone is close to level there (-0.026) and C4 cancels it (-0.093). The card tests the weaker form, less backward push: -0.060 for rear pads alone against about -0.101 with the front head bearing too. Moving the pads to the front sides was considered as the twin and not used: the net slope there is the same (-0.058), so it could not decide anything (work/agents/senior/sites_reh_1228.txt). A confirmation must not be worded as 'the bone pushes the cage forward'. In all 15 archive designs at 0.5 mm with a value, lateral bending sets mu_req (median 0.138, against 0.022 flexion and 0.014 extension; work/agents/senior/geom_slope.out, frozen baseline table), while M acts front to back.",
+ "secondary_readouts_not_deciding": [
+  "mu_req of the extension and flexion windows alone, design and twin (same tied runs, no extra cost)",
+  "posterior translation in extension (design only)",
+  "translation in flexion (design only)",
+  "required interface shear (design only)"
+ ]
+}

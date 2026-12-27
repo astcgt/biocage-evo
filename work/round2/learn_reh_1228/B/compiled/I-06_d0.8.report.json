@@ -1,0 +1,60 @@
+{
+ "name": "I-06",
+ "spec_sha256": "5e121cb13f202a7ac29d7613e893b5d7be1c2d7d927907fbd22719e6a1c23466",
+ "built": true,
+ "checks": {
+  "S3_one_part": {
+   "ok": true,
+   "islands_removed": 0,
+   "changed_fraction": 0.0
+  },
+  "S4_void": {
+   "ok": true,
+   "void_fraction_through_both_endplates": 0.6202,
+   "void_face_fraction_top": 0.6833,
+   "void_face_fraction_bottom": 0.6833,
+   "min_face_fraction_provisional": 0.25,
+   "void_fraction_volume": 0.6258,
+   "void_fraction_projected": 0.4141,
+   "void_regions_touching_both_endplates": 1
+  },
+  "S5_min_feature": {
+   "ok": true,
+   "thin_elements": 116,
+   "fraction": 0.0052,
+   "tolerance": 0.02
+  },
+  "S5_overhang": {
+   "ok": true,
+   "unsupported_elements": 60,
+   "bridged_elements": 180,
+   "max_bridge_mm": 2.0,
+   "fraction": 0.0027,
+   "tolerance": 0.005
+  },
+  "C1_touches_both_endplates": {
+   "ok": true,
+   "top_columns": 732,
+   "bottom_columns": 732
+  },
+  "C2_no_contact_over_void": {
+   "ok": true,
+   "quads": 0
+  },
+  "C3_recessed_columns": {
+   "ok": true,
+   "warning": true,
+   "columns": 622
+  },
+  "repair_limit": {
+   "ok": true,
+   "limit": 0.02
+  }
+ },
+ "log": [],
+ "n_solid": 22348,
+ "mean_phi": 0.7244,
+ "hard_fraction": 0.7244,
+ "mechanism": "骨頭表面光滑又不能刺，骨頭只能沿著自己表面的垂直方向推支架，所以用『後硬前軟』來挑選由哪一塊骨面出力：讓大部分重量落在凹窩最深處後方、骨面開始往回收的斜坡上，那裡的骨頭會把支架往前推，抵消前半段骨面往後擠的力，使支架像碗底的球，一往後移就被更用力地推回前方，摩擦力只當額外的餘裕。",
+ "source": "arm B, idea I-06"
+}

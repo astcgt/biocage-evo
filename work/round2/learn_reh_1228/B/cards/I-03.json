@@ -1,0 +1,17 @@
+{
+ "idea_id": "I-03",
+ "hypothesis": "If the leaning soft fins straighten and press harder on the bone when the cage starts to slide (M), then mu_req of the design is lower than that of its twin with upright fins by more than 0.006.",
+ "ablation_twin": "Same ring, posts, window, hard stop and materials; same number, thickness, height and rows of fins, with every fin tip on the same patch of bone. ONE change: all fins, including the front row, stand upright (lean 0 deg): the root and its slot move directly under / over the tip.",
+ "primary_readout": "mu_req",
+ "predicted_direction": "lower",
+ "refutation": "M is refuted if the upright fins need less friction than the leaning ones. mu_req(design) - mu_req(twin) > +0.006 refutes M; < -0.006 confirms M; |difference| <= 0.006, or a run not computable, is inconclusive and may not be reported as support. mu_req = the maximum over the windows of the tied screening at the 0.5 mm height, design and twin through the same screening pass.",
+ "learnt_if_confirmed": "Fin lean lowers the friction needed: directional soft fins are worth tuning (angle, length, share of rows facing back).",
+ "learnt_if_refuted": "Fin lean does not add holding force in this segment; upright soft ribs hold better.",
+ "premise_and_limits": "Literature: Lee, Fearing & Komvopoulos 2008, Appl. Phys. Lett. 93:191910, doi 10.1063/1.3006334 (full text read; stiff polypropylene microfibres at 45 deg on glass): pushed in the direction that straightens the fibres, they gave a high normal force and a friction coefficient of 1.1 when the gap was held fixed, but only 0.1 N/cm2 of shear with no applied normal force. So M needs a gap that is held; no value for soft PLCL fins on an endplate was found. Resolution: a 0.4 mm fin at 40 deg is offset by 1.7 columns, a 0.8 mm fin by 3.4 (work/agents/senior/sites_reh_1228.txt); the mentor should state the realised lean. The tied run has glued tips: grip on bone roughness and one-way sliding are not modelled, M shows only as extra normal force. The front row leans the other way and works against the rear rows in this read-out. The hard stop between the fins gets no contact surface in grammar v0. In all 15 archive designs at 0.5 mm with a value, lateral bending sets mu_req (median 0.138, against 0.022 flexion and 0.014 extension; work/agents/senior/geom_slope.out, frozen baseline table). The same change is tested in I-09.",
+ "secondary_readouts_not_deciding": [
+  "mu_req of the extension and flexion windows alone, design and twin (same tied runs, no extra cost)",
+  "posterior translation in extension (design only)",
+  "translation in flexion (design only)",
+  "required interface shear (design only)"
+ ]
+}

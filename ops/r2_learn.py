@@ -1,5 +1,5 @@
 """Round-closing step of the design evolution, round 2: what a round hands to the next round
-(PI 2026-12-25 22:53; docs/ROUND2_ARCHITECTURE.md parts A, C and C6; results/round2/prereg_amendment_2026-12-28a.json, corrected by prereg_amendment_2026-12-28b.json and prereg_amendment_2026-12-28c.json).
+(PI 2026-12-25 22:53; docs/ROUND2_ARCHITECTURE.md parts A, C and C6; results/round2/prereg_amendment_2026-12-28a.json, corrected by prereg_amendment_2026-12-28b.json prereg_amendment_2026-12-28c.json and prereg_amendment_2026-12-28d.json).
 
 Everything here is computed by code from files. No language model judges an idea, a concept or a design, and none writes a lesson.
 
@@ -29,7 +29,7 @@ import numpy as np
 
 EVO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(EVO, 'ops'))
-RULE = '2026-12-28c'
+RULE = '2026-12-28d'
 INFORMED_KIND = 'lay_medium_one_lesson'
 CROWDED_MIN, CROWDED_SHARE = 3, 1.0 / 3.0            # a tag is "crowded" when at least 3 ideas and at least one third of the tagged ideas of the real batches carry it
 LINE_TYPES = ('confirmed', 'refuted', 'untried', 'rule', 'crowded')      # the types take turns in this order; inside a type the order is drawn by the seed of the batch that takes the table
@@ -91,6 +91,13 @@ def process_facts(b):
                 compiled=[dict(idea_id=r['idea_id'], built_both_heights=r.get('built_both_heights'), twin_built=r.get('twin_built'), mechanism_kept=r.get('mechanism_kept'), candidate=r.get('candidate'), beyond_floor=r.get('beyond_floor')) for r in comp],
                 lot=dict(kept=lot.get('kept', []), not_candidates=lot.get('not_candidates', {}), not_selected_by_draw=lot.get('not_selected_by_draw', [])),
                 audit_lane=dict(drawn=au.get('drawn'), built_both_heights=au.get('built_both_heights'), why=au.get('why')))
+
+
+def request_head(g):
+    """the head phrase of a grammar request: the text before the first ':' or '(' in lower case, spaces made single. No meaning is judged: two requests are
+    the same row only when their head phrases are the same text."""
+    import re
+    return re.sub(r'\s+', ' ', re.split(r'[:(]', str(g), maxsplit=1)[0]).strip().lower()
 
 
 def mu_table(b):
@@ -208,14 +215,18 @@ def table(batches):
         idea = {i['idea_id']: i for i in p['ideas']}
         for c in res.get('cards', []):
             i = idea.get(c['idea_id'], {}); cards.append(dict(c, batch=p['batch'], score=res['score'], tag=i.get('tag'), ideator_kind=i.get('ideator_kind'), mechanism_one_sentence=i.get('mechanism_one_sentence')))
-    greq = collections.Counter(g for p in P for g in p['mentor']['grammar_requests'])
+    greq = collections.OrderedDict()      # one row per HEAD PHRASE (the text before the first ':' or '('): the mentor words the same request differently from batch to batch, and the head phrase is what repeats
+    for p in P:
+        for g in p['mentor']['grammar_requests']:
+            r = greq.setdefault(request_head(g), dict(request=request_head(g), times=0, batches=[], texts=[])); r['times'] += 1; r['texts'].append(dict(batch=p['batch'], text=g))
+            if p['batch'] not in r['batches']: r['batches'].append(p['batch'])
     return dict(rule=RULE, written=now(), batches=list(batches), test=any(p['test'] for p in P), provisional=any(R[b].get('score') == 'provisional' for b in batches),
                 scores={b: R[b].get('score') for b in batches}, tagged_ideas_in_real_batches=tagged,
                 per_tag=list(per_tag.values()), crowded_tags=crowded, untried_tags=untried, untried_but_named_by_a_rewritten_specification=spec_only, cards=cards,
                 tag_changed_by_the_rewrite=[dict(d, batch=p['batch']) for p in P for d in p['tag_changed_by_the_rewrite']],
                 mentor_rejections=[dict(r, batch=p['batch']) for p in P for r in p['mentor']['rejected']], compiler_refusals=[dict(r, batch=p['batch']) for p in P for r in p['compiler_refusals']],
                 not_candidates=[dict(idea_id=i, why=w, batch=p['batch']) for p in P for i, w in p['lot']['not_candidates'].items()],
-                grammar_requests=[dict(request=g, times=n) for g, n in greq.most_common()], archive_rules=archive_rules(), estimator=est,
+                grammar_requests=sorted(greq.values(), key=lambda r: (-len(r['batches']), -r['times'])), archive_rules=archive_rules(), estimator=est,
                 process=P, results=R,
                 limits=['a card outcome rests on one pair (design against twin) from tied screening at the loosened height', 'a provisional score may change: its rows and lines carry the mark',
                         'archive rules are correlations inside a family', 'a batch without a score marker gives process facts only', 'a card whose difference is not decided because a value is a lower bound (a window of the case did not reach its evaluation moment) is listed with a mark and gives no lesson line; the mark is computed here from the table the score read, the stored score is not changed',
@@ -280,7 +291,7 @@ def page(T, L):
     E += ['', '## Where the chain lost ideas', ''] + [f"- {d['batch']} {d['idea_id']}: the tag changed in the rewrite ({d['idea_tag']} -> {d['specification_tag']}); the design was not a candidate of the lot." for d in T['tag_changed_by_the_rewrite']]
     E += [f"- {r['batch']} {r['idea_id']}: rejected by the mentor, rule {r['rule']}: {r['evidence']}" for r in T['mentor_rejections']] + [f"- {r['batch']} {r['idea_id']} ({r['part']}, height {r['height']}): did not build: {r['message']}" for r in T['compiler_refusals']]
     if not (T['tag_changed_by_the_rewrite'] or T['mentor_rejections'] or T['compiler_refusals']): E.append('- nothing recorded.')
-    E += ['', '## Grammar requests (what the Design Grammar could not express)', ''] + ([f"- ({g['times']}x) {g['request']}" for g in T['grammar_requests']] or ['- none.'])
+    E += ['', '## Grammar requests (what the Design Grammar could not express)', ''] + ([f"- (asked {g['times']}x, in {len(g['batches'])} batch(es): {', '.join(g['batches'])}) {g['request']}. Last wording: {g['texts'][-1]['text']}" for g in T['grammar_requests']] or ['- none.'])
     A = T['archive_rules']; E += ['', f"## Rules of the archive ({A.get('file')}, generated {A.get('date')})", '']
     E += [f"- {r['feature']} against {r['target']}: rank correlation at the same height {r['rho_at_same_height']} (90 % interval {r['ci90']}); by family {r['by_family']}" for r in A['rules']] or ['- no rule passes the threshold.']
     S = T['estimator']; E += ['', '## Quick estimator', '', f"- newest validation file: {S.get('file')} (date {S.get('date')}, {S.get('rows_with_genes')} rows, {S.get('n_groups')} design groups; {len(S.get('left_out_no_genes') or [])} cases left out for want of a gene vector). {S.get('note', '')}"] + [f"- batch {b}: {v['left_out']} of its {v['cases']} cases are left out of the estimator." for b, v in (S.get('batches') or {}).items()] + ['',
@@ -296,7 +307,7 @@ def page(T, L):
     Z += ['', '## 點子在哪一步被擋下', ''] + [f"- {d['batch']} {d['idea_id']}：改寫後標籤變了（{d['idea_tag']} -> {d['specification_tag']}），沒有進入抽籤名單。" for d in T['tag_changed_by_the_rewrite']]
     Z += [f"- {r['batch']} {r['idea_id']}：被指導者退回，規則 {r['rule']}：{r['evidence']}" for r in T['mentor_rejections']] + [f"- {r['batch']} {r['idea_id']}（{'對照設計' if r['part'] == 'twin' else '設計'}，撐高 {r['height']}）：沒有建成：{r['message']}" for r in T['compiler_refusals']]
     if not (T['tag_changed_by_the_rewrite'] or T['mentor_rejections'] or T['compiler_refusals']): Z.append('- 沒有紀錄。')
-    Z += ['', '## 設計文法的擴充要求（文法還表達不了的東西）', ''] + ([f"- （{g['times']} 次）{g['request']}" for g in T['grammar_requests']] or ['- 無。'])
+    Z += ['', '## 設計文法的擴充要求（文法還表達不了的東西）', ''] + ([f"- （提出 {g['times']} 次，{len(g['batches'])} 個批次：{'、'.join(g['batches'])}）{g['request']}。最近一次的寫法：{g['texts'][-1]['text']}" for g in T['grammar_requests']] or ['- 無。'])
     Z += ['', f"## 舊設計的規律（{A.get('file')}，{A.get('date')} 產生）", ''] + ([f"- 同一撐高量下，{r['feature_zh']}越大，{r['target_zh']}越{'小' if (r['rho_at_same_height'] or 0) < 0 else '大'}（等級相關 {r['rho_at_same_height']}，90 % 區間 {r['ci90']}；各家族 {r['by_family']}）" for r in A['rules']] or ['- 沒有規律達到門檻。'])
     Z += ['', '## 快速估計器', '', f"- 最新的驗證檔：{S.get('file')}（{S.get('date')}，{S.get('rows_with_genes')} 筆、{S.get('n_groups')} 組設計；{len(S.get('left_out_no_genes') or [])} 個案例因為沒有基因向量而沒有放進去）。沒有基因向量的設計不在估計器裡：點子鏈與隨機對照的文法設計教不到它，它們的結果只經由這張表傳到下一輪。"] + [f"- 批次 {b}：{v['cases']} 個案例裡有 {v['left_out']} 個不在估計器裡。" for b, v in (S.get('batches') or {}).items()] + ['',
           '## 限制', '', '- 一張實驗卡的結果只來自一組對照（設計對上對照設計），而且是鬆配合高度下的黏合篩選。', '- 暫定計分可能更正：相關的列與句子都有標記。', '- 舊設計的規律是同一家族內的相關，不是因果。',
@@ -372,7 +383,7 @@ def selftest():
             dump(dict(kept=[dict(design=f'B-{n + 1:02d}', idea_id=i, tag=dict(zip(ids, tags))[i], beyond_floor=True) for n, i in enumerate(lot or [])], not_candidates={}), os.path.join(B, 'lot.json'))
         W = 'wedge self-locking'
         batch('m1', [W, W, W, 'curvature interlock', W, 'suction or sealing'], lot=['I-01', 'I-02', 'I-04'], spec={'I-04': 'conforming seat'}, greq=['a ramp primitive'])
-        batch('m2', [W, 'conforming seat', 'new: magnet pair'], test=True, rnd=2)
+        batch('m2', [W, 'conforming seat', 'new: magnet pair'], test=True, rnd=2, greq=['A ramp  primitive (I-02 needs a finer angle)', 'a hinge: two parts'])
         mt = os.path.join(EVO, 'results/method/mu_req_field.csv'); os.makedirs(os.path.dirname(mt), exist_ok=True); exact = [(f'p90{k}', 0.1, 'False', 'True') for k in (1, 2, 3, 4)]
         wr = lambda rows: open(mt, 'w').write('design,mu_req_max,lower_bound,reached_flexion,reached_extension\n' + ''.join(f'{p},{v},{lb},{rf},True\n' for p, v, lb, rf in rows)); wr(exact)
         cs = dict(cards=[dict(design='B-01', idea_id='I-01', predicted_direction='lower', case='p901', twin_case='p902', mu_req=0.10, mu_req_twin=0.14, difference=-0.04, floor=0.006, outcome='confirmed'),
@@ -404,7 +415,9 @@ def selftest():
         txt = ''.join(x['text'] for x in L2)
         c['no_line_gives_an_order'] = not any(w in txt + ''.join(x['text'] for x in lines(T0)) for w in ('請你提出', '請不要', '不要重複', '必須', '你一定要'))
         c['a_lesson_line_names_no_design_and_no_number_of_a_design'] = not any(s in txt for s in ('B-01', 'B-02', 'I-01', 'I-02', '0.10', '0.14', '0.12', '-0.04', '0.02'))
-        T3 = table(['m1', 'm2']); c['a_test_batch_marks_the_table_and_does_not_count_for_crowded'] = T3['test'] and T3['tagged_ideas_in_real_batches'] == 6 and 'conforming seat' not in T3['untried_tags'] and any(t['tag'] == 'new: magnet pair' and not t['in_taxonomy'] for t in T3['per_tag'])
+        T3 = table(['m1', 'm2']); g3 = T3['grammar_requests']
+        c['grammar_requests_with_the_same_head_phrase_are_one_row_across_batches'] = [(g['request'], g['times'], g['batches']) for g in g3] == [('a ramp primitive', 2, ['m1', 'm2']), ('a hinge', 1, ['m2'])] and len(g3[0]['texts']) == 2
+        c['a_test_batch_marks_the_table_and_does_not_count_for_crowded'] = T3['test'] and T3['tagged_ideas_in_real_batches'] == 6 and 'conforming seat' not in T3['untried_tags'] and any(t['tag'] == 'new: magnet pair' and not t['in_taxonomy'] for t in T3['per_tag'])
         o1, o2 = line_order(L2, 7), line_order(L2, 7); o3 = line_order(L2, 8)
         c['line_order_is_fixed_by_the_seed_and_the_types_take_turns'] = [x['id'] for x in o1] == [x['id'] for x in o2] and [x['type'] for x in o1[:3]] == ['confirmed', 'refuted', 'untried'] and sorted(x['id'] for x in o3) == sorted(x['id'] for x in o1)
         lessons('real_m1', ['m1']); lessons('with_test', ['m1', 'm2'])

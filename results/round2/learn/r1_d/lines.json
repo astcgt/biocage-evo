@@ -1,0 +1,260 @@
+{
+ "rule": "2026-12-28d",
+ "written": "2026-12-28T06:14:40",
+ "table": "lessons.json",
+ "table_sha256": "de0252107864510bd63109b18d8b998e951b3c8718252c9919c5d7768a603105",
+ "test": false,
+ "provisional": false,
+ "lines": [
+  {
+   "id": "refuted-01",
+   "type": "refuted",
+   "text": "電腦模擬已經做過一組對照實驗：同一個支架做兩份，一份有、一份沒有下面這個設計。結果兩份幾乎一樣，或者「有」的那一份反而更差，也就是這個道理在模擬裡沒有發揮作用。那個設計的道理是：「硬料只在上下骨面凹窩的「後半坡」承重，那裡的骨間隙往後越來越窄（局部斜度與整體前窄後寬相反），所以骨頭夾得越緊，法向力往前的分量越大，像鳩尾斜面一樣擋住支架往後滑。」。可以想想它為什麼沒用，或者反過來做會怎樣。",
+   "english": "a card was refuted: the design did not need less friction than its ablation twin; the mechanism sentence of the idea is quoted",
+   "source": {
+    "batch": "r1",
+    "idea_id": "I-03",
+    "score": "final"
+   },
+   "provisional": false
+  },
+  {
+   "id": "untried-01",
+   "type": "untried",
+   "text": "到目前為止，沒有任何一位發想者提過這個方向：彈性撐開預壓（放進去之後自己彈開，頂住上下兩塊骨頭）。它不一定行得通，你也不一定要用；如果它讓你想到什麼，可以從這裡出發。",
+   "english": "no idea of any batch carries the tag \"elastic expansion preload\"",
+   "source": {
+    "tag": "elastic expansion preload"
+   },
+   "provisional": false
+  },
+  {
+   "id": "untried-02",
+   "type": "untried",
+   "text": "到目前為止，沒有任何一位發想者提過這個方向：貼合座（形狀照著骨頭表面的凹凸，像坐進一個合身的座位）。它不一定行得通，你也不一定要用；如果它讓你想到什麼，可以從這裡出發。",
+   "english": "no idea of any batch carries the tag \"conforming seat\"",
+   "source": {
+    "tag": "conforming seat"
+   },
+   "provisional": false
+  },
+  {
+   "id": "untried-03",
+   "type": "untried",
+   "text": "到目前為止，沒有任何一位發想者提過這個方向：拉脹結構（被壓的時候不往旁邊鼓出來，反而往內收緊的格子結構）。它不一定行得通，你也不一定要用；如果它讓你想到什麼，可以從這裡出發。",
+   "english": "no idea of any batch carries the tag \"auxetic expansion\"",
+   "source": {
+    "tag": "auxetic expansion"
+   },
+   "provisional": false
+  },
+  {
+   "id": "untried-04",
+   "type": "untried",
+   "text": "到目前為止，沒有任何一位發想者提過這個方向：方向性軟硬（往某個方向很軟、往另一個方向很硬）。它不一定行得通，你也不一定要用；如果它讓你想到什麼，可以從這裡出發。",
+   "english": "no idea of any batch carries the tag \"directional compliance\"",
+   "source": {
+    "tag": "directional compliance"
+   },
+   "provisional": false
+  },
+  {
+   "id": "untried-05",
+   "type": "untried",
+   "text": "到目前為止，沒有任何一位發想者提過這個方向：引導受力路徑（讓力量只走你指定的那條路）。它不一定行得通，你也不一定要用；如果它讓你想到什麼，可以從這裡出發。",
+   "english": "no idea of any batch carries the tag \"load-path steering\"",
+   "source": {
+    "tag": "load-path steering"
+   },
+   "provisional": false
+  },
+  {
+   "id": "untried-06",
+   "type": "untried",
+   "text": "到目前為止，沒有任何一位發想者提過這個方向：增加摩擦接觸（讓更多、更有效的面貼住骨頭）。它不一定行得通，你也不一定要用；如果它讓你想到什麼，可以從這裡出發。",
+   "english": "no idea of any batch carries the tag \"friction area increase\"",
+   "source": {
+    "tag": "friction area increase"
+   },
+   "provisional": false
+  },
+  {
+   "id": "rule-01",
+   "type": "rule",
+   "text": "以前用電腦模擬過的一批支架裡（高度相同的互相比較），看得到一個規律：硬料比例越大，屈曲的位移越大。這只是統計上一起出現，不保證是原因，而且不是每一種支架都成立。",
+   "english": "archive rule: hard_frac against uh_flex, rank correlation at the same height 0.57",
+   "source": {
+    "file": "results/principles/features_2026-12-28.json",
+    "target": "uh_flex",
+    "feature": "hard_frac"
+   },
+   "provisional": false
+  },
+  {
+   "id": "rule-02",
+   "type": "rule",
+   "text": "以前用電腦模擬過的一批支架裡（高度相同的互相比較），看得到一個規律：後方硬料比例越大，屈曲的位移越大。這只是統計上一起出現，不保證是原因，而且不是每一種支架都成立。",
+   "english": "archive rule: post_hard_frac against uh_flex, rank correlation at the same height 0.57",
+   "source": {
+    "file": "results/principles/features_2026-12-28.json",
+    "target": "uh_flex",
+    "feature": "post_hard_frac"
+   },
+   "provisional": false
+  },
+  {
+   "id": "rule-03",
+   "type": "rule",
+   "text": "以前用電腦模擬過的一批支架裡（高度相同的互相比較），看得到一個規律：前方硬料比例越大，屈曲的位移越大。這只是統計上一起出現，不保證是原因，而且不是每一種支架都成立。",
+   "english": "archive rule: ant_hard_frac against uh_flex, rank correlation at the same height 0.57",
+   "source": {
+    "file": "results/principles/features_2026-12-28.json",
+    "target": "uh_flex",
+    "feature": "ant_hard_frac"
+   },
+   "provisional": false
+  },
+  {
+   "id": "rule-04",
+   "type": "rule",
+   "text": "以前用電腦模擬過的一批支架裡（高度相同的互相比較），看得到一個規律：靠窗側硬料比例越大，屈曲的位移越大。這只是統計上一起出現，不保證是原因，而且不是每一種支架都成立。",
+   "english": "archive rule: inner_hard_frac against uh_flex, rank correlation at the same height 0.57",
+   "source": {
+    "file": "results/principles/features_2026-12-28.json",
+    "target": "uh_flex",
+    "feature": "inner_hard_frac"
+   },
+   "provisional": false
+  },
+  {
+   "id": "rule-05",
+   "type": "rule",
+   "text": "以前用電腦模擬過的一批支架裡（高度相同的互相比較），看得到一個規律：軟料體積比例越大，屈曲的位移越小。這只是統計上一起出現，不保證是原因，而且不是每一種支架都成立。",
+   "english": "archive rule: soft_volume_frac against uh_flex, rank correlation at the same height -0.51",
+   "source": {
+    "file": "results/principles/features_2026-12-28.json",
+    "target": "uh_flex",
+    "feature": "soft_volume_frac"
+   },
+   "provisional": false
+  },
+  {
+   "id": "rule-06",
+   "type": "rule",
+   "text": "以前用電腦模擬過的一批支架裡（高度相同的互相比較），看得到一個規律：100 牛頓下高度損失佔撐高量的比例越大，後伸的後方位移越大。這只是統計上一起出現，不保證是原因，而且不是每一種支架都成立。",
+   "english": "archive rule: defl_100N_over_d against post_ext, rank correlation at the same height 0.45",
+   "source": {
+    "file": "results/principles/features_2026-12-28.json",
+    "target": "post_ext",
+    "feature": "defl_100N_over_d"
+   },
+   "provisional": false
+  },
+  {
+   "id": "rule-07",
+   "type": "rule",
+   "text": "以前用電腦模擬過的一批支架裡（高度相同的互相比較），看得到一個規律：接觸面硬料比例越大，屈曲的位移越大。這只是統計上一起出現，不保證是原因，而且不是每一種支架都成立。",
+   "english": "archive rule: face_hard_frac against uh_flex, rank correlation at the same height 0.45",
+   "source": {
+    "file": "results/principles/features_2026-12-28.json",
+    "target": "uh_flex",
+    "feature": "face_hard_frac"
+   },
+   "provisional": false
+  },
+  {
+   "id": "rule-08",
+   "type": "rule",
+   "text": "以前用電腦模擬過的一批支架裡（高度相同的互相比較），看得到一個規律：接觸面附近剛度越大，後伸的後方位移越小。這只是統計上一起出現，不保證是原因，而且不是每一種支架都成立。",
+   "english": "archive rule: log_k_face against post_ext, rank correlation at the same height -0.42",
+   "source": {
+    "file": "results/principles/features_2026-12-28.json",
+    "target": "post_ext",
+    "feature": "log_k_face"
+   },
+   "provisional": false
+  },
+  {
+   "id": "rule-09",
+   "type": "rule",
+   "text": "以前用電腦模擬過的一批支架裡（高度相同的互相比較），看得到一個規律：剛度中心的前後位置越大，屈曲的位移越小。這只是統計上一起出現，不保證是原因，而且不是每一種支架都成立。",
+   "english": "archive rule: stiff_centre_x_mm against uh_flex, rank correlation at the same height -0.4",
+   "source": {
+    "file": "results/principles/features_2026-12-28.json",
+    "target": "uh_flex",
+    "feature": "stiff_centre_x_mm"
+   },
+   "provisional": false
+  },
+  {
+   "id": "rule-10",
+   "type": "rule",
+   "text": "以前用電腦模擬過的一批支架裡（高度相同的互相比較），看得到一個規律：核心硬料比例越大，屈曲的位移越大。這只是統計上一起出現，不保證是原因，而且不是每一種支架都成立。",
+   "english": "archive rule: core_hard_frac against uh_flex, rank correlation at the same height 0.37",
+   "source": {
+    "file": "results/principles/features_2026-12-28.json",
+    "target": "uh_flex",
+    "feature": "core_hard_frac"
+   },
+   "provisional": false
+  },
+  {
+   "id": "rule-11",
+   "type": "rule",
+   "text": "以前用電腦模擬過的一批支架裡（高度相同的互相比較），看得到一個規律：硬料模數越大，後伸的後方位移越小。這只是統計上一起出現，不保證是原因，而且不是每一種支架都成立。",
+   "english": "archive rule: hp_E_hard against post_ext, rank correlation at the same height -0.35",
+   "source": {
+    "file": "results/principles/features_2026-12-28.json",
+    "target": "post_ext",
+    "feature": "hp_E_hard"
+   },
+   "provisional": false
+  },
+  {
+   "id": "rule-12",
+   "type": "rule",
+   "text": "以前用電腦模擬過的一批支架裡（高度相同的互相比較），看得到一個規律：整體軸向剛度越大，後伸的後方位移越小。這只是統計上一起出現，不保證是原因，而且不是每一種支架都成立。",
+   "english": "archive rule: log_k_axial against post_ext, rank correlation at the same height -0.33",
+   "source": {
+    "file": "results/principles/features_2026-12-28.json",
+    "target": "post_ext",
+    "feature": "log_k_axial"
+   },
+   "provisional": false
+  },
+  {
+   "id": "rule-13",
+   "type": "rule",
+   "text": "以前用電腦模擬過的一批支架裡（高度相同的互相比較），看得到一個規律：抗彎剛度越大，後伸的後方位移越小。這只是統計上一起出現，不保證是原因，而且不是每一種支架都成立。",
+   "english": "archive rule: log_k_bend against post_ext, rank correlation at the same height -0.33",
+   "source": {
+    "file": "results/principles/features_2026-12-28.json",
+    "target": "post_ext",
+    "feature": "log_k_bend"
+   },
+   "provisional": false
+  },
+  {
+   "id": "rule-14",
+   "type": "rule",
+   "text": "以前用電腦模擬過的一批支架裡（高度相同的互相比較），看得到一個規律：後方對前方剛度比越大，所需摩擦係數越大。這只是統計上一起出現，不保證是原因，而且不是每一種支架都成立。",
+   "english": "archive rule: log_post_ant_stiffness against mu_req, rank correlation at the same height 0.33",
+   "source": {
+    "file": "results/principles/features_2026-12-28.json",
+    "target": "mu_req",
+    "feature": "log_post_ant_stiffness"
+   },
+   "provisional": false
+  },
+  {
+   "id": "crowded-01",
+   "type": "crowded",
+   "text": "在你之前已經有 15 位發想者各自提過點子，其中 11 位想到的是同一類做法：楔形自鎖（越被往外推就卡得越緊，像門擋）。這一類已經有很多人在試了；不屬於這一類的做法還很少。",
+   "english": "11 of 15 tagged ideas of the real batches carry the tag \"wedge self-locking\"",
+   "source": {
+    "tag": "wedge self-locking"
+   },
+   "provisional": false
+  }
+ ]
+}

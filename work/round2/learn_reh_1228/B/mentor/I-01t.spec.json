@@ -1,0 +1,204 @@
+{
+ "name": "I-01t",
+ "base_mesh": "human_study/al/meshes/cage_A_axial_mix_d0.800.npz",
+ "fabrication": "interleave",
+ "solid": {
+  "op": "union",
+  "of": [
+   {
+    "op": "union",
+    "of": [
+     {
+      "op": "intersect",
+      "of": [
+       {
+        "op": "subtract",
+        "a": {
+         "op": "ring",
+         "outer": 0.2,
+         "inner": 1.6
+        },
+        "b": {
+         "op": "intersect",
+         "of": [
+          {
+           "op": "band",
+           "axis": "x",
+           "lo": -9.0,
+           "hi": 0.0
+          },
+          {
+           "op": "band",
+           "axis": "y",
+           "lo": -2.0,
+           "hi": 2.0
+          }
+         ]
+        }
+       },
+       {
+        "op": "face",
+        "side": "both",
+        "lo": 0.3,
+        "hi": 99.0
+       }
+      ]
+     },
+     {
+      "op": "intersect",
+      "of": [
+       {
+        "op": "subtract",
+        "a": {
+         "op": "ring",
+         "outer": 0.0,
+         "inner": 1.8
+        },
+        "b": {
+         "op": "intersect",
+         "of": [
+          {
+           "op": "band",
+           "axis": "x",
+           "lo": -9.0,
+           "hi": 0.0
+          },
+          {
+           "op": "band",
+           "axis": "y",
+           "lo": -2.0,
+           "hi": 2.0
+          }
+         ]
+        }
+       },
+       {
+        "op": "face",
+        "side": "both",
+        "lo": 0.5,
+        "hi": 99.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "op": "union",
+    "of": [
+     {
+      "op": "intersect",
+      "of": [
+       {
+        "op": "subtract",
+        "a": {
+         "op": "ring",
+         "outer": 0.4,
+         "inner": 1.4
+        },
+        "b": {
+         "op": "intersect",
+         "of": [
+          {
+           "op": "band",
+           "axis": "x",
+           "lo": -9.0,
+           "hi": 0.0
+          },
+          {
+           "op": "band",
+           "axis": "y",
+           "lo": -2.0,
+           "hi": 2.0
+          }
+         ]
+        }
+       },
+       {
+        "op": "face",
+        "side": "both",
+        "lo": 0.0,
+        "hi": 0.3
+       }
+      ]
+     },
+     {
+      "op": "intersect",
+      "of": [
+       {
+        "op": "subtract",
+        "a": {
+         "op": "ring",
+         "outer": 0.6,
+         "inner": 1.2
+        },
+        "b": {
+         "op": "intersect",
+         "of": [
+          {
+           "op": "band",
+           "axis": "x",
+           "lo": -9.0,
+           "hi": 0.0
+          },
+          {
+           "op": "band",
+           "axis": "y",
+           "lo": -2.0,
+           "hi": 2.0
+          }
+         ]
+        }
+       },
+       {
+        "op": "face",
+        "side": "both",
+        "lo": 0.3,
+        "hi": 0.6
+       }
+      ]
+     },
+     {
+      "op": "intersect",
+      "of": [
+       {
+        "op": "subtract",
+        "a": {
+         "op": "ring",
+         "outer": 0.4,
+         "inner": 1.4
+        },
+        "b": {
+         "op": "intersect",
+         "of": [
+          {
+           "op": "band",
+           "axis": "x",
+           "lo": -9.0,
+           "hi": 0.0
+          },
+          {
+           "op": "band",
+           "axis": "y",
+           "lo": -2.0,
+           "hi": 2.0
+          }
+         ]
+        }
+       },
+       {
+        "op": "face",
+        "side": "both",
+        "lo": 0.6,
+        "hi": 0.9
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "phi": [],
+ "mechanism": "Ablation twin of I-01: same frame, grooves, window, outline and contact faces; the filling of the grooves up to the bone face is the hard material of the frame, so it cannot bulge or spread.",
+ "realisation": "Hard horseshoe frame, open at the rear. In its upper and lower face a groove with a narrow mouth and a wider bottom is filled with soft material; the soft belly alone touches the bone and stands 0.3 mm proud of the hard walls, with free space on both sides to spread into.",
+ "source": "arm B, idea I-01"
+}

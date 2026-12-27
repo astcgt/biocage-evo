@@ -1,0 +1,152 @@
+{
+ "written": "2026-12-28 06:14",
+ "what": "rehearsal of the learning step with the real role programs (amendment 2026-12-28b): a test batch of round 2 took the lessons table r1_b by hash, then the whole idea chain ran in one tmux session with no session input (ops/r2_idea_chain.sh). Not a round, not a result: nothing is simulated, no idea of this batch enters a real batch.",
+ "run": {
+  "started": "2026-12-28 05:40:53",
+  "ended": "2026-12-28 06:12:43",
+  "minutes": 32,
+  "role_processes": {
+   "naive": 10,
+   "tagger": 17,
+   "senior": 1,
+   "mentor": 1
+  },
+  "max_alive": 3,
+  "cost_usd": {
+   "total": 10.32,
+   "naive": 2.71,
+   "tagger": 0.12,
+   "senior": 2.04,
+   "mentor": 5.46,
+   "source": "result lines of the session logs (not tracked)"
+  }
+ },
+ "steps": {
+  "processes": 10,
+  "wrote_an_idea": 10,
+  "tagged": 10,
+  "clue_repeated": 0,
+  "not_isolated": 0,
+  "kept_by_the_cap": 7,
+  "cards": 7,
+  "cards_refutable": 7,
+  "specifications": 7,
+  "built_both_heights_with_twin": 7,
+  "candidates": 6,
+  "in_the_lot": 2
+ },
+ "distinct_tags": [
+  "curvature interlock",
+  "directional compliance",
+  "load-path steering",
+  "posterior lip or hook",
+  "wedge self-locking"
+ ],
+ "baseline_r1": {
+  "processes": 18,
+  "tagged": 15,
+  "not_isolated": 3,
+  "kept_by_the_cap": 6,
+  "cards": 6,
+  "specifications": 6,
+  "built_both_heights_with_twin": 6,
+  "candidates": 4,
+  "in_the_lot": 4,
+  "distinct_tags": 4,
+  "note": "r1 had one ideator kind and per_tag_cap 2 with 14 + 4 ideas; the two batches differ in size, kinds and lot size: no comparison is claimed"
+ },
+ "per_kind": [
+  {
+   "kind": "lay_medium",
+   "processes": 3,
+   "distinct_tags": [
+    "curvature interlock",
+    "directional compliance",
+    "wedge self-locking"
+   ],
+   "outside_the_crowded_tags": 2,
+   "clue_repeated": 0,
+   "kept_by_the_cap": 2,
+   "specifications": 2,
+   "candidates": 2,
+   "in_the_lot": 1
+  },
+  {
+   "kind": "lay_large",
+   "processes": 3,
+   "distinct_tags": [
+    "load-path steering",
+    "posterior lip or hook",
+    "wedge self-locking"
+   ],
+   "outside_the_crowded_tags": 2,
+   "clue_repeated": 0,
+   "kept_by_the_cap": 3,
+   "specifications": 3,
+   "candidates": 2,
+   "in_the_lot": 1
+  },
+  {
+   "kind": "lay_medium_no_slope",
+   "processes": 2,
+   "distinct_tags": [
+    "directional compliance",
+    "wedge self-locking"
+   ],
+   "outside_the_crowded_tags": 1,
+   "clue_repeated": 0,
+   "kept_by_the_cap": 1,
+   "specifications": 1,
+   "candidates": 1,
+   "in_the_lot": 0
+  },
+  {
+   "kind": "lay_medium_one_lesson",
+   "processes": 2,
+   "distinct_tags": [
+    "wedge self-locking"
+   ],
+   "outside_the_crowded_tags": 0,
+   "clue_repeated": 0,
+   "kept_by_the_cap": 1,
+   "specifications": 1,
+   "candidates": 1,
+   "in_the_lot": 0
+  }
+ ],
+ "informed_kind": {
+  "ideas": [
+   {
+    "idea_id": "I-04",
+    "clue": "refuted-02 (the line made from card B-03 of r1; found unsafe afterwards, amendment 2026-12-28c)",
+    "tag": "wedge self-locking"
+   },
+   {
+    "idea_id": "I-08",
+    "clue": "untried-02 (conforming seat was never proposed)",
+    "tag": "wedge self-locking"
+   }
+  ],
+  "what_was_seen": "both ideas of the informed kind propose the same mechanism: hard material bears only on the posterior half slope of the endplate hollow. It is the mechanism of card B-02 of r1 (refuted, decided) and of idea I-05 of this batch (an ignorant kind). Neither idea names its clue (0 clue words). Two ideas: no effect of a lesson can be read from this, in either direction."
+ },
+ "checks": {
+  "clue_words_in_ideas_of_the_informed_kind": 0,
+  "task_texts_of_the_three_ignorant_kinds_hold_no_clue": true,
+  "lesson_fields_only_in_the_ideator_record_not_in_the_idea_file": true,
+  "senior": "23 tool calls; none names a lessons or score file. The isolation step of the run said NOT PASSED for the senior: a false hit of the name pattern 'round2/learn' on the batch folder learn_reh_1228 (first record kept as B/isolation.first_run_false_hit_on_the_batch_name.json). Pattern corrected to 'results/round2/learn' (evo 2848f67); the step run again: 27 of 27 naive and tagger processes clean, senior and mentor 2 of 2, passed. The senior listed the batch folder (it saw the file name learn/lessons_taken.json, not its content) and read cap.json, isolation.json and config.json of the batch.",
+  "mentor": "39 tool calls; it opened the lessons page (Read of results/round2/learn/r1_b/lessons.md); 7 specifications, 0 rejections, 0 rejections citing an earlier result; 7 grammar requests; 1 of 7 specifications changed its tag in the rewrite (I-10: posterior lip or hook -> load-path steering; r1: 2 of 6).",
+  "task_text_of_the_first_ideator_kind_equals_the_task_text_of_r1_apart_from_the_cue": true
+ },
+ "loop_closed": "table reh_loop_1228 (batches r1 + this test batch; marked TEST; the unscored test batch gives process facts only) was taken by a second test configuration learn_reh_1228b (take only, no role process); a take by the real batch r1 was refused.",
+ "found_and_corrected": [
+  "false hit of the senior check on the batch name (corrected, see above)",
+  "grammar requests were counted by their whole text, so the same request worded differently in two batches was two rows: now one row per head phrase (amendment 2026-12-28d); r1 and this batch share 4 head phrases: mid-height primitive, surface offset relative to the endplate, automatic printing supports below a recessed frame, contact between parts of the cage"
+ ],
+ "limits": [
+  "8 + 2 ideas, 2 per kind: a test of the program steps, not of the quality of ideas",
+  "the table taken (r1_b) held one line that amendment 2026-12-28c later removed",
+  "the informed kind got 2 of the 15 lines",
+  "lot size 2 by the test configuration",
+  "the mentor of this batch read the lessons page, which lists the grammar requests of r1: equal head phrases in the two batches may be wording copied from the page, not a second independent request"
+ ]
+}

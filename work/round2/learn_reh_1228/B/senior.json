@@ -1,0 +1,158 @@
+{
+ "role": "senior",
+ "round": 2,
+ "batch": "learn_reh_1228",
+ "cards": [
+  {
+   "idea_id": "I-01",
+   "hypothesis": "If the soft bellies that bulge into the bone hollows are what holds the cage (M), then mu_req of the design is lower than that of its twin with hard bellies by more than 0.006.",
+   "ablation_twin": "Same horseshoe frame, grooves, window, outline and contact faces. ONE change (material only): the soft filling of the upper and lower grooves, up to the bone face, becomes the hard material of the frame, so it cannot bulge or spread.",
+   "primary_readout": "mu_req",
+   "predicted_direction": "lower",
+   "refutation": "M is refuted if the twin with hard bellies needs less friction. mu_req(design) - mu_req(twin) > +0.006 refutes M; < -0.006 confirms M; |difference| <= 0.006, or a run not computable, is inconclusive and may not be reported as support. mu_req = the maximum over the windows of the tied screening at the 0.5 mm height, design and twin through the same screening pass.",
+   "learnt_if_confirmed": "A soft, deformable seat in the hollow lowers the friction needed; thickness and softness of the belly are worth a parameter study.",
+   "learnt_if_refuted": "Softness of the seat does not help fixation; a hard face that follows the bone holds better.",
+   "premise_and_limits": "The card tests the deforming belly, NOT the climb out of a hollow: grammar v0 faces always follow the endplate, so design and twin are both seated. A twin that leaves the hollow unfilled was considered and not used: inside the horseshoe 99 % of the C4 columns lie more than one 0.2 mm layer deep in the hollow, so that twin would lose nearly all its C4 contact (work/agents/senior/sites_reh_1228.txt). The hollow has no rear wall under the horseshoe (3 % of the columns push forward, mean -0.097) but does push back sideways (mean +0.107 toward the midline). Do not word a confirmation as 'the cage must climb out backward'. The take-over by the hard frame cannot be modelled: a recessed hard face has no contact surface.",
+   "secondary_readouts_not_deciding": [
+    "mu_req of the extension and flexion windows alone, design and twin (same tied runs, no extra cost)",
+    "posterior translation in extension (design only)",
+    "translation in flexion (design only)",
+    "required interface shear (design only)"
+   ]
+  },
+  {
+   "idea_id": "I-02",
+   "hypothesis": "If the outward-leaning struts turn a push on the base into extra normal force (M), then mu_req of the design is lower than that of its twin with upright struts by more than 0.006.",
+   "ablation_twin": "Same base frame, shoes (same size, same place on the C3 face), soft joints, soft sleeves and materials. ONE change: all four struts stand upright (lean 0 deg), each strut foot directly under its shoe. Move only the foot and the strut body; keep strut thickness and height.",
+   "primary_readout": "mu_req",
+   "predicted_direction": "lower",
+   "refutation": "M is refuted if the upright struts need less friction than the leaning ones. mu_req(design) - mu_req(twin) > +0.006 refutes M; < -0.006 confirms M; |difference| <= 0.006, or a run not computable, is inconclusive and may not be reported as support. mu_req = the maximum over the windows of the tied screening at the 0.5 mm height, design and twin through the same screening pass.",
+   "learnt_if_confirmed": "Outward strut lean lowers the friction needed, so lean angle is a usable design variable.",
+   "learnt_if_refuted": "Outward lean does not tighten the cage in this segment; any benefit of the idea comes from the shoes, base or soft joints.",
+   "premise_and_limits": "Resolution: a strut about 2.5 mm high at 6 deg is offset by 1.3 lattice columns of 0.2 mm (work/agents/senior/sites_reh_1228.txt). The mentor should state the realised lean of every strut; if it rounds to 0 the card is void. In the tied run the faces are glued, so real locking is not seen, only a change of normal force and shear. Own reasoning, not simulated: front and rear struts lean in opposite directions, so a push loads one pair and unloads the other, and the gain in total normal force may largely cancel; an inconclusive outcome is a real risk. In all 15 archive designs at 0.5 mm with a value, lateral bending sets mu_req (median 0.138, against 0.022 flexion and 0.014 extension; work/agents/senior/geom_slope.out, frozen baseline table), so the sideways part of the lean matters most for the primary read-out.",
+   "secondary_readouts_not_deciding": [
+    "mu_req of the extension and flexion windows alone, design and twin (same tied runs, no extra cost)",
+    "posterior translation in extension (design only)",
+    "translation in flexion (design only)",
+    "required interface shear (design only)"
+   ]
+  },
+  {
+   "idea_id": "I-03",
+   "hypothesis": "If the leaning soft fins straighten and press harder on the bone when the cage starts to slide (M), then mu_req of the design is lower than that of its twin with upright fins by more than 0.006.",
+   "ablation_twin": "Same ring, posts, window, hard stop and materials; same number, thickness, height and rows of fins, with every fin tip on the same patch of bone. ONE change: all fins, including the front row, stand upright (lean 0 deg): the root and its slot move directly under / over the tip.",
+   "primary_readout": "mu_req",
+   "predicted_direction": "lower",
+   "refutation": "M is refuted if the upright fins need less friction than the leaning ones. mu_req(design) - mu_req(twin) > +0.006 refutes M; < -0.006 confirms M; |difference| <= 0.006, or a run not computable, is inconclusive and may not be reported as support. mu_req = the maximum over the windows of the tied screening at the 0.5 mm height, design and twin through the same screening pass.",
+   "learnt_if_confirmed": "Fin lean lowers the friction needed: directional soft fins are worth tuning (angle, length, share of rows facing back).",
+   "learnt_if_refuted": "Fin lean does not add holding force in this segment; upright soft ribs hold better.",
+   "premise_and_limits": "Literature: Lee, Fearing & Komvopoulos 2008, Appl. Phys. Lett. 93:191910, doi 10.1063/1.3006334 (full text read; stiff polypropylene microfibres at 45 deg on glass): pushed in the direction that straightens the fibres, they gave a high normal force and a friction coefficient of 1.1 when the gap was held fixed, but only 0.1 N/cm2 of shear with no applied normal force. So M needs a gap that is held; no value for soft PLCL fins on an endplate was found. Resolution: a 0.4 mm fin at 40 deg is offset by 1.7 columns, a 0.8 mm fin by 3.4 (work/agents/senior/sites_reh_1228.txt); the mentor should state the realised lean. The tied run has glued tips: grip on bone roughness and one-way sliding are not modelled, M shows only as extra normal force. The front row leans the other way and works against the rear rows in this read-out. The hard stop between the fins gets no contact surface in grammar v0. In all 15 archive designs at 0.5 mm with a value, lateral bending sets mu_req (median 0.138, against 0.022 flexion and 0.014 extension; work/agents/senior/geom_slope.out, frozen baseline table). The same change is tested in I-09.",
+   "secondary_readouts_not_deciding": [
+    "mu_req of the extension and flexion windows alone, design and twin (same tied runs, no extra cost)",
+    "posterior translation in extension (design only)",
+    "translation in flexion (design only)",
+    "required interface shear (design only)"
+   ]
+  },
+  {
+   "idea_id": "I-04",
+   "hypothesis": "If letting the hard material bear only on the two rear pads, with the front yielding, makes the squeeze push the cage less backward (M), then mu_req of the design is lower than that of its twin that also bears hard at the front by more than 0.006.",
+   "ablation_twin": "Same outline, ribs, membrane, window, rear pads and materials. ONE change (material only): the soft cover (about 0.5 mm) on the upper and lower faces of the front head and front ribs becomes hard, so the front bears on both bones like the rear pads.",
+   "primary_readout": "mu_req",
+   "predicted_direction": "lower",
+   "refutation": "M is refuted if the twin with hard front bearing needs less friction. mu_req(design) - mu_req(twin) > +0.006 refutes M; < -0.006 confirms M; |difference| <= 0.006, or a run not computable, is inconclusive and may not be reported as support. mu_req = the maximum over the windows of the tied screening at the 0.5 mm height, design and twin through the same screening pass.",
+   "learnt_if_confirmed": "Keeping hard bearing off the steep front slope lowers the friction needed: the place of hard bearing is a fixation lever.",
+   "learnt_if_refuted": "Keeping hard bearing off the front does not help; the longer front-to-back support of the twin matters more.",
+   "premise_and_limits": "In the lattice the two bone faces together push the cage backward: only 7.3 % of the columns in the rear third push it forward (C3 face alone 46 %, C4 face alone 1 %; work/agents/senior/sites_reh_1228.txt). So the forward push the idea expects is absent under its pads (net -0.060); C3 alone is close to level there (-0.026) and C4 cancels it (-0.093). The card tests the weaker form, less backward push: -0.060 for rear pads alone against about -0.101 with the front head bearing too. Moving the pads to the front sides was considered as the twin and not used: the net slope there is the same (-0.058), so it could not decide anything (work/agents/senior/sites_reh_1228.txt). A confirmation must not be worded as 'the bone pushes the cage forward'. In all 15 archive designs at 0.5 mm with a value, lateral bending sets mu_req (median 0.138, against 0.022 flexion and 0.014 extension; work/agents/senior/geom_slope.out, frozen baseline table), while M acts front to back.",
+   "secondary_readouts_not_deciding": [
+    "mu_req of the extension and flexion windows alone, design and twin (same tied runs, no extra cost)",
+    "posterior translation in extension (design only)",
+    "translation in flexion (design only)",
+    "required interface shear (design only)"
+   ]
+  },
+  {
+   "idea_id": "I-06",
+   "hypothesis": "If hard rear feet and soft front pads steer the load to the rear and so reduce the backward push (M), then mu_req of the design is lower than that of its twin with equally stiff front and rear by more than 0.006.",
+   "ablation_twin": "Same ring, feet, cups, pad outlines, window and materials. ONE change (material only): the front pads become hard except for the outermost 0.4 mm soft film, i.e. the same build as the rear feet, so the load is no longer steered by stiffness.",
+   "primary_readout": "mu_req",
+   "predicted_direction": "lower",
+   "refutation": "M is refuted if the twin with stiff front pads needs less friction. mu_req(design) - mu_req(twin) > +0.006 refutes M; < -0.006 confirms M; |difference| <= 0.006, or a run not computable, is inconclusive and may not be reported as support. mu_req = the maximum over the windows of the tied screening at the 0.5 mm height, design and twin through the same screening pass.",
+   "learnt_if_confirmed": "Steering the load to the rear by stiffness lowers the friction needed, independent of any locking slope.",
+   "learnt_if_refuted": "Steering the load to the rear does not help; equal stiffness front and rear holds better.",
+   "premise_and_limits": "In the lattice the two bone faces together push the cage backward: only 7.3 % of the columns in the rear third push it forward (C3 face alone 46 %, C4 face alone 1 %; work/agents/senior/sites_reh_1228.txt). The idea names its own premise test (a rear slope that pushes forward under the feet): on this lattice it fails for the two faces together (net -0.050 under the rear feet, 7 % of the columns forward) and holds only weakly on C3 (+0.013). Expected geometric contrast is small: -0.055 at an 80 % rear share against -0.059 for equal stiffness, i.e. about 0.004, below the floor of 0.006 (work/agents/senior/sites_reh_1228.txt); an inconclusive outcome is likely unless the shift of load under bending adds to it. The mentor should state the realised place of the front pads and the net slope under them. In all 15 archive designs at 0.5 mm with a value, lateral bending sets mu_req (median 0.138, against 0.022 flexion and 0.014 extension; work/agents/senior/geom_slope.out, frozen baseline table), while M acts front to back.",
+   "secondary_readouts_not_deciding": [
+    "mu_req of the extension and flexion windows alone, design and twin (same tied runs, no extra cost)",
+    "posterior translation in extension (design only)",
+    "translation in flexion (design only)",
+    "required interface shear (design only)"
+   ]
+  },
+  {
+   "idea_id": "I-09",
+   "hypothesis": "If soft fins that all lean backward act as a one-way brake by straightening under a backward push (M), then mu_req of the design is lower than that of its twin with upright fins by more than 0.006.",
+   "ablation_twin": "Same frame, side rails, window and materials; same number, thickness and height of fins, with every fin tip on the same patch of bone. ONE change: the fins stand upright (lean 0 deg): the root and its slot move directly under / over the tip.",
+   "primary_readout": "mu_req",
+   "predicted_direction": "lower",
+   "refutation": "M is refuted if the upright fins need less friction than the backward-leaning ones. mu_req(design) - mu_req(twin) > +0.006 refutes M; < -0.006 confirms M; |difference| <= 0.006, or a run not computable, is inconclusive and may not be reported as support. mu_req = the maximum over the windows of the tied screening at the 0.5 mm height, design and twin through the same screening pass.",
+   "learnt_if_confirmed": "A uniform backward lean lowers the friction needed, although it can only act against backward motion.",
+   "learnt_if_refuted": "A uniform backward lean gives no net holding force in this segment, or costs more in other directions than it gains backward.",
+   "premise_and_limits": "Literature: Lee, Fearing & Komvopoulos 2008, Appl. Phys. Lett. 93:191910, doi 10.1063/1.3006334 (full text read; stiff polypropylene microfibres at 45 deg on glass): pushed in the direction that straightens the fibres, they gave a high normal force and a friction coefficient of 1.1 when the gap was held fixed, but only 0.1 N/cm2 of shear with no applied normal force. So M needs a gap that is held; no value for soft PLCL fins on an endplate was found. Resolution: a 0.5 mm fin at 30 deg is offset by 1.4 columns, a 1.0 mm fin by 2.9 (work/agents/senior/sites_reh_1228.txt); the mentor should state the realised lean. The tied run has glued tips, so hooking on roughness and the difference between backward and forward sliding are not modelled. In all 15 archive designs at 0.5 mm with a value, lateral bending sets mu_req (median 0.138, against 0.022 flexion and 0.014 extension; work/agents/senior/geom_slope.out, frozen baseline table), and a front-to-back lean does not act there, so an inconclusive primary outcome is likely; the extension and flexion windows show the effect if there is one. Same change as in I-03; here all fins lean one way, so no row works against another.",
+   "secondary_readouts_not_deciding": [
+    "mu_req of the extension and flexion windows alone, design and twin (same tied runs, no extra cost)",
+    "posterior translation in extension (design only)",
+    "translation in flexion (design only)",
+    "required interface shear (design only)"
+   ]
+  },
+  {
+   "idea_id": "I-10",
+   "hypothesis": "If the pivot placed towards the rear forces twice the front load onto the rear jaw and so reduces the backward push (M), then mu_req of the design is lower than that of its twin with a centred pivot by more than 0.006.",
+   "ablation_twin": "Same arms, jaw, handle, soft spring strip, overload stop, window and materials; pivots of the same size and shape. ONE change: both pivots move forward to the middle between the front and rear contact lines (lever ratio 1:1 instead of 2:1), about 1.1 mm on this lattice, from x about -0.8 to +0.3 mm relative to the footprint centre. The mentor should recompute both positions from the realised contact lines.",
+   "primary_readout": "mu_req",
+   "predicted_direction": "lower",
+   "refutation": "M is refuted if the twin with the centred pivot needs less friction. mu_req(design) - mu_req(twin) > +0.006 refutes M; < -0.006 confirms M; |difference| <= 0.006, or a run not computable, is inconclusive and may not be reported as support. mu_req = the maximum over the windows of the tied screening at the 0.5 mm height, design and twin through the same screening pass.",
+   "learnt_if_confirmed": "Pivot position controls the friction needed through the front / rear load share: the lever is a usable design variable.",
+   "learnt_if_refuted": "The rearward pivot does not help; load share is not set by the lever here, or a rear share is not favourable.",
+   "premise_and_limits": "In the lattice the two bone faces together push the cage backward: only 7.3 % of the columns in the rear third push it forward (C3 face alone 46 %, C4 face alone 1 %; work/agents/senior/sites_reh_1228.txt). The idea needs a rear slope that pushes forward; under the jaw the net value is -0.043 (C3 +0.017, C4 -0.103), so cancelling the front push is not possible here, only reducing it: -0.063 at a 2/3 rear share against -0.073 at 1/2, about 0.010 if the lever works fully (work/agents/senior/sites_reh_1228.txt). Locking the lever by a hard front strip was considered as the twin and not used: it changes front stiffness as well as the lever ratio. The 0.1 mm recess of the arms is below the 0.2 mm lattice, and a recessed middle gets no contact surface in grammar v0, so 'the middle takes over at high load' is not modelled. In all 15 archive designs at 0.5 mm with a value, lateral bending sets mu_req (median 0.138, against 0.022 flexion and 0.014 extension; work/agents/senior/geom_slope.out, frozen baseline table), while M acts front to back.",
+   "secondary_readouts_not_deciding": [
+    "mu_req of the extension and flexion windows alone, design and twin (same tied runs, no extra cost)",
+    "posterior translation in extension (design only)",
+    "translation in flexion (design only)",
+    "required interface shear (design only)"
+   ]
+  }
+ ],
+ "change_requests": [
+  {
+   "owner": "integrator",
+   "severity": "major",
+   "change": "Beside the coded outcome of every card, print mu_req per window for design and twin. The outcome rule stays as registered (maximum over the windows).",
+   "reason": "Five of the seven mechanisms (I-03, I-04, I-06, I-09, I-10) act mainly front to back, while lateral bending set the maximum in all 15 archive designs at 0.5 mm; without the per-window values an inconclusive card teaches nothing.",
+   "evidence": "work/agents/senior/geom_slope.out (archive d 0.45-0.55, n 15: LB_left 9, LB_right 6); per-window columns exist in results/method/mu_req_field.csv"
+  },
+  {
+   "owner": "integrator",
+   "severity": "major",
+   "change": "If I-03 and I-09 are both built, report them as two tests of one mechanism (fin lean), not as two mechanisms.",
+   "reason": "both cards remove the same thing, the lean of soft fins",
+   "evidence": "ideas I-03 and I-09, mechanism_one_sentence"
+  },
+  {
+   "owner": "integrator",
+   "severity": "major",
+   "change": "When I-01, I-04, I-06 or I-10 is reported, state the measured slope and do not word a confirmation as locking behind a rear slope or rim.",
+   "reason": "these ideas assume bone that pushes the cage forward at the rear; the two faces together do not",
+   "evidence": "work/agents/senior/sites_reh_1228.txt (script sites_reh_1228.py, base mesh cage_A_axial_mix_d0.500.npz)"
+  },
+  {
+   "owner": "integrator",
+   "severity": "minor",
+   "change": "Keep outcome tallies of earlier batches out of commit subjects and of the amendments the senior may open, or start the senior without the recent-commit list.",
+   "reason": "the senior is meant to be blind to earlier outcomes; see blindness_note",
+   "evidence": "commit a1dc0e9 (subject line); results/round2/prereg_amendment_2026-12-28a.json, measures_fixed_in_advance/no_claim"
+  }
+ ],
+ "blindness_note": "Seen before writing, not looked for: the outcome tally of the four cards of batch r1 (0 confirmed, 2 refuted, 2 inconclusive) in the recent-commit list shown at session start, and in the text of the pre-registration amendments that r1 had no design of class PASS and one cage translation (p156 flexion, 0.942 mm). No outcome was linked to a mechanism or idea. No lessons file, score file or other arm's proposal was opened. Not read, because they may hold results newer than the pre-registration: results/gpufe_verify/VERIFICATION.md, the round digest, the body of docs/DECISIONS.md; docs/METHODS_COMPARISON.md was also not read. Also seen: the mechanism tags in B/cap.json.",
+ "summary_zh": "七個點子各寫了一張實驗卡。每張卡都拿「原設計」和「只拿掉關鍵機制的對照設計」相比，看哪一個需要的摩擦係數較低。比較在鬆弛高度（比天然椎間盤高 0.5 毫米）進行。差距超過 0.006 才算數：原設計較低是支持，對照設計較低是推翻，差距太小就是沒有結論。\n對照設計的唯一改動：I-01 把鼓進骨面的軟肚改成硬料；I-02 把外斜的四根撐塊改成直立；I-03 和 I-09 把斜的軟鰭片改成直立；I-04 把前段的軟覆層改成硬料，使前段也承重；I-06 把前方軟墊改成和後腳一樣硬；I-10 把偏後的支點移到前後接觸線的正中間。\n有四件事要先知道。\n第一，I-04、I-06、I-10 都期待後段骨面把支架往前推，但在目前的骨頭模型上，上下兩面骨頭合起來，後三分之一只有約 7% 的位置會往前推。這三張卡只能測「往後推的力有沒有變小」，即使結果支持，也不能說成「骨頭把支架往前推」或「卡在後坡」。\n第二，過去的設計在這個高度，需要最大摩擦係數的動作都是側彎，而 I-03、I-04、I-06、I-09、I-10 的機制主要作用在前後方向，所以很可能沒有結論。I-06 依骨面斜度估計的差距只有約 0.004，低於 0.006 的門檻。建議報告時一併列出前彎和後仰各自的數值，判定規則不變。\n第三，模擬把支架和骨面黏在一起計算，看不到鰭片勾住粗糙骨面，也看不到撐塊真正鎖死，只看得到壓力是否增加。I-01 的卡只能測軟料有沒有幫助，不能測「爬出凹坑」，因為原設計和對照設計的表面都貼著骨面。\n第四，I-02、I-03、I-09 的傾斜量只有大約一到三個 0.2 毫米的格子，建模後要確認傾斜真的存在，否則原設計和對照設計會相同。I-03 和 I-09 測的是同一個機制，不能算成兩個獨立的證據。\n另外要說明：寫卡之前，提交紀錄和預先註冊的補充文件裡出現了上一批四張卡的總計（0 張支持、2 張推翻、2 張沒有結論），但沒有寫明是哪一種機制。以上都是模擬之前的預測，斜度數字是幾何估算，不是模擬結果。"
+}

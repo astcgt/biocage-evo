@@ -1,0 +1,60 @@
+{
+ "name": "I-06t",
+ "spec_sha256": "e6a75badb8c0992dcd025c6bda1b5e9cbd0d1e80d704161dc43afec0cfcfc515",
+ "built": true,
+ "checks": {
+  "S3_one_part": {
+   "ok": true,
+   "islands_removed": 0,
+   "changed_fraction": 0.0
+  },
+  "S4_void": {
+   "ok": true,
+   "void_fraction_through_both_endplates": 0.6269,
+   "void_face_fraction_top": 0.6833,
+   "void_face_fraction_bottom": 0.6833,
+   "min_face_fraction_provisional": 0.25,
+   "void_fraction_volume": 0.6327,
+   "void_fraction_projected": 0.4141,
+   "void_regions_touching_both_endplates": 1
+  },
+  "S5_min_feature": {
+   "ok": true,
+   "thin_elements": 112,
+   "fraction": 0.0056,
+   "tolerance": 0.02
+  },
+  "S5_overhang": {
+   "ok": true,
+   "unsupported_elements": 80,
+   "bridged_elements": 150,
+   "max_bridge_mm": 2.0,
+   "fraction": 0.004,
+   "tolerance": 0.005
+  },
+  "C1_touches_both_endplates": {
+   "ok": true,
+   "top_columns": 732,
+   "bottom_columns": 732
+  },
+  "C2_no_contact_over_void": {
+   "ok": true,
+   "quads": 0
+  },
+  "C3_recessed_columns": {
+   "ok": true,
+   "warning": true,
+   "columns": 622
+  },
+  "repair_limit": {
+   "ok": true,
+   "limit": 0.02
+  }
+ },
+ "log": [],
+ "n_solid": 20144,
+ "mean_phi": 0.8533,
+ "hard_fraction": 0.8533,
+ "mechanism": "Ablation twin of I-06: same ring, feet, cups, pad outlines and window; the front pads are hard except for the outermost 0.4 mm soft film, the same build as the rear feet, so front and rear are equally stiff.",
+ "source": "arm B, idea I-06"
+}
