@@ -1,0 +1,103 @@
+{
+ "amends": [
+  "results/round2/prereg.json",
+  "results/round2/prereg_amendment_2026-11-18a.json",
+  "results/round2/prereg_amendment_2026-11-18b.json",
+  "results/round2/prereg_amendment_2026-11-18c.json",
+  "results/round2/prereg_amendment_2026-11-22a.json",
+  "results/round2/prereg_amendment_2026-12-23a.json",
+  "results/round2/prereg_amendment_2026-12-23b.json",
+  "results/round2/prereg_amendment_2026-12-23c.json",
+  "results/round2/prereg_amendment_2026-12-23d.json",
+  "results/round2/prereg_amendment_2026-12-23e.json",
+  "results/round2/prereg_amendment_2026-12-23f.json",
+  "results/round2/prereg_amendment_2026-12-25a.json",
+  "results/round2/prereg_amendment_2026-12-25b.json",
+  "results/round2/prereg_amendment_2026-12-25c.json",
+  "results/round2/prereg_amendment_2026-12-25d.json",
+  "results/round2/prereg_amendment_2026-12-25e.json",
+  "results/round2/prereg_amendment_2026-12-28a.json",
+  "results/round2/prereg_amendment_2026-12-28b.json",
+  "results/round2/prereg_amendment_2026-12-28c.json",
+  "results/round2/prereg_amendment_2026-12-28d.json"
+ ],
+ "amends_sha256": {
+  "results/round2/prereg.json": "4359a4f751d394aab7cb00af0f38aae3d000cabfc32f598e4a12a4bd3a7ae432",
+  "results/round2/prereg_amendment_2026-11-18a.json": "b4bf9957138a685a38f295c4acb95eeda318aaa84d40ae6a12a8ca3e2e4dbeda",
+  "results/round2/prereg_amendment_2026-11-18b.json": "075ab977ecf418abbb270aea8bff4060fbaa7be1fa78c560eff4191be01c6da0",
+  "results/round2/prereg_amendment_2026-11-18c.json": "e8be3881274a0f7d5fed5af064350936882d44afb90748d6fbc82868faddbacc",
+  "results/round2/prereg_amendment_2026-11-22a.json": "15bacb6eafe937e095304bfc959839e210b5645bfdec3c2263d8bed6e7463f44",
+  "results/round2/prereg_amendment_2026-12-23a.json": "0049ffaed7b04c727022fc3bc753822547c0be8f2a74a518dd4e1a89b8927887",
+  "results/round2/prereg_amendment_2026-12-23b.json": "f965014701cf5efd48c68c00c619ebc41c793d4d628525d69f09253f24a72ba7",
+  "results/round2/prereg_amendment_2026-12-23c.json": "7393614dd5a60f43ab1e577cea21c675c9e2d87a6400226b26bef10ad62cc13b",
+  "results/round2/prereg_amendment_2026-12-23d.json": "5bb87ef81db48ff0bd7b105be38ec3644af9e66b95f053c862f8e4c0614cddef",
+  "results/round2/prereg_amendment_2026-12-23e.json": "6ebd5cc9fc4d55ae15b0e8f0350d63ad758c29f1e563f8182550adc36e557e09",
+  "results/round2/prereg_amendment_2026-12-23f.json": "d667233b3cef4a8c805d8dbd11aedf0c2457e05df000414d17cbe88522e571ad",
+  "results/round2/prereg_amendment_2026-12-25a.json": "2559fe65d75efe490d6f308788fd934c8213d0403109694d6951bae60fd39ce2",
+  "results/round2/prereg_amendment_2026-12-25b.json": "7eabb26f14f1437ec721e8d677cde6b69ba311d8c41eae5d03a2d5e99bbddf13",
+  "results/round2/prereg_amendment_2026-12-25c.json": "c348088165e41301dc243c4f9dfec5f7b75493316dab1aff69c06cb27905cfa2",
+  "results/round2/prereg_amendment_2026-12-25d.json": "2d1c1d0bc570bd480ac46935edfe9cd74c012b18333700119f60d7dc443aa172",
+  "results/round2/prereg_amendment_2026-12-25e.json": "ad6c2b065d6fa82c5875ae749e902a056f9ace54e828721468ab4a1fd6ebc8b5",
+  "results/round2/prereg_amendment_2026-12-28a.json": "21af37907add75805e109213f23a961c6c41006f9d09df535fa486fe58d30469",
+  "results/round2/prereg_amendment_2026-12-28b.json": "c8a1f9374c444505c0dc5661d2cf65d09e562277809e4bb1eb610c28a7e12283",
+  "results/round2/prereg_amendment_2026-12-28c.json": "24559e0c838ff46b1f436abc75e51193cef4e4c19d1833f63a93fc350b3a347e",
+  "results/round2/prereg_amendment_2026-12-28d.json": "76302dd0a4580231d9e86ac9878afe19ba42ef7174fb4a6004fb51d9b8914f45"
+ },
+ "dated": "2026-12-28 06:37",
+ "status": "written after the rehearsal of the learning step (test batch learn_reh_1228) and after amendment 2026-12-28d, before any real batch of round 2. It corrects one sentence of amendment 2026-12-28d, records what the rehearsal's senior was shown, and fixes the rules that follow. The program changes named here were written before this file was committed and are committed with it; the lessons table r1_e and the second rehearsal come after that commit. No real batch has taken a lessons table.",
+ "finding": {
+  "what": "the senior of the rehearsal was shown results of batch r1 before it wrote its cards, in two ways",
+  "way_1": "the subjects of the five newest commits are given to a role process that starts inside the repository, at its start, before any tool call and outside its session log. One subject (commit a1dc0e9) held the count of the card outcomes of batch r1. Source: the senior's own note (blindness_note in work/round2/learn_reh_1228/B/senior.json) and its change request in the same file. No check of a session log can see this.",
+  "way_2": "the senior listed the amendments with a pattern of file names and printed their text; the amendments of 2026-12-28 (a and b at that time) say that batch r1 had no design of class PASS and name one cage translation. The check of amendment 2026-12-28b reads the names in tool inputs only and did not see the pattern.",
+  "what_was_not_shown": "no outcome of a card was linked to a mechanism or an idea (the senior's note; a search of its 23 tool results, 224621 characters, for the card numbers and outcome words of batch r1 found none). No lessons file and no score file was opened.",
+  "effect": "the 7 cards of the rehearsal were written by a senior that knew the count of earlier outcomes. The rehearsal is a test batch: none of its cards is scored and nothing of it enters a claim. No real batch is affected: the same checks on the session log of the senior of batch r1 give 0 findings (there was no scored batch before r1)."
+ },
+ "correction_of_amendment_2026_12_28d": "the sentence leak_check_result of amendment 2026-12-28d ('no leak was found') is wrong for the senior. It stands for the ideators, the tagger and the mentor as written there. For the senior the right sentence is the finding of this amendment. Cause of the error: the check read tool inputs by name, and the result was reported without reading the senior's own note.",
+ "rules": {
+  "role_command_line": "the last settings item of the role command line must hold includeGitInstructions = false beside the empty adviser key; ops/r2_ideation.py refuses a command line without it (commit_list_off). Tested 2026-12-28 06:2x with three processes of the small tier started in this repository: without the key the process copied the first commit subject of the list; with the key in the settings item, and also with the matching environment variable, it saw no list.",
+  "pages_closed_to_the_senior": [
+   "every pre-registration amendment dated 2026-12-28 or later (from that day on an amendment may quote a result of a scored batch)",
+   "results/round2/*CONCLUSION_AUDIT*.md",
+   "results/round2/learn/ (lessons tables)",
+   "REHEARSAL_SUMMARY.json and chain_yield.json of any batch",
+   "the score files of any batch (cards_scored.json, arms.json, novelty.json, readout.json, checks.json)",
+   "the rows of round-2 cases in results/method/mu_req_field.csv: the senior uses the copy of the table from before the pre-registration (commit 104597a)"
+  ],
+  "senior_task_text": "the start text of the senior names these pages and says that its session log is checked (senior() in ops/r2_ideation.py). roles/prompts/senior.md is not changed.",
+  "checks_on_the_session_log": [
+   "a tool input that names a closed page or a score file (amendment 2026-12-28b; the list of names is longer now)",
+   "a tool result that holds a piece of 40 characters of the text of a closed page, however the page was reached; pieces that a file the senior may read holds too, pieces from the ideas, the cap record and the tags of the batch itself, and bare file paths are not counted",
+   "a tool result that holds a table row that starts with the case id of a round-2 case of another batch",
+   "a tool result that holds both numbers of a scored card of another real batch"
+  ],
+  "what_a_finding_means": "the findings are written to B/senior.process.json when the senior ends and to B/isolation.json; the isolation step of the batch is NOT PASSED. The batch goes on: the senior is not started a second time (one start per step), and its cards were still written before any simulation of their own designs. Every lessons page made from that batch says that its senior was shown earlier results, and the card counts of that batch are reported with that mark.",
+  "limits_of_the_checks": "a result told in other words and without its numbers is not caught; what a process is given at its start is not in its log (the settings key is the guard there, and it is checked on the command line, not on the process); the senior still works inside the repository and can reach any file.",
+  "commit_subjects": "a commit subject of this line holds no count of outcomes of a scored batch from now on (a habit, not checked by a program; the settings key is the guard).",
+  "cues": "the list of analogy cues has 28 entries (6 added): a batch of four ideator kinds asks 20 ideas and up to 4 replacements, and the 22 cues would have stopped the cap step after 20 paid ideators. The ideation step refuses before the first ideator when the ideas and replacements of a configuration need more cues than it holds. Cues and their order are not fixed by the pre-registration; batch r1 and the rehearsals keep the lists of their configurations.",
+  "lessons_page": "rule 2026-12-28e of ops/r2_learn.py: (1) every card result lists the screening set of the design and of the twin (first part of the source column of the table the score read) and says whether they are the same, as amendment 2026-12-28c promised; a card whose sets differ still gives a lesson line when its sign is decided; (2) the table per mechanism tag counts the cards a second time with lower bounds respected (confirmed / refuted / not decided) beside the count of the stored score; (3) a batch whose senior was shown earlier results is named on the page."
+ },
+ "table_for_the_first_real_batch": "results/round2/learn/r1_e (rule 2026-12-28e; made after this file is committed). It takes the place of r1_d, which amendment 2026-12-28d named: r1_d lacks the screening sets and counts card B-03 as refuted in its table per tag. Tables r1_final, r1_b, r1_c, r1_d, reh_loop_1228 and reh_loop_1228d are not taken by a real batch.",
+ "second_rehearsal": {
+  "batch": "learn_reh_1228e: a test batch with the configuration of round 2, 4 ideas (one of each ideator kind), up to 1 replacement, at most 2 ideas per tag, a lot of 2; it takes the table r1_e; started with ops/r2_idea_chain.sh, real role processes, no simulation",
+  "why": "the first rehearsal showed that the chain runs; it also showed the leak. The changes of this amendment touch the start of every role process (settings key), the start text of the senior, the cue list and the page the mentor reads.",
+  "checks_named_before_the_start": [
+   "the chain ends without an input from a session",
+   "the checks on the senior's session log give 0 findings, and the senior's own output names no result of an earlier batch",
+   "every role process is of one tier (isolation step) and the naive and tagger processes are clean",
+   "the mentor opened the page of r1_e",
+   "the count per step is written (descriptive)"
+  ],
+  "if_a_check_fails": "the finding is recorded and corrected before a real batch is configured; the rehearsal is not repeated with the same batch name"
+ },
+ "no_claim": [
+  "no effect of a lesson on ideas is claimed from a rehearsal (4 ideas, one of the informed kind)",
+  "the checks show what the senior's tools gave back; they do not show what the senior knew"
+ ],
+ "not_changed": [
+  "who sees a lesson",
+  "the lesson-line templates",
+  "the card rule and the novelty rule of amendment 2026-12-28c",
+  "roles/prompts/senior.md",
+  "batch r1 and its stored score"
+ ]
+}

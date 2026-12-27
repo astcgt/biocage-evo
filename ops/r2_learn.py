@@ -29,7 +29,7 @@ import numpy as np
 
 EVO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(EVO, 'ops'))
-RULE = '2026-12-28d'
+RULE = '2026-12-28e'
 INFORMED_KIND = 'lay_medium_one_lesson'
 CROWDED_MIN, CROWDED_SHARE = 3, 1.0 / 3.0            # a tag is "crowded" when at least 3 ideas and at least one third of the tagged ideas of the real batches carry it
 LINE_TYPES = ('confirmed', 'refuted', 'untried', 'rule', 'crowded')      # the types take turns in this order; inside a type the order is drawn by the seed of the batch that takes the table
@@ -90,7 +90,19 @@ def process_facts(b):
                 tag_changed_by_the_rewrite=drift, compiler_refusals=refused,
                 compiled=[dict(idea_id=r['idea_id'], built_both_heights=r.get('built_both_heights'), twin_built=r.get('twin_built'), mechanism_kept=r.get('mechanism_kept'), candidate=r.get('candidate'), beyond_floor=r.get('beyond_floor')) for r in comp],
                 lot=dict(kept=lot.get('kept', []), not_candidates=lot.get('not_candidates', {}), not_selected_by_draw=lot.get('not_selected_by_draw', [])),
-                audit_lane=dict(drawn=au.get('drawn'), built_both_heights=au.get('built_both_heights'), why=au.get('why')))
+                audit_lane=dict(drawn=au.get('drawn'), built_both_heights=au.get('built_both_heights'), why=au.get('why')), senior_shown_earlier_results=senior_mark(b))
+
+
+def senior_mark(b):
+    """what the senior of a batch was shown of earlier results, read from its session log by the checks of the ideation program (amendment 2026-12-28e):
+    a list of findings (empty = none found), or None when there is no log to read. A card of a batch with findings is a prediction made with that knowledge."""
+    import r2_ideation as I
+    f = os.path.join(bdir(b), 'B/senior.process.json')
+    if not os.path.exists(f): return None
+    log = os.path.join(EVO, rd(f).get('log') or ''); keep = I.EVO
+    if not os.path.isfile(log): return None
+    try: I.EVO = EVO; return I.senior_blind(log) + I.senior_shown(log, b)
+    finally: I.EVO = keep
 
 
 def request_head(g):
@@ -116,7 +128,9 @@ def card_certain(c, T):
     lbd = bool(c['lower_bound']) if c.get('lower_bound') is not None else tr(c.get('case')); lbt = bool(c['lower_bound_twin']) if c.get('lower_bound_twin') is not None else tr(c.get('twin_case')); d = c.get('difference')
     known = (c.get('lower_bound') is not None and c.get('lower_bound_twin') is not None) or (c.get('case') in T and c.get('twin_case') in T)      # no mark to read = not decided
     certain = None if (d is None or c.get('outcome') not in ('confirmed', 'refuted')) else (False if not known else (not lbt if d > 0 else not lbd))
-    return dict(lower_bound=lbd, lower_bound_twin=lbt, windows_not_reached=nr(c.get('case')), windows_not_reached_twin=nr(c.get('twin_case')), certain=certain, lower_bound_marks_found=bool(known))
+    st = lambda p: (str((T.get(p) or {}).get('source') or '').split('/')[0] or None); sd, s2 = st(c.get('case')), st(c.get('twin_case'))      # the screening set a case's row comes from (first part of the source column); the pre-registration asks for the same screening pass for design and twin
+    return dict(lower_bound=lbd, lower_bound_twin=lbt, windows_not_reached=nr(c.get('case')), windows_not_reached_twin=nr(c.get('twin_case')), certain=certain, lower_bound_marks_found=bool(known),
+                screening_set=sd, screening_set_twin=s2, same_screening_set=(sd == s2) if (sd and s2) else None)
 
 
 def result_facts(b):
@@ -196,12 +210,14 @@ def table(batches):
         for i in p['ideas']:
             if not i['tag']: continue
             t = per_tag.setdefault(i['tag'], dict(tag=i['tag'], in_taxonomy=i['tag'] in TAGS, ideas=0, ideas_in_real_batches=0, kept_by_the_cap=0, built_by_the_mentor=0, in_the_lot=0,
-                                                  cards=dict(confirmed=0, refuted=0, inconclusive=0), cards_provisional=0, batches=[]))
+                                                  cards=dict(confirmed=0, refuted=0, inconclusive=0), cards_with_lower_bounds=dict(confirmed=0, refuted=0, not_decided=0), cards_provisional=0, batches=[]))
             t['ideas'] += 1; t['ideas_in_real_batches'] += not p['test']; t['kept_by_the_cap'] += i['idea_id'] in p['cap']['kept']; t['built_by_the_mentor'] += i['idea_id'] in p['mentor']['built']
             t['in_the_lot'] += i['idea_id'] in in_lot
             if p['batch'] not in t['batches']: t['batches'].append(p['batch'])
             c = oc.get(i['idea_id'])
-            if c and c.get('outcome') in t['cards']: t['cards'][c['outcome']] += 1; t['cards_provisional'] += res['score'] == 'provisional'
+            if c and c.get('outcome') in t['cards']:
+                t['cards'][c['outcome']] += 1; t['cards_provisional'] += res['score'] == 'provisional'
+                if c['outcome'] in ('confirmed', 'refuted'): t['cards_with_lower_bounds'][c['outcome'] if c.get('certain') is True else 'not_decided'] += 1
     tagged = sum(t['ideas_in_real_batches'] for t in per_tag.values())
     crowded = [t['tag'] for t in per_tag.values() if t['ideas_in_real_batches'] >= CROWDED_MIN and tagged and t['ideas_in_real_batches'] / tagged >= CROWDED_SHARE]
     untried = [t for t in TAGS if t not in per_tag]
@@ -229,7 +245,8 @@ def table(batches):
                 grammar_requests=sorted(greq.values(), key=lambda r: (-len(r['batches']), -r['times'])), archive_rules=archive_rules(), estimator=est,
                 process=P, results=R,
                 limits=['a card outcome rests on one pair (design against twin) from tied screening at the loosened height', 'a provisional score may change: its rows and lines carry the mark',
-                        'archive rules are correlations inside a family', 'a batch without a score marker gives process facts only', 'a card whose difference is not decided because a value is a lower bound (a window of the case did not reach its evaluation moment) is listed with a mark and gives no lesson line; the mark is computed here from the table the score read, the stored score is not changed',
+                        'archive rules are correlations inside a family', 'a batch without a score marker gives process facts only', 'the screening set of design and twin is listed with every card (the pre-registration asks for the same screening pass; the noise floor was not set from differences between retarget passes); a card whose sets differ still gives a lesson line when its sign is decided',
+                        'a card whose difference is not decided because a value is a lower bound (a window of the case did not reach its evaluation moment) is listed with a mark and gives no lesson line; the mark is computed here from the table the score read, the stored score is not changed',
                         '"never tried" is counted by the tag of the idea; a tag that only a rewritten specification carries is named beside the list',
                         'no language model wrote or judged a row of this table; the mechanism tag of an idea is the label a blind tagger process gave it'])
 
@@ -276,16 +293,21 @@ def line_order(L, seed):
 
 def page(T, L):
     """lessons.md: the table as a page for the mentor. English first, then the same content in Chinese."""
-    tr = lambda t: f"| {t['tag']} | {t['ideas']} | {t['kept_by_the_cap']} | {t['built_by_the_mentor']} | {t['in_the_lot']} | {t['cards']['confirmed']} / {t['cards']['refuted']} / {t['cards']['inconclusive']} |"
+    wl = lambda t: ' / '.join(str((t.get('cards_with_lower_bounds') or {}).get(k, '-')) for k in ('confirmed', 'refuted', 'not_decided'))
+    tr = lambda t: f"| {t['tag']} | {t['ideas']} | {t['kept_by_the_cap']} | {t['built_by_the_mentor']} | {t['in_the_lot']} | {t['cards']['confirmed']} / {t['cards']['refuted']} / {t['cards']['inconclusive']} | {wl(t)} |"
     cz = dict(confirmed='成立', refuted='被推翻', inconclusive='沒有結論'); sc = lambda s: ' (PROVISIONAL)' if s == 'provisional' else ''
+    sets_en = lambda c: (f" Screening sets: design {c['screening_set']}, twin {c['screening_set_twin']}" + (' (the same).' if c.get('same_screening_set') else ' (NOT the same set: the difference also holds the difference between two screening passes).')) if c.get('screening_set') and c.get('screening_set_twin') else ''
+    sets_zh = lambda c: (f"篩選批次：設計 {c['screening_set']}，對照設計 {c['screening_set_twin']}" + ('（同一批）。' if c.get('same_screening_set') else '（不是同一批：差值裡也含兩次篩選之間的差）。')) if c.get('screening_set') and c.get('screening_set_twin') else ''
     E = [f"# Lessons table `{T.get('name', '')}` (generated {T['written']}; do not edit by hand)", '',
          f"Computed by `ops/r2_learn.py` from the files of the batches {', '.join(T['batches'])}. Rule: amendment {RULE}. " + ('**TEST table: it holds a test batch and must not be taken by a real batch.** ' if T['test'] else '') +
          ('**It holds a PROVISIONAL score.** ' if T['provisional'] else ''),
          'Every row is a fact from a file. A lesson is a hypothesis for the next round, not a verdict. "Similar ideas failed" is still no reason to reject an idea (mentor rule 2).', '',
-         '## Mechanisms tried', '', '| mechanism tag | ideas | kept by the cap | built by the mentor | in the lot | cards confirmed / refuted / inconclusive |', '|---|---|---|---|---|---|'] + [tr(t) for t in T['per_tag']] + ['',
+         '## Mechanisms tried', '', '| mechanism tag | ideas | kept by the cap | built by the mentor | in the lot | cards by the score: confirmed / refuted / inconclusive | the same cards when lower bounds are respected: confirmed / refuted / not decided |', '|---|---|---|---|---|---|---|'] + [tr(t) for t in T['per_tag']] + ['',
          'Crowded (at least 3 ideas and one third of the tagged ideas of the real batches): ' + (', '.join(T['crowded_tags']) or 'none') + '.',
          'Never tried (tags of the taxonomy without an idea): ' + (', '.join(T['untried_tags']) or 'none') + '.' + (' Of these, a rewritten specification carries: ' + ', '.join(T['untried_but_named_by_a_rewritten_specification']) + ' (see "Where the chain lost ideas"); no design with these tags was simulated.' if T['untried_but_named_by_a_rewritten_specification'] else ''), '', '## Card outcomes (design against its ablation twin, required friction at the loosened height)', '']
-    E += [f"- {c['batch']} {c['design']} (idea {c['idea_id']}, tag {c['tag']}): **{c['outcome']}**{sc(c['score'])}; required friction {c['mu_req']} against twin {c['mu_req_twin']}, difference {c['difference']}, floor {c['floor']}.{' Lower bound: design ' + ('yes' if c.get('lower_bound') else 'no') + ', twin ' + ('yes' if c.get('lower_bound_twin') else 'no') + '.' if (c.get('lower_bound') or c.get('lower_bound_twin')) else ''}{' NOT DECIDED (the comparison rests on a lower bound): no lesson line.' if c.get('certain') is False else ''} Mechanism: {c['mechanism_one_sentence']}" for c in T['cards']] or ['- none (no batch of this table has a score).']
+    E += [f"- {c['batch']} {c['design']} (idea {c['idea_id']}, tag {c['tag']}): **{c['outcome']}**{sc(c['score'])}; required friction {c['mu_req']} against twin {c['mu_req_twin']}, difference {c['difference']}, floor {c['floor']}.{' Lower bound: design ' + ('yes' if c.get('lower_bound') else 'no') + ', twin ' + ('yes' if c.get('lower_bound_twin') else 'no') + '.' if (c.get('lower_bound') or c.get('lower_bound_twin')) else ''}{' NOT DECIDED (the comparison rests on a lower bound): no lesson line.' if c.get('certain') is False else ''}{sets_en(c)} Mechanism: {c['mechanism_one_sentence']}" for c in T['cards']] or ['- none (no batch of this table has a score).']
+    sm = [(p['batch'], p.get('senior_shown_earlier_results')) for p in T['process'] if p.get('senior_shown_earlier_results')]
+    E += [f"- Batch {b}: its senior was shown results of earlier batches before it wrote the cards ({len(v)} finding(s): {'; '.join(v[:4])}). The cards of this batch are predictions made with that knowledge." for b, v in sm]
     nd = [c for c in T['cards'] if c.get('certain') is False]
     if nd: E += ['', f"Of the {sum(1 for c in T['cards'] if c['outcome'] in ('confirmed', 'refuted'))} cards the score calls confirmed or refuted, {len(nd)} are not decided when lower bounds are respected ({', '.join(c['batch'] + ' ' + c['design'] for c in nd)})."]
     E += ['', '## Where the chain lost ideas', ''] + [f"- {d['batch']} {d['idea_id']}: the tag changed in the rewrite ({d['idea_tag']} -> {d['specification_tag']}); the design was not a candidate of the lot." for d in T['tag_changed_by_the_rewrite']]
@@ -299,10 +321,11 @@ def page(T, L):
     Z = ['', '---', '', f"# 課本表 `{T.get('name', '')}`（{T['written']} 自動產生；不要手改）", '',
          f"由 `ops/r2_learn.py` 從批次 {'、'.join(T['batches'])} 的檔案算出。規則：修訂 {RULE}。" + ('**測試用的表：裡面有測試批次，正式批次不可以取用。**' if T['test'] else '') + ('**裡面有暫定計分。**' if T['provisional'] else ''),
          '每一列都是檔案裡的事實。課本裡的每一條都是下一輪要檢驗的假設，不是判決。「類似的點子失敗過」仍然不是退回點子的理由（指導者規則 2）。', '',
-         '## 試過的機制', '', '| 機制標籤 | 點子數 | 通過同類上限 | 指導者寫成規格 | 進入抽籤名單 | 實驗卡 成立／被推翻／沒有結論 |', '|---|---|---|---|---|---|'] + [tr(t) for t in T['per_tag']] + ['',
+         '## 試過的機制', '', '| 機制標籤 | 點子數 | 通過同類上限 | 指導者寫成規格 | 進入抽籤名單 | 實驗卡（照計分）成立／被推翻／沒有結論 | 同一批卡把下限值算進去之後 成立／被推翻／沒有定論 |', '|---|---|---|---|---|---|---|'] + [tr(t) for t in T['per_tag']] + ['',
          '太擠的機制（正式批次裡至少 3 個點子、且佔有標籤點子的三分之一以上）：' + ('、'.join(T['crowded_tags']) or '無') + '。',
          '還沒有人提過的機制（分類表裡沒有任何點子的標籤）：' + ('、'.join(T['untried_tags']) or '無') + '。' + ('其中有改寫後的規格帶著這些標籤：' + '、'.join(T['untried_but_named_by_a_rewritten_specification']) + '（見「點子在哪一步被擋下」）；帶這些標籤的設計都沒有模擬過。' if T['untried_but_named_by_a_rewritten_specification'] else ''), '', '## 實驗卡結果（設計對上拿掉機制的對照設計，鬆配合高度下的所需摩擦係數）', '']
-    Z += [f"- {c['batch']} {c['design']}（點子 {c['idea_id']}，標籤 {c['tag']}）：**{cz.get(c['outcome'], c['outcome'])}**{'（暫定）' if c['score'] == 'provisional' else ''}；所需摩擦係數 {c['mu_req']}，對照設計 {c['mu_req_twin']}，差 {c['difference']}，門檻 {c['floor']}。{'下限值：設計' + ('是' if c.get('lower_bound') else '否') + '、對照設計' + ('是' if c.get('lower_bound_twin') else '否') + '。' if (c.get('lower_bound') or c.get('lower_bound_twin')) else ''}{'沒有定論（比較建立在下限值上）：不產生線索。' if c.get('certain') is False else ''}機制：{c['mechanism_one_sentence']}" for c in T['cards']] or ['- 無（這張表裡沒有已計分的批次）。']
+    Z += [f"- {c['batch']} {c['design']}（點子 {c['idea_id']}，標籤 {c['tag']}）：**{cz.get(c['outcome'], c['outcome'])}**{'（暫定）' if c['score'] == 'provisional' else ''}；所需摩擦係數 {c['mu_req']}，對照設計 {c['mu_req_twin']}，差 {c['difference']}，門檻 {c['floor']}。{'下限值：設計' + ('是' if c.get('lower_bound') else '否') + '、對照設計' + ('是' if c.get('lower_bound_twin') else '否') + '。' if (c.get('lower_bound') or c.get('lower_bound_twin')) else ''}{'沒有定論（比較建立在下限值上）：不產生線索。' if c.get('certain') is False else ''}{sets_zh(c)}機制：{c['mechanism_one_sentence']}" for c in T['cards']] or ['- 無（這張表裡沒有已計分的批次）。']
+    Z += [f"- 批次 {b}：寫實驗卡的資深者在寫卡之前看到了先前批次的結果（{len(v)} 項：{'；'.join(v[:4])}）。這一批的實驗卡是在知道那些結果的情況下寫的預測。" for b, v in sm]
     if nd: Z += ['', f"計分程式判為成立或被推翻的 {sum(1 for c in T['cards'] if c['outcome'] in ('confirmed', 'refuted'))} 張實驗卡裡，把下限值算進去之後有 {len(nd)} 張沒有定論（{'、'.join(c['batch'] + ' ' + c['design'] for c in nd)}）。"]
     Z += ['', '## 點子在哪一步被擋下', ''] + [f"- {d['batch']} {d['idea_id']}：改寫後標籤變了（{d['idea_tag']} -> {d['specification_tag']}），沒有進入抽籤名單。" for d in T['tag_changed_by_the_rewrite']]
     Z += [f"- {r['batch']} {r['idea_id']}：被指導者退回，規則 {r['rule']}：{r['evidence']}" for r in T['mentor_rejections']] + [f"- {r['batch']} {r['idea_id']}（{'對照設計' if r['part'] == 'twin' else '設計'}，撐高 {r['height']}）：沒有建成：{r['message']}" for r in T['compiler_refusals']]
@@ -311,7 +334,7 @@ def page(T, L):
     Z += ['', f"## 舊設計的規律（{A.get('file')}，{A.get('date')} 產生）", ''] + ([f"- 同一撐高量下，{r['feature_zh']}越大，{r['target_zh']}越{'小' if (r['rho_at_same_height'] or 0) < 0 else '大'}（等級相關 {r['rho_at_same_height']}，90 % 區間 {r['ci90']}；各家族 {r['by_family']}）" for r in A['rules']] or ['- 沒有規律達到門檻。'])
     Z += ['', '## 快速估計器', '', f"- 最新的驗證檔：{S.get('file')}（{S.get('date')}，{S.get('rows_with_genes')} 筆、{S.get('n_groups')} 組設計；{len(S.get('left_out_no_genes') or [])} 個案例因為沒有基因向量而沒有放進去）。沒有基因向量的設計不在估計器裡：點子鏈與隨機對照的文法設計教不到它，它們的結果只經由這張表傳到下一輪。"] + [f"- 批次 {b}：{v['cases']} 個案例裡有 {v['left_out']} 個不在估計器裡。" for b, v in (S.get('batches') or {}).items()] + ['',
           '## 限制', '', '- 一張實驗卡的結果只來自一組對照（設計對上對照設計），而且是鬆配合高度下的黏合篩選。', '- 暫定計分可能更正：相關的列與句子都有標記。', '- 舊設計的規律是同一家族內的相關，不是因果。',
-          '- 沒有計分標記的批次只提供流程事實。', '- 有一個值是下限值（該案例有視窗沒有到達評估點）而使差值方向沒有定論的實驗卡會標出來，而且不產生線索；這個標記是本程式從計分所讀的表算出來的，已存的計分不改。', '- 「還沒有人提過」是照點子的標籤算的；只出現在改寫後規格上的標籤列在名單旁邊。', '- 這張表沒有任何一列是語言模型寫的或判的；點子的機制標籤是一個看不到作者的標籤程序給的。']
+          '- 沒有計分標記的批次只提供流程事實。', '- 每張實驗卡都列出設計與對照設計各自來自哪一批篩選（預先註冊要求同一次篩選；門檻不是從兩次重新瞄準之間的差訂出來的）；兩邊不同批的卡，只要差值方向有定論，仍然產生線索。', '- 有一個值是下限值（該案例有視窗沒有到達評估點）而使差值方向沒有定論的實驗卡會標出來，而且不產生線索；這個標記是本程式從計分所讀的表算出來的，已存的計分不改。', '- 「還沒有人提過」是照點子的標籤算的；只出現在改寫後規格上的標籤列在名單旁邊。', '- 這張表沒有任何一列是語言模型寫的或判的；點子的機制標籤是一個看不到作者的標籤程序給的。']
     return '\n'.join(E + Z) + '\n'
 
 
@@ -408,6 +431,16 @@ def selftest():
         Ts = table(['m1']); Ls = lines(Ts)
         c['a_card_that_rests_on_a_lower_bound_is_marked_and_gives_no_line'] = ([x['certain'] for x in Ts['cards']] == [True, False, None] and not any(x['type'] == 'refuted' for x in Ls) and any(x['type'] == 'confirmed' for x in Ls)
                                                                                  and 'NOT DECIDED' in page(Ts, Ls) and Ts['cards'][1]['windows_not_reached_twin'] == ['flexion'])
+        open(mt, 'w').write('design,mu_req_max,lower_bound,reached_flexion,reached_extension,source\n' + ''.join(f'{p},0.1,False,True,True,{src}\n' for p, src in (('p901', 'set_a/p901_gpu3/w'), ('p902', 'set_a/p902_gpu3/w'), ('p903', 'set_b/p903_gpu3/w'), ('p904', 'set_c/p904_gpu4/w'))))
+        Tp = table(['m1']); pp = page(Tp, lines(Tp)); wt = {t['tag']: t for t in Ts['per_tag']}
+        c['the_screening_set_of_design_and_twin_is_listed_with_every_card'] = ([(x['screening_set'], x['screening_set_twin'], x['same_screening_set']) for x in Tp['cards'][:2]] == [('set_a', 'set_a', True), ('set_b', 'set_c', False)]
+                                                                               and 'design set_b, twin set_c (NOT the same set' in pp and '設計 set_a，對照設計 set_a（同一批）' in pp and Ts['cards'][0]['same_screening_set'] is None)
+        c['the_tag_table_counts_the_cards_again_with_lower_bounds_respected'] = sum(t['cards_with_lower_bounds']['not_decided'] for t in Ts['per_tag']) == 1 and sum(t['cards_with_lower_bounds']['confirmed'] for t in Ts['per_tag']) == 1 and sum(t['cards']['refuted'] for t in Ts['per_tag']) == 1 and 'not decided |' in page(Ts, Ls)
+        none_yet = senior_mark('m1'); sl = os.path.join(bdir('m1'), 'sessions/senior.jsonl'); os.makedirs(os.path.dirname(sl), exist_ok=True)
+        open(sl, 'w').write(json.dumps(dict(type='assistant', message=dict(content=[dict(type='tool_use', name='Read', input=dict(file_path='work/round2/m0/cards_scored.json'))]))) + '\n')
+        dump(dict(role='senior', log='work/round2/m1/sessions/senior.jsonl'), os.path.join(bdir('m1'), 'B/senior.process.json')); Tm = table(['m1']); pm = page(Tm, lines(Tm))
+        c['a_batch_whose_senior_was_shown_earlier_results_is_marked_on_the_page'] = none_yet is None and len(senior_mark('m1')) == 1 and 'its senior was shown results of earlier batches' in pm and '寫實驗卡的資深者在寫卡之前看到了先前批次的結果' in pm and 'its senior was shown' not in pp
+        os.remove(os.path.join(bdir('m1'), 'B/senior.process.json'))
         c['a_lower_bound_on_the_side_that_only_strengthens_the_difference_keeps_the_line'] = [x['certain'] for x in Tq['cards']] == [True, True, None] and any(x['type'] == 'refuted' for x in Lq) and Tq['cards'][1]['lower_bound'] and not Tq['cards'][1]['lower_bound_twin']
         c['the_estimator_rows_of_a_batch_are_counted'] = Ts['estimator']['batches'] == dict(m1=dict(cases=2, left_out=1)) and 'batch m1: 1 of its 2 cases' in page(Ts, Ls)
         wr(exact[:2]); Tn = table(['m1']); c['a_card_without_a_lower_bound_mark_to_read_is_not_decided'] = [x['certain'] for x in Tn['cards']] == [True, False, None] and not Tn['cards'][1]['lower_bound_marks_found']

@@ -43,7 +43,8 @@ IDEATOR_KINDS = [dict(name='lay_medium', prompt='naive', tier='medium', what='th
                  dict(name='lay_medium_one_lesson', prompt='naive_lesson', tier='medium', lesson=True, what='the task text of round 1 plus one lesson line of earlier rounds (a fact of the lessons table the batch took, in lay words, chosen by code), medium model')]
 CUES = ['a door wedge', 'a wall plug (expansion anchor)', 'a climbing cam', 'a suction cup', 'a zip tie', 'a bottle cork', 'a dovetail drawer joint', 'a tent peg',
         'a snow shoe', 'a jar lid', 'a bookend', 'a clothes peg', 'an egg carton', 'a keystone in an arch', 'a rubber door stop', 'a finger trap toy', 'a toggle bolt',
-        'a shoe insole', 'a sandbag', 'a stone in a rock crevice', 'an umbrella', 'a snap button']
+        'a shoe insole', 'a sandbag', 'a stone in a rock crevice', 'an umbrella', 'a snap button',
+        'a ratchet strap', 'a paper clip', 'a bicycle quick-release lever', 'a camera lens cap', 'a velcro strap', 'a mattress in a bed frame']      # six more on 2026-12-28: a batch of four kinds asks 20 ideas and up to 4 replacements, and 22 cues would stop the cap step after 20 paid ideators (cues are not fixed by the pre-registration)
 TAGS = ['wedge self-locking', 'posterior lip or hook', 'elastic expansion preload', 'conforming seat', 'curvature interlock', 'auxetic expansion', 'directional compliance',
         'load-path steering', 'friction area increase', 'suction or sealing']
 TOOLS = ['Bash', 'Read', 'Write', 'Edit', 'Glob', 'Grep', 'WebSearch', 'WebFetch', 'NotebookEdit']      # PI 2026-10-27: full tool permissions for every role; B8: 'full tools, nothing to read'
@@ -108,6 +109,20 @@ def adviser_off(command):
     return isinstance(v, dict) and v.get('advisorModel', None) == ''
 
 
+def commit_list_off(command):
+    """True when the last settings item of a role command line holds includeGitInstructions = false. Without it a role process that starts inside a repository is given
+    the subjects of the five newest commits at its start, before any tool call and outside its session log (found in the rehearsal of 2026-12-28: the senior read the
+    count of card outcomes of batch r1 in a commit subject and said so in its own note). Tested 2026-12-28 at the small tier, three processes started in this
+    repository: without the key the process copied the first subject of the list; with the key in the settings item it saw no list."""
+    last = None
+    for i, a in enumerate(command):
+        if a == '--settings': last = command[i + 1] if i + 1 < len(command) else None
+        elif isinstance(a, str) and a.startswith('--settings='): last = a[len('--settings='):]
+    try: v = json.loads(last)
+    except (ValueError, TypeError): return False
+    return isinstance(v, dict) and v.get('includeGitInstructions', None) is False
+
+
 def runner():
     """the role command line of this machine: roles/role_runner.local.json (not tracked) = {"command": [..., "{prompt}", ..., "{model}", ..., "{tools}", ...],
     "drop_env": [names of environment variables a nested role process must not inherit], "tiers": {"small": .., "medium": .., "large": ..}}
@@ -119,6 +134,9 @@ def runner():
     if not adviser_off(R.get('command', [])):      # 2026-12-25: an account setting gave every role process an adviser model (a second, larger model); two of three rehearsal ideas were written with its advice
         raise SystemExit('roles/role_runner.local.json: the command line does not switch the adviser model off for role processes. Its last settings item must be the two items "--settings" and \'{"advisorModel": ""}\' in "command" '
                          '(a role process is of ONE tier; the isolation step also fails a session that paid a second model).')
+    if not commit_list_off(R.get('command', [])):      # 2026-12-28: the list of recent commits at the start of a process showed the senior a count of earlier card outcomes
+        raise SystemExit('roles/role_runner.local.json: the command line gives a role process the list of recent commits at its start. Its last settings item must be '
+                         '\'{"advisorModel": "", "includeGitInstructions": false}\' (a commit subject can hold a result of an earlier batch, and the session log cannot show that it was seen).')
     return R
 
 
@@ -165,6 +183,7 @@ def naive(batch, extra=0):
     C = cfg(batch); B = os.path.join(bdir(batch), 'B'); have = sorted(glob.glob(os.path.join(B, 'ideas/I-*.meta.json'))); n = C['arm_B']['n_naive'] + extra; cues = C['arm_B']['cues']
     if n > len(cues): raise SystemExit(f'{n} ideas asked, {len(cues)} cues in the configuration')
     K = kinds_of(C)
+    if C['arm_B']['n_naive'] + int(C['arm_B'].get('replacements_max') or 0) > len(cues): raise SystemExit(f"{C['arm_B']['n_naive']} ideas and up to {C['arm_B'].get('replacements_max')} replacements need more cues than the {len(cues)} of the configuration: refused before the first ideator")
     if C['arm_B']['n_naive'] % len(K): raise SystemExit(f"n_naive {C['arm_B']['n_naive']} is not a multiple of the {len(K)} ideator kinds: every kind gets the same number of ideas")
     LT = lessons_taken(batch) if any(k.get('lesson') for k in K) else None      # only a kind marked `lesson` ever sees a line; the other kinds get their task text as before
     if any(k.get('lesson') for k in K) and not (LT and LT.get('lines')):
@@ -238,8 +257,16 @@ def senior(batch):
     if not os.path.exists(out):
         kept = rd(os.path.join(B, 'cap.json'))['kept']
         p = (prompt_of('senior') + f"\nBatch {batch}. The ideas you receive (read only these idea files): " + ', '.join(f'{rel}/ideas/{i}.json' for i in kept) +
-             f"\nWrite your output to {rel}/senior.json (this replaces the path work/board/rNNNN/senior.json of the text above); idea_id = the file name without .json. Start now.")
-        rec = agent('senior', p, EVO, C['arm_B']['models']['senior'], os.path.join(bdir(batch), 'sessions', 'senior.jsonl')); dump(rec, os.path.join(B, 'senior.process.json'))
+             f"\nWrite your output to {rel}/senior.json (this replaces the path work/board/rNNNN/senior.json of the text above); idea_id = the file name without .json."
+             "\nResults of earlier rounds are not for you: do not open results/round2/learn/, any file of a batch's score (cards_scored.json, arms.json, novelty.json, readout.json, checks.json), "
+             "results/round2/*CONCLUSION_AUDIT*.md, REHEARSAL_SUMMARY.json, chain_yield.json, the amendments results/round2/prereg_amendment_*.json dated 2026-12-28 or later (they quote card results of round 1), "
+             f"Of the table results/method/mu_req_field.csv use only the copy from before the pre-registration (git show {FROZEN_TABLE}:results/method/mu_req_field.csv): the live table holds the cases of round 2. "
+             "The session log is checked for these names, for the text of these pages, for rows of round-2 cases and for the numbers of earlier cards. Start now.")
+        rec = agent('senior', p, EVO, C['arm_B']['models']['senior'], os.path.join(bdir(batch), 'sessions', 'senior.jsonl'))
+        if not os.environ.get('R2_AGENT_STUB'):      # read at once, so that a batch record says before the mentor starts what the senior was shown (the isolation step reads the log again)
+            lg = os.path.join(EVO, rec['log']); rec['shown_earlier_results'] = (senior_blind(lg) + senior_shown(lg, batch)) if os.path.exists(lg) else ['no session log']
+            if rec['shown_earlier_results']: print(f"senior: NOT blind to earlier results ({len(rec['shown_earlier_results'])} findings; the cards of this batch are reported with this mark): " + '; '.join(rec['shown_earlier_results'][:4]))
+        dump(rec, os.path.join(B, 'senior.process.json'))
     if not os.path.exists(out): raise SystemExit('senior wrote no senior.json: see the session log')
     cards = rd(out)['cards']; H = {}
     for c in cards:
@@ -399,13 +426,84 @@ def one_tier_of(log):
     return bad
 
 
-RESULT_FILES = ('lessons_taken', 'results/round2/learn', 'lessons.md', 'lessons.json', 'lines.json', 'cards_scored', 'novelty.json', 'arms.json', 'readout.json', 'score_provisional', 'checks.json')      # 'results/round2/learn', not 'round2/learn': a batch may be named learn_... (rehearsal 2026-12-28: a false hit on the batch folder)
+RESULT_FILES = ('lessons_taken', 'results/round2/learn', 'lessons.md', 'lessons.json', 'lines.json', 'cards_scored', 'novelty.json', 'arms.json', 'readout.json', 'score_provisional', 'checks.json',
+                'CONCLUSION_AUDIT', 'REHEARSAL_SUMMARY', 'chain_yield', 'prereg_amendment_2026-12-28')      # the friction-demand table is not in the list: its name stands in card texts and in commands that read its frozen copy; its round-2 rows are found in the tool results (senior_shown)      # 'results/round2/learn', not 'round2/learn': a batch may be named learn_... (rehearsal 2026-12-28: a false hit on the batch folder)
 
 
 def senior_blind(log):
     """violations of the senior's blindness to results: a tool input that names a lessons file or a score file (the senior writes its prediction before any result;
     senior.md forbids results newer than the pre-registration). Read by name only: a listing of a folder is not caught, so the take record is kept out of B/."""
     return sorted({f'{name}: names a lessons or score file ({w})' for name, inp in tool_calls(log) for s_ in _strings(inp) for w in RESULT_FILES if w in s_})
+
+
+def tool_results(log):
+    """what the tools gave back to a process (stream-json log): the text of every tool_result block"""
+    out = []
+    for line in open(log, errors='replace'):
+        if 'tool_result' not in line: continue
+        try: e = json.loads(line)
+        except ValueError: continue
+        for b in ((e.get('message') or {}).get('content') or []) if isinstance(e, dict) and e.get('type') == 'user' else []:
+            if isinstance(b, dict) and b.get('type') == 'tool_result': c = b.get('content'); out.append(c if isinstance(c, str) else ' '.join(_strings(c)))
+    return out
+
+
+def earlier_card_numbers(batch):
+    """the two numbers of every scored card of the OTHER real batches: [(batch, design, text of the design's value, text of the twin's value)]"""
+    out = []
+    for f in sorted(glob.glob(os.path.join(EVO, 'work/round2/*/cards_scored.json'))):
+        bd = os.path.dirname(f); b = os.path.basename(bd)
+        if b == batch or not os.path.exists(os.path.join(bd, 'config.json')) or rd(os.path.join(bd, 'config.json')).get('test'): continue
+        out += [(b, c.get('design'), str(c['mu_req']), str(c['mu_req_twin'])) for c in rd(f).get('cards', []) if c.get('mu_req') is not None and c.get('mu_req_twin') is not None]
+    return out
+
+
+FROZEN_TABLE = '104597a'      # the newest commit of results/method/mu_req_field.csv before the pre-registration was frozen (2026-11-18 11:53)
+SENIOR_CLOSED = ('results/round2/*CONCLUSION_AUDIT*.md', 'results/round2/learn/*/lessons.md', 'work/round2/*/REHEARSAL_SUMMARY.json')      # pages that quote results of a scored batch
+SENIOR_OPEN = ('docs/*.md', 'ops/*.py', 'ops/*.sh', 'roles/prompts/*.md', 'results/round2/prereg.json', 'results/round2/prereg_amendment*.json')      # what the senior may read (the closed amendments are taken out of the last pattern)
+
+
+def closed_files():
+    """the pages closed to the senior: SENIOR_CLOSED and every amendment dated 2026-12-28 or later (from that day on an amendment may quote a result of a scored batch)"""
+    am = [f for f in glob.glob(os.path.join(EVO, 'results/round2/prereg_amendment_*.json')) if os.path.basename(f)[len('prereg_amendment_'):][:10] >= '2026-12-28']
+    return sorted({f for g in SENIOR_CLOSED for f in glob.glob(os.path.join(EVO, g))} | set(am))
+
+
+def closed_pieces(batch=None):
+    """{file: pieces of 40 characters} of the pages closed to the senior. A piece is a run of text inside one line without a double quote or a backslash (the same
+    in a file and in a printed value). Dropped: a piece that a file the senior may read holds too (a sentence copied into a document or a program comment; the ideas,
+    the cap record and the tags of the batch itself, which a page made later quotes), and a piece that is only a file path (a listing of names shows no content)."""
+    run = re.compile(r'[^\n"\\]{40,}'); closed = closed_files(); own = []
+    if batch: B = os.path.join(bdir(batch), 'B'); own = sorted(glob.glob(os.path.join(B, 'ideas/*.json'))) + sorted(glob.glob(os.path.join(B, 'tags/*.json'))) + [os.path.join(B, 'cap.json')]
+    free = ''
+    for f in [f for g in SENIOR_OPEN for f in sorted(glob.glob(os.path.join(EVO, g))) if f not in closed] + [f for f in own if os.path.exists(f)]:
+        t = open(f, errors='replace').read(); free += t + '\n'
+        if f.endswith('.json'):
+            try: free += '\n'.join(_strings(json.loads(t))) + '\n'
+            except ValueError: pass
+    out = {}
+    for f in closed:
+        P = {r[i:i + 40] for r in run.findall(open(f, errors='replace').read()) for i in range(0, len(r) - 39, 40)}
+        out[os.path.relpath(f, EVO)] = sorted(x for x in P if x not in free and len(set(x)) > 12 and not re.fullmatch(r'[\w./*-]+', x.strip()))
+    return out
+
+
+def senior_shown(log, batch):
+    """violations of the senior's blindness, read on what the tools GAVE BACK (amendment 2026-12-28e): (1) a tool result that holds both numbers of a scored card of
+    another real batch (a result reached through a file the name list does not know: a table, a commit message); (2) a tool result that holds a piece of the text of a
+    page closed to the senior (an amendment dated 2026-12-28 or later, an audit page of a round, a lessons page, a rehearsal summary), however the page was reached (a pattern of
+    file names, a search, a program). A piece that several closed pages hold names a page only when no page is named by a piece of its own.
+    Limits: a result told in other words and without its numbers is not caught; what a process is given at its start is not in its log
+    (the role command line switches the list of recent commits off: commit_list_off)."""
+    R = tool_results(log); bad = set(); CP = closed_pieces(batch); text = {f: open(os.path.join(EVO, f), errors='replace').read() for f in CP}
+    hit = [[f for f in CP if x in text[f]] for x in sorted({x for P in CP.values() for x in P}) if any(x in r for r in R)]; sure = {fs[0] for fs in hit if len(fs) == 1}
+    ids = {r['id']: r['batch'] for r in rd(os.path.join(EVO, 'results/round2/case_ids.json')).get('rows', []) if r.get('batch') != batch} if os.path.exists(os.path.join(EVO, 'results/round2/case_ids.json')) else {}
+    rows = {m for r in R for m in re.findall(r'(?m)^(?:\s*\d+\t)?(p\d{3}),', r) if m in ids}      # a line of a table that starts with a case id (a file read through the reading tool has its line number in front)
+    for b in sorted({ids[m] for m in rows}): bad.add(f"a tool result holds table rows of {sum(ids[m] == b for m in rows)} case(s) of batch {b}")
+    bad |= {f'a tool result holds text of {f}' for f in sure} | {'a tool result holds text that these closed pages share: ' + ', '.join(fs) for fs in hit if len(fs) > 1 and not sure & set(fs)}
+    for b, d, x, y in earlier_card_numbers(batch):
+        if any((x in r and y in r) if x != y else r.count(x) >= 2 for r in R): bad.add(f'a tool result holds both numbers of card {d} of batch {b}')
+    return sorted(bad)
 
 
 def _strings(o):
@@ -444,12 +542,12 @@ def isolation(batch):
     for f in (os.path.join(B, 'senior.process.json'), os.path.join(B, 'mentor.process.json')):
         if not os.path.exists(f): continue
         m = rd(f); log = os.path.join(EVO, m['log']); v = one_tier_of(log) if os.path.exists(log) else ['no session log']
-        if m['role'] == 'senior' and os.path.exists(log): v = v + senior_blind(log)
+        if m['role'] == 'senior' and os.path.exists(log): v = v + senior_blind(log) + senior_shown(log, batch)
         tier.append(dict(process=os.path.basename(log), role=m['role'], violations=v, ok=not v))
     res = dict(written=now(), processes=len(rows), ok=sum(r['ok'] for r in rows), failed=[r for r in rows if not r['ok']] + [r for r in tier if not r['ok']], rows=rows, one_tier_rows=tier,
                passed=bool(rows) and all(r['ok'] for r in rows) and all(r['ok'] for r in tier),
                rule='naive and tagger processes: folder outside both repositories, no web tool, no tool run by the service, no second paid model, no path outside the own folder in any tool input (read from the session logs). '
-                    'Senior and mentor processes (rows one_tier_rows): no tool run by the service, no second paid model; the senior also: no tool input that names a lessons or a score file (amendment 2026-12-28b)')
+                    'Senior and mentor processes (rows one_tier_rows): no tool run by the service, no second paid model; the senior also: no tool input that names a lessons or a score file (amendment 2026-12-28b), no tool result that holds both numbers of a scored card of another real batch or text of a page closed to the senior (amendment 2026-12-28e)')
     dump(res, os.path.join(B, 'isolation.json')); print(f"isolation: {res['ok']} of {res['processes']} naive and tagger processes clean" + (f"; senior and mentor: {sum(r['ok'] for r in tier)} of {len(tier)} of one tier" if tier else '') + ('; passed' if res['passed'] else '; NOT PASSED')); return res
 
 
@@ -584,6 +682,27 @@ def selftest():
         open(bad, 'w').write(ev('Bash', dict(command='cat results/round2/learn/r1_final/lessons.md'))); s3 = senior_blind(bad)
         open(bad, 'w').write(ev('Bash', dict(command='ls -R work/round2/learn_reh_1228 | head -50; cat work/round2/learn_reh_1228/B/ideas/I-01.json'))); s4 = senior_blind(bad)
         c['the_senior_may_not_name_a_lessons_or_score_file'] = not s1 and len(s2) == 1 and bool(s3) and not s4
+        res = lambda t: json.dumps(dict(type='user', message=dict(content=[dict(type='tool_result', content=t)]))) + '\n'; nums = earlier_card_numbers('_no_such_batch_')
+        if nums:      # a real scored batch exists on this machine: its card numbers are the test material
+            b0, d0, x0, y0 = next((n for n in nums if n[2] != n[3]), nums[0])
+            open(bad, 'w').write(res(f'the design needs {x0} against {y0} of the twin')); h1 = senior_shown(bad, '_no_such_batch_')
+            open(bad, 'w').write(res(f'a table with {x0} in one row') + res(f'another text with {y0}')); h2 = senior_shown(bad, '_no_such_batch_')
+            open(bad, 'w').write(res(f'the design needs {x0} against {y0} of the twin')); h3 = senior_shown(bad, b0) if len({n[0] for n in nums}) == 1 else []
+            c['the_senior_may_not_be_shown_both_numbers_of_an_earlier_card'] = len(h1) >= 1 and not h2 and not h3 and tool_results(bad) == [f'the design needs {x0} against {y0} of the twin']
+        g = ['x', '--settings']
+        c['role_command_line_must_switch_the_list_of_recent_commits_off'] = (commit_list_off(g + ['{"advisorModel": "", "includeGitInstructions": false}']) and not commit_list_off(g + ['{"advisorModel": ""}'])
+            and not commit_list_off(g + ['{"includeGitInstructions": true}']) and not commit_list_off(g + ['{"includeGitInstructions": null}']) and not commit_list_off(g + ['{"includeGitInstructions": false}', '--settings', '{"advisorModel": ""}'])
+            and not commit_list_off(['x']) and commit_list_off(['x', '--settings={"includeGitInstructions": false}']))
+        cp = closed_pieces(); one = next(((f, P[len(P) // 2]) for f, P in sorted(cp.items()) if P), None)
+        if one:
+            open(bad, 'w').write(res('a listing: ' + ' '.join(sorted(cp)))); n1 = senior_shown(bad, '_no_such_batch_')
+            open(bad, 'w').write(res('printed by a program: ' + one[1] + ' and more')); n2 = senior_shown(bad, '_no_such_batch_')
+            rid = rd(os.path.join(EVO, 'results/round2/case_ids.json'))['rows'][0]
+            open(bad, 'w').write(res(f"design,family\n{rid['id']},x,0.5\n")); n3 = senior_shown(bad, '_no_such_batch_'); open(bad, 'w').write(res(f"the card of case {rid['id']}, as its text says")); n4 = senior_shown(bad, '_no_such_batch_')
+            open(bad, 'w').write(res(f"design,family\n{rid['id']},x,0.5\n")); n5 = senior_shown(bad, rid['batch'])
+            c['a_table_row_of_a_round_2_case_of_another_batch_is_found'] = n3 == [f"a tool result holds table rows of 1 case(s) of batch {rid['batch']}"] and not n4 and not n5
+            c['a_page_closed_to_the_senior_is_found_by_its_text_not_by_its_name'] = not n1 and f'a tool result holds text of {one[0]}' in n2 and all(x.startswith('a tool result holds text of ') for x in n2)
+        c['a_real_batch_of_four_kinds_has_cues_for_its_replacements'] = 5 * len(IDEATOR_KINDS) + 4 <= len(CUES) == len(set(CUES))
         c['an_idea_that_repeats_its_clue_is_found_by_its_words'] = (clue_echo(dict(mechanism_one_sentence='模擬說凸脊沒用，所以我反過來做')) == ['模擬'] and clue_echo(dict(mechanism_one_sentence='後段一道圓緩的凸脊卡在骨面後緣', analogy='線索')) == []
                                                                     and clue_echo(dict(a=dict(b=['依照那條線索']))) == ['線索'])
         os.makedirs(os.path.join(tmp, 'Bq/ideas')); dump(dict(idea_id='I-04', clue_words_in_idea=['模擬']), os.path.join(tmp, 'Bq/ideas/I-04.meta.json')); dump(dict(idea_id='I-08', clue_words_in_idea=[]), os.path.join(tmp, 'Bq/ideas/I-08.meta.json')); dump(dict(idea_id='I-01'), os.path.join(tmp, 'Bq/ideas/I-01.meta.json'))
