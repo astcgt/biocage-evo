@@ -264,6 +264,12 @@ miss of this size, and the registered check tests whether it is enough.
   (three increment sizes and one anchor, from t 3.5 on only), or that FEBio's slide speed is right (no FEBio run was made). Two of the seven
   forecasts of this line were wrong (a rising series with smaller increments; an under-read between 0.15 and 0.40 mm at the finest increment).
   Audit: `v2/GPUFE_SLIDE_CONCLUSION_AUDIT.md`.
+- PI, 2026-12-28 (platform pending item 103, signed; platform DECISIONS of that day): the screen line is closed along option B of that item.
+  gpufe stays a development tool; it spares no design a FEBio run; no further GPU time goes into the screen; no new screen rule; the 15 sealed
+  designs stay unopened; the S6 first-iterate test is dropped; the results of 2026-12-26 are not exported. Restriction R04 and the capability
+  label are unchanged. On the PI's word the plot files of the two checks were deleted on 2026-12-28 (68 files, 64.2 GiB), except those of every
+  run of p003 and of the extension runs of p061, p100, p142 and p114. The reports under `v2/` are unchanged; a quantity that is not in a report
+  can be read again for a deleted run only after a rerun. A reopening of the screen needs a new decision of the PI.
 
 **What this section does not say.** It does not say that any item of the plan has passed or changed its state. Development numbers are not used to
 rank a design or to give a verdict.
