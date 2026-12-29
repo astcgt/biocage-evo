@@ -163,3 +163,24 @@ results/method/slipout/slipout_sheet.json：相容：滑出總表只讀 pilot_mu
 **(4) 測試。** 平台 tests/property/test_x27_arvar2_rules.py 加兩個測試：程式文字（警示檔在前、完整名稱、連續兩次、只經 kill_febio.sh、只讀排程器、不寫完成標記、不碰放行檔），以及在空的替身資料夾上的行為（用法錯誤一律拒絕、list 不寫檔、警示檔只寫一次、排隊中的佔位不等、研究已結束就拒絕）。9 項通過。把「連續兩次」改成一次的版本會被文字測試抓到。
 
 **(5) 實作時自選，待負責人簽核：** (a) 等求解器出現再結束它，不直接結束發射程式（代價是用掉那個窗口的一次起跑）；(b) 排隊中的佔位不等；(c) 不升級成 SIGKILL；(d) 警示檔留著，拿掉等於繼續。
+
+### 修訂 4 的更正（2026-12-30 05:17；仍在任何運算之前）
+修訂 4 在 05:06 commit（671f787）之後，同一小時內核對出五處要改。判定規則與三支已註冊的程式仍然沒有改。
+1. **第 (2) 點「被停掉的窗口在讀數時是什麼」列得不全。** 原文只列三條路。把真的 `arvar_read.window_outcome` 在「紀錄檔沒有錯誤字樣、沒有 watchdog 字樣」的窗口上全部走一遍（216 種組合；程式與輸出在平台 human_study/al_v2/gap_1208/arvar2_stop_walk/stop_outcome_table.py、.out），結果是：
+
+   | 被停掉時的狀態 | 讀數結果 |
+   |---|---|
+   | 沒有結束紀錄，或有中斷標記 | no_answer（interrupted） |
+   | 沒有節點紀錄檔 | no_answer（no_output） |
+   | 有被丟掉的剛度項，或紀錄檔還沒有 stick-memory 那一行 | no_answer（invalid_window） |
+   | 保持段之前 | no_answer（cut_before_hold） |
+   | 保持段之後，漂移算不出來 | no_answer（drift_not_checkable） |
+   | 保持段之後，姿勢沒有保持（漂移超過 1 %） | posture_not_held |
+   | 保持段之後，姿勢有保持，起滑已經讀到 | **slip_reading**（可以計入通過） |
+   | 保持段之後，姿勢有保持，還沒起滑 | no_answer（cut_after_hold） |
+
+   沒有任何一格是 not_computable：從外面停，不會變成不通過。但「被停掉的窗口一律是沒有答案」是錯的說法：起滑已經讀到的窗口仍然是一筆滑動讀數。
+2. **依據的三個紀錄檔重新查過。** 第一次只看每個檔最後 4000 位元組。現在整個檔與最後 6000 位元組（讀數程式看的範圍）都查過：三個檔都沒有 E R R O R、沒有 watchdog、沒有 N O R M A L（pilot_cyc3vdt/p124/w_flexion、pilot_holdHf/p139_ctlS/w_extension、pilot_holdHf/p139_smS/w_extension）。
+3. **程式在 671f787 之後改了兩處。** (a) `gpusched status` 讀不到（輸出裡沒有「執行中」那一段）時，原本會寫成「沒有佔位」；現在最多重試 150 秒，之後結束 4 並寫「could NOT BE READ」，`list` 則顯示 UNREADABLE。(b) 替身模式多了 ARVAR_STANDIN_SFX（必須以 _standin 開頭）：tmux 的工作階段名稱是整台機器共用的，性質測試若在走查進行中執行，會把走查的替身工作階段停掉（真的工作階段不會，名稱不同）；測試現在用自己的結尾。
+4. **走查輸出裡的「start marks 1」。** 情境 N、O 印出 start marks 1，而表裡寫「沒有起跑標記」。那個 1 是替身範本裡本來就有的 p094/started_at_flexion（ARVAR 自己的窗口）；計數的樣式也會數到它。ARVAR2 的兩個窗口在 N、O 都沒有起跑標記。
+5. **走查重跑過。** 留下的輸出是 05:14:45–05:16:23 對最後這一版程式跑的（結果與第 (3) 點的表相同）。性質測試現在是 11 項通過：加了「從外面停掉的窗口永遠不是 not_computable」（800 個產生的例子）與「停與自己卡住的分界」兩項。

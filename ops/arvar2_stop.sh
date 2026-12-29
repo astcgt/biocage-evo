@@ -26,11 +26,13 @@
 #   tmux new-session -d -s biocage_arvar2_stop "bash <evo>/ops/arvar2_stop.sh stop '<reason, at least 10 characters>'"
 #   bash ops/arvar2_stop.sh list          prints what it sees (sessions, processes, placeholders, markers) and writes NOTHING
 # log: gap_1208/arvar2/stop.log     last line: ARVAR2 STOP DONE <outcome of the placeholders>
-# exit: 0 stopped (placeholders gone or queued); 2 usage; 3 refused (the study has ended; another stop is running); 4 a placeholder still runs.
+# exit: 0 stopped (placeholders gone or queued); 2 usage; 3 refused (the study has ended; another stop is running); 4 a placeholder still runs, or
+#       the scheduler could not be read (the sessions, processes and solvers are stopped in both cases).
 # ARVAR_PLATFORM (a folder that holds the file THIS_IS_A_STAND_IN) is for the walk on stand-ins only: session names end in _standin, the solver's
-# process name is ARVAR_STANDIN_SOLVER, times are short. A walk never sees the real study: every process is matched by its folder under the root.
+# process name is ARVAR_STANDIN_SOLVER, times are short (ARVAR_STANDIN_SFX, which must begin with _standin, gives a test its own session names). A walk never sees the real study: every process is matched by its folder under the root.
 E=$(dirname "$(readlink -f "$0")"); SFX=""; SOLVER=febio4; LOOK=5; PH_WAIT=150; TELL=60
-if [ -n "$ARVAR_PLATFORM" ]; then [ -f "$ARVAR_PLATFORM/THIS_IS_A_STAND_IN" ] || { echo "ARVAR_PLATFORM is set and is not a stand-in folder: refused"; exit 2; }; SFX=_standin; SOLVER=${ARVAR_STANDIN_SOLVER:-febio4}; LOOK=1; PH_WAIT=12; TELL=5; fi
+if [ -n "$ARVAR_PLATFORM" ]; then [ -f "$ARVAR_PLATFORM/THIS_IS_A_STAND_IN" ] || { echo "ARVAR_PLATFORM is set and is not a stand-in folder: refused"; exit 2; }; SFX=${ARVAR_STANDIN_SFX:-_standin}; SOLVER=${ARVAR_STANDIN_SOLVER:-febio4}; LOOK=1; PH_WAIT=12; TELL=5
+  case "$SFX" in _standin|_standin_[a-z0-9]*) ;; *) echo "ARVAR_STANDIN_SFX must begin with _standin: refused"; exit 2;; esac; fi     # tmux names are machine-wide: a test takes its own ending
 cd "${ARVAR_PLATFORM:-$E/../../biocage_simulation_test_oct2026}" || exit 1
 ROOT=$(pwd -P); A=human_study/al_v2; M=$A/gap_1208/arvar2; LOG=$M/stop.log; WS=$A/pilot_arvarr
 SESS="biocage_arvar2_start$SFX biocage_arvar2$SFX biocage_arvar2_read$SFX"
@@ -74,8 +76,9 @@ PY
 sessions() { local s; for s in $SESS; do tmux has-session -t "=$s" 2>/dev/null && echo "$s"; done; }
 holds() {   # <name> <queued|running> for the two placeholders, from the two sections of `gpusched status` (the list of ended jobs is not read)
   gpusched status 2>/dev/null | awk -v a="hold_biocage_arvar2$SFX" -v b="hold_biocage_arvar2_read$SFX" '
-    /^=== / { sec = ($0 ~ /^=== 佇列/) ? "queued" : (($0 ~ /^=== 執行中/) ? "running" : "") ; next }
-    sec != "" && ($2 == a || $2 == b) { print $2, sec }'
+    /^=== / { sec = ($0 ~ /^=== 佇列/) ? "queued" : (($0 ~ /^=== 執行中/) ? "running" : "") ; if (sec == "running") seen = 1; next }
+    sec != "" && ($2 == a || $2 == b) { print $2, sec }
+    END { if (!seen) print "UNREADABLE" }'          # no section of running jobs in the output: the scheduler was not read; never taken as "none"
 }
 marks() {
   local pw p w W
@@ -139,6 +142,7 @@ say "no session, no process of the three programs, no launcher and no solver of 
 t0=$(date +%s); ph=none; rc=0
 while :; do
   H=$(holds)
+  if [ "$H" = UNREADABLE ]; then if [ $(( $(date +%s) - t0 )) -ge $PH_WAIT ]; then ph=unreadable; rc=4; break; fi; sleep $LOOK; continue; fi
   if [ -z "$H" ]; then break; fi
   if ! echo "$H" | grep -q " running\$"; then ph=queued; break; fi
   if [ $(( $(date +%s) - t0 )) -ge $PH_WAIT ]; then ph=running; rc=4; break; fi
@@ -147,6 +151,7 @@ done
 case $ph in
   none)    say "placeholders: none in the queue and none running" ;;
   queued)  say "placeholders: QUEUED: $(echo $H). It ends by itself when the scheduler admits it (its session is gone) and holds no thread until then; not waited for. Before the study is started again, see that it is gone (gpusched status)" ;;
+  unreadable) say "placeholders: the scheduler could NOT BE READ for $PH_WAIT s (gpusched status gave no list of running jobs): not known. A person looks" ;;
   running) say "placeholders: STILL RUNNING after $PH_WAIT s: $(echo $H). A person looks (gpusched status)" ;;
 esac
 marks | sed 's/^/   after: /' | tee -a $LOG
