@@ -482,7 +482,15 @@ def closed_files():
     return sorted({f for g in SENIOR_CLOSED for f in glob.glob(os.path.join(EVO, g))} | set(amendments()[1]))
 
 
-def _norm(t): return re.sub(r'\s+', '', t).lower()      # a printed text in capitals, or folded into short lines, is the same text
+def _norm(t): return re.sub(r'[\W_]+', '', t).lower()      # a printed text in capitals, folded into short lines, or with marks put between its words, is the same text
+
+
+def case_classes(ids):
+    """{case id: verdict class in small letters} of the given cases, from the live friction-demand table"""
+    import csv
+    f = os.path.join(EVO, 'results/method/mu_req_field.csv')
+    if not os.path.exists(f): return {}
+    return {r['design']: r['verdict_class'].strip().lower() for r in csv.DictReader(open(f)) if r.get('design') in ids and len((r.get('verdict_class') or '').strip()) >= 6}
 
 
 def score_keys(batch):
@@ -525,7 +533,7 @@ def closed_pieces(batch=None):
     out = {}; free = _norm(free)
     for f in closed:
         P = {r[i:i + 48] for r in run.findall(open(f, errors='replace').read()) for i in range(0, len(r) - 47, 48)}
-        out[os.path.relpath(f, EVO)] = sorted({_norm(x) for x in P if len(_norm(x)) >= 30 and _norm(x) not in free and len(set(x)) > 12 and not re.fullmatch(r'[\w./*-]+', x.strip())})
+        out[os.path.relpath(f, EVO)] = sorted({_norm(x) for x in P if len(_norm(x)) >= 30 and _norm(x) not in free and len(set(x)) > 12 and not (x.count('/') >= 2 and re.fullmatch(r'[A-Za-z0-9_./*`,;:\u3001 -]+', x.strip())) and not re.fullmatch(r'[A-Za-z0-9_./*-]+', x.strip())})      # a piece that is only file paths (one, or several in a list) shows no content
     return out
 
 
@@ -552,12 +560,14 @@ def senior_shown(log, batch):
     ids = {r['id']: r['batch'] for r in rd(os.path.join(EVO, 'results/round2/case_ids.json')).get('rows', []) if r.get('batch') != batch} if os.path.exists(os.path.join(EVO, 'results/round2/case_ids.json')) else {}
     rows = {m for r in R for m in re.findall(r'(?m)^(?:\s*\d+\t)?(p\d{3}),', r) if m in ids}      # a line of a table that starts with a case id (a file read through the reading tool has its line number in front)
     rows |= {m for r in R for ln in r.split('\n') if re.search(r'\b[A-Z]{4,}/[a-z][\w-]+', ln) for m in re.findall(r'\bp\d{3}\b', ln) if m in ids}      # a line with a case id and a verdict class, whatever the separator
+    cls = case_classes(ids)      # the class of each of these cases in the live table: found on one line with its case id in any letter case (amendment 2026-12-28g)
+    rows |= {m for r in R for ln in r.lower().split('\n') for m in re.findall(r'\bp\d{3}\b', ln) if cls.get(m) and cls[m] in ln}
     # the fields of a score file, however it was printed: three or more field names of the score files of other real batches, in the form a file holds them
     keys = score_keys(batch); nk = max((sum(1 for k in keys if re.search('"' + re.escape(k) + '"\\s*:', r)) for r in R), default=0)
     if nk >= 3: bad.add(f'a tool result holds {nk} field names of the score files of another real batch')
     words = r'(?:confirmed|refuted|inconclusive)'
     for b, d, x, y in earlier_card_numbers(batch):
-        if any(re.search(r'\b' + re.escape(d) + r'\b[^\n]{0,40}\b' + words, r) for r in R): bad.add(f'a tool result names card {d} of batch {b} with an outcome word')
+        if any(re.search(r'\b' + re.escape(d) + r'\b[^\n]{0,40}\b' + words + r'|\b' + words + r'\b[^\n]{0,40}\b' + re.escape(d) + r'\b', r, re.I) for r in R): bad.add(f'a tool result names card {d} of batch {b} with an outcome word')      # either order, any letter case (amendment 2026-12-28g)
         if x != y and not any(x in r and y in r for r in R) and any(x in r for r in R) and any(y in r for r in R): bad.add(f'two tool results hold one number each of card {d} of batch {b} (weaker: may be chance)')
     for b in sorted({ids[m] for m in rows}): bad.add(f"a tool result holds table rows of {sum(ids[m] == b for m in rows)} case(s) of batch {b}")
     bad |= {f'a tool result holds text of {f}' for f in sure} | {'a tool result holds text that these closed pages share: ' + ', '.join(fs) for fs in hit if len(fs) > 1 and not sure & set(fs)}

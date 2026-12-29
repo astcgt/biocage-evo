@@ -72,7 +72,15 @@ def earlier_rounds(batch):
     return out
 
 
+def refuse_if_scored(batch):
+    """amendments 2026-12-28c, f and g: a batch with its final score marker keeps its score files; cards, novelty and the arm table are not computed again
+    (each of the three writes a file of the batch; the arm table of several batches is written in the folder of the first one named)."""
+    if os.path.exists(os.path.join(EVO, 'work/round2', batch, 'markers/score.done')):
+        raise SystemExit(f'refused: batch {batch} has its final score (markers/score.done); a stored score file is never computed again (amendments 2026-12-28c, 2026-12-28f and 2026-12-28g)')
+
+
 def novelty(batch):
+    refuse_if_scored(batch)
     P = prereg(); sd = scale(P); floor = P['distance']['novelty_floor']; meshes, A, _ = archive_vectors(); E = earlier_rounds(batch); EA = np.array([v for _, v in E]) if E else np.zeros((0, len(sd)))
     bd = os.path.join(EVO, 'work/round2', batch); designs = json.load(open(os.path.join(bd, 'designs.json')))['designs']
     order = [d for arm in ARM_ORDER for d in sorted((x for x in designs if x['arm'] == arm and x.get('kind', 'design') == 'design'), key=lambda x: x['design'])]      # twins and replicates are not part of the order
@@ -124,7 +132,7 @@ def first_start(pid):
 
 
 def cards(batch):
-    refuse_on_gaps([batch])
+    refuse_if_scored(batch); refuse_on_gaps([batch])
     P = prereg(); floor = P['experiment_cards']['noise_floor_mu_req']; bd = os.path.join(EVO, 'work/round2', batch); T = mu_req_table()
     designs = {d['design']: d for d in json.load(open(os.path.join(bd, 'designs.json')))['designs']}; out = []
     lot = json.load(open(os.path.join(bd, 'B/lot.json')))['kept']          # cards are files per IDEA, stamped before the draw; the draw names the designs
@@ -166,7 +174,7 @@ def refuse_on_gaps(batches):
 
 
 def arms(batches):
-    refuse_on_gaps(batches)
+    refuse_if_scored(batches[0]); refuse_on_gaps(batches)
     T = mu_req_table(); vf = os.path.join(EVO, 'results/method/fric/verdicts.json'); V = json.load(open(vf)) if os.path.exists(vf) else {}
     rows = []
     for b in batches:
@@ -194,7 +202,8 @@ def arms(batches):
 
 
 def selftest():
-    import descriptors as D
+    import descriptors as D, tempfile
+    global EVO
     P = prereg(); out = dict(written=time.strftime('%Y-%m-%d %H:%M'), checks={})
     meshes, A, n_designs = archive_vectors(); sd_frozen = np.array([P['distance']['descriptor_sd'][k] for k in D.NAMES]); mean_frozen = np.array([P['distance']['descriptor_mean'][k] for k in D.NAMES])
     sd = scale(P); nn = [nearest(A[i], np.delete(A, i, 0), sd)[0] for i in range(len(A))]
@@ -217,6 +226,15 @@ def selftest():
         c['designs_of_earlier_rounds_are_seen_and_a_test_batch_is_not'] = (not real and not er) or (bool(er) and all(n.split(':')[0] in [os.path.basename(r) for r in real] for n, _ in er) and not any(n.startswith('_selftest') for n, _ in er)
                                                                                                   and all(not earlier_rounds(os.path.basename(r)) for r in real if json.load(open(os.path.join(r, 'config.json'))).get('round') == 1))
     finally: shutil.rmtree(tb, ignore_errors=True)
+    keep = EVO; tmp = tempfile.mkdtemp(prefix='r2_score_')      # amendment 2026-12-28g: none of the three score functions runs for a batch with its final score marker
+    try:
+        EVO = tmp; os.makedirs(os.path.join(tmp, 'work/round2/zz/markers'))
+        def refuses(f, *a):
+            try: f(*a); return False
+            except SystemExit as e: return 'has its final score' in str(e)
+        free = not refuses(refuse_if_scored, 'zz'); open(os.path.join(tmp, 'work/round2/zz/markers/score.done'), 'w').write('{}')
+        c['a_batch_with_its_final_score_is_not_scored_again'] = free and refuses(cards, 'zz') and refuses(novelty, 'zz') and refuses(arms, ['zz']) and os.listdir(os.path.join(tmp, 'work/round2/zz')) == ['markers']
+    finally: EVO = keep
     c['card_lower_bound_rule'] = (card_decided(0.03, True, False) is True and card_decided(0.03, False, True) is False and card_decided(0.03, True, True) is False and card_decided(-0.03, True, False) is False
                                   and card_decided(-0.03, False, True) is True and card_decided(-0.03, False, False) is True and card_decided(None, False, False) is None
                                   and card_marked('True', 'False') and card_marked('false', '1') and not card_marked('', 'False') and not card_marked('True', None) and not card_marked('True', 'yes'))
@@ -230,8 +248,6 @@ if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else ''
     if cmd == 'selftest': r = selftest(); print(json.dumps(r, indent=1)); sys.exit(0 if r['pass'] else 1)
     elif cmd == 'novelty': r = novelty(sys.argv[2]); print(json.dumps(r['designs'], indent=1))
-    elif cmd == 'cards':
-        if os.path.exists(os.path.join(EVO, 'work/round2', sys.argv[2], 'markers/score.done')): sys.exit(f'refused: batch {sys.argv[2]} has its final score (markers/score.done); a stored score is never computed again (amendments 2026-12-28c and 2026-12-28f)')
-        r = cards(sys.argv[2]); print(json.dumps(r['counts']))
+    elif cmd == 'cards': r = cards(sys.argv[2]); print(json.dumps(r['counts']))
     elif cmd == 'arms': r = arms(sys.argv[2:]); print(json.dumps({k: r[k] for k in ('per_arm', 'primary', 'claim_rule', 'claim_allowed')}, indent=1))
     else: print(__doc__); sys.exit(2)
