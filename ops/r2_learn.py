@@ -1,7 +1,7 @@
 """Round-closing step of the design evolution, round 2: what a round hands to the next round
 (PI 2026-12-25 22:53; docs/ROUND2_ARCHITECTURE.md parts A, C and C6; results/round2/prereg_amendment_2026-12-28a.json, corrected by prereg_amendment_2026-12-28b.json prereg_amendment_2026-12-28c.json and prereg_amendment_2026-12-28d.json).
 
-Everything here is computed by code from files. No language model judges an idea, a concept or a design, and none writes a lesson.
+Everything here is computed by code from files. No language model judges an idea, a concept or a design here. Code sets the sentence patterns, the choice and the order of the lessons; a line on a refuted or confirmed card quotes one mechanism sentence written by an ideator, and the lines on untried and crowded mechanisms rest on the tagger's tags (amendment 2026-12-28f).
 
   lessons <name> --batches b1 [b2 ...]   the lessons table of the named batches + the newest archive rules + the state of the quick estimator
                                          -> results/round2/learn/<name>/lessons.json, lessons.md (for the mentor), lines.json (for the informed ideator kind)
