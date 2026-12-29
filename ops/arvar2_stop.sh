@@ -10,7 +10,10 @@
 #         no process of the three programs (starter, lane with its card-lock watcher, read, the waiting launcher shell of run_after_hold.sh),
 #         no launcher (scripts/5_compute/h47_restart_pilot.py run, with its timeout parent) for the two case folders pilot_arvarr/p110, pilot_arvarr/p036,
 #         no solver whose folder is one of the two window folders (pilot_arvarr/p110/w_flexion, pilot_arvarr/p036/w_LB_left).
-#       In every look: a session that is there is stopped (exact name); a solver that is there is ended with scripts/5_compute/kill_febio.sh.
+#       In every look: a session that is there is stopped (exact name); a solver that is there is ended with scripts/5_compute/kill_febio.sh
+#       (SIGTERM). A solver that is still there KILL_AFTER s (600) after its first SIGTERM gets SIGKILL: the project watchdog writes an error line
+#       into the log of a solver without progress for 45 minutes, and the unchanged read would take that line, before the hold, for "the variant
+#       cannot compute this motion" (not_computable, study verdict 不通過). A stop from outside must not become that.
 #       The launcher is NOT ended: when it is there without a solver (it waits for the launch lock, which has no time limit), the loop waits for the
 #       solver and ends that; the launcher then writes its end record and ends by itself. The lane's card-lock watcher is NOT ended (at most 180 s).
 #       The loop has no time limit; every change of what it waits for is printed, and one line every 60 s.
@@ -18,9 +21,12 @@
 #       60 s after its session is gone (waited for, at most PH_WAIT s); a QUEUED one ends by itself when it is admitted and costs nothing until then:
 #       it is reported as its own outcome and NOT waited for. This program never calls the scheduler but `gpusched status`.
 #   (4) writes what the stop left: per window (not started / started with an end record / started without one) and for the read (not used / used).
-# What a stop costs (deliberate, amendment 4): a window whose launcher was alive at the stop has used its ONE start (the start mark is written just
-# before the solver call); the lane never runs it again. After a stop the alert STAYS. Removing it lets the starter (or the foreman's restart
-# block) go on: a stopped window is not run again, the steps that are left run, then the ONE read. Keep the alert to keep the study stopped.
+# What a stop costs (deliberate, amendment 4 with its corrections): a window whose launcher was alive at the stop has used its ONE start as soon as
+# the launcher has written the start mark (just before the solver call); the lane never runs it again. A launcher that refuses before the mark (no
+# valid preflight, too few idle cores) leaves the start unused. After a stop the alert STAYS. Stopped before the read phase: removing the alert
+# lets the starter (or the foreman's restart block) go on: a stopped window is not run again, the steps that are left run, then the ONE read.
+# Stopped in the read phase: removing the alert does not bring the read back; the starter writes a new alert and a person decides.
+# Only programs started in the three sessions are stopped; a starter, lane or read that runs outside tmux is seen and waited for, not ended.
 # It never removes a file, never writes a done-marker, never touches gap_1208/arvar2/release_item101, the ledger, a start mark or an end record.
 # usage (computes nothing; plain tmux because the loop may take minutes):
 #   tmux new-session -d -s biocage_arvar2_stop "bash <evo>/ops/arvar2_stop.sh stop '<reason, at least 10 characters>'"
@@ -30,8 +36,8 @@
 #       the scheduler could not be read (the sessions, processes and solvers are stopped in both cases).
 # ARVAR_PLATFORM (a folder that holds the file THIS_IS_A_STAND_IN) is for the walk on stand-ins only: session names end in _standin, the solver's
 # process name is ARVAR_STANDIN_SOLVER, times are short (ARVAR_STANDIN_SFX, which must begin with _standin, gives a test its own session names). A walk never sees the real study: every process is matched by its folder under the root.
-E=$(dirname "$(readlink -f "$0")"); SFX=""; SOLVER=febio4; LOOK=5; PH_WAIT=150; TELL=60
-if [ -n "$ARVAR_PLATFORM" ]; then [ -f "$ARVAR_PLATFORM/THIS_IS_A_STAND_IN" ] || { echo "ARVAR_PLATFORM is set and is not a stand-in folder: refused"; exit 2; }; SFX=${ARVAR_STANDIN_SFX:-_standin}; SOLVER=${ARVAR_STANDIN_SOLVER:-febio4}; LOOK=1; PH_WAIT=12; TELL=5
+E=$(dirname "$(readlink -f "$0")"); SFX=""; SOLVER=febio4; LOOK=5; PH_WAIT=150; TELL=60; KILL_AFTER=600
+if [ -n "$ARVAR_PLATFORM" ]; then [ -f "$ARVAR_PLATFORM/THIS_IS_A_STAND_IN" ] || { echo "ARVAR_PLATFORM is set and is not a stand-in folder: refused"; exit 2; }; SFX=${ARVAR_STANDIN_SFX:-_standin}; SOLVER=${ARVAR_STANDIN_SOLVER:-febio4}; LOOK=1; PH_WAIT=12; TELL=5; KILL_AFTER=6
   case "$SFX" in _standin|_standin_[a-z0-9]*) ;; *) echo "ARVAR_STANDIN_SFX must begin with _standin: refused"; exit 2;; esac; fi     # tmux names are machine-wide: a test takes its own ending
 cd "${ARVAR_PLATFORM:-$E/../../biocage_simulation_test_oct2026}" || exit 1
 ROOT=$(pwd -P); A=human_study/al_v2; M=$A/gap_1208/arvar2; LOG=$M/stop.log; WS=$A/pilot_arvarr
@@ -58,6 +64,8 @@ for q in sorted(int(x) for x in os.listdir('/proc') if x.isdigit()):
         comm = open('/proc/%d/comm' % q).read().strip()
     except OSError: continue
     if comm == solver and cwd in wdirs: print('solver', q, wdirs[cwd]); continue
+    ip = os.path.basename(argv[0]); first = next((x for x in argv[1:] if not x.startswith('-')), None)
+    script = first if (ip in ('bash', 'sh', 'dash') or ip.startswith('python')) else None
     kind = None                                                # a launcher is tied to the root by its case folder, the read by its own path;
     for i, a in enumerate(argv):                               # starter, lane and the waiting launcher shell must have the platform root as their folder
         if a.endswith('h47_restart_pilot.py') and argv[i + 1:i + 2] == ['run'] and len(argv) > i + 2 and rp(os.path.join(cwd, argv[i + 2])) in cases:
@@ -65,7 +73,7 @@ for q in sorted(int(x) for x in os.listdir('/proc') if x.isdigit()):
         if a.endswith('run_after_hold.sh') and argv[i + 1:i + 2] == ['--inner'] and len(argv) > i + 2 and argv[i + 2] in names:
             if cwd == root: kind = ('inner', argv[i + 2])
             break
-        if i > 0 and os.path.basename(a) in base:
+        if i > 0 and os.path.basename(a) in base and script == a:    # the program's file as the script of a shell or of python, not as the argument of a viewer
             k = prog.get(rp(a)) if a.startswith('/') else base[os.path.basename(a)]      # a relative path is taken by its name
             if k == 'read' and (rp(a) == rp(readp) or cwd == root): kind = ('read', '')
             elif k in ('starter', 'lane') and cwd == root: kind = (k, '')
@@ -119,14 +127,18 @@ marks | sed 's/^/   before: /' | tee -a $LOG
 if [ -s $M/alert ]; then say "an alert is there already and is kept as it is: $(head -1 $M/alert | cut -c1-150)"
 else echo "$(stamp) stopped from outside by ops/arvar2_stop.sh: $REASON" > $M/alert; say "alert file written"; fi
 
-clean=0; last=""; t_tell=0
+clean=0; last=""; t_tell=0; declare -A t_term
 while :; do
   for s in $(sessions); do tmux kill-session -t "=$s" 2>/dev/null && say "session $s stopped"; done
   [ -s $M/alert ] || { echo "$(stamp) stopped from outside by ops/arvar2_stop.sh: $REASON" > $M/alert; say "the alert file was gone: written again"; }
   P=$(scan); S=$(sessions)
   for pw in $WINS; do
     wf=${pw%%:*}/w_${pw##*:}
-    echo "$P" | grep -q "^solver [0-9]* $wf\$" && bash scripts/5_compute/kill_febio.sh $WS/$wf 2>&1 | sed "s/^/$(stamp)    kill_febio.sh: /" | tee -a $LOG
+    echo "$P" | grep -q "^solver [0-9]* $wf\$" || continue
+    [ -n "${t_term[$wf]:-}" ] || t_term[$wf]=$(date +%s)
+    if [ $(( $(date +%s) - ${t_term[$wf]} )) -lt $KILL_AFTER ]; then bash scripts/5_compute/kill_febio.sh $WS/$wf 2>&1 | sed "s/^/$(stamp)    kill_febio.sh: /" | tee -a $LOG
+    else for q in $(echo "$P" | awk -v w="$wf" '$1 == "solver" && $3 == w { print $2 }'); do
+           kill -9 $q 2>/dev/null && say "solver $q of $wf was still there $KILL_AFTER s after its first SIGTERM: SIGKILL (before the watchdog's 45-minute stall rule can write an error line into its log)"; done; fi
   done
   if [ -z "$P" ] && [ -z "$S" ]; then
     clean=$((clean + 1)); [ $clean -ge 2 ] && break
@@ -155,6 +167,7 @@ case $ph in
   running) say "placeholders: STILL RUNNING after $PH_WAIT s: $(echo $H). A person looks (gpusched status)" ;;
 esac
 marks | sed 's/^/   after: /' | tee -a $LOG
-say "the alert stays. Removing it lets the starter or the foreman's restart block go on: a stopped window is not run again, the steps that are left run, then the ONE read. Keep the alert to keep the study stopped"
+if [ -f $M/read_run.log ] && [ ! -f "$OUT" ]; then say "the alert stays. The study was stopped in its read phase: removing the alert does NOT bring the read back; the starter writes a new alert (the read's launcher log has no done-marker) and a person decides"
+else say "the alert stays. Removing it lets the starter or the foreman's restart block go on: a stopped window is not run again, the steps that are left run, then the ONE read. Keep the alert to keep the study stopped"; fi
 say "ARVAR2 STOP DONE placeholders $ph"
 exit $rc
