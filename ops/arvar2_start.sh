@@ -4,6 +4,9 @@
 #   (0) waits until BOTH lanes of the 24-cycle study have printed their done line (CYC24 LANE DONE p094 / p110 in gap_1208/lane_cyc24_<p>.log).
 #       The item's own text: not before the 24-cycle study has ended. A CYC24 lane whose tmux session is gone without its done line is NOT taken as
 #       an end: the starter writes an alert and stops (a person decides);
+#   (0b) amendment 1 (2026-12-30, layer-B audit item D-20261230-11): then waits for the file gap_1208/arvar2/release_item101. The option the PI
+#       answered reads: after the 24-cycle study has ended AND pending item 101 has an answer. A person writes that file (first line = the PI's
+#       sentence with its date) after the answer is on record in DECISIONS.md; no program and no role writes it; an empty file does not count;
 #   (1) checks what ARVAR left: the insertion of p110 and p036 with its end record, the two window cases with their preflight record, and that
 #       neither of the two windows was started before (nothing is built here);
 #   (2) waits, WITHOUT a placeholder and without a thread, until one card has no compute process (order 3 5 4 1 6; never GPU 0 or GPU 2), then starts
@@ -52,6 +55,9 @@ if ! grep -q "ARVAR2 ALL DONE" $L 2>/dev/null && ! tmux has-session -t "=$S" 2>/
     [ -z "$told" ] && echo "$(stamp) waiting for the done lines of both 24-cycle lanes, one look every $((300 / SC)) s" >> $LOG; told=1; sleep $((300 / SC))
   done
   echo "$(stamp) both 24-cycle lanes have their done line" >> $LOG
+  [ -s $M/release_item101 ] || echo "$(stamp) waiting for the answer to pending item 101 (file $M/release_item101, written by a person), one look every $((300 / SC)) s" >> $LOG
+  until [ -s $M/release_item101 ]; do sleep $((300 / SC)); done
+  echo "$(stamp) pending item 101 has its answer on record: $(head -1 $M/release_item101 | cut -c1-160)" >> $LOG
   for pw in p110:flexion p036:LB_left; do
     p=${pw%%:*}; w=${pw##*:}
     ls $A/pilot_arvar/${p}_gpu*/resources.json > /dev/null 2>&1 || alert "the insertion of $p in the variant has no end record (set pilot_arvar): nothing started"
