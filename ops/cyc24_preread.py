@@ -12,6 +12,11 @@ reads the leg's records and its C3 rotation log, nothing of the cage) against th
 an ended leg that was moved or deleted to free disk space shows here, before the one read. A segment without a used leg is named, not
 counted (the read program treats it by its own registered rules), unless the lane's gate record or done mark of a leg of that segment is
 there: then the end record of that leg is gone and it counts as absent.
+2026-12-30, register item D-20261228-39 of the layer-B audit 2026-12-28b (before any use; no acknowledgement file exists). (a) A note in
+the acknowledgement file clears only a LOOK line that it quotes word for word; a line that comes up later is not cleared by an older note.
+(b) The line "mechanism could not be evaluated" cannot be acknowledged. (c) The 40 characters are counted beside the quoted lines. Also: the
+stderr log, the FEBio log and the file the leg started from are listed for every started leg that is not a gated leg, with or without an end
+record (the rule text of pending item 109).
 Layer-B audit 2026-12-28a (same day), two more parts. (1) A leg that was started and is not the gated leg of its segment (cut from
 outside, time cap, error end, gate not met) is read by the read program too (amendment 2: launch record, stderr log, FEBio log, the file
 it started from, its three logs), and its peaks can stand against a pass. With those files absent the read takes the leg as "counts for
@@ -91,8 +96,8 @@ def started(p, root=None):
             if l == u and g and g.get('ok'): out.append((l, [mark])); continue          # the gated leg: its files are in legs(); only its start mark here
             w = os.path.join(cd, 'w_' + l); L = (rec.get('legs') or {}).get(l) or {}
             files = [mark, os.path.join(cd, 'launch_%s.json' % l)] + [os.path.join(w, x) for x in R.LOGS]
-            if not os.path.isfile(os.path.join(cd, 'resources_%s.json' % l)):
-                files += [os.path.join(cd, 'stderr_%s.log' % l), os.path.join(w, 'case.log'), os.path.normpath(os.path.join(w, L.get('archive') or 'no archive recorded'))]
+            # 2026-12-30: for every such leg, with or without an end record (the rule text of pending item 109 lists these files for each of them)
+            files += [os.path.join(cd, 'stderr_%s.log' % l), os.path.join(w, 'case.log'), os.path.normpath(os.path.join(w, L.get('archive') or 'no archive recorded'))]
             out.append((l, files))
     return out
 
@@ -132,12 +137,16 @@ def main(root=None):
             try: look += ['mechanism check fails: ' + c for c, v in (R.leg_mechanism(p, l, root).get('checks') or {}).items() if not v] if not sm else []   # with a file absent the checks fail for that reason: the absent file is the line
             except Exception as e: look.append('mechanism could not be evaluated: %s: %s' % (type(e).__name__, str(e)[:120]))
             ack = os.path.join(P, 'human_study/al_v2/gap_1208/cyc24_preread_ack_%s_%s.txt' % (p, l)); note = open(ack, errors='ignore').read().strip() if os.path.isfile(ack) else ''
-            seen = bool(look) and len(note) >= 40
+            # 2026-12-30 (register item D-20261228-39): a note clears only a line that it quotes word for word, and only with 40 characters of
+            # reason beside the quoted lines; "the mechanism could not be evaluated" is never cleared (nobody knows what the read would do with the leg)
+            hard = [x for x in look if x.startswith('mechanism could not be evaluated')]; rest = note
+            for x in look: rest = rest.replace(x, '')
+            seen = [x for x in look if x not in hard and x in note] if len(rest.strip()) >= 40 else []
             print(f"   started leg {l} that is not a gated leg: {len(sf)} files the read takes from it, absent {len(sm)}; the read would count it: {not look and not sm}"
                   + (f"; LOOKED AT ({os.path.relpath(ack, P)}): {note.splitlines()[0][:120]}" if seen else ''))
             for f in mark + sm: print('      ABSENT', os.path.relpath(f, P))
-            for x in look: print('      ' + ('(looked at) ' if seen else 'LOOK ') + x)
-            bad += len(mark) + len(sm) + (0 if seen else len(look))
+            for x in look: print('      ' + ('(looked at) ' if x in seen else 'LOOK (cannot be acknowledged) ' if x in hard else 'LOOK ') + x)
+            bad += len(mark) + len(sm) + len(look) - len(seen)
     print('PREREAD OK' if not bad else f'PREREAD NOT OK ({bad})'); return 1 if bad else 0
 
 
