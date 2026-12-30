@@ -13,7 +13,8 @@
 #     3. the launcher ops/relay_run.py, with signal 9, so that it cannot write an end record; then its timeout
 #     4. the solver (signal 15; signal 9 after GRACE seconds)
 #   A step that cannot be confirmed (a process that should be gone still lives, the process chain is not the expected one, an end record
-#   appeared) ends the program with an ALERT line BEFORE the solver is touched.
+#   appeared) ends the program with an ALERT line BEFORE the solver is touched. An ALERT also goes to .../gap_1208/cyc24_pause_p094.alert
+#   (the event watcher scripts/5_compute/lane_events.sh has a line for that file). The chain is also checked when the watch starts.
 # It starts NOTHING. The lane is started again by a person with "bash ops/cyc24_start.sh", only after the cards answer again (amendment 5,
 #   point 4); the lane then marks INTERRUPTED_S3 and starts leg S3b by its own rule.
 # It ends without any stop when: the leg has an end record, a time-cap marker or an INTERRUPTED marker; or no solver runs in the leg folder
@@ -41,7 +42,7 @@ LOG=$G/cyc24_pause_$p.log; RECDIR=$G/cyc24_p094_S3_freeze_1230; REC=$RECDIR/oper
 stamp() { date '+%F %T'; }
 say()  { echo "$(stamp) $*" | tee -a "$LOG"; }
 fin()  { say "CYC24 PAUSE ENDED $p $L, nothing stopped: $*"; exit 0; }
-alert(){ say "ALERT CYC24 PAUSE $p $L: $*"; exit 1; }
+alert(){ say "ALERT CYC24 PAUSE $p $L: $*"; echo "$(stamp) $*" >> "$G/cyc24_pause_$p.alert"; exit 1; }
 alive(){ [ -d /proc/$1 ]; }
 gone() { local q=$1 n=${2:-20} i; for i in $(seq 1 $n); do alive $q || return 0; sleep 1; done; ! alive $q; }   # gone <pid> [<seconds>]
 ppid_of() { awk '{print $4}' /proc/$1/stat 2>/dev/null; }      # the command name of these processes holds no blank and no bracket
@@ -58,13 +59,24 @@ t = max(ts); cap = float(cap_at) if cap_at else float(open(started).read()) + fl
 print('%.4f %.3f %.3f' % (t, (cap - time.time()) / 3600.0, (float(t_end) - t) / float(speed)))
 EOF
 }
+chain() {   # chain <solver pid>: sets rp tp lp lane_alive; prints the reason and returns 1 when the chain is not  lane -> timeout -> launcher -> solver
+  rp=$(ppid_of $1); tp=$(ppid_of ${rp:-0}); lp=$(ppid_of ${tp:-0}); lane_alive=""
+  tr '\0' ' ' < /proc/${rp:-0}/cmdline 2>/dev/null | grep -q "$LAUNCHER.* $L\( \|$\)" || { echo "the parent ($rp) of the solver ($1) is not the launcher of leg $L"; return 1; }
+  [ "$(cat /proc/${tp:-0}/comm 2>/dev/null)" = timeout ] || { echo "the parent ($tp) of the launcher is not timeout"; return 1; }
+  tr '\0' ' ' < /proc/${lp:-0}/cmdline 2>/dev/null | grep -q "cyc24_lane.sh $p" && lane_alive=1
+  [ -z "$lane_alive" ] && tmux has-session -t "=$S" 2>/dev/null && { echo "session $S lives but the grandparent ($lp) of the launcher is not the lane"; return 1; }
+  return 0
+}
 [ -d "$CD" ] && [ -d "$WD" ] || { echo "$CD or its leg folder w_$L does not exist"; exit 1; }
 if [ "$mode" = status ]; then
   q=$(solver) && echo "solver process $q in w_$L (state $(awk '{print $3}' /proc/$q/stat))" || echo "no solver process in w_$L"
+  [ -n "$q" ] && { why=$(chain $q) && { chain $q; echo "process chain as expected: lane ${lp} ($([ -n "$lane_alive" ] && echo alive || echo 'not alive')) -> timeout $tp -> launcher $rp -> solver $q"; } || echo "PROCESS CHAIN NOT AS EXPECTED: $why (the program would stop nothing)"; }
   n=$(numbers) && { read t left need <<< "$n"; echo "t $t of $T_END; the leg needs $need h at $SPEED units per hour; $left h left to the cap; rule: $(python3 -c "print('the leg can still reach its end: no stop' if $need <= $left else 'the leg cannot reach its end before its cap: STOP')")"; } || echo "the numbers of the rule cannot be read"
   ls "$CD" | grep -E "^(resources_|TIME_CAP_|INTERRUPTED_|ALERT_)" | tr '\n' ' '; echo; tail -n 2 "$LANELOG" 2>/dev/null | cut -c1-200; exit 0
 fi
-mkdir -p "$RECDIR"; say "pause watch of $p leg $L started (process $$, one look every $POLL s, speed of the rule $SPEED units per hour)"
+mkdir -p "$RECDIR"
+q=$(solver) && { why=$(chain $q) || alert "at the start of the watch: $why: nothing stopped, the watch does not run"; }
+say "pause watch of $p leg $L started (process $$, one look every $POLL s, speed of the rule $SPEED units per hour)"
 last=""
 while :; do
   [ -f "$CD/started_at_$L" ] || fin "the leg was never started"
@@ -81,10 +93,8 @@ while :; do
 done
 say "STOP RULE MET: t $t, the leg needs $need h at the rule's speed, only $left h left to the cap"
 # the process chain must be: lane -> timeout -> launcher -> solver
-rp=$(ppid_of $q); tp=$(ppid_of ${rp:-0}); lp=$(ppid_of ${tp:-0})
-tr '\0' ' ' < /proc/${rp:-0}/cmdline 2>/dev/null | grep -q "$LAUNCHER.* $L\( \|$\)" || alert "the parent ($rp) of the solver ($q) is not the launcher of leg $L: nothing stopped"
-[ "$(cat /proc/${tp:-0}/comm 2>/dev/null)" = timeout ] || alert "the parent ($tp) of the launcher is not timeout: nothing stopped"
-lane_alive=""; tr '\0' ' ' < /proc/${lp:-0}/cmdline 2>/dev/null | grep -q "cyc24_lane.sh $p" && lane_alive=1
+why=$(chain $q) || alert "$why: nothing stopped"
+chain $q
 cpu=$(awk '{print int(($14+$15)/100)}' /proc/$q/stat)
 python3 - "$REC" <<EOF
 import json, sys
@@ -105,7 +115,6 @@ if [ -n "$lane_alive" ]; then
   alive $lp && alert "the lane (process $lp) could not be stopped: launcher and solver NOT touched"
   step "2. lane (process $lp, session $S) ended"
 else
-  tmux has-session -t "=$S" 2>/dev/null && alert "session $S lives but the grandparent of the launcher is not the lane: nothing more stopped"
   step "2. the lane was not alive (no process, no session $S)"
 fi
 echo "$(date '+%m-%d %H:%M') CYC24 LANE STOPPED $p: leg $L stopped by the operator under amendment 5 of the pre-registration (GPU driver of the machine faulty, the leg could not reach its end before its cap); start the lane again with ops/cyc24_start.sh only after the cards answer again" >> "$LANELOG"

@@ -5,6 +5,9 @@
 # Refused when: the registration or a CYC24 program differs from the commit; a case is not built or a build gate failed; the study was read.
 # Safe to run again (after a machine restart, or after a lane printed CYC24 LANE STOPPED and the cause was removed): a lane with its done
 # line or with a live session is left alone; a started leg is never started twice (the lane's own rule).
+# Hold (amendment 5, 2026-12-31): a file <platform>/human_study/al_v2/gap_1208/cyc24_hold_<p> keeps the lane of <p> from being started, by a
+# person, by ops/resume_all.sh at a server start or by the foreman pass. It survives a machine restart. A person removes it when the lane may
+# start (first line of the file = the condition).
 # usage: bash ops/cyc24_start.sh            start what is not running
 #        bash ops/cyc24_start.sh status     one block per design: last lane lines, markers, alerts; starts nothing
 cd "$(dirname "$(readlink -f "$0")")/.." || exit 1
@@ -31,6 +34,7 @@ for p in p094 p110; do
   s=biocage_cyc24_$p
   grep -q "CYC24 LANE DONE $p" $G/lane_cyc24_$p.log 2>/dev/null && { echo "$p: the lane has its done line"; continue; }
   tmux has-session -t "=$s" 2>/dev/null && { echo "$p: the lane session exists"; continue; }
+  [ -e $G/cyc24_hold_$p ] && { echo "$(date '+%m-%d %H:%M') $p: hold file $G/cyc24_hold_$p exists ($(head -c 160 $G/cyc24_hold_$p | head -n 1)): the lane is NOT started; a person removes the file" | tee -a $G/cyc24_start.log; continue; }
   tmux new-session -d -s $s "cd '$EVO' && bash ops/cyc24_lane.sh $p"
   echo "$(date '+%m-%d %H:%M') CYC24 lane $p started (tmux $s)" | tee -a $G/cyc24_start.log
 done
