@@ -16,7 +16,8 @@ run `python ops/gpu_hang.py check` (it reads /proc only). If it says "hung":
 - do NOT run nvidia-smi, `gpusched status`, the GPU sampler or any program that asks a card; skip the GPU part of the inventory and say so;
 - do NOT send any signal to a febio4 process and do NOT restart a lane: a signal to a process in state D stays pending and ends the solver the
   moment the driver lets go, and a registered segment cannot be started again. A solver whose log does not grow is NOT hung work to you then;
-- do NOT stop tmux `biocage_stall_guard`, `biocage_gpu6_watch`, `evo_foreman_hold` or `evo_gpu6_restore`;
+- do NOT stop a tmux session whose name starts with `biocage_stall_guard` (now `biocage_stall_guard2`, the main line, since 15:15), nor
+  `biocage_gpu6_watch`, `evo_foreman_hold` or `evo_gpu6_restore`;
 - write the state under "problems", write nothing else outside work/agents/foreman/, and end the pass.
 (While the driver is hung, `evo_foreman_hold` keeps this pass from starting at all; this block is for the pass after it.)
 
