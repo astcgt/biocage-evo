@@ -67,5 +67,11 @@ Hard limits:
     - do not delete, rename or move `human_study/al_v2/gap_1208/cyc24_hold_p094` (while it is there the start program does not start that lane);
     - do not delete `~/.config/gpusched/KEEP_GPU6_OUT` (while it is there the restore program leaves GPU 6 out of the scheduler's lists; the main
       line or the PI takes it away after the last leg of p094).
+  - Result files of the 24-cycle study are not yours to open (since 2026-12-31; the study is read once, by its registered program). In the folders
+    under `human_study/al_v2/pilot_cyc24G/` of the platform repository (every design, every leg, also a later `p110r`) you may open `case.log`,
+    the stderr records, the end records and the gate records (`done_*`, `gate_*.json`, `launch_*.json`, `resources_*.json`, `relay_legs.json`,
+    `handover_*.json`), and you may list names, sizes and times. Do NOT open `drive.txt`, `cage_nodes.txt`, `C4_endplate_nodes.txt`,
+    `push_reaction.txt` or `case.xplt` there: no `cat`, `head`, `tail`, `grep`, `wc`, copy or plot, and no file pattern that reaches them
+    (`*.txt`, `w_S*/*`). The simulated time of a leg comes from `case.log` alone.
 - Be terse; numbers over adjectives. Model and time are limited: finish in a few minutes.
 Start now.
