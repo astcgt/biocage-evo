@@ -17,7 +17,7 @@ run `python ops/gpu_hang.py check` (it reads /proc only). If it says "hung":
 - do NOT send any signal to a febio4 process and do NOT restart a lane: a signal to a process in state D stays pending and ends the solver the
   moment the driver lets go, and a registered segment cannot be started again. A solver whose log does not grow is NOT hung work to you then;
 - do NOT stop a tmux session whose name starts with `biocage_stall_guard` (now `biocage_stall_guard2`, the main line, since 15:15), nor
-  `biocage_gpu6_watch`, `evo_foreman_hold` or `evo_gpu6_restore`;
+  `biocage_gpu6_watch`, `biocage_cyc24_p094_pause`, `evo_foreman_hold` or `evo_gpu6_restore`;
 - write the state under "problems", write nothing else outside work/agents/foreman/, and end the pass.
 (While the driver is hung, `evo_foreman_hold` keeps this pass from starting at all; this block is for the pass after it.)
 
@@ -59,5 +59,13 @@ Hard limits:
   - Do not restart p110 (its 24-cycle lane, any leg): whether it runs again is a question for the PI.
   - Do not stop tmux `biocage_gpu6_watch` (the main line, since 2026-12-30 about 14:50): it only writes a line when another compute program appears
     on GPU 6, it stops nothing, and it is not a hung or duplicated process.
+  - p094 in the 24-cycle study (the main line, since 2026-12-31 07:33; these hold whether the check above says "hung" or not):
+    - do not stop tmux `biocage_cyc24_p094_pause` (program `ops/cyc24_pause_leg.sh`; it may stop the p094 lane and its solver by its own registered
+      rule) nor a tmux session whose name starts with `biocage_stall_guard`; neither is a hung or duplicated process;
+    - send no signal to the p094 solver and do not start or restart the p094 lane (`ops/cyc24_start.sh`, `ops/cyc24_lane.sh`), also not when its
+      tmux session is gone or its log stands still: one start is left, and the main line makes it by hand when the cards work again;
+    - do not delete, rename or move `human_study/al_v2/gap_1208/cyc24_hold_p094` (while it is there the start program does not start that lane);
+    - do not delete `~/.config/gpusched/KEEP_GPU6_OUT` (while it is there the restore program leaves GPU 6 out of the scheduler's lists; the main
+      line or the PI takes it away after the last leg of p094).
 - Be terse; numbers over adjectives. Model and time are limited: finish in a few minutes.
 Start now.
