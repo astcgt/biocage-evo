@@ -169,6 +169,33 @@ Why: PI 2026-12-30, a comparison of an ideator that knows earlier model results 
 - The informed kind sees ONE line. Of the 22 lines of table `r1_f`, 15 rest on earlier model runs (1 card of batch r1, 14 archive rules) and 7 on counts of what earlier ideators proposed. A kind that sees the whole table is not built.
 - The batch is a test batch. Its ideas enter no real batch. Arm B of a real batch is not changed.
 
+## 9. Rehearsal of three ideation paths: told nothing, "since this, why not that", world model (added 2026-12-30)
+
+Registration: `results/round2/prereg_amendment_2026-12-30b.json`. Program: `ops/r2_kind_paths.py`.
+
+Picture: three pupils, one exam sheet, one hint word. The first works from the sheet alone. The second also gets one line from last year's marked papers and must write "since this, why not that". The third gets the whole file of marked papers and his own notebook of last week. He rewrites the notebook, answers from one page of it, and names the test that would show that page wrong. Nobody sees a neighbour's desk.
+
+| Kind | Task text | What it gets | What it must write |
+|---|---|---|---|
+| `lay_medium` | `roles/prompts/naive.md` | the task and the cue | an idea |
+| `bold_why_not` | `roles/prompts/naive_bold.md` | one lesson line, chosen by code | an idea, and the sentence 「既然…，為何不大膽試試…？」 in its own field |
+| `world_model` | `roles/prompts/naive_world.md` | two files in its folder: every lesson line (`results.txt`) and the concept file of its own kind from the idea before (`world_model.json`) | the revised concept file (each concept cites line numbers), an idea from one concept, an experiment that could prove that concept wrong |
+
+| Step | Command |
+|---|---|
+| Configure (refused when the registration is not committed as it stands) | `python ops/r2_kind_paths.py init <batch> [<rows> [<first cue>]]` |
+| Run without a session | `tmux new -d -s r2path_<batch> "python ops/r2_kind_paths.py run <batch> r1_f"` |
+| Read (written once) | `python ops/r2_kind_paths.py read <batch>` |
+| Self-test on stand-ins | `python ops/r2_kind_paths.py selftest` |
+
+- The three kinds share the task, the rules S1-S10, the answer fields of round 1, the model tier and, inside a row, the cue. They differ in the path only.
+- The world-model kind runs one process after the other: its concept file goes on. The other kinds run beside it. At most 3 role processes are alive.
+- Code keeps the sentence, the concept file and the experiment out of the idea file that the tagger reads.
+- The read checks three things: every process isolated (the isolation rule of `ops/r2_ideation.py`); the paths differ by construction (what each task text held, what was in each folder at the start, what was passed on); every idea of a new kind follows its form. All three: "confirmed". Otherwise "not confirmed", with the part that failed.
+- No test. The tags per kind and per row are a description. The read never says that a path gives better or more varied ideas.
+- "Verify" and "again and again" are not shown: an experiment is written and not run, and the concept file meets no new result between two ideas. Both need the closing step of a real round.
+- The two new kinds are not in `IDEATOR_KINDS`. A real batch does not get them. That needs an amendment and the PI.
+
 ---
 
 # 第二輪操作手冊：一個設計點子怎麼走到讀數，兩種求解器都走得通
@@ -338,3 +365,30 @@ python ops/r2_round.py read r1 && python ops/r2_round.py score r1 && python ops/
 - 讀數說的是「提出了什麼」。它不會說哪個設計比較好：這裡什麼都沒有建。
 - 知道結果的那一種只看到「一行」。課本表 `r1_f` 的 22 行裡，15 行來自先前的模型運算（r1 批次的 1 張實驗卡、14 條舊設計庫的規律），7 行來自「先前的發想者提了什麼」的統計。看得到整張表的發想者還沒有做。
 - 這個批次是測試批次。它的點子不會進任何真實批次。真實批次的 B 手臂沒有改。
+
+## 9. 三條發想途徑的演練：什麼都不知道、「既然這樣，為何不那樣」、世界模型（2026-12-30 新增）
+
+登記：`results/round2/prereg_amendment_2026-12-30b.json`。程式：`ops/r2_kind_paths.py`。
+
+比喻：三個學生拿同一張考卷、同一個提示詞。第一個只看考卷。第二個多拿到去年批改過的考卷裡的一行，而且必須寫出「既然這樣，為何不那樣」。第三個拿到整份批改過的考卷，加上自己上星期的筆記本；他先改寫筆記本，再從其中一頁作答，並且寫出哪一個測驗可以證明那一頁是錯的。誰都看不到鄰座的桌面。
+
+| 種類 | 題目檔 | 拿到什麼 | 必須寫出什麼 |
+|---|---|---|---|
+| `lay_medium`（什麼都不知道） | `roles/prompts/naive.md` | 題目與提示物 | 一個點子 |
+| `bold_why_not`（大膽嘗試） | `roles/prompts/naive_bold.md` | 一行線索，由程式挑 | 一個點子，另外在獨立欄位寫出「既然…，為何不大膽試試…？」 |
+| `world_model`（世界模型） | `roles/prompts/naive_world.md` | 資料夾裡的兩個檔案：全部的線索（`results.txt`），以及同一種發想者前一個點子留下的概念表（`world_model.json`） | 改寫後的概念表（每個概念列出根據的線索編號）、從其中一個概念出發的點子、一個能證明該概念是錯的實驗 |
+
+| 步驟 | 指令 |
+|---|---|
+| 設定（登記檔沒有照原樣提交就拒絕） | `python ops/r2_kind_paths.py init <batch> [<rows> [<first cue>]]` |
+| 不靠對話執行 | `tmux new -d -s r2path_<batch> "python ops/r2_kind_paths.py run <batch> r1_f"` |
+| 讀數（只寫一次） | `python ops/r2_kind_paths.py read <batch>` |
+| 用替身程式自我測試 | `python ops/r2_kind_paths.py selftest` |
+
+- 三種發想者共用同一個任務、同樣的規則 S1 到 S10、第一輪的答案欄位、同一級模型；同一列也共用同一個提示物。不同的只有途徑。
+- 世界模型那一種是一個程序接著一個程序跑：它的概念表會傳下去。另外兩種在旁邊同時跑。同時活著的角色程序最多 3 個。
+- 那一句話、概念表與實驗，程式都不放進標籤者讀的點子檔。
+- 讀數檢查三件事：每個程序都隔離（`ops/r2_ideation.py` 的隔離規則）；途徑在構造上不同（每份題目裡有什麼、每個資料夾一開始有什麼、傳下去的是什麼）；新種類的每個點子都照它的格式寫。三件都成立記為 "confirmed"，否則記為 "not confirmed"，並寫出哪一件沒過。
+- 沒有檢定。各種類、各列的標籤只是描述。讀數不會說哪一條途徑的點子比較好或比較多樣。
+- 「驗證」與「一直」這兩件事沒有被展示：實驗只寫出來、沒有跑；兩個點子之間，概念表沒有遇到新的結果。這兩件都要等真實批次的收尾步驟。
+- 兩個新種類不在 `IDEATOR_KINDS` 裡。真實批次不會拿到它們；要放進去，需要修訂與負責人同意。
