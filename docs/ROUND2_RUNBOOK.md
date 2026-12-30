@@ -146,6 +146,29 @@ Limits:
 - No role that proposes new design parameters from results exists yet (architecture part C6). The rules come from `ops/principles.py` only.
 - One round gives 5 ideas per kind. No effect of a lesson can be claimed from it.
 
+## 8. Ideas-only test: the ideator with one lesson line against the ideator without (added 2026-12-30)
+
+Picture: two pupils get the same exam sheet and the same hint word. One of them also gets one line from last year's marked
+papers. A clerk who is not told who is who files every answer under a method name. The program counts how often each pupil
+lands under the method that was already overused.
+
+Why: PI 2026-12-30, a comparison of an ideator that knows earlier model results with one that does not. Registered in
+`results/round2/prereg_amendment_2026-12-30a.json` before the batch is configured.
+
+| Step | Command | Writes |
+|---|---|---|
+| Configure the test batch | `python ops/r2_kind_pair.py init <batch>` (refuses when the amendment is not committed as it stands) | `work/round2/<batch>/config.json` (test batch, 22 pairs, one cue a pair) |
+| Run with no session | `tmux new -d -s r2pair_<batch> "python ops/r2_kind_pair.py run <batch> r1_f"` | ideas, tags, `B/isolation.json`, `kind_pair/read.json` |
+| The read alone | `python ops/r2_kind_pair.py read <batch>` | `kind_pair/read.json`, written once |
+
+- The two kinds are `lay_medium` and `lay_medium_one_lesson`. They differ in the lesson lines of the task text only. The two ideas of a pair get the same cue. Pair k gets line k of the table; every line is used once.
+- Only ideators and taggers run. No senior, no mentor, no design, no solver run. Reason: the mentor reads the whole lessons page for every idea, so after the mentor a design from an ignorant idea is not ignorant.
+- One measure is tested: an idea counts when its mechanism tag is not a crowded tag of the table. Test: exact sign test on the pairs that differ, one-sided, 5 %. With fewer than 5 differing pairs the test cannot reach 5 %.
+- The other counts in the read (distinct tags, untried tags, per line type) are descriptive. No test, no claim.
+- The read says what is proposed. It never says that a design is better: nothing is built.
+- The informed kind sees ONE line. Of the 22 lines of table `r1_f`, 15 rest on earlier model runs (1 card of batch r1, 14 archive rules) and 7 on counts of what earlier ideators proposed. A kind that sees the whole table is not built.
+- The batch is a test batch. Its ideas enter no real batch. Arm B of a real batch is not changed.
+
 ---
 
 # 第二輪操作手冊：一個設計點子怎麼走到讀數，兩種求解器都走得通
@@ -293,3 +316,25 @@ python ops/r2_round.py read r1 && python ops/r2_round.py score r1 && python ops/
 - 詞表只抓得到用了表內字詞的重述；換句話說出來的結果抓不到。
 - 「從結果提出新設計參數」的角色還沒有做（架構 C6）。規律只來自 `ops/principles.py`。
 - 一輪每種發想者只有 5 個點子，不能據此宣稱課本有沒有效果。
+
+## 8. 只比點子的測試：拿到一行線索的發想者，對上沒拿到的發想者（2026-12-30 新增）
+
+圖像：兩個學生拿到同一張考卷、同一個提示詞。其中一個多拿到去年批改過的考卷裡的一行。書記不被告知誰是誰，
+把每一份答案歸到一種做法的名稱底下。程式數的是：兩個學生各有幾次落在「已經被用太多次」的那種做法裡。
+
+原因：負責人 2026-12-30 指示，比較「知道先前模型結果」的發想者與「不知道」的發想者。已在設定批次之前登記：
+`results/round2/prereg_amendment_2026-12-30a.json`。
+
+| 步驟 | 指令 | 寫出 |
+|---|---|---|
+| 設定測試批次 | `python ops/r2_kind_pair.py init <批次>`（修訂檔沒有照現在的內容提交就拒絕） | `work/round2/<批次>/config.json`（測試批次，22 對，每對同一個提示物） |
+| 不需要對話就能跑 | `tmux new -d -s r2pair_<批次> "python ops/r2_kind_pair.py run <批次> r1_f"` | 點子、標籤、`B/isolation.json`、`kind_pair/read.json` |
+| 只做讀數 | `python ops/r2_kind_pair.py read <批次>` | `kind_pair/read.json`，只寫一次 |
+
+- 兩種發想者是 `lay_medium` 與 `lay_medium_one_lesson`。兩者只差題目說明裡的線索那幾行。同一對的兩個點子拿到同一個提示物。第 k 對拿課本表的第 k 行；每一行只用一次。
+- 只跑發想者與標籤者。不跑資深者、不跑指導者、不建設計、不跑求解器。原因：指導者對每個點子都會讀整頁課本，所以過了指導者之後，由「不知道」的點子做出來的設計就不再是不知道的。
+- 只檢定一個量：點子的機制標籤不是課本表裡「太多人提」的標籤，就算一次。檢定：對兩邊不同的那些對做精確符號檢定，單尾，5 %。不同的對少於 5 對時，這個檢定到不了 5 %。
+- 讀數裡其他的計數（標籤種類數、沒人試過的標籤、各種線索類型）只是描述。沒有檢定，也不作宣稱。
+- 讀數說的是「提出了什麼」。它不會說哪個設計比較好：這裡什麼都沒有建。
+- 知道結果的那一種只看到「一行」。課本表 `r1_f` 的 22 行裡，15 行來自先前的模型運算（r1 批次的 1 張實驗卡、14 條舊設計庫的規律），7 行來自「先前的發想者提了什麼」的統計。看得到整張表的發想者還沒有做。
+- 這個批次是測試批次。它的點子不會進任何真實批次。真實批次的 B 手臂沒有改。
