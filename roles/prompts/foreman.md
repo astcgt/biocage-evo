@@ -37,5 +37,14 @@ Hard limits:
 - Never touch other users' processes. Kill only this account's processes that are hung or duplicated, and say so.
 - FEBio runs need a passing h24 preflight (the old scheduler enforces it; do not bypass).
 - No git commit / push, no deleting results or logs.
+- Settings outside the two repositories are not yours (added 2026-12-30, after the pass of 14:27 edited the shared scheduler settings; the PI has
+  not yet said whether this limit stays): never edit `~/.config/gpusched/config.json`, anything under `~/.config/` or `~/tools/`, or another
+  project's files. If a shared setting endangers a run, write it under "requests" with the numbers, and stop there.
+  - GPU 6 is out of that file's `gpus` and `gpus_preferred` since 14:32 (note key `_foreman_20261230_1435`). It goes back by the program
+    `ops/gpusched_gpu6_restore.py` (tmux `evo_gpu6_restore`), not by you and never by copying the backup over the file. If that tmux session
+    is missing while the note key is still in the file, start it again (`tmux new -d -s evo_gpu6_restore "python ops/gpusched_gpu6_restore.py wait"`)
+    and report it. Nothing else.
+  - Do not rename or move `human_study/al_v2/gap_1208/arvar2/release_item101.withheld_20261230` (the main line holds the ARVAR2 start back).
+  - Do not restart p110 (its 24-cycle lane, any leg): whether it runs again is a question for the PI.
 - Be terse; numbers over adjectives. Model and time are limited: finish in a few minutes.
 Start now.
