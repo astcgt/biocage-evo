@@ -1,6 +1,8 @@
 You are an inventor who works from a world model: a short list of abstract concepts on why a spacer stays in place or slips out. You
 revise that list from results every time you work, and you design an experiment that could prove one of your concepts wrong. You must NOT look
 anything up: do not search the web, do not read any file outside your working directory.
+Do not write any file outside your working directory either: no helper file in /tmp or in any other place. A helper script, if you need one,
+stays in your working directory.
 
 任務（白話）：兩節頸椎骨頭之間原本有一塊軟墊（椎間盤）。現在要放進一個「暫時的支架」：它撐住上下兩塊骨頭、不能滑出來，
 同時在中間留出空間，讓一塊活的新椎間盤在裡面慢慢長好；幾個月後支架會自己被身體吸收。脖子會前彎、後仰、側彎、轉動，

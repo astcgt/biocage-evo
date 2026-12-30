@@ -38,6 +38,8 @@ import r2_learn as R
 from r2_kind_pair import committed
 
 AMEND = 'results/round2/prereg_amendment_2026-12-30b.json'
+AMEND_OF = {'kindpath_b_1230': 'results/round2/prereg_amendment_2026-12-30c.json'}      # the one repeat after a sentence was added to the two new task texts (no file outside the folder); every other batch: AMEND
+OWN_FOLDER = 'Do not write any file outside your working directory either'
 KINDS = [dict(name='lay_medium', prompt='naive', tier='medium', gets='the task text and the cue, nothing else'),
          dict(name='bold_why_not', prompt='naive_bold', tier='medium', line=True, gets='one lesson line chosen by code (row n gets line n of the order the batch took)'),
          dict(name='world_model', prompt='naive_world', tier='medium', table=True, gets='two files: every lesson line of the table the batch took, and the concept file its own kind left one idea before')]
@@ -55,13 +57,13 @@ def rule_lines(t): return [l for l in t.splitlines() if re.match(r'- S\d+：', l
 
 def init(b, rows=ROWS, first=FIRST_CUE, check=True):
     import r2_round as RR
-    h = committed(AMEND) if check else 'self-test: no check'
-    if not h: sys.exit(f'refused: {AMEND} is not committed as it stands. The rule is registered and committed before the batch is configured.')
+    am = AMEND_OF.get(b, AMEND); h = committed(am) if check else 'self-test: no check'
+    if not h: sys.exit(f'refused: {am} is not committed as it stands. The rule is registered and committed before the batch is configured.')
     cues = [I.CUES[i] for i in np.random.default_rng(SEED).permutation(len(I.CUES))][first:first + rows]
     if len(cues) < rows: sys.exit(f'{rows} rows from cue {first + 1} on: the cue list ends before')
     A = dict(n_naive=len(KINDS) * rows, lot_n=0, min_new=0, per_tag_cap=2, replacements_max=0, seed=SEED, cues=[c for c in cues for _ in KINDS],
              iso_root=os.path.join(os.path.dirname(EVO), 'r2_isolation'), models=dict(I.ROLE_TIER), ideator_kinds=[dict(k) for k in KINDS])
-    kp = dict(rows=rows, kinds=[k['name'] for k in KINDS], registration=AMEND, registration_sha256=I.sha_file(os.path.join(EVO, AMEND)) if check else None, registration_commit=h,
+    kp = dict(rows=rows, kinds=[k['name'] for k in KINDS], registration=am, registration_sha256=I.sha_file(os.path.join(EVO, am)) if check else None, registration_commit=h,
               what='rehearsal of three ideation paths: ideators and tagger only; no senior, no mentor, no design, no solver run; the ideator step is the one of ops/r2_kind_paths.py')
     return RR.init(b, 2, test=True, over=dict(arm_B=A, kind_paths=kp))
 
@@ -214,6 +216,7 @@ def selftest():
         PF = {k['name']: open(os.path.join(EVO, 'roles/prompts', k['prompt'] + '.md')).read() for k in KINDS}
         c['the_three_task_text_files_share_the_rule_lines_and_differ_in_the_path'] = (len({tuple(rule_lines(t)) for t in PF.values()}) == 1 and len(rule_lines(PF['lay_medium'])) == 10 and all('{ANALOGY}' in t for t in PF.values())
                                                                                      and [('{LESSON}' in PF[x], 'since_why_not' in PF[x], 'world_model.json' in PF[x]) for x in PF] == [(0, 0, 0), (1, 1, 0), (0, 0, 1)])
+        c['the_two_new_task_texts_keep_helper_files_in_the_own_folder'] = [OWN_FOLDER in PF[x] for x in PF] == [False, True, True] and all(os.path.exists(os.path.join(EVO, f)) for f in AMEND_OF.values())
         c['a_real_batch_does_not_get_the_new_kinds'] = [k['name'] for k in I.IDEATOR_KINDS] == ['lay_medium', 'lay_large', 'lay_medium_no_slope', 'lay_medium_one_lesson'] and next(k for k in I.IDEATOR_KINDS if k['name'] == 'lay_medium')['prompt'] == KINDS[0]['prompt']
         C = init(b, rows=3, check=False); A = C['arm_B']
         c['configuration_is_a_test_batch_of_rows_with_one_cue_a_row'] = (C['test'] and [k['name'] for k in A['ideator_kinds']] == [k['name'] for k in KINDS] and A['n_naive'] == 9 and A['replacements_max'] == 0 and A['cues'][0::3] == A['cues'][1::3] == A['cues'][2::3]
