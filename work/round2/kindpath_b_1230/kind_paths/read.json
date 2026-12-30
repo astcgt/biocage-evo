@@ -1,0 +1,354 @@
+{
+ "batch": "kindpath_b_1230",
+ "written": "2026-12-30T13:45:35",
+ "registration": "results/round2/prereg_amendment_2026-12-30c.json",
+ "registration_sha256": "e1ef956bf15314ec08945e22c54a76323831babb500c378339ca37c6bb0725b5",
+ "lessons_table": "results/round2/learn/r1_f/lessons.json",
+ "lessons_sha256": "a00edebf0557e5ced1850e3921d8914d88520b45edf6af624805099ad1fdd1a8",
+ "rows_registered": 5,
+ "kinds": [
+  {
+   "name": "lay_medium",
+   "prompt": "naive",
+   "tier": "medium",
+   "gets": "the task text and the cue, nothing else"
+  },
+  {
+   "name": "bold_why_not",
+   "prompt": "naive_bold",
+   "tier": "medium",
+   "line": true,
+   "gets": "one lesson line chosen by code (row n gets line n of the order the batch took)"
+  },
+  {
+   "name": "world_model",
+   "prompt": "naive_world",
+   "tier": "medium",
+   "table": true,
+   "gets": "two files: every lesson line of the table the batch took, and the concept file its own kind left one idea before"
+  }
+ ],
+ "verdict": {
+  "isolated": "yes",
+  "paths_differ_by_construction": "yes",
+  "new_kinds_follow_their_form": "yes",
+  "read": "confirmed",
+  "rule": "confirmed = isolated and paths differ by construction and the new kinds follow their form; else not confirmed, with the part that failed"
+ },
+ "isolation": {
+  "processes": 30,
+  "clean": 30,
+  "findings": [],
+  "rule": "naive and tagger processes: folder outside both repositories, no web tool, no tool run by the service, no second paid model, no path outside the own folder in any tool input (read from the session logs). Senior and mentor processes (rows one_tier_rows): no tool run by the service, no second paid model; the senior also: no tool input that names a lessons or a score file (amendment 2026-12-28b), no tool result that holds both numbers of a scored card of another real batch or text of a page closed to the senior (amendment 2026-12-28e)"
+ },
+ "construction": {
+  "every_row_has_one_idea_of_each_kind_and_one_cue": true,
+  "the_three_task_texts_of_a_row_are_three_texts": true,
+  "the_rules_S1_to_S10_are_the_same_lines_in_every_task_text": true,
+  "one_model_tier_for_every_ideator": true,
+  "the_task_text_of_the_one_told_nothing_holds_no_lesson_line_and_no_clue_word": true,
+  "the_bold_task_text_holds_its_one_line_and_each_row_another_line": true,
+  "the_world_model_task_text_holds_no_lesson_line": true,
+  "folders_of_the_first_two_kinds_were_empty_at_the_start": true,
+  "a_world_model_folder_held_the_two_files_and_nothing_else_at_the_start": true,
+  "a_world_model_process_got_the_concept_file_of_its_own_kind_and_no_other_output": true,
+  "only_the_fields_of_round_1_went_to_the_tagger": true,
+  "every_folder_is_outside_both_repositories": true
+ },
+ "form": {
+  "lay_medium": {
+   "ideas": 5,
+   "written": 5,
+   "follow_the_form": 5,
+   "not_followed": []
+  },
+  "bold_why_not": {
+   "ideas": 5,
+   "written": 5,
+   "follow_the_form": 5,
+   "not_followed": []
+  },
+  "world_model": {
+   "ideas": 5,
+   "written": 5,
+   "follow_the_form": 5,
+   "not_followed": []
+  }
+ },
+ "description": {
+  "note": "no test and no claim on any of these: a handful of ideas a kind",
+  "by_kind": {
+   "lay_medium": {
+    "ideas": 5,
+    "tags": {
+     "wedge self-locking": 2,
+     "directional compliance": 1,
+     "friction area increase": 1,
+     "posterior lip or hook": 1
+    },
+    "distinct_tags": 4,
+    "outside_the_crowded_tag": 3,
+    "ideas_that_hold_a_clue_word": [
+     "I-01",
+     "I-10"
+    ]
+   },
+   "bold_why_not": {
+    "ideas": 5,
+    "tags": {
+     "directional compliance": 2,
+     "curvature interlock": 1,
+     "posterior lip or hook": 1,
+     "wedge self-locking": 1
+    },
+    "distinct_tags": 4,
+    "outside_the_crowded_tag": 4,
+    "ideas_that_hold_a_clue_word": []
+   },
+   "world_model": {
+    "ideas": 5,
+    "tags": {
+     "elastic expansion preload": 4,
+     "friction area increase": 1
+    },
+    "distinct_tags": 2,
+    "outside_the_crowded_tag": 5,
+    "ideas_that_hold_a_clue_word": []
+   }
+  },
+  "rows": [
+   {
+    "row": 1,
+    "cue": "a camera lens cap",
+    "line_of_the_bold_one": "refuted-01",
+    "ideas": {
+     "lay_medium": {
+      "idea_id": "I-01",
+      "tag": "wedge self-locking",
+      "mechanism": "假設上下骨面是中間凹的淺碗，就讓硬圈的承重點主要落在碗後緣那段往後收攏的局部斜坡上，使骨頭夾得越緊越把支架往前推回碗裡，要往後滑就得先把兩節骨頭撐開。"
+     },
+     "bold_why_not": {
+      "idea_id": "I-02",
+      "tag": "curvature interlock",
+      "mechanism": "兩對藏在硬套筒裡的硬圓頂，穿過門口時被壓低，進去後由軟芯推出、頂進上下骨面凹窩最深處，支架要滑動就得先把圓頂從凹窩壓回去，而側向力由圓頂柱身直接頂在硬套筒壁上承擔。"
+     },
+     "world_model": {
+      "idea_id": "I-03",
+      "tag": "elastic expansion preload",
+      "mechanism": "兩顆放入時被壓短、放好後自己回彈的軟柱，在脖子後仰、前方骨面張開時仍頂住骨頭，讓支架上下兩面的摩擦接觸不中斷，硬框就沒有鬆動、一點一點往後爬的空檔。"
+     }
+    },
+    "distinct_tags_in_the_row": 3
+   },
+   {
+    "row": 2,
+    "cue": "a zip tie",
+    "line_of_the_bold_one": "untried-02",
+    "ideas": {
+     "lay_medium": {
+      "idea_id": "I-04",
+      "tag": "directional compliance",
+      "mechanism": "上下兩面的斜向軟齒（齒尖朝後、朝脊髓）讓摩擦有方向性：往後推時齒被撐立、頂緊骨面而卡住，往前時齒順勢倒下，所以脖子每次晃動造成的微小滑移只能往前累積或停住，而往前是楔形空間的上坡，也走不遠。"
+     },
+     "bold_why_not": {
+      "idea_id": "I-05",
+      "tag": "posterior lip or hook",
+      "mechanism": "放入後抽緊束線帶，讓扁帶拱進上方骨頭的凹窩當「活栓」；支架要往後滑，拱頂就得被凹窩後緣壓平，壓平就得把帶子拉長，而棘齒不讓帶子放長，所以後推力由帶子的拉力和骨頭形狀擋住，不只靠摩擦。"
+     },
+     "world_model": {
+      "idea_id": "I-06",
+      "tag": "elastic expansion preload",
+      "mechanism": "硬框承重並靠摩擦留住自己，小軟舌片像束線帶的扣舌一樣，在脖子活動使骨面某一側張開時仍彈起頂住，讓支架不會在鬆掉的瞬間一點一點往後挪。"
+     }
+    },
+    "distinct_tags_in_the_row": 3
+   },
+   {
+    "row": 3,
+    "cue": "a bookend",
+    "line_of_the_bold_one": "rule-13",
+    "ideas": {
+     "lay_medium": {
+      "idea_id": "I-07",
+      "tag": "friction area increase",
+      "mechanism": "靠側面呈「ㄷ」字的軟硬複合書擋，讓上下兩隻底腳隨骨頭開合、全程整面貼合而不翹邊、不滾動，使上下兩面的摩擦力隨時都在，避免硬塊在每次點頭仰頭時以邊緣為支點一點一點「走」出去。"
+     },
+     "bold_why_not": {
+      "idea_id": "I-08",
+      "tag": "wedge self-locking",
+      "mechanism": "只在上下骨面切線接近平行（最好微微反楔）的位置接觸受力，讓夾緊力的向後分力小於滑面摩擦力，再用不會彎的書擋形硬骨架把這些接觸點鎖在原位，不讓它們移到斜坡上。"
+     },
+     "world_model": {
+      "idea_id": "I-09",
+      "tag": "elastic expansion preload",
+      "mechanism": "後段兩根預壓軟柱像永遠不翹起的書擋底板，在脖子彎動、骨面張開時仍伸長貼住上下骨面，讓支架沒有「鬆開後溜一小步」的空檔，硬框則照常承重並提供摩擦。"
+     }
+    },
+    "distinct_tags_in_the_row": 3
+   },
+   {
+    "row": 4,
+    "cue": "a rubber door stop",
+    "line_of_the_bold_one": "crowded-01",
+    "ideas": {
+     "lay_medium": {
+      "idea_id": "I-10",
+      "tag": "posterior lip or hook",
+      "mechanism": "四顆軟面矮丘頂在上下骨面凹窩的後側內坡上，接觸力因此帶有往前的分量，往後滑就必須爬坡、撐開被肌肉和韌帶夾緊的兩塊骨頭（再加上軟料的摩擦力）。"
+     },
+     "bold_why_not": {
+      "idea_id": "I-11",
+      "tag": "directional compliance",
+      "mechanism": "上下兩面的軟斜鰭一律朝後（朝脊髓）傾斜，往後推時鰭尖頂住骨面、立起來咬住，往前則順毛滑過，所以頸部來回活動只會讓它往前爬，爬到前方較窄處被上下骨頭擋住而停下。"
+     },
+     "world_model": {
+      "idea_id": "I-12",
+      "tag": "friction area increase",
+      "mechanism": "上下接觸面是一排排橫向的矮軟脊，脖子活動帶來的前後搓動由軟脊彈性歪斜吸收，接觸面黏住不蹭滑，靜摩擦一直保持，支架就不會一小步一小步往後爬。"
+     }
+    },
+    "distinct_tags_in_the_row": 3
+   },
+   {
+    "row": 5,
+    "cue": "a ratchet strap",
+    "line_of_the_bold_one": "untried-04",
+    "ideas": {
+     "lay_medium": {
+      "idea_id": "I-13",
+      "tag": "wedge self-locking",
+      "mechanism": "上下兩面的軟質斜鰭片在支架放到位後往前回拉約 1 毫米，全部翻成「腳尖朝後」的小撐桿（棘爪），之後支架一想往後滑，撐桿就被頂得更直、更緊地壓住並勾住骨面粗糙處，靠這種單向自鎖擋住後滑。"
+     },
+     "bold_why_not": {
+      "idea_id": "I-14",
+      "tag": "directional compliance",
+      "mechanism": "上下兩面的斜腿在受壓時腳黏住骨頭、把框往前推，放鬆時腳輕輕滑回，所以脖子每動一次就把支架往前收一格，抵銷楔形空間往後的擠壓，往前走到較窄處又自然卡住。"
+     },
+     "world_model": {
+      "idea_id": "I-15",
+      "tag": "elastic expansion preload",
+      "mechanism": "兩對預先被壓緊的軟彈性條一直頂住上下骨面，讓頸部後仰、前緣間隙張開時支架仍不鬆脫，摩擦力沒有中斷的瞬間，支架就沒有機會一下一下往後溜。"
+     }
+    },
+    "distinct_tags_in_the_row": 3
+   }
+  ],
+  "concept_file_step_by_step": [
+   {
+    "idea_id": "I-03",
+    "started_from": null,
+    "concepts": 5,
+    "status": [
+     "guess",
+     "supported",
+     "guess",
+     "guess",
+     "guess"
+    ],
+    "lines_cited": 16,
+    "changes": "第一次建立：C1（預壓追隨接觸，來自尚未有人試過的方向）、C2（剛度與後仰移動）、C3（前彎時順應性）、C4（前後剛度分布）、C5（局部斜面為何可能無效）。楔形自鎖已有很多人做（crowded-01），本次不走那一類。",
+    "experiment": {
+     "concept": "C1",
+     "hypothesis": "如果這個概念是對的，那麼在硬框、材料、摩擦面積幾乎相同的情況下，只讓前方軟柱多出一小段、產生自己回彈的預壓，後仰時前方接觸就不會中斷，硬框往後的移動（含多次循環的累積）會明顯變小。",
+     "two_versions": "只差前方兩根軟柱的頂端高度：A 版高出硬框面 0.8 毫米（有預壓），B 版與框面齊平（0 毫米，無預壓）。硬框、孔、腰環、凹槽、軟料種類與其他尺寸完全相同。兩版用同一組撐開量、同一套動作順序（前彎、後仰、側彎、轉動，至少各反覆 3 次，後仰放最後再加一輪），並在偏滑的摩擦係數下比較，另加一個低於骨面斜度正切值的極低摩擦組。",
+     "predicted": "在摩擦大於斜度時，A 版比較不滑：硬框往後的位移（扣掉頸椎轉動造成的假移動，只量硬料節點）比 B 版小，每一輪的累積增量也較小。在極低摩擦組，A 版不會比較好，甚至更差。",
+     "refuted_if": "先確認實驗有效：B 版在後仰時前方軟柱確實出現脫離接觸，A 版則全程保持接觸；若 B 版本來就沒脫開，結果不算數，要改用更大的後仰或較小的撐開量重做。有效的前提下，若摩擦大於斜度時 A 版的往後位移沒有比 B 版少至少 20%（或少不到 0.05 毫米），或 A 版反而更大，就表示『預壓維持接觸可減少滑移』是錯的。若極低摩擦組 A 版反而明顯更好，則『摩擦須大於斜度』這個附帶條件是錯的。"
+    }
+   },
+   {
+    "idea_id": "I-06",
+    "started_from": "I-03",
+    "concepts": 5,
+    "status": [
+     "guess",
+     "supported",
+     "guess",
+     "guess",
+     "guess"
+    ],
+    "lines_cited": 16,
+    "changes": "C1：改寫得更窄，把『比增加剛度或摩擦面更有效』的比較拿掉（沒有任何結果做過這個比較），補上 rule-08。C3：寫明前彎與後仰方向相反，補上 rule-11、rule-12 作對照。C4：移除 rule-02、rule-03（它們講前彎位移隨硬料比例增加，分不出前後分布的作用）。C5：從『反斜面』改成較一般的道理。沒有新增或刪除概念；本次讀到的結果沒有任何一條直接檢驗 C1。楔形自鎖已很多人做（crowded-01），本次不走。",
+    "experiment": {
+     "concept": "C1",
+     "hypothesis": "如果不中斷接觸能減少滑移，那麼在骨面會局部張開的動作裡，舌片翹出硬面的那一份，往後的滑移會明顯少於舌片不翹出的那一份，而且差距主要出現在硬面原本會脫離接觸的情況。",
+     "two_versions": "只差軟舌尖的高度：甲份高出硬面 0.6 毫米；乙份與硬面齊平（舌片根部、數量、斜向、硬框完全相同）。兩份用同樣的條件：前彎、後仰、側彎、轉動，各反覆至少 5 個循環，摩擦係數取低值與一般值兩組，扣掉頸椎轉動造成的假移動，只量硬框的移動。",
+     "predicted": "甲份（舌片翹出）較不滑：每個循環累積的往後位移較小。",
+     "refuted_if": "在乙份確實出現局部脫離接觸、且甲份舌片確實全程碰著骨面的動作裡，甲份硬框的往後累積位移沒有比乙份少至少 10%，C1 即被反駁。若乙份根本沒有脫離接觸，或甲份舌片沒有保持接觸，這次實驗不算檢驗到概念，須記為無法判定。若甲份只在一般摩擦下較好、低摩擦下較差，則支持 C1 的摩擦前提，但不支持舌片在脊髓方向的安全用途。"
+    }
+   },
+   {
+    "idea_id": "I-09",
+    "started_from": "I-06",
+    "concepts": 5,
+    "status": [
+     "guess",
+     "supported",
+     "guess",
+     "guess",
+     "guess"
+    ],
+    "lines_cited": 16,
+    "changes": "C1：加上『原本真的會鬆開』這個前提，仍是猜測。C3：加上『硬料承重、軟料跟隨』的分工想法（未驗證）。C5：註明它和 C1 有張力。C2、C4 不變。沒有新增、合併或刪除；本次沒有任何結果直接檢驗 C1，所以挑它來做實驗。楔形自鎖已很多人做（crowded-01），不走。",
+    "experiment": {
+     "concept": "C1",
+     "hypothesis": "如果這個概念是對的，那麼在原本會出現局部脫離接觸的前彎/後仰反覆動作中，讓軟柱預壓跟著骨面走，每一圈累積的往後滑移會比較小。",
+     "two_versions": "只差軟柱兩端的高度：A 版上下各高出硬面 0.4 mm（有預壓、能跟隨）；B 版與硬面齊平（沒有預壓）。硬框、軟料位置、腰部黏合、周圍縫隙、摩擦係數全部相同。",
+     "predicted": "A 版比較不滑：後段接觸時間比例較高，反覆 5 圈以上的累積往後位移比 B 版小。用往後方向偏滑的摩擦係數、扣掉頸椎轉動的假移動、只量硬框。另外做一組軟料鬆弛後的模量，檢查效果是否還在。",
+     "refuted_if": "先確認 B 版真的有脫離接觸、A 版真的讓接觸中斷明顯減少（否則這次實驗沒有測到概念，算無結論，不算支持）。在這個前提下，若 A 版的累積往後位移沒有比 B 版小至少 10%（含相同或更大），就表示『接觸不中斷則滑移不易累積』在這裡是錯的。若 A 版只在高摩擦時較好、低摩擦時較差，支持的只是附帶的摩擦對斜度條件，要分開記。"
+    }
+   },
+   {
+    "idea_id": "I-12",
+    "started_from": "I-09",
+    "concepts": 6,
+    "status": [
+     "guess",
+     "supported",
+     "guess",
+     "guess",
+     "guess",
+     "guess"
+    ],
+    "lines_cited": 18,
+    "changes": "新增 C6（切向先讓位、表面不蹭滑），由門擋的橡膠底聯想而來；沒有任何結果直接支持它，反而 rule-08 可能不利，屬最不確定且值得弄清楚的一條，本次做實驗。C1 註明尚未檢驗；C5 註明整面分布的改動不受分力限制。C2、C3、C4 不變，沒有合併或刪除。楔形自鎖已很多人做（crowded-01），不走。",
+    "experiment": {
+     "concept": "C6",
+     "hypothesis": "如果這個概念是對的，那麼在相同摩擦係數、相同外形下，切向較容易讓位的接觸面，經過多次前彎／後仰來回後，往後累積的滑移比實心軟層少，接觸面上發生滑動的面積與微滑量也較小。",
+     "two_versions": "兩份支架只差上下軟層有沒有橫向溝：A 版切出 0.4 mm 橫溝成為軟脊；B 版同樣材料、同樣厚度，是不開溝的實心軟層。硬框、高度、外形完全相同。",
+     "predicted": "A（有橫溝）往後的硬框累積位移較小。量法：固定撐開與壓力下，做至少 5 個前彎—後仰循環（再加側彎、轉動），用偏滑的摩擦係數及另一個較高值各跑一次；扣掉椎骨轉動的假移動，只追硬框節點，記每圈增量、單次峰值、接觸滑動面積，並查 S1、S7、S8、S10。",
+     "refuted_if": "B 版本身有可量到的逐圈累積滑移，而 A 版的累積往後位移沒有比 B 少至少 10%（或更多），或 A 的接觸微滑沒有減少，就表示概念錯了（至少在這個尺度不成立）。若 B 版根本沒有逐圈累積（每圈增量在數值雜訊內），只能說這次沒測到，不能算支持；此時若 A 的總位移更大，代表這個點子沒有用處。"
+    }
+   },
+   {
+    "idea_id": "I-15",
+    "started_from": "I-12",
+    "concepts": 6,
+    "status": [
+     "guess",
+     "supported",
+     "guess",
+     "guess",
+     "guess",
+     "guess"
+    ],
+    "lines_cited": 18,
+    "changes": "C1 補上「彈性行程要大於張開量」這個條件，並挑它做本次實驗（由棘輪綁帶「先收緊、吃掉鬆弛」聯想而來）；它仍是猜測。C6 註明上次挑了但還沒看到對照結果。C2～C5 不變，沒有新增、合併或刪除。",
+    "experiment": {
+     "concept": "C1",
+     "hypothesis": "如果這個概念是對的，那麼在原本後仰時會局部鬆開的支架上，讓軟條用彈力一路跟住骨面，往後的累積滑移應該明顯變小。",
+     "two_versions": "兩份支架只差軟條高出硬面的量：甲高出 0.6 毫米（放入後有預壓），乙高出 0 毫米（與硬面齊平，無預壓）。硬框、窗、槽深、軟條位置與材料全部相同（乙的軟條因齊平而總厚 1.4 毫米，這是同一個改動帶來的）。兩份用同一組骨面、撐開量、摩擦係數（往後方向用較滑的值）與同樣的反覆後仰—回正至少 5 次，另跑前彎、側彎、轉動確認沒有變差。量硬框相對骨頭的位移，扣掉頸椎轉動的假移動，不用整體平均；同時逐步記錄軟條處與整體的接觸力是否歸零。",
+     "predicted": "甲比較不滑：軟條處全程保持接觸，往後位移較小，而且隨循環次數增加得較慢。",
+     "refuted_if": "先確認前提：乙在軟條位置確實出現接觸力歸零，而甲全程沒有歸零。在此前提下，若甲的往後累積位移沒有比乙小（差距小於 0.05 毫米或小於一成），或甲反而更大，C1 就算被推翻。若乙根本沒有鬆開，或甲也照樣鬆開，這次實驗不算數（無法判定），要改條件或行程重做。甲較不滑但乙從未鬆開時，也不能算支持 C1。"
+    }
+   }
+  ],
+  "bold_sentences": {
+   "I-02": "既然讓硬料固定靠在凹窩後半坡當鳩尾斜面並沒有擋住後滑，為何不大膽放棄「靠固定斜面卡」，改讓硬料像中捏式鏡頭蓋的卡爪一樣，進去之後才自己彈出、直接扣進上下凹窩的最深處？",
+   "I-05": "既然支架可以照著骨頭的凹凸坐進合身座位，為何不大膽試試讓座位在放進去之後才「長出來」——像束線帶一樣一抽，扁帶就拱起填滿上骨凹窩並鎖死，避開入口太矮而做不出深貼合凸頂的限制？",
+   "I-08": "既然抗彎剛度越大、後伸時往後移得越少，為何不大膽試試把剛度推到「整架幾乎不會彎」，然後不再追求貼合骨面，反過來只留四個挑過斜度的接觸點，讓剛硬骨架把它們死死固定在不會把支架往後擠的位置上？",
+   "I-11": "既然大家多半讓支架「被往外推時越卡越緊」，為何不大膽反過來，根本不抵抗脖子的晃動，而是拿每一次晃動當動力，讓支架像毛毛蟲一樣持續往遠離脊髓的方向爬？",
+   "I-14": "既然支架可以往一個方向很軟、往另一個方向很硬，為何不大膽試試不只是「擋住」滑動，而是讓脖子的每個動作像扳棘輪一樣，主動把支架一小格一小格往離開脊髓的方向走？"
+  }
+ },
+ "says_nothing_on": "whether one path gives better or more varied ideas than another: nothing was built, no solver ran, and the tag is the label of one small-model process per idea. The words \"verify\" and \"again and again\" of the world-model path are not shown here: an experiment is written, none is run, and the concept file meets no new result between two ideas."
+}

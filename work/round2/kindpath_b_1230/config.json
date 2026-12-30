@@ -1,0 +1,120 @@
+{
+ "batch": "kindpath_b_1230",
+ "round": 2,
+ "created": "2026-12-30T13:40:22",
+ "test": true,
+ "heights": {
+  "reference": 0.8,
+  "loosened": 0.5
+ },
+ "sets": {
+  "insertion": "pilot_mu03_r2G",
+  "tied_prerun": "r2_tied_prerun",
+  "tied_split": "r2_tied_split",
+  "window": "pilot_mu03_r2GrN"
+ },
+ "windows": "extension flexion",
+ "base_family": "axial_mix",
+ "grammar_genes": {
+  "E_hard": 625.0,
+  "E_soft": 5.25,
+  "theta": 0.335,
+  "rule": "medians of the baseline archive (149 designs); the same for every grammar design",
+  "decided_by": "implementer; signed by the PI 2026-12-23 (platform pending item 85 (b))"
+ },
+ "arm_A": {
+  "n_candidates": 4000,
+  "seed": 2
+ },
+ "arm_R": {
+  "n": 7,
+  "seed": 2002
+ },
+ "arm_B": {
+  "n_naive": 15,
+  "lot_n": 0,
+  "min_new": 0,
+  "per_tag_cap": 2,
+  "replacements_max": 0,
+  "seed": 4401,
+  "cues": [
+   "a camera lens cap",
+   "a camera lens cap",
+   "a camera lens cap",
+   "a zip tie",
+   "a zip tie",
+   "a zip tie",
+   "a bookend",
+   "a bookend",
+   "a bookend",
+   "a rubber door stop",
+   "a rubber door stop",
+   "a rubber door stop",
+   "a ratchet strap",
+   "a ratchet strap",
+   "a ratchet strap"
+  ],
+  "iso_root": "/raid/jupyter-alz.ee09/projects/claude-work/r2_isolation",
+  "models": {
+   "naive": "medium",
+   "tagger": "small",
+   "senior": "large",
+   "mentor": "large"
+  },
+  "ideator_kinds": [
+   {
+    "name": "lay_medium",
+    "prompt": "naive",
+    "tier": "medium",
+    "gets": "the task text and the cue, nothing else"
+   },
+   {
+    "name": "bold_why_not",
+    "prompt": "naive_bold",
+    "tier": "medium",
+    "line": true,
+    "gets": "one lesson line chosen by code (row n gets line n of the order the batch took)"
+   },
+   {
+    "name": "world_model",
+    "prompt": "naive_world",
+    "tier": "medium",
+    "table": true,
+    "gets": "two files: every lesson line of the table the batch took, and the concept file its own kind left one idea before"
+   }
+  ]
+ },
+ "lanes": {
+  "max_alive": 5,
+  "gpu_order": [
+   3,
+   5,
+   4,
+   1,
+   6
+  ],
+  "gpu_never": [
+   0,
+   2
+  ]
+ },
+ "not_fixed_by_the_preregistration": [
+  "models of the roles",
+  "analogy cues and their order",
+  "seeds (2000 + round number)",
+  "material genes of grammar designs",
+  "base family of the lattice (axial_mix)"
+ ],
+ "kind_paths": {
+  "rows": 5,
+  "kinds": [
+   "lay_medium",
+   "bold_why_not",
+   "world_model"
+  ],
+  "registration": "results/round2/prereg_amendment_2026-12-30c.json",
+  "registration_sha256": "e1ef956bf15314ec08945e22c54a76323831babb500c378339ca37c6bb0725b5",
+  "registration_commit": "a93da2928da9250c440e302726debd99054a1117 2026-12-30T13:39:53+08:00",
+  "what": "rehearsal of three ideation paths: ideators and tagger only; no senior, no mentor, no design, no solver run; the ideator step is the one of ops/r2_kind_paths.py"
+ }
+}
