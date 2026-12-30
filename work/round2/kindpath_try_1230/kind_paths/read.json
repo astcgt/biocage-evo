@@ -1,0 +1,162 @@
+{
+ "batch": "kindpath_try_1230",
+ "written": "2026-12-30T13:25:08",
+ "registration": "results/round2/prereg_amendment_2026-12-30b.json",
+ "registration_sha256": "2edbe355f613c2f6b924b36b34f9742367d8cc5536f1493bf803dffddbaa76a4",
+ "lessons_table": "results/round2/learn/r1_f/lessons.json",
+ "lessons_sha256": "a00edebf0557e5ced1850e3921d8914d88520b45edf6af624805099ad1fdd1a8",
+ "rows_registered": 1,
+ "kinds": [
+  {
+   "name": "lay_medium",
+   "prompt": "naive",
+   "tier": "medium",
+   "gets": "the task text and the cue, nothing else"
+  },
+  {
+   "name": "bold_why_not",
+   "prompt": "naive_bold",
+   "tier": "medium",
+   "line": true,
+   "gets": "one lesson line chosen by code (row n gets line n of the order the batch took)"
+  },
+  {
+   "name": "world_model",
+   "prompt": "naive_world",
+   "tier": "medium",
+   "table": true,
+   "gets": "two files: every lesson line of the table the batch took, and the concept file its own kind left one idea before"
+  }
+ ],
+ "verdict": {
+  "isolated": "yes",
+  "paths_differ_by_construction": "yes",
+  "new_kinds_follow_their_form": "yes",
+  "read": "confirmed",
+  "rule": "confirmed = isolated and paths differ by construction and the new kinds follow their form; else not confirmed, with the part that failed"
+ },
+ "isolation": {
+  "processes": 6,
+  "clean": 6,
+  "findings": [],
+  "rule": "naive and tagger processes: folder outside both repositories, no web tool, no tool run by the service, no second paid model, no path outside the own folder in any tool input (read from the session logs). Senior and mentor processes (rows one_tier_rows): no tool run by the service, no second paid model; the senior also: no tool input that names a lessons or a score file (amendment 2026-12-28b), no tool result that holds both numbers of a scored card of another real batch or text of a page closed to the senior (amendment 2026-12-28e)"
+ },
+ "construction": {
+  "every_row_has_one_idea_of_each_kind_and_one_cue": true,
+  "the_three_task_texts_of_a_row_are_three_texts": true,
+  "the_rules_S1_to_S10_are_the_same_lines_in_every_task_text": true,
+  "one_model_tier_for_every_ideator": true,
+  "the_task_text_of_the_one_told_nothing_holds_no_lesson_line_and_no_clue_word": true,
+  "the_bold_task_text_holds_its_one_line_and_each_row_another_line": true,
+  "the_world_model_task_text_holds_no_lesson_line": true,
+  "folders_of_the_first_two_kinds_were_empty_at_the_start": true,
+  "a_world_model_folder_held_the_two_files_and_nothing_else_at_the_start": true,
+  "a_world_model_process_got_the_concept_file_of_its_own_kind_and_no_other_output": true,
+  "only_the_fields_of_round_1_went_to_the_tagger": true,
+  "every_folder_is_outside_both_repositories": true
+ },
+ "form": {
+  "lay_medium": {
+   "ideas": 1,
+   "written": 1,
+   "follow_the_form": 1,
+   "not_followed": []
+  },
+  "bold_why_not": {
+   "ideas": 1,
+   "written": 1,
+   "follow_the_form": 1,
+   "not_followed": []
+  },
+  "world_model": {
+   "ideas": 1,
+   "written": 1,
+   "follow_the_form": 1,
+   "not_followed": []
+  }
+ },
+ "description": {
+  "note": "no test and no claim on any of these: a handful of ideas a kind",
+  "by_kind": {
+   "lay_medium": {
+    "ideas": 1,
+    "tags": {
+     "new: spring-loaded pin in pit": 1
+    },
+    "distinct_tags": 1,
+    "outside_the_crowded_tag": 1,
+    "ideas_that_hold_a_clue_word": []
+   },
+   "bold_why_not": {
+    "ideas": 1,
+    "tags": {
+     "wedge self-locking": 1
+    },
+    "distinct_tags": 1,
+    "outside_the_crowded_tag": 0,
+    "ideas_that_hold_a_clue_word": []
+   },
+   "world_model": {
+    "ideas": 1,
+    "tags": {
+     "elastic expansion preload": 1
+    },
+    "distinct_tags": 1,
+    "outside_the_crowded_tag": 1,
+    "ideas_that_hold_a_clue_word": []
+   }
+  },
+  "rows": [
+   {
+    "row": 1,
+    "cue": "a velcro strap",
+    "line_of_the_bold_one": "refuted-01",
+    "ideas": {
+     "lay_medium": {
+      "idea_id": "I-01",
+      "tag": "new: spring-loaded pin in pit",
+      "mechanism": "許多各自有軟墊彈簧的硬質圓頭小柱，分別陷進上下骨面天然的凹坑，支架要平移就得讓這些小柱爬出坑、壓縮軟墊，而小柱的側向力直接頂在硬框的孔壁上，所以是在摩擦力之外再加一份幾何卡合。"
+     },
+     "bold_why_not": {
+      "idea_id": "I-02",
+      "tag": "wedge self-locking",
+      "mechanism": "支架扁著放進去、到位後拉束帶把中後段撐高到比後緣骨間隙還高並用棘齒鎖住，之後要往後滑就得先頂著肌肉的夾力把上下骨頭撬開，靠的是幾何卡位而不只是摩擦。"
+     },
+     "world_model": {
+      "idea_id": "I-03",
+      "tag": "elastic expansion preload",
+      "mechanism": "四角各有一根會自己伸縮的軟柱，脖子怎麼傾都一直頂住上下骨面，不讓任何一角被「掀開」，使摩擦抓地不會從某一角開始失守。"
+     }
+    },
+    "distinct_tags_in_the_row": 3
+   }
+  ],
+  "concept_file_step_by_step": [
+   {
+    "idea_id": "I-03",
+    "started_from": null,
+    "concepts": 5,
+    "status": [
+     "guess",
+     "supported",
+     "supported",
+     "guess",
+     "guess"
+    ],
+    "lines_cited": 17,
+    "changes": "第一次建立。",
+    "experiment": {
+     "concept": "C1",
+     "hypothesis": "如果「每個接觸點在傾轉時都保持受壓就比較不滑」是對的，那麼能讓四角全程貼住骨面的支架，在前屈與後伸中的後方位移會比某一角會被掀開的支架小。",
+     "two_versions": "只差四根軟柱的高度：A 版上下各凸出硬框 0.5 毫米；B 版與硬框齊平（軟柱直徑、位置、材料、硬框、開窗完全相同）。兩版在相同的撐開量、相同的摩擦係數（後方滑動用較低值）、相同的動作負載下比較。",
+     "predicted": "A 版比較不滑。先確認操作有效：在前屈與後伸全程，A 版四角都維持接觸壓力大於零，而 B 版至少有一角分離。",
+     "refuted_if": "操作有效（A 全程四角接觸、B 有角分離）的情況下，A 版扣除頸椎轉動後的最大後方位移沒有比 B 版小至少 20%，或者所需摩擦係數沒有下降，就表示概念錯了。若 B 版也沒有任何一角分離，或 A 版仍有角分離，這次實驗不算數，不能下結論。另外要記錄硬框與軟柱各分到多少力，以分辨「差異來自保持接觸」和「差異只是預壓改變了力的分配」。"
+    }
+   }
+  ],
+  "bold_sentences": {
+   "I-02": "既然只讓硬料靠著凹窩後半坡的斜面並不足以擋住後滑（受限於進門高度，支架咬進斜坡的深度可能太淺），為何不大膽試試讓支架進門後才像拉魔鬼氈束帶一樣自己長高，把後半坡從「靠著的斜面」變成「翻不過去的門檻」？"
+  }
+ },
+ "says_nothing_on": "whether one path gives better or more varied ideas than another: nothing was built, no solver ran, and the tag is the label of one small-model process per idea. The words \"verify\" and \"again and again\" of the world-model path are not shown here: an experiment is written, none is run, and the concept file meets no new result between two ideas."
+}
