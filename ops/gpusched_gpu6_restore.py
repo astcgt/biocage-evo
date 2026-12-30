@@ -25,6 +25,7 @@ usage:
 import os, sys, json, time, shutil, subprocess
 
 EVO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(EVO, 'ops'))
 CFG = os.path.expanduser('~/.config/gpusched/config.json')
 KEEP = os.path.expanduser('~/.config/gpusched/KEEP_GPU6_OUT')
 NOTE = '_foreman_20261230_1435'
@@ -54,6 +55,10 @@ def session_alive(name):
 
 def own_on_gpu(gpu):
     """process ids of this account that compute on the card; None when the card cannot be asked (no edit on a doubt)"""
+    try:
+        import gpu_hang
+        if gpu_hang.stuck(): return None      # the driver is hung (2026-12-30): a card query would stop in state D and never return; no query, no edit
+    except ImportError: return None
     try: r = subprocess.run(['nvidia-smi', '--query-compute-apps=pid', '--format=csv,noheader', '-i', str(gpu)], capture_output=True, text=True, timeout=30)
     except (OSError, subprocess.TimeoutExpired): return None
     if r.returncode: return None
@@ -121,9 +126,13 @@ def selftest():
         c['a_missing_session_is_read_as_gone_and_a_live_one_as_alive'] = session_alive('no_such_session_of_this_test') is False and (session_alive('evo_daemon') in (True, False))
         c['only_the_two_plain_answers_of_tmux_mean_gone'] = ([gone(0, ''), gone(1, "can't find session: x"), gone(1, 'no server running on /tmp/x'), gone(1, 'error connecting to /tmp/x (Permission denied)'), gone(1, ''), gone(127, 'tmux: not found')]
                                                              == [True, False, False, None, None, None])
-        own = own_on_gpu(GPU); w = state(f, session='no_such_session_of_this_test', looks=1)
-        c['a_gone_session_with_an_own_process_on_the_card_means_wait'] = (w[0] == 'wait' and 'still compute' in w[1]) if own else (w[0] == 'restore')
-        c['the_card_can_be_asked'] = own is not None
+        import gpu_hang
+        if gpu_hang.stuck():      # no card is asked while the driver is hung: the two checks that need a card are left out, and the test says so
+            w = state(f, session='no_such_session_of_this_test', looks=1); c['with_a_hung_driver_no_card_is_asked_and_the_answer_is_wait'] = own_on_gpu(GPU) is None and w[0] == 'wait' and 'cannot be asked' in w[1]
+        else:
+            own = own_on_gpu(GPU); w = state(f, session='no_such_session_of_this_test', looks=1)
+            c['a_gone_session_with_an_own_process_on_the_card_means_wait'] = (w[0] == 'wait' and 'still compute' in w[1]) if own else (w[0] == 'restore')
+            c['the_card_can_be_asked'] = own is not None
         open(os.path.join(d, 'bad.json'), 'w').write('{'); c['settings_that_cannot_be_read_mean_wait'] = state(os.path.join(d, 'bad.json'))[0] == 'wait'
         c['the_real_settings_are_not_touched_by_the_test'] = hashlib.sha256(open(CFG, 'rb').read()).hexdigest() == real0 and sorted(os.listdir(os.path.dirname(CFG))) == n0
     finally: shutil.rmtree(d, ignore_errors=True)

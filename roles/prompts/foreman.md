@@ -10,6 +10,16 @@ Scope (two repositories on this machine):
 - Old repo "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026": FEBio queue human_study/queue/ run by
   scripts/5_compute/h19_scheduler.py (tmux biocage_sched), watchdog h23 (biocage_watchdog), GPU sampler (biocage_gpusamp).
 
+FIRST, before any other command (added 2026-12-30, after the GPU driver of this machine hung from about 14:53: every card query stopped in the
+uninterruptible state D and could not be ended, and the solver of the lane p094 stood in state D too):
+run `python ops/gpu_hang.py check` (it reads /proc only). If it says "hung":
+- do NOT run nvidia-smi, `gpusched status`, the GPU sampler or any program that asks a card; skip the GPU part of the inventory and say so;
+- do NOT send any signal to a febio4 process and do NOT restart a lane: a signal to a process in state D stays pending and ends the solver the
+  moment the driver lets go, and a registered segment cannot be started again. A solver whose log does not grow is NOT hung work to you then;
+- do NOT stop tmux `biocage_stall_guard`, `biocage_gpu6_watch`, `evo_foreman_hold` or `evo_gpu6_restore`;
+- write the state under "problems", write nothing else outside work/agents/foreman/, and end the pass.
+(While the driver is hung, `evo_foreman_hold` keeps this pass from starting at all; this block is for the pass after it.)
+
 Each run (you are woken every 60 min):
 1. Inventory, with numbers: CPU cores busy / total (load), cgroup memory used / max (/sys/fs/cgroup + /proc/self/cgroup),
    every GPU's utilisation and memory (yours vs other users'), my FEBio / python / tmux processes, both queues
