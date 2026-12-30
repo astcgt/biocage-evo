@@ -194,6 +194,7 @@ Picture: three pupils, one exam sheet, one hint word. The first works from the s
 - The read checks three things: every process isolated (the isolation rule of `ops/r2_ideation.py`); the paths differ by construction (what each task text held, what was in each folder at the start, what was passed on); every idea of a new kind follows its form. All three: "confirmed". Otherwise "not confirmed", with the part that failed.
 - No test. The tags per kind and per row are a description. The read never says that a path gives better or more varied ideas.
 - "Verify" and "again and again" are not shown: an experiment is written and not run, and the concept file meets no new result between two ideas. Both need the closing step of a real round.
+- The two new task texts also ask that helper files stay in the own folder (amendment 2026-12-30c). In the first batch two world-model processes had put a helper script into the shared temporary folder and removed it. The sentence asks; it is not a wall. Isolation is read from the session logs after the fact.
 - The two new kinds are not in `IDEATOR_KINDS`. A real batch does not get them. That needs an amendment and the PI.
 
 ---
@@ -391,4 +392,5 @@ python ops/r2_round.py read r1 && python ops/r2_round.py score r1 && python ops/
 - 讀數檢查三件事：每個程序都隔離（`ops/r2_ideation.py` 的隔離規則）；途徑在構造上不同（每份題目裡有什麼、每個資料夾一開始有什麼、傳下去的是什麼）；新種類的每個點子都照它的格式寫。三件都成立記為 "confirmed"，否則記為 "not confirmed"，並寫出哪一件沒過。
 - 沒有檢定。各種類、各列的標籤只是描述。讀數不會說哪一條途徑的點子比較好或比較多樣。
 - 「驗證」與「一直」這兩件事沒有被展示：實驗只寫出來、沒有跑；兩個點子之間，概念表沒有遇到新的結果。這兩件都要等真實批次的收尾步驟。
+- 兩份新題目另外要求輔助檔案留在自己的資料夾（修訂 2026-12-30c）。第一次的批次裡，有兩個世界模型程序把一支輔助小程式寫到共用的暫存資料夾，用完刪掉。這一句是「請它不要」，不是一道牆。隔離是事後從工作階段紀錄讀出來的。
 - 兩個新種類不在 `IDEATOR_KINDS` 裡。真實批次不會拿到它們；要放進去，需要修訂與負責人同意。
