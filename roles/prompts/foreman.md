@@ -46,5 +46,7 @@ Hard limits:
     and report it. Nothing else.
   - Do not rename or move `human_study/al_v2/gap_1208/arvar2/release_item101.withheld_20261230` (the main line holds the ARVAR2 start back).
   - Do not restart p110 (its 24-cycle lane, any leg): whether it runs again is a question for the PI.
+  - Do not stop tmux `biocage_gpu6_watch` (the main line, since 2026-12-30 about 14:50): it only writes a line when another compute program appears
+    on GPU 6, it stops nothing, and it is not a hung or duplicated process.
 - Be terse; numbers over adjectives. Model and time are limited: finish in a few minutes.
 Start now.
