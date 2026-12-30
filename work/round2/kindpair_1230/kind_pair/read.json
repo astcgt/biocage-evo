@@ -1,0 +1,792 @@
+{
+ "batch": "kindpair_1230",
+ "written": "2026-12-30T11:49:09",
+ "registration": "results/round2/prereg_amendment_2026-12-30a.json",
+ "registration_sha256": "cc33373fd1a895ffea6da88d85b897fb797d57aac92e1b90258d38e9bca84326",
+ "lessons_table": "results/round2/learn/r1_f/lessons.json",
+ "lessons_sha256": "a00edebf0557e5ced1850e3921d8914d88520b45edf6af624805099ad1fdd1a8",
+ "crowded_tags": [
+  "wedge self-locking"
+ ],
+ "pairs_registered": 22,
+ "pairs_valid": 20,
+ "pairs_not_valid": [
+  {
+   "pair": 18,
+   "ignorant": [],
+   "informed": [
+    "ideator or tagger process not isolated"
+   ]
+  },
+  {
+   "pair": 21,
+   "ignorant": [
+    "ideator or tagger process not isolated"
+   ],
+   "informed": []
+  }
+ ],
+ "primary": {
+  "pairs": 20,
+  "informed_outside_only": 5,
+  "ignorant_outside_only": 3,
+  "both_outside": 8,
+  "both_in_the_crowded_tag": 4,
+  "p_one_sided": 0.3633,
+  "measure": "an idea counts when its mechanism tag is not a crowded tag of the lessons table the batch took; pairs share the cue",
+  "test": "exact sign test on the discordant pairs, one-sided (informed more often outside)",
+  "level": 0.05,
+  "read": "no difference shown at this number of pairs"
+ },
+ "descriptive": {
+  "note": "no test and no claim on any of these",
+  "ignorant": {
+   "ideas": 20,
+   "outside_the_crowded_tag": 11,
+   "distinct_tags": 5,
+   "tags": {
+    "wedge self-locking": 9,
+    "curvature interlock": 6,
+    "load-path steering": 2,
+    "posterior lip or hook": 2,
+    "elastic expansion preload": 1
+   },
+   "ideas_with_an_untried_tag": 3,
+   "ideas_with_a_tag_outside_the_list": 0,
+   "kept_by_a_cap_of_2_inside_the_kind": 9
+  },
+  "informed": {
+   "ideas": 20,
+   "outside_the_crowded_tag": 13,
+   "distinct_tags": 6,
+   "tags": {
+    "wedge self-locking": 7,
+    "curvature interlock": 6,
+    "posterior lip or hook": 4,
+    "directional compliance": 1,
+    "conforming seat": 1,
+    "elastic expansion preload": 1
+   },
+   "ideas_with_an_untried_tag": 3,
+   "ideas_with_a_tag_outside_the_list": 0,
+   "kept_by_a_cap_of_2_inside_the_kind": 9
+  },
+  "informed_by_line_type": {
+   "refuted": {
+    "pairs": 1,
+    "informed_outside": 1,
+    "ignorant_outside": 0,
+    "line_names_a_tag": 0,
+    "idea_has_the_tag_of_the_line": 0
+   },
+   "untried": {
+    "pairs": 6,
+    "informed_outside": 3,
+    "ignorant_outside": 3,
+    "line_names_a_tag": 6,
+    "idea_has_the_tag_of_the_line": 0
+   },
+   "rule": {
+    "pairs": 12,
+    "informed_outside": 8,
+    "ignorant_outside": 7,
+    "line_names_a_tag": 0,
+    "idea_has_the_tag_of_the_line": 0
+   },
+   "crowded": {
+    "pairs": 1,
+    "informed_outside": 1,
+    "ignorant_outside": 1,
+    "line_names_a_tag": 1,
+    "idea_has_the_tag_of_the_line": 0
+   }
+  },
+  "informed_ideas_that_repeat_a_clue_word": {
+   "pairs": [],
+   "note": "counted in the primary measure (the measure is taken before the drop a real batch makes at the cap)"
+  },
+  "primary_counted_again_without_those_pairs": {
+   "pairs": 20,
+   "informed_outside_only": 5,
+   "ignorant_outside_only": 3,
+   "both_outside": 8,
+   "both_in_the_crowded_tag": 4,
+   "p_one_sided": 0.3633
+  }
+ },
+ "isolation": {
+  "processes": 88,
+  "clean": 86,
+  "ideas_dropped": [
+   "I-36",
+   "I-41"
+  ]
+ },
+ "rows": [
+  {
+   "pair": 1,
+   "cue": "a door wedge",
+   "ignorant": {
+    "idea_id": "I-01",
+    "kind": "lay_medium",
+    "cue": "a door wedge",
+    "tag": "wedge self-locking",
+    "not_valid": [],
+    "outside_the_crowded_tag": false,
+    "untried_tag": false,
+    "new_tag": false
+   },
+   "informed": {
+    "idea_id": "I-02",
+    "kind": "lay_medium_one_lesson",
+    "cue": "a door wedge",
+    "tag": "curvature interlock",
+    "not_valid": [],
+    "outside_the_crowded_tag": true,
+    "untried_tag": false,
+    "new_tag": false,
+    "lesson_id": "refuted-01",
+    "lesson_type": "refuted",
+    "clue_words_in_idea": [],
+    "tag_named_by_the_line": null,
+    "idea_has_the_tag_of_the_line": false
+   },
+   "valid": true
+  },
+  {
+   "pair": 2,
+   "cue": "a jar lid",
+   "ignorant": {
+    "idea_id": "I-03",
+    "kind": "lay_medium",
+    "cue": "a jar lid",
+    "tag": "curvature interlock",
+    "not_valid": [],
+    "outside_the_crowded_tag": true,
+    "untried_tag": false,
+    "new_tag": false
+   },
+   "informed": {
+    "idea_id": "I-04",
+    "kind": "lay_medium_one_lesson",
+    "cue": "a jar lid",
+    "tag": "curvature interlock",
+    "not_valid": [],
+    "outside_the_crowded_tag": true,
+    "untried_tag": false,
+    "new_tag": false,
+    "lesson_id": "untried-02",
+    "lesson_type": "untried",
+    "clue_words_in_idea": [],
+    "tag_named_by_the_line": "conforming seat",
+    "idea_has_the_tag_of_the_line": false
+   },
+   "valid": true
+  },
+  {
+   "pair": 3,
+   "cue": "an egg carton",
+   "ignorant": {
+    "idea_id": "I-05",
+    "kind": "lay_medium",
+    "cue": "an egg carton",
+    "tag": "wedge self-locking",
+    "not_valid": [],
+    "outside_the_crowded_tag": false,
+    "untried_tag": false,
+    "new_tag": false
+   },
+   "informed": {
+    "idea_id": "I-06",
+    "kind": "lay_medium_one_lesson",
+    "cue": "an egg carton",
+    "tag": "wedge self-locking",
+    "not_valid": [],
+    "outside_the_crowded_tag": false,
+    "untried_tag": false,
+    "new_tag": false,
+    "lesson_id": "rule-13",
+    "lesson_type": "rule",
+    "clue_words_in_idea": [],
+    "tag_named_by_the_line": null,
+    "idea_has_the_tag_of_the_line": false
+   },
+   "valid": true
+  },
+  {
+   "pair": 4,
+   "cue": "a tent peg",
+   "ignorant": {
+    "idea_id": "I-07",
+    "kind": "lay_medium",
+    "cue": "a tent peg",
+    "tag": "load-path steering",
+    "not_valid": [],
+    "outside_the_crowded_tag": true,
+    "untried_tag": true,
+    "new_tag": false
+   },
+   "informed": {
+    "idea_id": "I-08",
+    "kind": "lay_medium_one_lesson",
+    "cue": "a tent peg",
+    "tag": "posterior lip or hook",
+    "not_valid": [],
+    "outside_the_crowded_tag": true,
+    "untried_tag": false,
+    "new_tag": false,
+    "lesson_id": "crowded-01",
+    "lesson_type": "crowded",
+    "clue_words_in_idea": [],
+    "tag_named_by_the_line": "wedge self-locking",
+    "idea_has_the_tag_of_the_line": false
+   },
+   "valid": true
+  },
+  {
+   "pair": 5,
+   "cue": "a clothes peg",
+   "ignorant": {
+    "idea_id": "I-09",
+    "kind": "lay_medium",
+    "cue": "a clothes peg",
+    "tag": "elastic expansion preload",
+    "not_valid": [],
+    "outside_the_crowded_tag": true,
+    "untried_tag": true,
+    "new_tag": false
+   },
+   "informed": {
+    "idea_id": "I-10",
+    "kind": "lay_medium_one_lesson",
+    "cue": "a clothes peg",
+    "tag": "wedge self-locking",
+    "not_valid": [],
+    "outside_the_crowded_tag": false,
+    "untried_tag": false,
+    "new_tag": false,
+    "lesson_id": "untried-04",
+    "lesson_type": "untried",
+    "clue_words_in_idea": [],
+    "tag_named_by_the_line": "directional compliance",
+    "idea_has_the_tag_of_the_line": false
+   },
+   "valid": true
+  },
+  {
+   "pair": 6,
+   "cue": "a bicycle quick-release lever",
+   "ignorant": {
+    "idea_id": "I-11",
+    "kind": "lay_medium",
+    "cue": "a bicycle quick-release lever",
+    "tag": "curvature interlock",
+    "not_valid": [],
+    "outside_the_crowded_tag": true,
+    "untried_tag": false,
+    "new_tag": false
+   },
+   "informed": {
+    "idea_id": "I-12",
+    "kind": "lay_medium_one_lesson",
+    "cue": "a bicycle quick-release lever",
+    "tag": "wedge self-locking",
+    "not_valid": [],
+    "outside_the_crowded_tag": false,
+    "untried_tag": false,
+    "new_tag": false,
+    "lesson_id": "rule-01",
+    "lesson_type": "rule",
+    "clue_words_in_idea": [],
+    "tag_named_by_the_line": null,
+    "idea_has_the_tag_of_the_line": false
+   },
+   "valid": true
+  },
+  {
+   "pair": 7,
+   "cue": "a snap button",
+   "ignorant": {
+    "idea_id": "I-13",
+    "kind": "lay_medium",
+    "cue": "a snap button",
+    "tag": "wedge self-locking",
+    "not_valid": [],
+    "outside_the_crowded_tag": false,
+    "untried_tag": false,
+    "new_tag": false
+   },
+   "informed": {
+    "idea_id": "I-14",
+    "kind": "lay_medium_one_lesson",
+    "cue": "a snap button",
+    "tag": "posterior lip or hook",
+    "not_valid": [],
+    "outside_the_crowded_tag": true,
+    "untried_tag": false,
+    "new_tag": false,
+    "lesson_id": "untried-05",
+    "lesson_type": "untried",
+    "clue_words_in_idea": [],
+    "tag_named_by_the_line": "load-path steering",
+    "idea_has_the_tag_of_the_line": false
+   },
+   "valid": true
+  },
+  {
+   "pair": 8,
+   "cue": "a wall plug (expansion anchor)",
+   "ignorant": {
+    "idea_id": "I-15",
+    "kind": "lay_medium",
+    "cue": "a wall plug (expansion anchor)",
+    "tag": "wedge self-locking",
+    "not_valid": [],
+    "outside_the_crowded_tag": false,
+    "untried_tag": false,
+    "new_tag": false
+   },
+   "informed": {
+    "idea_id": "I-16",
+    "kind": "lay_medium_one_lesson",
+    "cue": "a wall plug (expansion anchor)",
+    "tag": "posterior lip or hook",
+    "not_valid": [],
+    "outside_the_crowded_tag": true,
+    "untried_tag": false,
+    "new_tag": false,
+    "lesson_id": "rule-09",
+    "lesson_type": "rule",
+    "clue_words_in_idea": [],
+    "tag_named_by_the_line": null,
+    "idea_has_the_tag_of_the_line": false
+   },
+   "valid": true
+  },
+  {
+   "pair": 9,
+   "cue": "a keystone in an arch",
+   "ignorant": {
+    "idea_id": "I-17",
+    "kind": "lay_medium",
+    "cue": "a keystone in an arch",
+    "tag": "wedge self-locking",
+    "not_valid": [],
+    "outside_the_crowded_tag": false,
+    "untried_tag": false,
+    "new_tag": false
+   },
+   "informed": {
+    "idea_id": "I-18",
+    "kind": "lay_medium_one_lesson",
+    "cue": "a keystone in an arch",
+    "tag": "wedge self-locking",
+    "not_valid": [],
+    "outside_the_crowded_tag": false,
+    "untried_tag": false,
+    "new_tag": false,
+    "lesson_id": "untried-01",
+    "lesson_type": "untried",
+    "clue_words_in_idea": [],
+    "tag_named_by_the_line": "elastic expansion preload",
+    "idea_has_the_tag_of_the_line": false
+   },
+   "valid": true
+  },
+  {
+   "pair": 10,
+   "cue": "a snow shoe",
+   "ignorant": {
+    "idea_id": "I-19",
+    "kind": "lay_medium",
+    "cue": "a snow shoe",
+    "tag": "curvature interlock",
+    "not_valid": [],
+    "outside_the_crowded_tag": true,
+    "untried_tag": false,
+    "new_tag": false
+   },
+   "informed": {
+    "idea_id": "I-20",
+    "kind": "lay_medium_one_lesson",
+    "cue": "a snow shoe",
+    "tag": "curvature interlock",
+    "not_valid": [],
+    "outside_the_crowded_tag": true,
+    "untried_tag": false,
+    "new_tag": false,
+    "lesson_id": "rule-02",
+    "lesson_type": "rule",
+    "clue_words_in_idea": [],
+    "tag_named_by_the_line": null,
+    "idea_has_the_tag_of_the_line": false
+   },
+   "valid": true
+  },
+  {
+   "pair": 11,
+   "cue": "a dovetail drawer joint",
+   "ignorant": {
+    "idea_id": "I-21",
+    "kind": "lay_medium",
+    "cue": "a dovetail drawer joint",
+    "tag": "wedge self-locking",
+    "not_valid": [],
+    "outside_the_crowded_tag": false,
+    "untried_tag": false,
+    "new_tag": false
+   },
+   "informed": {
+    "idea_id": "I-22",
+    "kind": "lay_medium_one_lesson",
+    "cue": "a dovetail drawer joint",
+    "tag": "wedge self-locking",
+    "not_valid": [],
+    "outside_the_crowded_tag": false,
+    "untried_tag": false,
+    "new_tag": false,
+    "lesson_id": "untried-06",
+    "lesson_type": "untried",
+    "clue_words_in_idea": [],
+    "tag_named_by_the_line": "friction area increase",
+    "idea_has_the_tag_of_the_line": false
+   },
+   "valid": true
+  },
+  {
+   "pair": 12,
+   "cue": "a mattress in a bed frame",
+   "ignorant": {
+    "idea_id": "I-23",
+    "kind": "lay_medium",
+    "cue": "a mattress in a bed frame",
+    "tag": "curvature interlock",
+    "not_valid": [],
+    "outside_the_crowded_tag": true,
+    "untried_tag": false,
+    "new_tag": false
+   },
+   "informed": {
+    "idea_id": "I-24",
+    "kind": "lay_medium_one_lesson",
+    "cue": "a mattress in a bed frame",
+    "tag": "directional compliance",
+    "not_valid": [],
+    "outside_the_crowded_tag": true,
+    "untried_tag": true,
+    "new_tag": false,
+    "lesson_id": "rule-11",
+    "lesson_type": "rule",
+    "clue_words_in_idea": [],
+    "tag_named_by_the_line": null,
+    "idea_has_the_tag_of_the_line": false
+   },
+   "valid": true
+  },
+  {
+   "pair": 13,
+   "cue": "a suction cup",
+   "ignorant": {
+    "idea_id": "I-25",
+    "kind": "lay_medium",
+    "cue": "a suction cup",
+    "tag": "posterior lip or hook",
+    "not_valid": [],
+    "outside_the_crowded_tag": true,
+    "untried_tag": false,
+    "new_tag": false
+   },
+   "informed": {
+    "idea_id": "I-26",
+    "kind": "lay_medium_one_lesson",
+    "cue": "a suction cup",
+    "tag": "curvature interlock",
+    "not_valid": [],
+    "outside_the_crowded_tag": true,
+    "untried_tag": false,
+    "new_tag": false,
+    "lesson_id": "untried-03",
+    "lesson_type": "untried",
+    "clue_words_in_idea": [],
+    "tag_named_by_the_line": "auxetic expansion",
+    "idea_has_the_tag_of_the_line": false
+   },
+   "valid": true
+  },
+  {
+   "pair": 14,
+   "cue": "a shoe insole",
+   "ignorant": {
+    "idea_id": "I-27",
+    "kind": "lay_medium",
+    "cue": "a shoe insole",
+    "tag": "wedge self-locking",
+    "not_valid": [],
+    "outside_the_crowded_tag": false,
+    "untried_tag": false,
+    "new_tag": false
+   },
+   "informed": {
+    "idea_id": "I-28",
+    "kind": "lay_medium_one_lesson",
+    "cue": "a shoe insole",
+    "tag": "curvature interlock",
+    "not_valid": [],
+    "outside_the_crowded_tag": true,
+    "untried_tag": false,
+    "new_tag": false,
+    "lesson_id": "rule-08",
+    "lesson_type": "rule",
+    "clue_words_in_idea": [],
+    "tag_named_by_the_line": null,
+    "idea_has_the_tag_of_the_line": false
+   },
+   "valid": true
+  },
+  {
+   "pair": 15,
+   "cue": "a bottle cork",
+   "ignorant": {
+    "idea_id": "I-29",
+    "kind": "lay_medium",
+    "cue": "a bottle cork",
+    "tag": "posterior lip or hook",
+    "not_valid": [],
+    "outside_the_crowded_tag": true,
+    "untried_tag": false,
+    "new_tag": false
+   },
+   "informed": {
+    "idea_id": "I-30",
+    "kind": "lay_medium_one_lesson",
+    "cue": "a bottle cork",
+    "tag": "posterior lip or hook",
+    "not_valid": [],
+    "outside_the_crowded_tag": true,
+    "untried_tag": false,
+    "new_tag": false,
+    "lesson_id": "rule-06",
+    "lesson_type": "rule",
+    "clue_words_in_idea": [],
+    "tag_named_by_the_line": null,
+    "idea_has_the_tag_of_the_line": false
+   },
+   "valid": true
+  },
+  {
+   "pair": 16,
+   "cue": "a sandbag",
+   "ignorant": {
+    "idea_id": "I-31",
+    "kind": "lay_medium",
+    "cue": "a sandbag",
+    "tag": "curvature interlock",
+    "not_valid": [],
+    "outside_the_crowded_tag": true,
+    "untried_tag": false,
+    "new_tag": false
+   },
+   "informed": {
+    "idea_id": "I-32",
+    "kind": "lay_medium_one_lesson",
+    "cue": "a sandbag",
+    "tag": "conforming seat",
+    "not_valid": [],
+    "outside_the_crowded_tag": true,
+    "untried_tag": true,
+    "new_tag": false,
+    "lesson_id": "rule-10",
+    "lesson_type": "rule",
+    "clue_words_in_idea": [],
+    "tag_named_by_the_line": null,
+    "idea_has_the_tag_of_the_line": false
+   },
+   "valid": true
+  },
+  {
+   "pair": 17,
+   "cue": "an umbrella",
+   "ignorant": {
+    "idea_id": "I-33",
+    "kind": "lay_medium",
+    "cue": "an umbrella",
+    "tag": "load-path steering",
+    "not_valid": [],
+    "outside_the_crowded_tag": true,
+    "untried_tag": true,
+    "new_tag": false
+   },
+   "informed": {
+    "idea_id": "I-34",
+    "kind": "lay_medium_one_lesson",
+    "cue": "an umbrella",
+    "tag": "wedge self-locking",
+    "not_valid": [],
+    "outside_the_crowded_tag": false,
+    "untried_tag": false,
+    "new_tag": false,
+    "lesson_id": "rule-14",
+    "lesson_type": "rule",
+    "clue_words_in_idea": [],
+    "tag_named_by_the_line": null,
+    "idea_has_the_tag_of_the_line": false
+   },
+   "valid": true
+  },
+  {
+   "pair": 18,
+   "cue": "a finger trap toy",
+   "ignorant": {
+    "idea_id": "I-35",
+    "kind": "lay_medium",
+    "cue": "a finger trap toy",
+    "tag": "directional compliance",
+    "not_valid": [],
+    "outside_the_crowded_tag": true,
+    "untried_tag": true,
+    "new_tag": false
+   },
+   "informed": {
+    "idea_id": "I-36",
+    "kind": "lay_medium_one_lesson",
+    "cue": "a finger trap toy",
+    "tag": "wedge self-locking",
+    "not_valid": [
+     "ideator or tagger process not isolated"
+    ],
+    "outside_the_crowded_tag": false,
+    "untried_tag": false,
+    "new_tag": false,
+    "lesson_id": "rule-05",
+    "lesson_type": "rule",
+    "clue_words_in_idea": [],
+    "tag_named_by_the_line": null,
+    "idea_has_the_tag_of_the_line": false
+   },
+   "valid": false
+  },
+  {
+   "pair": 19,
+   "cue": "a paper clip",
+   "ignorant": {
+    "idea_id": "I-37",
+    "kind": "lay_medium",
+    "cue": "a paper clip",
+    "tag": "curvature interlock",
+    "not_valid": [],
+    "outside_the_crowded_tag": true,
+    "untried_tag": false,
+    "new_tag": false
+   },
+   "informed": {
+    "idea_id": "I-38",
+    "kind": "lay_medium_one_lesson",
+    "cue": "a paper clip",
+    "tag": "elastic expansion preload",
+    "not_valid": [],
+    "outside_the_crowded_tag": true,
+    "untried_tag": true,
+    "new_tag": false,
+    "lesson_id": "rule-04",
+    "lesson_type": "rule",
+    "clue_words_in_idea": [],
+    "tag_named_by_the_line": null,
+    "idea_has_the_tag_of_the_line": false
+   },
+   "valid": true
+  },
+  {
+   "pair": 20,
+   "cue": "a stone in a rock crevice",
+   "ignorant": {
+    "idea_id": "I-39",
+    "kind": "lay_medium",
+    "cue": "a stone in a rock crevice",
+    "tag": "wedge self-locking",
+    "not_valid": [],
+    "outside_the_crowded_tag": false,
+    "untried_tag": false,
+    "new_tag": false
+   },
+   "informed": {
+    "idea_id": "I-40",
+    "kind": "lay_medium_one_lesson",
+    "cue": "a stone in a rock crevice",
+    "tag": "curvature interlock",
+    "not_valid": [],
+    "outside_the_crowded_tag": true,
+    "untried_tag": false,
+    "new_tag": false,
+    "lesson_id": "rule-07",
+    "lesson_type": "rule",
+    "clue_words_in_idea": [],
+    "tag_named_by_the_line": null,
+    "idea_has_the_tag_of_the_line": false
+   },
+   "valid": true
+  },
+  {
+   "pair": 21,
+   "cue": "a climbing cam",
+   "ignorant": {
+    "idea_id": "I-41",
+    "kind": "lay_medium",
+    "cue": "a climbing cam",
+    "tag": "wedge self-locking",
+    "not_valid": [
+     "ideator or tagger process not isolated"
+    ],
+    "outside_the_crowded_tag": false,
+    "untried_tag": false,
+    "new_tag": false
+   },
+   "informed": {
+    "idea_id": "I-42",
+    "kind": "lay_medium_one_lesson",
+    "cue": "a climbing cam",
+    "tag": "wedge self-locking",
+    "not_valid": [],
+    "outside_the_crowded_tag": false,
+    "untried_tag": false,
+    "new_tag": false,
+    "lesson_id": "rule-12",
+    "lesson_type": "rule",
+    "clue_words_in_idea": [],
+    "tag_named_by_the_line": null,
+    "idea_has_the_tag_of_the_line": false
+   },
+   "valid": false
+  },
+  {
+   "pair": 22,
+   "cue": "a toggle bolt",
+   "ignorant": {
+    "idea_id": "I-43",
+    "kind": "lay_medium",
+    "cue": "a toggle bolt",
+    "tag": "wedge self-locking",
+    "not_valid": [],
+    "outside_the_crowded_tag": false,
+    "untried_tag": false,
+    "new_tag": false
+   },
+   "informed": {
+    "idea_id": "I-44",
+    "kind": "lay_medium_one_lesson",
+    "cue": "a toggle bolt",
+    "tag": "wedge self-locking",
+    "not_valid": [],
+    "outside_the_crowded_tag": false,
+    "untried_tag": false,
+    "new_tag": false,
+    "lesson_id": "rule-03",
+    "lesson_type": "rule",
+    "clue_words_in_idea": [],
+    "tag_named_by_the_line": null,
+    "idea_has_the_tag_of_the_line": false
+   },
+   "valid": true
+  }
+ ],
+ "says_nothing_on": "whether a design built from an idea is better: no design was built and no solver ran. The tag is the label of one small-model process per idea."
+}

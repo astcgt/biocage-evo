@@ -1,0 +1,141 @@
+{
+ "batch": "kindpair_1230",
+ "round": 2,
+ "created": "2026-12-30T11:38:28",
+ "test": true,
+ "heights": {
+  "reference": 0.8,
+  "loosened": 0.5
+ },
+ "sets": {
+  "insertion": "pilot_mu03_r2G",
+  "tied_prerun": "r2_tied_prerun",
+  "tied_split": "r2_tied_split",
+  "window": "pilot_mu03_r2GrN"
+ },
+ "windows": "extension flexion",
+ "base_family": "axial_mix",
+ "grammar_genes": {
+  "E_hard": 625.0,
+  "E_soft": 5.25,
+  "theta": 0.335,
+  "rule": "medians of the baseline archive (149 designs); the same for every grammar design",
+  "decided_by": "implementer; signed by the PI 2026-12-23 (platform pending item 85 (b))"
+ },
+ "arm_A": {
+  "n_candidates": 4000,
+  "seed": 2
+ },
+ "arm_R": {
+  "n": 7,
+  "seed": 2002
+ },
+ "arm_B": {
+  "n_naive": 44,
+  "lot_n": 0,
+  "min_new": 0,
+  "per_tag_cap": 2,
+  "replacements_max": 0,
+  "seed": 4401,
+  "cues": [
+   "a door wedge",
+   "a door wedge",
+   "a jar lid",
+   "a jar lid",
+   "an egg carton",
+   "an egg carton",
+   "a tent peg",
+   "a tent peg",
+   "a clothes peg",
+   "a clothes peg",
+   "a bicycle quick-release lever",
+   "a bicycle quick-release lever",
+   "a snap button",
+   "a snap button",
+   "a wall plug (expansion anchor)",
+   "a wall plug (expansion anchor)",
+   "a keystone in an arch",
+   "a keystone in an arch",
+   "a snow shoe",
+   "a snow shoe",
+   "a dovetail drawer joint",
+   "a dovetail drawer joint",
+   "a mattress in a bed frame",
+   "a mattress in a bed frame",
+   "a suction cup",
+   "a suction cup",
+   "a shoe insole",
+   "a shoe insole",
+   "a bottle cork",
+   "a bottle cork",
+   "a sandbag",
+   "a sandbag",
+   "an umbrella",
+   "an umbrella",
+   "a finger trap toy",
+   "a finger trap toy",
+   "a paper clip",
+   "a paper clip",
+   "a stone in a rock crevice",
+   "a stone in a rock crevice",
+   "a climbing cam",
+   "a climbing cam",
+   "a toggle bolt",
+   "a toggle bolt"
+  ],
+  "iso_root": "/raid/jupyter-alz.ee09/projects/claude-work/r2_isolation",
+  "models": {
+   "naive": "medium",
+   "tagger": "small",
+   "senior": "large",
+   "mentor": "large"
+  },
+  "ideator_kinds": [
+   {
+    "name": "lay_medium",
+    "prompt": "naive",
+    "tier": "medium",
+    "what": "the ideator of round 1: lay task text, medium model"
+   },
+   {
+    "name": "lay_medium_one_lesson",
+    "prompt": "naive_lesson",
+    "tier": "medium",
+    "lesson": true,
+    "what": "the task text of round 1 plus one lesson line of earlier rounds (a fact of the lessons table the batch took, in lay words, chosen by code), medium model"
+   }
+  ]
+ },
+ "lanes": {
+  "max_alive": 5,
+  "gpu_order": [
+   3,
+   5,
+   4,
+   1,
+   6
+  ],
+  "gpu_never": [
+   0,
+   2
+  ]
+ },
+ "not_fixed_by_the_preregistration": [
+  "models of the roles",
+  "analogy cues and their order",
+  "seeds (2000 + round number)",
+  "material genes of grammar designs",
+  "base family of the lattice (axial_mix)"
+ ],
+ "kind_pair": {
+  "pairs": 22,
+  "kinds": [
+   "lay_medium",
+   "lay_medium_one_lesson"
+  ],
+  "registration": "results/round2/prereg_amendment_2026-12-30a.json",
+  "registration_sha256": "cc33373fd1a895ffea6da88d85b897fb797d57aac92e1b90258d38e9bca84326",
+  "registration_commit": "31fbdf7db833286aaee44c58defd7904d8343a4a 2026-12-30T11:38:01+08:00",
+  "what": "ideas-only test of two ideator kinds: ideators and tagger only; no senior, no mentor, no design, no solver run"
+ }
+}
