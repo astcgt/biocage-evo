@@ -15,10 +15,10 @@ EVO=$PWD; REAL=/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_te
 if [ -n "${CYC24R_WALK:-}" ]; then PLAT=$(readlink -f "$CYC24R_WALK"); W=1; [ -n "$PLAT" ] && [ "$PLAT" != "$REAL" ] || { echo "CYC24R_WALK needs a tree that is not the platform repository"; exit 2; }; fi
 G=$PLAT/human_study/al_v2/gap_1208; CD=$PLAT/human_study/al_v2/pilot_cyc24G/p110r; S=biocage_cyc24r_p110; OUT=results/method/e10/cyc24r.json
 REG=results/method/e10/CYC24R_PREREGISTRATION.md
-PROGS="ops/cyc24r_build.py ops/cyc24r_lane.sh ops/cyc24r_start.sh ops/cyc24r_read.py ops/cyc24_read.py ops/relay_run.py ops/relayt_read.py methods/e10_cycles.py"
+PROGS="ops/cyc24r_build.py ops/cyc24r_lane.sh ops/cyc24r_start.sh ops/cyc24r_read.py ops/cyc24_read.py ops/cyc24_outside.py ops/relay_run.py ops/relayt_read.py methods/e10_cycles.py"
 if [ "${1:-}" = status ]; then
   echo "lane session: $(tmux has-session -t "=$S" 2>/dev/null && echo alive || echo none); hold file: $([ -e $G/cyc24r_hold_p110 ] && echo there || echo none); memory guard file: $([ -s $G/cyc24r_memory_guard_ok ] && echo there || echo none)"
-  [ -d $CD ] && ( cd $CD && ls | grep -E '^(started_at_|resources_|gate_S3b?\.json|TIME_CAP_|INTERRUPTED_|ENDED_NO_RECORD_|WAIT_DISK|ALERT_)' | tr '\n' ' ' ) || echo -n "case not built"; echo
+  [ -d $CD ] && ( cd $CD && ls | grep -E '^(started_at_|resources_|gate_S3[b-z]?\.json|TIME_CAP_|INTERRUPTED_|OUTSIDE_|ENDED_NO_RECORD_|WAIT_DISK|ALERT_)' | tr '\n' ' ' ) || echo -n "case not built"; echo
   tail -n 3 $G/lane_cyc24r_p110.log 2>/dev/null | cut -c1-240; [ -f $OUT ] && echo "read: done" || echo "read: not done"; exit 0
 fi
 [ $# -eq 0 ] || { echo "usage: bash ops/cyc24r_start.sh [status]"; exit 2; }

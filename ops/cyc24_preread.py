@@ -57,7 +57,7 @@ def legs(p, root=None):
     for k in range(1, R.NSEG + 1):
         l = R.used_leg(cd, k)
         # an end record that is gone hides its leg from used_leg: the lane's own marks of an ended leg (gate record, done mark) ask for it
-        lost = [os.path.join(cd, 'resources_%s.json' % q) for q in ('S%d' % k, 'S%db' % k) if q != l and not os.path.isfile(os.path.join(cd, 'resources_%s.json' % q))
+        lost = [os.path.join(cd, 'resources_%s.json' % q) for q in R.OUT.names(k) if q != l and not os.path.isfile(os.path.join(cd, 'resources_%s.json' % q))
                 and (os.path.exists(os.path.join(cd, 'gate_%s.json' % q)) or os.path.exists(os.path.join(cd, 'done_%s' % q)))]
         if not l: out.append((k, None, lost, [])); continue
         w = os.path.join(cd, 'w_' + l)
@@ -87,10 +87,10 @@ def started(p, root=None):
     Started = the start mark started_at_<leg> is there OR the lane log has the start line of the leg ("leg <leg> start on GPU"): the read
     program looks at the start mark alone, so a start mark that is gone would hide the leg from the read; here it counts as absent."""
     cd, src, _ = R.paths(p, root); rec = R.jload(os.path.join(cd, 'relay_legs.json')) or {}; out = []
-    logged = set(re.findall(r'leg (S\db?) start on GPU', ''.join(lane_lines(p, root))))
+    logged = set(re.findall(r'leg (S\d[b-z]?) start on GPU', ''.join(lane_lines(p, root))))
     for k in range(1, R.NSEG + 1):
         u = R.used_leg(cd, k); g = R.jload(os.path.join(cd, 'gate_%s.json' % u)) if u else None
-        for l in ('S%d' % k, 'S%db' % k):
+        for l in R.OUT.names(k):
             mark = os.path.join(cd, 'started_at_' + l)
             if not (os.path.exists(mark) or l in logged): continue
             if l == u and g and g.get('ok'): out.append((l, [mark])); continue          # the gated leg: its files are in legs(); only its start mark here
@@ -98,6 +98,8 @@ def started(p, root=None):
             files = [mark, os.path.join(cd, 'launch_%s.json' % l)] + [os.path.join(w, x) for x in R.LOGS]
             # 2026-12-30: for every such leg, with or without an end record (the rule text of pending item 109 lists these files for each of them)
             files += [os.path.join(cd, 'stderr_%s.log' % l), os.path.join(w, 'case.log'), os.path.normpath(os.path.join(w, L.get('archive') or 'no archive recorded'))]
+            if os.path.exists(os.path.join(cd, 'OUTSIDE_%s.json' % l)):               # amendment 6: the record and its evidence copies
+                files += [os.path.join(cd, e['copy']) for e in (R.jload(os.path.join(cd, 'OUTSIDE_%s.json' % l)) or {}).get('evidence', [])]
             out.append((l, files))
     return out
 

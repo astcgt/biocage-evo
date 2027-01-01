@@ -120,20 +120,20 @@ run_leg() {   # run_leg <leg>: 0 = the leg has an end record; 1 = it was started
 }
 
 use=""
-for L in S3 S3b; do
+for L in S3 S3{b..z}; do
+  if [ -f $CD/started_at_$L ] && ! orphan $L > /dev/null && python3 $EVO/ops/cyc24_outside.py valid $CD $L > /dev/null 2>&1; then continue; fi   # amendment 6 of CYC24, taken over by amendment 1 here
   if [ -f $CD/resources_$L.json ]; then use=$L; break; fi
   if [ -f $CD/started_at_$L ]; then
     q=$(orphan $L) && halt "leg $L has no end record and a FEBio process ($q) still runs in its folder: nothing started, nothing stopped" ORPHAN_$L
     [ -f $CD/TIME_CAP_$L ] && fin "leg $L was cut at its time cap and has no end record"
     [ -f $CD/ENDED_NO_RECORD_$L ] && fin "leg $L ended without an end record while the lane was alive"
-    [ -f $CD/INTERRUPTED_$L ] || { date '+%F %T' > $CD/INTERRUPTED_$L; echo "$(stamp) leg $L was started and has no end record, no time-cap marker and no process: stopped from outside, NOT started again"; }
-    continue
+    halt "leg $L was started and has no end record, no time-cap marker and no process: a stop from outside needs its record (ops/cyc24_outside.py) before a further start" NO_OUTSIDE_RECORD_$L
   fi
   if run_leg $L; then use=$L; break; fi
   q=$(orphan $L) && halt "the launcher of leg $L ended and a FEBio process ($q) still runs in its folder: nothing started, nothing stopped" ORPHAN_$L
   [ -f $CD/TIME_CAP_$L ] || date '+%F %T' > $CD/ENDED_NO_RECORD_$L
   fin "leg $L ended without an end record ($([ -f $CD/TIME_CAP_$L ] && echo 'time cap' || echo 'launcher end'))"
 done
-[ -n "$use" ] || fin "both starts (S3, S3b) were stopped from outside: no further start"
+[ -n "$use" ] || fin "every leg name is used up: no further start"
 if $READ --gate $use $RARG > $CD/gate_$use.log 2>&1; then fin "cycles 17 to 24 computed (leg $use) with a gated end"
 else fin "leg $use has no gated end (see $CD/gate_$use.json)"; fi

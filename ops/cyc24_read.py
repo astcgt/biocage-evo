@@ -2,6 +2,8 @@
 24 cycles for p094 and p110 in three relay segments of 8 cycles (class pilot_cyc24G; built by ops/cyc24_build.py, run by ops/cyc24_lane.sh).
 Segment k = cycles 8k-7 .. 8k, t 3.5 + 16 (k - 1) -> 3.5 + 16 k. Legs: S1, S2, S3; S1b, S2b, S3b = the one further start of a segment whose
 first start was stopped from outside (same input, own folder). The used leg of a segment = the first of (Sk, Skb) that has an end record.
+Amendment 6 (2027-01-02, before any read): a stop from outside uses up no start, so a segment may have legs Sk, Skb, Skc ...; a leg with a valid record
+OUTSIDE_<leg>.json (ops/cyc24_outside.py) is never the used leg, also when it has an end record; its computed peaks count as those of any other started leg.
 Amendment 2 of the registration (2026-12-26, before any start): the 24-cycle series is made of the GATED segments only (an unbroken chain from
 segment 1). Every other started leg of a segment whose earlier segments are gated (stopped from outside, cut at the time cap, ended without
 an end record, or ended without a gated end) is read up to its last whole logged state. Its computed peaks COUNT (fail rule, and they block a
@@ -45,7 +47,7 @@ sys.path.insert(0, os.path.join(E, 'methods')); sys.path.insert(0, os.path.join(
 A = 'human_study/al_v2'; CLS = 'pilot_cyc24G'; SRC_CLS = 'pilot_cyc8g56GNdt'
 DESIGNS = {'p094': dict(A='p094_gpu3', B='p094r1_gpu3', tagA='p094', tagB='p094r1'), 'p110': dict(A='p110_gpu5', B='p110r1_gpu5', tagA='p110', tagB='p110r1')}
 U = 0.031; LIMIT = 1.0; BAND = 0.05; HI = 1.05; LO = 0.95; NSEG = 3; NCYC = 8; N = NSEG * NCYC; T0 = 3.5; SEG_T = 16.0; TOL_T = 0.05
-ROT = 0.126; ROT_TOL = 1e-6; LOGS = ('cage_nodes.txt', 'C4_endplate_nodes.txt', 'C3pot.txt'); LEGS = ('S1', 'S1b', 'S2', 'S2b', 'S3', 'S3b')
+ROT = 0.126; ROT_TOL = 1e-6; LOGS = ('cage_nodes.txt', 'C4_endplate_nodes.txt', 'C3pot.txt'); import cyc24_outside as OUT; LEGS = tuple(l for k in range(1, NSEG + 1) for l in OUT.names(k))      # amendment 6: S3, S3b, S3c ...
 PASS = '24 圈內通過'; OPEN = '未定'; NOANS = '沒有答案'; NOREP = '不重現'; FAIL = '超過位移限值'; FAIL_LB = '超過位移限值（下界）'; VOID = '作廢'
 RULE = ('read gate fails -> 作廢; any counted computed peak over 1.05 mm -> 超過位移限值 (24 cycles complete) / 超過位移限值（下界） (not complete); not complete, or a started leg '
         'that could not be read -> 沒有答案; segment 1 does not reproduce run A (U 0.031 mm) -> 不重現; largest counted peak under 0.95 mm -> 24 圈內通過; otherwise -> 未定. '
@@ -156,8 +158,8 @@ def jload(f): return json.load(open(f)) if os.path.isfile(f) else None
 
 
 def used_leg(cd, k):
-    for l in ('S%d' % k, 'S%db' % k):
-        if os.path.isfile(os.path.join(cd, 'resources_%s.json' % l)): return l
+    for l in OUT.names(k):
+        if os.path.isfile(os.path.join(cd, 'resources_%s.json' % l)) and not OUT.valid(cd, l)[0]: return l
     return None
 
 
@@ -171,7 +173,7 @@ def prestart(p, leg, root=None):
     c['build gates all hold'] = bool(rec.get('gates')) and all(rec['gates'].values())
     f = os.path.join(cd, 'w_' + leg, 'restart.feb'); c['leg input is the one the build recorded'] = os.path.isfile(f) and sha(f) == L.get('restart_sha256')
     c['leg not started before'] = not os.path.exists(os.path.join(cd, 'started_at_' + leg))
-    if leg.endswith('b'): c['second start only after a first start stopped from outside'] = os.path.isfile(os.path.join(cd, 'INTERRUPTED_' + leg[:-1])) and not os.path.exists(os.path.join(cd, 'resources_%s.json' % leg[:-1]))
+    if OUT.previous(leg): c['further start only after every earlier start has a valid record of a stop from outside (amendment 6)'] = all(OUT.valid(cd, l)[0] for l in OUT.names(k)[:OUT.names(k).index(leg)])
     if k == 1: c['copied insertion checkpoint equals the stored run A checkpoint'] = os.path.isfile(os.path.join(cd, 'case.dmp')) and sha(os.path.join(cd, 'case.dmp')) == rec.get('source_checkpoint_sha256') == sha(os.path.join(src, 'case.dmp'))
     else:
         h = jload(os.path.join(cd, 'handover_S%d.json' % (k - 1))) or {}; hf = os.path.join(cd, 'handover_S%d.dmp' % (k - 1)); prev = used_leg(cd, k - 1)
@@ -260,6 +262,7 @@ def largest_any_state(wd, src, t_from):
 
 def how_ended(att, is_used):
     if is_used: return 'ended with an end record, no gated end'
+    if att.get('outside'): return 'stopped from outside (amendment 6, kind %s)' % att['outside']
     if att['time_cap']: return 'cut at the time cap, no end record'
     if att['ended_no_record']: return 'ended without an end record while the lane was alive'
     if att['stopped_from_outside']: return 'stopped from outside, no end record'
@@ -272,8 +275,11 @@ def read_design(p, cd, src_a, stored_a, stored_b, rt, root=None):
     os.makedirs(rt, exist_ok=True); relp = lambda q: os.path.relpath(q, root or P); ex_ = lambda e: '%s: %s' % (type(e).__name__, str(e)[:300])
     att = {l: dict(started=os.path.exists(os.path.join(cd, 'started_at_' + l)), ended=os.path.isfile(os.path.join(cd, 'resources_%s.json' % l)),
                    time_cap=os.path.exists(os.path.join(cd, 'TIME_CAP_' + l)), stopped_from_outside=os.path.exists(os.path.join(cd, 'INTERRUPTED_' + l)),
-                   ended_no_record=os.path.exists(os.path.join(cd, 'ENDED_NO_RECORD_' + l))) for l in LEGS}
+                   ended_no_record=os.path.exists(os.path.join(cd, 'ENDED_NO_RECORD_' + l)), outside=(OUT.jload(os.path.join(cd, 'OUTSIDE_%s.json' % l)) or {}).get('kind') if OUT.valid(cd, l)[0] else None)
+           for l in LEGS if l[2:] in ('', 'b') or os.path.exists(os.path.join(cd, 'started_at_' + l))}
     used = {k: used_leg(cd, k) for k in range(1, NSEG + 1)}; gates = {}; ok = {}; errors = []
+    for l in att:                             # amendment 6: a record that does not hold is a read error (never a pass)
+        if os.path.exists(os.path.join(cd, 'OUTSIDE_%s.json' % l)) and not att[l]['outside']: errors.append('%s: the record of the stop from outside does not hold: %s' % (l, OUT.valid(cd, l)[1]))
     for k in range(1, NSEG + 1):
         gates[k] = None
         if used[k]:
@@ -313,7 +319,7 @@ def read_design(p, cd, src_a, stored_a, stored_b, rt, root=None):
         except Exception as e: pk = {}; post = []; body['gated_segments_read_error'] = ex_(e); errors.append('gated segments %s: %s' % ([k for k in ok if ok[k]], body['gated_segments_read_error']))
     for k in range(1, NSEG + 1):
         if not all(ok[j] for j in range(1, k)): break          # the lane starts no leg after a segment without a gated end: nothing later is read
-        for l in ('S%d' % k, 'S%db' % k):                      # every started leg of the segment that is not its gated leg (amendment 2)
+        for l in (q for q in OUT.names(k) if q in att):        # every started leg of the segment that is not its gated leg (amendment 2)
             if not att[l]['started'] or (l == used[k] and ok[k]): continue
             o = dict(segment=k, how=how_ended(att[l], l == used[k]), counted=False, peaks_mm=[]); others[l] = o
             try:

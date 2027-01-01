@@ -1,6 +1,6 @@
 """CYC24R read-out, start conditions and leg checks (pre-registration results/method/e10/CYC24R_PREREGISTRATION.md; PI pending item 112 A, option 甲).
 One second computation of cycles 17 .. 24 of p110 (segment 3, t 35.5 -> 51.5), from the hand-over file of segment 2 of the 24-cycle study CYC24.
-Case: platform human_study/al_v2/pilot_cyc24G/p110r (ops/cyc24r_build.py), legs S3 and S3b (the one further start after a stop from outside),
+Case: platform human_study/al_v2/pilot_cyc24G/p110r (ops/cyc24r_build.py), legs S3, S3b, S3c ... (a further start only after a recorded stop from outside: ops/cyc24_outside.py),
 run by ops/cyc24r_lane.sh. The read functions are those of ops/cyc24_read.py, imported and not changed; methods/e10_cycles.py is not changed.
 
 START CONDITIONS 1 to 4 (the others - machine, card memory, disk, hold file - are for the start program and a person):
@@ -31,7 +31,7 @@ usage: python3 ops/cyc24r_read.py                         THE one read, or the r
 import os, re, sys, json, time, shutil, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cyc24_read as C
-E, P = C.E, C.P; BASE = 'p110'; CASE = 'p110r'; LEGS = ('S3', 'S3b'); ABORTED = 'S3'; K = 3
+E, P = C.E, C.P; BASE = 'p110'; CASE = 'p110r'; LEGS = C.OUT.names(3); BUILT = ('S3', 'S3b'); ABORTED = 'S3'; K = 3
 HANDOVER_SHA = '70bb5b4fa1b04861e0112e4320533a008bd210165aef0a2769b74ddaebb435ed'; HANDOVER_BYTES = 308624159
 PASS_R = '24 圈內通過（第 17 到 24 圈為第二次計算）'; OVERLAP = tuple((c, w) for c in (17, 18) for w in ('flexion', 'extension'))
 WINDOWS = ('flexion', 'extension'); FULL = {(c, w) for c in range(1, C.N + 1) for w in WINDOWS}
@@ -77,7 +77,7 @@ def prestart(leg, root=None, cond=None):
     f = os.path.join(cd, 'w_' + leg, 'restart.feb'); b = os.path.join(base, 'w_S3', 'restart.feb')
     c['leg input is the one the build recorded and the one of CYC24 segment 3'] = os.path.isfile(f) and os.path.isfile(b) and C.sha(f) == L.get('restart_sha256') == C.sha(b)
     c['leg not started before'] = not os.path.exists(os.path.join(cd, 'started_at_' + leg))
-    if leg == 'S3b': c['second start only after a first start stopped from outside'] = os.path.isfile(os.path.join(cd, 'INTERRUPTED_S3')) and not os.path.exists(os.path.join(cd, 'resources_S3.json'))
+    if leg != 'S3': c['further start only after every earlier start has a valid record of a stop from outside (amendment 1)'] = all(C.OUT.valid(cd, l)[0] for l in LEGS[:LEGS.index(leg)])
     h = os.path.join(cd, 'handover_S2.dmp')
     c['start file is the registered hand-over file of segment 2 (a copy, not a link)'] = os.path.isfile(h) and not os.path.islink(h) and os.stat(h).st_nlink == 1 and bool(want) and C.sha(h) == want
     try:
@@ -156,6 +156,8 @@ def read_case(d110, stored_a, rt, root=None):
     except Exception as e: gate = False; body['read_gate'] = {}; say('read gate', e)
     body['read_gate']['ok'] = gate; used = [d110['used_legs'][k] for k in ('1', '2')]; gates = {}; ok = {}
     here = C.used_leg(cd, K)
+    for l in LEGS:
+        if os.path.exists(os.path.join(cd, 'OUTSIDE_%s.json' % l)) and not C.OUT.valid(cd, l)[0]: errors.append('%s: the record of the stop from outside does not hold: %s' % (l, C.OUT.valid(cd, l)[1]))
     for name, p, l in (('segment 1', BASE, used[0]), ('segment 2', BASE, used[1]), ('segment 3, second computation', CASE, here)):
         try: gates[name] = C.gate_leg(p, l, root, write=False) if l else None
         except Exception as e: gates[name] = dict(leg=l, ok=False, error=str(e)[:300])

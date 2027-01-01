@@ -49,7 +49,7 @@ def main(root=None):
     h = os.path.join(cd, 'handover_S2.dmp'); shutil.copyfile(src, h); st = os.lstat(h)
     gates['start file is a copy of the registered hand-over file (own inode, one link, same sha256)'] = not os.path.islink(h) and st.st_nlink == 1 and st.st_ino != os.stat(src).st_ino and C.sha(h) == want
     old = C.jload(os.path.join(base, 'relay_legs.json')); legs = {}
-    for l in R.LEGS:
+    for l in R.BUILT:
         wd = os.path.join(cd, 'w_' + l); os.makedirs(wd)
         for f in LEG_FILES: shutil.copy2(os.path.join(base, 'w_S3b', f), os.path.join(wd, f))
         legs[l] = dict(old['legs']['S3b']); s = C.sha(os.path.join(wd, 'restart.feb'))

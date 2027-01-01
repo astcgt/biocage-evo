@@ -12,12 +12,12 @@
 #        bash ops/cyc24_start.sh status     one block per design: last lane lines, markers, alerts; starts nothing
 cd "$(dirname "$(readlink -f "$0")")/.." || exit 1
 EVO=$PWD; PLAT=/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026; G=$PLAT/human_study/al_v2/gap_1208; A=$PLAT/human_study/al_v2/pilot_cyc24G
-REG=results/method/e10/CYC24_PREREGISTRATION.md; PROGS="ops/cyc24_build.py ops/cyc24_lane.sh ops/cyc24_start.sh ops/cyc24_read.py ops/relay_run.py ops/relayt_build.py ops/relayt_read.py methods/e10_cycles.py"
+REG=results/method/e10/CYC24_PREREGISTRATION.md; PROGS="ops/cyc24_build.py ops/cyc24_lane.sh ops/cyc24_start.sh ops/cyc24_read.py ops/cyc24_outside.py ops/relay_run.py ops/relayt_build.py ops/relayt_read.py methods/e10_cycles.py"
 if [ "${1:-}" = status ]; then
   for p in p094 p110; do
     echo "== $p: tmux $(tmux has-session -t "=biocage_cyc24_$p" 2>/dev/null && echo alive || echo none); card $(cat $G/cyc24_gpu_$p 2>/dev/null || echo -)"
     tail -n 3 $G/lane_cyc24_$p.log 2>/dev/null | cut -c1-240
-    ( cd $A/$p 2>/dev/null && ls | grep -E '^(started_at_|resources_|gate_S[0-9]b?\.json|handover_S[0-9]\.json|TIME_CAP_|INTERRUPTED_|ENDED_NO_RECORD_|WAIT_DISK|ALERT_)' | tr '\n' ' ' ); echo
+    ( cd $A/$p 2>/dev/null && ls | grep -E '^(started_at_|resources_|gate_S[0-9][b-z]?\.json|handover_S[0-9]\.json|TIME_CAP_|INTERRUPTED_|OUTSIDE_|ENDED_NO_RECORD_|WAIT_DISK|ALERT_)' | tr '\n' ' ' ); echo
   done
   [ -f results/method/e10/cyc24.json ] && echo "read: done" || echo "read: not done"
   exit 0

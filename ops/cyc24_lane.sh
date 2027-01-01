@@ -21,9 +21,10 @@
 #   A leg whose end record carries a signal exit (FEBio killed while the lane lived, e.g. out of memory) gets the marker ALERT_KILLED_<leg>;
 #   the rule is unchanged: such a leg ended by itself and is not started again.
 # ONE start per leg (ops/relay_run.py refuses a second one). Time cap 72 h per leg (marker TIME_CAP_<leg>).
-# A leg that was started and has no end record, no time-cap marker and no FEBio process was stopped from OUTSIDE (machine restart, account
-#   stop: this lane died with it). Marker INTERRUPTED_<leg>; the segment gets ONE further start from the same file, as leg S<k>b. A second
-#   stop from outside ends the lane. A leg that ended by itself (error end, cap, gate not met) is never started again.
+# Amendment 6 (2027-01-02): a stop from OUTSIDE (machine restart, card or driver fault, card memory taken by another job) uses up no start. Such a
+#   leg needs a valid record OUTSIDE_<leg>.json (ops/cyc24_outside.py, which also puts the hold file back); the lane then starts the next leg
+#   S<k>b, S<k>c ... from the same file. A started leg without end record, cap marker, process or record stops the lane (ALERT). A leg that
+#   ended by itself (error end, cap, gate not met) and has no such record is never started again.
 # Last line of the log:  CYC24 LANE DONE <p>: <how>      the design is ready for the read (three gated segments, or an end the rules cover)
 #                        CYC24 LANE STOPPED <p>: <why>   an ALERT_<name> file is in the case folder; a person is needed; the lane may be started again
 # usage: bash ops/cyc24_start.sh        (it starts: tmux new-session -d -s biocage_cyc24_<p> "cd <evo> && bash ops/cyc24_lane.sh <p>")
@@ -87,7 +88,7 @@ disk() {   # a segment writes about 142 GB; with the other lane inside a leg, it
   [ -n "$DRY" ] && return 0
   local f need l
   while :; do
-    need=$NEED_GB; for l in S1 S1b S2 S2b S3 S3b; do [ -f $A/pilot_cyc24G/$other/started_at_$l ] && [ ! -f $A/pilot_cyc24G/$other/resources_$l.json ] && [ ! -f $A/pilot_cyc24G/$other/INTERRUPTED_$l ] && [ ! -f $A/pilot_cyc24G/$other/TIME_CAP_$l ] && need=$((NEED_GB+150)); done
+    need=$NEED_GB; for l in S{1,2,3}{,{b..z}}; do [ -f $A/pilot_cyc24G/$other/started_at_$l ] && [ ! -f $A/pilot_cyc24G/$other/resources_$l.json ] && [ ! -f $A/pilot_cyc24G/$other/INTERRUPTED_$l ] && [ ! -f $A/pilot_cyc24G/$other/TIME_CAP_$l ] && need=$((NEED_GB+150)); done
     f=$(df -BG --output=avail $A | tail -1 | tr -dc 0-9)
     [ "${f:-0}" -ge $need ] && { rm -f $CD/WAIT_DISK; return 0; }
     [ -f $CD/WAIT_DISK ] || { echo "$(stamp) free space $f GB is under $need GB: the segment WAITS (move the plot files of ended segments to the archive)"; date '+%F %T' > $CD/WAIT_DISK; }
@@ -153,7 +154,7 @@ handover() {   # handover <k> <leg>: the gated checkpoint under the fixed name t
 }
 archive() {   # archive <k>: the plot file(s) of the legs of gated segment k -> the archive, a link left behind. It never stops the lane.
   local k=$1 L f d used size s1 s2 b why
-  for L in S$k S${k}b; do
+  for L in S$k S${k}{b..z}; do
     f=$CD/w_$L/case.xplt; d=$ARC/pilot_cyc24G/$p/w_$L; why=""
     [ -f $f ] && [ ! -L $f ] || continue
     orphan $L > /dev/null && { echo "$(stamp) leg $L: a FEBio process runs in its folder: plot file not moved"; continue; }
@@ -181,21 +182,21 @@ archive() {   # archive <k>: the plot file(s) of the legs of gated segment k -> 
 
 for k in 1 2 3; do
   use=""
-  for L in S$k S${k}b; do
+  for L in S$k S${k}{b..z}; do
+    if [ -f $CD/started_at_$L ] && ! orphan $L > /dev/null && python3 $EVO/ops/cyc24_outside.py valid $CD $L > /dev/null 2>&1; then continue; fi   # amendment 6: a recorded stop from outside uses up no start
     if [ -f $CD/resources_$L.json ]; then use=$L; break; fi
     if [ -f $CD/started_at_$L ]; then
       q=$(orphan $L) && halt "leg $L has no end record and a FEBio process ($q) still runs in its folder: nothing started, nothing stopped" ORPHAN_$L
       [ -f $CD/TIME_CAP_$L ] && fin "segment $k (leg $L) was cut at its time cap and has no end record: later segments not run"
       [ -f $CD/ENDED_NO_RECORD_$L ] && fin "segment $k (leg $L) ended without an end record while the lane was alive: later segments not run"
-      [ -f $CD/INTERRUPTED_$L ] || { date '+%F %T' > $CD/INTERRUPTED_$L; echo "$(stamp) leg $L was started and has no end record, no time-cap marker and no process: stopped from outside, NOT started again"; }
-      continue
+      halt "leg $L was started and has no end record, no time-cap marker and no process: a stop from outside needs its record (ops/cyc24_outside.py, amendment 6) before a further start" NO_OUTSIDE_RECORD_$L
     fi
     if run_leg $L; then use=$L; break; fi
     q=$(orphan $L) && halt "the launcher of leg $L ended and a FEBio process ($q) still runs in its folder: nothing started, nothing stopped" ORPHAN_$L
     [ -f $CD/TIME_CAP_$L ] || date '+%F %T' > $CD/ENDED_NO_RECORD_$L
     fin "segment $k (leg $L) ended without an end record ($([ -f $CD/TIME_CAP_$L ] && echo 'time cap' || echo 'launcher end')): later segments not run"
   done
-  [ -n "$use" ] || fin "segment $k: both starts (S$k, S${k}b) were stopped from outside: no further start"
+  [ -n "$use" ] || fin "segment $k: every leg name is used up: no further start"
   if $READ --gate $p $use $RARG > $CD/gate_$use.log 2>&1; then echo "$(stamp) segment $k (leg $use): gated end"
   else fin "segment $k (leg $use) has no gated end (see $CD/gate_$use.json): later segments not run"; fi
   [ $k -lt 3 ] && handover $k $use
