@@ -5,8 +5,11 @@
 # Before each start: free disk space (a segment writes about 142 GB), h24 preflight of the case, the pre-start check of ops/cyc24_read.py
 #   (leg input and hand-over file are the recorded ones; binary, library and solver plug-in are those of the stored run A), a card, the
 #   placeholder of this lane running in the shared scheduler, the 32-core quota (wait_quota.sh).
-# Card: a card with no compute process first (the card of the segment before, then 3 5 4 1 6), otherwise utilisation <= 25 % and < 20 GB in
+# Card: a card with no compute process first (the card of the segment before, then 5 4 1 6), otherwise utilisation <= 25 % and < 20 GB in
 #   use; never GPU 0 or GPU 2; never the card the other CYC24 lane holds. Kept in <platform>/human_study/al_v2/gap_1208/cyc24_gpu_<p>.
+#   Changed 2027-01-01 under amendment 5, point 4 (no lane was running): GPU 3 is out of the order (reported faulty since 2026-12-30), and a card
+#   query that fails, or gives no answer within 60 s, never makes a card "idle" or "light" (before, an empty answer of a failed query read as
+#   "no process"). With no card that answers, the lane waits. Tests: platform tests/property/test_x28_card_pick.py.
 #   The choice is made under the lock that ALL biocage lanes share (human_study/al_v2/gap_1208/card_pick.lock): the lane holds it from the
 #   choice until it sees its own FEBio process on that card in nvidia-smi, at most 180 s, so two lanes cannot take one free card.
 # After each end: the mechanism gate of ops/cyc24_read.py --gate (leg records and the C3 rotation log; the cage translation is NOT read here).
@@ -51,22 +54,27 @@ grep -q "CYC24 LANE DONE $p" $G/lane_cyc24_$p.log 2>/dev/null && { echo "$(stamp
 [ -z "$DRY" ] && ! tmux has-session -t "=$S" 2>/dev/null && halt "the lane is not inside tmux session $S (its placeholder lives with that session): start it with ops/cyc24_start.sh" NO_SESSION
 echo "$(stamp) lane start (process $$)"
 
-idle()  { [ -z "$(nvidia-smi -i $1 --query-compute-apps=pid --format=csv,noheader 2>/dev/null)" ]; }
-light() { local u m; read u m <<< "$(nvidia-smi -i $1 --query-gpu=utilization.gpu,memory.used --format=csv,noheader,nounits 2>/dev/null | tr -d ',')"; [ "${u:-100}" -le 25 ] && [ "${m:-99999}" -lt 20000 ]; }
+ask()   { timeout -k 5 60 nvidia-smi "$@" 2>/dev/null; }      # non-zero when the query fails or does not answer in time
+idle()  { local o; o=$(ask -i $1 --query-compute-apps=pid --format=csv,noheader) || return 1; [ -z "$o" ] && light $1 any; }   # no process AND the card itself answers with numbers
+light() {   # light <card> [any]: the card answers with two numbers and is under the limits ("any": the numbers alone are asked for)
+  local o u m; o=$(ask -i $1 --query-gpu=utilization.gpu,memory.used --format=csv,noheader,nounits) || return 1
+  read u m <<< "$(echo "$o" | tr -d ',')"; case "$u" in ''|*[!0-9]*) return 1;; esac; case "$m" in ''|*[!0-9]*) return 1;; esac
+  [ "${2:-}" = any ] || { [ "$u" -le 25 ] && [ "$m" -lt 20000 ]; }
+}
 held()  { [ "$(cat $G/cyc24_gpu_$other 2>/dev/null)" = "$1" ] && ! grep -q "CYC24 LANE DONE $other\|CYC24 LANE STOPPED $other" $G/lane_cyc24_$other.log 2>/dev/null; }
 pick() {   # pick [write]: prints "<card> <idle|light>" or nothing. "write" (the caller holds the shared card lock) records the choice in the card file
   local c k how=""
   [ -n "$DRY" ] && { echo "9 idle"; return; }
-  k=$(cat $G/cyc24_gpu_$p 2>/dev/null); case "$k" in 3|5|4|1|6) ;; *) k="";; esac
-  for c in $k 3 5 4 1 6; do held $c && continue; idle $c && { how="$c idle"; break; }; done
-  [ -z "$how" ] && for c in $k 3 5 4 1 6; do held $c && continue; light $c && { how="$c light"; break; }; done
+  k=$(cat $G/cyc24_gpu_$p 2>/dev/null); case "$k" in 5|4|1|6) ;; *) k="";; esac
+  for c in $k 5 4 1 6; do held $c && continue; idle $c && { how="$c idle"; break; }; done
+  [ -z "$how" ] && for c in $k 5 4 1 6; do held $c && continue; light $c && { how="$c light"; break; }; done
   [ -n "$how" ] && [ "${1:-}" = write ] && echo ${how% *} > $G/cyc24_gpu_$p
   echo $how
 }
 seen() {   # seen <leg> <card>: the FEBio process of this leg is in the compute-process list of the card
   [ -n "$DRY" ] && { [ -f $CD/started_at_$1 ]; return; }
   local q; q=$(orphan $1) || return 1
-  nvidia-smi -i $2 --query-compute-apps=pid --format=csv,noheader 2>/dev/null | tr -d ' ' | grep -qx "$q"
+  ask -i $2 --query-compute-apps=pid --format=csv,noheader | tr -d ' ' | grep -qx "$q"
 }
 oomk() { awk '$1 == "oom_kill" {print $2}' "/sys/fs/cgroup$(sed -n 's/^0:://p' /proc/self/cgroup)/memory.events" 2>/dev/null; }   # out-of-memory kills of the account so far
 hold() {   # the placeholder of this lane in the shared scheduler; a leg starts only when it is running
@@ -101,7 +109,7 @@ run_leg() {   # run_leg <leg>: 0 = the leg has an end record; 1 = it was started
     w=$SECONDS; exec 9> $LOCK; flock 9; t0=$SECONDS; w=$((t0 - w)); [ $w -ge 5 ] && echo "$(stamp) leg $L: waited $w s for the card lock"
     read g how <<< "$(pick write)"
     if [ -z "$g" ]; then flock -u 9; exec 9>&-; echo "$(stamp) leg $L: the card was taken while the lane waited, choosing again"; waited=""; sleep $POLL; continue; fi
-    n=0; [ -z "$DRY" ] && n=$(nvidia-smi -i $g --query-compute-apps=pid --format=csv,noheader 2>/dev/null | grep -c .)
+    n=0; [ -z "$DRY" ] && n=$(ask -i $g --query-compute-apps=pid --format=csv,noheader | grep -c .)
     echo "$(stamp) leg $L start on GPU $g ($how at the choice; compute processes on the card now: $n)"
     o0=$(oomk)
     timeout -s TERM $CAP $RUN $CD $g $C $L 9>&- & pid=$!
